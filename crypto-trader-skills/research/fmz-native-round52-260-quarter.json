@@ -1,0 +1,86 @@
+{
+  "coverage": [
+    [
+      260,
+      "Tested · original Dual Thrust on dated BTC quarter",
+      "Exact publisher parameters and an isolated native run produce one filled short and no reversal in the selected daily-chart scope. Independent tape and BTC accounting verify all 49 marks."
+    ]
+  ],
+  "results": [
+    {
+      "id": 260,
+      "market": "OKX BTC-USD-260925 inverse quarter",
+      "quote_currency": "BTC",
+      "period": "2026-09-08 16:00 – 2026-09-10 16:00 UTC",
+      "interval": "1d chart, 1m native simulation",
+      "group": "Original JavaScript / dated OKCoin quarter",
+      "exit": "One source short remains open",
+      "gross": 0,
+      "fees": 0,
+      "after_fees": 0,
+      "net": 0,
+      "execution": 0,
+      "funding": 0,
+      "gross_dd": 0,
+      "fee_dd": 0,
+      "net_dd": 0,
+      "net_dd_pct": 0,
+      "gross_wins": 0,
+      "fee_wins": 0,
+      "net_wins": 0,
+      "trades": 0,
+      "unsettled": 1
+    }
+  ],
+  "source": {
+    "source_url": "https://github.com/fmzquant/strategies/blob/7853bb2bf262c4567ac238d3552d97f0e50cb801/Dual-Thrust-OKEX%E6%9C%9F%E8%B4%A7-%E6%95%99%E5%AD%A6.md",
+    "source_sha256": "4f674ca3ed57a00dded46418921f770720db5c8288381f8d100cbef9bb72aa15",
+    "archive_sha256": "b98325dff99943e3032b86215e21773a9bf68426ba88b2d3b785033fcb206e32",
+    "publisher": "https://www.fmz.com/strategy/112425",
+    "public_html_sha256": "a5e87224e2cc1d9a9838a103e2011348e0ce4fafdb18cc2b03c0b101c7f97912",
+    "params": {
+      "NPeriod": 4,
+      "Ks": 0.5,
+      "Kx": 0.5,
+      "AmountOP": 1
+    },
+    "market_input_sha256": "1acad0cd3837541c2cd45ff24353816e42f09daf6727b00544a787316e7b52e7"
+  },
+  "proof": {
+    "worker_sha256": "d7c5fade16569add2bf215c58519f802ed1eb0807bb4f0d0e8d2d6417ff505a7",
+    "executed_worker_sha256": "147ba7fe279b80a2a8131491810a01c83b104aed3c08eeee7aa9d45008446fc9",
+    "engine_sha256": "10759660cb8d8979176908703326e8e2a83d9f25edc31e11e0b22330f7d3b483",
+    "input_sha256": "351ec109bc40a68cb62dbe6e7204b9d32733debb99b67355c07453f859afeabb",
+    "repeated_receipt_sha256": "ab356eebaacb1707fcc5462ea25a598c9c40d91a52e5596b3de2ba8ac6d9d0d1",
+    "reviewed_marks": 49
+  },
+  "bands": [
+    {
+      "day_ms": 1788883200000,
+      "width": "2163.0",
+      "up": "80119.2",
+      "down": "77956.2"
+    },
+    {
+      "day_ms": 1788969600000,
+      "width": "2078.2",
+      "up": "79758.5",
+      "down": "77680.3"
+    },
+    {
+      "day_ms": 1789056000000,
+      "width": "3386.9",
+      "up": "79019.55",
+      "down": "75632.65"
+    }
+  ],
+  "terminal": {
+    "open_short_contracts": 1,
+    "entry_usd": "77452.1",
+    "entry_fee_btc": "6.455602882297574888221236093E-7",
+    "net_marked_btc": "0.00000145843971178",
+    "marked_dd_btc": "0.00000892266578083873336170755",
+    "marked_dd_fraction": "0.00008922027006366638515194226600"
+  },
+  "method": "The source description specifies daily reversals, but leaves dates and wallet unspecified. This fixed 48-hour test uses the study-selected dated quarter and a 0.1 BTC wallet with 0.02% / 0.05% modeled maker/taker fees. Chart scaffolding records PlotRecords and PlotHLine outputs externally without affecting trade decisions; PlotFlag is handled as a no-op. Native sub-minute quotes are simulated from independently reconciled official signed trades and posted minute candles. The marketable fill includes the runtime's one-tick sell quote offset. The closed-trade metrics exclude the still-open short; marks include entry fee and open exposure."
+}

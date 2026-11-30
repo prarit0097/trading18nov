@@ -1,0 +1,112 @@
+{
+  "schema": "FMZ native ETH dated-quarter chronology and execution provenance",
+  "coverage": [
+    [
+      4910,
+      "Pending · FMZ recorded ETH quarterly fill provenance",
+      "Publisher defaults and all causal source decisions reproduce on a dated 10 USD inverse ETH quarterly contract. The native matcher manufactures bid/ask and counterfactual fills from minute data. Matched book or equivalent per-order fill provenance is still needed."
+    ]
+  ],
+  "results": [],
+  "publisher_url": "https://www.fmz.com/strategy/171038",
+  "market_source_url": "https://www.okx.com/en-us/historical-data",
+  "contract_specification_url": "https://www.okx.com/en-us/help/expiry-futures",
+  "settings": {
+    "range_utc": [
+      "2026-09-09 00:00",
+      "2026-09-16 00:00"
+    ],
+    "warm_start_utc": "2026-08-18 00:00",
+    "initial_eth": 1.6,
+    "native_leverage": 5,
+    "contract_usd_face": 10,
+    "maker_rate": 0.0002,
+    "taker_rate": 0.0005,
+    "engine_adapter": "The native engine consumed exact preaggregated warm bars and original minute OHLCV. Clock and exchange details were isolated. The code remained unchanged.",
+    "archived_scope_difference": "The embedded 2019 metadata declares spot ETH/USDT, while executable source selects a quarterly future and the author specifies inverse ETH at 10 USD per contract. This diagnostic uses a dated inverse ETH quarter of the same face value with an explicit study wallet and calendar.",
+    "author_defaults": {
+      "Interval": 10,
+      "dnum": 5,
+      "mnum": 20,
+      "initRatio": 0.5
+    }
+  },
+  "proof": {
+    "raw_source_sha256": "5e6679febf6d08117532629f089925d4673710258f6819423ca4e795d91421c5",
+    "input_sha256": "60d991977fcb9dd6355bf8ab9ca3f8626db9789690b89d81287b4d3719842426",
+    "worker_sha256": "eed214a926b554a48428d400e7c935d7de9f542877d460782c0e30caf721b352",
+    "stage_sha256": "fa1f035bb631714b43ed2f25e6400bc7f737d502a5554763f6d64e98cbaf975a",
+    "engine_sha256": "10759660cb8d8979176908703326e8e2a83d9f25edc31e11e0b22330f7d3b483",
+    "verifier_sha256": "9dc28d4d232bb6f484bca1b9eb0cd7d79f3376f677e23e34ea85eca3ef30dca8",
+    "publisher_html_sha256": "247a2e8294ebd211bdc7a694e62f09ca81362b5ec4d8c02b64fd433a7b3d5542",
+    "both_traces_sha256": "3d400b2e381fe0b51cd6f9e5b14a1265602dd55a447bcbde1946a364461bf784",
+    "excluded_trace_fields": [
+      "Elapsed",
+      "LoadElapsed",
+      "Memory"
+    ],
+    "sandbox": {
+      "privateRead": "ERR_ACCESS_DENIED",
+      "network": "EACCES",
+      "node": "v24.18.1"
+    }
+  },
+  "archive_audit": {
+    "archive_hashes": {
+      "08-trades": "26dd087ce1e5731dd4d5c9a555d3284a138856de3c14612369a9f6fff8c07663",
+      "08-candlesticks": "ab113b4be31a11dc24f9fe108522765defbaf472984f37e3a31f734639a2b93d",
+      "09-trades": "0922e29f1d2f6fc370047f54bbae5ece8688402c86b630ead489635021c009df",
+      "09-candlesticks": "63ee7214104b2af2b4aadf66a1bec71bed97049489d844caee000ea14ccd592e"
+    },
+    "row_count": 41881,
+    "underlying_trades": 380982,
+    "zero_volume": 19774,
+    "disposition": "Within the staged window every positive minute matches trade archive OHLCV exactly and every missing trade minute has zero volume."
+  },
+  "decisions": {
+    "10": 5067,
+    "11": 5067,
+    "20": 81,
+    "21": 80,
+    "30": 311,
+    "31": 309
+  },
+  "native_actions": {
+    "buy": 5,
+    "closebuy": 2,
+    "closesell": 1,
+    "sell": 12
+  },
+  "accepted_orders": 19,
+  "source_cancellations": 0,
+  "venue_fill_metrics": null,
+  "print_windows_without_compatible_quantity": {
+    "9": {
+      "submit_ms": 1789135283600,
+      "next_order_ms": 1789135343600,
+      "side": "Buy",
+      "limit_usd": 2631.84,
+      "contracts": 74,
+      "prints": 544,
+      "at_or_through_contracts": 0
+    },
+    "10": {
+      "submit_ms": 1789135343600,
+      "next_order_ms": 1789135403600,
+      "side": "Buy",
+      "limit_usd": 2639.93,
+      "contracts": 71,
+      "prints": 1087,
+      "at_or_through_contracts": 0
+    },
+    "18": {
+      "submit_ms": 1789484820400,
+      "next_order_ms": 1789484940400,
+      "side": "Sell",
+      "limit_usd": 2413.29,
+      "contracts": 54,
+      "prints": 1,
+      "at_or_through_contracts": 0
+    }
+  }
+}

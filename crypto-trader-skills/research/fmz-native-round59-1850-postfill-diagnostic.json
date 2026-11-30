@@ -1,0 +1,58 @@
+{
+  "schema": "FMZ recorded native spot branch diagnostic",
+  "strategy_id": 1850,
+  "source": {
+    "title": "单边网格",
+    "url": "https://github.com/fmzquant/strategies/blob/7853bb2bf262c4567ac238d3552d97f0e50cb801/%E5%8D%95%E8%BE%B9%E7%BD%91%E6%A0%BC.md",
+    "author_page": "https://www.fmz.com/strategy/88472",
+    "body_sha256": "584c56273821b239e57860dad6be8c87ab646e14651093fdb06feab8569e938c",
+    "source_sha256": "0fd379fc09c881181980d409c80e9481c00e9fb379894d850befcf85035a1c9a",
+    "document_sha256": "a1c7efd9413ee9ec89737734b0a77206785fbb3af60af2f4f2b1462dbef4c6ab",
+    "sha256": "6a0050f1225730528d949aa7c9209868ac646a0d443da090b0e2371a2a407e19",
+    "parameters": {
+      "buyjingdu": 2,
+      "buymount": 3,
+      "buypersent": 1,
+      "buylimit": 0.01,
+      "reffertime": 3000,
+      "moneybt": 100,
+      "startpricex": 0,
+      "liruncha": 0.1
+    }
+  },
+  "performed_scope": "Binance spot BTCUSDT 2019-09-01 01:00–22:00 UTC recorded bid/ask, depth and signed prints",
+  "baseline": {
+    "submissions": 18000,
+    "cancellations": 17999,
+    "resting_at_cut": 1,
+    "fills": 0,
+    "slots_with_strict_through_trades": 0,
+    "maximum_btc_trade_quantity_strictly_through_one_resting_order": 0.0
+  },
+  "configured_start_control": {
+    "startpricex_USDT": "9717.07",
+    "price_rule": "opening observed ask + publisher $100 offset + one penny",
+    "fill_quantity_BTC": 0.01,
+    "fill_price_USDT": 9617.06,
+    "fee_USDT": 0.0961706,
+    "depth_at_touch_BTC": 0.017401,
+    "elapsed_seconds_until_failure": 4,
+    "position_at_failure_BTC": 0.01,
+    "native_failure": "ReferenceError: leftStocks is not defined"
+  },
+  "interpretation": "The archived entry executes and the active sell path raises a native ReferenceError before it can submit an exit. The default no-fill run does not exercise that path. A strategy rewrite would require semantic choices about variables that the author's active path never initializes.",
+  "proof": {
+    "input_sha256": "cafe971876b25154f52afbd00d6e6c14dde372c674e6c9c88218fb2d0b4879e1",
+    "source_sha256": "0fd379fc09c881181980d409c80e9481c00e9fb379894d850befcf85035a1c9a",
+    "worker_sha256": "5a619795952b52096649e75f7c77785866f71bbcc5e3fdaa924e6f79b12acb75",
+    "engine_sha256": "10759660cb8d8979176908703326e8e2a83d9f25edc31e11e0b22330f7d3b483",
+    "recorded_sha256": "a27dd0dbaeea95cf7919bb96b26376db16c165d408316e78d0da57e3311cd845",
+    "identical_receipt_sha256": "ae61351d1f5668f279e8e70e187794381511e4738671a2aa5e87f744823fad2c",
+    "verifier_sha256": "4ead74f17db003c00c17c0dcab968d6547ebf97d53a2ee3c862b6ef91695002f",
+    "sandbox": {
+      "privateRead": "ERR_ACCESS_DENIED",
+      "network": "EACCES",
+      "node": "v24.18.1"
+    }
+  }
+}

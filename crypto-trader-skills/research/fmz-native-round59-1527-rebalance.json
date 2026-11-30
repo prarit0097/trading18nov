@@ -1,0 +1,232 @@
+{
+  "schema": "Exact FMZ spot rebalance source and duplicate equivalence",
+  "coverage": [
+    [
+      1527,
+      "Tested · recorded BTC spot rebalance",
+      "Both archived sources executed unchanged. Recorded depth, signed trade quantities and fee ledgers independently verify three published-default starting wallet scopes."
+    ],
+    [
+      1526,
+      "Excluded · exact executable duplicate of #1527",
+      "Later FMZ publication shares identical executable body and authorized defaults. All three native-hosted replay traces and results match the earlier original. See #1527 performance rows."
+    ]
+  ],
+  "results": [
+    {
+      "id": 1527,
+      "name": "Rebalance With MarketMake",
+      "market": "Binance spot BTCUSDT",
+      "period": "2019-09-01 01:00–22:00 UTC",
+      "group": "Recorded depth / initially BTC-heavy",
+      "interval": "5s decision loop plus 200ms API latency with recorded quotes and signed prints",
+      "exit": "FIFO reductions of BTC including valued starting inventory. Terminal BTC marked at recorded bid.",
+      "currency": "USDT",
+      "quote_currency": "USDT",
+      "currency_decimal_places": 8,
+      "starting_equity": 25576.9642,
+      "gross": 3.426,
+      "fees": 4.0418982,
+      "after_fees": -0.6158982,
+      "net": -0.6158982,
+      "funding": 0,
+      "execution": 0,
+      "gross_dd": 0.0,
+      "gross_dd_pct": 0.0,
+      "fee_dd": 0.7360772,
+      "fee_dd_pct": 2.8778911924191533e-05,
+      "net_dd": 0.7360772,
+      "net_dd_pct": 2.8778911924191533e-05,
+      "gross_wins": 7,
+      "fee_wins": 1,
+      "net_wins": 1,
+      "trades": 7,
+      "unsettled": 1,
+      "remaining_unrealized": 87.4232,
+      "mark_to_market_net": 85.655551,
+      "marked_dd": 177.6227314,
+      "marked_dd_pct": 0.006931174746967407,
+      "all_fees": 5.193649,
+      "source": "https://github.com/fmzquant/strategies/blob/7853bb2bf262c4567ac238d3552d97f0e50cb801/%E5%8A%A8%E6%80%81%E5%B9%B3%E8%A1%A1-%E5%81%9A%E5%B8%82%E7%AD%96%E7%95%A5.md"
+    },
+    {
+      "id": 1527,
+      "name": "Rebalance With MarketMake",
+      "market": "Binance spot BTCUSDT",
+      "period": "2019-09-01 01:00–22:00 UTC",
+      "group": "Recorded depth / initially BTC-light",
+      "interval": "5s decision loop plus 200ms API latency with recorded quotes and signed prints",
+      "exit": "FIFO reductions of BTC including valued starting inventory. Terminal BTC marked at recorded bid.",
+      "currency": "USDT",
+      "quote_currency": "USDT",
+      "currency_decimal_places": 8,
+      "starting_equity": 16153.8624,
+      "gross": 0.6898,
+      "fees": 1.3468472,
+      "after_fees": -0.6570472,
+      "net": -0.6570472,
+      "funding": 0,
+      "execution": 0,
+      "gross_dd": 0.0128,
+      "gross_dd_pct": 7.923609863933543e-07,
+      "fee_dd": 0.7762272,
+      "fee_dd_pct": 4.805211167330483e-05,
+      "net_dd": 0.7762272,
+      "net_dd_pct": 4.805211167330483e-05,
+      "gross_wins": 5,
+      "fee_wins": 1,
+      "net_wins": 1,
+      "trades": 7,
+      "unsettled": 1,
+      "remaining_unrealized": 56.8647,
+      "mark_to_market_net": 53.037781,
+      "marked_dd": 112.3641318,
+      "marked_dd_pct": 0.006942831550720025,
+      "all_fees": 4.516719,
+      "source": "https://github.com/fmzquant/strategies/blob/7853bb2bf262c4567ac238d3552d97f0e50cb801/%E5%8A%A8%E6%80%81%E5%B9%B3%E8%A1%A1-%E5%81%9A%E5%B8%82%E7%AD%96%E7%95%A5.md"
+    },
+    {
+      "id": 1527,
+      "name": "Rebalance With MarketMake",
+      "market": "Binance spot BTCUSDT",
+      "period": "2019-09-01 01:00–22:00 UTC",
+      "group": "Recorded depth / approximately balanced",
+      "interval": "5s decision loop plus 200ms API latency with recorded quotes and signed prints",
+      "exit": "FIFO reductions of BTC including valued starting inventory. Terminal BTC marked at recorded bid.",
+      "currency": "USDT",
+      "quote_currency": "USDT",
+      "currency_decimal_places": 8,
+      "starting_equity": 20000.0264,
+      "gross": 0,
+      "fees": 0,
+      "after_fees": 0,
+      "net": 0,
+      "funding": 0,
+      "execution": 0,
+      "gross_dd": 0.0,
+      "gross_dd_pct": 0.0,
+      "fee_dd": 0.0,
+      "fee_dd_pct": 0.0,
+      "net_dd": 0.0,
+      "net_dd_pct": 0.0,
+      "gross_wins": 0,
+      "fee_wins": 0,
+      "net_wins": 0,
+      "trades": 0,
+      "unsettled": 1,
+      "remaining_unrealized": 67.2256,
+      "mark_to_market_net": 67.2256,
+      "marked_dd": 138.5072,
+      "marked_dd_pct": 0.006911775872171868,
+      "all_fees": 0,
+      "source": "https://github.com/fmzquant/strategies/blob/7853bb2bf262c4567ac238d3552d97f0e50cb801/%E5%8A%A8%E6%80%81%E5%B9%B3%E8%A1%A1-%E5%81%9A%E5%B8%82%E7%AD%96%E7%95%A5.md"
+    }
+  ],
+  "decision_and_account_audit": [
+    {
+      "starting_BTC": 1.62,
+      "orders": 259,
+      "fills": 13,
+      "verified_signed_trade_ids": 40,
+      "cancellations": 246,
+      "final_USDT_cash": "12884.9537510",
+      "ending_BTC": "1.32",
+      "source_ticks": 13456,
+      "resting_order_blocks": 7555,
+      "cancel_and_requote_cycles": 246
+    },
+    {
+      "starting_BTC": 0.64,
+      "orders": 298,
+      "fills": 14,
+      "verified_signed_trade_ids": 41,
+      "cancellations": 284,
+      "final_USDT_cash": "8172.4586810",
+      "ending_BTC": "0.83",
+      "source_ticks": 13449,
+      "resting_order_blocks": 7644,
+      "cancel_and_requote_cycles": 284
+    },
+    {
+      "starting_BTC": 1.04,
+      "orders": 0,
+      "fills": 0,
+      "verified_signed_trade_ids": 0,
+      "cancellations": 0,
+      "final_USDT_cash": "10000",
+      "ending_BTC": "1.04",
+      "source_ticks": 13500,
+      "resting_order_blocks": 0,
+      "cancel_and_requote_cycles": 0
+    }
+  ],
+  "source_equivalence": {
+    "1527": {
+      "title": "动态平衡-做市策略",
+      "url": "https://github.com/fmzquant/strategies/blob/7853bb2bf262c4567ac238d3552d97f0e50cb801/%E5%8A%A8%E6%80%81%E5%B9%B3%E8%A1%A1-%E5%81%9A%E5%B8%82%E7%AD%96%E7%95%A5.md",
+      "author_page": "https://www.fmz.com/strategy/113618",
+      "body_sha256": "848dfba3b67f0c7cc169183f04e4bc22d202ee7d292d869b767162f7d6f04880",
+      "source_sha256": "91bbf3a119766959715659a18e80b2c6e7a559f2f410aab2a1492eed0c854952",
+      "document_sha256": "e4833dd39f1c4e77b8bb49aeb79a6922e36437a0ea9ce1d552e56b1e576610c8",
+      "sha256": "0474b839e78dc8fca0577b6ac7d59da2e558df4e17bd5cc35f98788b66fa1e58",
+      "parameters": {
+        "DELAY": 5,
+        "PRICE_INCREMENT": 1e-06,
+        "AMOUNT_INCREMENT": 0.01,
+        "AMOUNT_MINIMUM": 0.01,
+        "SPREAD": 0.3
+      }
+    },
+    "1526": {
+      "title": "动态平衡-做市策略-小高",
+      "url": "https://github.com/fmzquant/strategies/blob/7853bb2bf262c4567ac238d3552d97f0e50cb801/%E5%8A%A8%E6%80%81%E5%B9%B3%E8%A1%A1-%E5%81%9A%E5%B8%82%E7%AD%96%E7%95%A5-%E5%B0%8F%E9%AB%98.md",
+      "author_page": "https://www.fmz.com/strategy/114044",
+      "body_sha256": "848dfba3b67f0c7cc169183f04e4bc22d202ee7d292d869b767162f7d6f04880",
+      "source_sha256": "4d014a1021147753492bd95979cfeaea4a11730591081aa7f78401be9ee4e58c",
+      "document_sha256": "899a727a740672ecac952a3ea6ed9ec3003e67f7960ed4b6e6485045cda19f33",
+      "sha256": "1e0efebcf0ea151091f9bd5e905ee9fb514cb84a7b839064422a7bf79665db6f",
+      "parameters": {
+        "DELAY": 5,
+        "PRICE_INCREMENT": 1e-06,
+        "AMOUNT_INCREMENT": 0.01,
+        "AMOUNT_MINIMUM": 0.01,
+        "SPREAD": 0.3
+      }
+    }
+  },
+  "scope": {
+    "calendar": "Source has no venue, wallet or calendar defaults. Three independent BTCUSDT historical scenarios each start with 10,000 USDT and an explicit BTC seed. Same signed tape and depth as #929.",
+    "fees_and_fills": "0.10% quote-equivalent fee per side. Recorded depth determines source price and state. Resting orders match strictly through-limit signed trades using sufficient available observed print volume. Actual queue position and counterfactual fills remain unknown.",
+    "accounting": "FIFO initial inventory valued at the opening recorded bid. Each sell reduces the FIFO ledger once. Marked P&L includes remaining starting and acquired inventory and its costs. Balanced case has no win-rate denominator."
+  },
+  "official_trade_witness": {
+    "url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2019-09-01.zip",
+    "sha256": "4fb4f059219aeed3ef142fea3d82bf133e308d3fefcd9c6295f4708d7b1f53ad",
+    "verified_raw_ids": 55,
+    "verified_fields": [
+      "ID",
+      "time",
+      "price",
+      "size",
+      "aggressor"
+    ]
+  },
+  "proof": {
+    "input_sha256": "cafe971876b25154f52afbd00d6e6c14dde372c674e6c9c88218fb2d0b4879e1",
+    "worker_sha256": "db8cb9fecb05e08948373e8a2a466044147512aa16c30e5828479713639cd75f",
+    "engine_sha256": "10759660cb8d8979176908703326e8e2a83d9f25edc31e11e0b22330f7d3b483",
+    "recorded_sha256": "a27dd0dbaeea95cf7919bb96b26376db16c165d408316e78d0da57e3311cd845",
+    "identical_full_replay_for_ids": [
+      1527,
+      1526
+    ],
+    "first_and_repeat_receipt_sha256": "a8fac02431eb8521ac11f0a56b1b3a27437f71f325f30f6a5730cb61058d32cd",
+    "stage_sha256": "95fae9cdddc0a08c57d72a45cb2d9fadca54ab31ff5f6e46043622f36e80cf19",
+    "verifier_sha256": "fc2fa14a9a7048ccfb11193e6ffc7bc3a74b37bb53ee791f95335fbbf9b717a4",
+    "sandbox": {
+      "privateRead": "ERR_ACCESS_DENIED",
+      "network": "EACCES",
+      "node": "v24.18.1"
+    }
+  }
+}
