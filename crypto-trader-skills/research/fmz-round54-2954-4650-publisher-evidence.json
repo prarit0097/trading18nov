@@ -1,0 +1,116 @@
+{
+  "baseline_coverage_sha256": "8bd4865386e6f824b91266d09a17351877e3a2438ef987f83f068dc2d837860b",
+  "cases": {
+    "2954": {
+      "source": "https://github.com/fmzquant/strategies/blob/7853bb2bf262c4567ac238d3552d97f0e50cb801/%E5%9F%BA%E4%BA%8EZigZag%E7%9A%84%E8%B6%8B%E5%8A%BF%E8%BF%BD%E8%B8%AA%E7%AD%96%E7%95%A5ZigZag-Based-Trend-Following-Strategy.md",
+      "source_sha256": "dcff70ee9a791c692b4a102b90ef28f0f5b7ee8336442bc0db7b8b61925ab070",
+      "prior_report_sha256": "c46a374652b46d05c637c88c3b18fcb31291f138466f7c73fae0ad962a3f8fe9",
+      "publisher": "https://www.fmz.com/strategy/430572",
+      "publisher_image": "https://www.fmz.com/upload/asset/195b667574c43be95b7.png",
+      "publisher_image_sha256": "ed099604f8541a3a733814fcbcc6391c4d82f3d147bd61ff65ed85ba15c3ba36",
+      "publisher_receipt_usdt": {
+        "events": 11,
+        "initial": "50000",
+        "realized": "-1817.1074439999998",
+        "unrealized": "25952.724064",
+        "margin": "4400.5803936",
+        "fee": "24.740128461",
+        "estimate": "23091.300544357",
+        "max_dd_pct": "19.447",
+        "observed_chart": [
+          "long exposure",
+          "short exposure",
+          "closes"
+        ]
+      },
+      "terminal_ohlc": [
+        "29874.9",
+        "30648.9",
+        "29836.7",
+        "30422.5"
+      ],
+      "terminal_utc_open": "2023-04-13T00:00:00+00:00",
+      "cutoff_utc_exclusive": "2023-04-13T16:00:00+00:00",
+      "terminal_volume_btc": {
+        "publisher": "320672.46",
+        "archive": "320672.549",
+        "delta": "0.089"
+      },
+      "tested_archives": [
+        {
+          "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-04.zip",
+          "sha256": "ed6f0a84d1b2ed8f73fbdd4df10703e2ab49864fc4d657b0d8a9464a49dd4a29"
+        },
+        {
+          "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2023-04.zip",
+          "sha256": "9fc287898ccd0c82506dd82e57faf1d0d9ae6102555af21364a36dea1b42d817"
+        }
+      ]
+    },
+    "4650": {
+      "source": "https://github.com/fmzquant/strategies/blob/7853bb2bf262c4567ac238d3552d97f0e50cb801/%E6%8C%87%E6%A0%87%E9%A9%B1%E5%8A%A8%E5%9E%8B%E6%AD%A2%E6%8D%9F%E6%AD%A2%E7%9B%88%E7%AD%96%E7%95%A5An-Indicator-Driven-Stop-Loss-and-Take-Profit-Strategy.md",
+      "source_sha256": "f76283aab8d7edaf96390e79f1ef205368dd728826ed3a7b063084c9f229af7c",
+      "prior_report_sha256": "ab5056c1551e048074ce195a38b7718529d5223e1bf6f0342d8686047f2bbfc6",
+      "publisher": "https://www.fmz.com/strategy/431665",
+      "publisher_image": "https://www.fmz.com/upload/asset/d761aeb2d9d27ca74e.png",
+      "publisher_image_sha256": "344748d52267e5e4fe1f728dfce0b525be5fd66a30ac1468734e3f559c47e3ae",
+      "publisher_receipt_usdt": {
+        "events": 59,
+        "initial": "50000",
+        "realized": "-9606.009416",
+        "unrealized": "-9767.301",
+        "margin": "2496.1199",
+        "fee": "198.304677033",
+        "estimate": "-18640.641016474",
+        "max_dd_pct": "38.862",
+        "observed_chart": [
+          "long exposure",
+          "short exposure",
+          "Stop",
+          "closes"
+        ]
+      },
+      "terminal_ohlc": [
+        "35406.5",
+        "35485",
+        "35073",
+        "35231.3"
+      ],
+      "terminal_utc_open": "2023-11-08T00:00:00+00:00",
+      "cutoff_utc_exclusive": "2023-11-08T16:00:00+00:00",
+      "terminal_volume_btc": {
+        "publisher": "122465.23",
+        "archive": "122465.337",
+        "delta": "0.107"
+      },
+      "tested_archives": [
+        {
+          "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-11.zip",
+          "sha256": "26f1a2870f57925303edcf75581f0a33ff5e145c2126e15afc5fc1b400522428"
+        },
+        {
+          "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2023-11.zip",
+          "sha256": "c386879e037bdac37634b2cfd43d0e00033bcf9eef5d8a42284927314d727cfb"
+        }
+      ]
+    }
+  },
+  "coverage": [
+    [
+      2954,
+      "Pending · signed FMZ ZigZag fills and active overrides",
+      "The saved publisher chart confirms actual shorts, closes and an ending long. The archive default explicitly submits zero short quantity. Input overrides or host zero-quantity interpretation and weekly decision/fill timing remain unresolved."
+    ],
+    [
+      4650,
+      "Pending · FMZ named zero-quantity Stop lifecycle",
+      "Saved publisher chart shows Stop labels, closes and both directions. That rejects the compatibility no-exit model for the displayed native run. Neither the original exact order ledger nor the host's stop sizing and amendment sequencing have been recovered."
+    ]
+  ],
+  "references": [
+    "https://data.binance.vision/data/futures/um/monthly",
+    "https://www.fmz.com/doc/9293",
+    "https://www.tradingview.com/pine-script-docs/v3/essential/strategies/"
+  ],
+  "results": []
+}

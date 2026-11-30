@@ -1,0 +1,944 @@
+{
+  "schema": "Original FMZ TCI on a dated BTC inverse quarterly contract",
+  "coverage": [
+    [
+      4679,
+      "Tested · original TCI on recorded BTC inverse quarter",
+      "Original quarter-contract source ran on verified causal daily bars with historical L2 and signed trades supporting each modeled fill. One completed short and one long outstanding. The study is a later selected alternate to the saved 2019 span."
+    ]
+  ],
+  "results": [
+    {
+      "id": 4679,
+      "market": "OKX BTC-USD-260925 inverse quarter",
+      "quote_currency": "BTC",
+      "period": "2026-09-01 15:59:50–2026-09-21 16:00 UTC",
+      "interval": "1d UTC+8 bars and timestamped L2/prints at execution",
+      "group": "Original JavaScript / TCI delayed crossover",
+      "exit": "Opposite delayed TCI crossover closes one short, then opens one long.",
+      "gross": -4.566768993847833e-05,
+      "fees": 7.549736663582809e-07,
+      "after_fees": -4.642266360483661e-05,
+      "net": -4.642266360483661e-05,
+      "execution": 0,
+      "funding": 0,
+      "gross_dd": 4.566768993847833e-05,
+      "fee_dd": 4.642266360483661e-05,
+      "net_dd": 4.642266360483661e-05,
+      "net_dd_pct": 1.5474221201612204e-05,
+      "gross_wins": 0,
+      "fee_wins": 0,
+      "net_wins": 0,
+      "trades": 1,
+      "unsettled": 1
+    }
+  ],
+  "publisher": {
+    "tutorial": "https://www.fmz.com/digest-topic/4622",
+    "source": "https://www.fmz.com/strategy/174457",
+    "archived_range": "2019-05-01 to 2019-11-12 in publisher configuration",
+    "configuration": {
+      "chart": "1d",
+      "simulation_base": "1m",
+      "collateral_btc": 3,
+      "maker_rate": 0.0003,
+      "taker_rate": 0.0003,
+      "api_delay_ms": 200
+    },
+    "images": {
+      "config": {
+        "url": "https://www.fmz.com/upload/asset/1698052c57f1358a3ad7.png",
+        "sha256": "4cb4d997ed5b9cfb156ff6738df523260adb17da167779b303c5b185392762ae"
+      },
+      "javascript": {
+        "url": "https://www.fmz.com/upload/asset/15f6249511e1f04b2516.png",
+        "sha256": "4319678dad57055305b547e3f0480403dbe03514d3a196c8a41224bd90c98656"
+      },
+      "javascript2": {
+        "url": "https://www.fmz.com/upload/asset/16c3620c603e74cf09a5.png",
+        "sha256": "3f91798839f0784e2fa76bdad336244d616d15b9a4e132d66471ef6c5d7ee251"
+      }
+    }
+  },
+  "scope": "Study-selected 2026 dates bracket two source crossovers on the same dated underlying and contract class. Source unchanged. Starting collateral, API latency and fees follow the author tutorial. Feed starts on July 1 local as the earliest staged complete calendar day.",
+  "accounting": {
+    "closed_gross_btc": -4.566768993847833e-05,
+    "closed_net_btc": -4.642266360483661e-05,
+    "all_open_and_closed_fees_btc": 1.125624541650323e-06,
+    "terminal_long_contracts": 1,
+    "net_marked_btc": 2.4894477520349464e-05,
+    "marked_drawdown_btc": 0.00011272230281727166
+  },
+  "order_support": {
+    "submitted": 41,
+    "canceled_unfilled": 38,
+    "filled": [
+      [
+        28,
+        1788278478100,
+        1788278478031,
+        780565,
+        67
+      ],
+      [
+        40,
+        1789920026600,
+        1789920026581,
+        809418,
+        10
+      ],
+      [
+        41,
+        1789920031300,
+        1789920031281,
+        809387,
+        212
+      ]
+    ],
+    "scope_ticks": 1016460,
+    "orders": [
+      {
+        "id": 1,
+        "posted": 1788278402500,
+        "buy": false,
+        "limit": 78227,
+        "qty": 1,
+        "support": 0,
+        "witness": [],
+        "direction": "sell",
+        "lastTrade": [
+          1788277722626,
+          1925349,
+          782327,
+          2,
+          "buy"
+        ],
+        "bookTime": 1788278402301
+      },
+      {
+        "id": 2,
+        "posted": 1788278405300,
+        "buy": false,
+        "limit": 78227,
+        "qty": 1,
+        "support": 0,
+        "witness": [],
+        "direction": "sell",
+        "lastTrade": [
+          1788277722626,
+          1925349,
+          782327,
+          2,
+          "buy"
+        ],
+        "bookTime": 1788278405041
+      },
+      {
+        "id": 3,
+        "posted": 1788278408100,
+        "buy": false,
+        "limit": 78227,
+        "qty": 1,
+        "support": 0,
+        "witness": [],
+        "direction": "sell",
+        "lastTrade": [
+          1788277722626,
+          1925349,
+          782327,
+          2,
+          "buy"
+        ],
+        "bookTime": 1788278408061
+      },
+      {
+        "id": 4,
+        "posted": 1788278410900,
+        "buy": false,
+        "limit": 78227,
+        "qty": 1,
+        "support": 0,
+        "witness": [],
+        "direction": "sell",
+        "lastTrade": [
+          1788277722626,
+          1925349,
+          782327,
+          2,
+          "buy"
+        ],
+        "bookTime": 1788278410831
+      },
+      {
+        "id": 5,
+        "posted": 1788278413700,
+        "buy": false,
+        "limit": 78227,
+        "qty": 1,
+        "support": 0,
+        "witness": [],
+        "direction": "sell",
+        "lastTrade": [
+          1788277722626,
+          1925349,
+          782327,
+          2,
+          "buy"
+        ],
+        "bookTime": 1788278412721
+      },
+      {
+        "id": 6,
+        "posted": 1788278416500,
+        "buy": false,
+        "limit": 78227,
+        "qty": 1,
+        "support": 0,
+        "witness": [],
+        "direction": "sell",
+        "lastTrade": [
+          1788277722626,
+          1925349,
+          782327,
+          2,
+          "buy"
+        ],
+        "bookTime": 1788278416491
+      },
+      {
+        "id": 7,
+        "posted": 1788278419300,
+        "buy": false,
+        "limit": 78227,
+        "qty": 1,
+        "support": 0,
+        "witness": [],
+        "direction": "sell",
+        "lastTrade": [
+          1788277722626,
+          1925349,
+          782327,
+          2,
+          "buy"
+        ],
+        "bookTime": 1788278419291
+      },
+      {
+        "id": 8,
+        "posted": 1788278422100,
+        "buy": false,
+        "limit": 78227,
+        "qty": 1,
+        "support": 0,
+        "witness": [],
+        "direction": "sell",
+        "lastTrade": [
+          1788277722626,
+          1925349,
+          782327,
+          2,
+          "buy"
+        ],
+        "bookTime": 1788278421931
+      },
+      {
+        "id": 9,
+        "posted": 1788278424900,
+        "buy": false,
+        "limit": 78227,
+        "qty": 1,
+        "support": 0,
+        "witness": [],
+        "direction": "sell",
+        "lastTrade": [
+          1788277722626,
+          1925349,
+          782327,
+          2,
+          "buy"
+        ],
+        "bookTime": 1788278424851
+      },
+      {
+        "id": 10,
+        "posted": 1788278427700,
+        "buy": false,
+        "limit": 78227,
+        "qty": 1,
+        "support": 0,
+        "witness": [],
+        "direction": "sell",
+        "lastTrade": [
+          1788277722626,
+          1925349,
+          782327,
+          2,
+          "buy"
+        ],
+        "bookTime": 1788278427391
+      },
+      {
+        "id": 11,
+        "posted": 1788278430500,
+        "buy": false,
+        "limit": 78227,
+        "qty": 1,
+        "support": 0,
+        "witness": [],
+        "direction": "sell",
+        "lastTrade": [
+          1788277722626,
+          1925349,
+          782327,
+          2,
+          "buy"
+        ],
+        "bookTime": 1788278430471
+      },
+      {
+        "id": 12,
+        "posted": 1788278433300,
+        "buy": false,
+        "limit": 78227,
+        "qty": 1,
+        "support": 0,
+        "witness": [],
+        "direction": "sell",
+        "lastTrade": [
+          1788277722626,
+          1925349,
+          782327,
+          2,
+          "buy"
+        ],
+        "bookTime": 1788278433291
+      },
+      {
+        "id": 13,
+        "posted": 1788278436100,
+        "buy": false,
+        "limit": 78227,
+        "qty": 1,
+        "support": 0,
+        "witness": [],
+        "direction": "sell",
+        "lastTrade": [
+          1788277722626,
+          1925349,
+          782327,
+          2,
+          "buy"
+        ],
+        "bookTime": 1788278436061
+      },
+      {
+        "id": 14,
+        "posted": 1788278438900,
+        "buy": false,
+        "limit": 78227,
+        "qty": 1,
+        "support": 0,
+        "witness": [],
+        "direction": "sell",
+        "lastTrade": [
+          1788277722626,
+          1925349,
+          782327,
+          2,
+          "buy"
+        ],
+        "bookTime": 1788278438871
+      },
+      {
+        "id": 15,
+        "posted": 1788278441700,
+        "buy": false,
+        "limit": 78227,
+        "qty": 1,
+        "support": 0,
+        "witness": [],
+        "direction": "sell",
+        "lastTrade": [
+          1788277722626,
+          1925349,
+          782327,
+          2,
+          "buy"
+        ],
+        "bookTime": 1788278441691
+      },
+      {
+        "id": 16,
+        "posted": 1788278444500,
+        "buy": false,
+        "limit": 78227,
+        "qty": 1,
+        "support": 0,
+        "witness": [],
+        "direction": "sell",
+        "lastTrade": [
+          1788277722626,
+          1925349,
+          782327,
+          2,
+          "buy"
+        ],
+        "bookTime": 1788278444491
+      },
+      {
+        "id": 17,
+        "posted": 1788278447300,
+        "buy": false,
+        "limit": 78227,
+        "qty": 1,
+        "support": 0,
+        "witness": [],
+        "direction": "sell",
+        "lastTrade": [
+          1788277722626,
+          1925349,
+          782327,
+          2,
+          "buy"
+        ],
+        "bookTime": 1788278447111
+      },
+      {
+        "id": 18,
+        "posted": 1788278450100,
+        "buy": false,
+        "limit": 78227,
+        "qty": 1,
+        "support": 0,
+        "witness": [],
+        "direction": "sell",
+        "lastTrade": [
+          1788277722626,
+          1925349,
+          782327,
+          2,
+          "buy"
+        ],
+        "bookTime": 1788278449671
+      },
+      {
+        "id": 19,
+        "posted": 1788278452900,
+        "buy": false,
+        "limit": 78227,
+        "qty": 1,
+        "support": 0,
+        "witness": [],
+        "direction": "sell",
+        "lastTrade": [
+          1788277722626,
+          1925349,
+          782327,
+          2,
+          "buy"
+        ],
+        "bookTime": 1788278452871
+      },
+      {
+        "id": 20,
+        "posted": 1788278455700,
+        "buy": false,
+        "limit": 78227,
+        "qty": 1,
+        "support": 0,
+        "witness": [],
+        "direction": "sell",
+        "lastTrade": [
+          1788277722626,
+          1925349,
+          782327,
+          2,
+          "buy"
+        ],
+        "bookTime": 1788278455681
+      },
+      {
+        "id": 21,
+        "posted": 1788278458500,
+        "buy": false,
+        "limit": 78227,
+        "qty": 1,
+        "support": 0,
+        "witness": [],
+        "direction": "sell",
+        "lastTrade": [
+          1788277722626,
+          1925349,
+          782327,
+          2,
+          "buy"
+        ],
+        "bookTime": 1788278458451
+      },
+      {
+        "id": 22,
+        "posted": 1788278461300,
+        "buy": false,
+        "limit": 78227,
+        "qty": 1,
+        "support": 0,
+        "witness": [],
+        "direction": "sell",
+        "lastTrade": [
+          1788277722626,
+          1925349,
+          782327,
+          2,
+          "buy"
+        ],
+        "bookTime": 1788278461291
+      },
+      {
+        "id": 23,
+        "posted": 1788278464100,
+        "buy": false,
+        "limit": 78227,
+        "qty": 1,
+        "support": 0,
+        "witness": [],
+        "direction": "sell",
+        "lastTrade": [
+          1788277722626,
+          1925349,
+          782327,
+          2,
+          "buy"
+        ],
+        "bookTime": 1788278464071
+      },
+      {
+        "id": 24,
+        "posted": 1788278466900,
+        "buy": false,
+        "limit": 78227,
+        "qty": 1,
+        "support": 0,
+        "witness": [],
+        "direction": "sell",
+        "lastTrade": [
+          1788277722626,
+          1925349,
+          782327,
+          2,
+          "buy"
+        ],
+        "bookTime": 1788278466891
+      },
+      {
+        "id": 25,
+        "posted": 1788278469700,
+        "buy": false,
+        "limit": 78076,
+        "qty": 1,
+        "support": 0,
+        "witness": [],
+        "direction": "sell",
+        "lastTrade": [
+          1788278467193,
+          1925353,
+          780816,
+          1,
+          "buy"
+        ],
+        "bookTime": 1788278469661
+      },
+      {
+        "id": 26,
+        "posted": 1788278472500,
+        "buy": false,
+        "limit": 78055,
+        "qty": 1,
+        "support": 0,
+        "witness": [],
+        "direction": "sell",
+        "lastTrade": [
+          1788278470466,
+          1925358,
+          780605,
+          1,
+          "buy"
+        ],
+        "bookTime": 1788278472491
+      },
+      {
+        "id": 27,
+        "posted": 1788278475300,
+        "buy": false,
+        "limit": 78055,
+        "qty": 1,
+        "support": 0,
+        "witness": [],
+        "direction": "sell",
+        "lastTrade": [
+          1788278470466,
+          1925358,
+          780605,
+          1,
+          "buy"
+        ],
+        "bookTime": 1788278475291
+      },
+      {
+        "id": 28,
+        "posted": 1788278478100,
+        "buy": false,
+        "limit": 78055,
+        "qty": 1,
+        "support": 0,
+        "witness": [],
+        "direction": "sell",
+        "lastTrade": [
+          1788278470466,
+          1925358,
+          780605,
+          1,
+          "buy"
+        ],
+        "bookTime": 1788278478031
+      },
+      {
+        "id": 29,
+        "posted": 1789920001300,
+        "buy": true,
+        "limit": 80942,
+        "qty": 1,
+        "support": 0,
+        "witness": [],
+        "direction": "closesell",
+        "lastTrade": [
+          1789919908713,
+          2060095,
+          809375,
+          84,
+          "sell"
+        ],
+        "bookTime": 1789920001281
+      },
+      {
+        "id": 30,
+        "posted": 1789920003600,
+        "buy": true,
+        "limit": 80942,
+        "qty": 1,
+        "support": 0,
+        "witness": [],
+        "direction": "closesell",
+        "lastTrade": [
+          1789919908713,
+          2060095,
+          809375,
+          84,
+          "sell"
+        ],
+        "bookTime": 1789920003541
+      },
+      {
+        "id": 31,
+        "posted": 1789920005900,
+        "buy": true,
+        "limit": 80942,
+        "qty": 1,
+        "support": 0,
+        "witness": [],
+        "direction": "closesell",
+        "lastTrade": [
+          1789919908713,
+          2060095,
+          809375,
+          84,
+          "sell"
+        ],
+        "bookTime": 1789920005891
+      },
+      {
+        "id": 32,
+        "posted": 1789920008200,
+        "buy": true,
+        "limit": 80942,
+        "qty": 1,
+        "support": 0,
+        "witness": [],
+        "direction": "closesell",
+        "lastTrade": [
+          1789919908713,
+          2060095,
+          809375,
+          84,
+          "sell"
+        ],
+        "bookTime": 1789920008191
+      },
+      {
+        "id": 33,
+        "posted": 1789920010500,
+        "buy": true,
+        "limit": 80942,
+        "qty": 1,
+        "support": 0,
+        "witness": [],
+        "direction": "closesell",
+        "lastTrade": [
+          1789919908713,
+          2060095,
+          809375,
+          84,
+          "sell"
+        ],
+        "bookTime": 1789920010491
+      },
+      {
+        "id": 34,
+        "posted": 1789920012800,
+        "buy": true,
+        "limit": 80942,
+        "qty": 1,
+        "support": 0,
+        "witness": [],
+        "direction": "closesell",
+        "lastTrade": [
+          1789919908713,
+          2060095,
+          809375,
+          84,
+          "sell"
+        ],
+        "bookTime": 1789920012781
+      },
+      {
+        "id": 35,
+        "posted": 1789920015100,
+        "buy": true,
+        "limit": 80942,
+        "qty": 1,
+        "support": 0,
+        "witness": [],
+        "direction": "closesell",
+        "lastTrade": [
+          1789919908713,
+          2060095,
+          809375,
+          84,
+          "sell"
+        ],
+        "bookTime": 1789920015041
+      },
+      {
+        "id": 36,
+        "posted": 1789920017400,
+        "buy": true,
+        "limit": 80942,
+        "qty": 1,
+        "support": 0,
+        "witness": [],
+        "direction": "closesell",
+        "lastTrade": [
+          1789919908713,
+          2060095,
+          809375,
+          84,
+          "sell"
+        ],
+        "bookTime": 1789920017391
+      },
+      {
+        "id": 37,
+        "posted": 1789920019700,
+        "buy": true,
+        "limit": 80942,
+        "qty": 1,
+        "support": 0,
+        "witness": [],
+        "direction": "closesell",
+        "lastTrade": [
+          1789919908713,
+          2060095,
+          809375,
+          84,
+          "sell"
+        ],
+        "bookTime": 1789920019671
+      },
+      {
+        "id": 38,
+        "posted": 1789920022000,
+        "buy": true,
+        "limit": 80942,
+        "qty": 1,
+        "support": 0,
+        "witness": [],
+        "direction": "closesell",
+        "lastTrade": [
+          1789919908713,
+          2060095,
+          809375,
+          84,
+          "sell"
+        ],
+        "bookTime": 1789920021841
+      },
+      {
+        "id": 39,
+        "posted": 1789920024300,
+        "buy": true,
+        "limit": 80942,
+        "qty": 1,
+        "support": 0,
+        "witness": [],
+        "direction": "closesell",
+        "lastTrade": [
+          1789919908713,
+          2060095,
+          809375,
+          84,
+          "sell"
+        ],
+        "bookTime": 1789920024291
+      },
+      {
+        "id": 40,
+        "posted": 1789920026600,
+        "buy": true,
+        "limit": 80942,
+        "qty": 1,
+        "support": 0,
+        "witness": [],
+        "direction": "closesell",
+        "lastTrade": [
+          1789919908713,
+          2060095,
+          809375,
+          84,
+          "sell"
+        ],
+        "bookTime": 1789920026581
+      },
+      {
+        "id": 41,
+        "posted": 1789920031300,
+        "buy": true,
+        "limit": 80942,
+        "qty": 1,
+        "support": 0,
+        "witness": [],
+        "direction": "buy",
+        "lastTrade": [
+          1789919908713,
+          2060095,
+          809375,
+          84,
+          "sell"
+        ],
+        "bookTime": 1789920031281
+      }
+    ],
+    "executed": [
+      {
+        "id": 28,
+        "time": 1788278478100,
+        "side": "sell",
+        "price": 78056.5,
+        "qty": 1,
+        "fee": 3.8433698666991215e-07,
+        "kind": "taker",
+        "witness": [
+          1788278478031,
+          780565,
+          67,
+          0
+        ]
+      },
+      {
+        "id": 40,
+        "time": 1789920026600,
+        "side": "closesell",
+        "price": 80941.8,
+        "qty": 1,
+        "fee": 3.706366796883686e-07,
+        "gross": -4.566768993847837e-05,
+        "kind": "taker",
+        "witness": [
+          1789920026581,
+          809418,
+          10,
+          0
+        ]
+      },
+      {
+        "id": 41,
+        "time": 1789920031300,
+        "side": "buy",
+        "price": 80938.7,
+        "qty": 1,
+        "fee": 3.70650875292042e-07,
+        "kind": "taker",
+        "witness": [
+          1789920031281,
+          809387,
+          212,
+          0
+        ]
+      }
+    ]
+  },
+  "signals": {
+    "1788278400000": [
+      "down",
+      0.8506650400106253,
+      -1.0752347036555392
+    ],
+    "1789920000000": [
+      "up",
+      -5.251569811623075,
+      6.112281979352838
+    ]
+  },
+  "market": {
+    "documentation": "https://www.okx.com/en-us/historical-data",
+    "crypto_margined_specs": "https://www.okx.com/en-us/help/expiry-futures",
+    "archives": {
+      "07": "cf78ad21be83d45d7fe218f80a64fa33a2d52a264fd9f02d6335cb8ff3bf8e4d",
+      "08": "d92aa7a56ef4d2f678214647adfde8079aac1e53b737ac2ef6194f95471995f9",
+      "09": "242ab4f25562943b003f107751cb82bcf44b877912591e7fba9b374796952745",
+      "trades": "bcff25ee007aa36b8abf30cf66ba892c943fbc2ae7e627e43a0aac20f47060d2",
+      "01": "697ec3db6db81fa5933d1b05a8bed40f8213ddffefc62a1fbc3a0b5d4e2681f2",
+      "20": "f4a620be140e2195812f0a76fd83abce48a61a85599e618b14a207fca512bccd"
+    },
+    "minute_reconstructions_ticks": {
+      "1788259680000": [
+        783945,
+        783945,
+        783945,
+        783945,
+        0
+      ],
+      "1788260280000": [
+        782237,
+        782237,
+        782237,
+        782237,
+        10
+      ]
+    },
+    "matching": "At 200 ms modeled delay, a marketable limit uses causally available displayed liquidity. A resting limit requires subsequent opposite signed trade volume strictly through its price before cancel. Actual counterfactual queue and network delays are unknown."
+  },
+  "proof": {
+    "input_sha256": "d8fd887d705715053130a836422c4685e00c74b84eb2dd9c83b7f7fa650e9a6f",
+    "source_sha256": "68ed8e437abafe097d7a51134548995c480aa9e96caad23d73f0a8d4d0e28283",
+    "worker_sha256": "4f4b7d17594e3c08ba69126e83a498e66a0210ea9bfb0734f378702c46d2b203",
+    "engine_sha256": "10759660cb8d8979176908703326e8e2a83d9f25edc31e11e0b22330f7d3b483",
+    "stage_sha256": "3897e1830400d5523da11a36ba48c3fc44661819903be4407d523c4b3fdbade2",
+    "source_document_sha256": "c5a0f2fa0501428af1e0369d6178b1e0512a8c34c5d555955e0da4e0a4e93148",
+    "verifier_sha256": "a684811d6ef551120ea831c5811eacacd7c6c889800ffe10a89d1d04e78dfd14",
+    "identical_native_receipts_sha256": "cf923e7c834edf56847c50411798cb08cfc6bbf4ed6a0a456616d5d11c39003a",
+    "sandbox": {
+      "privateRead": "ERR_ACCESS_DENIED",
+      "network": "EACCES",
+      "node": "v24.18.1"
+    }
+  }
+}

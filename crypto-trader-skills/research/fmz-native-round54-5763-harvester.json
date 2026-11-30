@@ -1,0 +1,254 @@
+{
+  "schema": "Native FMZ source and recorded alternate BTC spot market",
+  "coverage": [
+    [
+      5763,
+      "Tested · recorded alternate Binance BTC spot",
+      "Original BTC-specific websocket caller, unchanged parameter vectors. No operator commands, recorded websocket-origin snapshots and two fixed host random seeds."
+    ]
+  ],
+  "results": [
+    {
+      "id": 5763,
+      "name": "High-frequency harvester No. 1",
+      "source": "https://www.fmz.com/strategy/6237",
+      "market": "Binance spot BTC/USDT",
+      "period": "2019-09-01 01:00–22:00 UTC",
+      "group": "Exact FMZ source / initial BTC 1.04 plus 10,000 USDT; RNG seed 439041101",
+      "interval": "Recorded depth and signed prints; original cadence; 200ms modeled exchange round trip",
+      "exit": "FIFO inventory reductions counted per sell order with executed units. Remaining BTC marked at observed bid.",
+      "currency": "USDT",
+      "quote_currency": "USDT",
+      "currency_decimal_places": 8,
+      "gross": -667.9187327,
+      "fees": 8371.4630217259,
+      "after_fees": -9039.3817544259,
+      "net": -9039.3817544259,
+      "funding": 0.0,
+      "execution": 0.0,
+      "gross_dd": 680.1576627,
+      "gross_dd_pct": 0.0339870400219204,
+      "fee_dd": 9039.3817544259,
+      "fee_dd_pct": 0.45196849112288673,
+      "net_dd": 9039.3817544259,
+      "net_dd_pct": 0.45196849112288673,
+      "gross_wins": 1091,
+      "fee_wins": 1,
+      "net_wins": 1,
+      "trades": 2367,
+      "unsettled": 1,
+      "remaining_unrealized": -3.7129306,
+      "starting_equity": 20000.0264,
+      "mark_to_market_net": -9053.1366098065,
+      "marked_dd": 9057.1138897859,
+      "marked_dd_pct": 0.4528162451380186,
+      "filled_all_fees": 8381.5049465065,
+      "unallocated_open_fees": 10.0419247806
+    },
+    {
+      "id": 5763,
+      "name": "High-frequency harvester No. 1",
+      "source": "https://www.fmz.com/strategy/6237",
+      "market": "Binance spot BTC/USDT",
+      "period": "2019-09-01 01:00–22:00 UTC",
+      "group": "Exact FMZ source / initial BTC 1.04 plus 10,000 USDT; RNG seed 795778320",
+      "interval": "Recorded depth and signed prints; original cadence; 200ms modeled exchange round trip",
+      "exit": "FIFO inventory reductions counted per sell order with executed units. Remaining BTC marked at observed bid.",
+      "currency": "USDT",
+      "quote_currency": "USDT",
+      "currency_decimal_places": 8,
+      "gross": -610.5060093,
+      "fees": 8496.6055076033,
+      "after_fees": -9107.1115169033,
+      "net": -9107.1115169033,
+      "funding": 0.0,
+      "execution": 0.0,
+      "gross_dd": 628.0967593,
+      "gross_dd_pct": 0.03137719912382279,
+      "fee_dd": 9107.1115169033,
+      "fee_dd_pct": 0.4553549747765983,
+      "net_dd": 9107.1115169033,
+      "net_dd_pct": 0.4553549747765983,
+      "gross_wins": 1161,
+      "fee_wins": 0,
+      "net_wins": 0,
+      "trades": 2401,
+      "unsettled": 1,
+      "remaining_unrealized": -2.26032,
+      "starting_equity": 20000.0264,
+      "mark_to_market_net": -9119.2380681733,
+      "marked_dd": 9121.2089845833,
+      "marked_dd_pct": 0.45602072070397726,
+      "filled_all_fees": 8506.4717388733,
+      "unallocated_open_fees": 9.86623127
+    }
+  ],
+  "source": {
+    "source_sha256": "64879174193a0988133bcb5dd520312a39e08bbbf4ff30e3012f5b7d2df77eff",
+    "pinned_source_url": "https://github.com/fmzquant/strategies/blob/7853bb2bf262c4567ac238d3552d97f0e50cb801/%E9%AB%98%E9%A2%91%E6%94%B6%E5%89%B2%E6%9C%BA%E4%B8%80%E5%8F%B7.md",
+    "pinned_document_sha256": "5241c87f75e4397d9f958b49118340e53d2bdd92d1e2cd95145dfab8735e71c7",
+    "publisher_url": "https://www.fmz.com/strategy/6237",
+    "publisher_sha256": "a0780d6ba68e5d9d16c69b23e39d4ee67ce5220ba7ab07efc7e8c666a6f547e6",
+    "args": {
+      "DicAmount": "0.6,1.5,1.8,1.9",
+      "DicBuyOffset": "1.5,2.5,4.5,8",
+      "DicSellOffset": "1,1.8,2.5,4",
+      "DicResetDiff": "0.1,0.3,0.3,0.4",
+      "DicStep": "9,12,17,25",
+      "DicSleep": "1,2,3,5",
+      "SleepPeriod": 3000,
+      "ChartPeriod": 600,
+      "IsEnableLog": true
+    },
+    "commands": {
+      "$$$__cmd__$$$开启/关闭订单跟踪": "__button__",
+      "$$$__cmd__$$$统计周期": 3600
+    }
+  },
+  "scope": {
+    "market": "Alternate 2019 Binance BTCUSDT order-book day. Source has no saved date or executable exchange lock.",
+    "source_context": "Original BTC-specific websocket caller, unchanged parameter vectors. No operator commands, recorded websocket-origin snapshots and two fixed host random seeds.",
+    "wallet": "Each independent run starts with 10,000 USDT and 1.04 BTC at initial observed bid.",
+    "fills": "Marketable volume consumes recorded causal depth; simulated maker requires full remaining size supported by strictly through-limit signed aggressor trades. Exact queue rank is unknown. Quote-denominated per-side modeled fee 0.10%.",
+    "measurement": "FIFO sell reductions as closed rows include sales of seeded BTC against opening bid. Portfolio accounting marks residual BTC at observed bid."
+  },
+  "input_downloads": {
+    "book": {
+      "url": "https://datasets.tardis.dev/v1/binance/book_snapshot_25/2019/09/01/BTCUSDT.csv.gz",
+      "sha256": "a090d111f46b1f1de8813b65f19c70945dfd7fa2fdf941c2ab9c8c85811e5277",
+      "raw_bytes": 19767515,
+      "raw_rows": 438117,
+      "scope_rows": 76758
+    },
+    "prints": {
+      "url": "https://datasets.tardis.dev/v1/binance/trades/2019/09/01/BTCUSDT.csv.gz",
+      "sha256": "443b593b5f43a3097c066bdf373b25f4cc3448af1f7fe7fc0f4d81e9ce4dad81",
+      "raw_bytes": 2973778,
+      "raw_rows": 191324,
+      "scope_rows": 161427
+    }
+  },
+  "audit": [
+    {
+      "style": {
+        "name": "initial BTC 1.04 plus 10,000 USDT; RNG seed 439041101",
+        "base": 1.04,
+        "fee": 0.001,
+        "volume": 1,
+        "seed": 439041101
+      },
+      "source_calls": {
+        "IO": 2,
+        "GetOrders": 25590,
+        "GetAccount": 13926,
+        "GetTicker": 1,
+        "GetCommand": 13925,
+        "GetDepth": 13925,
+        "Buy": 20861,
+        "Sell": 12871,
+        "CancelOrder": 23642
+      },
+      "order_count": 28081,
+      "cancellations": 23542,
+      "recorded_depth_slices": 808,
+      "modeled_maker_fills": 4127,
+      "unique_official_raw_ids": 13876,
+      "signed_trade_ids_sha256": "e6483b0332d8969b11dbeccc902a706588f90acfa19fcbb1bd84661ef4862f13",
+      "terminal_cash_USDT": "908.6779401935",
+      "terminal_quantity_BTC": "1.037",
+      "marked_reconciliation_count": 35223,
+      "maximum_liquidity_snapshot_age_ms": 3962.68,
+      "independently_reconstructed_decisions": 13925,
+      "source_random_draws": 189520,
+      "source_position_quantities_BTC": [
+        0.107,
+        0.268,
+        0.322,
+        0.34
+      ],
+      "periodic_chart_updates": 126,
+      "independent_event_checks": {
+        "orders": 25590,
+        "wallet": 13926,
+        "order": 28081,
+        "fill": 4935,
+        "cancel": 23542,
+        "reject": 5651
+      }
+    },
+    {
+      "style": {
+        "name": "initial BTC 1.04 plus 10,000 USDT; RNG seed 795778320",
+        "base": 1.04,
+        "fee": 0.001,
+        "volume": 1,
+        "seed": 795778320
+      },
+      "source_calls": {
+        "IO": 2,
+        "GetOrders": 25592,
+        "GetAccount": 13907,
+        "GetTicker": 1,
+        "GetCommand": 13907,
+        "GetDepth": 13907,
+        "Buy": 20749,
+        "Sell": 13108,
+        "CancelOrder": 23725
+      },
+      "order_count": 28214,
+      "cancellations": 23619,
+      "recorded_depth_slices": 821,
+      "modeled_maker_fills": 4160,
+      "unique_official_raw_ids": 14171,
+      "signed_trade_ids_sha256": "654d968be36046cd6217139dac9d8b14b67a144e4b13a8464d3b63b3a1cce82e",
+      "terminal_cash_USDT": "1016.8173818267",
+      "terminal_quantity_BTC": "1.019",
+      "marked_reconciliation_count": 35287,
+      "maximum_liquidity_snapshot_age_ms": 4190.907,
+      "independently_reconstructed_decisions": 13906,
+      "source_random_draws": 189286,
+      "source_position_quantities_BTC": [
+        0.107,
+        0.268,
+        0.322,
+        0.34
+      ],
+      "periodic_chart_updates": 126,
+      "independent_event_checks": {
+        "orders": 25592,
+        "wallet": 13907,
+        "order": 28214,
+        "fill": 4981,
+        "cancel": 23619,
+        "reject": 5643
+      }
+    }
+  ],
+  "official_trade_witness": {
+    "url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2019-09-01.zip",
+    "sha256": "4fb4f059219aeed3ef142fea3d82bf133e308d3fefcd9c6295f4708d7b1f53ad",
+    "verified_raw_ids": 20883,
+    "verified_fields": [
+      "ID",
+      "time",
+      "price",
+      "size",
+      "aggressor"
+    ]
+  },
+  "proof": {
+    "id": 5763,
+    "input_sha256": "fd0a187f2cd8966e9dd153ab3193895ebc3799ed0896ce1946c9bb69c07a94c0",
+    "worker_sha256": "59c468d829236dd56ab4c16b6ce8cb4b26beae614aa44f7a0b615d7dcdcf4032",
+    "engine_sha256": "10759660cb8d8979176908703326e8e2a83d9f25edc31e11e0b22330f7d3b483",
+    "recorded_sha256": "a27dd0dbaeea95cf7919bb96b26376db16c165d408316e78d0da57e3311cd845",
+    "first_and_repeat_sha256": "f5017eb606a9497104f63b7f9c35ca3c531b429cf688c3c66128de2c49c7fdc4",
+    "stage_sha256": "2ddc026e928d32a7682b108523104c81871e81758e45e7eec2279b8e54e808c1",
+    "verifier_sha256": "9fd83558895f9e34b2f06b6f71e798dffb3bf5a9e6a2e09b54f80792044cb47b",
+    "sandbox": {
+      "privateRead": "ERR_ACCESS_DENIED",
+      "network": "EACCES",
+      "node": "v24.18.1"
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "coverage": [
+    [
+      1354,
+      "Excluded · fixed SHFE rebar display example with no orders",
+      "Pinned BotVS source hardcodes October 2017 SHFE steel rebar rb1710 and contains only market reads and grid display calls. It has no BTC/ETH order path or authored alternate."
+    ]
+  ],
+  "results": [],
+  "source": {
+    "pinned_url": "https://github.com/fmzquant/strategies/blob/7853bb2bf262c4567ac238d3552d97f0e50cb801/%E4%BD%BF%E7%94%A8-BotVS-%E6%9E%84%E5%BB%BA%E4%B8%80%E4%B8%AA%E6%9C%BA%E6%A2%B0%E5%8C%96%E7%AD%96%E7%95%A5.md",
+    "publisher": "https://www.fmz.com/strategy/40357",
+    "document_sha256": "6c3619ff04fcdcee31b9e47cf3e6990136b2655c533929aa17c8b9a20ce2f3f4",
+    "javascript_sha256": "014f9dde00a01b156be3691bc334c728a16697fdee07c02aa26cc249f101bad5",
+    "contract_expression": "SetContractType(Controller.symbol) in the uncalled init()",
+    "configured_contract": "rb1710",
+    "host_calls": [
+      "$.PlotHLine",
+      "$.PlotRecords",
+      "exchange.GetRecords",
+      "exchange.GetTicker",
+      "exchange.IO",
+      "exchange.SetContractType"
+    ]
+  },
+  "official_contract": {
+    "source": "https://www.shfe.com.cn/upload/20181108/1541637087633.pdf#page=41",
+    "pdf_sha256": "a1ca33df1e74ab82a9df0d2085e108393e0bdf5333ccc8f354af38e9f06e64c6",
+    "pdf_page": 41,
+    "printed_page": 39,
+    "section": "2017 steel rebar futures contract trading statistics",
+    "contract": "rb1710",
+    "closing_trade_date": "20171016"
+  },
+  "fixture_probe": {
+    "scenario": "Local isolated JavaScript VM with a connected host and one populated bar. This checks control flow, and provides no historical market replay or result.",
+    "calls": [
+      [
+        "IO",
+        "status"
+      ],
+      [
+        "GetRecords"
+      ],
+      [
+        "GetTicker"
+      ]
+    ],
+    "error": "TypeError",
+    "message": "Cannot read properties of null (reading 'Time')"
+  },
+  "proof": {
+    "baseline_sha256": "8bd4865386e6f824b91266d09a17351877e3a2438ef987f83f068dc2d837860b",
+    "verifier_sha256": "7e7a05e13698cd770a426e16046966596d1058ac61cc5242ef4071657ddda268"
+  }
+}

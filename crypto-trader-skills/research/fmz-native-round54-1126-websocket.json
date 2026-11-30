@@ -1,0 +1,143 @@
+{
+  "coverage": [
+    [
+      1126,
+      "Tested · original OKEx WebSocket hedge on dated BTC futures",
+      "Original source and published numeric defaults run on BTC quarterly and weekly IDs exposed by the publisher form. Both marketable legs were verified against official dated L2, and the original latest-message read path was checked in two explicit transport modes. Ten paired opens, zero qualified exit signals."
+    ]
+  ],
+  "results": [
+    {
+      "id": 1126,
+      "market": "OKX BTC-USD-260925 / BTC-USD-260904 inverse pair",
+      "quote_currency": "BTC",
+      "period": "2026-09-03 00:00:01–01:00:01 UTC",
+      "interval": "Derived streaming BBO and recorded L2; original 10 ms polling",
+      "group": "Original JavaScript / OKEx WebSocket calendar hedge",
+      "exit": "Ten hedges remain open at cutoff",
+      "gross": 0,
+      "fees": 0,
+      "after_fees": 0,
+      "net": 0,
+      "execution": 0,
+      "funding": 0,
+      "gross_dd": 0,
+      "fee_dd": 0,
+      "net_dd": 0,
+      "net_dd_pct": 0,
+      "gross_wins": 0,
+      "fee_wins": 0,
+      "net_wins": 0,
+      "trades": 0,
+      "unsettled": 10
+    }
+  ],
+  "source": {
+    "publisher": "https://www.fmz.com/strategy/144378",
+    "archived_commit": "7853bb2bf262c4567ac238d3552d97f0e50cb801",
+    "document_sha256": "16d9c40ed80b1e6120b960956fc02f18e215fa6a0f82ff174bbf34361f2aa724",
+    "publisher_html_sha256": "f7ec649fbace18bd86ac95c2a06f9614f1f13b19edf09644434d1424e5f4c277",
+    "script_sha256": "564dbebc0ef6912d593905e071bfbf62bf2eb80228c049f4ace78f4864da7417",
+    "published_instrument_ids": {
+      "_Instrument_id_A": "LTC-USD-190628",
+      "_Instrument_id_B": "LTC-USD-190426"
+    },
+    "replay_parameters": {
+      "_Begin": 1,
+      "_Add": 1,
+      "_Profit": 1,
+      "_Count": 10,
+      "_ContractNum": 1,
+      "_Instrument_id_A": "BTC-USD-260925",
+      "_Instrument_id_B": "BTC-USD-260904"
+    },
+    "fmz_dial_semantics": "https://www.fmz.com/bbs-topic/4362",
+    "contract_discontinuation": "https://www.okx.com/zh-hans-sg/help/okx-to-discontinue-weekly-expiry-dates-for-coin-margined-expiry-futures",
+    "expiry_and_face_spec": "https://www.okx.com/en-us/help/expiry-futures",
+    "orderbook_input": "https://static.okx.com/cdn/okx/match/orderbook/pro/L2/400lv/daily/20260903/BTC-USD-futureschain-L2orderbook-400lv-2026-09-03.tar.gz",
+    "trades_input": "https://static.okx.com/cdn/okex/traderecords/trades/monthly/202609/BTC-USD-futureschain-trades-2026-09.zip?v=1001"
+  },
+  "proof": {
+    "period_start_ms": 1788393601000,
+    "period_end_ms": 1788397201000,
+    "input_sha256": "be0f30d1f848648eddc18b60d9d6d19b3d177c0d49ac5e6370cfb6a6914b1164",
+    "official_archive_sha256": {
+      "orderbook": "006847cbfb2ea44bbcee190df6956d751ee0971f2921df5bb03788de8316e833",
+      "trades": "bcff25ee007aa36b8abf30cf66ba892c943fbc2ae7e627e43a0aac20f47060d2"
+    },
+    "baseline_receipt_sha256": "1a0efd3d2fcaf1f6d5f06e83caf59c417be0ddac1e35ac9af4cdf04267353ae0",
+    "independent_repeat_sha256": "1a0efd3d2fcaf1f6d5f06e83caf59c417be0ddac1e35ac9af4cdf04267353ae0",
+    "asymmetric_delay_receipt_sha256": "369ded8dcb71c9d7713e302eb2784028602dc1e5737f91057c2e5ec5db7cbc82",
+    "worker_sha256": "c3ad220de3ab1c848ad950495adb76a20d18225e80e5a3369e33ed9ced6f61e1",
+    "node_sha256": "ac51903c4c111815d52280b1fdcc8da067cbb37e2fe1a765097b85c3292c8582",
+    "launcher_sha256": "ac4c2ddfde33c1006aed4dcf0329303a11dcb51dd095fdbf04b9d8f1155aa2f9",
+    "derived_data": {
+      "BTC-USD-260904": {
+        "snapshots": 5,
+        "raw_events": 12043,
+        "depth_states": 10029
+      },
+      "BTC-USD-260925": {
+        "snapshots": 5,
+        "raw_events": 46587,
+        "depth_states": 37151
+      }
+    },
+    "scenarios": [
+      {
+        "scenario": "baseline",
+        "transport_ms": [
+          0,
+          2
+        ],
+        "first_order_ms": 1788393601990,
+        "signed_quote_entry_spread_usd": 133.5,
+        "minimum_exit_spread_usd": 133.7,
+        "orders": 20,
+        "marked_gross_btc": -4.201906096233401e-06,
+        "fees_btc": 1.292176141118901e-05,
+        "marked_net_btc": -1.7123667507422412e-05,
+        "marked_drawdown_btc": 2.1293408161289202e-05,
+        "market_messages_read": 22407,
+        "market_messages_discarded": 1807,
+        "source_decisions_verified": 22402,
+        "recorded_equity_marks_verified": 7201
+      },
+      {
+        "scenario": "asymmetric transport control",
+        "transport_ms": [
+          20,
+          0
+        ],
+        "first_order_ms": 1788393601020,
+        "signed_quote_entry_spread_usd": 142.3,
+        "minimum_exit_spread_usd": 132.1,
+        "orders": 20,
+        "marked_gross_btc": -1.585680150917645e-06,
+        "fees_btc": 1.2921072102686454e-05,
+        "marked_net_btc": -1.4506752253604099e-05,
+        "marked_drawdown_btc": 1.867649290747089e-05,
+        "market_messages_read": 22934,
+        "market_messages_discarded": 1280,
+        "source_decisions_verified": 22933,
+        "recorded_equity_marks_verified": 7201
+      }
+    ]
+  },
+  "terminal": {
+    "quarter_shorts": 10,
+    "weekly_longs": 10,
+    "closed_pairs": 0,
+    "closed_win_rate": null,
+    "initial_collateral_btc": 0.2,
+    "marked_net_btc": -1.7123667507422412e-05,
+    "marked_drawdown_btc": 2.1293408161289202e-05
+  },
+  "method": [
+    "The FMZ form originally supplied LTC tenor IDs and permits configured instrument IDs. The replay selects BTC IDs for the same quarter and weekly roles and the first complete hour from the available last complete weekly trading day.",
+    "The unchanged strategy receives asynchronous v3-shaped updates formed from exact official BBO depth plus its last signed trade at each source timestamp. This models the documented latest-only non-blocking Dial read. The archived transport lacks original 2019 socket packets and the two explicitly chosen delay modes are user-independent research controls.",
+    "No venue requests from the isolated worker. Use the recorded book at the source submission time. Both legs consume shared levels without reuse per side. All intent fills are reconstructed against historical public depth with zero order-route latency; actual historical orders and exchange acknowledgements are not known.",
+    "Use $100 face and 0.05% taker fees. Independent inverse accounting verifies starting 0.1 BTC per leg was sufficient without leverage and marks from book midpoint every half-second; no settlement or forced liquidation occurs within this study.",
+    "Closed-lot P&L/fees/drawdown are zero with an undefined win rate. Marked inventory results and paid fees are recorded separately. This is a selected historical scope with separately supported cash and quote assumptions."
+  ]
+}

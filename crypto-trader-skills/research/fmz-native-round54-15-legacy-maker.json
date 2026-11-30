@@ -1,0 +1,151 @@
+{
+  "schema": "Native FMZ source and recorded alternate BTC spot market",
+  "coverage": [
+    [
+      15,
+      "Tested · recorded alternate Binance BTC spot",
+      "2014 publication describes an earlier zero-fee CNY-era strategy and cautions that its original settings no longer apply. This alternative BTCUSDT replay measures the original code on a separate historical market only."
+    ]
+  ],
+  "results": [
+    {
+      "id": 15,
+      "name": "Simple Bitcoin high-frequency trading bot (2014)",
+      "source": "https://www.fmz.com/strategy/1088",
+      "market": "Binance spot BTC/USDT",
+      "period": "2019-09-01 01:00–22:00 UTC",
+      "group": "Exact FMZ source / seeded market-making wallet",
+      "interval": "Recorded depth and signed prints; original cadence; 200ms modeled exchange round trip",
+      "exit": "FIFO inventory reductions counted per sell order with executed units. Remaining BTC marked at observed bid.",
+      "currency": "USDT",
+      "quote_currency": "USDT",
+      "currency_decimal_places": 8,
+      "gross": -707.5766322,
+      "fees": 3503.1787722678,
+      "after_fees": -4210.7554044678,
+      "net": -4210.7554044678,
+      "funding": 0.0,
+      "execution": 0.0,
+      "gross_dd": 724.6003349,
+      "gross_dd_pct": 0.03619915677796411,
+      "fee_dd": 4210.7554044678,
+      "fee_dd_pct": 0.21053749231390015,
+      "net_dd": 4210.7554044678,
+      "net_dd_pct": 0.21053749231390015,
+      "gross_wins": 67,
+      "fee_wins": 0,
+      "net_wins": 0,
+      "trades": 148,
+      "unsettled": 1,
+      "remaining_unrealized": -27.7504695,
+      "starting_equity": 20000.0264,
+      "mark_to_market_net": -4253.2338451678,
+      "marked_dd": 4262.6188256678,
+      "marked_dd_pct": 0.2131123749332858,
+      "filled_all_fees": 3517.9067434678,
+      "unallocated_open_fees": 14.7279712
+    }
+  ],
+  "source": {
+    "source_sha256": "8432ffd2d4e9a40dacb4440431c1778719e9c3fa8825cae22c94ac10c98b51c9",
+    "pinned_source_url": "https://github.com/fmzquant/strategies/blob/7853bb2bf262c4567ac238d3552d97f0e50cb801/2014%E5%B9%B4%E7%9A%84%E7%AE%80%E6%98%93%E6%AF%94%E7%89%B9%E5%B8%81%E9%AB%98%E9%A2%91%E7%AD%96%E7%95%A5%E6%9C%BA%E5%99%A8%E4%BA%BA.md",
+    "pinned_document_sha256": "3f987adc9756f56d87c30f6087073ce3a9305fdf0612d5eb25d95e7bbaea09bc",
+    "publisher_url": "https://www.fmz.com/strategy/1088",
+    "publisher_sha256": "4617b895a322caa4a3acda5368a5bfc19471051886a267a40e6165fb0b574f3f",
+    "args": {
+      "sleeptime": 3500,
+      "floatamountbuy": 8,
+      "floatamountsell": 8,
+      "diffprice": 1.5
+    },
+    "commands": {}
+  },
+  "scope": {
+    "market": "Alternate 2019 Binance BTCUSDT order-book day. Source has no saved date or executable exchange lock.",
+    "source_context": "2014 publication describes an earlier zero-fee CNY-era strategy and cautions that its original settings no longer apply. This alternative BTCUSDT replay measures the original code on a separate historical market only.",
+    "wallet": "Each independent run starts with 10,000 USDT and 1.04 BTC at initial observed bid.",
+    "fills": "Marketable volume consumes recorded causal depth; simulated maker requires full remaining size supported by strictly through-limit signed aggressor trades. Exact queue rank is unknown. Quote-denominated per-side modeled fee 0.10%.",
+    "measurement": "FIFO sell reductions as closed rows include sales of seeded BTC against opening bid. Portfolio accounting marks residual BTC at observed bid."
+  },
+  "input_downloads": {
+    "book": {
+      "url": "https://datasets.tardis.dev/v1/binance/book_snapshot_25/2019/09/01/BTCUSDT.csv.gz",
+      "sha256": "a090d111f46b1f1de8813b65f19c70945dfd7fa2fdf941c2ab9c8c85811e5277",
+      "raw_bytes": 19767515,
+      "raw_rows": 438117,
+      "scope_rows": 76758
+    },
+    "prints": {
+      "url": "https://datasets.tardis.dev/v1/binance/trades/2019/09/01/BTCUSDT.csv.gz",
+      "sha256": "443b593b5f43a3097c066bdf373b25f4cc3448af1f7fe7fc0f4d81e9ce4dad81",
+      "raw_bytes": 2973778,
+      "raw_rows": 191324,
+      "scope_rows": 161427
+    }
+  },
+  "audit": [
+    {
+      "style": {
+        "name": "initial BTC 1.04 plus 10,000 USDT; RNG seed 0",
+        "base": 1.04,
+        "fee": 0.001,
+        "volume": 1,
+        "seed": 0
+      },
+      "source_calls": {
+        "GetDepth": 16634,
+        "GetOrders": 16634,
+        "GetAccount": 16634,
+        "Sell": 13716,
+        "Buy": 4899,
+        "CancelOrder": 18396
+      },
+      "order_count": 18615,
+      "cancellations": 18389,
+      "recorded_depth_slices": 680,
+      "modeled_maker_fills": 154,
+      "unique_official_raw_ids": 1481,
+      "signed_trade_ids_sha256": "ab9f5850e2de69baff08ceeb3ae06d0306b47d2888807878e9ee34ea70eb9448",
+      "terminal_cash_USDT": "1046.5718243322",
+      "terminal_quantity_BTC": "1.51861",
+      "marked_reconciliation_count": 30673,
+      "maximum_liquidity_snapshot_age_ms": 5271.574,
+      "independently_reconstructed_decisions": 16634,
+      "source_random_draws": 0,
+      "independent_event_checks": {
+        "orders": 16634,
+        "wallet": 16634,
+        "order": 18615,
+        "cancel": 18389,
+        "fill": 834
+      }
+    }
+  ],
+  "official_trade_witness": {
+    "url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2019-09-01.zip",
+    "sha256": "4fb4f059219aeed3ef142fea3d82bf133e308d3fefcd9c6295f4708d7b1f53ad",
+    "verified_raw_ids": 1481,
+    "verified_fields": [
+      "ID",
+      "time",
+      "price",
+      "size",
+      "aggressor"
+    ]
+  },
+  "proof": {
+    "id": 15,
+    "input_sha256": "fd0a187f2cd8966e9dd153ab3193895ebc3799ed0896ce1946c9bb69c07a94c0",
+    "worker_sha256": "59c468d829236dd56ab4c16b6ce8cb4b26beae614aa44f7a0b615d7dcdcf4032",
+    "engine_sha256": "10759660cb8d8979176908703326e8e2a83d9f25edc31e11e0b22330f7d3b483",
+    "recorded_sha256": "a27dd0dbaeea95cf7919bb96b26376db16c165d408316e78d0da57e3311cd845",
+    "first_and_repeat_sha256": "979ef01a0d2d94fa306e5bdbf5446bb4dc382c030b80dd311698da93c1bf9b98",
+    "stage_sha256": "2ddc026e928d32a7682b108523104c81871e81758e45e7eec2279b8e54e808c1",
+    "verifier_sha256": "9fd83558895f9e34b2f06b6f71e798dffb3bf5a9e6a2e09b54f80792044cb47b",
+    "sandbox": {
+      "privateRead": "ERR_ACCESS_DENIED",
+      "network": "EACCES",
+      "node": "v24.18.1"
+    }
+  }
+}
