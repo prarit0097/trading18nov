@@ -1,0 +1,84 @@
+{
+  "schema": "Exact archived FMZ source startup failures",
+  "coverage": [
+    [
+      4924,
+      "Excluded · archived source declines offline runs and has startup errors",
+      "Exact archived source exits immediately in FMZ virtual mode. An offline live-shaped probe fails on fresh Funding because it subscripts account=0. Stored Funding avoids that error but order preparation fails because main never initializes tradeInfo. No historical result is supported by the unchanged archived source."
+    ]
+  ],
+  "results": [],
+  "source": {
+    "archive_url": "https://github.com/fmzquant/strategies/blob/7853bb2bf262c4567ac238d3552d97f0e50cb801/%E7%8E%B0%E8%B4%A7%E5%B9%B3%E8%A1%A1%E7%AD%96%E7%95%A5-001v.md",
+    "document_sha256": "bc31333d2ccf8f143928d02a88e9ecf23cca2b6afc8ade4216da505ff6577666",
+    "executable_sha256": "800af4f92513e195ac1d3d2cfd8e4d3b1359ed762571909e84b174372dc4ee9d",
+    "official_page": "https://www.fmz.com/strategy/322357",
+    "publisher_page_sha256": "beb10e600e5ace4cea06fc3b5b4e1c1e60f41d4491cc522e8ba25cc0f059cbef",
+    "public_default_symbols": [
+      "BTC",
+      "ETH",
+      "BCH",
+      "LTC"
+    ]
+  },
+  "audit": {
+    "source_evidence": {
+      "top_level_integer_account_line": 7,
+      "incorrect_balance_subscript_line": 46,
+      "main_line": 207,
+      "main_calls": [
+        "Process",
+        "RunTime",
+        "SetErrorFilter",
+        "Sleep",
+        "UpdateAccount",
+        "UpdateStatus",
+        "UpdateTick"
+      ]
+    },
+    "unchanged_program_probes": [
+      {
+        "case": "Original FMZ virtual mode",
+        "error": "SystemExit",
+        "message": "",
+        "logs": [
+          [
+            "不能进行回测"
+          ]
+        ],
+        "adapter_reads": []
+      },
+      {
+        "case": "Fresh live-shaped offline fixture",
+        "error": "TypeError",
+        "message": "'int' object is not subscriptable",
+        "logs": [],
+        "adapter_reads": [
+          "exchange.GetName",
+          "exchange.GetAccount"
+        ]
+      },
+      {
+        "case": "Live-shaped offline fixture with stored Funding",
+        "error": "KeyError",
+        "message": "'BTC'",
+        "logs": [
+          [
+            "BTC",
+            "Funding:",
+            5000,
+            "value:",
+            0.0
+          ]
+        ],
+        "adapter_reads": [
+          "exchange.GetName",
+          "exchange.GetAccount",
+          "fixture bookTicker"
+        ]
+      }
+    ],
+    "scope": "Adapter fixtures contain values solely to reach startup paths. No exchange orders, credentials, external adapter requests or portfolio performance measurements."
+  },
+  "verifier_sha256": "5b327d42b3148e301198bcca21c09acce6589ca1229377808481f0ffd628fc2f"
+}

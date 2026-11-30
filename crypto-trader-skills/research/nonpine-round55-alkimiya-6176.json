@@ -1,0 +1,357 @@
+{
+  "coverage": [
+    [
+      6176,
+      "Tested | Alkimiya settled BTC fee-index fills",
+      "Two actual Aug 2024 Ethereum-mainnet BTC fee index fills and exact-size WBTC redemptions. Protocol fees are observed and gas is marked to WBTC with prior-block Chainlink data. Scope is one pool and one wallet. Drawdown is on closed P&L and makes no strategy-wide profitability claim."
+    ]
+  ],
+  "results": [
+    {
+      "id": 6176,
+      "period": "2024-08-03 through 2024-08-04",
+      "group": "Alkimiya | BTC Tx Fee Index actual fills",
+      "exit": "Same ERC-1155 share lot redeemed after epoch end",
+      "market": "BTC transaction fees (WBTC settlement)",
+      "currency": "WBTC",
+      "interval": "Ethereum event sequence",
+      "archive_interval": "ETH mainnet public receipts and historical calls",
+      "order_family": "Matched collateralized mint and redemption",
+      "trades": 2,
+      "unsettled": 0,
+      "gross": -0.00016031,
+      "after_fees": -0.00017829,
+      "net": -0.0002113073162862076,
+      "fees": 1.798e-05,
+      "execution": 3.3017316286207605e-05,
+      "gross_wins": 0,
+      "fee_wins": 0,
+      "net_wins": 0,
+      "gross_dd": 0.00016031,
+      "fee_dd": 0.00017829,
+      "net_dd": 0.0002113073162862076,
+      "net_dd_pct": 0.10613192487853691
+    }
+  ],
+  "settings": {
+    "chain_id": 1,
+    "silica_pools": "0xf3F84cE038442aE4c4dCB6A8Ca8baCd7F28c9bDe",
+    "index_name": "BTC Tx Fee Index",
+    "pool_id": "0xf17a0a7a3c90d3f202385caa42b7e90900733984f20a6806b79ad389edd65c4a",
+    "payout_token": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+    "payout_decimals": 8,
+    "matching": "Use one wallet with no starting inventory or intervening same-ID transfers, one fill, one full burn after settlement, and exactly matched WBTC fees/flows. Two opposing positions overlap within one epoch.",
+    "selection": "Illustrative first exact single-fill/full-burn matched pair found during review of two Aug 2024 daily/48h pools. Completeness covers the selected two lots only. No forecast or out-of-sample rule is asserted.",
+    "receipt_rpcs": [
+      "https://docs-demo.quiknode.pro/",
+      "https://mainnet.gateway.tenderly.co"
+    ],
+    "inventory_scan_ranges": [
+      [
+        20438000,
+        20447600
+      ],
+      [
+        20447601,
+        20455000
+      ]
+    ],
+    "no_transfer_batch_in_scan": true,
+    "drawdown": "Closed equity changes at complete redemptions. Both net changes are negative. Percentage divides net drawdown by minimum matched-lot capital including protocol fee and marked gas, not wallet balance. No marked position series is available.",
+    "capital_per_lot_sum_wbtc_before_fees": "0.00193999",
+    "capital_per_lot_sum_wbtc_including_observed_and_marked_fees": "0.001990987316286207606003930995",
+    "gas_mark": "Exact receipt gas in wei ? previous block Chainlink ETH/USD ? (BTC/USD ? WBTC/BTC). Use reported round as of that block. ETH/BTC/USD feeds only translate gas, not the BTC-fee-market payoff. WBTC/BTC mark was 8.8?12.45h old; ETH/USD and BTC/USD were under 48 minutes old. Does not imply an executable contemporaneous conversion, and excludes unallocated wallet setup/approvals."
+  },
+  "sources": {
+    "official_trading_mechanics": "https://handbook.alkimiya.io/docs/trading-strategies",
+    "official_index_description": "https://docs.alkimiya.io/docs/feerate-dynamics",
+    "verified_pool": "https://sourcify.dev/server/v2/contract/1/0xf3F84cE038442aE4c4dCB6A8Ca8baCd7F28c9bDe?fields=abi,deployment,compilation",
+    "verified_index": "https://sourcify.dev/server/v2/contract/1/0x28e555c3ee9124eead49980e4371975537cfa400?fields=abi,deployment,compilation",
+    "wbtc": "https://etherscan.io/address/0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+    "price_feed_usage": "https://docs.chain.link/data-feeds/price-feeds",
+    "price_feeds": {
+      "ETH/USD": "https://etherscan.io/address/0x5f4ec3df9cbd43714fe2740f5e3616155c5b8419",
+      "BTC/USD": "https://etherscan.io/address/0xf4030086522a5beea4988f8ca5b36dbc97bee88c",
+      "WBTC/BTC": "https://etherscan.io/address/0xfdfd9c85ad200c506cf9e21f1fd8dd01932fbb23"
+    },
+    "receipts": {
+      "0x55c8ed2b35d589d5572c419d170bf1d9e83df9c7f1dbb4822822424c8dd4ad1b": "https://etherscan.io/tx/0x55c8ed2b35d589d5572c419d170bf1d9e83df9c7f1dbb4822822424c8dd4ad1b",
+      "0xb7016f2efd857137c560de7745b7933bbd0658e8846282408d18793b269d2910": "https://etherscan.io/tx/0xb7016f2efd857137c560de7745b7933bbd0658e8846282408d18793b269d2910",
+      "0xae0f24898cd37b28e542b8e422a1cd710ca43ea28a6c3b03eb6f211bab11dfec": "https://etherscan.io/tx/0xae0f24898cd37b28e542b8e422a1cd710ca43ea28a6c3b03eb6f211bab11dfec",
+      "0x39b54e3cc54d40365c7ca33a8dae42fe99a6a512443e14c5c02f1dec9e26f981": "https://etherscan.io/tx/0x39b54e3cc54d40365c7ca33a8dae42fe99a6a512443e14c5c02f1dec9e26f981",
+      "0xdd7d7557e2dfab1298f9946a6b7c117a5424066b7629c5e636e3adf3ac58bd42": "https://etherscan.io/tx/0xdd7d7557e2dfab1298f9946a6b7c117a5424066b7629c5e636e3adf3ac58bd42",
+      "0x76ff78b6842b8008e580af16d7e97c91d94704676e931204ae36c94334c0237a": "https://etherscan.io/tx/0x76ff78b6842b8008e580af16d7e97c91d94704676e931204ae36c94334c0237a"
+    }
+  },
+  "pool_events": {
+    "SilicaPools__PoolStarted": {
+      "data": {
+        "poolHash": "0xf17a0a7a3c90d3f202385caa42b7e90900733984f20a6806b79ad389edd65c4a",
+        "floor": 288,
+        "cap": 2880,
+        "targetStartTime": 1722567600,
+        "targetEndTime": 1722740400,
+        "index": "0x28e555c3ee9124eead49980e4371975537cfa400",
+        "payoutToken": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+        "indexShares": 1000,
+        "indexInitialBalance": 17391
+      },
+      "transaction_hash": "0x55c8ed2b35d589d5572c419d170bf1d9e83df9c7f1dbb4822822424c8dd4ad1b",
+      "block": 20438286,
+      "recorded_at": "2024-08-02T03:50:35+00:00"
+    },
+    "SilicaPools__PoolEnded": {
+      "data": {
+        "poolHash": "0xf17a0a7a3c90d3f202385caa42b7e90900733984f20a6806b79ad389edd65c4a",
+        "endingIndexBalance": 18630,
+        "balanceChangePerShare": 1239
+      },
+      "transaction_hash": "0xb7016f2efd857137c560de7745b7933bbd0658e8846282408d18793b269d2910",
+      "block": 20452364,
+      "recorded_at": "2024-08-04T03:01:47+00:00"
+    }
+  },
+  "ledger": [
+    {
+      "side": "Long",
+      "entry_tx": "0xae0f24898cd37b28e542b8e422a1cd710ca43ea28a6c3b03eb6f211bab11dfec",
+      "redeem_tx": "0x39b54e3cc54d40365c7ca33a8dae42fe99a6a512443e14c5c02f1dec9e26f981",
+      "entry_order_hash": "0xc8bda4b415cbd5082ecb0eaca553f197b2c4d96cfd6f2018e5a4b72f535780cf",
+      "entry_block": 20446293,
+      "redeem_block": 20452378,
+      "entry_at": "2024-08-03T06:42:47+00:00",
+      "redeem_at": "2024-08-04T03:04:35+00:00",
+      "share_id": "109223024163425440031413605689601219497549894333860588460466456381011996859466",
+      "raw_shares": 69444,
+      "balance_at_block": {
+        "20446292": 0,
+        "20446293": 69444,
+        "20452377": 69444,
+        "20452378": 0
+      },
+      "absolute_upfront_premium_atoms": 70001,
+      "wallet_collateral_out_atoms": 0,
+      "wallet_entry_wbtc_atoms": -70900,
+      "wallet_redeem_wbtc_atoms": 65296,
+      "protocol_fee_atoms": 899,
+      "gross_atoms": -4705,
+      "after_protocol_fee_atoms": -5604,
+      "exact_gas_wei": 367731134188090,
+      "marked_gas_wbtc": "0.00001769540656984521520824830104",
+      "after_marked_gas_wbtc": "-0.00007373540656984521520824830104",
+      "capital_excluding_fee_and_gas_wbtc": "0.00070001"
+    },
+    {
+      "side": "Short",
+      "entry_tx": "0xdd7d7557e2dfab1298f9946a6b7c117a5424066b7629c5e636e3adf3ac58bd42",
+      "redeem_tx": "0x76ff78b6842b8008e580af16d7e97c91d94704676e931204ae36c94334c0237a",
+      "entry_order_hash": "0x4ff575e3f87b24a9b576a1a8030dd54c7bd3c00b01aeae39b73a5bc21502644a",
+      "entry_block": 20446297,
+      "redeem_block": 20453450,
+      "entry_at": "2024-08-03T06:43:35+00:00",
+      "redeem_at": "2024-08-04T06:39:23+00:00",
+      "share_id": "109223024163425440031413605689601219497549894333860588460466456381011996897367",
+      "raw_shares": 69444,
+      "balance_at_block": {
+        "20446296": 0,
+        "20446297": 69444,
+        "20453449": 69444,
+        "20453450": 0
+      },
+      "absolute_upfront_premium_atoms": 56001,
+      "wallet_collateral_out_atoms": 179999,
+      "wallet_entry_wbtc_atoms": -124897,
+      "wallet_redeem_wbtc_atoms": 112672,
+      "protocol_fee_atoms": 899,
+      "gross_atoms": -11326,
+      "after_protocol_fee_atoms": -12225,
+      "exact_gas_wei": 318379259400506,
+      "marked_gas_wbtc": "0.00001532190971636239079568269370",
+      "after_marked_gas_wbtc": "-0.0001375719097163623907956826937",
+      "capital_excluding_fee_and_gas_wbtc": "0.00123998"
+    }
+  ],
+  "oracle_rounds": {
+    "0xae0f24898cd37b28e542b8e422a1cd710ca43ea28a6c3b03eb6f211bab11dfec": {
+      "block": 20446293,
+      "mark_block": 20446292,
+      "mark_block_timestamp": 1722667355,
+      "gas_wei": 284586248686014,
+      "gas_wbtc_mark": "0.00001370958832308380605245517519",
+      "chainlink": {
+        "ETH/USD": {
+          "feed": "0x5f4ec3df9cbd43714fe2740f5e3616155c5b8419",
+          "round_id": 110680464442257330220,
+          "answer": 296832160409,
+          "started_at": 1722664547,
+          "updated_at": 1722664547,
+          "answered_in_round": 110680464442257330220,
+          "decimals": 8,
+          "lag_seconds": 2808
+        },
+        "BTC/USD": {
+          "feed": "0xf4030086522a5beea4988f8ca5b36dbc97bee88c",
+          "round_id": 110680464442257328627,
+          "answer": 6160676532329,
+          "started_at": 1722664535,
+          "updated_at": 1722664535,
+          "answered_in_round": 110680464442257328627,
+          "decimals": 8,
+          "lag_seconds": 2820
+        },
+        "WBTC/BTC": {
+          "feed": "0xfdfd9c85ad200c506cf9e21f1fd8dd01932fbb23",
+          "round_id": 18446744073709552481,
+          "answer": 100016590,
+          "started_at": 1722622583,
+          "updated_at": 1722622583,
+          "answered_in_round": 18446744073709552481,
+          "decimals": 8,
+          "lag_seconds": 44772
+        }
+      }
+    },
+    "0x39b54e3cc54d40365c7ca33a8dae42fe99a6a512443e14c5c02f1dec9e26f981": {
+      "block": 20452378,
+      "mark_block": 20452377,
+      "mark_block_timestamp": 1722740663,
+      "gas_wei": 83144885502076,
+      "gas_wbtc_mark": "0.000003985818246761409155793125845",
+      "chainlink": {
+        "ETH/USD": {
+          "feed": "0x5f4ec3df9cbd43714fe2740f5e3616155c5b8419",
+          "round_id": 110680464442257330273,
+          "answer": 291746130880,
+          "started_at": 1722740135,
+          "updated_at": 1722740135,
+          "answered_in_round": 110680464442257330273,
+          "decimals": 8,
+          "lag_seconds": 528
+        },
+        "BTC/USD": {
+          "feed": "0xf4030086522a5beea4988f8ca5b36dbc97bee88c",
+          "round_id": 110680464442257328667,
+          "answer": 6080971000000,
+          "started_at": 1722740123,
+          "updated_at": 1722740123,
+          "answered_in_round": 110680464442257328667,
+          "decimals": 8,
+          "lag_seconds": 540
+        },
+        "WBTC/BTC": {
+          "feed": "0xfdfd9c85ad200c506cf9e21f1fd8dd01932fbb23",
+          "round_id": 18446744073709552482,
+          "answer": 100080674,
+          "started_at": 1722708995,
+          "updated_at": 1722708995,
+          "answered_in_round": 18446744073709552482,
+          "decimals": 8,
+          "lag_seconds": 31668
+        }
+      }
+    },
+    "0xdd7d7557e2dfab1298f9946a6b7c117a5424066b7629c5e636e3adf3ac58bd42": {
+      "block": 20446297,
+      "mark_block": 20446296,
+      "mark_block_timestamp": 1722667403,
+      "gas_wei": 253152884044808,
+      "gas_wbtc_mark": "0.00001219532510470964413246749805",
+      "chainlink": {
+        "ETH/USD": {
+          "feed": "0x5f4ec3df9cbd43714fe2740f5e3616155c5b8419",
+          "round_id": 110680464442257330220,
+          "answer": 296832160409,
+          "started_at": 1722664547,
+          "updated_at": 1722664547,
+          "answered_in_round": 110680464442257330220,
+          "decimals": 8,
+          "lag_seconds": 2856
+        },
+        "BTC/USD": {
+          "feed": "0xf4030086522a5beea4988f8ca5b36dbc97bee88c",
+          "round_id": 110680464442257328627,
+          "answer": 6160676532329,
+          "started_at": 1722664535,
+          "updated_at": 1722664535,
+          "answered_in_round": 110680464442257328627,
+          "decimals": 8,
+          "lag_seconds": 2868
+        },
+        "WBTC/BTC": {
+          "feed": "0xfdfd9c85ad200c506cf9e21f1fd8dd01932fbb23",
+          "round_id": 18446744073709552481,
+          "answer": 100016590,
+          "started_at": 1722622583,
+          "updated_at": 1722622583,
+          "answered_in_round": 18446744073709552481,
+          "decimals": 8,
+          "lag_seconds": 44820
+        }
+      }
+    },
+    "0x76ff78b6842b8008e580af16d7e97c91d94704676e931204ae36c94334c0237a": {
+      "block": 20453450,
+      "mark_block": 20453449,
+      "mark_block_timestamp": 1722753551,
+      "gas_wei": 65226375355698,
+      "gas_wbtc_mark": "0.000003126584611652746663215195653",
+      "chainlink": {
+        "ETH/USD": {
+          "feed": "0x5f4ec3df9cbd43714fe2740f5e3616155c5b8419",
+          "round_id": 110680464442257330276,
+          "answer": 291498626593,
+          "started_at": 1722750935,
+          "updated_at": 1722750935,
+          "answered_in_round": 110680464442257330276,
+          "decimals": 8,
+          "lag_seconds": 2616
+        },
+        "BTC/USD": {
+          "feed": "0xf4030086522a5beea4988f8ca5b36dbc97bee88c",
+          "round_id": 110680464442257328671,
+          "answer": 6076302000000,
+          "started_at": 1722750923,
+          "updated_at": 1722750923,
+          "answered_in_round": 110680464442257328671,
+          "decimals": 8,
+          "lag_seconds": 2628
+        },
+        "WBTC/BTC": {
+          "feed": "0xfdfd9c85ad200c506cf9e21f1fd8dd01932fbb23",
+          "round_id": 18446744073709552482,
+          "answer": 100080674,
+          "started_at": 1722708995,
+          "updated_at": 1722708995,
+          "answered_in_round": 18446744073709552482,
+          "decimals": 8,
+          "lag_seconds": 44556
+        }
+      }
+    }
+  },
+  "verification": {
+    "receipt_fields_agreed": [
+      "status",
+      "blockHash",
+      "blockNumber",
+      "from",
+      "to",
+      "gasUsed",
+      "effectiveGasPrice",
+      "logs (address, topics, data, logIndex)"
+    ],
+    "receipt_hashes": {
+      "ethlegacy_abi.json": "ac2c229854c07f6479ecd4ec193b18e5e4841ef0d4bce3806c11d19f79e91a22",
+      "btc-index-abi.json": "7d700f82449e208c25d28a493d76a70904e19183fd61f438ea8292252d42377a",
+      "eth-all-20438000-20447600.json": "a575c8e4f785133cbc71cf40e6746d4873c9ad07b77cd8ff0b9fb318add37076",
+      "eth-all-20447601-20455000.json": "e24350d17588c1a1faa6ecdc6afa27e9613b927743a72a8e57e0ea7972929f4c",
+      "oracle-proof.json": "da88b62ea8db28f8c515e2acbfdd3f5dbba5c5c95933cf098b0a641f4aa7aaf3",
+      "receipt-0x55c8ed2b35d589d5572c419d170bf1d9e83df9c7f1dbb4822822424c8dd4ad1b.json": "5752a4b51db3075bb696593ed30aaaf24db64946fbbaac7916142758d3de4558",
+      "receipt-0xb7016f2efd857137c560de7745b7933bbd0658e8846282408d18793b269d2910.json": "21f238edca6a744d4702ed7472dc3841659d4798e4a58d3bac197e7d2b72e641",
+      "receipt-0xae0f24898cd37b28e542b8e422a1cd710ca43ea28a6c3b03eb6f211bab11dfec.json": "617a1ff4794b02567a047cbe2ea41f0631c847e32bacf6a4f65737fd20727e1b",
+      "receipt-0x39b54e3cc54d40365c7ca33a8dae42fe99a6a512443e14c5c02f1dec9e26f981.json": "78200f5f7e2bf68946c2835c3f655b69fd1bbcc959e7e71f29552a45b6b14f20",
+      "receipt-0xdd7d7557e2dfab1298f9946a6b7c117a5424066b7629c5e636e3adf3ac58bd42.json": "ce660eb825d81612d9ec7521a632e921dcaa995cb1cb000bf96a4594c5fb0807",
+      "receipt-0x76ff78b6842b8008e580af16d7e97c91d94704676e931204ae36c94334c0237a.json": "25ce1af13074c6ef12357206bc04d000be0f61ca8c09143e7e6df3ad8e85205a"
+    }
+  }
+}

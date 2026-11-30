@@ -1,0 +1,1286 @@
+{
+  "schema": "Legacy FMZ spot grid replay on recorded Huobi historical market",
+  "coverage": [
+    [
+      5195,
+      "Tested · recorded Huobi BTCUSDT grid",
+      "Archived 2020 JavaScript exercised complete paired grid cycles in buy-first and documented sell-first settings. Typed legacy defaults were corroborated with the annotated publisher edition. Same Huobi instrument, alternate freely archived September 2021 day."
+    ]
+  ],
+  "results": [
+    {
+      "id": 5195,
+      "name": "One-sided grid trading",
+      "source": "https://github.com/fmzquant/strategies/blob/7853bb2bf262c4567ac238d3552d97f0e50cb801/%E7%BD%91%E6%A0%BC%E5%8F%98%E5%BD%A2%E7%AD%96%E7%95%A5%E4%B9%8B%E5%8D%95%E8%BE%B9%E7%BD%91%E6%A0%BC.md",
+      "market": "Huobi spot BTCUSDT",
+      "period": "2021-09-01 00:05–24:00 UTC",
+      "group": "Exact archived FMZ source / pinned default buy-first",
+      "interval": "2s source scan, 200ms request latency, selected recorded book and signed trades",
+      "exit": "Paired original entry + labeled cover fills. Principal seed BTC only affects marked portfolio equity.",
+      "currency": "USDT",
+      "quote_currency": "USDT",
+      "currency_decimal_places": 8,
+      "gross": 24.3624701,
+      "fees": 959.6921924701,
+      "after_fees": -935.3297223701,
+      "net": -935.3297223701,
+      "funding": 0.0,
+      "execution": 0.0,
+      "gross_dd": 0.0,
+      "gross_dd_pct": 0.0,
+      "fee_dd": 935.3297223701,
+      "fee_dd_pct": 0.004893329652876562,
+      "net_dd": 935.3297223701,
+      "net_dd_pct": 0.004893329652876562,
+      "gross_wins": 102,
+      "fee_wins": 0,
+      "net_wins": 0,
+      "trades": 102,
+      "unsettled": 0,
+      "remaining_unrealized": 5333.074,
+      "starting_equity": 191143.82,
+      "mark_to_market_net": 4380.3102776299,
+      "marked_dd": 3490.1961203701,
+      "marked_dd_pct": 0.01817937545619126,
+      "filled_all_fees": 959.6921924701,
+      "unallocated_open_fees": 141.126386
+    },
+    {
+      "id": 5195,
+      "name": "One-sided grid trading",
+      "source": "https://github.com/fmzquant/strategies/blob/7853bb2bf262c4567ac238d3552d97f0e50cb801/%E7%BD%91%E6%A0%BC%E5%8F%98%E5%BD%A2%E7%AD%96%E7%95%A5%E4%B9%8B%E5%8D%95%E8%BE%B9%E7%BD%91%E6%A0%BC.md",
+      "market": "Huobi spot BTCUSDT",
+      "period": "2021-09-01 00:05–24:00 UTC",
+      "group": "Exact archived FMZ source / annotated publisher sell-first",
+      "interval": "2s source scan, 200ms request latency, selected recorded book and signed trades",
+      "exit": "Paired original entry + labeled cover fills. Principal seed BTC only affects marked portfolio equity.",
+      "currency": "USDT",
+      "quote_currency": "USDT",
+      "currency_decimal_places": 8,
+      "gross": 27.0803088,
+      "fees": 912.8144376912,
+      "after_fees": -885.7341288912,
+      "net": -885.7341288912,
+      "funding": 0.0,
+      "execution": 0.0,
+      "gross_dd": 0.0,
+      "gross_dd_pct": 0.0,
+      "fee_dd": 885.7341288912,
+      "fee_dd_pct": 0.0046338622346838105,
+      "net_dd": 885.7341288912,
+      "net_dd_pct": 0.0046338622346838105,
+      "gross_wins": 97,
+      "fee_wins": 0,
+      "net_wins": 0,
+      "trades": 97,
+      "unsettled": 10,
+      "remaining_unrealized": 3537.946,
+      "starting_equity": 191143.82,
+      "mark_to_market_net": 2616.4824211088,
+      "marked_dd": 2627.61702,
+      "marked_dd_pct": 0.013709352685226887,
+      "filled_all_fees": 959.8678876912,
+      "unallocated_open_fees": 94.101694
+    }
+  ],
+  "clock_and_budget": {
+    "opening_wallet": "50,000 USDT and 3 BTC for both. Buy-first requires approximately 47,042.44 USDT before costs at the first historical quote.",
+    "depth": "Latest causal Huobi 25-level snapshot per second. Two invalid sampled rows removed. Quantity represented to eight decimal places by rounding down.",
+    "fills": "Observed immediate depth for marketable volume; broker-modeled maker fills need strictly through-limit signed prints with sufficient volume. Modeled 0.10% fee per side. Historical queue order and market impact unobserved.",
+    "stratification": "Pinned default buy-first and explicitly documented FMZ annotation sell-first. No operator commands were provided. Exact annotation date Aug 27 requires credentials; Sept 1 was the next free date in scope.",
+    "impact": "Marked portfolio accounts for seed BTC and any residual exposure. The paired trade metrics only include fully completed grid cycles."
+  },
+  "source_document": {
+    "pinned": "https://github.com/fmzquant/strategies/blob/7853bb2bf262c4567ac238d3552d97f0e50cb801/%E7%BD%91%E6%A0%BC%E5%8F%98%E5%BD%A2%E7%AD%96%E7%95%A5%E4%B9%8B%E5%8D%95%E8%BE%B9%E7%BD%91%E6%A0%BC.md",
+    "document_sha256": "2db74a4956ca47b23ba8517fbbf6e21d8672fd1cbf61d75a1cf8e44930beac0c",
+    "typed_legacy_settings": {
+      "OpType": 0,
+      "FirstPriceAuto": true,
+      "FirstPrice": 100,
+      "AllNum": 10,
+      "PriceGrid": 1,
+      "PriceDiff": 2,
+      "AmountType": 0,
+      "AmountOnce": 0.1,
+      "BAmountOnce": 0.1,
+      "SAmountOnce": 0.1,
+      "AmountCoefficient": "*1",
+      "AmountDot": 3,
+      "EnableProtectDiff": false,
+      "ProtectDiff": 20,
+      "CancelAllWS": true,
+      "CheckInterval": 2000,
+      "Interval": 1300,
+      "RestoreProfit": false,
+      "LastProfit": 0,
+      "ProfitAsOrg": false,
+      "EnableAccountCheck": true,
+      "EnableStopLoss": false,
+      "StopLoss": 100,
+      "StopLossMode": 0,
+      "EnableStopWin": false,
+      "StopWin": 120,
+      "StopWinMode": 0,
+      "AutoMove": false,
+      "MaxDistance": 20,
+      "MaxIdle": 7200,
+      "EnableDynamic": false,
+      "DynamicMax": 30,
+      "ResetData": true,
+      "Precision": 5,
+      "XPrecision": 5,
+      "MinStock": 0.001
+    },
+    "annotation": "https://www.fmz.com/strategy/311968",
+    "annotation_html_sha256": "b4d8091fde47e26db58a28083287cb12da3886aeeb059531841bb4a8abd8d645",
+    "original_version_url": "https://www.fmz.com/strategy/629",
+    "prior_tutorial": "https://www.fmz.com/bbs-topic/1069"
+  },
+  "data": {
+    "book": {
+      "url": "https://datasets.tardis.dev/v1/huobi/book_snapshot_25/2021/09/01/BTCUSDT.csv.gz",
+      "sha256": "571272da5a4fcc1136410df80f5b1e63e23d77631cc0e7ee3338711e53f66659",
+      "bytes": 58012450,
+      "raw_rows": 830815,
+      "rows": 86352,
+      "invalid_sampled_rows": 2
+    },
+    "signed_prints": {
+      "url": "https://datasets.tardis.dev/v1/huobi/trades/2021/09/01/BTCUSDT.csv.gz",
+      "sha256": "0c2ff0c78a0e4553e5817ad30efd9db3944a83868a40859d1e8d9f6840755968",
+      "bytes": 6077361,
+      "raw_rows": 459847,
+      "rows": 459847,
+      "invalid_sampled_rows": 0,
+      "distinct_witness_ids": 1610,
+      "fields": [
+        "symbol",
+        "side",
+        "raw id",
+        "price",
+        "quantity",
+        "exchange and local times"
+      ]
+    }
+  },
+  "audit": [
+    {
+      "style": {
+        "name": "pinned default buy-first",
+        "direction": 0,
+        "base": 3,
+        "fee": 0.001,
+        "volume": 1
+      },
+      "source_calls": {
+        "SetPrecision": 1,
+        "SetRate": 1,
+        "GetAccount": 12408,
+        "GetTicker": 12407,
+        "GetOrders": 36843,
+        "Buy": 112,
+        "GetCommand": 12304,
+        "GetOrder": 204,
+        "Sell": 102
+      },
+      "order_count": 214,
+      "cancellations": 0,
+      "recorded_depth_slices": 11,
+      "modeled_maker_fills": 195,
+      "unique_official_raw_ids": 1190,
+      "signed_trade_ids_sha256": "408c4e22468ab7ff4c0e2e1c02c8508bd12cb81c56d6ddb9c2cdc8f0684e2a3e",
+      "terminal_cash_USDT": "49064.6702776299",
+      "terminal_quantity_BTC": "3",
+      "marked_reconciliation_count": 28906,
+      "maximum_liquidity_snapshot_age_ms": 993.517,
+      "depth_and_order_status_reads": 12611,
+      "completed_grid_ids": [
+        [
+          1630455240187901,
+          10,
+          20
+        ],
+        [
+          1630455270123376,
+          21,
+          22
+        ],
+        [
+          1630455270267977,
+          9,
+          19
+        ],
+        [
+          1630455270756737,
+          8,
+          18
+        ],
+        [
+          1630455270767855,
+          7,
+          17
+        ],
+        [
+          1630455270780946,
+          6,
+          16
+        ],
+        [
+          1630455270780946,
+          5,
+          15
+        ],
+        [
+          1630455270887579,
+          4,
+          14
+        ],
+        [
+          1630455270912067,
+          3,
+          13
+        ],
+        [
+          1630455271179328,
+          2,
+          12
+        ],
+        [
+          1630455271203263,
+          1,
+          11
+        ],
+        [
+          1630455305800000,
+          27,
+          39
+        ],
+        [
+          1630455306894488,
+          26,
+          38
+        ],
+        [
+          1630455306894488,
+          25,
+          37
+        ],
+        [
+          1630455308168007,
+          24,
+          36
+        ],
+        [
+          1630455314975207,
+          23,
+          35
+        ],
+        [
+          1630455318211436,
+          32,
+          34
+        ],
+        [
+          1630455322769854,
+          31,
+          33
+        ],
+        [
+          1630455365977429,
+          30,
+          56
+        ],
+        [
+          1630455367787015,
+          29,
+          55
+        ],
+        [
+          1630455379741142,
+          28,
+          54
+        ],
+        [
+          1630455379741142,
+          42,
+          53
+        ],
+        [
+          1630455379741142,
+          41,
+          52
+        ],
+        [
+          1630455379744435,
+          40,
+          51
+        ],
+        [
+          1630455379744435,
+          43,
+          50
+        ],
+        [
+          1630455379753950,
+          44,
+          49
+        ],
+        [
+          1630455379753950,
+          45,
+          48
+        ],
+        [
+          1630455379755319,
+          46,
+          47
+        ],
+        [
+          1630455400000000,
+          66,
+          74
+        ],
+        [
+          1630455402818154,
+          65,
+          73
+        ],
+        [
+          1630455405989568,
+          64,
+          72
+        ],
+        [
+          1630455427634975,
+          63,
+          71
+        ],
+        [
+          1630455433387816,
+          62,
+          70
+        ],
+        [
+          1630455438000000,
+          78,
+          81
+        ],
+        [
+          1630455442475434,
+          79,
+          80
+        ],
+        [
+          1630455442475434,
+          61,
+          69
+        ],
+        [
+          1630455442538514,
+          60,
+          68
+        ],
+        [
+          1630455442538514,
+          59,
+          67
+        ],
+        [
+          1630455576617368,
+          84,
+          88
+        ],
+        [
+          1630455576617368,
+          83,
+          87
+        ],
+        [
+          1630455600200000,
+          75,
+          98
+        ],
+        [
+          1630455600378446,
+          76,
+          97
+        ],
+        [
+          1630455600600000,
+          58,
+          99
+        ],
+        [
+          1630455601000000,
+          57,
+          100
+        ],
+        [
+          1630455603045469,
+          77,
+          96
+        ],
+        [
+          1630455603045469,
+          82,
+          95
+        ],
+        [
+          1630455613366167,
+          86,
+          94
+        ],
+        [
+          1630455627756625,
+          85,
+          93
+        ],
+        [
+          1630455633287936,
+          90,
+          92
+        ],
+        [
+          1630455640755576,
+          89,
+          91
+        ],
+        [
+          1630463489791035,
+          106,
+          120
+        ],
+        [
+          1630463491386094,
+          105,
+          119
+        ],
+        [
+          1630463496713235,
+          104,
+          118
+        ],
+        [
+          1630463496742633,
+          103,
+          117
+        ],
+        [
+          1630463502035375,
+          102,
+          116
+        ],
+        [
+          1630463504335903,
+          101,
+          115
+        ],
+        [
+          1630463504335940,
+          107,
+          114
+        ],
+        [
+          1630463504335940,
+          108,
+          113
+        ],
+        [
+          1630463504335975,
+          109,
+          112
+        ],
+        [
+          1630463504335975,
+          110,
+          111
+        ],
+        [
+          1630468769165206,
+          122,
+          140
+        ],
+        [
+          1630468778051088,
+          121,
+          139
+        ],
+        [
+          1630468778058436,
+          124,
+          138
+        ],
+        [
+          1630468783675169,
+          123,
+          137
+        ],
+        [
+          1630468801815289,
+          142,
+          146
+        ],
+        [
+          1630468801984987,
+          144,
+          145
+        ],
+        [
+          1630468801984987,
+          125,
+          136
+        ],
+        [
+          1630468801984987,
+          130,
+          135
+        ],
+        [
+          1630468802754897,
+          129,
+          134
+        ],
+        [
+          1630468802754897,
+          128,
+          133
+        ],
+        [
+          1630468807010790,
+          127,
+          132
+        ],
+        [
+          1630468807951209,
+          126,
+          131
+        ],
+        [
+          1630469199918735,
+          141,
+          164
+        ],
+        [
+          1630469205964706,
+          143,
+          163
+        ],
+        [
+          1630469207223698,
+          152,
+          162
+        ],
+        [
+          1630469207566052,
+          151,
+          158
+        ],
+        [
+          1630469207566052,
+          150,
+          157
+        ],
+        [
+          1630469207566052,
+          149,
+          161
+        ],
+        [
+          1630469212211574,
+          148,
+          156
+        ],
+        [
+          1630469219794863,
+          147,
+          155
+        ],
+        [
+          1630469219794863,
+          154,
+          160
+        ],
+        [
+          1630469219794863,
+          153,
+          159
+        ],
+        [
+          1630471184607122,
+          165,
+          184
+        ],
+        [
+          1630471192705502,
+          166,
+          183
+        ],
+        [
+          1630471192705502,
+          170,
+          182
+        ],
+        [
+          1630471192705502,
+          169,
+          181
+        ],
+        [
+          1630471197246005,
+          168,
+          180
+        ],
+        [
+          1630471212931270,
+          167,
+          179
+        ],
+        [
+          1630471213667868,
+          171,
+          178
+        ],
+        [
+          1630471221243721,
+          174,
+          177
+        ],
+        [
+          1630471221243721,
+          173,
+          176
+        ],
+        [
+          1630471221243721,
+          172,
+          175
+        ],
+        [
+          1630471264191055,
+          185,
+          204
+        ],
+        [
+          1630471283562964,
+          188,
+          203
+        ],
+        [
+          1630471291222043,
+          187,
+          202
+        ],
+        [
+          1630471297728463,
+          186,
+          201
+        ],
+        [
+          1630471300871880,
+          189,
+          200
+        ],
+        [
+          1630471300884192,
+          190,
+          199
+        ],
+        [
+          1630471344563339,
+          191,
+          198
+        ],
+        [
+          1630471348685618,
+          194,
+          197
+        ],
+        [
+          1630471350426781,
+          193,
+          196
+        ],
+        [
+          1630471357373090,
+          192,
+          195
+        ]
+      ],
+      "open_grid_ids": []
+    },
+    {
+      "style": {
+        "name": "annotated publisher sell-first",
+        "direction": 1,
+        "base": 3,
+        "fee": 0.001,
+        "volume": 1
+      },
+      "source_calls": {
+        "SetPrecision": 1,
+        "SetRate": 1,
+        "GetAccount": 12404,
+        "GetTicker": 12403,
+        "GetOrders": 36844,
+        "Sell": 107,
+        "GetOrder": 204,
+        "Buy": 107,
+        "GetCommand": 12305
+      },
+      "order_count": 214,
+      "cancellations": 0,
+      "recorded_depth_slices": 21,
+      "modeled_maker_fills": 185,
+      "unique_official_raw_ids": 1226,
+      "signed_trade_ids_sha256": "e8717f56080b38fea65589f69b99643cdc9c572a5758ad1d75897de343f70d7f",
+      "terminal_cash_USDT": "96120.6624211088",
+      "terminal_quantity_BTC": "2",
+      "marked_reconciliation_count": 28915,
+      "maximum_liquidity_snapshot_age_ms": 894.532,
+      "depth_and_order_status_reads": 12607,
+      "completed_grid_ids": [
+        [
+          1630455223068233,
+          10,
+          20
+        ],
+        [
+          1630455223410795,
+          9,
+          19
+        ],
+        [
+          1630455223702395,
+          8,
+          18
+        ],
+        [
+          1630455224085832,
+          7,
+          17
+        ],
+        [
+          1630455226120553,
+          6,
+          16
+        ],
+        [
+          1630455228856795,
+          5,
+          15
+        ],
+        [
+          1630455228881954,
+          4,
+          14
+        ],
+        [
+          1630455228881954,
+          3,
+          13
+        ],
+        [
+          1630455228881954,
+          2,
+          12
+        ],
+        [
+          1630455228881954,
+          1,
+          11
+        ],
+        [
+          1630455287183427,
+          24,
+          40
+        ],
+        [
+          1630455290424922,
+          23,
+          39
+        ],
+        [
+          1630455292356085,
+          22,
+          38
+        ],
+        [
+          1630455294211163,
+          21,
+          37
+        ],
+        [
+          1630455294211166,
+          30,
+          36
+        ],
+        [
+          1630455296488539,
+          29,
+          35
+        ],
+        [
+          1630455298980897,
+          28,
+          34
+        ],
+        [
+          1630455298980897,
+          27,
+          33
+        ],
+        [
+          1630455298980897,
+          26,
+          32
+        ],
+        [
+          1630455298980897,
+          25,
+          31
+        ],
+        [
+          1630455335662777,
+          44,
+          57
+        ],
+        [
+          1630455336296307,
+          43,
+          56
+        ],
+        [
+          1630455336615877,
+          50,
+          55
+        ],
+        [
+          1630455340296935,
+          49,
+          54
+        ],
+        [
+          1630455340296935,
+          48,
+          53
+        ],
+        [
+          1630455340296935,
+          47,
+          52
+        ],
+        [
+          1630455340296935,
+          46,
+          51
+        ],
+        [
+          1630455390566362,
+          59,
+          69
+        ],
+        [
+          1630455390793021,
+          64,
+          68
+        ],
+        [
+          1630455392972332,
+          63,
+          67
+        ],
+        [
+          1630455393026246,
+          62,
+          66
+        ],
+        [
+          1630455393092286,
+          61,
+          65
+        ],
+        [
+          1630455418600000,
+          73,
+          76
+        ],
+        [
+          1630455434168266,
+          72,
+          75
+        ],
+        [
+          1630455566105800,
+          41,
+          88
+        ],
+        [
+          1630455567225821,
+          42,
+          87
+        ],
+        [
+          1630455574861107,
+          45,
+          86
+        ],
+        [
+          1630455580288906,
+          91,
+          92
+        ],
+        [
+          1630455581915001,
+          58,
+          85
+        ],
+        [
+          1630455593856001,
+          60,
+          84
+        ],
+        [
+          1630455595719587,
+          71,
+          83
+        ],
+        [
+          1630455595719587,
+          70,
+          82
+        ],
+        [
+          1630455595719587,
+          74,
+          81
+        ],
+        [
+          1630455595719587,
+          77,
+          80
+        ],
+        [
+          1630455595719587,
+          78,
+          79
+        ],
+        [
+          1630455665261594,
+          90,
+          109
+        ],
+        [
+          1630455668398185,
+          93,
+          108
+        ],
+        [
+          1630455668398185,
+          94,
+          107
+        ],
+        [
+          1630455668403610,
+          95,
+          106
+        ],
+        [
+          1630455670480918,
+          100,
+          105
+        ],
+        [
+          1630455673159554,
+          99,
+          103
+        ],
+        [
+          1630455682383248,
+          98,
+          104
+        ],
+        [
+          1630455682383248,
+          97,
+          102
+        ],
+        [
+          1630455682383248,
+          96,
+          101
+        ],
+        [
+          1630463538894087,
+          89,
+          128
+        ],
+        [
+          1630463559463043,
+          129,
+          130
+        ],
+        [
+          1630463559487300,
+          110,
+          127
+        ],
+        [
+          1630463561852920,
+          113,
+          126
+        ],
+        [
+          1630463566462374,
+          112,
+          125
+        ],
+        [
+          1630463566462374,
+          111,
+          124
+        ],
+        [
+          1630463566473320,
+          115,
+          123
+        ],
+        [
+          1630463570684602,
+          114,
+          122
+        ],
+        [
+          1630463570722074,
+          118,
+          121
+        ],
+        [
+          1630463587511310,
+          117,
+          120
+        ],
+        [
+          1630463589643890,
+          116,
+          119
+        ],
+        [
+          1630468804435308,
+          140,
+          141
+        ],
+        [
+          1630468811414590,
+          142,
+          143
+        ],
+        [
+          1630469211200000,
+          138,
+          148
+        ],
+        [
+          1630469211600000,
+          134,
+          149
+        ],
+        [
+          1630469212000000,
+          135,
+          150
+        ],
+        [
+          1630471093806124,
+          132,
+          160
+        ],
+        [
+          1630471105923539,
+          131,
+          159
+        ],
+        [
+          1630471105923539,
+          133,
+          158
+        ],
+        [
+          1630471105923539,
+          136,
+          157
+        ],
+        [
+          1630471105923539,
+          153,
+          156
+        ],
+        [
+          1630471129106613,
+          161,
+          170
+        ],
+        [
+          1630471129143850,
+          165,
+          169
+        ],
+        [
+          1630471129547743,
+          164,
+          168
+        ],
+        [
+          1630471137696726,
+          163,
+          167
+        ],
+        [
+          1630471137696745,
+          162,
+          166
+        ],
+        [
+          1630471137719760,
+          152,
+          155
+        ],
+        [
+          1630471137872779,
+          151,
+          154
+        ],
+        [
+          1630471141249535,
+          137,
+          147
+        ],
+        [
+          1630471141303366,
+          139,
+          146
+        ],
+        [
+          1630471141303366,
+          144,
+          145
+        ],
+        [
+          1630471224000000,
+          172,
+          189
+        ],
+        [
+          1630471236626164,
+          171,
+          188
+        ],
+        [
+          1630471236641833,
+          177,
+          187
+        ],
+        [
+          1630471236654305,
+          176,
+          186
+        ],
+        [
+          1630471236654390,
+          175,
+          185
+        ],
+        [
+          1630471236672498,
+          174,
+          184
+        ],
+        [
+          1630471236768355,
+          180,
+          183
+        ],
+        [
+          1630471241696420,
+          179,
+          182
+        ],
+        [
+          1630471250579084,
+          178,
+          181
+        ],
+        [
+          1630471293600000,
+          197,
+          200
+        ],
+        [
+          1630471978135928,
+          173,
+          210
+        ],
+        [
+          1630471978135928,
+          190,
+          209
+        ]
+      ],
+      "open_grid_ids": [
+        [
+          198,
+          199
+        ],
+        [
+          201,
+          202
+        ],
+        [
+          191,
+          203
+        ],
+        [
+          192,
+          204
+        ],
+        [
+          193,
+          205
+        ],
+        [
+          194,
+          206
+        ],
+        [
+          195,
+          207
+        ],
+        [
+          196,
+          208
+        ],
+        [
+          211,
+          213
+        ],
+        [
+          212,
+          214
+        ]
+      ]
+    }
+  ],
+  "proof": {
+    "input_sha256": "508b60e8e68640e9ed271b76f313bd94d6a85a05462f06c5a42ad2b628480dc4",
+    "source_sha256": "ebfd6da19867edf7ce863b0fc99658b86ebd0e7f13d49d9be635c26b029646c5",
+    "engine_sha256": "10759660cb8d8979176908703326e8e2a83d9f25edc31e11e0b22330f7d3b483",
+    "worker_sha256": "065710b1f3aeaba0092cc6c19f7cb29b46f362fb7fc37f032de06727174035e3",
+    "first_repeat_sha256": "5fcf1487ce17cafc27814028de6197e902a44290e253aec3b6f5c619317ee32d",
+    "stage_sha256": "fcb8f6a9456924c5be612bcb2fb3acfb6556a6e49473a755cb4c108ec9c968c2",
+    "verifier_sha256": "5ce7334440214364347a439aaa5e4f57820ddca51af052cd1351753c230d3eb8",
+    "sandbox": {
+      "privateRead": "ERR_ACCESS_DENIED",
+      "network": "EACCES",
+      "node": "v24.18.1"
+    }
+  }
+}

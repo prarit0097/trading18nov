@@ -1,0 +1,533 @@
+{
+  "schema": "FMZ recorded BTC perpetual scope with partial fill and hedge-side lifecycle checks",
+  "coverage": [
+    [
+      5631,
+      "Tested · BTC perpetual partial-fill replay",
+      "Exact authored random entries and thresholds ran within the saved calendar. Both deterministic paths closed native positions and exposed inability to close the remaining partial futures positions. Results are one recorded two-hour scope."
+    ]
+  ],
+  "results": [
+    {
+      "id": 5631,
+      "name": "Random-number long/short perpetual",
+      "market": "Binance USD-M BTCUSDT perpetual",
+      "period": "2022-01-01 01:00–03:00 UTC",
+      "group": "Original FMZ strategy / seed 1373059489",
+      "interval": "Recorded five-level depth and signed trades, 100ms samples, 200ms simulated request latency",
+      "exit": "Fully flattened native hedge side cycles. Open residual exposure marked separately.",
+      "starting_equity": 10000.0,
+      "currency": "USDT",
+      "quote_currency": "USDT",
+      "currency_decimal_places": 8,
+      "gross": 0.135,
+      "fees": 0.4664325,
+      "net": -0.3314325,
+      "after_fees": -0.3314325,
+      "funding": 0,
+      "execution": 0,
+      "gross_dd": 0.0,
+      "gross_dd_pct": 0.0,
+      "fee_dd": 0.3314325,
+      "fee_dd_pct": 3.314325e-05,
+      "net_dd": 0.3314325,
+      "net_dd_pct": 3.314325e-05,
+      "marked_dd": 1.89453272,
+      "marked_dd_pct": 0.000189453272,
+      "gross_wins": 1,
+      "fee_wins": 0,
+      "net_wins": 0,
+      "trades": 1,
+      "unsettled": 1,
+      "mark_to_market_net": -1.317292719998,
+      "source": "https://www.fmz.com/strategy/394112"
+    },
+    {
+      "id": 5631,
+      "name": "Random-number long/short perpetual",
+      "market": "Binance USD-M BTCUSDT perpetual",
+      "period": "2022-01-01 01:00–03:00 UTC",
+      "group": "Original FMZ strategy / seed 79870849",
+      "interval": "Recorded five-level depth and signed trades, 100ms samples, 200ms simulated request latency",
+      "exit": "Fully flattened native hedge side cycles. Open residual exposure marked separately.",
+      "starting_equity": 10000.0,
+      "currency": "USDT",
+      "quote_currency": "USDT",
+      "currency_decimal_places": 8,
+      "gross": 0.85556,
+      "fees": 27.64199413,
+      "net": -26.78643413,
+      "after_fees": -26.78643413,
+      "funding": 0,
+      "execution": 0,
+      "gross_dd": 2.21055,
+      "gross_dd_pct": 0.00022101534962526187,
+      "fee_dd": 26.78643413,
+      "fee_dd_pct": 0.002678643413,
+      "net_dd": 26.78643413,
+      "net_dd_pct": 0.002678643413,
+      "marked_dd": 28.65687164,
+      "marked_dd_pct": 0.002865687164,
+      "gross_wins": 26,
+      "fee_wins": 0,
+      "net_wins": 0,
+      "trades": 40,
+      "unsettled": 1,
+      "mark_to_market_net": -27.032011640002,
+      "source": "https://www.fmz.com/strategy/394112"
+    }
+  ],
+  "market_inputs": {
+    "book": {
+      "url": "https://datasets.tardis.dev/v1/binance-futures/book_snapshot_5/2022/01/01/BTCUSDT.csv.gz",
+      "sha256": "aeaa252e35788d11d53748cbd704f359dfbd140aa8bacc7b786c4e2f8ecd8e01",
+      "compressed_bytes": 48262012,
+      "scoped_rows": 67782,
+      "invalid_samples_removed": 0
+    },
+    "trades": {
+      "url": "https://datasets.tardis.dev/v1/binance-futures/trades/2022/01/01/BTCUSDT.csv.gz",
+      "sha256": "b0a8e81648bd9eb0d8346e7ed0c2ba0e6c6b20a00c702b195a21e3223397471e",
+      "compressed_bytes": 22230820,
+      "scoped_rows": 121527,
+      "invalid_samples_removed": 0
+    },
+    "funding": {
+      "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2022-01.zip",
+      "sha256": "22ee19079b620f5c6d820e7d7f8bafa7fde866d89bd664863b8bd527749c12cb",
+      "funding_records_in_scope": 0,
+      "prior_funding_ms": 1640995200006,
+      "next_funding_ms": 1641024000009
+    }
+  },
+  "source": {
+    "source_sha256": "e678ddec72ed2133b7ca03dfd725cb1dc6b1057dc213d5c6a5cce51ea63ef839",
+    "archive_sha256": "ded32f1a0ac87b09c4264f099964d4425261e1f1ea434e912c7057ee03533043",
+    "publisher_sha256": "f69c6812ab15daf1e43823029bc338fce3c001e920b8b04d87d2526887d7237a",
+    "publisher_url": "https://www.fmz.com/strategy/394112",
+    "archive_url": "https://github.com/fmzquant/strategies/blob/7853bb2bf262c4567ac238d3552d97f0e50cb801/%E9%9A%8F%E6%9C%BA%E6%95%B0%E7%8C%9C%E5%A4%A7%E7%8C%9C%E5%B0%8F.md",
+    "arguments": {
+      "stopProfit": 15,
+      "stopLoss": 30,
+      "slidePrice": 2,
+      "amount": 0.01,
+      "pricePrecision": 1,
+      "amountPrecision": 2,
+      "isReset": false,
+      "ct": "swap"
+    },
+    "begin": 1640998800000000,
+    "end": 1641006000000000,
+    "market_archives": {
+      "book": {
+        "url": "https://datasets.tardis.dev/v1/binance-futures/book_snapshot_5/2022/01/01/BTCUSDT.csv.gz",
+        "sha256": "aeaa252e35788d11d53748cbd704f359dfbd140aa8bacc7b786c4e2f8ecd8e01",
+        "compressed_bytes": 48262012,
+        "scoped_rows": 67782,
+        "invalid_samples_removed": 0
+      },
+      "trades": {
+        "url": "https://datasets.tardis.dev/v1/binance-futures/trades/2022/01/01/BTCUSDT.csv.gz",
+        "sha256": "b0a8e81648bd9eb0d8346e7ed0c2ba0e6c6b20a00c702b195a21e3223397471e",
+        "compressed_bytes": 22230820,
+        "scoped_rows": 121527,
+        "invalid_samples_removed": 0
+      },
+      "funding": {
+        "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2022-01.zip",
+        "sha256": "22ee19079b620f5c6d820e7d7f8bafa7fde866d89bd664863b8bd527749c12cb",
+        "funding_records_in_scope": 0,
+        "prior_funding_ms": 1640995200006,
+        "next_funding_ms": 1641024000009
+      }
+    }
+  },
+  "scope": {
+    "market": "First free first-of-month 2022-01-01 date within publisher interval 2021-12-09 to 2022-12-15. The code does not select a venue or currency.",
+    "wallet": "Each seeded path uses isolated 10,000 USDT virtual collateral and modeled 1x gross notional cap. Explicit hedge mode returns long before short in GetPosition. Binance historically allowed hedge mode. Fee rates modeled at maker 0.02% and taker 0.05%; checksummed exact funding archive has no event in the scope.",
+    "orders": "FMZ applies authored one-decimal price and two-decimal amount truncation to new orders. January 2022 venue depth retained the then-valid two price decimals. Recorded depth supports marketable slices; maker fill requires strictly through-limit observed volume for remaining order size.",
+    "meaning": "No profitability qualification. Precision and position-side errors are repeatable under the selected venue and host assumptions. Ledger reports completed side cycles and separately reports partial reductions, open exposure and marked drawdown.",
+    "precision_documentation": "https://www.fmz.com/user-guide/strategy-framework-and-api-functions/trading-functions",
+    "historical_tick_documentation": "https://www.binance.com/en/support/announcement/detail/81e6795b0bae49828cbd52479094a987"
+  },
+  "audit": [
+    {
+      "source_draws": 3,
+      "source_account_reads": 4,
+      "order_calls_authenticated": 2505,
+      "modeled_rejections": {
+        "precision_zero": 2500
+      },
+      "closed_sides_cycles": [
+        [
+          1640998872000000,
+          -1,
+          0.135,
+          0.4664325,
+          1640998801000000
+        ]
+      ],
+      "full_journal_counts": {
+        "position": 2577,
+        "account": 4,
+        "rng": 3,
+        "depth": 2577,
+        "direction": 2505,
+        "order": 5,
+        "fill": 5,
+        "pending": 2580,
+        "cancel": 1,
+        "reject": 2500
+      },
+      "terminal_hedge_sides": [
+        [
+          -1,
+          4,
+          4663423.857142857
+        ]
+      ],
+      "all_fees_USDT": 1.02593272,
+      "all_reduced_gross_USDT": 0.35628571428571426,
+      "source_final_martingale_multiplier": 1,
+      "marked_states_verified": 12651
+    },
+    {
+      "source_draws": 50,
+      "source_account_reads": 51,
+      "order_calls_authenticated": 1243,
+      "modeled_rejections": {
+        "reduce_side_size": 1150
+      },
+      "closed_sides_cycles": [
+        [
+          1640998872000000,
+          -1,
+          0.135,
+          0.4664325,
+          1640998801000000
+        ],
+        [
+          1640998908400000,
+          1,
+          -0.3621,
+          0.46619065,
+          1640998876400000
+        ],
+        [
+          1640998944800000,
+          -1,
+          0.3018,
+          0.9318293,
+          1640998912800000
+        ],
+        [
+          1640998992400000,
+          1,
+          0.1867,
+          0.46601215,
+          1640998952600000
+        ],
+        [
+          1640999031400000,
+          -1,
+          0.2001,
+          0.46604045,
+          1640998996800000
+        ],
+        [
+          1640999210800000,
+          1,
+          0.2054,
+          0.4660472,
+          1640999035800000
+        ],
+        [
+          1640999286200000,
+          -1,
+          -0.3742,
+          0.4663129,
+          1640999215200000
+        ],
+        [
+          1640999296600000,
+          1,
+          0.3528,
+          0.9331564,
+          1640999290600000
+        ],
+        [
+          1640999374600000,
+          1,
+          0.1871,
+          0.46668735,
+          1640999301000000
+        ],
+        [
+          1640999426600000,
+          -1,
+          -0.31589,
+          0.466916455,
+          1640999379000000
+        ],
+        [
+          1640999450000000,
+          1,
+          0.3898,
+          0.9343749,
+          1640999431000000
+        ],
+        [
+          1640999468200000,
+          1,
+          -0.3543,
+          0.46711785,
+          1640999454400000
+        ],
+        [
+          1640999489000000,
+          1,
+          0.5148,
+          0.934101,
+          1640999472600000
+        ],
+        [
+          1640999499400000,
+          -1,
+          0.147,
+          0.4671732,
+          1640999493400000
+        ],
+        [
+          1640999526200000,
+          1,
+          0.1415,
+          0.32714295,
+          1640999507322197
+        ],
+        [
+          1640999536600000,
+          -1,
+          0.1644,
+          0.4675085,
+          1640999530600000
+        ],
+        [
+          1640999552200000,
+          1,
+          0.1833,
+          0.46752165,
+          1640999541000000
+        ],
+        [
+          1640999578200000,
+          1,
+          -0.386,
+          0.467483,
+          1640999556600000
+        ],
+        [
+          1640999606800000,
+          1,
+          0.292,
+          0.9348296,
+          1640999582600000
+        ],
+        [
+          1640999677000000,
+          1,
+          0.1848,
+          0.4674175,
+          1640999611200000
+        ],
+        [
+          1640999732400000,
+          -1,
+          -0.332,
+          0.4676286,
+          1640999684800000
+        ],
+        [
+          1640999776600000,
+          -1,
+          -0.685,
+          0.9355425,
+          1640999736800000
+        ],
+        [
+          1640999810400000,
+          -1,
+          -1.19355,
+          1.404596475,
+          1640999781000000
+        ],
+        [
+          1640999828600000,
+          1,
+          0.6592,
+          1.87387,
+          1640999814800000
+        ],
+        [
+          1640999852000000,
+          1,
+          0.3171,
+          0.46874135,
+          1640999833000000
+        ],
+        [
+          1640999892600000,
+          -1,
+          0.3491,
+          0.79676325,
+          1640999860347060
+        ],
+        [
+          1640999905600000,
+          -1,
+          0.1399,
+          0.46851995,
+          1640999897000000
+        ],
+        [
+          1640999923800000,
+          1,
+          0.1577,
+          0.46853095,
+          1640999910000000
+        ],
+        [
+          1640999942000000,
+          1,
+          0.1645,
+          0.46859985,
+          1640999928200000
+        ],
+        [
+          1641000015600000,
+          -1,
+          -0.3316,
+          0.4688451,
+          1640999949800000
+        ],
+        [
+          1641000044200000,
+          1,
+          0.7026,
+          0.9384577,
+          1641000020000000
+        ],
+        [
+          1641000067600000,
+          -1,
+          0.1806,
+          0.4689927,
+          1641000048600000
+        ],
+        [
+          1641000117800000,
+          1,
+          -0.7033,
+          0.79683585,
+          1641000072420453
+        ],
+        [
+          1641000167200000,
+          1,
+          -0.6278,
+          0.9367881,
+          1641000122200000
+        ],
+        [
+          1641000195800000,
+          1,
+          0.7593,
+          1.40467995,
+          1641000171600000
+        ],
+        [
+          1641000255000000,
+          -1,
+          0.2617,
+          0.46833095,
+          1641000203600000
+        ],
+        [
+          1641000296600000,
+          1,
+          0.2059,
+          0.46829695,
+          1641000259400000
+        ],
+        [
+          1641000338200000,
+          1,
+          -0.3543,
+          0.46821785,
+          1641000301000000
+        ],
+        [
+          1641000408400000,
+          1,
+          -0.5998,
+          0.9357667,
+          1641000342600000
+        ],
+        [
+          1641000504000000,
+          -1,
+          -0.0087,
+          1.40369385,
+          1641000419600000
+        ]
+      ],
+      "full_journal_counts": {
+        "position": 2706,
+        "account": 51,
+        "rng": 50,
+        "depth": 2677,
+        "direction": 1243,
+        "order": 93,
+        "fill": 87,
+        "pending": 2737,
+        "cancel": 9,
+        "reject": 1150
+      },
+      "terminal_hedge_sides": [
+        [
+          1,
+          18,
+          4678639
+        ]
+      ],
+      "all_fees_USDT": 28.06307164,
+      "all_reduced_gross_USDT": 0.85556,
+      "source_final_martingale_multiplier": 3,
+      "marked_states_verified": 12025
+    }
+  ],
+  "authoritative_signed_prints": {
+    "url": "https://data.binance.vision/data/futures/um/daily/trades/BTCUSDT/BTCUSDT-trades-2022-01-01.zip",
+    "sha256": "2946b0b33f3d58384a4630a781a98b0c88b7f7b7a8736647e8c91ee92b635375",
+    "maker_witness_prints": 3,
+    "fields": [
+      "raw ID",
+      "exchange time",
+      "price",
+      "size",
+      "aggressor"
+    ]
+  },
+  "proof": {
+    "input_sha256": "9a1b251f3817b91fa204981d83abc06c9189959b74ede9d0faaf018f45ee1e39",
+    "worker_sha256": "20391f2e23ea35b295112998957c15a488760f65ab78c2eac0ab7513549d584d",
+    "source_sha256": "e678ddec72ed2133b7ca03dfd725cb1dc6b1057dc213d5c6a5cce51ea63ef839",
+    "identical_first_repeat_sha256": "ecb977af6de269f9ea3f4b5943db2fa77a411bc2983be569a2ba641faa11bacb",
+    "stage_sha256": "f32a803eb5125805317293d251287f4a715f0dd2c6aa0ce5b81d749e1f1ad753",
+    "verifier_sha256": "7cb097157b8762d3b257a29014722133345d7afc54e2f851043fc843ce0cd254",
+    "sandbox": {
+      "privateRead": "ERR_ACCESS_DENIED",
+      "network": "EACCES",
+      "node": "v24.18.1"
+    }
+  }
+}

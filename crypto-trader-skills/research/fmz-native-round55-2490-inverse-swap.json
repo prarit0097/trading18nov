@@ -1,0 +1,137 @@
+{
+  "schema": "Original OKEx BTC/USD swap MA strategy complete sampled lifecycles",
+  "coverage": [
+    [
+      2490,
+      "Tested · original dated inverse swap persistent order replay",
+      "Two established five-hour historical samples within the authored scope keep all resting orders. Causal L2 capacity, partial execution, strict-through signed print matches, rejected close sizes and inverse BTC fee accounting are verified."
+    ]
+  ],
+  "results": [
+    {
+      "id": 2490,
+      "group": "Exact FMZ source / recorded persistent limit scenario",
+      "period": "2021-06-01 02:30–07:30 UTC",
+      "market": "OKX BTC-USD-SWAP inverse perpetual",
+      "interval": "Original 5m chart, 1s causal venue sampling, signed trade timestamps",
+      "exit": "Original MA exits, FIFO matched by closing order",
+      "quote_currency": "BTC",
+      "gross": -0.007324051459422909,
+      "fees": 0.002945580097140515,
+      "after_fees": -0.010269631556563423,
+      "net": -0.010269631556563423,
+      "gross_dd": 0.007324051459422909,
+      "fee_dd": 0.010269631556563423,
+      "net_dd": 0.010269631556563423,
+      "net_dd_pct": 0.010269631556563423,
+      "gross_wins": 3,
+      "fee_wins": 2,
+      "net_wins": 2,
+      "trades": 14,
+      "unsettled": 1,
+      "execution": 0,
+      "funding": 0
+    },
+    {
+      "id": 2490,
+      "group": "Exact FMZ source / recorded persistent limit scenario",
+      "period": "2021-07-01 02:30–07:30 UTC",
+      "market": "OKX BTC-USD-SWAP inverse perpetual",
+      "interval": "Original 5m chart, 1s causal venue sampling, signed trade timestamps",
+      "exit": "Original MA exits, FIFO matched by closing order",
+      "quote_currency": "BTC",
+      "gross": 0.00106100608747718,
+      "fees": 0.0015917457886714067,
+      "after_fees": -0.0005307397011942268,
+      "net": -0.0005307397011942268,
+      "gross_dd": 0.0010091253251075134,
+      "fee_dd": 0.001911391954193755,
+      "net_dd": 0.001911391954193755,
+      "net_dd_pct": 0.001911391954193755,
+      "gross_wins": 3,
+      "fee_wins": 2,
+      "net_wins": 2,
+      "trades": 7,
+      "unsettled": 2,
+      "execution": 0,
+      "funding": 0
+    }
+  ],
+  "case_audits": {
+    "2021-06-01": {
+      "orders": 31,
+      "partial_or_full_fill_slices": 93,
+      "maker_trade_ids": 67,
+      "accepted_taker_level_keys": 25,
+      "unfilled_or_partially_open_orders": 0,
+      "rejections": [
+        [
+          10,
+          "reduce-only quantity exceeds unreserved held side"
+        ]
+      ],
+      "total_paid_btc": 0.0032157316077742804,
+      "held_contracts_by_side": {
+        "long": 0,
+        "short": 200
+      },
+      "marked_net_btc": -0.007408845146618759,
+      "sampled_marked_drawdown_btc": 0.010021885274854108,
+      "execution_quote_BBO_mismatches": 0,
+      "level_snapshots": 18001,
+      "observed_signed_prints": 34743
+    },
+    "2021-07-01": {
+      "orders": 15,
+      "partial_or_full_fill_slices": 24,
+      "maker_trade_ids": 10,
+      "accepted_taker_level_keys": 14,
+      "unfilled_or_partially_open_orders": 1,
+      "rejections": [],
+      "total_paid_btc": 0.0018365351372080555,
+      "held_contracts_by_side": {
+        "long": 68,
+        "short": 100
+      },
+      "marked_net_btc": 0.0013627548966580424,
+      "sampled_marked_drawdown_btc": 0.004230662512541118,
+      "execution_quote_BBO_mismatches": 0,
+      "level_snapshots": 18001,
+      "observed_signed_prints": 46107
+    }
+  },
+  "scope": {
+    "author": "https://www.fmz.com/strategy/318486",
+    "historical_data": "https://docs.tardis.dev/historical-data-details/okex-swap",
+    "perpetual_specs": "https://www.okx.com/en-us/help/i-perpetual-swaps",
+    "replay": "Two preselected complete five-hour samples within the archived June–September 2021 scope. Source Amount=100 contracts, fixed 100 USD face. Starting collateral 1 BTC, modeled 1x and separate long/short position ledgers.",
+    "fills": "Taker admission uses the latest causal archived L2 book, limited by available size and source limit. Partial or nonmarketable remainders persist. Subsequent opposite signed venue prints must trade strictly through the limit and can be allocated only once, using price-time priority among simulated orders. Private historical queue rank and network latency are unobserved. Only modeled 0.05% taker and 0.02% maker fees.",
+    "accounting": "Each executed closing order contributes one FIFO reduction even if only partially filled. Marked equity includes any open lots and all paid fees, with one-second sample marks. Funding does not fall within either window."
+  },
+  "proof": {
+    "job_sha256": "515b297d67703eec970cf58a0dabe2566f36af197e3b6798e9343f507a6cc43f",
+    "l2_sha256": "0ce6ec2ceb457926fb126ad07a12b918d01ba4db715ad7c17251f1b644760cf0",
+    "source_sha256": "1132dbc5279b6737f4d58d4f96984a3216bbf391d047afa5fd249544d98d5763",
+    "worker_sha256": "62463ecde0a3ef65ef8f9fc9974cbb3ee71da5bda908e0630df06eb77414953c",
+    "engine_sha256": "10759660cb8d8979176908703326e8e2a83d9f25edc31e11e0b22330f7d3b483",
+    "raw_market_archives": {
+      "2021-06-01": {
+        "incremental_book_L2": "e9d9fe0b05ab184b0a60124158f8c88aae6951246e54bf80edbe0d461912c48a",
+        "trades": "ca8edbb3ee9bbe20a6772f30b2b329c821999671a8d1dab6fe595db9a1674693"
+      },
+      "2021-07-01": {
+        "incremental_book_L2": "b58af4f960bf4f780a7e546855c73f3bbe5baf553cf8c1cfe6f08cbc7558c803",
+        "trades": "c3e0f17a3db116931bed4b92916abbb487183ebd42c71d34bccaa34b085db01e"
+      }
+    },
+    "pinned_document_sha256": "3265d43159dc921612216c800345ba5ab14ba036ab6d9441ce1b1c4e0481e297",
+    "stage_sha256": "20d33cefea604445c09bea4aee8054cd927c40ed97694c390200a40cbbe05f0b",
+    "verifier_sha256": "2654f219d5cc9e271a485bf2cf4d61c2c43d781f429ee3f8d108ead25d0f78d8",
+    "repeat_receipt_sha256": "2837c340cf3da03526b1ff6b4aa37fb4251e0ce63c70c9537b4fb93e0ec1b876",
+    "isolation": {
+      "privateRead": "ERR_ACCESS_DENIED",
+      "network": "EACCES",
+      "node": "v24.18.1"
+    }
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "coverage": [
+    [
+      4763,
+      "Excluded · published AP101 apple-futures scope",
+      "The sole verified author preset routes AP101 into the external FMZ Contract and Strategy templates. Official CZCE sources identify the exact contract as fresh apple futures. No BTC/ETH preset is published in the checked source or publisher form."
+    ],
+    [
+      4756,
+      "Pending · liquidation route and settlement binding",
+      "The embedded BTC_USDT preset and publisher's false xbtApi concatenate an extra t in the liquidation symbol and do not bind BTC coin collateral. The matching-day archive has separate BTCUSD_PERP and BTCUSDT signals. The original template, an author-confirmed signal-family and settlement configuration, plus causal order-state execution are needed."
+    ]
+  ],
+  "results": [],
+  "commodity_4763": {
+    "source": {
+      "publisher": "https://www.fmz.com/strategy/237682",
+      "pinned_url": "https://github.com/fmzquant/strategies/blob/7853bb2bf262c4567ac238d3552d97f0e50cb801/%E6%9C%9F%E8%B4%A7%E5%9F%BA%E7%A1%80%E7%AD%96%E7%95%A5.md",
+      "document_sha256": "a76259903ba5d248d18698cdb12ce5a38a119d86f4fbd85baf45175bba7711ad",
+      "javascript_sha256": "55cb55293dbb557eda1cb84e865eeb962e70d10a7a5b196fc235065a3a14102e"
+    },
+    "publisher_html_sha256": "ccaa9c89fc896effc1af82355ccfb026a533d33be0035b460f178b17c3cae4a6",
+    "parameter": {
+      "contract": "AP101",
+      "configurable": true
+    },
+    "official_venue": {
+      "venue": "Zhengzhou Commodity Exchange",
+      "monthly_ap101_report": "https://www.czce.com.cn/cn/rootfiles/2023/02/16/1655836155004585-1655836155023704.pdf#page=21",
+      "pdf_sha256": "d452c93c7411fa1ece5646d985a70e8e99054aac5153120345f23bc8b38e4966",
+      "ap_product_contract_spec": "https://www.czce.com.cn/cn/rootfiles/2021/09/09/1605597612939463-1605597612959828.pdf#page=4",
+      "ap_specification_sha256": "c26ff8df7db410f6008fa45bb94565e8b17e24ad263a53fcb8581085aa9b19d1",
+      "study_identity": "2021 January CZCE AP101 fresh apple futures, 744 contracts traded"
+    },
+    "external_template_requirements": [
+      "$.Contract",
+      "$.Strategy.SingleTradeStrategy",
+      "$.Engine",
+      "$.Commission",
+      "$.YuQueService"
+    ],
+    "fixture_scope": "Execution was stopped just as the unchanged source forwarded AP101 into a stub Contract. No external order engine or messaging service was connected.",
+    "trace": [
+      [
+        "Engine"
+      ],
+      [
+        "Contract",
+        "AP101"
+      ]
+    ]
+  },
+  "liquidation_4756": {
+    "source": {
+      "publisher": "https://www.fmz.com/strategy/323894",
+      "pinned_url": "https://github.com/fmzquant/strategies/blob/7853bb2bf262c4567ac238d3552d97f0e50cb801/%E6%9C%89%E4%BA%BA%E7%88%86%E4%BB%93%E6%97%B6%E5%BC%80%E5%8F%8D%E5%90%91%E5%8D%95.md",
+      "document_sha256": "d6406ab6d455aaae0debd9aafe959b8d72e65a7367bd35fb49abd8b7fd4b49f8",
+      "javascript_sha256": "2e1288878ceda613b9fedc505225188c2d67ef0583664b9f8cd7680fc5eba1e0"
+    },
+    "publisher_html_sha256": "be492acf1e0b167d60fea45e22bff630aa5c62257db060434459ddeb2a3e11d6",
+    "embedded_window": [
+      "2021-05-07 00:00:00",
+      "2021-08-04 00:00:00"
+    ],
+    "embedded_currencies": [
+      "LTC_USDT",
+      "BTC_USDT",
+      "ETH_USDT",
+      "EOS_USDT",
+      "BCH_USDT"
+    ],
+    "published_xbtApi": false,
+    "sample_utc_day": "2021-06-01",
+    "official_route_references": {
+      "coin": "https://developers.binance.com/en/docs/products/derivatives-trading-coin-futures/websocket-market-streams/Connect",
+      "stablecoin": "https://developers.binance.com/en/docs/products/derivatives-trading-usds-futures/websocket-market-streams/Connect"
+    },
+    "sample_captured_liquidations": {
+      "coin": {
+        "url": "https://datasets.tardis.dev/v1/binance-delivery/liquidations/2021/06/01/BTCUSD_PERP.csv.gz",
+        "sha256": "f534d92e8b89d3ec2a1ee20a4555f233daf74ed5ce32c7a1efdb835c49d3195d",
+        "rows": 581,
+        "first_observed_us": 1622505635633723,
+        "last_observed_us": 1622591637011415,
+        "first_message": {
+          "exchange": "binance-delivery",
+          "symbol": "BTCUSD_PERP",
+          "timestamp": "1622505635623000",
+          "local_timestamp": "1622505635633723",
+          "id": "",
+          "side": "sell",
+          "price": "37032.5",
+          "amount": "3"
+        }
+      },
+      "stablecoin": {
+        "url": "https://datasets.tardis.dev/v1/binance-futures/liquidations/2021/06/01/BTCUSDT.csv.gz",
+        "sha256": "7b1b6640e163f7b7cf2ebae4a7624bd246147a4b6cd4cf90c993f8cb439224cf",
+        "rows": 3487,
+        "first_observed_us": 1622505603529602,
+        "last_observed_us": 1622591640177680,
+        "first_message": {
+          "exchange": "binance-futures",
+          "symbol": "BTCUSDT",
+          "timestamp": "1622505601589000",
+          "local_timestamp": "1622505603529602",
+          "id": "",
+          "side": "sell",
+          "price": "37103.47",
+          "amount": "0.067"
+        }
+      }
+    },
+    "fixture_scope": "No network or exchange orders. The exact constructor resolved the route while a synthetic BTC-collateral response tested wallet binding. The BTC_USD alias control injects the side from a real USD-M archive row during a later poll and captures a stub buy intent. The delivered source has no such authored saved configuration. The control proves logical feasibility, not any historical performance.",
+    "observed_control_paths": {
+      "embedded": [
+        [
+          "Dial",
+          "wss://fstream.binance.com/ws/btcusdtt@forceOrder|reconnect=true"
+        ],
+        [
+          "Read",
+          -2
+        ],
+        [
+          "Read",
+          -2
+        ]
+      ],
+      "embedded_switch": [
+        [
+          "Dial",
+          "wss://fstream.binance.com/ws/btcusdt@forceOrder|reconnect=true"
+        ],
+        [
+          "Read",
+          -2
+        ],
+        [
+          "Read",
+          -2
+        ]
+      ],
+      "documented_coin_wallet": [
+        [
+          "Dial",
+          "wss://fstream.binance.com/ws/btcusdt@forceOrder|reconnect=true"
+        ],
+        [
+          "Read",
+          -2
+        ],
+        [
+          "Read",
+          -2
+        ],
+        [
+          "SetDirection",
+          "buy"
+        ],
+        [
+          "BuyIntent",
+          -1,
+          3
+        ]
+      ],
+      "coin_switch": [
+        [
+          "Dial",
+          "wss://fstream.binance.com/ws/btcusd@forceOrder|reconnect=true"
+        ],
+        [
+          "Read",
+          -2
+        ],
+        [
+          "Read",
+          -2
+        ]
+      ]
+    },
+    "next_evidence": [
+      "Author-confirmed exact trade contract and either matching COIN-M feed or intentionally cross-product USD-M feed in this archived deployment.",
+      "Exact active FMZ precision, position lookup, close, and cancel library contracts with the matching historical account state.",
+      "Causally observed depth, complete order-ack/fill lifecycle, funding and costs under the confirmed binding."
+    ]
+  },
+  "proof": {
+    "baseline_sha256": "b88fa340240755e533185ec991769872a7007deec0c753b2972c19ddb42ba1fe",
+    "verifier_sha256": "921d46e9483fd4f03e413fac68c098eb918b69a090ed5a81a3780645d56071bf"
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "commit": "3351adad0a09f6a57a202219d3e52fe794672421",
+  "coverage": [
+    [
+      5985,
+      "Pending · pinned native engine is single-market",
+      "The exact StatArb config has no single connector_name/trading_pair. Even after the init mismatch, the pinned backtester publishes only one configured pair price, gives both executors one feature frame, and selects candles by full run interval."
+    ],
+    [
+      5974,
+      "Pending · pinned native action queue is disconnected",
+      "The exact publisher controller's first buy enqueues via actions_queue=None. Supplying a queue alone leaves the published engine ignoring queued actions and running no executors. No verified historical fill."
+    ]
+  ],
+  "full_trading_example": {
+    "native_first_decision": {
+      "message": "'NoneType' object has no attribute 'put_nowait'",
+      "type": "AttributeError"
+    },
+    "queue_only_control": {
+      "activated_simulator_calls": 0,
+      "buffered_action_packets": 1,
+      "order_intent": {
+        "amount": "0.1",
+        "pair": "ETH-USDT",
+        "side": "BUY",
+        "stop_loss": "0.02",
+        "take_profit": "0.03",
+        "time_limit_s": 300
+      }
+    }
+  },
+  "hummingbot_sources": {
+    "base": {
+      "sha256": "1ea9e474c8495373bba65ca8e1918e506a512548c6fd58ca5a2d3081e69b7ee2",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/controllers/controller_base.py"
+    },
+    "engine": {
+      "sha256": "850265b79f666c0df3e66ed4677b7156d81c413813b4559c8b526260abcfa308",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/backtesting/backtesting_engine_base.py"
+    },
+    "full": {
+      "sha256": "bc74a0644278d4687fd29ab3c9c3367092f69e112ce61b8bd586357e3f4a3830",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/controllers/generic/examples/full_trading_example.py"
+    },
+    "orders": {
+      "sha256": "9342965be1f4c3a8cd0a3925c27f8876c21cfdf7ae03e0f9c627c1cb5510672b",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/backtesting/executors_simulator/order_executor_simulator.py"
+    },
+    "provider": {
+      "sha256": "e1060d4bc0d32621aa7d58f87f37a649a609fe7dff9ed997bc4038533b9478e7",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/backtesting/backtesting_data_provider.py"
+    },
+    "stat": {
+      "sha256": "8f2d70b2cb39a20a2d4ba6cffff6442adcb3578ef79023ce970eb1da08645aa3",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/controllers/generic/stat_arb.py"
+    }
+  },
+  "library_versions": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit_learn": "1.7.0"
+  },
+  "line_numbers": {
+    "create_order": 568,
+    "get_candles_df": 120,
+    "prepare_market_data": 448,
+    "run_backtesting": 221,
+    "simulate_execution": 269,
+    "simulate_order": 10,
+    "update_state": 364
+  },
+  "method": "Execute unchanged selected upstream methods in minimal offline host. Replay the original StatArb regression only on causal synchronized closed candle prefixes. No execution modeled.",
+  "official_inputs": {
+    "BTC": {
+      "archive_sha256": "20caedd6ab76f4f03ee8707bd0c4cfe97104f86a5a05a019e75062ee6e918a3c",
+      "rows": 1440,
+      "zip": "https://data.binance.vision/data/futures/um/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-11-01.zip"
+    },
+    "ETH": {
+      "archive_sha256": "01cc6cc4bfd0db00866f3061f0c232ed53727896971638ff4a49ffba60fb53e1",
+      "rows": 1440,
+      "zip": "https://data.binance.vision/data/futures/um/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2026-11-01.zip"
+    }
+  },
+  "required_to_replay": {
+    "5974": [
+      "Per-tick refresh of processed data and queue-draining dispatch at each historical decision, with explicit ordering against exchange market events.",
+      "ETH/USDT perpetual historical executable bid/ask+depth, trade-aggressor tape, order timestamps and fees, position/executor state. Reconstruct market order depth consumption, chaser distance/refresh, maker queue and triple-barrier exit ordering."
+    ],
+    "5985": [
+      "Two synchronized as-of candle and BBO/depth streams and per-pair data routing into engine and executors.",
+      "A causal warm-up of 300 closed 1m bars per asset and common timestamp alignment. The exact signal code otherwise returns no tuple for no data or insufficient history.",
+      "Timestamped post-only admission, cancel/replace and queue-aware market trades, fee/funding events, hedge-mode wallet state and paired close accounting."
+    ]
+  },
+  "results": [],
+  "schema": "Hummingbot pinned native multi-market and action-queue blockers",
+  "source_archive_sha256": "14178c26a8725ff28a5aaf8129edf853c8d0b9ae45a501f9d833b7821acdc5b1",
+  "stat_arb": {
+    "alternate_signals": {
+      "first_examples": {
+        "-1": {
+          "closed_by_utc": "2026-11-01T07:15:00+00:00",
+          "prior_closes": 300,
+          "residual_percent": -0.10849183576947057,
+          "z_score": -2.080193254941351
+        },
+        "1": {
+          "closed_by_utc": "2026-11-01T11:12:00+00:00",
+          "prior_closes": 300,
+          "residual_percent": 0.09655195155024612,
+          "z_score": 2.36475859343057
+        }
+      },
+      "negative": 96,
+      "neutral": 1039,
+      "paired_close_minutes": 1440,
+      "positive": 6,
+      "threshold": 2.0
+    },
+    "empty_warmup_controller_update": {
+      "message": "cannot unpack non-iterable NoneType object",
+      "type": "TypeError"
+    },
+    "native_setup": {
+      "message": "'StatArbConfig' object has no attribute 'connector_name'",
+      "type": "AttributeError"
+    },
+    "original_pairs": [
+      "SOL-USDT",
+      "POPCAT-USDT"
+    ]
+  },
+  "verifier_sha256": "60d1f1c0aeddb1323f878e3b6e7503c3f201621662976d95c12b93ef38ea8fa1"
+}
