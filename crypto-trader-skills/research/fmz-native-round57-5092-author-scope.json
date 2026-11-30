@@ -1,0 +1,91 @@
+{
+  "schema": "FMZ 5092 published OKCoin BTC-CNY scope evidence",
+  "source": "https://www.fmz.com/strategy/124178",
+  "pinned_source_sha256": "a1797fda315a7468d1f665412e8eefe2d90242bb678e954265f58bfeabc83df8",
+  "author_original": "https://github.com/richox/okcoin-leeks-reaper",
+  "requirements": {
+    "market": "OKCoin BTC/CNY spot",
+    "period_described": "June 2016 to mid-January 2017",
+    "allocation": "approximately 50% inventory in a leveraged or financed setup",
+    "quote_reserve_cny": 300,
+    "poll_ms": 280,
+    "market_inputs": [
+      "individual trades",
+      "three levels of synchronized order-book depth"
+    ],
+    "fees": "The author describes a fee-free original regime and reports that fees and withdrawal of financing ended it."
+  },
+  "public_fmz_probes": [
+    {
+      "eid": "OKCoin",
+      "day": "2016-11-07",
+      "period_ms": 1000,
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=OKCoin&depth=5&trades=1&custom=0&period=1000&symbol=BTC_CNY&from=1478476800&to=1478476919",
+      "status": 500
+    },
+    {
+      "eid": "OKCoin",
+      "day": "2017-01-10",
+      "period_ms": 1000,
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=OKCoin&depth=5&trades=1&custom=0&period=1000&symbol=BTC_CNY&from=1484006400&to=1484006519",
+      "status": 500
+    },
+    {
+      "eid": "OKX",
+      "day": "2016-11-07",
+      "period_ms": 1000,
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=OKX&depth=5&trades=1&custom=0&period=1000&symbol=BTC_CNY&from=1478476800&to=1478476919",
+      "status": 500
+    },
+    {
+      "eid": "OKX",
+      "day": "2017-01-10",
+      "period_ms": 1000,
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=OKX&depth=5&trades=1&custom=0&period=1000&symbol=BTC_CNY&from=1484006400&to=1484006519",
+      "status": 500
+    },
+    {
+      "eid": "OKX",
+      "day": "2017-01-10",
+      "period_ms": 60000,
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=OKX&depth=5&trades=1&custom=0&period=60000&symbol=BTC_CNY&from=1484006400&to=1484006519",
+      "status": 500
+    },
+    {
+      "eid": "OKCoin_EN",
+      "day": "2017-01-10",
+      "period_ms": 1000,
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=OKCoin_EN&depth=5&trades=1&custom=0&period=1000&symbol=BTC_CNY&from=1484006400&to=1484006519",
+      "status": 500
+    },
+    {
+      "eid": "OKCoin_EN",
+      "day": "2017-01-10",
+      "period_ms": 60000,
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=OKCoin_EN&depth=5&trades=1&custom=0&period=60000&symbol=BTC_CNY&from=1484006400&to=1484006519",
+      "status": 500
+    }
+  ],
+  "archival_evidence": [
+    {
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8601454/",
+      "scope": "Repository paper reports OKCoin depth for 2016-11-03 through 2017-07-28. Its data statement does not provide a download for that OKCoin tape."
+    },
+    {
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6586302/",
+      "scope": "Separate BTC/CNY archive covers 2017-03-01 through 2017-07-28. The data statement specifies restricted access."
+    },
+    {
+      "source": "https://www.sec.gov/Archives/edgar/data/1588489/000119312517158456/d157414ds1a.htm",
+      "scope": "Issuer filing corroborates the introduction of fees in January 2017 on the major Chinese exchanges."
+    }
+  ],
+  "coverage": [
+    [
+      5092,
+      "Pending - original OKCoin BTC/CNY tape",
+      "The public author setup depends on synchronized OKCoin BTC/CNY trades and depth, with the original financing and fee regime. Seven bounded FMZ probes returned no data. The examined primary datasets did not provide an accessible matching tape."
+    ]
+  ],
+  "results": []
+}

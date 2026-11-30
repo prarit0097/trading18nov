@@ -1,0 +1,117 @@
+{
+  "coverage": [
+    [
+      4438,
+      "Tested · migrated original BTC Bollinger breakout",
+      "Three native round trips on a named OKX inverse quarterly contract after the full 40-bar warm-up. The original BTC settings and local stops are preserved through documented compatibility and settlement checks."
+    ]
+  ],
+  "results": [
+    {
+      "id": 4438,
+      "group": "Authored Bollinger breaker / dated quarterly BTC",
+      "market": "OKX BTC-USD-260925 inverse futures",
+      "period": "2026-09-02 16:00 to 2026-09-23 16:00 UTC",
+      "exit": "Source breakout stop entry and six-hour trailing exit",
+      "interval": "1m simulated ticks, authored six-hour aggregation",
+      "source": "https://www.fmz.com/strategy/52801",
+      "trades": 3,
+      "unsettled": 0,
+      "gross_wins": 2,
+      "fee_wins": 2,
+      "net_wins": 2,
+      "gross": 7.169149970826248e-05,
+      "fees": 3.7298862345137398e-06,
+      "after_fees": 6.796161347374874e-05,
+      "execution": 0,
+      "net": 6.796161347374874e-05,
+      "funding": 0,
+      "gross_dd": 4.77689059526684e-06,
+      "fee_dd": 6.0552677404085474e-06,
+      "net_dd": 6.0552677404085474e-06,
+      "net_dd_pct": 6.0552677404085474e-05,
+      "currency": "BTC",
+      "starting_equity": 0.1
+    }
+  ],
+  "replay": {
+    "input_sha256": "1acad0cd3837541c2cd45ff24353816e42f09daf6727b00544a787316e7b52e7",
+    "first_sha256": "7fc2067ad6142f0ffcdae0af5872bfc225c19ca5f925f079d242a75dd25731ba",
+    "repeat_sha256": "7fc2067ad6142f0ffcdae0af5872bfc225c19ca5f925f079d242a75dd25731ba",
+    "raw_source_sha256": "0c1da31da409ea94bfddbebb0adeb5236df3ded0a5324502600e9f43c61db3a2",
+    "worker_source_sha256": "919685ac1126b5e4a002c29c1f90787ff7c5d384dd7eba0fea3f180d44146d61",
+    "native_sha256": "504c312b9b4b410e84c9812298964becc7ae669f253fa0790480330661b212c0",
+    "independent_execution_vars_equal_except_feed_cache": true,
+    "libraries": {
+      "numpy": "2.5.5",
+      "talib": "0.8.3"
+    },
+    "bar_count": 83,
+    "stop_armed": 40,
+    "filled_orders": 6,
+    "native_polls": 66279,
+    "completed_wallet_BTC": "0.10006796161347375"
+  },
+  "market_proof": {
+    "archive_hashes": {
+      "trades": "bcff25ee007aa36b8abf30cf66ba892c943fbc2ae7e627e43a0aac20f47060d2",
+      "candlesticks": "242ab4f25562943b003f107751cb82bcf44b877912591e7fba9b374796952745"
+    },
+    "row_count": 31801,
+    "underlying_trades": 167735,
+    "zero_volume": 16504,
+    "disposition": "Within the staged window every positive minute matches trade archive OHLCV exactly and every missing trade minute has zero volume.",
+    "sources": {
+      "trades": {
+        "url": "https://static.okx.com/cdn/okex/traderecords/trades/monthly/202609/BTC-USD-futureschain-trades-2026-09.zip?v=1001",
+        "catalog_response_sha256": "f69ea8192d26d58df1ae886139a21c4cd84f61a084495724e81caca7cff9e79b",
+        "archive_sha256": "bcff25ee007aa36b8abf30cf66ba892c943fbc2ae7e627e43a0aac20f47060d2"
+      },
+      "candlesticks": {
+        "url": "https://static.okx.com/cdn/okex/traderecords/candlesticks/monthly/202609/BTC-USD-futureschain-candlesticks-2026-09.zip?v=1001",
+        "catalog_response_sha256": "bb608fbf00bd83898dd4deaf7fef06c8a95970ff41e94ec086240c7d3576abce",
+        "archive_sha256": "242ab4f25562943b003f107751cb82bcf44b877912591e7fba9b374796952745"
+      }
+    }
+  },
+  "order_round_trips": [
+    {
+      "entry_ms": 1789393618000,
+      "exit_ms": 1789432163200,
+      "entry": "78370.6",
+      "exit": "78078.3",
+      "gross": "-0.00000477689059526683960935301500",
+      "fees": "0.000001278377145141707600683730643",
+      "net": "-0.000006055267740408547210036745643"
+    },
+    {
+      "entry_ms": 1789738732200,
+      "exit_ms": 1789873140000,
+      "entry": "78639.2",
+      "exit": "80303.5",
+      "gross": "0.00002635469849718094445752545800",
+      "fees": "0.000001258453084428252628921808487",
+      "net": "0.00002509624541275269182860364951"
+    },
+    {
+      "entry_ms": 1789953772200,
+      "exit_ms": 1790039119333,
+      "entry": "82094.2",
+      "exit": "85616.5",
+      "gross": "0.00005011369180634837442984037200",
+      "fees": "0.000001193056004943779677978966836",
+      "net": "0.00004892063580140459475186140516"
+    }
+  ],
+  "scope": {
+    "original": "Author published original BTC Bollinger breaker and lets users select quarter. The original source takes 40 completed strategy aggregates to warm and uses six-hour BTC settings independent of the form minute_use value. No author dates or funding balance are recorded.",
+    "selected": "Research selected the September 25 BTC/USD quarter, 0.1 BTC initial wallet, 10x, 21 UTC days before expiry, 1m matching base, local UTC+8 aggregation, 0.02%/0.05% modeled maker/taker fee. No expiry settlement or funding is reached.",
+    "compatibility": "Python 2 exception/print syntax and snapshot dictionary iteration migrated to Python 3. Native BTC_USD pair is presented as BTC for the legacy per-symbol settings lookup. Isolated FMZ simulated bid and ask quotes determine the fills, and every fill is checked against the positive-volume actual minute with one venue tick tolerance. Historical exchange queue was not replayed."
+  },
+  "references": [
+    "https://www.fmz.com/strategy/52801",
+    "https://www.okx.com/en-us/help/expiry-futures",
+    "https://www.okx.com/en-us/help/okx-to-adjust-the-minimum-order-quantities-of-perpetuals-and-expiries",
+    "https://www.okx.com/docs-v5/en/#public-data-rest-api-get-historical-market-data"
+  ]
+}

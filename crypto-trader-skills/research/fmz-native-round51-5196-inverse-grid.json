@@ -1,0 +1,127 @@
+{
+  "coverage": [
+    [
+      5196,
+      "Tested · exact-publisher inverse ETH grid entries",
+      "Two isolated native runs verify five inverse ETH grid entries and a sixth resting bid using original logic and recovered author defaults. No closed reductions."
+    ]
+  ],
+  "results": [
+    {
+      "id": 5196,
+      "market": "OKX ETH-USD inverse perpetual",
+      "quote_currency": "ETH",
+      "period": "2020-02-27 00:00–07:00 UTC",
+      "interval": "1m native replay / source 1s polling",
+      "group": "Original Python / authored inverse grid",
+      "exit": "Filled entry bids only, five contracts remain open",
+      "gross": 0,
+      "fees": 0,
+      "after_fees": 0,
+      "net": 0,
+      "execution": 0,
+      "funding": 0,
+      "gross_dd": 0,
+      "fee_dd": 0,
+      "net_dd": 0,
+      "net_dd_pct": 0,
+      "gross_wins": 0,
+      "fee_wins": 0,
+      "net_wins": 0,
+      "trades": 0,
+      "unsettled": 1
+    }
+  ],
+  "proof": {
+    "worker_sha256": "1bddca78685db636a23cfbda4a4ad2235e2ecc180a906fd9819e826116435f09",
+    "executed_worker_sha256": "2f7544f6610bb411361d12dda2e8d90c9cf475a230cd14929bc8b504b97d4b60",
+    "receipts": [
+      "dc7d49a092c29265edd715b19e8a2fd47299c043bcf1e1011f1c079ddcfa0259",
+      "f4522c8d93ba4539a4814a2c6e14865661927c708444bb8f110e60b0ba152b1d"
+    ],
+    "inputs": {
+      "Futures_OKX-feed-60000.json": "c597ad1f6afd70f91d6f7d46d202ca2e635556059cf60889b3850e80e0a45494",
+      "Futures_OKX-funding-60000.json": "870a8eeb70a557ad9be3a482340a29f89c4fb7711bc5184f4bf2373a2c65794a",
+      "5196-original.py": "039ffe7c06f52bf33a60fd4cccbc884928bf25cb11aa2e5f20266142bbfb0f49",
+      "5196.html": "b51145d9376f5251a87c4aaf2462991387824d9b4aac8518dc96652a8362ce9f"
+    },
+    "public_feed_urls": [
+      "https://q.fmz.com/data/history?eid=Futures_OKX&symbol=ETH_USD.swap&event=feed&period=60000&depth=5&trades=0&to=1582934400&detail=true&round=true&feeder=local&custom=0&from=1582675200",
+      "https://q.fmz.com/data/history?eid=Futures_OKX&symbol=ETH_USD.funding&event=feed&period=60000&depth=5&trades=0&from=1582675200&to=1582934400&detail=true&round=true&feeder=local&custom=0"
+    ]
+  },
+  "settings": {
+    "contract_type": "swap",
+    "margin_level": 10,
+    "net_type": 0,
+    "net_interval": 0.01,
+    "net_amount": 1,
+    "net_limit": 100,
+    "stop_profit": 15,
+    "stop_loss": 15
+  },
+  "checks": [
+    {
+      "bid": "221.58",
+      "submitted_ms": 1582761600800,
+      "next_submission_or_cutoff_ms": 1582761958800,
+      "tape_touch_minutes_ms": [
+        1582761900000
+      ],
+      "filled": true
+    },
+    {
+      "bid": "218.79",
+      "submitted_ms": 1582761958800,
+      "next_submission_or_cutoff_ms": 1582762733000,
+      "tape_touch_minutes_ms": [
+        1582762680000
+      ],
+      "filled": true
+    },
+    {
+      "bid": "216.41",
+      "submitted_ms": 1582762733000,
+      "next_submission_or_cutoff_ms": 1582763544000,
+      "tape_touch_minutes_ms": [
+        1582763520000
+      ],
+      "filled": true
+    },
+    {
+      "bid": "214.04",
+      "submitted_ms": 1582763544000,
+      "next_submission_or_cutoff_ms": 1582765493000,
+      "tape_touch_minutes_ms": [
+        1582765440000
+      ],
+      "filled": true
+    },
+    {
+      "bid": "211.09",
+      "submitted_ms": 1582765493000,
+      "next_submission_or_cutoff_ms": 1582765613000,
+      "tape_touch_minutes_ms": [
+        1582765560000
+      ],
+      "filled": true
+    },
+    {
+      "bid": "208.93",
+      "submitted_ms": 1582765613000,
+      "next_submission_or_cutoff_ms": 1582786802000,
+      "tape_touch_minutes_ms": [],
+      "filled": false
+    }
+  ],
+  "terminal": {
+    "open_contracts": 5,
+    "resting_bids": 1,
+    "maker_fee_eth": "0.00004622766762479947074582589690",
+    "mark_eth_usd": "223.6599999999999997737585140",
+    "unrealized_eth": "0.007584729968761728",
+    "marked_equity_eth": "1.607538502301136928529254174",
+    "marked_change_eth": "0.007538502301136928529254174"
+  },
+  "method": "The archived date has the same start and end. This study chose 00:00–07:00 UTC on that date. One-minute native simulated ticks use archived FMZ OKX public data and the legacy OKCoin exchange adapter. The complete positive-volume candles establish a compatible price touch before the next grid submission. Actual historical queue priority is unknown. This long-only case remained flat at its opening boundary and ended before 08:00 UTC. No closed trades occurred and win rate is undefined. Fees and valuation of the open position are reported separately."
+}

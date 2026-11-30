@@ -1,0 +1,444 @@
+{
+  "id": 5773,
+  "schema": "FMZ #5773 20-minute post-fill supplement",
+  "source": "https://www.fmz.com/strategy/260806",
+  "market_scope": "Binance USD-M BTCUSDT and ETHUSDT 2026-11-19 12:00–12:20 UTC, separate flat 10,000 USDT scoped accounts",
+  "test_setup": "R50 reporting-only display and array-helper adaptation. Reference and execution use the recorded FMZ depth and trade tape and native engine. Quotes and available simulated fill size are independently matched. Maker/taker fee settings 0.02%/0.05%. AppContainer rejects network and out-of-directory reads.",
+  "limits": "Three model fills open shorts. ETH places and cancels the opposite buy at its authored fourth bid and full short size, so the market never reaches a closing fill. Fees and sample marks reconcile, while filled reversal semantics, maker queue chronology and performance on a closed sample remain unverified.",
+  "coverage": [],
+  "results": [],
+  "market_observations": [
+    {
+      "coin": "BTC",
+      "public_market_events": 33130,
+      "source_cash_reads": 5,
+      "source_position_reads": 1708,
+      "accepted_orders": 4,
+      "modeled_taker_opening_fills": [
+        {
+          "id": 2,
+          "submitted_ms": 1795089857500,
+          "quote_ms": 1795089857445,
+          "side": "Sell",
+          "limit": "63769.2",
+          "fill": "63774.8",
+          "qty": "0.03",
+          "recorded_bid_qty": "1.879",
+          "fee": "0.9566220"
+        },
+        {
+          "id": 3,
+          "submitted_ms": 1795090140300,
+          "quote_ms": 1795090140217,
+          "side": "Sell",
+          "limit": "63747.6",
+          "fill": "63749.9",
+          "qty": "0.03",
+          "recorded_bid_qty": "13.075",
+          "fee": "0.9562485"
+        }
+      ],
+      "market_cancellation_checks": [
+        {
+          "id": 1,
+          "side": "Sell",
+          "submitted_ms": 1795089620400,
+          "canceled_ms": 1795089620900,
+          "limit": "63858.9",
+          "nearest_tape_book_extreme": "63856.7",
+          "nearest_tape_print_extreme": "63856.8",
+          "position_when_buying": null
+        },
+        {
+          "id": 4,
+          "side": "Sell",
+          "submitted_ms": 1795090605800,
+          "canceled_ms": 1795090606300,
+          "limit": "63745.2",
+          "nearest_tape_book_extreme": "63743.3",
+          "nearest_tape_print_extreme": "63743.4",
+          "position_when_buying": null
+        }
+      ],
+      "terminal_short_qty": "0.06",
+      "terminal_marked_pnl_usdt": "-1.5078705",
+      "sampled_max_marked_drawdown_usdt": "4.3398705",
+      "actual_entry_fees_usdt": "1.9128705",
+      "closed_reductions": 0,
+      "closed_win_rate": null,
+      "closed_pnl_usdt": "0",
+      "states": [
+        {
+          "time_ms": 1795089600000,
+          "quote_market_mark": "63917.2",
+          "marked_pnl_usdt": "0.0"
+        },
+        {
+          "time_ms": 1795089660000,
+          "quote_market_mark": "63779.5",
+          "marked_pnl_usdt": "0.0"
+        },
+        {
+          "time_ms": 1795089720000,
+          "quote_market_mark": "63749.4",
+          "marked_pnl_usdt": "0.0"
+        },
+        {
+          "time_ms": 1795089780000,
+          "quote_market_mark": "63763",
+          "marked_pnl_usdt": "0"
+        },
+        {
+          "time_ms": 1795089840000,
+          "quote_market_mark": "63777.5",
+          "marked_pnl_usdt": "0.0"
+        },
+        {
+          "time_ms": 1795089900000,
+          "quote_market_mark": "63768.4",
+          "marked_pnl_usdt": "-0.7646220"
+        },
+        {
+          "time_ms": 1795089960000,
+          "quote_market_mark": "63795",
+          "marked_pnl_usdt": "-1.5626220"
+        },
+        {
+          "time_ms": 1795090020000,
+          "quote_market_mark": "63814.7",
+          "marked_pnl_usdt": "-2.1536220"
+        },
+        {
+          "time_ms": 1795090080000,
+          "quote_market_mark": "63802.8",
+          "marked_pnl_usdt": "-1.7966220"
+        },
+        {
+          "time_ms": 1795090140000,
+          "quote_market_mark": "63749.9",
+          "marked_pnl_usdt": "-0.2096220"
+        },
+        {
+          "time_ms": 1795090200000,
+          "quote_market_mark": "63764.9",
+          "marked_pnl_usdt": "-2.0658705"
+        },
+        {
+          "time_ms": 1795090260000,
+          "quote_market_mark": "63772.8",
+          "marked_pnl_usdt": "-2.5398705"
+        },
+        {
+          "time_ms": 1795090320000,
+          "quote_market_mark": "63753.7",
+          "marked_pnl_usdt": "-1.3938705"
+        },
+        {
+          "time_ms": 1795090380000,
+          "quote_market_mark": "63757.7",
+          "marked_pnl_usdt": "-1.6338705"
+        },
+        {
+          "time_ms": 1795090440000,
+          "quote_market_mark": "63770.9",
+          "marked_pnl_usdt": "-2.4258705"
+        },
+        {
+          "time_ms": 1795090500000,
+          "quote_market_mark": "63783.8",
+          "marked_pnl_usdt": "-3.1998705"
+        },
+        {
+          "time_ms": 1795090560000,
+          "quote_market_mark": "63802.8",
+          "marked_pnl_usdt": "-4.3398705"
+        },
+        {
+          "time_ms": 1795090620000,
+          "quote_market_mark": "63774",
+          "marked_pnl_usdt": "-2.6118705"
+        },
+        {
+          "time_ms": 1795090680000,
+          "quote_market_mark": "63765.8",
+          "marked_pnl_usdt": "-2.1198705"
+        },
+        {
+          "time_ms": 1795090740000,
+          "quote_market_mark": "63751.4",
+          "marked_pnl_usdt": "-1.2558705"
+        },
+        {
+          "time_ms": 1795090800000,
+          "quote_market_mark": "63755.6",
+          "marked_pnl_usdt": "-1.5078705"
+        }
+      ],
+      "market_providers": [
+        [
+          "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Futures_Binance&depth=10&trades=1&custom=0&period=1000&symbol=BTC_USDT.swap&from=1795079595&to=1795083600",
+          88194,
+          "7314bfbddf90ce93ea55824f0e7e81fc6d118321404d21863e7d1f0822f56777"
+        ],
+        [
+          "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Futures_Binance&depth=10&trades=1&custom=0&period=1000&symbol=BTC_USDT.swap&from=1795083600&to=1795086600",
+          58278,
+          "346301ade792aa1fd162004c4ca79935881ef4e7a4fb82609ce05c0ef1199656"
+        ],
+        [
+          "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Futures_Binance&depth=10&trades=1&custom=0&period=1000&symbol=BTC_USDT.swap&from=1795086600&to=1795089665",
+          76366,
+          "20dc09639360951008612c7ab4b8daac4e1702bc3b5cfbece53e76db21ee0b96"
+        ],
+        [
+          "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Futures_Binance&depth=10&trades=1&custom=0&period=1000&symbol=BTC_USDT.swap&from=1795089665&to=1795090805",
+          29407,
+          "7820c2d239de0cef2a9af52f8bdbe5bd4c37647a214a254df8dfa2fb34e30ff1"
+        ]
+      ],
+      "funding_request": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&symbol=BTC_USDT.funding&eid=Futures_Binance&depth=10&trades=0&custom=0&period=1000&from=1795079600&to=1795090800",
+      "funding_response_sha256": "f0a13b880a6c03da13e94efa1945f83a9cdd01c0b0f48bfa2ea494f863d59919"
+    },
+    {
+      "coin": "ETH",
+      "public_market_events": 29729,
+      "source_cash_reads": 8,
+      "source_position_reads": 1702,
+      "accepted_orders": 7,
+      "modeled_taker_opening_fills": [
+        {
+          "id": 3,
+          "submitted_ms": 1795089662700,
+          "quote_ms": 1795089662628,
+          "side": "Sell",
+          "limit": "1801.52",
+          "fill": "1801.87",
+          "qty": "0.03",
+          "recorded_bid_qty": "74.947",
+          "fee": "0.02702805"
+        }
+      ],
+      "market_cancellation_checks": [
+        {
+          "id": 1,
+          "side": "Sell",
+          "submitted_ms": 1795089619700,
+          "canceled_ms": 1795089620200,
+          "limit": "1805.22",
+          "nearest_tape_book_extreme": "1805.09",
+          "nearest_tape_print_extreme": "1805.1",
+          "position_when_buying": null
+        },
+        {
+          "id": 2,
+          "side": "Sell",
+          "submitted_ms": 1795089646100,
+          "canceled_ms": 1795089646600,
+          "limit": "1802.22",
+          "nearest_tape_book_extreme": "1802",
+          "nearest_tape_print_extreme": "1801.94",
+          "position_when_buying": null
+        },
+        {
+          "id": 4,
+          "side": "Sell",
+          "submitted_ms": 1795089745300,
+          "canceled_ms": 1795089745800,
+          "limit": "1802.63",
+          "nearest_tape_book_extreme": "1802.53",
+          "nearest_tape_print_extreme": "1802.54",
+          "position_when_buying": null
+        },
+        {
+          "id": 5,
+          "side": "Sell",
+          "submitted_ms": 1795089857800,
+          "canceled_ms": 1795089858300,
+          "limit": "1804.03",
+          "nearest_tape_book_extreme": "1803.92",
+          "nearest_tape_print_extreme": "1803.93",
+          "position_when_buying": null
+        },
+        {
+          "id": 6,
+          "side": "Buy",
+          "submitted_ms": 1795089894000,
+          "canceled_ms": 1795089894500,
+          "limit": "1803.79",
+          "nearest_tape_book_extreme": "1803.83",
+          "nearest_tape_print_extreme": "1803.82",
+          "position_when_buying": "0.03"
+        },
+        {
+          "id": 7,
+          "side": "Sell",
+          "submitted_ms": 1795090229800,
+          "canceled_ms": 1795090230300,
+          "limit": "1803.04",
+          "nearest_tape_book_extreme": "1802.86",
+          "nearest_tape_print_extreme": "1802.87",
+          "position_when_buying": null
+        }
+      ],
+      "terminal_short_qty": "0.03",
+      "terminal_marked_pnl_usdt": "-0.08852805",
+      "sampled_max_marked_drawdown_usdt": "0.10802805",
+      "actual_entry_fees_usdt": "0.02702805",
+      "closed_reductions": 0,
+      "closed_win_rate": null,
+      "closed_pnl_usdt": "0",
+      "states": [
+        {
+          "time_ms": 1795089600000,
+          "quote_market_mark": "1806.42",
+          "marked_pnl_usdt": "0.00"
+        },
+        {
+          "time_ms": 1795089660000,
+          "quote_market_mark": "1802.2",
+          "marked_pnl_usdt": "0.0"
+        },
+        {
+          "time_ms": 1795089720000,
+          "quote_market_mark": "1802.8",
+          "marked_pnl_usdt": "-0.05492805"
+        },
+        {
+          "time_ms": 1795089780000,
+          "quote_market_mark": "1803.16",
+          "marked_pnl_usdt": "-0.06572805"
+        },
+        {
+          "time_ms": 1795089840000,
+          "quote_market_mark": "1804.08",
+          "marked_pnl_usdt": "-0.09332805"
+        },
+        {
+          "time_ms": 1795089900000,
+          "quote_market_mark": "1803.9",
+          "marked_pnl_usdt": "-0.08792805"
+        },
+        {
+          "time_ms": 1795089960000,
+          "quote_market_mark": "1803.67",
+          "marked_pnl_usdt": "-0.08102805"
+        },
+        {
+          "time_ms": 1795090020000,
+          "quote_market_mark": "1804.1",
+          "marked_pnl_usdt": "-0.09392805"
+        },
+        {
+          "time_ms": 1795090080000,
+          "quote_market_mark": "1803.8",
+          "marked_pnl_usdt": "-0.08492805"
+        },
+        {
+          "time_ms": 1795090140000,
+          "quote_market_mark": "1802.68",
+          "marked_pnl_usdt": "-0.05132805"
+        },
+        {
+          "time_ms": 1795090200000,
+          "quote_market_mark": "1803.19",
+          "marked_pnl_usdt": "-0.06662805"
+        },
+        {
+          "time_ms": 1795090260000,
+          "quote_market_mark": "1803.52",
+          "marked_pnl_usdt": "-0.07652805"
+        },
+        {
+          "time_ms": 1795090320000,
+          "quote_market_mark": "1803.24",
+          "marked_pnl_usdt": "-0.06812805"
+        },
+        {
+          "time_ms": 1795090380000,
+          "quote_market_mark": "1803.29",
+          "marked_pnl_usdt": "-0.06962805"
+        },
+        {
+          "time_ms": 1795090440000,
+          "quote_market_mark": "1803.85",
+          "marked_pnl_usdt": "-0.08642805"
+        },
+        {
+          "time_ms": 1795090500000,
+          "quote_market_mark": "1804.34",
+          "marked_pnl_usdt": "-0.10112805"
+        },
+        {
+          "time_ms": 1795090560000,
+          "quote_market_mark": "1804.57",
+          "marked_pnl_usdt": "-0.10802805"
+        },
+        {
+          "time_ms": 1795090620000,
+          "quote_market_mark": "1803.81",
+          "marked_pnl_usdt": "-0.08522805"
+        },
+        {
+          "time_ms": 1795090680000,
+          "quote_market_mark": "1803.63",
+          "marked_pnl_usdt": "-0.07982805"
+        },
+        {
+          "time_ms": 1795090740000,
+          "quote_market_mark": "1803.32",
+          "marked_pnl_usdt": "-0.07052805"
+        },
+        {
+          "time_ms": 1795090800000,
+          "quote_market_mark": "1803.92",
+          "marked_pnl_usdt": "-0.08852805"
+        }
+      ],
+      "market_providers": [
+        [
+          "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Futures_Binance&depth=10&trades=1&custom=0&period=1000&symbol=ETH_USDT.swap&from=1795079595&to=1795083600",
+          82781,
+          "38d017eb0036125d6a6fa156e6e686ee14a7d2d328440b937a9062eafd0b3a54"
+        ],
+        [
+          "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Futures_Binance&depth=10&trades=1&custom=0&period=1000&symbol=ETH_USDT.swap&from=1795083600&to=1795086600",
+          52779,
+          "c5741c24ff07b4dd659e99c89b6b607ba6ac834aa40da4f2c68553c5b3bcb042"
+        ],
+        [
+          "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Futures_Binance&depth=10&trades=1&custom=0&period=1000&symbol=ETH_USDT.swap&from=1795086600&to=1795089665",
+          63908,
+          "7339903778178630219dbc256219753b8fe1791ce4f4035498200070a404f608"
+        ],
+        [
+          "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Futures_Binance&depth=10&trades=1&custom=0&period=1000&symbol=ETH_USDT.swap&from=1795089665&to=1795090805",
+          26643,
+          "6db5f84499953f94ce5de591ee749d7df9e98cd9155c62f06e33166e99fb9fe1"
+        ]
+      ],
+      "funding_request": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&symbol=ETH_USDT.funding&eid=Futures_Binance&depth=10&trades=0&custom=0&period=1000&from=1795079600&to=1795090800",
+      "funding_response_sha256": "ff9ef6b7aa2fd89f0614aa1260ffc28219f2a16acedb46cc20a1eecff717f146"
+    }
+  ],
+  "proof": {
+    "archive_sha256": "602c3dfa0537f667c5318137083fafea45523dd4c4150a36d2fb240b2b7a437f",
+    "source_sha256": "1706f4945a523a5ed0fb751c7dca9a1c1dfe59f784a02d342b679dd04ec38161",
+    "prior_60s_payload_sha256": "0e61abc106283d0b29741e9988bc98c4c5e96157e5a118ec6117454f1a1eccb7",
+    "extended_payload_sha256": "73bc176957da35ba0db0851550fce978b531d05ded80e960887012abcbfbb980",
+    "first_receipt_sha256": "9881b1778443d4b1e19ddb08622eb3d81ae0342122c33af82535f0c44810cd60",
+    "repeat_receipt_sha256": "4f9147f8b6afad6c9a4716bccece1b3b50d7c43c270e30516942c514a5d1fa51",
+    "deterministic_except_engine_wall_clock_fields": [
+      "Elapsed",
+      "LoadElapsed"
+    ],
+    "worker_sha256": "312a9e6ca551aca604f1e2ec29ba951117a58163ac82cac282ae5086aad3d13d",
+    "staging_sha256": "1dcc4476b251775ebebb87b6c11c1ed9f7c6da4c66b1d199e5afccadfd011643",
+    "verifier_sha256": "74439442f54b8e18658834e9e9b7ce10efb2bfa86255397aa5ecf75e9d1e882c",
+    "engine_sha256": "10759660cb8d8979176908703326e8e2a83d9f25edc31e11e0b22330f7d3b483",
+    "isolation": {
+      "privateRead": "ERR_ACCESS_DENIED",
+      "network": "EACCES",
+      "node": "v24.18.1"
+    }
+  }
+}
