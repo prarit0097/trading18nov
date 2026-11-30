@@ -1,0 +1,369 @@
+{
+  "schema": "FMZ native recorded-depth alternate BTC spot replay",
+  "coverage": [
+    [
+      5758,
+      "Tested · recorded alternate Binance spot",
+      "Exact authored Penny Jump JavaScript and publisher defaults ran on independent Binance spot BTCUSDT depth and signed trades. Seven roundtrips, zero after-fee wins. Original 2014 venue and quote replay remain outside this scope."
+    ]
+  ],
+  "results": [
+    {
+      "id": 5758,
+      "name": "Penny Jump",
+      "market": "Binance spot BTCUSDT",
+      "period": "2019-09-01 01:00–22:00 UTC",
+      "group": "Exact FMZ source / historical alternate BTCUSDT",
+      "interval": "Recorded book; authored 2s search and 300ms wait; modeled 200ms per API request",
+      "exit": "Seven flat-to-flat 0.01 BTC closures through the original target and stop reprice routes.",
+      "currency": "USDT",
+      "quote_currency": "USDT",
+      "currency_decimal_places": 8,
+      "starting_equity": 10000.0,
+      "gross": -0.1268,
+      "after_fees": -1.4679352,
+      "net": -1.4679352,
+      "fees": 1.3411352,
+      "funding": 0,
+      "execution": 0,
+      "gross_dd": 0.1268,
+      "gross_dd_pct": 1.268e-05,
+      "fee_dd": 1.4679352,
+      "fee_dd_pct": 0.00014679352,
+      "net_dd": 1.4679352,
+      "net_dd_pct": 0.00014679352,
+      "marked_dd": 1.4679352,
+      "marked_dd_pct": 0.00014679352,
+      "gross_wins": 4,
+      "fee_wins": 0,
+      "net_wins": 0,
+      "trades": 7,
+      "unsettled": 0,
+      "mark_to_market_net": -1.4679352,
+      "remaining_unrealized": 0,
+      "source": "https://www.fmz.com/strategy/358"
+    }
+  ],
+  "source": {
+    "pinned_source_url": "https://github.com/fmzquant/strategies/blob/7853bb2bf262c4567ac238d3552d97f0e50cb801/%E9%AB%98%E9%A2%91%E4%BA%A4%E6%98%93%E7%AD%96%E7%95%A5%E4%B9%8B-Penny-Jump.md",
+    "publisher_url": "https://www.fmz.com/strategy/358",
+    "publisher_sha256": "2f18229e432b870c6818be060344cd7ee986725806018a89658cce3110d9abf5",
+    "document_sha256": "33c8e3a044653d324c2548d9afecc67869f33f4cc14f81a2bc775235d7c3a4a7",
+    "source_sha256": "0f50b041fd3b2f09e805e5f40c2b140a7efcf966d7858697b999cc55bf718ed0",
+    "parameters": {
+      "Interval": 2000,
+      "Lot": 0.01,
+      "DisableLog": false,
+      "ElephantAmount": 10,
+      "ElephantSpace": 0.2,
+      "LockCount": 1,
+      "PennyTick": 0.1,
+      "WaitInterval": 5000,
+      "CheckInterval": 300,
+      "ProfitTick": 5,
+      "STTick": 1
+    }
+  },
+  "scope": {
+    "instrument": "Alternative Binance BTCUSDT historical replay. Source is venue-neutral and presets only numeric quote-unit distances; the author names yuan on the distance label and uses dollar examples in the explanatory narrative. No specific original 2014 venue, dates or currency setting was provided.",
+    "fill_model": "Latest observed recorded book for marketable orders. Resting orders fill only upon full order size witnessed by strictly through-limit aggressor volume. 0.10% quote fees each side. No historical queue position, tape impact, or implication for 2014 performance.",
+    "rationale": "Shared fixed historical depth day used for #929, #1527 and #1850. Public defaults unchanged. Starting wallet 10,000 USDT and zero BTC. 10 BTC depth wall keeps this BTC-only."
+  },
+  "input_market_downloads": {
+    "book": {
+      "url": "https://datasets.tardis.dev/v1/binance/book_snapshot_25/2019/09/01/BTCUSDT.csv.gz",
+      "sha256": "a090d111f46b1f1de8813b65f19c70945dfd7fa2fdf941c2ab9c8c85811e5277",
+      "raw_bytes": 19767515,
+      "raw_rows": 438117,
+      "scope_rows": 76758
+    },
+    "prints": {
+      "url": "https://datasets.tardis.dev/v1/binance/trades/2019/09/01/BTCUSDT.csv.gz",
+      "sha256": "443b593b5f43a3097c066bdf373b25f4cc3448af1f7fe7fc0f4d81e9ce4dad81",
+      "raw_bytes": 2973778,
+      "raw_rows": 191324,
+      "scope_rows": 161427
+    }
+  },
+  "audit": {
+    "source_result_counters": {
+      "i": 8,
+      "w": 4,
+      "f": 4
+    },
+    "verified_decisions": {
+      "orders": 131,
+      "wallet": 23,
+      "depth": 34397,
+      "order": 22,
+      "cancel": 8,
+      "profit": 7
+    },
+    "total_market_checks": 34397,
+    "maker_fills": 6,
+    "taker_fills": 8,
+    "orders_by_id": {
+      "1": {
+        "placed_at_us": 1567306436000000,
+        "limit_cents": 960510,
+        "side": "buy",
+        "canceled_at_us": 1567306441700000
+      },
+      "2": {
+        "placed_at_us": 1567307408400000,
+        "limit_cents": 961510,
+        "side": "buy",
+        "book_receive_us": 1567307407615250,
+        "filled_at_us": 1567307408400000,
+        "fill_price_cents": 961503,
+        "type": "taker",
+        "modeled_fee_USDT": "0.0961503"
+      },
+      "3": {
+        "placed_at_us": 1567307409300000,
+        "limit_cents": 961550,
+        "side": "sell",
+        "canceled_at_us": 1567307415500000
+      },
+      "4": {
+        "placed_at_us": 1567307418100000,
+        "limit_cents": 961304,
+        "side": "sell",
+        "book_receive_us": 1567307417527280,
+        "filled_at_us": 1567307418100000,
+        "fill_price_cents": 961304,
+        "type": "taker",
+        "modeled_fee_USDT": "0.0961304"
+      },
+      "5": {
+        "placed_at_us": 1567339230700000,
+        "limit_cents": 957010,
+        "side": "buy",
+        "book_receive_us": 1567339230650143,
+        "filled_at_us": 1567339230700000,
+        "fill_price_cents": 957004,
+        "type": "taker",
+        "modeled_fee_USDT": "0.0957004"
+      },
+      "6": {
+        "placed_at_us": 1567339231600000,
+        "limit_cents": 957050,
+        "side": "sell",
+        "signed_ids": [
+          174858832
+        ],
+        "filled_at_us": 1567339237394057,
+        "fill_price_cents": 957050,
+        "type": "maker",
+        "modeled_fee_USDT": "0.095705"
+      },
+      "7": {
+        "placed_at_us": 1567355348600000,
+        "limit_cents": 956610,
+        "side": "buy",
+        "book_receive_us": 1567355348511183,
+        "filled_at_us": 1567355348600000,
+        "fill_price_cents": 956610,
+        "type": "taker",
+        "modeled_fee_USDT": "0.095661"
+      },
+      "8": {
+        "placed_at_us": 1567355349500000,
+        "limit_cents": 956650,
+        "side": "sell",
+        "signed_ids": [
+          174892279
+        ],
+        "filled_at_us": 1567355362794278,
+        "fill_price_cents": 956650,
+        "type": "maker",
+        "modeled_fee_USDT": "0.095665"
+      },
+      "9": {
+        "placed_at_us": 1567355387800000,
+        "limit_cents": 956610,
+        "side": "buy",
+        "signed_ids": [
+          174892340,
+          174892341,
+          174892342,
+          174892343,
+          174892344
+        ],
+        "filled_at_us": 1567355392215371,
+        "fill_price_cents": 956610,
+        "type": "maker",
+        "modeled_fee_USDT": "0.095661"
+      },
+      "10": {
+        "placed_at_us": 1567355392700000,
+        "limit_cents": 956650,
+        "side": "sell",
+        "signed_ids": [
+          174892357
+        ],
+        "filled_at_us": 1567355401357943,
+        "fill_price_cents": 956650,
+        "type": "maker",
+        "modeled_fee_USDT": "0.095665"
+      },
+      "11": {
+        "placed_at_us": 1567359927300000,
+        "limit_cents": 955010,
+        "side": "buy",
+        "book_receive_us": 1567359926916047,
+        "filled_at_us": 1567359927300000,
+        "fill_price_cents": 955002,
+        "type": "taker",
+        "modeled_fee_USDT": "0.0955002"
+      },
+      "12": {
+        "placed_at_us": 1567359928200000,
+        "limit_cents": 955050,
+        "side": "sell",
+        "signed_ids": [
+          174899471
+        ],
+        "filled_at_us": 1567359932643059,
+        "fill_price_cents": 955050,
+        "type": "maker",
+        "modeled_fee_USDT": "0.095505"
+      },
+      "13": {
+        "placed_at_us": 1567359935400000,
+        "limit_cents": 955010,
+        "side": "buy",
+        "book_receive_us": 1567359934920687,
+        "filled_at_us": 1567359935400000,
+        "fill_price_cents": 955006,
+        "type": "taker",
+        "modeled_fee_USDT": "0.0955006"
+      },
+      "14": {
+        "placed_at_us": 1567359936300000,
+        "limit_cents": 955050,
+        "side": "sell",
+        "canceled_at_us": 1567359946700000
+      },
+      "15": {
+        "placed_at_us": 1567359949300000,
+        "limit_cents": 954665,
+        "side": "sell",
+        "canceled_at_us": 1567359950400000
+      },
+      "16": {
+        "placed_at_us": 1567359953000000,
+        "limit_cents": 954012,
+        "side": "sell",
+        "book_receive_us": 1567359952922549,
+        "filled_at_us": 1567359953000000,
+        "fill_price_cents": 954304,
+        "type": "taker",
+        "modeled_fee_USDT": "0.0954304"
+      },
+      "17": {
+        "placed_at_us": 1567373065600000,
+        "limit_cents": 964575,
+        "side": "buy",
+        "signed_ids": [
+          174929582
+        ],
+        "filled_at_us": 1567373071075921,
+        "fill_price_cents": 964575,
+        "type": "maker",
+        "modeled_fee_USDT": "0.0964575"
+      },
+      "18": {
+        "placed_at_us": 1567373071500000,
+        "limit_cents": 964615,
+        "side": "sell",
+        "canceled_at_us": 1567373072800000
+      },
+      "19": {
+        "placed_at_us": 1567373075400000,
+        "limit_cents": 964150,
+        "side": "sell",
+        "canceled_at_us": 1567373076500000
+      },
+      "20": {
+        "placed_at_us": 1567373079100000,
+        "limit_cents": 964017,
+        "side": "sell",
+        "canceled_at_us": 1567373080200000
+      },
+      "21": {
+        "placed_at_us": 1567373082800000,
+        "limit_cents": 963957,
+        "side": "sell",
+        "canceled_at_us": 1567373083900000
+      },
+      "22": {
+        "placed_at_us": 1567373086500000,
+        "limit_cents": 963844,
+        "side": "sell",
+        "book_receive_us": 1567373085849815,
+        "filled_at_us": 1567373086500000,
+        "fill_price_cents": 964034,
+        "type": "taker",
+        "modeled_fee_USDT": "0.0964034"
+      }
+    },
+    "realized_gross_fee_pairs": [
+      [
+        "-0.0199",
+        "0.1922807"
+      ],
+      [
+        "0.0046",
+        "0.1914054"
+      ],
+      [
+        "0.004",
+        "0.191326"
+      ],
+      [
+        "0.004",
+        "0.191326"
+      ],
+      [
+        "0.0048",
+        "0.1910052"
+      ],
+      [
+        "-0.0702",
+        "0.1909310"
+      ],
+      [
+        "-0.0541",
+        "0.1928609"
+      ]
+    ],
+    "binance_signed_prints": {
+      "url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2019-09-01.zip",
+      "sha256": "4fb4f059219aeed3ef142fea3d82bf133e308d3fefcd9c6295f4708d7b1f53ad",
+      "verified_raw_ids": 10,
+      "verified_fields": [
+        "ID",
+        "time",
+        "price",
+        "size",
+        "aggressor"
+      ]
+    }
+  },
+  "proof": {
+    "input_sha256": "dc648a787269c79713e228797a2cff923e53341647f7e68efad70e1d03c9d2d1",
+    "source_sha256": "0f50b041fd3b2f09e805e5f40c2b140a7efcf966d7858697b999cc55bf718ed0",
+    "engine_sha256": "10759660cb8d8979176908703326e8e2a83d9f25edc31e11e0b22330f7d3b483",
+    "recorded_sha256": "a27dd0dbaeea95cf7919bb96b26376db16c165d408316e78d0da57e3311cd845",
+    "worker_sha256": "25c418dc4b9391b2bf82741a5717d3dce70a13f240c8cea868ec529335e1baa7",
+    "identical_first_repeat_sha256": "238f5428b36445ea20d4eea044ec9e029747dbcf282c2e2e2de11c71a0ff21a8",
+    "sandbox": {
+      "privateRead": "ERR_ACCESS_DENIED",
+      "network": "EACCES",
+      "node": "v24.18.1"
+    },
+    "stage_sha256": "978f249adb518a8f36b32f6671420240d384dae132b436a4ce66b3fe5cd7b46e",
+    "verifier_sha256": "794b197c2cfd7d318f0b68dd2911ebc8f030f0eb2a9bb3ed27adb9102be1800c"
+  }
+}

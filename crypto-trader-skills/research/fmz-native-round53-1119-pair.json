@@ -1,0 +1,116 @@
+{
+  "coverage": [
+    [
+      1119,
+      "Tested · original OKEx REST calendar hedge on dated BTC contracts",
+      "The unchanged JavaScript and exact published defaults run against synchronized official BTC quarter and last weekly L2, with shared liquidity, causal signed prints and separately reconciled BTC balance. Ten paired opens fully modelled and zero exit triggers in this day."
+    ]
+  ],
+  "results": [
+    {
+      "id": 1119,
+      "market": "OKX BTC-USD-260925 / BTC-USD-260904 inverse pair",
+      "quote_currency": "BTC",
+      "period": "2026-09-03 00:00:01–23:59:59 UTC",
+      "interval": "Recorded L2 and signed trades / source 500 ms polls",
+      "group": "Original JavaScript / OKEx REST calendar hedge",
+      "exit": "Ten paired hedges open at study cutoff",
+      "gross": 0,
+      "fees": 0,
+      "after_fees": 0,
+      "net": 0,
+      "execution": 0,
+      "funding": 0,
+      "gross_dd": 0,
+      "fee_dd": 0,
+      "net_dd": 0,
+      "net_dd_pct": 0,
+      "gross_wins": 0,
+      "fee_wins": 0,
+      "net_wins": 0,
+      "trades": 0,
+      "unsettled": 10
+    }
+  ],
+  "source": {
+    "publisher": "https://www.fmz.com/strategy/144406",
+    "archive_commit": "7853bb2bf262c4567ac238d3552d97f0e50cb801",
+    "source_document_sha256": "c4eff0107ca630d5cd9c5488a09a92e023aa805e10ec697b2ebbc3a2f3371166",
+    "script_sha256": "8fef2f8d43d45f8d14e88617304617f0c3da0f5e4eba5274b944d3a745d4c860",
+    "publisher_html_sha256": "7728ac1e3f3b0346ff47506627b06dd41d62baa5f2b49697cc247d42f18d22fa",
+    "params": {
+      "_Begin": 1,
+      "_Add": 1,
+      "_Profit": 1,
+      "_Count": 10,
+      "_ContractNum": 1
+    },
+    "contract_discontinuation": "https://www.okx.com/zh-hans-sg/help/okx-to-discontinue-weekly-expiry-dates-for-coin-margined-expiry-futures",
+    "expiry_and_face_spec": "https://www.okx.com/en-us/help/expiry-futures",
+    "orderbook_index_api": "https://app.okx.com/api/v5/public/market-data-history?module=4&instType=FUTURES&instFamilyList=BTC-USD&dateAggrType=daily&begin=1788436800000&end=1788436800000",
+    "orderbook_input": "https://static.okx.com/cdn/okx/match/orderbook/pro/L2/400lv/daily/20260903/BTC-USD-futureschain-L2orderbook-400lv-2026-09-03.tar.gz",
+    "trades_input": "https://static.okx.com/cdn/okex/traderecords/trades/monthly/202609/BTC-USD-futureschain-trades-2026-09.zip?v=1001"
+  },
+  "proof": {
+    "raw_market_sha256": {
+      "book": "006847cbfb2ea44bbcee190df6956d751ee0971f2921df5bb03788de8316e833",
+      "trades": "bcff25ee007aa36b8abf30cf66ba892c943fbc2ae7e627e43a0aac20f47060d2"
+    },
+    "input_sha256": "751c3bb098af4087cd5e58210bad72aa43475b40c1c2591385663ac92ffe02e0",
+    "signed_input_sha256": "a5eb3f5112cc01ef01a518c3673cd9fab305c85c20f5ec712d3ede1ed9f5dcf7",
+    "identical_isolated_receipts_sha256": "330cb4409bd740da2d4c344952b8b4de8ef92bddc9f7e37ccb4573158536cc75",
+    "worker_sha256": "16ae313465428483d305055592bf38807c2555f86331011e1e37ff074b468f77",
+    "node_sha256": "ac51903c4c111815d52280b1fdcc8da067cbb37e2fe1a765097b85c3292c8582",
+    "launcher_sha256": "ac4c2ddfde33c1006aed4dcf0329303a11dcb51dd095fdbf04b9d8f1155aa2f9",
+    "polls_each_instrument": 172797,
+    "marks_independently_reconciled": 172797,
+    "market_coverage": {
+      "BTC-USD-260904": {
+        "book_events_applied": 557986,
+        "snapshots": 96,
+        "signed_trades_in_day": 1666,
+        "max_book_age_ms": 16531
+      },
+      "BTC-USD-260925": {
+        "book_events_applied": 1773877,
+        "snapshots": 96,
+        "signed_trades_in_day": 17452,
+        "max_book_age_ms": 5387
+      }
+    },
+    "minimum_exit_spread_usd": 133.9,
+    "maximum_exit_threshold_usd": 9,
+    "marketable_legs": 13,
+    "resting_short_fills": 7,
+    "resting_remaining": 0,
+    "rejected": 0,
+    "strict_through_trade": {
+      "instrument_name": "BTC-USD-260925",
+      "trade_id": "1949075",
+      "side": "buy",
+      "price": "77483.4",
+      "size": "10.8",
+      "created_time": "1788393604851",
+      "source": "0",
+      "modeled_quantity": 7.0
+    }
+  },
+  "terminal": {
+    "quarter_shorts": 10,
+    "weekly_longs": 10,
+    "closed_round_trips": 0,
+    "closed_win_rate": null,
+    "marked_gross_btc": -2.4839468040687537e-06,
+    "fees_paid_btc": 1.0210012166406578e-05,
+    "marked_net_btc": -1.2693958970475332e-05,
+    "marked_max_drawdown_btc": 1.7469569647201447e-05,
+    "collateral_btc": 0.2
+  },
+  "method": [
+    "The publisher supplied the strategy, parameter defaults and tenor choices. The replay selected the last complete trading day before the weekly contract ended and provided 0.1 BTC per exchange object.",
+    "Historical book and signed trade data drive a custom FMZ host adapter in an offline Windows AppContainer. The source code and its 500 ms loop are unchanged.",
+    "Consume available dated book levels once across all simultaneous intents. Resting sells require distinct later signed taker-buy print volume strictly through their limits in order submission order. Fills are conditional on the model, with no observed private queue identity or measured order entry latency.",
+    "Fees are modeled at 0.05% taker and 0.02% maker. BTC inverse mark variation uses contemporaneous top-of-book midpoint and $100 face. No forced close, settlement, funding or roll crosses the chosen day.",
+    "The workbook performance row records closed-lot P&L, fees and drawdown. The open-inventory fees, unrealized marks and mark-equity drawdown are reported separately here."
+  ]
+}

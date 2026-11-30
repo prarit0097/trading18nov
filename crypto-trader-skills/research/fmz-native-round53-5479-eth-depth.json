@@ -1,0 +1,160 @@
+{
+  "schema": "FMZ original two-venue ETH spot source and same-market alternative day",
+  "coverage": [
+    [
+      5479,
+      "Tested · recorded same-venue ETH/USD no-order day",
+      "Original Bitfinex and OKCoin ETH spot code and 1.02 ratio executed unchanged on both venue order books for the first overlapping free sample day. No threshold breach, orders or closes. Saved January–August 2018 data remain unavailable in checked archives."
+    ]
+  ],
+  "results": [
+    {
+      "id": 5479,
+      "name": "Cross-platform arbitrage test",
+      "source": "https://www.fmz.com/strategy/115574",
+      "market": "Bitfinex and OKCoin spot ETH/USD",
+      "period": "2019-12-01 00:05–24:00 UTC",
+      "group": "Exact FMZ source / same-venue alternate day",
+      "interval": "Causal five-level depth; modeled 200ms per API call",
+      "exit": "No signal or submitted order. Initial ETH was held and marked at each venue's observed best bid.",
+      "currency": "USD",
+      "quote_currency": "USD",
+      "currency_decimal_places": 8,
+      "starting_equity": 13032.5,
+      "gross": 0,
+      "fees": 0,
+      "net": 0,
+      "after_fees": 0,
+      "funding": 0,
+      "execution": 0,
+      "trades": 0,
+      "gross_dd": 0,
+      "gross_dd_pct": 0,
+      "fee_dd": 0,
+      "fee_dd_pct": 0,
+      "net_dd": 0,
+      "net_dd_pct": 0,
+      "gross_wins": 0,
+      "fee_wins": 0,
+      "net_wins": 0,
+      "unsettled": 0,
+      "mark_to_market_net": -5.7,
+      "marked_dd": 105.3,
+      "marked_dd_pct": 0.008079800498753117
+    }
+  ],
+  "scope": {
+    "saved_period": "2018-01-01 00:00 to 2018-08-01 14:00 as in publisher header",
+    "selected_period": "First free first-of-month sample after overlapping documented dataset coverage. Start five minutes into day for books to initialize.",
+    "source_clock": "Matched both feeds independently by monotonic max(exchange event, dataset receipt) clock. Five depth levels. Sequential 200ms latency per call.",
+    "fees": "No fees were incurred in replay because no order path was reached. Market-buy adapter and fills were not exercised.",
+    "prices": "Closed equity reflects orders. Marked equity separately includes 10 ETH seeded per exchange and retains the latest received bid on each venue."
+  },
+  "official_market_settings": {
+    "Bitfinex market buy units": "base ETH",
+    "source": "https://www.fmz.com/syntax-guide/exchanges/cex/bitfinex",
+    "legacy OKCoin_EN quote currency": "USD",
+    "legacy source": "https://www.fmz.com/bbs-topic/2362"
+  },
+  "source_documents": {
+    "pinned_document_sha256": "935f13deac7932d87ebcfc7b598148225426afd34c97a56a4c22ed6a82517f17",
+    "source_url": "https://github.com/fmzquant/strategies/blob/7853bb2bf262c4567ac238d3552d97f0e50cb801/%E8%B7%A8%E5%B9%B3%E5%8F%B0%E5%A5%97%E5%88%A9%E6%96%B0%E6%89%8B%E6%B5%8B%E8%AF%95.md"
+  },
+  "depth_inputs": [
+    {
+      "url": "https://datasets.tardis.dev/v1/bitfinex/book_snapshot_5/2019/12/01/ETHUSD.csv.gz",
+      "sha256": "3931e63d0ec035b6df7630714cd4c1f109c88fe8e945553b0545854e08581ec9",
+      "bytes": 23668888,
+      "rows": 1897669,
+      "same_timestamp_rows": 0,
+      "first_us": 1575158400279400,
+      "last_us": 1575244799934265,
+      "instrument_metadata": {
+        "id": "ETHUSD",
+        "type": "spot",
+        "dataTypes": [
+          "trades",
+          "incremental_book_L2",
+          "quotes",
+          "book_snapshot_5",
+          "book_snapshot_25",
+          "book_ticker"
+        ],
+        "availableSince": "2019-05-23T00:00:00.000Z",
+        "availableTo": "2026-11-30T00:00:00.000Z"
+      }
+    },
+    {
+      "url": "https://datasets.tardis.dev/v1/okcoin/book_snapshot_5/2019/12/01/ETH-USD.csv.gz",
+      "sha256": "dc40085bac8f083c44a0c323d4f6f8208477554808ba5fcab12010bf378f6173",
+      "bytes": 7083701,
+      "rows": 320908,
+      "same_timestamp_rows": 0,
+      "first_us": 1575158402053385,
+      "last_us": 1575244799861064,
+      "instrument_metadata": {
+        "id": "ETH-USD",
+        "type": "spot",
+        "dataTypes": [
+          "trades",
+          "incremental_book_L2",
+          "quotes",
+          "book_snapshot_5",
+          "book_snapshot_25",
+          "book_ticker"
+        ],
+        "availableSince": "2019-11-19T00:00:00.000Z",
+        "availableTo": "2025-10-01T00:00:00.000Z"
+      }
+    }
+  ],
+  "audit": {
+    "depth": [
+      107625,
+      107625
+    ],
+    "accounts": [
+      107625,
+      107624
+    ],
+    "completed": [
+      53812,
+      53812
+    ],
+    "maxRate": [
+      1.007581803671189,
+      0.9964150432900433
+    ],
+    "maxBookAge": [
+      10714847,
+      28862906
+    ],
+    "submissions": [],
+    "terminal": [
+      [
+        1575244799400000,
+        1575244799392304
+      ],
+      [
+        1575244799800000,
+        1575244799759071
+      ]
+    ],
+    "cutoff": 1575244800000000,
+    "depth_witness_sha256": "eddd627e6525907bfe15776290b06a31e372732d5384a1553207b82f3602aa8d"
+  },
+  "proof": {
+    "input_sha256": "d1be5655b26eca80b6a2c3072c5ae808d0c60ee2b06a3664298fc35943866967",
+    "source_sha256": "963ce63dee63ab4cf42db9c4d8661af21fa1f97c65fb92794785865403b7e075",
+    "engine_sha256": "10759660cb8d8979176908703326e8e2a83d9f25edc31e11e0b22330f7d3b483",
+    "worker_sha256": "7c227c8e6f9828a98df8d7027e73682f286be01f3b89623c4f96b9ae67d10d6a",
+    "native_first_repeat_sha256": "0fe9be0495548f7f3ff294f72e6d7ea61124aa597e4816a5479bed6d094db572",
+    "stage_sha256": "ef7189e0d6d8fb1547195fc9dda8aa27115a5209cb0f33f43a8873efc7a41c86",
+    "verifier_sha256": "8eb1dd7844aa6dc18e2c160c528cd2a79de2104863cd831f46ec30304bfd6b3f",
+    "sandbox": {
+      "privateRead": "ERR_ACCESS_DENIED",
+      "network": "EACCES",
+      "node": "v24.18.1"
+    }
+  }
+}

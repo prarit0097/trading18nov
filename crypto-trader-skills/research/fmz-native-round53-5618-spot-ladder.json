@@ -1,0 +1,239 @@
+{
+  "schema": "Original FMZ BTC spot flash-crash ladder and publisher market-scope audit",
+  "coverage": [
+    [
+      5618,
+      "Tested · recorded BTC spot ladder with timing sensitivity",
+      "Source runs unchanged. The native backtester resolves fractional ticks and recorded Binance trades bound the modeled fills. Raw 300-second sleep and author-clarified 300ms are reported separately."
+    ],
+    [
+      4697,
+      "Excluded · authored LTC and CET scope outside BTC/ETH",
+      "The only published deployment is CoinEx LTC/USDT with a second CET profit account and automatic CET sell logic. No authored BTC or ETH variant is supplied."
+    ]
+  ],
+  "results": [
+    {
+      "id": 5618,
+      "name": "Flash-crash ladder",
+      "market": "Binance spot BTCUSDT",
+      "period": "2019-09-01 01:00–22:00 UTC",
+      "group": "Recorded depth / archive 300s and nearest-cent venue model",
+      "interval": "300s source sleep after quote ladder, 200ms modeled API latency",
+      "exit": "FIFO reductions of BTC including valued starting inventory. Terminal BTC marked at recorded bid.",
+      "currency": "USDT",
+      "quote_currency": "USDT",
+      "currency_decimal_places": 8,
+      "starting_equity": 25384.656,
+      "gross": 10.597,
+      "fees": 7.23805,
+      "after_fees": 3.35895,
+      "net": 3.35895,
+      "funding": 0,
+      "execution": 0,
+      "gross_dd": 0.337,
+      "gross_dd_pct": 1.3274684699649622e-05,
+      "fee_dd": 3.13789,
+      "fee_dd_pct": 0.00012361365070300736,
+      "net_dd": 3.13789,
+      "net_dd_pct": 0.00012361365070300736,
+      "gross_wins": 2,
+      "fee_wins": 1,
+      "net_wins": 1,
+      "trades": 3,
+      "unsettled": 1,
+      "remaining_unrealized": 102.563,
+      "mark_to_market_net": 101.1282525,
+      "marked_dd": 218.0426975,
+      "marked_dd_pct": 0.008570553127222031,
+      "all_fees": 12.0317475,
+      "source": "https://github.com/fmzquant/strategies/blob/7853bb2bf262c4567ac238d3552d97f0e50cb801/%E9%97%AA%E5%B4%A9%E6%9C%BA%E5%99%A8%E4%BA%BA-%E6%95%99%E5%AD%A6.md"
+    },
+    {
+      "id": 5618,
+      "name": "Flash-crash ladder",
+      "market": "Binance spot BTCUSDT",
+      "period": "2019-09-01 01:00–22:00 UTC",
+      "group": "Recorded depth / author comment 300ms and nearest-cent venue model",
+      "interval": "0.3s source sleep after quote ladder, 200ms modeled API latency",
+      "exit": "FIFO reductions of BTC including valued starting inventory. Terminal BTC marked at recorded bid.",
+      "currency": "USDT",
+      "quote_currency": "USDT",
+      "currency_decimal_places": 8,
+      "starting_equity": 25384.656,
+      "gross": 13.145,
+      "fees": 2.436715,
+      "after_fees": 10.708285,
+      "net": 10.708285,
+      "funding": 0,
+      "execution": 0,
+      "gross_dd": 0.0,
+      "gross_dd_pct": 0.0,
+      "fee_dd": 0.0,
+      "fee_dd_pct": 0.0,
+      "net_dd": 0.0,
+      "net_dd_pct": 0.0,
+      "gross_wins": 1,
+      "fee_wins": 1,
+      "net_wins": 1,
+      "trades": 1,
+      "unsettled": 1,
+      "remaining_unrealized": 96.96,
+      "mark_to_market_net": 107.668285,
+      "marked_dd": 213.088,
+      "marked_dd_pct": 0.008374425743782062,
+      "all_fees": 2.436715,
+      "source": "https://github.com/fmzquant/strategies/blob/7853bb2bf262c4567ac238d3552d97f0e50cb801/%E9%97%AA%E5%B4%A9%E6%9C%BA%E5%99%A8%E4%BA%BA-%E6%95%99%E5%AD%A6.md"
+    }
+  ],
+  "source": {
+    "5618": {
+      "id": 5618,
+      "archive_url": "https://github.com/fmzquant/strategies/blob/7853bb2bf262c4567ac238d3552d97f0e50cb801/%E9%97%AA%E5%B4%A9%E6%9C%BA%E5%99%A8%E4%BA%BA-%E6%95%99%E5%AD%A6.md",
+      "document_sha256": "27d3582cff82d56da9be47c09b49afdd6f4e4c5b9993db1fefaa1589f49c1d65",
+      "publisher_url": "https://www.fmz.com/strategy/118939",
+      "publisher_capture_sha256": "916a22eca808f5bbc977ae39cf78b834ce1be3e6c8d71b3b2c54e310fefca0e9",
+      "parameters": {
+        "Spread": 50,
+        "OrderSize": 0.1,
+        "SpreadTimes": true,
+        "TotalBuy": 3,
+        "TotalSell": 3,
+        "Interval": 300,
+        "fee": 0.25
+      },
+      "source_sha256": "cfe40541bf1f0659da7ce17c37f7afe9472e8379454ecf2d984cf4e068d9979e"
+    },
+    "4697": {
+      "id": 4697,
+      "archive_url": "https://github.com/fmzquant/strategies/blob/7853bb2bf262c4567ac238d3552d97f0e50cb801/%E6%96%B0%E6%89%8B%E4%B8%8A%E8%B7%AFCoinEx%E4%BA%A4%E6%98%93-LTC_USDT.md",
+      "document_sha256": "714d3d5f37ff4fd632ce5b6815c9764c0c150b12a65cfdefae6dcbe90f2aeab2",
+      "publisher_url": "https://www.fmz.com/strategy/103464",
+      "publisher_capture_sha256": "0864c91d95b35f8727405f298ae7a37c0044db78ee2d340a502ca656f62d755c",
+      "parameters": {
+        "MinSpace": 0.06,
+        "MaxSpace": 0.03,
+        "SlidePrice": 0.01,
+        "RetryDelay": 500,
+        "MinStock": 0.001,
+        "OrderAmount": 0.02,
+        "Precision": 2
+      },
+      "source_sha256": "98aa0f1d786146ff6475760e62c87374dc9f76165ebe69b99d6280ae43653a1b"
+    }
+  },
+  "audit": [
+    {
+      "ticks": 229,
+      "order_lifecycle": {
+        "order": 5725,
+        "cancel": 5695,
+        "fill": 5
+      },
+      "witnesses": 33,
+      "pending_at_end": 25,
+      "model": {
+        "name": "archive 300s and nearest-cent venue model",
+        "interval": 300,
+        "strictTick": false,
+        "base": 1.6,
+        "fee": 0.0025,
+        "volume": 1
+      }
+    },
+    {
+      "ticks": 2431,
+      "order_lifecycle": {
+        "order": 60775,
+        "cancel": 60766,
+        "fill": 1
+      },
+      "witnesses": 1,
+      "pending_at_end": 8,
+      "model": {
+        "name": "author comment 300ms and nearest-cent venue model",
+        "interval": 0.3,
+        "strictTick": false,
+        "base": 1.6,
+        "fee": 0.0025,
+        "volume": 1
+      }
+    }
+  ],
+  "precision_probe": {
+    "native_buy_request_to_rounded_resting_order": [
+      [
+        9566.235,
+        9566.24
+      ],
+      [
+        9516.235,
+        9516.24
+      ],
+      [
+        9466.235,
+        9466.24
+      ],
+      [
+        9516.236,
+        9516.24
+      ],
+      [
+        9516.234,
+        9516.23
+      ],
+      [
+        9566.225,
+        9566.22
+      ],
+      [
+        9566.245,
+        9566.24
+      ],
+      [
+        9566.255,
+        9566.26
+      ],
+      [
+        9566.265,
+        9566.26
+      ]
+    ],
+    "strict_tick_control_rejections": 84000,
+    "strict_tick_control_fills": 0
+  },
+  "scope": {
+    "calendar": "Shared historical Binance BTCUSDT market feed for 2019-09-01 01:00–22:00 UTC. Study selection with 10,000 USDT and 1.6 BTC initial holding.",
+    "matching": "Nearest-cent ties-to-even venue prices measured in an isolated FMZ backtester. The modeled maker order fills at its limit after confirmed opposite signed trade quantity strictly through that limit. Resting queue position and unobserved live fills remain unknown.",
+    "fees": "0.25% quote-equivalent modeled on each side as suggested by the source fee parameter. Results count closes of opening marked inventory as FIFO reductions. Portfolio marks include existing BTC exposure.",
+    "timing": "Archived Interval=300 produces 300 seconds of sleep. The publisher replied that 300ms was intended. The extra result row passes Interval=0.3 without editing the executable. Cancellation, sizing and API delays retain the same modeling in both."
+  },
+  "official_print_archive": {
+    "url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2019-09-01.zip",
+    "sha256": "4fb4f059219aeed3ef142fea3d82bf133e308d3fefcd9c6295f4708d7b1f53ad",
+    "verified_raw_ids": 34,
+    "verified_fields": [
+      "ID",
+      "time",
+      "price",
+      "size",
+      "aggressor"
+    ]
+  },
+  "proof": {
+    "scope_receipt_sha256": "ce7bdda8fcce3342df39466cfcaf4e84171a1d7d7601d3deffca4034da47a04e",
+    "tick_probe_receipt_sha256": "3cfbe47f42fd751adf2017ab4708f1e5bf977fdb81374e529fd63f3d41c17dbb",
+    "tick_probe_worker_sha256": "ddd92244057624d36da10da71fd7c529d34288b2a688d3149356736fa1ca99d3",
+    "stage_sha256": "adacc61cb94c2c8ce477713dcec346d4804872fd2415eb8415e9edee298ef38e",
+    "verifier_sha256": "2f982e1110324173cbb8575fefd0490e431f2be05ae7f7df5d694b37530245e9",
+    "isolation": {
+      "privateRead": "ERR_ACCESS_DENIED",
+      "network": "EACCES",
+      "node": "v24.18.1"
+    },
+    "input_sha256": "132e47cfd90cde5e31b3bc76ac868c6e7568659fcedcbe8fbc916eb7a106ba0c",
+    "worker_sha256": "048395e2bc74add5e3650698f4e80887154cd16ef19e0066a6b6f4d0504bb008",
+    "engine_sha256": "10759660cb8d8979176908703326e8e2a83d9f25edc31e11e0b22330f7d3b483",
+    "recorded_sha256": "a27dd0dbaeea95cf7919bb96b26376db16c165d408316e78d0da57e3311cd845"
+  }
+}
