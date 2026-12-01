@@ -1,0 +1,1470 @@
+{
+  "id": 5004,
+  "title": "Moving Average Envelop Channel Trend Following Strategy",
+  "coverage": [
+    [
+      5004,
+      "Tested · Independent HatiKO v1 signed Binance replay",
+      "Original HatiKO v1 logic and publisher 50,000-USDT starting capital, replayed over the preset native dates with observed signed trade-through and displayed top-of-book size. Six BTC and five ETH lots close flat, with fees, funding, and independently verified drawdown. The original FMZ simulation ledger remains unreproduced."
+    ]
+  ],
+  "results": [
+    {
+      "id": 5004,
+      "source": "https://github.com/fmzquant/strategies/blob/7853bb2bf262c4567ac238d3552d97f0e50cb801/%E7%A7%BB%E5%8A%A8%E5%B9%B3%E5%9D%87envelop%E9%80%9A%E9%81%93%E8%B6%8B%E5%8A%BF%E8%B7%9F%E8%B8%AA%E7%AD%96%E7%95%A5Moving-Average-Envelop-Channel-Trend-Following-Strategy.md",
+      "source_sha256": "1630b9461ddad2eea00d68ea1b95307d6deace8950bb21764773903f6122d9c4",
+      "group": "FMZ Pine · HatiKO v1 author rules with dated signed Binance execution evidence",
+      "period": "FMZ saved window · Oct 23–Nov 22 2023 UTC+08",
+      "market": "BTCUSDT",
+      "interval": "1h",
+      "archive_interval": "1h plus dated aggregate trades and top-of-book updates",
+      "currency": "USDT",
+      "quote_currency": "USDT",
+      "market_data": "Official Binance USDⓈ-M data, signed maker flag and executable displayed size",
+      "exit": "Original linked SMA limits plus source market closes at first full displayed capacity",
+      "trades": 6,
+      "unsettled": 0,
+      "execution": 0.0,
+      "gross_wins": 4,
+      "fee_wins": 4,
+      "net_wins": 4,
+      "gross": 1013.1368,
+      "after_fees": 847.5414709,
+      "fees": 165.5953291,
+      "funding": 14.74464105250329,
+      "net": 862.2861119525032,
+      "gross_dd": 1968.8014,
+      "fee_dd": 2074.72991438,
+      "net_dd": 2059.9852733274965,
+      "net_dd_pct": 0.041199705466549934
+    },
+    {
+      "id": 5004,
+      "source": "https://github.com/fmzquant/strategies/blob/7853bb2bf262c4567ac238d3552d97f0e50cb801/%E7%A7%BB%E5%8A%A8%E5%B9%B3%E5%9D%87envelop%E9%80%9A%E9%81%93%E8%B6%8B%E5%8A%BF%E8%B7%9F%E8%B8%AA%E7%AD%96%E7%95%A5Moving-Average-Envelop-Channel-Trend-Following-Strategy.md",
+      "source_sha256": "1630b9461ddad2eea00d68ea1b95307d6deace8950bb21764773903f6122d9c4",
+      "group": "FMZ Pine · HatiKO v1 author rules with dated signed Binance execution evidence",
+      "period": "FMZ saved window · Oct 23–Nov 22 2023 UTC+08",
+      "market": "ETHUSDT",
+      "interval": "1h",
+      "archive_interval": "1h plus dated aggregate trades and top-of-book updates",
+      "currency": "USDT",
+      "quote_currency": "USDT",
+      "market_data": "Official Binance USDⓈ-M data, signed maker flag and executable displayed size",
+      "exit": "Original linked SMA limits plus source market closes at first full displayed capacity",
+      "trades": 5,
+      "unsettled": 0,
+      "execution": 0.0,
+      "gross_wins": 4,
+      "fee_wins": 4,
+      "net_wins": 4,
+      "gross": 1105.55119,
+      "after_fees": 991.761028034,
+      "fees": 113.790161966,
+      "funding": 54.50040495206495,
+      "net": 1046.2614329860648,
+      "gross_dd": 752.6142,
+      "fee_dd": 772.607221776,
+      "net_dd": 736.4530234460295,
+      "net_dd_pct": 0.01442797294611713
+    }
+  ],
+  "source_provenance": {
+    "pinned_author_facade_revision": {
+      "version": "1.0",
+      "published_at": "2020-01-26T10:01:46.379255Z",
+      "access": "open_no_auth",
+      "source_sha256_lf": "32e83501f608ca778e111123af225c8a7de2f4a855e8e773191751f66526946d",
+      "pinned_pine_body_equal_after_excluding_fmz_assignment": true
+    },
+    "official_author": "https://www.tradingview.com/script/QVIOQozI-hatiko-envelopes/",
+    "fmz_source_public": "https://www.fmz.com/strategy/433004",
+    "native_snapshot_reconstruction": "fmz-native-round89-5004-lineage-broker.json",
+    "native_snapshot_reconstruction_sha256": "59d839d6c38c2f05371628ede9efece090e1751f41a51a70a9c0454394d9c46d",
+    "capital": "Native screenshot observes 50,000 USDT. The exact converted Pine body sizes from 50,000 plus strategy.netprofit. The independent replay gives each market its own 50,000 starting equity and funds the authored amounts through its modeled futures margin.",
+    "asset_scope": "Binance USDⓈ-M perpetual BTC/USDT matches the FMZ preset. The original author explicitly allowed any crypto pair on any exchange or timeframe. The ETH/USDT run applies the unchanged same author parameters on the other contract."
+  },
+  "replay_policy": {
+    "window": [
+      "2023-10-22T16:00:00+00:00",
+      "2023-11-21T16:00:00+00:00"
+    ],
+    "signal": "Three closed 1h OHLC4 candles, rounded SMA, ±4/7/10 percent grid and default size adjustment, source trade gates. 1h clock confirmed to the exchange. Distinct entry IDs and linked exit limits follow documented Pine v4 intent. Use closed P&L less closed fees in sizing while keeping funding in the wallet. Parameters fixed across BTC and ETH.",
+    "resting_model": "A modeled resting order fills in full at its specified price only after one recorded aggregate trade of sufficient unused quantity goes strictly through it in the aggressor direction. Order presence must precede the raw timestamp. Opposite directions and price equality receive no witness.",
+    "market_model": "Source strategy.close follows the prior closed hourly condition. The model waits for the first uncrossed recorded top-of-book update with enough displayed size after both venue quote timestamps exceed the hourly evaluation boundary, bounded at 30 seconds. Concurrent same-side exits share one quote cap. The available size applies to the combined close, and exact bid/ask prices already include the spread.",
+    "fees": "Fixed 0.02% maker and 0.05% taker modeling based on Binance's published regular-user example. Historical personal tier, subsidies and queue priority are unknown.",
+    "funding": "Exact official USD-M funding timestamps and per-asset rates, and direct REST mark price if present. Missing October settlement reference uses the official mark candle's hourly open. Allocate signed cash per linked lot and retain source provenance.",
+    "drawdown": "Workbook fields show net chronological closed-lot equity drawdown grouping simultaneous exits before updating equity. Hour-end official marked futures equity drawdown includes open positions and paid funding/fees. Intrahour true maximum drawdown remains unmeasured.",
+    "leverage": "The modeled feedback loop uses 10x initial margin. An independent mark-extrema bound at all states shows that 4x would also have enough initial margin during the sample. This is modeling of available cash, without native venue maintenance/liquidation, fee-tier attribution, or book self-impact.",
+    "archive_filter": "Venue hourly OHLC prevents reading full daily files in hours where neither a resting price nor a market exit is reachable. This only excludes impossible fills; order submission and cancellation use earlier confirmed information. Read every print in selected hours and retain exact discrepancy with hourly OHLC where recorded trade aggregation differs.",
+    "remaining_boundary": "Model uses observed exchange records as independent matching witnesses. No historical queue entitlement or original venue account execution is claimed. The native FMZ screenshot is a different broker simulation, with unresolved underlying order log, fee terms and broker-specific rules. These small samples are insufficient for forward qualification."
+  },
+  "references": {
+    "pine_v4_strategy_semantics": "https://www.tradingview.com/pine-script-docs/v4/essential/strategies/",
+    "published_binance_fee_example": "https://www.binance.com/en-AU/support/faq/detail/360033544231",
+    "binance_archive_schema": "https://github.com/binance/binance-public-data",
+    "binance_best_quote_stream": "https://developers.binance.com/docs/derivatives/usds-margined-futures/websocket-market-streams/Individual-Symbol-Book-Ticker-Streams",
+    "binance_funding_history": "https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Get-Funding-Rate-History"
+  },
+  "official_daily_archives": {
+    "BTCUSDT-aggTrades-2023-10-23.zip": {
+      "bytes": 44893254,
+      "checksum": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2023-10-23.zip.CHECKSUM",
+      "date": "2023-10-23",
+      "market": "BTCUSDT",
+      "part": "aggTrades",
+      "sha256": "5658fbec2645d773f5188b99476acda222bd253c3807ef7cd6666d99102d011b",
+      "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2023-10-23.zip"
+    },
+    "BTCUSDT-aggTrades-2023-10-24.zip": {
+      "bytes": 56157647,
+      "checksum": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2023-10-24.zip.CHECKSUM",
+      "date": "2023-10-24",
+      "market": "BTCUSDT",
+      "part": "aggTrades",
+      "sha256": "839db2652e093353b59a43cd46f7bccb68786418ccea1c843c23f5956b9ec29a",
+      "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2023-10-24.zip"
+    },
+    "BTCUSDT-aggTrades-2023-11-09.zip": {
+      "bytes": 34058848,
+      "checksum": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2023-11-09.zip.CHECKSUM",
+      "date": "2023-11-09",
+      "market": "BTCUSDT",
+      "part": "aggTrades",
+      "sha256": "e3db7cbc2ab482d07dfde2cbec5a19dbfe3c6031b026289289e596a9d119cf84",
+      "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2023-11-09.zip"
+    },
+    "BTCUSDT-aggTrades-2023-11-14.zip": {
+      "bytes": 17526998,
+      "checksum": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2023-11-14.zip.CHECKSUM",
+      "date": "2023-11-14",
+      "market": "BTCUSDT",
+      "part": "aggTrades",
+      "sha256": "62cdd9cef248d93ecb9dcb06319b94057ce822295f58e784b09ce04c72b97a19",
+      "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2023-11-14.zip"
+    },
+    "BTCUSDT-bookTicker-2023-10-24.zip": {
+      "bytes": 210263902,
+      "checksum": "https://data.binance.vision/data/futures/um/daily/bookTicker/BTCUSDT/BTCUSDT-bookTicker-2023-10-24.zip.CHECKSUM",
+      "date": "2023-10-24",
+      "market": "BTCUSDT",
+      "part": "bookTicker",
+      "sha256": "70e4dda401654ffa24a4d1afc4857d684a5b84c66b95d666d81a9936f7545fcb",
+      "url": "https://data.binance.vision/data/futures/um/daily/bookTicker/BTCUSDT/BTCUSDT-bookTicker-2023-10-24.zip"
+    },
+    "ETHUSDT-aggTrades-2023-10-23.zip": {
+      "bytes": 22334031,
+      "checksum": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2023-10-23.zip.CHECKSUM",
+      "date": "2023-10-23",
+      "market": "ETHUSDT",
+      "part": "aggTrades",
+      "sha256": "159d31eda8024ac0878befad5e47f4562593190cdbc58d2ee2289bc94518191c",
+      "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2023-10-23.zip"
+    },
+    "ETHUSDT-aggTrades-2023-10-24.zip": {
+      "bytes": 28300725,
+      "checksum": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2023-10-24.zip.CHECKSUM",
+      "date": "2023-10-24",
+      "market": "ETHUSDT",
+      "part": "aggTrades",
+      "sha256": "c2c1a224882c94471009f8e337ac36513709bfad777dfb987a3a0758b65e18cf",
+      "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2023-10-24.zip"
+    },
+    "ETHUSDT-aggTrades-2023-11-09.zip": {
+      "bytes": 32744933,
+      "checksum": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2023-11-09.zip.CHECKSUM",
+      "date": "2023-11-09",
+      "market": "ETHUSDT",
+      "part": "aggTrades",
+      "sha256": "d5b2ec470d204c43567b0dcddb8d8bbbc61a702d98598580a94b30738601efa3",
+      "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2023-11-09.zip"
+    },
+    "ETHUSDT-aggTrades-2023-11-10.zip": {
+      "bytes": 17190529,
+      "checksum": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2023-11-10.zip.CHECKSUM",
+      "date": "2023-11-10",
+      "market": "ETHUSDT",
+      "part": "aggTrades",
+      "sha256": "fae2f85e72d4825bb818be86182b9f4c0580ce9a1dba8e16ae4d18403e50cdf1",
+      "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2023-11-10.zip"
+    },
+    "ETHUSDT-aggTrades-2023-11-14.zip": {
+      "bytes": 15715024,
+      "checksum": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2023-11-14.zip.CHECKSUM",
+      "date": "2023-11-14",
+      "market": "ETHUSDT",
+      "part": "aggTrades",
+      "sha256": "ddb155b8af2ecacadaa6ec7d654fbbceecb4a4c637809756d4b6102abbb234c1",
+      "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2023-11-14.zip"
+    },
+    "ETHUSDT-bookTicker-2023-11-10.zip": {
+      "bytes": 122323059,
+      "checksum": "https://data.binance.vision/data/futures/um/daily/bookTicker/ETHUSDT/ETHUSDT-bookTicker-2023-11-10.zip.CHECKSUM",
+      "date": "2023-11-10",
+      "market": "ETHUSDT",
+      "part": "bookTicker",
+      "sha256": "fb6633dba47ffc5517db5f34b1bf488d4154f583b4a98afd6026214fefe4d606",
+      "url": "https://data.binance.vision/data/futures/um/daily/bookTicker/ETHUSDT/ETHUSDT-bookTicker-2023-11-10.zip"
+    }
+  },
+  "official_monthly_archive_checksums": {
+    "BTCUSDT-1h-2023-10.zip": {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-10.zip",
+      "final_url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-10.zip",
+      "status": 200,
+      "length": 37679,
+      "sha256": "bbf0ef273c80f696ed9eb129a257812162487486692f124b9631ec38a924f6ae"
+    },
+    "BTCUSDT-fundingRate-2023-10.zip": {
+      "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2023-10.zip",
+      "final_url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2023-10.zip",
+      "status": 200,
+      "length": 865,
+      "sha256": "03105cc140150bffca834bcccbddc6cfee245e079d2df1759653243bd6e92448"
+    },
+    "mark-BTCUSDT-1h-2023-10.zip": {
+      "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2023-10.zip",
+      "final_url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2023-10.zip",
+      "status": 200,
+      "length": 21566,
+      "sha256": "507040896ca3cfec2a70aa7206e592f3597447f5e24d3cf0e56bafd586f6249d"
+    },
+    "BTCUSDT-1h-2023-11.zip": {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-11.zip",
+      "final_url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-11.zip",
+      "status": 200,
+      "length": 36685,
+      "sha256": "26f1a2870f57925303edcf75581f0a33ff5e145c2126e15afc5fc1b400522428"
+    },
+    "BTCUSDT-fundingRate-2023-11.zip": {
+      "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2023-11.zip",
+      "final_url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2023-11.zip",
+      "status": 200,
+      "length": 696,
+      "sha256": "8015d2997f8d5e757ff3707ee87800ca30a74da0129daa747b64117f07bcc186"
+    },
+    "mark-BTCUSDT-1h-2023-11.zip": {
+      "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2023-11.zip",
+      "final_url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2023-11.zip",
+      "status": 200,
+      "length": 21542,
+      "sha256": "079a2b1817b8a94aa2f8187a2fbcc77cf61e8a92615459fceae667c8f69fccd3"
+    },
+    "ETHUSDT-1h-2023-10.zip": {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2023-10.zip",
+      "final_url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2023-10.zip",
+      "status": 200,
+      "length": 38084,
+      "sha256": "61d6692284b406c9f9f655aef68e151a1eeb90509ddcd7f4a97233b1a002ef9e"
+    },
+    "ETHUSDT-fundingRate-2023-10.zip": {
+      "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2023-10.zip",
+      "final_url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2023-10.zip",
+      "status": 200,
+      "length": 849,
+      "sha256": "ccaf4474f0dc94adedd4330c14995f338186caa2cc9fd0d2e2c55f74cf263a5c"
+    },
+    "mark-ETHUSDT-1h-2023-10.zip": {
+      "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2023-10.zip",
+      "final_url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2023-10.zip",
+      "status": 200,
+      "length": 19996,
+      "sha256": "77c49c7e7a5aff5b9af8f79fac90d60dc34efb83a03dc5cdf21e6ce935169ba5"
+    },
+    "ETHUSDT-1h-2023-11.zip": {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2023-11.zip",
+      "final_url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2023-11.zip",
+      "status": 200,
+      "length": 37387,
+      "sha256": "d57c333ac46e779b2399c498cc8fedfbc8804deb688873585ded09aceec1fa16"
+    },
+    "ETHUSDT-fundingRate-2023-11.zip": {
+      "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2023-11.zip",
+      "final_url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2023-11.zip",
+      "status": 200,
+      "length": 699,
+      "sha256": "153ec1450eb5d999ce253e2c7ca2e81b79a523ff52dd18b14faefab8212b999b"
+    },
+    "mark-ETHUSDT-1h-2023-11.zip": {
+      "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2023-11.zip",
+      "final_url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2023-11.zip",
+      "status": 200,
+      "length": 20826,
+      "sha256": "540e1cfc450555f4b4bf66597d2f53d3ef2aeca259628c2e3679a0328cd8cf62"
+    }
+  },
+  "audited_market_details": {
+    "BTCUSDT": {
+      "trades": 6,
+      "wins_gross": 4,
+      "wins_after_fees": 4,
+      "wins_all_in": 4,
+      "gross": "1013.13680000000",
+      "fees": "165.595329100000000",
+      "funding": "14.7446410525032900000",
+      "after_fees": "847.541470900000000",
+      "net": "862.2861119525032900000",
+      "maximum_closed_gross_drawdown_amount": "1968.80140000000",
+      "maximum_closed_after_fee_drawdown_amount": "2074.729914380000000",
+      "maximum_closed_net_drawdown_amount": "2059.9852733274967100000",
+      "maximum_closed_net_drawdown_ratio": "0.0411997054665499342",
+      "maximum_hourly_marked_drawdown_amount": "6675.5265986013767100000",
+      "maximum_hourly_marked_drawdown_ratio": "0.1272892257260884512838249889",
+      "peak_observed_notional": "154246.8000",
+      "minimum_observed_margin_surplus": "30218.69836752",
+      "execution_evidence": [
+        {
+          "when": 1698100867320,
+          "market": "BTCUSDT",
+          "id": "S1",
+          "action": "entry",
+          "qty": "1.486",
+          "side": -1,
+          "price": "32686.6",
+          "fee": "9.71445752",
+          "proof_type": "signed_strict_through",
+          "evidence": {
+            "agg_trade_id": 1886733082,
+            "recorded_price": "32687.0",
+            "recorded_base_qty": "4.4",
+            "available_to_model": "4.4",
+            "buyer_is_maker": false,
+            "order_live_since": 1698098400000
+          },
+          "time_utc": "2023-10-23T22:41:07.320000+00:00"
+        },
+        {
+          "when": 1698100873736,
+          "market": "BTCUSDT",
+          "id": "S2",
+          "action": "entry",
+          "qty": "1.486",
+          "side": -1,
+          "price": "33629.5",
+          "fee": "9.99468740",
+          "proof_type": "signed_strict_through",
+          "evidence": {
+            "agg_trade_id": 1886741466,
+            "recorded_price": "33630.4",
+            "recorded_base_qty": "1.771",
+            "available_to_model": "1.771",
+            "buyer_is_maker": false,
+            "order_live_since": 1698098400000
+          },
+          "time_utc": "2023-10-23T22:41:13.736000+00:00"
+        },
+        {
+          "when": 1698100926478,
+          "market": "BTCUSDT",
+          "id": "S3",
+          "action": "entry",
+          "qty": "1.486",
+          "side": -1,
+          "price": "34572.3",
+          "fee": "10.27488756",
+          "proof_type": "signed_strict_through",
+          "evidence": {
+            "agg_trade_id": 1886785088,
+            "recorded_price": "34600.0",
+            "recorded_base_qty": "7.56",
+            "available_to_model": "7.56",
+            "buyer_is_maker": false,
+            "order_live_since": 1698098400000
+          },
+          "time_utc": "2023-10-23T22:42:06.478000+00:00"
+        },
+        {
+          "when": 1698120000025,
+          "market": "BTCUSDT",
+          "id": "S1",
+          "action": "close",
+          "qty": "1.486",
+          "side": 1,
+          "price": "34071.10000000",
+          "fee": "25.314827300000000",
+          "reason": "source_strategy_close",
+          "proof_type": "BBO",
+          "evidence": {
+            "time": 1698120000025,
+            "id": 3393245781617,
+            "bid": "34071.00000000",
+            "ask": "34071.10000000",
+            "bid_qty": "0.44800000",
+            "ask_qty": "4.72300000",
+            "transaction_time": 1698120000021,
+            "exchange_event_time": 1698120000025
+          },
+          "time_utc": "2023-10-24T04:00:00.025000+00:00"
+        },
+        {
+          "when": 1698120000025,
+          "market": "BTCUSDT",
+          "id": "S2",
+          "action": "close",
+          "qty": "1.486",
+          "side": 1,
+          "price": "34071.10000000",
+          "fee": "25.314827300000000",
+          "reason": "source_strategy_close",
+          "proof_type": "BBO",
+          "evidence": {
+            "time": 1698120000025,
+            "id": 3393245781617,
+            "bid": "34071.00000000",
+            "ask": "34071.10000000",
+            "bid_qty": "0.44800000",
+            "ask_qty": "4.72300000",
+            "transaction_time": 1698120000021,
+            "exchange_event_time": 1698120000025
+          },
+          "time_utc": "2023-10-24T04:00:00.025000+00:00"
+        },
+        {
+          "when": 1698120000025,
+          "market": "BTCUSDT",
+          "id": "S3",
+          "action": "close",
+          "qty": "1.486",
+          "side": 1,
+          "price": "34071.10000000",
+          "fee": "25.314827300000000",
+          "reason": "source_strategy_close",
+          "proof_type": "BBO",
+          "evidence": {
+            "time": 1698120000025,
+            "id": 3393245781617,
+            "bid": "34071.00000000",
+            "ask": "34071.10000000",
+            "bid_qty": "0.44800000",
+            "ask_qty": "4.72300000",
+            "transaction_time": 1698120000021,
+            "exchange_event_time": 1698120000025
+          },
+          "time_utc": "2023-10-24T04:00:00.025000+00:00"
+        },
+        {
+          "when": 1699539084072,
+          "market": "BTCUSDT",
+          "id": "S1",
+          "action": "entry",
+          "qty": "1.214",
+          "side": -1,
+          "price": "38365.6",
+          "fee": "9.31516768",
+          "proof_type": "signed_strict_through",
+          "evidence": {
+            "agg_trade_id": 1910477597,
+            "recorded_price": "38371.0",
+            "recorded_base_qty": "1.317",
+            "available_to_model": "1.317",
+            "buyer_is_maker": false,
+            "order_live_since": 1699538400000
+          },
+          "time_utc": "2023-11-09T14:11:24.072000+00:00"
+        },
+        {
+          "when": 1699545489263,
+          "market": "BTCUSDT",
+          "id": "S1",
+          "action": "close",
+          "qty": "1.214",
+          "side": 1,
+          "price": "37199.5",
+          "fee": "9.03203860",
+          "reason": "linked_tp_limit",
+          "proof_type": "signed_strict_through",
+          "evidence": {
+            "agg_trade_id": 1910996044,
+            "recorded_price": "37198.0",
+            "recorded_base_qty": "1.27",
+            "available_to_model": "1.27",
+            "buyer_is_maker": true,
+            "order_live_since": 1699542000000
+          },
+          "time_utc": "2023-11-09T15:58:09.263000+00:00"
+        },
+        {
+          "when": 1699547803244,
+          "market": "BTCUSDT",
+          "id": "L1",
+          "action": "entry",
+          "qty": "1.417",
+          "side": 1,
+          "price": "35927.7",
+          "fee": "10.18191018",
+          "proof_type": "signed_strict_through",
+          "evidence": {
+            "agg_trade_id": 1911288730,
+            "recorded_price": "35926.8",
+            "recorded_base_qty": "1.463",
+            "available_to_model": "1.463",
+            "buyer_is_maker": true,
+            "order_live_since": 1699545600000
+          },
+          "time_utc": "2023-11-09T16:36:43.244000+00:00"
+        },
+        {
+          "when": 1699562835217,
+          "market": "BTCUSDT",
+          "id": "L1",
+          "action": "close",
+          "qty": "1.417",
+          "side": -1,
+          "price": "36436.3",
+          "fee": "10.32604742",
+          "reason": "linked_tp_limit",
+          "proof_type": "signed_strict_through",
+          "evidence": {
+            "agg_trade_id": 1911817692,
+            "recorded_price": "36437.2",
+            "recorded_base_qty": "5.592",
+            "available_to_model": "5.592",
+            "buyer_is_maker": false,
+            "order_live_since": 1699560000000
+          },
+          "time_utc": "2023-11-09T20:47:15.217000+00:00"
+        },
+        {
+          "when": 1699988033989,
+          "market": "BTCUSDT",
+          "id": "L1",
+          "action": "entry",
+          "qty": "1.483",
+          "side": 1,
+          "price": "34798.6",
+          "fee": "10.32126476",
+          "proof_type": "signed_strict_through",
+          "evidence": {
+            "agg_trade_id": 1916062818,
+            "recorded_price": "34797.2",
+            "recorded_base_qty": "3.05",
+            "available_to_model": "3.05",
+            "buyer_is_maker": true,
+            "order_live_since": 1699984800000
+          },
+          "time_utc": "2023-11-14T18:53:53.989000+00:00"
+        },
+        {
+          "when": 1699997611809,
+          "market": "BTCUSDT",
+          "id": "L1",
+          "action": "close",
+          "qty": "1.483",
+          "side": -1,
+          "price": "35368.8",
+          "fee": "10.49038608",
+          "reason": "linked_tp_limit",
+          "proof_type": "signed_strict_through",
+          "evidence": {
+            "agg_trade_id": 1916318822,
+            "recorded_price": "35369.3",
+            "recorded_base_qty": "2.114",
+            "available_to_model": "2.114",
+            "buyer_is_maker": false,
+            "order_live_since": 1699995600000
+          },
+          "time_utc": "2023-11-14T21:33:31.809000+00:00"
+        }
+      ],
+      "funding_records": [
+        {
+          "when": 1698105600000,
+          "entry_id": "S1",
+          "side": -1,
+          "qty": "1.486",
+          "rate": "0.00010000",
+          "mark": "33074.56494505",
+          "amount": "4.9148803508344300000",
+          "mark_source": "hourly_mark_open"
+        },
+        {
+          "when": 1698105600000,
+          "entry_id": "S2",
+          "side": -1,
+          "qty": "1.486",
+          "rate": "0.00010000",
+          "mark": "33074.56494505",
+          "amount": "4.9148803508344300000",
+          "mark_source": "hourly_mark_open"
+        },
+        {
+          "when": 1698105600000,
+          "entry_id": "S3",
+          "side": -1,
+          "qty": "1.486",
+          "rate": "0.00010000",
+          "mark": "33074.56494505",
+          "amount": "4.9148803508344300000",
+          "mark_source": "hourly_mark_open"
+        }
+      ],
+      "trade_lots": [
+        {
+          "id": "S1",
+          "side": -1,
+          "enter_time": 1698100867320,
+          "exit_time": 1698120000025,
+          "entry_price": "32686.6",
+          "exit_price": "34071.10000000",
+          "qty": "1.486",
+          "gross_price_pnl": "-2057.36700000000",
+          "trade_fees": "35.029284820000000",
+          "funding": "4.9148803508344300000",
+          "net": "-2087.4814044691655700000",
+          "enter_time_utc": "2023-10-23T22:41:07.320000+00:00",
+          "exit_time_utc": "2023-10-24T04:00:00.025000+00:00"
+        },
+        {
+          "id": "S2",
+          "side": -1,
+          "enter_time": 1698100873736,
+          "exit_time": 1698120000025,
+          "entry_price": "33629.5",
+          "exit_price": "34071.10000000",
+          "qty": "1.486",
+          "gross_price_pnl": "-656.21760000000",
+          "trade_fees": "35.309514700000000",
+          "funding": "4.9148803508344300000",
+          "net": "-686.6122343491655700000",
+          "enter_time_utc": "2023-10-23T22:41:13.736000+00:00",
+          "exit_time_utc": "2023-10-24T04:00:00.025000+00:00"
+        },
+        {
+          "id": "S3",
+          "side": -1,
+          "enter_time": 1698100926478,
+          "exit_time": 1698120000025,
+          "entry_price": "34572.3",
+          "exit_price": "34071.10000000",
+          "qty": "1.486",
+          "gross_price_pnl": "744.78320000000",
+          "trade_fees": "35.589714860000000",
+          "funding": "4.9148803508344300000",
+          "net": "714.1083654908344300000",
+          "enter_time_utc": "2023-10-23T22:42:06.478000+00:00",
+          "exit_time_utc": "2023-10-24T04:00:00.025000+00:00"
+        },
+        {
+          "id": "S1",
+          "side": -1,
+          "enter_time": 1699539084072,
+          "exit_time": 1699545489263,
+          "entry_price": "38365.6",
+          "exit_price": "37199.5",
+          "qty": "1.214",
+          "gross_price_pnl": "1415.6454",
+          "trade_fees": "18.34720628",
+          "funding": "0",
+          "net": "1397.29819372",
+          "enter_time_utc": "2023-11-09T14:11:24.072000+00:00",
+          "exit_time_utc": "2023-11-09T15:58:09.263000+00:00"
+        },
+        {
+          "id": "L1",
+          "side": 1,
+          "enter_time": 1699547803244,
+          "exit_time": 1699562835217,
+          "entry_price": "35927.7",
+          "exit_price": "36436.3",
+          "qty": "1.417",
+          "gross_price_pnl": "720.6862",
+          "trade_fees": "20.50795760",
+          "funding": "0",
+          "net": "700.17824240",
+          "enter_time_utc": "2023-11-09T16:36:43.244000+00:00",
+          "exit_time_utc": "2023-11-09T20:47:15.217000+00:00"
+        },
+        {
+          "id": "L1",
+          "side": 1,
+          "enter_time": 1699988033989,
+          "exit_time": 1699997611809,
+          "entry_price": "34798.6",
+          "exit_price": "35368.8",
+          "qty": "1.483",
+          "gross_price_pnl": "845.6066",
+          "trade_fees": "20.81165084",
+          "funding": "0",
+          "net": "824.79494916",
+          "enter_time_utc": "2023-11-14T18:53:53.989000+00:00",
+          "exit_time_utc": "2023-11-14T21:33:31.809000+00:00"
+        }
+      ],
+      "market_hour_coverage": [
+        {
+          "hour": "2023-10-23T22:00:00+00:00",
+          "count": 726676,
+          "tape_ohlc": [
+            "31618.7",
+            "35981.9",
+            "31576.5",
+            "33358.8"
+          ],
+          "official_kline_ohlc": [
+            "31618.70",
+            "35981.90",
+            "31576.50",
+            "33358.80"
+          ],
+          "tape_minus_kline_ohlc": [
+            "0.00",
+            "0.00",
+            "0.00",
+            "0.00"
+          ]
+        },
+        {
+          "hour": "2023-10-24T04:00:00+00:00",
+          "count": 143086,
+          "tape_ohlc": [
+            "34071.0",
+            "34566.8",
+            "34048.7",
+            "34392.2"
+          ],
+          "official_kline_ohlc": [
+            "34071.10",
+            "34566.80",
+            "34048.70",
+            "34392.20"
+          ],
+          "tape_minus_kline_ohlc": [
+            "-0.10",
+            "0.00",
+            "0.00",
+            "0.00"
+          ]
+        },
+        {
+          "hour": "2023-11-09T14:00:00+00:00",
+          "count": 338001,
+          "tape_ohlc": [
+            "37179.6",
+            "38499.9",
+            "37171.2",
+            "37922.4"
+          ],
+          "official_kline_ohlc": [
+            "37179.60",
+            "38499.90",
+            "37171.20",
+            "37922.40"
+          ],
+          "tape_minus_kline_ohlc": [
+            "0.00",
+            "0.00",
+            "0.00",
+            "0.00"
+          ]
+        },
+        {
+          "hour": "2023-11-09T15:00:00+00:00",
+          "count": 272456,
+          "tape_ohlc": [
+            "37916.7",
+            "38073.3",
+            "37100.0",
+            "37141.5"
+          ],
+          "official_kline_ohlc": [
+            "37922.40",
+            "38073.30",
+            "37100",
+            "37141.50"
+          ],
+          "tape_minus_kline_ohlc": [
+            "-5.70",
+            "0.00",
+            "0.0",
+            "0.00"
+          ]
+        },
+        {
+          "hour": "2023-11-09T16:00:00+00:00",
+          "count": 484328,
+          "tape_ohlc": [
+            "37141.4",
+            "37277.1",
+            "35304.0",
+            "36360.1"
+          ],
+          "official_kline_ohlc": [
+            "37141.50",
+            "37277.10",
+            "35304",
+            "36360.10"
+          ],
+          "tape_minus_kline_ohlc": [
+            "-0.10",
+            "0.00",
+            "0.0",
+            "0.00"
+          ]
+        },
+        {
+          "hour": "2023-11-09T20:00:00+00:00",
+          "count": 68339,
+          "tape_ohlc": [
+            "36399.4",
+            "36622.0",
+            "36150.6",
+            "36571.6"
+          ],
+          "official_kline_ohlc": [
+            "36399.40",
+            "36622",
+            "36150.60",
+            "36571.60"
+          ],
+          "tape_minus_kline_ohlc": [
+            "0.00",
+            "0.0",
+            "0.00",
+            "0.00"
+          ]
+        },
+        {
+          "hour": "2023-11-14T18:00:00+00:00",
+          "count": 249977,
+          "tape_ohlc": [
+            "36120.0",
+            "36158.2",
+            "34446.3",
+            "35239.5"
+          ],
+          "official_kline_ohlc": [
+            "36120",
+            "36158.20",
+            "34446.30",
+            "35239.50"
+          ],
+          "tape_minus_kline_ohlc": [
+            "0.0",
+            "0.00",
+            "0.00",
+            "0.00"
+          ]
+        },
+        {
+          "hour": "2023-11-14T21:00:00+00:00",
+          "count": 48033,
+          "tape_ohlc": [
+            "35301.3",
+            "35640.0",
+            "35232.1",
+            "35594.1"
+          ],
+          "official_kline_ohlc": [
+            "35301.30",
+            "35640",
+            "35232.10",
+            "35594.10"
+          ],
+          "tape_minus_kline_ohlc": [
+            "0.00",
+            "0.0",
+            "0.00",
+            "0.00"
+          ]
+        }
+      ],
+      "audit": {
+        "minimum_passive_distance_from_observed_activation_price": "36.90",
+        "replay_sha256": "fe3e3e77cf5583252421dcbbd8e5d1b6266c024e15deb27f2c3d8cb22800b8b0",
+        "unique_recorded_bbo_witnesses": 1,
+        "verified_archive_sha256": {
+          "BTCUSDT-aggTrades-2023-10-23.zip": "5658fbec2645d773f5188b99476acda222bd253c3807ef7cd6666d99102d011b",
+          "BTCUSDT-aggTrades-2023-11-09.zip": "e3db7cbc2ab482d07dfde2cbec5a19dbfe3c6031b026289289e596a9d119cf84",
+          "BTCUSDT-aggTrades-2023-11-14.zip": "62cdd9cef248d93ecb9dcb06319b94057ce822295f58e784b09ce04c72b97a19",
+          "BTCUSDT-bookTicker-2023-10-24.zip": "70e4dda401654ffa24a4d1afc4857d684a5b84c66b95d666d81a9936f7545fcb"
+        },
+        "verified_funding_rows": 3,
+        "verified_marked_equity_rows": 720,
+        "verified_recorded_execution_witnesses": 12
+      },
+      "margin_extrema_guard": {
+        "maximum_notional_at_hourly_mark_extrema_usdt": "157091.09675252388",
+        "minimum_surplus_using_4x_initial_margin_across_extrema_usdt": "3541.0520679176532900000",
+        "boundary": "Each economically distinct state in each hour was checked at both hourly mark extremes. This fills-free bound overweights adverse marks. It is not a venue liquidation engine test."
+      }
+    },
+    "ETHUSDT": {
+      "trades": 5,
+      "wins_gross": 4,
+      "wins_after_fees": 4,
+      "wins_all_in": 4,
+      "gross": "1105.55119000000",
+      "fees": "113.790161966000000",
+      "funding": "54.5004049520649478150",
+      "after_fees": "991.761028034000000",
+      "net": "1046.2614329860649478150",
+      "maximum_closed_gross_drawdown_amount": "752.61420",
+      "maximum_closed_after_fee_drawdown_amount": "772.607221776",
+      "maximum_closed_net_drawdown_amount": "736.4530234460295000000",
+      "maximum_closed_net_drawdown_ratio": "0.01442797294611713030744642201",
+      "maximum_hourly_marked_drawdown_amount": "1418.8403668010000000000",
+      "maximum_hourly_marked_drawdown_ratio": "0.02768703460529962355164334527",
+      "peak_observed_notional": "52633.20255839028",
+      "minimum_observed_margin_surplus": "44745.5275981350000000000",
+      "execution_evidence": [
+        {
+          "when": 1698100916821,
+          "market": "ETHUSDT",
+          "id": "S1",
+          "action": "entry",
+          "qty": "27.343",
+          "side": -1,
+          "price": "1777.35",
+          "fee": "9.719616210",
+          "proof_type": "signed_strict_through",
+          "evidence": {
+            "agg_trade_id": 1399994665,
+            "recorded_price": "1777.99",
+            "recorded_base_qty": "115.413",
+            "available_to_model": "115.413",
+            "buyer_is_maker": false,
+            "order_live_since": 1698098400000
+          },
+          "time_utc": "2023-10-23T22:41:56.821000+00:00"
+        },
+        {
+          "when": 1698111391744,
+          "market": "ETHUSDT",
+          "id": "S1",
+          "action": "close",
+          "qty": "27.343",
+          "side": 1,
+          "price": "1766.64",
+          "fee": "9.661047504",
+          "reason": "linked_tp_limit",
+          "proof_type": "signed_strict_through",
+          "evidence": {
+            "agg_trade_id": 1400668822,
+            "recorded_price": "1766.37",
+            "recorded_base_qty": "30.0",
+            "available_to_model": "30.0",
+            "buyer_is_maker": true,
+            "order_live_since": 1698109200000
+          },
+          "time_utc": "2023-10-24T01:36:31.744000+00:00"
+        },
+        {
+          "when": 1698115675942,
+          "market": "ETHUSDT",
+          "id": "S1",
+          "action": "entry",
+          "qty": "26.468",
+          "side": -1,
+          "price": "1846.11",
+          "fee": "9.772567896",
+          "proof_type": "signed_strict_through",
+          "evidence": {
+            "agg_trade_id": 1400963760,
+            "recorded_price": "1847.0",
+            "recorded_base_qty": "30.042",
+            "available_to_model": "30.042",
+            "buyer_is_maker": false,
+            "order_live_since": 1698112800000
+          },
+          "time_utc": "2023-10-24T02:47:55.942000+00:00"
+        },
+        {
+          "when": 1698126469944,
+          "market": "ETHUSDT",
+          "id": "S1",
+          "action": "close",
+          "qty": "26.468",
+          "side": 1,
+          "price": "1816.47",
+          "fee": "9.615665592",
+          "reason": "linked_tp_limit",
+          "proof_type": "signed_strict_through",
+          "evidence": {
+            "agg_trade_id": 1401247336,
+            "recorded_price": "1816.37",
+            "recorded_base_qty": "26.788",
+            "available_to_model": "26.788",
+            "buyer_is_maker": true,
+            "order_live_since": 1698123600000
+          },
+          "time_utc": "2023-10-24T05:47:49.944000+00:00"
+        },
+        {
+          "when": 1699541548584,
+          "market": "ETHUSDT",
+          "id": "S1",
+          "action": "entry",
+          "qty": "24.921",
+          "side": -1,
+          "price": "1990.54",
+          "fee": "9.921249468",
+          "proof_type": "signed_strict_through",
+          "evidence": {
+            "agg_trade_id": 1414311595,
+            "recorded_price": "1991.43",
+            "recorded_base_qty": "136.282",
+            "available_to_model": "136.282",
+            "buyer_is_maker": false,
+            "order_live_since": 1699538400000
+          },
+          "time_utc": "2023-11-09T14:52:28.584000+00:00"
+        },
+        {
+          "when": 1699553064172,
+          "market": "ETHUSDT",
+          "id": "S1",
+          "action": "close",
+          "qty": "24.921",
+          "side": 1,
+          "price": "2020.74",
+          "fee": "10.071772308",
+          "reason": "linked_tp_limit",
+          "proof_type": "signed_strict_through",
+          "evidence": {
+            "agg_trade_id": 1415423794,
+            "recorded_price": "2020.67",
+            "recorded_base_qty": "31.122",
+            "available_to_model": "31.122",
+            "buyer_is_maker": true,
+            "order_live_since": 1699552800000
+          },
+          "time_utc": "2023-11-09T18:04:24.172000+00:00"
+        },
+        {
+          "when": 1699570104168,
+          "market": "ETHUSDT",
+          "id": "S1",
+          "action": "entry",
+          "qty": "23.134",
+          "side": -1,
+          "price": "2111.83",
+          "fee": "9.771015044",
+          "proof_type": "signed_strict_through",
+          "evidence": {
+            "agg_trade_id": 1415903884,
+            "recorded_price": "2112.0",
+            "recorded_base_qty": "166.48",
+            "available_to_model": "166.48",
+            "buyer_is_maker": false,
+            "order_live_since": 1699567200000
+          },
+          "time_utc": "2023-11-09T22:48:24.168000+00:00"
+        },
+        {
+          "when": 1699578000456,
+          "market": "ETHUSDT",
+          "id": "S1",
+          "action": "close",
+          "qty": "23.134",
+          "side": 1,
+          "price": "2101.80000000",
+          "fee": "24.311520600000000",
+          "reason": "source_strategy_close",
+          "proof_type": "BBO",
+          "evidence": {
+            "time": 1699578000456,
+            "id": 3472213161248,
+            "bid": "2101.79000000",
+            "ask": "2101.80000000",
+            "bid_qty": "0.01000000",
+            "ask_qty": "23.40200000",
+            "transaction_time": 1699578000452,
+            "exchange_event_time": 1699578000456
+          },
+          "time_utc": "2023-11-10T01:00:00.456000+00:00"
+        },
+        {
+          "when": 1699987912883,
+          "market": "ETHUSDT",
+          "id": "L1",
+          "action": "entry",
+          "qty": "26.588",
+          "side": 1,
+          "price": "1959.15",
+          "fee": "10.417976040",
+          "proof_type": "signed_strict_through",
+          "evidence": {
+            "agg_trade_id": 1420813271,
+            "recorded_price": "1959.0",
+            "recorded_base_qty": "46.318",
+            "available_to_model": "46.318",
+            "buyer_is_maker": true,
+            "order_live_since": 1699984800000
+          },
+          "time_utc": "2023-11-14T18:51:52.883000+00:00"
+        },
+        {
+          "when": 1699995833496,
+          "market": "ETHUSDT",
+          "id": "L1",
+          "action": "close",
+          "qty": "26.588",
+          "side": -1,
+          "price": "1979.79",
+          "fee": "10.527731304",
+          "reason": "linked_tp_limit",
+          "proof_type": "signed_strict_through",
+          "evidence": {
+            "agg_trade_id": 1421048221,
+            "recorded_price": "1979.84",
+            "recorded_base_qty": "36.621",
+            "available_to_model": "36.621",
+            "buyer_is_maker": false,
+            "order_live_since": 1699995600000
+          },
+          "time_utc": "2023-11-14T21:03:53.496000+00:00"
+        }
+      ],
+      "funding_records": [
+        {
+          "when": 1698105600000,
+          "entry_id": "S1",
+          "side": -1,
+          "qty": "27.343",
+          "rate": "0.00010000",
+          "mark": "1766.35000000",
+          "amount": "4.8297308050000000000",
+          "mark_source": "hourly_mark_open"
+        },
+        {
+          "when": 1699545600000,
+          "entry_id": "S1",
+          "side": -1,
+          "qty": "24.921",
+          "rate": "0.00071131",
+          "mark": "2039.55000000",
+          "amount": "36.1541983299705000000",
+          "mark_source": "rest"
+        },
+        {
+          "when": 1699574400000,
+          "entry_id": "S1",
+          "side": -1,
+          "qty": "23.134",
+          "rate": "0.00027525",
+          "mark": "2122.68432489",
+          "amount": "13.5164758170944478150",
+          "mark_source": "rest"
+        }
+      ],
+      "trade_lots": [
+        {
+          "id": "S1",
+          "side": -1,
+          "enter_time": 1698100916821,
+          "exit_time": 1698111391744,
+          "entry_price": "1777.35",
+          "exit_price": "1766.64",
+          "qty": "27.343",
+          "gross_price_pnl": "292.84353",
+          "trade_fees": "19.380663714",
+          "funding": "4.8297308050000000000",
+          "net": "278.2925970910000000000",
+          "enter_time_utc": "2023-10-23T22:41:56.821000+00:00",
+          "exit_time_utc": "2023-10-24T01:36:31.744000+00:00"
+        },
+        {
+          "id": "S1",
+          "side": -1,
+          "enter_time": 1698115675942,
+          "exit_time": 1698126469944,
+          "entry_price": "1846.11",
+          "exit_price": "1816.47",
+          "qty": "26.468",
+          "gross_price_pnl": "784.51152",
+          "trade_fees": "19.388233488",
+          "funding": "0",
+          "net": "765.123286512",
+          "enter_time_utc": "2023-10-24T02:47:55.942000+00:00",
+          "exit_time_utc": "2023-10-24T05:47:49.944000+00:00"
+        },
+        {
+          "id": "S1",
+          "side": -1,
+          "enter_time": 1699541548584,
+          "exit_time": 1699553064172,
+          "entry_price": "1990.54",
+          "exit_price": "2020.74",
+          "qty": "24.921",
+          "gross_price_pnl": "-752.61420",
+          "trade_fees": "19.993021776",
+          "funding": "36.1541983299705000000",
+          "net": "-736.4530234460295000000",
+          "enter_time_utc": "2023-11-09T14:52:28.584000+00:00",
+          "exit_time_utc": "2023-11-09T18:04:24.172000+00:00"
+        },
+        {
+          "id": "S1",
+          "side": -1,
+          "enter_time": 1699570104168,
+          "exit_time": 1699578000456,
+          "entry_price": "2111.83",
+          "exit_price": "2101.80000000",
+          "qty": "23.134",
+          "gross_price_pnl": "232.03402000000",
+          "trade_fees": "34.082535644000000",
+          "funding": "13.5164758170944478150",
+          "net": "211.4679601730944478150",
+          "enter_time_utc": "2023-11-09T22:48:24.168000+00:00",
+          "exit_time_utc": "2023-11-10T01:00:00.456000+00:00"
+        },
+        {
+          "id": "L1",
+          "side": 1,
+          "enter_time": 1699987912883,
+          "exit_time": 1699995833496,
+          "entry_price": "1959.15",
+          "exit_price": "1979.79",
+          "qty": "26.588",
+          "gross_price_pnl": "548.77632",
+          "trade_fees": "20.945707344",
+          "funding": "0",
+          "net": "527.830612656",
+          "enter_time_utc": "2023-11-14T18:51:52.883000+00:00",
+          "exit_time_utc": "2023-11-14T21:03:53.496000+00:00"
+        }
+      ],
+      "market_hour_coverage": [
+        {
+          "hour": "2023-10-23T22:00:00+00:00",
+          "count": 370696,
+          "tape_ohlc": [
+            "1716.16",
+            "1793.81",
+            "1714.2",
+            "1786.17"
+          ],
+          "official_kline_ohlc": [
+            "1716.16",
+            "1793.81",
+            "1714.20",
+            "1786.17"
+          ],
+          "tape_minus_kline_ohlc": [
+            "0.00",
+            "0.00",
+            "0.00",
+            "0.00"
+          ]
+        },
+        {
+          "hour": "2023-10-24T01:00:00+00:00",
+          "count": 86207,
+          "tape_ohlc": [
+            "1776.37",
+            "1786.77",
+            "1765.43",
+            "1783.43"
+          ],
+          "official_kline_ohlc": [
+            "1776.37",
+            "1786.77",
+            "1765.43",
+            "1783.43"
+          ],
+          "tape_minus_kline_ohlc": [
+            "0.00",
+            "0.00",
+            "0.00",
+            "0.00"
+          ]
+        },
+        {
+          "hour": "2023-10-24T02:00:00+00:00",
+          "count": 327512,
+          "tape_ohlc": [
+            "1783.42",
+            "1850.0",
+            "1779.78",
+            "1834.01"
+          ],
+          "official_kline_ohlc": [
+            "1783.42",
+            "1850",
+            "1779.78",
+            "1834.01"
+          ],
+          "tape_minus_kline_ohlc": [
+            "0.00",
+            "0.0",
+            "0.00",
+            "0.00"
+          ]
+        },
+        {
+          "hour": "2023-10-24T05:00:00+00:00",
+          "count": 84491,
+          "tape_ohlc": [
+            "1820.79",
+            "1837.0",
+            "1805.0",
+            "1813.77"
+          ],
+          "official_kline_ohlc": [
+            "1820.64",
+            "1837",
+            "1805",
+            "1813.77"
+          ],
+          "tape_minus_kline_ohlc": [
+            "0.15",
+            "0.0",
+            "0.0",
+            "0.00"
+          ]
+        },
+        {
+          "hour": "2023-11-09T14:00:00+00:00",
+          "count": 242306,
+          "tape_ohlc": [
+            "1921.15",
+            "2012.5",
+            "1920.62",
+            "1990.0"
+          ],
+          "official_kline_ohlc": [
+            "1921.15",
+            "2012.50",
+            "1920.62",
+            "1990"
+          ],
+          "tape_minus_kline_ohlc": [
+            "0.00",
+            "0.00",
+            "0.00",
+            "0.0"
+          ]
+        },
+        {
+          "hour": "2023-11-09T18:00:00+00:00",
+          "count": 65628,
+          "tape_ohlc": [
+            "2025.85",
+            "2026.9",
+            "2000.0",
+            "2001.63"
+          ],
+          "official_kline_ohlc": [
+            "2025.85",
+            "2026.90",
+            "2000",
+            "2001.63"
+          ],
+          "tape_minus_kline_ohlc": [
+            "0.00",
+            "0.00",
+            "0.0",
+            "0.00"
+          ]
+        },
+        {
+          "hour": "2023-11-09T22:00:00+00:00",
+          "count": 138942,
+          "tape_ohlc": [
+            "2059.9",
+            "2119.61",
+            "2058.01",
+            "2096.32"
+          ],
+          "official_kline_ohlc": [
+            "2059.90",
+            "2119.61",
+            "2058.01",
+            "2096.32"
+          ],
+          "tape_minus_kline_ohlc": [
+            "0.00",
+            "0.00",
+            "0.00",
+            "0.00"
+          ]
+        },
+        {
+          "hour": "2023-11-10T01:00:00+00:00",
+          "count": 51330,
+          "tape_ohlc": [
+            "2101.81",
+            "2120.0",
+            "2096.06",
+            "2110.72"
+          ],
+          "official_kline_ohlc": [
+            "2101.81",
+            "2120",
+            "2096.06",
+            "2110.72"
+          ],
+          "tape_minus_kline_ohlc": [
+            "0.00",
+            "0.0",
+            "0.00",
+            "0.00"
+          ]
+        },
+        {
+          "hour": "2023-11-14T18:00:00+00:00",
+          "count": 217343,
+          "tape_ohlc": [
+            "2025.3",
+            "2028.3",
+            "1920.0",
+            "1966.47"
+          ],
+          "official_kline_ohlc": [
+            "2025.30",
+            "2028.30",
+            "1920",
+            "1966.47"
+          ],
+          "tape_minus_kline_ohlc": [
+            "0.00",
+            "0.00",
+            "0.0",
+            "0.00"
+          ]
+        },
+        {
+          "hour": "2023-11-14T21:00:00+00:00",
+          "count": 35263,
+          "tape_ohlc": [
+            "1976.27",
+            "1984.07",
+            "1969.03",
+            "1982.42"
+          ],
+          "official_kline_ohlc": [
+            "1976.27",
+            "1984.07",
+            "1969.03",
+            "1982.42"
+          ],
+          "tape_minus_kline_ohlc": [
+            "0.00",
+            "0.00",
+            "0.00",
+            "0.00"
+          ]
+        }
+      ],
+      "audit": {
+        "minimum_passive_distance_from_observed_activation_price": "3.52",
+        "replay_sha256": "44d7a42ae7660f7b94255ba3782e8e65752327ef5c18282defa12b8b4399f3b8",
+        "unique_recorded_bbo_witnesses": 1,
+        "verified_archive_sha256": {
+          "ETHUSDT-aggTrades-2023-10-23.zip": "159d31eda8024ac0878befad5e47f4562593190cdbc58d2ee2289bc94518191c",
+          "ETHUSDT-aggTrades-2023-10-24.zip": "c2c1a224882c94471009f8e337ac36513709bfad777dfb987a3a0758b65e18cf",
+          "ETHUSDT-aggTrades-2023-11-09.zip": "d5b2ec470d204c43567b0dcddb8d8bbbc61a702d98598580a94b30738601efa3",
+          "ETHUSDT-aggTrades-2023-11-14.zip": "ddb155b8af2ecacadaa6ec7d654fbbceecb4a4c637809756d4b6102abbb234c1",
+          "ETHUSDT-bookTicker-2023-11-10.zip": "fb6633dba47ffc5517db5f34b1bf488d4154f583b4a98afd6026214fefe4d606"
+        },
+        "verified_funding_rows": 3,
+        "verified_marked_equity_rows": 720,
+        "verified_recorded_execution_witnesses": 10
+      },
+      "margin_extrema_guard": {
+        "maximum_notional_at_hourly_mark_extrema_usdt": "53925.12809062332",
+        "minimum_surplus_using_4x_initial_margin_across_extrema_usdt": "36561.9662466352125000000",
+        "boundary": "Each economically distinct state in each hour was checked at both hourly mark extremes. This fills-free bound overweights adverse marks. It is not a venue liquidation engine test."
+      }
+    }
+  }
+}

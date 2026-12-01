@@ -1,0 +1,611 @@
+{
+  "id": 4699,
+  "coverage": [
+    [
+      4699,
+      "Pending · exact USI:PCC values, crypto release clock unresolved",
+      "Recovered all 24 October input provider days from a dated TradingView archive. Each archived Cboe table remains a separate data source. The upstream NDX simulator matches 2,878 indicator points with late same-day release or next-session visibility, leaving 24/7 historical crypto availability and the FMZ closed ledger unresolved. There are no scored BTC or ETH rows."
+    ]
+  ],
+  "results": [],
+  "classification": "Exact archived source/provider values with historical clock bounds. BTC/ETH score requires a dated 24/7 availability or matched complete crypto execution witness.",
+  "source_urls": {
+    "fmz_btc_publisher": "https://www.fmz.com/strategy/430668",
+    "fmz_btc_chart": "https://www.fmz.com/upload/asset/124add98502a6f7844f.png",
+    "upstream_ndx_author": "https://www.tradingview.com/script/EmtrWuhL/",
+    "author_exact_public_source": "https://pine-facade.tradingview.com/pine-facade/get/PUB%3B323df757705f41cb8a54879188ad89f6/1.0?no_4xx=true",
+    "pcc_market_definition": "https://www.tradingview.com/symbols/USI-PCC/",
+    "exact_pcc_history_snapshot": "https://www.tradingview.com/chart/PCC/5NhTLviu-Extreme-complacency-is-a-major-warning/",
+    "earliest_exact_october_4_public_witness": "https://www.tradingview.com/chart/PCC/Y3Z6UgAj-Extreme-Panic-in-Put-Call-Ratio-Bottom-in-Equities-soon/",
+    "old_pcc_snapshot": "https://www.tradingview.com/chart/PCC/v4CxzgBw-PCC-QQQ-PUT-TO-CALL-RATIO-MARKET-BOTTOM-NEARING/",
+    "cboe_october_4_exchange_report": "https://www.cboe.com/markets/us/options/market-statistics/daily/?dt=2023-10-04"
+  },
+  "sha256": {
+    "source-4699.md": "377ddfdbd0aeeeb0a18550d2f357a50f034ab40810ceadb85c38aa1c4450ec6c",
+    "tradingview-author.html": "18fd0cc4a26a30929fe2f506a2f6ab6d81a799bc43ec5c5c91ae49f2cc42dab6",
+    "tradingview-author.pine": "3d9d494e5eae2a98df238988c204ddfbb4091d40e1da7b81fa79fce33f60e1c3",
+    "tradingview-source-response.json": "c4836309948c4b9016ca12bc196d58295f95b6c4b7ef039f523311b7b5808c05",
+    "pcc-idea-5NhTLviu.html": "9074cfb433147a811cd5a56635828113ef9d896e7070208fdf3010ed9b4b5e9e",
+    "pcc-idea-Y3Z6UgAj.html": "23915897356d12e37a21846c45e8cfcf97152748d00691a9681395cca6d04ec7",
+    "pcc-idea-v4CxzgBw.html": "dde3ffcbca2caae0d16eb8837d0310ed5d7bf212cdabbdb468e2a3c4d7409324",
+    "recover_pcc_clock_r90.py": "f7ae34ba318d888922c0c540ec420aea51cf7c99f2dc9dae74bbcab884fa5f5a",
+    "assemble_4699_provider_evidence_r90.py": "ea53d0779410aa71f4c73b365ddfcbe54b4236feef6ebd4e66ba840e94c7e553",
+    "r90-4699-publisher-clock.json": "9bcbc2e35a19a806ed71d6ac9126c9ef795abcbec33fd49fddc608d585e1de6f"
+  },
+  "author_study": {
+    "market": "NASDAQ:NDX",
+    "chart_resolution_minutes": 30,
+    "published_utc": "2022-06-19T14:59:43.809951+00:00",
+    "initial_order_configuration_market_scope": "NDX/SPX author context; the saved chart is Nasdaq-100.",
+    "native_index_fill_events": 486,
+    "native_index_closed_trades": 243,
+    "crypto_score_included": false,
+    "source_lineage": "Exact public v1.0 compiled body matches the FMZ script after stripping only its saved backtest header and line endings."
+  },
+  "exact_underlying_data": {
+    "source_symbol": "USI:PCC",
+    "exchange_clock": "America/New_York 09:30–16:00",
+    "same_day_candle_timestamp_depicts": "TradingView daily candle opens at 09:30 local. The timestamp denotes the source session and does not record close publication.",
+    "most_recent_snapshot_capture": "2023-12-07T11:22:45.345576+00:00",
+    "contemporaneous_snapshot_capture": "2023-10-05T13:06:01.191305+00:00",
+    "contemporaneous_overlap_days": 7,
+    "all_daily_closes_and_timestamps_same_on_overlap": true,
+    "all_ohlc_same_days": 6,
+    "october_4_intraday_ohlc_revised_earlier": [
+      1696426200,
+      "0.940555",
+      "1.714531",
+      "0.940555",
+      "1.639093"
+    ],
+    "october_4_intraday_ohlc_revised_later": [
+      1696426200,
+      "0.943726",
+      "1.714339",
+      "0.943726",
+      "1.639093"
+    ],
+    "different_exact_values": 24,
+    "different_even_after_normalized_two_decimals": 16,
+    "october_2023_daily": [
+      {
+        "date_utc": "2023-09-26",
+        "tradingview_start_utc": 1695735000,
+        "tradingview_ohlc": [
+          "1.038812",
+          "1.138454",
+          "0.983982",
+          "1.138454"
+        ],
+        "tradingview_close": "1.138454",
+        "cboe_published_ratio": "1.14",
+        "exact_provider_minus_cboe": "-0.001546",
+        "tradingview_to_rounded_2dp": "1.14",
+        "cboe_selected_date_url": "https://www.cboe.com/markets/us/options/market-statistics/daily/?dt=2023-09-26",
+        "cboe_snapshot_sha256": "112653e76e95fff369d14c61d0b8620b7491f6b358f820c995c0936cf0458bc3"
+      },
+      {
+        "date_utc": "2023-09-27",
+        "tradingview_start_utc": 1695821400,
+        "tradingview_ohlc": [
+          "1.18931",
+          "1.29257",
+          "1.018397",
+          "1.291546"
+        ],
+        "tradingview_close": "1.291546",
+        "cboe_published_ratio": "1.29",
+        "exact_provider_minus_cboe": "0.001546",
+        "tradingview_to_rounded_2dp": "1.29",
+        "cboe_selected_date_url": "https://www.cboe.com/markets/us/options/market-statistics/daily/?dt=2023-09-27",
+        "cboe_snapshot_sha256": "f8ce0f0883bea882d8c07eb259b04e5d2ead9e559d64cd7450d5d6703bd5b207"
+      },
+      {
+        "date_utc": "2023-09-28",
+        "tradingview_start_utc": 1695907800,
+        "tradingview_ohlc": [
+          "1.332833",
+          "1.332833",
+          "0.860012",
+          "0.995153"
+        ],
+        "tradingview_close": "0.995153",
+        "cboe_published_ratio": "1.00",
+        "exact_provider_minus_cboe": "-0.004847",
+        "tradingview_to_rounded_2dp": "1.00",
+        "cboe_selected_date_url": "https://www.cboe.com/markets/us/options/market-statistics/daily/?dt=2023-09-28",
+        "cboe_snapshot_sha256": "f17d76e81a482d87fe228afbbb39c94278d1afdcc87cead34ec587e3102a10d9"
+      },
+      {
+        "date_utc": "2023-09-29",
+        "tradingview_start_utc": 1695994200,
+        "tradingview_ohlc": [
+          "0.958368",
+          "1.066393",
+          "0.89684",
+          "1.065592"
+        ],
+        "tradingview_close": "1.065592",
+        "cboe_published_ratio": "1.04",
+        "exact_provider_minus_cboe": "0.025592",
+        "tradingview_to_rounded_2dp": "1.07",
+        "cboe_selected_date_url": "https://www.cboe.com/markets/us/options/market-statistics/daily/?dt=2023-09-29",
+        "cboe_snapshot_sha256": "c9eb5956a8d609a9d1799bcf5160db635e6fb861870f0b56e55253dcef9dbf70"
+      },
+      {
+        "date_utc": "2023-10-02",
+        "tradingview_start_utc": 1696253400,
+        "tradingview_ohlc": [
+          "0.8883",
+          "1.103565",
+          "0.879165",
+          "1.098458"
+        ],
+        "tradingview_close": "1.098458",
+        "cboe_published_ratio": "1.09",
+        "exact_provider_minus_cboe": "0.008458",
+        "tradingview_to_rounded_2dp": "1.10",
+        "cboe_selected_date_url": "https://www.cboe.com/markets/us/options/market-statistics/daily/?dt=2023-10-02",
+        "cboe_snapshot_sha256": "2fb06edc45a460afb1b0fdeb9d58af96f0e52a712582997d6832020043312403"
+      },
+      {
+        "date_utc": "2023-10-03",
+        "tradingview_start_utc": 1696339800,
+        "tradingview_ohlc": [
+          "0.917131",
+          "1.150519",
+          "0.88968",
+          "1.13615"
+        ],
+        "tradingview_close": "1.13615",
+        "cboe_published_ratio": "1.13",
+        "exact_provider_minus_cboe": "0.00615",
+        "tradingview_to_rounded_2dp": "1.14",
+        "cboe_selected_date_url": "https://www.cboe.com/markets/us/options/market-statistics/daily/?dt=2023-10-03",
+        "cboe_snapshot_sha256": "ee58db49e2b285dfe7c442ace6cd76af76b68e71de7e61485e556a17e1f6eb08"
+      },
+      {
+        "date_utc": "2023-10-04",
+        "tradingview_start_utc": 1696426200,
+        "tradingview_ohlc": [
+          "0.943726",
+          "1.714339",
+          "0.943726",
+          "1.639093"
+        ],
+        "tradingview_close": "1.639093",
+        "cboe_published_ratio": "1.59",
+        "exact_provider_minus_cboe": "0.049093",
+        "tradingview_to_rounded_2dp": "1.64",
+        "cboe_selected_date_url": "https://www.cboe.com/markets/us/options/market-statistics/daily/?dt=2023-10-04",
+        "cboe_snapshot_sha256": "999cf0815c375138137b680bff09eeb696cc2ca9180ef3a0e507a5a98a5e3b8c"
+      },
+      {
+        "date_utc": "2023-10-05",
+        "tradingview_start_utc": 1696512600,
+        "tradingview_ohlc": [
+          "1.326356",
+          "1.433858",
+          "1.164612",
+          "1.302057"
+        ],
+        "tradingview_close": "1.302057",
+        "cboe_published_ratio": "1.30",
+        "exact_provider_minus_cboe": "0.002057",
+        "tradingview_to_rounded_2dp": "1.30",
+        "cboe_selected_date_url": "https://www.cboe.com/markets/us/options/market-statistics/daily/?dt=2023-10-05",
+        "cboe_snapshot_sha256": "407f5cc43ecf0adf49151c2974e7cd57c4fbe35a6db0942be8ac11bb62453833"
+      },
+      {
+        "date_utc": "2023-10-06",
+        "tradingview_start_utc": 1696599000,
+        "tradingview_ohlc": [
+          "0.940613",
+          "1.041031",
+          "0.909546",
+          "0.9763"
+        ],
+        "tradingview_close": "0.9763",
+        "cboe_published_ratio": "0.96",
+        "exact_provider_minus_cboe": "0.0163",
+        "tradingview_to_rounded_2dp": "0.98",
+        "cboe_selected_date_url": "https://www.cboe.com/markets/us/options/market-statistics/daily/?dt=2023-10-06",
+        "cboe_snapshot_sha256": "ea1194405b3cb404360eadc3d11723264a85955118da609203c41b3783acf09d"
+      },
+      {
+        "date_utc": "2023-10-09",
+        "tradingview_start_utc": 1696858200,
+        "tradingview_ohlc": [
+          "0.879539",
+          "1.094627",
+          "0.879539",
+          "1.094627"
+        ],
+        "tradingview_close": "1.094627",
+        "cboe_published_ratio": "1.08",
+        "exact_provider_minus_cboe": "0.014627",
+        "tradingview_to_rounded_2dp": "1.09",
+        "cboe_selected_date_url": "https://www.cboe.com/markets/us/options/market-statistics/daily/?dt=2023-10-09",
+        "cboe_snapshot_sha256": "9347925a33fccccc5ce0a4c905aaad064f771ea27c32741274395b413582e053"
+      },
+      {
+        "date_utc": "2023-10-10",
+        "tradingview_start_utc": 1696944600,
+        "tradingview_ohlc": [
+          "0.86905",
+          "0.983622",
+          "0.824877",
+          "0.979849"
+        ],
+        "tradingview_close": "0.979849",
+        "cboe_published_ratio": "0.97",
+        "exact_provider_minus_cboe": "0.009849",
+        "tradingview_to_rounded_2dp": "0.98",
+        "cboe_selected_date_url": "https://www.cboe.com/markets/us/options/market-statistics/daily/?dt=2023-10-10",
+        "cboe_snapshot_sha256": "626f3a95d35999d1b62f9742deada2ce60295b90c9d53aafdc81455b22cd03b6"
+      },
+      {
+        "date_utc": "2023-10-11",
+        "tradingview_start_utc": 1697031000,
+        "tradingview_ohlc": [
+          "0.976234",
+          "1.264706",
+          "0.856236",
+          "1.261383"
+        ],
+        "tradingview_close": "1.261383",
+        "cboe_published_ratio": "1.26",
+        "exact_provider_minus_cboe": "0.001383",
+        "tradingview_to_rounded_2dp": "1.26",
+        "cboe_selected_date_url": "https://www.cboe.com/markets/us/options/market-statistics/daily/?dt=2023-10-11",
+        "cboe_snapshot_sha256": "8ce0e0a7a3335e71a5916415831c5bd99a5cfff0002783d125f8bf405980a302"
+      },
+      {
+        "date_utc": "2023-10-12",
+        "tradingview_start_utc": 1697117400,
+        "tradingview_ohlc": [
+          "1.099276",
+          "1.16483",
+          "0.88989",
+          "1.116046"
+        ],
+        "tradingview_close": "1.116046",
+        "cboe_published_ratio": "1.11",
+        "exact_provider_minus_cboe": "0.006046",
+        "tradingview_to_rounded_2dp": "1.12",
+        "cboe_selected_date_url": "https://www.cboe.com/markets/us/options/market-statistics/daily/?dt=2023-10-12",
+        "cboe_snapshot_sha256": "0a66ba4d5e1dbb21f894a9492172c4e5433b42e9a52b8b32bedf3d3f085a4658"
+      },
+      {
+        "date_utc": "2023-10-13",
+        "tradingview_start_utc": 1697203800,
+        "tradingview_ohlc": [
+          "0.886585",
+          "1.077054",
+          "0.843319",
+          "1.077054"
+        ],
+        "tradingview_close": "1.077054",
+        "cboe_published_ratio": "1.06",
+        "exact_provider_minus_cboe": "0.017054",
+        "tradingview_to_rounded_2dp": "1.08",
+        "cboe_selected_date_url": "https://www.cboe.com/markets/us/options/market-statistics/daily/?dt=2023-10-13",
+        "cboe_snapshot_sha256": "98b44ad5540fbde3cc078659962c9df1a3b1a106de95529150827844461c9c64"
+      },
+      {
+        "date_utc": "2023-10-16",
+        "tradingview_start_utc": 1697463000,
+        "tradingview_ohlc": [
+          "0.831353",
+          "1.080148",
+          "0.831353",
+          "1.080148"
+        ],
+        "tradingview_close": "1.080148",
+        "cboe_published_ratio": "1.05",
+        "exact_provider_minus_cboe": "0.030148",
+        "tradingview_to_rounded_2dp": "1.08",
+        "cboe_selected_date_url": "https://www.cboe.com/markets/us/options/market-statistics/daily/?dt=2023-10-16",
+        "cboe_snapshot_sha256": "c8c56d046823153ebe472c28af105c1526b5b8e319b9a5f3973a7ca12f818028"
+      },
+      {
+        "date_utc": "2023-10-17",
+        "tradingview_start_utc": 1697549400,
+        "tradingview_ohlc": [
+          "0.954192",
+          "1.053594",
+          "0.888919",
+          "1.051685"
+        ],
+        "tradingview_close": "1.051685",
+        "cboe_published_ratio": "1.05",
+        "exact_provider_minus_cboe": "0.001685",
+        "tradingview_to_rounded_2dp": "1.05",
+        "cboe_selected_date_url": "https://www.cboe.com/markets/us/options/market-statistics/daily/?dt=2023-10-17",
+        "cboe_snapshot_sha256": "5b16df8bdfb54693e1ddae9c79e6be0e3ce897ebe4254b84e496e487e07145f5"
+      },
+      {
+        "date_utc": "2023-10-18",
+        "tradingview_start_utc": 1697635800,
+        "tradingview_ohlc": [
+          "1.224137",
+          "1.247918",
+          "0.995081",
+          "1.020828"
+        ],
+        "tradingview_close": "1.020828",
+        "cboe_published_ratio": "1.02",
+        "exact_provider_minus_cboe": "0.000828",
+        "tradingview_to_rounded_2dp": "1.02",
+        "cboe_selected_date_url": "https://www.cboe.com/markets/us/options/market-statistics/daily/?dt=2023-10-18",
+        "cboe_snapshot_sha256": "0728409cef9b79922dab42e61d2e849d9c819c0f4a405046c17298aa05fceb59"
+      },
+      {
+        "date_utc": "2023-10-19",
+        "tradingview_start_utc": 1697722200,
+        "tradingview_ohlc": [
+          "1.148953",
+          "1.16377",
+          "0.987523",
+          "1.090066"
+        ],
+        "tradingview_close": "1.090066",
+        "cboe_published_ratio": "1.05",
+        "exact_provider_minus_cboe": "0.040066",
+        "tradingview_to_rounded_2dp": "1.09",
+        "cboe_selected_date_url": "https://www.cboe.com/markets/us/options/market-statistics/daily/?dt=2023-10-19",
+        "cboe_snapshot_sha256": "eb9fae98142d723764ff769f5bfaaa63abe7f9e26f6ba4b89adefcd284886525"
+      },
+      {
+        "date_utc": "2023-10-20",
+        "tradingview_start_utc": 1697808600,
+        "tradingview_ohlc": [
+          "0.980664",
+          "1.092079",
+          "0.938194",
+          "1.091988"
+        ],
+        "tradingview_close": "1.091988",
+        "cboe_published_ratio": "1.04",
+        "exact_provider_minus_cboe": "0.051988",
+        "tradingview_to_rounded_2dp": "1.09",
+        "cboe_selected_date_url": "https://www.cboe.com/markets/us/options/market-statistics/daily/?dt=2023-10-20",
+        "cboe_snapshot_sha256": "f2b9e64b063b159700863830565b16240c845e347e0c551cdca1e19c57666793"
+      },
+      {
+        "date_utc": "2023-10-23",
+        "tradingview_start_utc": 1698067800,
+        "tradingview_ohlc": [
+          "0.772772",
+          "0.928017",
+          "0.772772",
+          "0.927474"
+        ],
+        "tradingview_close": "0.927474",
+        "cboe_published_ratio": "0.89",
+        "exact_provider_minus_cboe": "0.037474",
+        "tradingview_to_rounded_2dp": "0.93",
+        "cboe_selected_date_url": "https://www.cboe.com/markets/us/options/market-statistics/daily/?dt=2023-10-23",
+        "cboe_snapshot_sha256": "5eb1773daf2ef583c0baf3c5a7f40c05acdad3a2bcfc146478a623b03270d938"
+      },
+      {
+        "date_utc": "2023-10-24",
+        "tradingview_start_utc": 1698154200,
+        "tradingview_ohlc": [
+          "0.85831",
+          "0.932331",
+          "0.779495",
+          "0.930157"
+        ],
+        "tradingview_close": "0.930157",
+        "cboe_published_ratio": "0.91",
+        "exact_provider_minus_cboe": "0.020157",
+        "tradingview_to_rounded_2dp": "0.93",
+        "cboe_selected_date_url": "https://www.cboe.com/markets/us/options/market-statistics/daily/?dt=2023-10-24",
+        "cboe_snapshot_sha256": "891e0ce3edded69a869405ae75c20d62c6409d6076dd7fc73e6f777091e955ab"
+      },
+      {
+        "date_utc": "2023-10-25",
+        "tradingview_start_utc": 1698240600,
+        "tradingview_ohlc": [
+          "1.01694",
+          "1.284878",
+          "0.907105",
+          "1.284268"
+        ],
+        "tradingview_close": "1.284268",
+        "cboe_published_ratio": "1.26",
+        "exact_provider_minus_cboe": "0.024268",
+        "tradingview_to_rounded_2dp": "1.28",
+        "cboe_selected_date_url": "https://www.cboe.com/markets/us/options/market-statistics/daily/?dt=2023-10-25",
+        "cboe_snapshot_sha256": "803f14b52b88e5b89fb14198b6fd9204b78fd39ccac3f349c3623662e27e361f"
+      },
+      {
+        "date_utc": "2023-10-26",
+        "tradingview_start_utc": 1698327000,
+        "tradingview_ohlc": [
+          "0.919555",
+          "1.13701",
+          "0.919555",
+          "1.13701"
+        ],
+        "tradingview_close": "1.13701",
+        "cboe_published_ratio": "1.12",
+        "exact_provider_minus_cboe": "0.01701",
+        "tradingview_to_rounded_2dp": "1.14",
+        "cboe_selected_date_url": "https://www.cboe.com/markets/us/options/market-statistics/daily/?dt=2023-10-26",
+        "cboe_snapshot_sha256": "ef6fe16da5783af484057e6049410f17286ab45421feff0f59c830fe7fcd59b0"
+      },
+      {
+        "date_utc": "2023-10-27",
+        "tradingview_start_utc": 1698413400,
+        "tradingview_ohlc": [
+          "0.854255",
+          "1.216152",
+          "0.845736",
+          "1.167733"
+        ],
+        "tradingview_close": "1.167733",
+        "cboe_published_ratio": "1.17",
+        "exact_provider_minus_cboe": "-0.002267",
+        "tradingview_to_rounded_2dp": "1.17",
+        "cboe_selected_date_url": "https://www.cboe.com/markets/us/options/market-statistics/daily/?dt=2023-10-27",
+        "cboe_snapshot_sha256": "416a138e2be9420ed36a3dc775b6fea97fd77bd3c9dd501e97cccdbaa25a5f54"
+      }
+    ],
+    "october4_observed_public_later_bound_utc": "2023-10-05T13:06:01.191305+00:00"
+  },
+  "published_upstream_clock_model": {
+    "sample_days": "2021-08 to 2022-06 on 30-minute NDX original author chart",
+    "actual_rolling_points": 2897,
+    "complete_rolling_window_points": 2878,
+    "timing_granularity_limits": "A 60 to 600 minute delay after nominal 16:00 New York close fits exactly because the stock index chart is no longer printing. Earlier same-session candidates and full 24-hour delays fail. The source-day open timestamp cannot serve as the historic daily value availability time.",
+    "compatible_tested_phase_labels": [
+      "60:False",
+      "60:True",
+      "120:False",
+      "120:True",
+      "240:False",
+      "240:True",
+      "360:False",
+      "360:True",
+      "480:False",
+      "480:True",
+      "600:False",
+      "600:True"
+    ],
+    "tests": {
+      "-420:False": {
+        "all": 2878,
+        "matching": 0,
+        "max_abs": "0.2580290000000002"
+      },
+      "-420:True": {
+        "all": 2878,
+        "matching": 0,
+        "max_abs": "0.2580290000000002"
+      },
+      "-390:False": {
+        "all": 2878,
+        "matching": 0,
+        "max_abs": "0.2580290000000002"
+      },
+      "-390:True": {
+        "all": 2878,
+        "matching": 0,
+        "max_abs": "0.2580290000000002"
+      },
+      "-60:False": {
+        "all": 2878,
+        "matching": 0,
+        "max_abs": "0.0844524000000005"
+      },
+      "-60:True": {
+        "all": 2878,
+        "matching": 0,
+        "max_abs": "0.0844524000000005"
+      },
+      "-30:False": {
+        "all": 2878,
+        "matching": 0,
+        "max_abs": "0.0633393000000005"
+      },
+      "-30:True": {
+        "all": 2878,
+        "matching": 0,
+        "max_abs": "0.0633393000000005"
+      },
+      "0:False": {
+        "all": 2878,
+        "matching": 1,
+        "max_abs": "0.0422262000000005"
+      },
+      "0:True": {
+        "all": 2878,
+        "matching": 0,
+        "max_abs": "0.0422262000000005"
+      },
+      "30:False": {
+        "all": 2878,
+        "matching": 2,
+        "max_abs": "0.0211131000000005"
+      },
+      "30:True": {
+        "all": 2878,
+        "matching": 2,
+        "max_abs": "0.0211131000000005"
+      },
+      "60:False": {
+        "all": 2878,
+        "matching": 2878,
+        "max_abs": "1.7E-15"
+      },
+      "60:True": {
+        "all": 2878,
+        "matching": 2878,
+        "max_abs": "1.7E-15"
+      },
+      "120:False": {
+        "all": 2878,
+        "matching": 2878,
+        "max_abs": "1.7E-15"
+      },
+      "120:True": {
+        "all": 2878,
+        "matching": 2878,
+        "max_abs": "1.7E-15"
+      },
+      "240:False": {
+        "all": 2878,
+        "matching": 2878,
+        "max_abs": "1.7E-15"
+      },
+      "240:True": {
+        "all": 2878,
+        "matching": 2878,
+        "max_abs": "1.7E-15"
+      },
+      "360:False": {
+        "all": 2878,
+        "matching": 2878,
+        "max_abs": "1.7E-15"
+      },
+      "360:True": {
+        "all": 2878,
+        "matching": 2878,
+        "max_abs": "1.7E-15"
+      },
+      "480:False": {
+        "all": 2878,
+        "matching": 2878,
+        "max_abs": "1.7E-15"
+      },
+      "480:True": {
+        "all": 2878,
+        "matching": 2878,
+        "max_abs": "1.7E-15"
+      },
+      "600:False": {
+        "all": 2878,
+        "matching": 2878,
+        "max_abs": "1.7E-15"
+      },
+      "600:True": {
+        "all": 2878,
+        "matching": 2878,
+        "max_abs": "1.7E-15"
+      },
+      "1440:False": {
+        "all": 2878,
+        "matching": 5,
+        "max_abs": "0.2251913999999995"
+      },
+      "1440:True": {
+        "all": 2878,
+        "matching": 5,
+        "max_abs": "0.2251913999999995"
+      }
+    },
+    "fmz_crypto_clock_status": "The 2021–22 stock receiver cannot disambiguate actual feed release and delivery times on a continuously traded 2023 crypto receiver. Original FMZ screenshot covers BTC only. No ETH hosted report was recovered."
+  }
+}

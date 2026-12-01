@@ -1,0 +1,7 @@
+# FMZ #2954 ZigZag terminal BTC position
+
+The publisher chart labels an ending long of 2.336 BTC. At modeled 10× leverage, the reported margin implies an entry price of 18,838.101 USDT. This equals the January 13, 2023 00:00 UTC Binance one-minute open plus a 0.001 USDT buy-side quote adjustment. The same quantity and reported unrealized P&L imply a 29,948.00 USDT mark. The first matching public trade after the account update appears at 00:30:07.285 UTC. This gives an independently observed price and leaves the publisher's mark timing unresolved. [FMZ publication](https://www.fmz.com/strategy/430572) · [Publisher chart](https://www.fmz.com/upload/asset/195b667574c43be95b7.png)
+
+The source defaults to zero short quantity. The chart shows actual short exposure and 11 execution events. The terminal lot and its price arithmetic leave the earlier fill sequence, the short setting, and the weekly pivot clock unresolved. The account estimate also contains an unexplained −1,019.58 USDT after price P&L and displayed commissions. [Terminal evidence](fmz-native-round90-2954-terminal-lot.json)
+
+Place the pinned FMZ export as `pinned2954.md`, the publisher image as `chart2954.png`, and the three Binance ZIPs with their checksum sidecars in a scratch directory alongside `verify2954.py`. Run `python -B verify2954.py` from that directory. The report lists each archive URL and checksum. [Binance archive schema](https://github.com/binance/binance-public-data)
