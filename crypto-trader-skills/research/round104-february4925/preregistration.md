@@ -1,0 +1,3 @@
+# #4925 February 1 session protocol
+
+Choose 2022-02-01 UTC before obtaining the price or order records. Round 103 identified this as the oldest complete untested target after the January witness. Use the pinned GCC source, BTC/ETH at 40% each, $4,150/$3,850 opening marks, $2,000 USDT, 0.25 percentage-point deadband, two-second schedule, 15-second freshness bound and 100 ms arrival from the earlier replays. Assume the standard 10 basis point spot taker fee on received assets for both markets. Require causal quote and displayed capacity, retain partial matches and open inventory, and stop on the first unsupported order. No selecting dates or settings after replay.

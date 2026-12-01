@@ -1,0 +1,121 @@
+{
+  "strategy_id": 4426,
+  "source_document_sha256": "b866c8cd6788faba74d00f4e5b0e22415abb507259befb248ee4a535b4f5ac75",
+  "source_line_ranges": {
+    "updateAccount": [
+      101,
+      154
+    ],
+    "RunCommand": [
+      260,
+      276
+    ],
+    "updateStatus": [
+      422,
+      474
+    ]
+  },
+  "sources": {
+    "published_strategy": "https://www.fmz.com/strategy/201963",
+    "pinned_strategy": "https://raw.githubusercontent.com/fmzquant/strategies/7853bb2bf262c4567ac238d3552d97f0e50cb801/%E5%B8%81%E5%AE%89%E6%B0%B8%E7%BB%AD%E5%A4%9A%E5%B8%81%E7%A7%8D%E5%AF%B9%E5%86%B2%E7%AD%96%E7%95%A5%E5%81%9A%E5%A4%9A%E8%B6%85%E8%B7%8C%E5%81%9A%E7%A9%BA%E8%B6%85%E6%B6%A8-%E5%BC%A0%E6%80%BBpython%E7%89%88.md",
+    "fmz_status_buttons": "https://www.fmz.com/syntax-guide/fun/log/logstatus",
+    "fmz_order_direction": "https://www.fmz.com/syntax-guide/fun/futures/exchange.setdirection",
+    "fmz_cancel_request": "https://www.fmz.com/bbs-topic/5447",
+    "binance_new_order": "https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/New-Order"
+  },
+  "staged_quote_point": {
+    "poll_receive_timestamp_us": 1590969605000000,
+    "prior_manifest_sha256": "050b6e17faf15f486513e06e5d7be8e0bfcc6ed9385712573c1d65bc8bd551ea",
+    "btc_eth": {
+      "BTC": {
+        "event_timestamp_us": 1590969604953000,
+        "receive_timestamp_us": 1590969604985659,
+        "sha256": "c88a2cac103da5dc5bf7d0aaf40ce6a5b3a7e02f78b8899324f4025d24ec25c0"
+      },
+      "ETH": {
+        "event_timestamp_us": 1590969604230000,
+        "receive_timestamp_us": 1590969604748387,
+        "sha256": "9bf485287fa76522d2a5dce1722fca40b2b6c522065d76635715c28eef1982d2"
+      }
+    }
+  },
+  "scope": "One shared five-second quote decision point with the published configuration and controlled BOTH positions. The published Python block uses the prior lowercase false compatibility alias. The ordinary Python fixture first raises at the missing json binding in updateAccount, then injects the standard-library module to isolate the button behavior. The status wrapper is stubbed outside button generation, the profit log is held inactive, and order methods record calls in memory.",
+  "default_status": {
+    "buttons": 20,
+    "btc_button_amount": 0,
+    "eth_button_present": false
+  },
+  "visible_btc_calls": [],
+  "visible_altcoin_control_calls": [
+    [
+      "IO",
+      "currency",
+      "IOST_USDT"
+    ],
+    [
+      "SetContractType",
+      "swap"
+    ],
+    [
+      "SetDirection",
+      "sell"
+    ],
+    [
+      "Sell",
+      -1,
+      1000.0,
+      "IOST"
+    ]
+  ],
+  "injected_btc_calls": [
+    [
+      "IO",
+      "currency",
+      "BTC_USDT"
+    ],
+    [
+      "SetContractType",
+      "swap"
+    ],
+    [
+      "SetDirection",
+      "sell"
+    ],
+    [
+      "Sell",
+      -1,
+      0.01,
+      "BTC"
+    ]
+  ],
+  "injected_eth_calls": [
+    [
+      "IO",
+      "currency",
+      "ETH_USDT"
+    ],
+    [
+      "SetContractType",
+      "swap"
+    ],
+    [
+      "SetDirection",
+      "buy"
+    ],
+    [
+      "Buy",
+      -1,
+      0.25,
+      "ETH"
+    ]
+  ],
+  "remaining_boundary": "The manual parser accepts BTC and ETH only when a corresponding nonzero command is supplied outside the default published status-button path. It issues market calls with FMZ buy/sell directions, without explicit close directions, a cancellation call, or order-state confirmation. One-way netting can depend on actual venue order parameters and position state. No historical command, outbound order arguments, exchange acknowledgments, cancellation timestamps or paired fills were recovered.",
+  "coverage": [
+    [
+      4426,
+      "Pending · default BTC and ETH close controls verified",
+      "With matched historical quotes and controlled BOTH positions, the published settings render a zero-BTC button and no ETH button. Injected nonzero commands produce market-order intents only. The default strategy has no authenticated BTC/ETH close or paired fills."
+    ]
+  ],
+  "results": []
+}

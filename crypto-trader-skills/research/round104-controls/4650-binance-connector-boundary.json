@@ -1,0 +1,67 @@
+{
+  "strategy_id": 4650,
+  "url": "https://raw.githubusercontent.com/binance/binance-futures-connector-python/v3.3.1/binance/um_futures/account.py",
+  "connector_release": "https://github.com/binance/binance-futures-connector-python/releases/tag/v3.3.1",
+  "connector_release_date": "2023-03-21",
+  "connector_sha256": "cc6b57d2db43f09fea498e7358dea1718367839820c3e7d8b8f0bb1da164b9bf",
+  "verified_connector_contract": "The official 2023 client passes quantity and closePosition keyword parameters through separately. Close-All is documented for STOP_MARKET or TAKE_PROFIT_MARKET.",
+  "exchange_filter_probe": {
+    "url": "https://fapi.binance.com/fapi/v1/exchangeInfo",
+    "retrieved_utc": "2026-12-01T17:22:39.1771499Z",
+    "http_status": 200,
+    "symbols": [
+      {
+        "symbol": "BTCUSDT",
+        "contract_type": "PERPETUAL",
+        "filters": [
+          {
+            "maxQty": "1000",
+            "stepSize": "0.001",
+            "filterType": "LOT_SIZE",
+            "minQty": "0.001"
+          },
+          {
+            "minQty": "0.001",
+            "filterType": "MARKET_LOT_SIZE",
+            "stepSize": "0.001",
+            "maxQty": "120"
+          }
+        ]
+      },
+      {
+        "symbol": "ETHUSDT",
+        "contract_type": "PERPETUAL",
+        "filters": [
+          {
+            "filterType": "LOT_SIZE",
+            "minQty": "0.001",
+            "maxQty": "10000",
+            "stepSize": "0.001"
+          },
+          {
+            "maxQty": "2000",
+            "stepSize": "0.001",
+            "minQty": "0.001",
+            "filterType": "MARKET_LOT_SIZE"
+          }
+        ]
+      }
+    ],
+    "applicability": "Current venue rules only."
+  },
+  "exchange_filter_reference": "https://developers.binance.com/en/docs/products/derivatives-trading-usds-futures/common-definition#lot_size",
+  "exchange_close_reference": "https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade",
+  "authoritative_native_route": "FMZ hosted run_backtest/get_backtest with authorized backtest access. For equivalence require original runtime parity and detailed logs.",
+  "fmz_hosted_reference": "https://www.fmz.com/user-guide/extended-api-interface/ai-integration",
+  "tradingview_diagnostic_route": "Unchanged Pine v4 executable via Pine Editor and matched BINANCE:BTCUSDT.P chart, with Strategy Report List of Trades export. This establishes TradingView behavior only.",
+  "tradingview_reference": "https://www.tradingview.com/support/solutions/43000613680-how-to-export-strategy-data/",
+  "conclusion": "A Binance order contract cannot establish what FMZ proposed or filled in a historical simulated backtest. An authoritative FMZ order and fill receipt remains required.",
+  "coverage": [
+    [
+      4650,
+      "Pending · exchange quantity contract leaves FMZ simulator unresolved",
+      "The 2023 Binance client documents quantity separately from Close-All. Current venue lot sizes exclude zero. The earlier Piner result contains 21 zero-quantity exits that fail timing or input checks. No native FMZ historical order or fill proves the translation."
+    ]
+  ],
+  "results": []
+}
