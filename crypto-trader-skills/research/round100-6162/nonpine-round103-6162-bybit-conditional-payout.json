@@ -1,0 +1,193 @@
+{
+  "id": 6162,
+  "title": "Bybit BTC Buy Low conditional cash settlements and fee boundary",
+  "coverage": [
+    [
+      6162,
+      "Pending · standard fee model verified and July ticket-specific charges unresolved",
+      "Dated Bybit figures show two 100-USDT BTC Buy Low holdings at 107.71% and 119.25%. Both independently verified July 10, 2026 fixing windows imply USDT payout. The standard-policy scenario gives 200.62180822 USDT total, but Bybit’s retroactive terms preserve any fee disclosed on the earlier Product Page. The two order-history rows omit terminal fixing and destination, and no settled credit or ticket-specific fee was recovered."
+    ]
+  ],
+  "results": [],
+  "metrics": [],
+  "model_basis": {
+    "maturity_date": "2026-07-10",
+    "earlier_maturity_inferred_from_shared_term": true,
+    "principal_asset": "USDT",
+    "standard_payout_asset": "USDT",
+    "term_days": 1,
+    "day_count": 365,
+    "target_price_usdt": 61000,
+    "separate_fee_scenario_usdt": "0",
+    "scope": "Two displayed holdings in an issuer illustration with an unverified backend. The standard product terms are modeled as written, with no exception, taxes, external withdrawals or reinvestment. This is conditional performance with no actual ledger performance report."
+  },
+  "market_branch_checks": {
+    "07:29:00-07:59:00": {
+      "print_count": 8296,
+      "trade_low": "63913.5",
+      "trade_high": "64000",
+      "spot": {
+        "low": "63913.5",
+        "high": "64000"
+      },
+      "index": {
+        "low": "63907.42",
+        "high": "63995.98"
+      }
+    },
+    "07:30:00-08:00:00": {
+      "print_count": 8747,
+      "trade_low": "63913.5",
+      "trade_high": "64007.7",
+      "spot": {
+        "low": "63913.5",
+        "high": "64007.7"
+      },
+      "index": {
+        "low": "63907.42",
+        "high": "63999.97"
+      }
+    },
+    "07:27:00-08:03:00": {
+      "print_count": 10746,
+      "trade_low": "63913.5",
+      "trade_high": "64045.7",
+      "spot": {
+        "low": "63913.5",
+        "high": "64045.7"
+      },
+      "index": {
+        "low": "63907.42",
+        "high": "64037.22"
+      }
+    }
+  },
+  "conditional_entries": [
+    {
+      "illustrated_holdings_order_time_utc": "2026-07-09T02:40:55+00:00",
+      "principal_usdt": "100",
+      "booked_apr_percent_display": "107.71",
+      "gross_credit_usdt_under_standard_branch": "100.2950958904109589041095890",
+      "increment_usdt_under_zero_separate_fee": "0.2950958904109589041095890411",
+      "break_even_total_fee_bps_of_principal": "29.50958904109589041095890411",
+      "quote_funding_source_display": "UTA"
+    },
+    {
+      "illustrated_holdings_order_time_utc": "2026-07-09T03:15:34+00:00",
+      "principal_usdt": "100",
+      "booked_apr_percent_display": "119.25",
+      "gross_credit_usdt_under_standard_branch": "100.3267123287671232876712329",
+      "increment_usdt_under_zero_separate_fee": "0.3267123287671232876712328767",
+      "break_even_total_fee_bps_of_principal": "32.67123287671232876712328767",
+      "quote_funding_source_display": "UTA"
+    }
+  ],
+  "conditional_summary": {
+    "principal_usdt": "200",
+    "payout_usdt": "200.6218082191780821917808219",
+    "net_profit_usdt": "0.6218082191780821917808219178",
+    "net_return_percent": "0.3109041095890410958904109589",
+    "combined_fee_break_even_usdt": "0.6218082191780821917808219178",
+    "combined_fee_break_even_bps": "31.09041095890410958904109589",
+    "after_fee_profit_formula": "Coupon sum less any separate fees, expressed in USDT. The computed result sets those fees to zero under the standard scenario.",
+    "nominal_book_settlement_only_drawdown_percent": "0",
+    "book_assumption": "200 USDT modeled capital. Carry locked subscription principal at face until maturity, with cash credits at modeled maturity. No interim mark-to-market series or liquidity drawdown was inferred."
+  },
+  "fee_evidence": {
+    "pre_maturity_issuer_support": "The April 2026 help comparison says the yield is set by the APR locked at subscription.",
+    "terms_effective_date": "2026-07-22",
+    "terms_clauses": [
+      "1.6",
+      "5.1.4",
+      "5.2",
+      "5.4",
+      "5.5",
+      "7"
+    ],
+    "scope": "Terms apply retroactively and preserve outcomes and fees under the then-displayed Product Page. They describe no separate current subscription/redemption fee, reserve the right to publish fee changes, and separate payout time from account credit.",
+    "image_estimate_usd": "200.62",
+    "rounded_display_sensitivity_usdt": "0.0068082191780821917808219",
+    "display_sensitivity_scope": "Under an assumed par USD conversion and round-to-nearest-cent display with unchanged APR, this much total deduction could still display 200.62. The displayed estimate does not show the actual credited USDT or establish this physical fee bound."
+  },
+  "source_receipts": {
+    "prior_report_sha256": "e0104893d8d279ac56342864ea93ec21b442ce167fcd644d79a028d9574eeeca",
+    "terms": {
+      "url": "https://www.bybit.com/common-static/compliance/legal/BYBIT/bf25b3dc46f6202a02c4f14b54682151.pdf",
+      "sha256": "2fc8cb63eb8277a4b6b3d3a07c0bf3fdb7fd7859d799bb64d9429792cf690ecf"
+    },
+    "april_comparison": {
+      "url": "https://www.bybit.com/en/help-center/article/Differences-Between-Bybit-Earn-Products",
+      "sha256": "93b3d107447ddf585f20e1047a013d98d4a0a37e8f1c2b3364e2f20af73e25f4"
+    },
+    "figures": {
+      "official-figure-06.png": {
+        "url": "https://testnet.bybit.com/common-static/cht-static/help-center-svc/article/21ee7ce819411badb752113a4d7b068f.png",
+        "sha256": "57bb9e1fc25d5f5d64595291fa5bdadfdd8fb09fcdb11d8f4b63563f292e42c2",
+        "bytes": 134695,
+        "status": 200,
+        "etag": null
+      },
+      "official-figure-08.png": {
+        "url": "https://testnet.bybit.com/common-static/cht-static/help-center-svc/article/684f37584066dbf91a75c392ce9f1320.png",
+        "sha256": "3f9d7ddfd02023ea8467c9948f5cc9f4bfbc80e14f4b11f4fb27ba0e4dab20bc",
+        "bytes": 275172,
+        "status": 200,
+        "etag": null
+      },
+      "official-figure-09.png": {
+        "url": "https://testnet.bybit.com/common-static/cht-static/help-center-svc/article/c6e33c3d2c20f3de2079198dbfec86d3.png",
+        "sha256": "7fa8356bf6b922814660f0722e434ee24054d47584a488103089b5d6563f2bf2",
+        "bytes": 388017,
+        "status": 200,
+        "etag": null
+      }
+    },
+    "market": {
+      "july-maturity-spot-api.bybit.com.json": {
+        "url": "https://api.bybit.com/v5/market/kline?category=spot&symbol=BTCUSDT&interval=1&start=1783668420000&end=1783670579999&limit=100",
+        "status": 200,
+        "bytes": 3167,
+        "sha256": "ec9c9f9e75c36d1649b0be6d216734479862ab5cfb3cff3c8909bc4c91c7a59b",
+        "etag": null,
+        "last_modified": null,
+        "data_rows": 36
+      },
+      "july-maturity-index-api.bybit.com.json": {
+        "url": "https://api.bybit.com/v5/market/index-price-kline?category=linear&symbol=BTCUSDT&interval=1&start=1783668420000&end=1783670579999&limit=100",
+        "status": 200,
+        "bytes": 2337,
+        "sha256": "8373657efa3b5f6051ae62cf20ef451dfe2c8a5340ec710e735b79f11b42bf61",
+        "etag": null,
+        "last_modified": null,
+        "data_rows": 36
+      },
+      "july-maturity-spot-api.bybitglobal.com.json": {
+        "url": "https://api.bybitglobal.com/v5/market/kline?category=spot&symbol=BTCUSDT&interval=1&start=1783668420000&end=1783670579999&limit=100",
+        "status": 200,
+        "bytes": 3167,
+        "sha256": "a3b5c42e1a831b0b096211addbe69609e49e2b2979168c79b7aa26ca0353c88a",
+        "etag": null,
+        "last_modified": null,
+        "data_rows": 36
+      },
+      "july-maturity-index-api.bybitglobal.com.json": {
+        "url": "https://api.bybitglobal.com/v5/market/index-price-kline?category=linear&symbol=BTCUSDT&interval=1&start=1783668420000&end=1783670579999&limit=100",
+        "status": 200,
+        "bytes": 2337,
+        "sha256": "29312c13cc78b685e7e0c133f30ec55058f4d71019560592493af29b97f6553c",
+        "etag": null,
+        "last_modified": null,
+        "data_rows": 36
+      },
+      "BTCUSDT_2026-07-10.csv.gz": {
+        "url": "https://public.bybit.com/spot/BTCUSDT/BTCUSDT_2026-07-10.csv.gz",
+        "status": 200,
+        "bytes": 3408481,
+        "sha256": "ba9bc6db9076c32ada1d1a76f6ca46af6a397557f785e23a0ba840da775a6562",
+        "etag": "\"9421045ad49c73c3f83faa7fc968758f\"",
+        "last_modified": "Sat, 11 Jul 2026 02:01:06 GMT"
+      }
+    }
+  },
+  "remaining_dependency": "The dated per-order fee disclosure or a linked net credit and terminal order. Literal display precision of the booked APR and the exact credit precision are also unverified."
+}

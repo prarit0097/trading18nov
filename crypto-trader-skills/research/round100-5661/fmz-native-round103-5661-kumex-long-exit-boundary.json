@@ -1,0 +1,496 @@
+{
+  "coverage": [
+    [
+      5661,
+      "Pending · KuCoin long exit and first quote archive bounded",
+      "The January 2023 signed tape has one possible opening-second long timestamp. No later eligible candle is below its lower range band. The first freely covered February 2024 quote date has no source-qualified opening-second long at all. Both scans use the unmodified high/low gate and a symbolic valve. The original KuMEX response, config and fills remain unavailable."
+    ]
+  ],
+  "independent_census": {
+    "2023-01-01": {
+      "candidate_buy_seconds": 1,
+      "closest_later_price_minus_lower_usdt": "0E-20",
+      "closest_seconds_utc": "2023-01-01T12:05:00+00:00",
+      "closest_source_price_minus_upper_usdt": "1.00000000000000000000",
+      "market_events": 32455,
+      "opening_second_receipt_events_or_origin_proxy": 229,
+      "opening_seconds": 82,
+      "prior_sell_eligible_seconds": 21
+    },
+    "2024-02-01": {
+      "candidate_buy_seconds": 0,
+      "closest_seconds_utc": "2024-02-01T07:35:00+00:00",
+      "closest_source_price_minus_upper_usdt": "0",
+      "market_events": 138426,
+      "opening_second_receipt_events_or_origin_proxy": 505,
+      "opening_seconds": 95
+    }
+  },
+  "initial_possible_long": {
+    "decision_boundary_utc": "2023-01-01T12:05:00+00:00",
+    "first_trade_through_utc": "2023-01-01T12:07:27.984000+00:00",
+    "representative_case": {
+      "first_later_long_lower_break": null,
+      "later_trade_strictly_through_entry": {
+        "event_us": 1672574847984000,
+        "lots": 369,
+        "price": "16570.00000000000000000000",
+        "receipt_us": 1672574847984000,
+        "taker_side": "sell"
+      },
+      "modeled_entry_bbo": {},
+      "open": {
+        "high": "16570.00000000000000000000",
+        "known_history_through_us": 1672574699829000,
+        "low": "16527.00000000000000000000",
+        "print_event_us": 1672574700172000,
+        "print_lots": 228,
+        "print_price": "16571.00000000000000000000",
+        "print_receipt_us": 1672574700172000,
+        "print_taker_side": "buy",
+        "range": "0.001299211408889023174305828323",
+        "source_price": 16571,
+        "stamp_us": 1672574700000000
+      },
+      "prior_sell_prefixes_necessarily_admitted_by_same_valve": 30
+    }
+  },
+  "limits": [
+    "The historical 2023 trade CSV records venue event time only. The earliest-event clock is an optimistic availability proxy, rather than a reconstructed client receipt. February 2024 checks source prints and completed bucket history against actual archived collector receipt timestamps.",
+    "The test retains first-second snapshots under a permissive hypothetical UDF opening-time model. The documented UDF exclusive upper bound would not pass the source check; no authenticated original response or equivalent server convention is inferred.",
+    "All date samples are separately scoped. A prior flat one-lot state is a diagnostic, not the original author's portfolio history. In the January sample the threshold that permits the sole potential long also permits prior sell intents, and the trade-through cannot prove this strategy held a resting order.",
+    "An independent closed long would require a later admitted below-low candle. The source first makes a positive-size sell but resets its order flag and can make another sell at the same price if valve exceeds the exit range. A single exit requires valve <= exit range and no outstanding orders. No tested date presents both sides.",
+    "No accepted order, realized P&L, fees, funding or closed drawdown can be attributed. The Tardis quote archive is bound to the fixed model latency and has no admissible long candidate against which to validate capacity."
+  ],
+  "market_evidence": {
+    "2023-01-01": {
+      "bars_with_insufficient_same_day_lookback": 30,
+      "buy_prefixes": 15,
+      "cases": [
+        {
+          "first_later_long_lower_break": null,
+          "later_trade_strictly_through_entry": {
+            "event_us": 1672574847984000,
+            "lots": 369,
+            "price": "16570.00000000000000000000",
+            "receipt_us": 1672574847984000,
+            "taker_side": "sell"
+          },
+          "modeled_entry_bbo": {},
+          "open": {
+            "high": "16570.00000000000000000000",
+            "known_history_through_us": 1672574699829000,
+            "low": "16527.00000000000000000000",
+            "print_event_us": 1672574700172000,
+            "print_lots": 228,
+            "print_price": "16571.00000000000000000000",
+            "print_receipt_us": 1672574700172000,
+            "print_taker_side": "buy",
+            "range": "0.001299211408889023174305828323",
+            "source_price": 16571,
+            "stamp_us": 1672574700000000
+          },
+          "prior_sell_prefixes_necessarily_admitted_by_same_valve": 30
+        },
+        {
+          "first_later_long_lower_break": null,
+          "later_trade_strictly_through_entry": {
+            "event_us": 1672574847984000,
+            "lots": 369,
+            "price": "16570.00000000000000000000",
+            "receipt_us": 1672574847984000,
+            "taker_side": "sell"
+          },
+          "modeled_entry_bbo": {},
+          "open": {
+            "high": "16570.00000000000000000000",
+            "known_history_through_us": 1672574699829000,
+            "low": "16527.00000000000000000000",
+            "print_event_us": 1672574700172000,
+            "print_lots": 1,
+            "print_price": "16571.00000000000000000000",
+            "print_receipt_us": 1672574700172000,
+            "print_taker_side": "buy",
+            "range": "0.001299211408889023174305828323",
+            "source_price": 16571,
+            "stamp_us": 1672574700000000
+          },
+          "prior_sell_prefixes_necessarily_admitted_by_same_valve": 30
+        },
+        {
+          "first_later_long_lower_break": null,
+          "later_trade_strictly_through_entry": {
+            "event_us": 1672574847984000,
+            "lots": 369,
+            "price": "16570.00000000000000000000",
+            "receipt_us": 1672574847984000,
+            "taker_side": "sell"
+          },
+          "modeled_entry_bbo": {},
+          "open": {
+            "high": "16570.00000000000000000000",
+            "known_history_through_us": 1672574699829000,
+            "low": "16527.00000000000000000000",
+            "print_event_us": 1672574700172000,
+            "print_lots": 1171,
+            "print_price": "16571.00000000000000000000",
+            "print_receipt_us": 1672574700172000,
+            "print_taker_side": "buy",
+            "range": "0.001299211408889023174305828323",
+            "source_price": 16571,
+            "stamp_us": 1672574700000000
+          },
+          "prior_sell_prefixes_necessarily_admitted_by_same_valve": 30
+        },
+        {
+          "first_later_long_lower_break": null,
+          "later_trade_strictly_through_entry": {
+            "event_us": 1672574847984000,
+            "lots": 369,
+            "price": "16570.00000000000000000000",
+            "receipt_us": 1672574847984000,
+            "taker_side": "sell"
+          },
+          "modeled_entry_bbo": {},
+          "open": {
+            "high": "16570.00000000000000000000",
+            "known_history_through_us": 1672574699829000,
+            "low": "16527.00000000000000000000",
+            "print_event_us": 1672574700172000,
+            "print_lots": 811,
+            "print_price": "16571.00000000000000000000",
+            "print_receipt_us": 1672574700172000,
+            "print_taker_side": "buy",
+            "range": "0.001299211408889023174305828323",
+            "source_price": 16571,
+            "stamp_us": 1672574700000000
+          },
+          "prior_sell_prefixes_necessarily_admitted_by_same_valve": 30
+        },
+        {
+          "first_later_long_lower_break": null,
+          "later_trade_strictly_through_entry": {
+            "event_us": 1672574847984000,
+            "lots": 369,
+            "price": "16570.00000000000000000000",
+            "receipt_us": 1672574847984000,
+            "taker_side": "sell"
+          },
+          "modeled_entry_bbo": {},
+          "open": {
+            "high": "16570.00000000000000000000",
+            "known_history_through_us": 1672574699829000,
+            "low": "16527.00000000000000000000",
+            "print_event_us": 1672574700194000,
+            "print_lots": 1,
+            "print_price": "16571.00000000000000000000",
+            "print_receipt_us": 1672574700194000,
+            "print_taker_side": "buy",
+            "range": "0.001299211408889023174305828323",
+            "source_price": 16571,
+            "stamp_us": 1672574700000000
+          },
+          "prior_sell_prefixes_necessarily_admitted_by_same_valve": 30
+        },
+        {
+          "first_later_long_lower_break": null,
+          "later_trade_strictly_through_entry": {
+            "event_us": 1672574847984000,
+            "lots": 369,
+            "price": "16570.00000000000000000000",
+            "receipt_us": 1672574847984000,
+            "taker_side": "sell"
+          },
+          "modeled_entry_bbo": {},
+          "open": {
+            "high": "16570.00000000000000000000",
+            "known_history_through_us": 1672574699829000,
+            "low": "16527.00000000000000000000",
+            "print_event_us": 1672574700195000,
+            "print_lots": 38,
+            "print_price": "16571.00000000000000000000",
+            "print_receipt_us": 1672574700195000,
+            "print_taker_side": "buy",
+            "range": "0.001299211408889023174305828323",
+            "source_price": 16571,
+            "stamp_us": 1672574700000000
+          },
+          "prior_sell_prefixes_necessarily_admitted_by_same_valve": 30
+        },
+        {
+          "first_later_long_lower_break": null,
+          "later_trade_strictly_through_entry": {
+            "event_us": 1672574847984000,
+            "lots": 369,
+            "price": "16570.00000000000000000000",
+            "receipt_us": 1672574847984000,
+            "taker_side": "sell"
+          },
+          "modeled_entry_bbo": {},
+          "open": {
+            "high": "16570.00000000000000000000",
+            "known_history_through_us": 1672574699829000,
+            "low": "16527.00000000000000000000",
+            "print_event_us": 1672574700206000,
+            "print_lots": 315,
+            "print_price": "16571.00000000000000000000",
+            "print_receipt_us": 1672574700206000,
+            "print_taker_side": "buy",
+            "range": "0.001299211408889023174305828323",
+            "source_price": 16571,
+            "stamp_us": 1672574700000000
+          },
+          "prior_sell_prefixes_necessarily_admitted_by_same_valve": 30
+        },
+        {
+          "first_later_long_lower_break": null,
+          "later_trade_strictly_through_entry": {
+            "event_us": 1672574847984000,
+            "lots": 369,
+            "price": "16570.00000000000000000000",
+            "receipt_us": 1672574847984000,
+            "taker_side": "sell"
+          },
+          "modeled_entry_bbo": {},
+          "open": {
+            "high": "16570.00000000000000000000",
+            "known_history_through_us": 1672574699829000,
+            "low": "16527.00000000000000000000",
+            "print_event_us": 1672574700206000,
+            "print_lots": 40,
+            "print_price": "16571.00000000000000000000",
+            "print_receipt_us": 1672574700206000,
+            "print_taker_side": "buy",
+            "range": "0.001299211408889023174305828323",
+            "source_price": 16571,
+            "stamp_us": 1672574700000000
+          },
+          "prior_sell_prefixes_necessarily_admitted_by_same_valve": 30
+        },
+        {
+          "first_later_long_lower_break": null,
+          "later_trade_strictly_through_entry": {
+            "event_us": 1672574847984000,
+            "lots": 369,
+            "price": "16570.00000000000000000000",
+            "receipt_us": 1672574847984000,
+            "taker_side": "sell"
+          },
+          "modeled_entry_bbo": {},
+          "open": {
+            "high": "16570.00000000000000000000",
+            "known_history_through_us": 1672574699829000,
+            "low": "16527.00000000000000000000",
+            "print_event_us": 1672574700207000,
+            "print_lots": 7,
+            "print_price": "16571.00000000000000000000",
+            "print_receipt_us": 1672574700207000,
+            "print_taker_side": "buy",
+            "range": "0.001299211408889023174305828323",
+            "source_price": 16571,
+            "stamp_us": 1672574700000000
+          },
+          "prior_sell_prefixes_necessarily_admitted_by_same_valve": 30
+        },
+        {
+          "first_later_long_lower_break": null,
+          "later_trade_strictly_through_entry": {
+            "event_us": 1672574847984000,
+            "lots": 369,
+            "price": "16570.00000000000000000000",
+            "receipt_us": 1672574847984000,
+            "taker_side": "sell"
+          },
+          "modeled_entry_bbo": {},
+          "open": {
+            "high": "16570.00000000000000000000",
+            "known_history_through_us": 1672574699829000,
+            "low": "16527.00000000000000000000",
+            "print_event_us": 1672574700207000,
+            "print_lots": 48,
+            "print_price": "16571.00000000000000000000",
+            "print_receipt_us": 1672574700207000,
+            "print_taker_side": "buy",
+            "range": "0.001299211408889023174305828323",
+            "source_price": 16571,
+            "stamp_us": 1672574700000000
+          },
+          "prior_sell_prefixes_necessarily_admitted_by_same_valve": 30
+        },
+        {
+          "first_later_long_lower_break": null,
+          "later_trade_strictly_through_entry": {
+            "event_us": 1672574847984000,
+            "lots": 369,
+            "price": "16570.00000000000000000000",
+            "receipt_us": 1672574847984000,
+            "taker_side": "sell"
+          },
+          "modeled_entry_bbo": {},
+          "open": {
+            "high": "16570.00000000000000000000",
+            "known_history_through_us": 1672574699829000,
+            "low": "16527.00000000000000000000",
+            "print_event_us": 1672574700251000,
+            "print_lots": 133,
+            "print_price": "16571.00000000000000000000",
+            "print_receipt_us": 1672574700251000,
+            "print_taker_side": "buy",
+            "range": "0.001299211408889023174305828323",
+            "source_price": 16571,
+            "stamp_us": 1672574700000000
+          },
+          "prior_sell_prefixes_necessarily_admitted_by_same_valve": 30
+        },
+        {
+          "first_later_long_lower_break": null,
+          "later_trade_strictly_through_entry": {
+            "event_us": 1672574847984000,
+            "lots": 369,
+            "price": "16570.00000000000000000000",
+            "receipt_us": 1672574847984000,
+            "taker_side": "sell"
+          },
+          "modeled_entry_bbo": {},
+          "open": {
+            "high": "16570.00000000000000000000",
+            "known_history_through_us": 1672574699829000,
+            "low": "16527.00000000000000000000",
+            "print_event_us": 1672574700261000,
+            "print_lots": 21,
+            "print_price": "16571.00000000000000000000",
+            "print_receipt_us": 1672574700261000,
+            "print_taker_side": "buy",
+            "range": "0.001299211408889023174305828323",
+            "source_price": 16571,
+            "stamp_us": 1672574700000000
+          },
+          "prior_sell_prefixes_necessarily_admitted_by_same_valve": 30
+        },
+        {
+          "first_later_long_lower_break": null,
+          "later_trade_strictly_through_entry": {
+            "event_us": 1672574847984000,
+            "lots": 369,
+            "price": "16570.00000000000000000000",
+            "receipt_us": 1672574847984000,
+            "taker_side": "sell"
+          },
+          "modeled_entry_bbo": {},
+          "open": {
+            "high": "16570.00000000000000000000",
+            "known_history_through_us": 1672574699829000,
+            "low": "16527.00000000000000000000",
+            "print_event_us": 1672574700261000,
+            "print_lots": 51,
+            "print_price": "16571.00000000000000000000",
+            "print_receipt_us": 1672574700261000,
+            "print_taker_side": "buy",
+            "range": "0.001299211408889023174305828323",
+            "source_price": 16571,
+            "stamp_us": 1672574700000000
+          },
+          "prior_sell_prefixes_necessarily_admitted_by_same_valve": 30
+        },
+        {
+          "first_later_long_lower_break": null,
+          "later_trade_strictly_through_entry": {
+            "event_us": 1672574847984000,
+            "lots": 369,
+            "price": "16570.00000000000000000000",
+            "receipt_us": 1672574847984000,
+            "taker_side": "sell"
+          },
+          "modeled_entry_bbo": {},
+          "open": {
+            "high": "16570.00000000000000000000",
+            "known_history_through_us": 1672574699829000,
+            "low": "16527.00000000000000000000",
+            "print_event_us": 1672574700409000,
+            "print_lots": 36,
+            "print_price": "16571.00000000000000000000",
+            "print_receipt_us": 1672574700409000,
+            "print_taker_side": "buy",
+            "range": "0.001299211408889023174305828323",
+            "source_price": 16571,
+            "stamp_us": 1672574700000000
+          },
+          "prior_sell_prefixes_necessarily_admitted_by_same_valve": 30
+        },
+        {
+          "first_later_long_lower_break": null,
+          "later_trade_strictly_through_entry": {
+            "event_us": 1672574847984000,
+            "lots": 369,
+            "price": "16570.00000000000000000000",
+            "receipt_us": 1672574847984000,
+            "taker_side": "sell"
+          },
+          "modeled_entry_bbo": {},
+          "open": {
+            "high": "16570.00000000000000000000",
+            "known_history_through_us": 1672574699829000,
+            "low": "16527.00000000000000000000",
+            "print_event_us": 1672574700409000,
+            "print_lots": 214,
+            "print_price": "16571.00000000000000000000",
+            "print_receipt_us": 1672574700409000,
+            "print_taker_side": "buy",
+            "range": "0.001299211408889023174305828323",
+            "source_price": 16571,
+            "stamp_us": 1672574700000000
+          },
+          "prior_sell_prefixes_necessarily_admitted_by_same_valve": 30
+        }
+      ],
+      "qualifying_origin_and_receipt_prefixes": 229,
+      "quote_input": null,
+      "trade_count": 32455,
+      "trade_input": {
+        "filename": "BTCUSDTM-trades-2023-01-01.zip",
+        "published_md5": "0633a0b70b3bceda56f59e78339a1c53",
+        "sha256": "bbbd75bef9b99f7fca7694f121567abf7daf940abaefc6620ee1232d4febcb69",
+        "url": "https://historical-data.kucoin.com/data/futures/daily/trades/BTCUSDTM/BTCUSDTM-trades-2023-01-01.zip"
+      },
+      "unique_boundary_seconds": 82,
+      "unique_buy_seconds": 1
+    },
+    "2024-02-01": {
+      "bars_with_insufficient_same_day_lookback": 30,
+      "buy_prefixes": 0,
+      "cases": [],
+      "qualifying_origin_and_receipt_prefixes": 505,
+      "quote_input": {
+        "filename": "XBTUSDTM-2024-02-01-quotes.csv.gz",
+        "sha256": "db675271df70c3b79f1fa8ad081e3ac6026023cf0a2bfac6de29ee887048f16d",
+        "url": "https://datasets.tardis.dev/v1/kucoin-futures/quotes/2024/02/01/XBTUSDTM.csv.gz"
+      },
+      "trade_count": 138426,
+      "trade_input": {
+        "filename": "XBTUSDTM-2024-02-01-trades.csv.gz",
+        "sha256": "41be794a03b674f6aaa89224c47ccc9e0651411c1c6ede2bef3cdecd633b8846",
+        "url": "https://datasets.tardis.dev/v1/kucoin-futures/trades/2024/02/01/XBTUSDTM.csv.gz"
+      },
+      "unique_boundary_seconds": 95,
+      "unique_buy_seconds": 0
+    }
+  },
+  "pinned_source_document_sha256": "e307a45a73eb6d86b29c69c00161a9961068133405bb0dfacf40942184dc1559",
+  "pinned_source_python_sha256": "d08a1886a3f7ef568d1e8a1ad575cb9bfcf8079e0846139602102fb1b484cb06",
+  "preregistration_sha256": "55bd5171b6683f388af86d5603ee1a572b8af62f61e7484345342ae331ba4ee9",
+  "providers": {
+    "kucoin_2023": "https://historical-data.kucoin.com/index.html?prefix=data/futures/daily/trades/BTCUSDTM/",
+    "publisher": "https://www.fmz.com/strategy/207155",
+    "tardis_coverage": {
+      "linear_symbol": {
+        "availableSince": "2024-01-25T00:00:00.000Z",
+        "id": "XBTUSDTM",
+        "type": "perpetual"
+      },
+      "retrieved_body_sha256": "c3e60f20a8ccef6a98c766a6274023416d04752c1b2f7f3a4f338478d9270c08",
+      "url": "https://api.tardis.dev/v1/exchanges/kucoin-futures"
+    },
+    "udf_contract": "https://www.tradingview.com/charting-library-docs/latest/connecting_data/UDF/"
+  },
+  "results": []
+}

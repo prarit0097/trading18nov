@@ -1,0 +1,159 @@
+{
+  "id": 5767,
+  "coverage": [
+    [
+      5767,
+      "Tested · one normalized BTC basket in an explicit KuCoin GTC model",
+      "Unchanged source closes a one-lot inverse BTC basket on dated quotes with every order accounted for. One primary modeled observation enters the workbook. The alternate path is a sensitivity. The original operator account, actual fills, collateral and settlement are unverified."
+    ]
+  ],
+  "results": [
+    {
+      "id": 5767,
+      "group": "FMZ / KuCoin inverse BTC calendar",
+      "period": "2024-09-01 UTC / one normalized basket",
+      "market": "KuCoin XBTUSDM + XBTMU24 (BTC)",
+      "exit": "First crossing quote model",
+      "interval": "60s poll / 100 ms + 25 ms order delivery",
+      "archive_interval": "Signed prints, book quotes and 1m marks",
+      "order_family": "Two-leg GTC limits",
+      "currency": "BTC",
+      "trades": 1,
+      "unsettled": 0,
+      "gross_wins": 1,
+      "fee_wins": 1,
+      "net_wins": 1,
+      "gross": 6.25193933488043e-08,
+      "fees": 2.0675497787376573e-08,
+      "after_fees": 4.1843895561427735e-08,
+      "execution": 0.0,
+      "net": 4.1843895561427735e-08,
+      "funding": 0.0,
+      "gross_dd": 0.0,
+      "fee_dd": 0.0,
+      "net_dd": 0.0,
+      "net_dd_pct": 0.0,
+      "realized_gross": 6.25193933488043e-08,
+      "realized_after_fees": 4.1843895561427735e-08,
+      "realized_net": 4.1843895561427735e-08,
+      "repairs": "Published mean with one lot and explicit GTC quote-cross assumption"
+    }
+  ],
+  "scope": "Offline event-based backtest on one fixed historical BTC calendar basket under an explicitly acknowledged paper GTC model. The second path is a timing sensitivity on the same data and stays in the evidence only. Venue spread is included in modeled fill prices. No extra slippage surcharge. Monetary results use unrounded inverse-contract arithmetic and the documented maker and taker fee rates. Drawdown in the workbook compounds closed baskets; there is only one per path.",
+  "cohort_context": "Round 99 fixed ten dates, seven with apparent open/close signals. Its 28 immediate-fill replays did not close. This follow-up conditions on a resting GTC model and applies only to the documented September 1 paths. It provides no performance claim for the other dates, the short-spread branch, ETH or the author's 2020 deployment.",
+  "supplementary_marked_equity": {
+    "starting_btc": "0.001",
+    "scope": "Illustrative funding and unrealized P&L at official one-minute mark opens. Drawdown between these observations and the original margin ledger remain unknown.",
+    "primary": {
+      "gross_btc": "6.2519393348804306783130041278225262142347862075745E-8",
+      "fee_btc": "2.0675497787376573636362060200349842501384728573191E-8",
+      "funding_btc": "0",
+      "net_btc": "4.1843895561427733146767981077875419640963133502554E-8",
+      "closed_trade_drawdown_btc": "0",
+      "marked_sample_drawdown_btc": "1.2318508939235277788683332450444539866224365671E-7",
+      "marked_samples": 332,
+      "minimum_marked_equity_btc": "0.00099987681491060764722211316667549555460133775634329",
+      "minimum_equity_less_1x_marked_notional_btc": "0.00096543045458436140575181902620607130386872822647450",
+      "cash_events": [
+        {
+          "time_us": 1725168660100000,
+          "symbol": "XBTUSDM",
+          "realized_gross_btc": "0",
+          "cumulative_fees_btc": "1.0351698972593876970057710721772210864108071737274E-8"
+        },
+        {
+          "time_us": 1725168662362691,
+          "symbol": "XBTMU24",
+          "realized_gross_btc": "0",
+          "cumulative_fees_btc": "3.4428681846272492688208692897879365341678845812870E-9"
+        },
+        {
+          "time_us": 1725171242079234,
+          "symbol": "XBTUSDM",
+          "realized_gross_btc": "6.2519393348804306783130041278225262142347862075745E-8",
+          "cumulative_fees_btc": "1.3789761418122075098720321620773969433048959410617E-8"
+        },
+        {
+          "time_us": 1725188470056162,
+          "symbol": "XBTMU24",
+          "realized_gross_btc": "0",
+          "cumulative_fees_btc": "6.8857363692544985376417385795758730683357691625740E-9"
+        }
+      ]
+    },
+    "sensitivity": {
+      "gross_btc": "5.9547965064148800010875873408527545218090349660281E-8",
+      "fee_btc": "2.7519328736120526487332393485759627423570192135587E-8",
+      "funding_btc": "-8.2461545861933602994041294337039235375315995220666E-10",
+      "net_btc": "3.1204020869408937493603066979397525440766997572487E-8",
+      "closed_trade_drawdown_btc": "0",
+      "marked_sample_drawdown_btc": "1.8603179758811324231348291562250111257410603765E-7",
+      "marked_samples": 417,
+      "minimum_marked_equity_btc": "0.00099994535914884974020915916017493301018604224771128",
+      "minimum_equity_less_1x_marked_notional_btc": "0.00096547146082489155671455428704263622430790188629904",
+      "cash_events": [
+        {
+          "time_us": 1725168660100000,
+          "symbol": "XBTUSDM",
+          "realized_gross_btc": "0",
+          "cumulative_fees_btc": "1.0351698972593876970057710721772210864108071737274E-8"
+        },
+        {
+          "time_us": 1725189549342601,
+          "symbol": "XBTMU24",
+          "realized_gross_btc": "0",
+          "cumulative_fees_btc": "3.4428681846272492688208692897879365341678845812870E-9"
+        },
+        {
+          "time_us": 1725192060100000,
+          "symbol": "XBTUSDM",
+          "realized_gross_btc": "1.0214396416819468803367714005296610253167321433349E-7",
+          "cumulative_fees_btc": "2.0642111566686837127295215159512642066697139545948E-8"
+        },
+        {
+          "time_us": 1725193562812262,
+          "symbol": "XBTMU24",
+          "realized_gross_btc": "-4.2595999104045888022801266644438557313582864673209E-8",
+          "cumulative_fees_btc": "6.8772171694336893600371783262469853568730525896393E-9"
+        }
+      ]
+    }
+  },
+  "evidence": {
+    "replay_sha256": "82db008d07017ab7dce0ee0291f1edd69bb373fd863d8df66f7ca8141e345322",
+    "quotes": {
+      "XBTUSDM": {
+        "quote_archive": "2024-09-01-XBTUSDM-quotes.csv.gz",
+        "sha256": "1ac0298ae53489da9d1992c5c6a4fe672040dcb5144b7e2428929cf5e1e64c5e",
+        "fill_quote_receipts_independently_matched": 4
+      },
+      "XBTMU24": {
+        "quote_archive": "2024-09-01-XBTMU24-quotes.csv.gz",
+        "sha256": "392c3c5e18c895cdbeda4b7c30b7c34eead3819db31ca3e9b103c895706ea716",
+        "fill_quote_receipts_independently_matched": 4
+      }
+    },
+    "marks": {
+      "XBTUSDM": {
+        "sha256": "20be24a0d64f77fc994d16ff2b8b5b766f8638d4419e1b38179942a478b067bf",
+        "published_md5": "69f2bded9e9b9940fd8d50fa7789b815",
+        "market_archive": "BTCUSDM-1m-2024-09-01.zip"
+      },
+      "XBTMU24": {
+        "sha256": "bb2c7f7dc8ce36b2ecf65813bc74462b2438e57f801b9fc511e45b9a9b20c0ab",
+        "published_md5": "f20613132142bae323a8129abcd3df69",
+        "market_archive": "XBTMU24-1m-2024-09-01.zip"
+      }
+    },
+    "funding_archive": {
+      "sha256": "ec1d32bce382c87897c1c94edc8ee76195884d271d3e0a262e232979169d38de",
+      "published_md5": "ce64e394b74d3f999e8fe502e83b0814",
+      "name": "BTCUSDM-fundingRates-2024-09-01.zip"
+    }
+  },
+  "sources": {
+    "fee_and_delivery_funding": "https://www.kucoin.com/announcement/kucoin-futures-fee-structure",
+    "original": "https://www.fmz.com/strategy/207009",
+    "perpetual_funding": "https://www.kucoin.com/support/26686295987353"
+  }
+}

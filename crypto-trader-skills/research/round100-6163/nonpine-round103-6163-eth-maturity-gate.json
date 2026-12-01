@@ -1,0 +1,113 @@
+{
+  "id": 6163,
+  "title": "Bybit ETH Sell High frozen commercial quote maturity gate",
+  "coverage": [
+    [
+      6163,
+      "Pending · ETH Sell High quote expires ahead of future fixing",
+      "Product 164529 was quoted at 1,700 USDT per ETH and exact apyE8 915384631 on December 1, 2026. The ordinary eight-hour plan’s 0.009 ETH public minimum is within both quote maxima. Maturity and both fixing windows are future at the verification time. Quote and product schemas show no fee-override field. No actual rate acceptance, payout branch or funding credit was established."
+    ]
+  ],
+  "results": [],
+  "metrics": [],
+  "as_of_utc": "2026-12-01T16:48:03+00:00",
+  "product_id": "164529",
+  "product": {
+    "category": "DualAssets",
+    "productId": "164529",
+    "baseCoin": "ETH",
+    "quoteCoin": "USDT",
+    "expectReceiveAt": "1796199599000",
+    "duration": "8h",
+    "status": "Available",
+    "isVipProduct": false,
+    "subscribeStartAt": "1796112000000",
+    "subscribeEndAt": "1796169599000",
+    "applyStartAt": "1796112000000",
+    "settlementTime": "1796198399000",
+    "minPurchaseQuoteAmount": "20",
+    "minPurchaseBaseAmount": "0.009",
+    "orderPrecisionDigitalQuote": 4,
+    "orderPrecisionDigitalBase": 8
+  },
+  "frozen_quote": {
+    "strike_usdt_per_eth": 1700,
+    "apy_e8": 915384631,
+    "per_host": {
+      "api.bybit.com": {
+        "server_utc": "2026-12-01T15:30:38.854000+00:00",
+        "quote_expiry_utc": "2026-12-01T15:30:58.292000+00:00",
+        "lifetime_ms_at_server_response": 19438,
+        "reference_price_usdt_per_eth": "1697.1",
+        "maximum_size_eth": "31.94960845"
+      },
+      "api.bybitglobal.com": {
+        "server_utc": "2026-12-01T15:30:39.026000+00:00",
+        "quote_expiry_utc": "2026-12-01T15:30:58.802000+00:00",
+        "lifetime_ms_at_server_response": 19776,
+        "reference_price_usdt_per_eth": "1697.09",
+        "maximum_size_eth": "98.45029756"
+      }
+    },
+    "scope": "The public 0.009 ETH minimum is admissible by amount and precision in the catalog. An actual funded and confirmed order and applied rate are unavailable."
+  },
+  "fee_rule": {
+    "source": "https://www.bybit.com/common-static/compliance/legal/BYBIT/bf25b3dc46f6202a02c4f14b54682151.pdf",
+    "sha256": "2fc8cb63eb8277a4b6b3d3a07c0bf3fdb7fd7859d799bb64d9429792cf690ecf",
+    "scope": "The July 22 terms apply at the observation date. They provide a zero separate subscription and redemption fee standard and allow disclosed variations. No override is shown by the captured catalog and quote schemas, and the exact accepted order page has not been recovered."
+  },
+  "nominal_term": "The advertised eight-hour term maps to 1/3 day under the policy. Public catalog applyStartAt equals subscription opening and is 23h59m59s before maturity. That generic clock does not establish the applied yield interval for a particular order.",
+  "conditional_gross_only": {
+    "below_strike_eth": "0.009075237092958904109589041096",
+    "at_or_above_strike_usdt": "15.42790305803013698630136986",
+    "scope": "Counterfactual branch equations from the stored offered rate and exact minimum. The zero-separate-fee standard scenario equals these values if accepted unchanged. A historical payout, return and drawdown cannot be computed while the fixing is in the future."
+  },
+  "next_observation": {
+    "benchmark_start_utc": "2026-12-02T07:29:00+00:00",
+    "benchmark_end_utc": "2026-12-02T08:00:00+00:00",
+    "instruction": "After the end of the window, retrieve complete ETHUSDT spot minute candles from both issuer domains. Check the nominal 07:30 window and the exact product clock in the enclosing 07:29 window. Select the standard modeled branch only if the upper price bound is below 1,700 or the lower bound is at least 1,700. Otherwise require the applicable fixing. The branch check supplies no actual order receipt."
+  },
+  "references": [
+    "https://bybit-exchange.github.io/docs/v5/finance/advanced-earn/dual-asset/product-info",
+    "https://bybit-exchange.github.io/docs/v5/finance/advanced-earn/dual-asset/product-quote",
+    "https://www.bybit.com/en/help-center/article/FAQ-Dual-Asset"
+  ],
+  "frozen_source_receipts": {
+    "live-eth-8h-api.bybit.com": {
+      "url": "https://api.bybit.com/v5/earn/advance/product?category=DualAssets&coin=ETH&duration=8h",
+      "status": 200,
+      "sha256": "125b94cb20aa95c3f94c3b016122ba7d9b3039cf059a96beb50d00b232bbbe7e",
+      "before_utc": "2026-12-01T15:30:37.760344+00:00",
+      "after_utc": "2026-12-01T15:30:37.914305+00:00",
+      "retCode": 0,
+      "data_rows": 4
+    },
+    "live-quotes-164529-api.bybit.com": {
+      "url": "https://api.bybit.com/v5/earn/advance/product-extra-info?category=DualAssets&productId=164529",
+      "status": 200,
+      "sha256": "3cc83c9afc96128ba4e3710c6f086c51433fc4752b64bd27516d606aa71c6b4a",
+      "before_utc": "2026-12-01T15:30:38.605591+00:00",
+      "after_utc": "2026-12-01T15:30:38.749468+00:00",
+      "retCode": 0,
+      "data_rows": 1
+    },
+    "live-eth-8h-api.bybitglobal.com": {
+      "url": "https://api.bybitglobal.com/v5/earn/advance/product?category=DualAssets&coin=ETH&duration=8h",
+      "status": 200,
+      "sha256": "4c07663d58e6f0e2e1cccaa334b768594d7a8fabc5497d5c1251887f8892cb77",
+      "before_utc": "2026-12-01T15:30:37.766674+00:00",
+      "after_utc": "2026-12-01T15:30:38.429610+00:00",
+      "retCode": 0,
+      "data_rows": 4
+    },
+    "live-quotes-164529-api.bybitglobal.com": {
+      "url": "https://api.bybitglobal.com/v5/earn/advance/product-extra-info?category=DualAssets&productId=164529",
+      "status": 200,
+      "sha256": "2b532c085a62b47f6631b4014276dc83596625187353b827aa951928f3781a88",
+      "before_utc": "2026-12-01T15:30:38.607598+00:00",
+      "after_utc": "2026-12-01T15:30:38.930827+00:00",
+      "retCode": 0,
+      "data_rows": 1
+    }
+  }
+}

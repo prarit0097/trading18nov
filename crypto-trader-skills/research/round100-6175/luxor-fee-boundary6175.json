@@ -1,0 +1,58 @@
+{
+  "cash_model": {
+    "actual_charge_or_fee_btc": null,
+    "conditional_nonnegative_cost_formula": "Net BTC = 0.06362368 BTC - separately charged nonnegative costs, if the documented cash difference is received.",
+    "cost_break_even": {
+      "aggregate_btc": "0.06362368",
+      "equal_btc_per_ph_day": "0.00003259409836065573770491803279",
+      "equal_btc_per_utc_settlement_day": "0.0005215055737704918032786885246",
+      "flat_bps_of_fixed_notional": "465.6299765807962529274004684"
+    },
+    "daily_ph": "16",
+    "daily_rate_count": 122,
+    "date_span": "2024-09-01/2024-12-31",
+    "fixed_btc_per_ph_day": "0.0007",
+    "fixed_notional_btc": "1.3664",
+    "gross_cash_difference_btc": "0.06362368",
+    "gross_cash_difference_drawdown_btc": "0.01142208",
+    "net_cashflow_btc": null,
+    "ordinary_2024_initial_margin_rate": "0.18",
+    "ordinary_initial_collateral_btc": "0.245952",
+    "scope": "Day-by-day gross price differences are confirmed. Any pricing adjustment already contained in the published strike is already included. Separate fees, withdrawals, financing costs, actual account movements and an unambiguous no-delivery confirmation are unresolved."
+  },
+  "coverage": [
+    [
+      6175,
+      "Pending · issuer separates embedded pricing from explicit OTC charges",
+      "All 122 published BTC fixings reconcile the displayed +0.06362368 BTC cash difference. Luxor’s linked ISDA disclosure allows fees embedded in pricing and distinct charges. The dated 18% is margin and the 10–13% benchmark is a separate deliverable financing discount. No executed NDF fee terms or attributed debit/credit support a net result."
+    ]
+  ],
+  "fee_document_checks": {
+    "checked_ISDA_pdf_pages": [
+      9,
+      46,
+      47
+    ],
+    "confirmation_boundary": "Luxor separately confirms matches OTC as principal. Public standard pricing is shared by DF and NDF. The public contract-detail schema describes expired gain/loss but gives no separate fee field.",
+    "funding_reference_class": "The September 2024 lookback identifies its 10–13% annualized figure as financing for a distinct upfront-deliverable structure relative to the NDF curve. Its network transaction fees enter mining economics and do not price the NDF transaction.",
+    "linked_ISDA_pdf_sha256": "3fe99165dc11c788bd7ddb94eea6498376bb98167cdf35e9b28a05cfeeceef28",
+    "midpoint_reference_class": "The issuer's July 2024 NDF benchmark is the midpoint of quoted bids and offers."
+  },
+  "results": [],
+  "sources": {
+    "btc_index_daily": "https://data.hashrateindex.com/hi-api/hashrateindex/hashprice?span=5Y&currency=BTC&hashunit=PHS&bucket=1D",
+    "btc_index_daily_capture_sha256": "f89781e5f0054e9ba6c5504b5616fd6fc8cb004c5e6d1e836275bdad8c8f5349",
+    "confirmed_order_book": "https://docs.luxor.tech/platform/derivatives/getting-started/order-book",
+    "contract_schema": "https://docs.luxor.tech/platform/api/derivatives/get-contract-details",
+    "funding_2024_lookback": "https://hashrateindex.com/blog/hashrate-derivatives-monthly-lookback-august-2024-2/",
+    "issuer_disclosure": "https://luxor.tech/mining/derivatives/disclosure",
+    "issuer_disclosure_sha256": "5e59f34792c65760c1086f15d52512cfd74d035c87976380d178876a1b7404a0",
+    "linked_isda": "https://storage.googleapis.com/luxcorp-assets/images/corp-site-premium/pdf/ISDA_Updated_General_Disclosure_Statement_July_2021.pdf",
+    "margin_april_2024": "https://hashrateindex.com/blog/luxor-derivatives-lowers-margin-requirements-for-forwards/",
+    "margin_sha256": "1b845c43a44fb34b191fd542dff461ecff4fec87fe17a0cd01afedad410d2485",
+    "ndf": "https://docs.luxor.tech/platform/derivatives/luxor-contract-and-market-details/luxors-nondeliverable-bitcoin-hashrate-forward",
+    "ndf_2024_midpoint_benchmark": "https://hashrateindex.com/blog/content/files/2024/07/HashrateIndexQ2-2024Report-1.pdf#page=9",
+    "settled_example": "https://docs.luxor.tech/images/specific-contract.png"
+  },
+  "strategy_id": 6175
+}

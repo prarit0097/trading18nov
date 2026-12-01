@@ -1,0 +1,121 @@
+{
+  "id": 831,
+  "title": "CoinEx ETH/BCH public range access and warmup limit",
+  "coverage": [
+    [
+      831,
+      "Pending · May warmup bound and CoinEx v2 control failure verified",
+      "The published source needs more than 50 records. The reported May ETH/BCH market window spans at most 50 UTC-aligned four-hour candles including the unfinished candle. CoinEx v2 range queries returned the same HTTP 503 for May ETHBCH, May BTCUSDT and latest BTCUSDT. CoinEx introduced a dedicated Spot BBO subscription after the overlap, leaving historical depth or equivalent quote evidence necessary."
+    ]
+  ],
+  "results": [],
+  "metrics": [],
+  "source": {
+    "strategy_sha256": "6e961cda6ce0aff8ebce453c43fb5be201d0602ad68b5265c22be06fa242e27f",
+    "prior_report_sha256": "1266542d10fe8db24ae8b546e641b04d3ae75dc31b374664c7dc16490060ffcc",
+    "market_keys": [
+      "BTC_BCH",
+      "CET_BCH",
+      "DASH_BCH",
+      "EOS_BCH",
+      "ETH_BCH",
+      "LTC_BCH",
+      "XRP_BCH"
+    ],
+    "minimum_records": 51,
+    "binding": "The active FMZ exchange object provides market and period. No specific venue or period is pinned."
+  },
+  "diagnostic_warmup": {
+    "first_possible_may_utc": "2023-05-01T00:00:00+00:00",
+    "provider_last_observed_trade_utc": "2023-05-09T07:56:12.428Z",
+    "complete_utc_four_hour_bars_max": 49,
+    "utc_four_hour_bars_including_final_incomplete_max": 50,
+    "scope": "A calendar upper bound from the previously sealed provider endpoints, not a count of retrieved candles. A four-hour-or-longer UTC-aligned preset needs pre-May warmup."
+  },
+  "api_timeline": {
+    "dedicated_v1_spot_bbo_subscription_added": "2024-02-01",
+    "v2_launched": "2024-03-07",
+    "v1_retired": "2024-09-25",
+    "scope": "The 2024 release date is for the dedicated BBO channel. Native depth data could have supported top-of-book reconstruction earlier."
+  },
+  "source_receipts": {
+    "v2-integration": {
+      "url": "https://docs.coinex.com/api/v2/guide",
+      "params": null,
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "body_file": "v2-integration.body",
+      "sha256": "99e9c94f915e6a4b6877e2777329c2f58f6d1ffa97523074970bc1a541511e37"
+    },
+    "v2-kline": {
+      "url": "https://docs.coinex.com/api/v2/spot/market/http/list-market-kline",
+      "params": null,
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "body_file": "v2-kline.body",
+      "sha256": "71ca2d8aef604916d61a3e67d55c3e6434209a83f7f5f6da455cdc1af4788bfa"
+    },
+    "ethbch-may-2023": {
+      "url": "https://api.coinex.com/v2/spot/kline?market=ETHBCH&limit=20&period=1day&start_time=1682899200000&end_time=1683676800000",
+      "params": {
+        "market": "ETHBCH",
+        "limit": 20,
+        "period": "1day",
+        "start_time": 1682899200000,
+        "end_time": 1683676800000
+      },
+      "status": 503,
+      "content_type": "text/html",
+      "body_file": "ethbch-may-2023.body",
+      "sha256": "258c66556e2e065b0d04f6ae39a98fcf182e3e584cd0b7bdb20d0a395796347b",
+      "json_response": false
+    },
+    "btcusdt-may-2023": {
+      "url": "https://api.coinex.com/v2/spot/kline?market=BTCUSDT&limit=20&period=1day&start_time=1682899200000&end_time=1683676800000",
+      "params": {
+        "market": "BTCUSDT",
+        "limit": 20,
+        "period": "1day",
+        "start_time": 1682899200000,
+        "end_time": 1683676800000
+      },
+      "status": 503,
+      "content_type": "text/html",
+      "body_file": "btcusdt-may-2023.body",
+      "sha256": "258c66556e2e065b0d04f6ae39a98fcf182e3e584cd0b7bdb20d0a395796347b",
+      "json_response": false
+    },
+    "btcusdt-latest-control": {
+      "url": "https://api.coinex.com/v2/spot/kline?market=BTCUSDT&limit=1&period=1day",
+      "params": {
+        "market": "BTCUSDT",
+        "limit": 1,
+        "period": "1day"
+      },
+      "status": 503,
+      "content_type": "text/html",
+      "body_file": "btcusdt-latest-control.body",
+      "sha256": "258c66556e2e065b0d04f6ae39a98fcf182e3e584cd0b7bdb20d0a395796347b",
+      "json_response": false
+    },
+    "v1-changelog": {
+      "url": "https://docs.coinex.com/api/v1/",
+      "status": 200,
+      "body_file": "v1-changelog.body",
+      "sha256": "5b6862bca249f2fcf5ef8337cfca9b2aded5be6014db8a78c511e4b142b7c0dd"
+    },
+    "v2-changelog": {
+      "url": "https://docs.coinex.com/api/v2/changelog",
+      "status": 200,
+      "body_file": "v2-changelog.body",
+      "sha256": "5ea5de31d157215345a1b63a701e8918cc01419a2e7f1b81c9c8c6ad8c46e404"
+    },
+    "v2-launch": {
+      "url": "https://www.coinex.com/en/announcements/detail/24081321518612",
+      "status": 200,
+      "body_file": "v2-launch.body",
+      "sha256": "99adea0358242cbf255bc005fd7ab24bb6634e028530f01956a21986f15bf084"
+    }
+  },
+  "remaining_evidence": "A delivered May ETH/BCH archive with historical signed prints and matching depth or equivalent BBO. Confirm the intended preset and carry pre-May candle warmup when needed. The matching 503 controls leave the v2 market/retention outcome unresolved."
+}
