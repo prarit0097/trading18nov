@@ -1,0 +1,1361 @@
+{
+  "schema": "fmz_authored_perpetual_limit_intent_diagnostic_v1",
+  "coverage": [
+    [
+      4406,
+      "Pending - original futures wallet and closed order lifecycle",
+      "Original code and numeric defaults reproduced on archived ETH and BTC venue books. A sole real ETH opening signal and actual historical OKX order price caps were verified. Account position mode, capital, connector acceptance and closed economic outcomes remain unresolved."
+    ]
+  ],
+  "results": [],
+  "source": {
+    "pinned_markdown": "https://raw.githubusercontent.com/fmzquant/strategies/7853bb2bf262c4567ac238d3552d97f0e50cb801/%E5%B8%81%E5%AE%89OKX%E6%B0%B8%E7%BB%AD%E8%87%AA%E5%8A%A8%E5%AF%B9%E5%86%B2.md",
+    "md_sha256": "1923b579c0e923d6514ff8ff994ab285e6e60bcaa1e45c981f90f76d5bd174bd",
+    "html_sha256": "5301b8f5e4b53066caa6782b70854665dba01df49bdff8c8e6d32c3f6ed1ffc7",
+    "js_sha256": "bac8e31515cafdd14cb501c154fd1c213eb3782bb0c25878d1b420ba2650e29e",
+    "defaults": {
+      "Direction": 0,
+      "Amount": 100,
+      "Ice_amount": 1,
+      "Open_diff": 10,
+      "Close_diff": 2,
+      "Amount_N": 0,
+      "Price_N": 2,
+      "Multiplier": 10
+    },
+    "url": "https://www.fmz.com/strategy/437254"
+  },
+  "scope": {
+    "quote_dates": [
+      "2023-12-01",
+      "2024-01-01",
+      "2024-07-01"
+    ],
+    "quote_direction": "original default 0",
+    "synchronized_recorded_quote_polls": 740557,
+    "native_windows": [
+      "2024-01-01 00:00 to 00:30 UTC ETH",
+      "2024-07-01 02:10 to 02:20 UTC ETH and BTC"
+    ],
+    "selection": "December and January are the adjacent first-day public archive dates. July supplies a later public date. The July native window is intentionally targeted around the sole observed original ETH open trigger, so it cannot estimate frequency outside the enumerated samples.",
+    "counterfactual_host": "Each intent probe holds the two futures account views flat and returns null order acknowledgements to the unchanged strategy. The study independently compares each emitted limit to causal top-five quotes and OKX price collars. It does not simulate ongoing account fills or use fabricated order IDs.",
+    "cuts": "Both quote and book selections use the last message received by the source's 700ms UTC-aligned poll. OKX raw price-limit data keep their original exchange time and use receive time for ordering. The diagnostic assumes zero added client latency and independently counts cap age at most 500ms."
+  },
+  "execution_constraints": {
+    "contract_selection": "swap does not select a margin currency or coin. Pair is supplied by the FMZ exchange object's configured currency. Tested markets are linear USDT.",
+    "default_quantity": {
+      "Binance_USD_M": "1 base coin",
+      "OKX_ETH_USDT_SWAP": "10 contracts at 0.1 ETH is 1 ETH",
+      "OKX_BTC_USDT_SWAP": "10 contracts at 0.01 BTC is 0.1 BTC",
+      "BTC_unhedged_size_if_both_equivalent_directions_fill_btc": "0.9",
+      "inverse": "Binance COIN-M and OKX coin-margined markets use contract counts with instrument-specific USD face values. A linear base amount crosswalk cannot be reused for inverse exposure."
+    },
+    "direction": "FMZ buy/sell are open long/short directions in hedge mode. The branch controlled by Close_diff also uses buy/sell, so it can open opposing gross legs (hedge mode) or reduce and reverse an existing exposure (one-way mode). From flat, the apparent close branch creates new exposures if accepted in either mode. Neither account mode, starting book nor leverage is set by the source.",
+    "source_account_state": "Only GetPosition()[0] is read on each venue. The net Binance position difference is called deal_amount. Strict conditions >1 and <1 mean a remaining amount of exactly 1 neither places orders nor terminates.",
+    "order_risk": "Legs are submitted sequentially and the order IDs are ignored, with no cancellation or fill confirmation. The two venue fills can diverge. Public visible liquidity and OKX caps are necessary evidence, while historical account constraints and accepted order acknowledgements remain absent. No maker/taker fill, cross-venue P&L or liquidation statistics are inferred."
+  },
+  "screen": {
+    "2023-12-01/ETH": {
+      "status": "scanned",
+      "counts": {
+        "common_poll": 123427,
+        "author_else": 123426,
+        "author_else_both_fresh_500ms": 118483,
+        "no_intent": 1,
+        "no_intent_both_fresh_500ms": 1
+      },
+      "witnesses": {
+        "author_else": {
+          "tick": 2,
+          "time_us": 1701388801400000,
+          "quote_age_us": [
+            150375,
+            161699
+          ],
+          "okx": [
+            1701388801249625,
+            205198,
+            205199,
+            "1098",
+            "321"
+          ],
+          "binance": [
+            1701388801238301,
+            205177,
+            205178,
+            "100.759",
+            "2.398"
+          ]
+        }
+      }
+    },
+    "2023-12-01/BTC": {
+      "status": "scanned",
+      "counts": {
+        "common_poll": 123426,
+        "author_open": 81825,
+        "author_open_both_fresh_500ms": 78468,
+        "no_intent": 40336,
+        "no_intent_both_fresh_500ms": 39238,
+        "author_else": 1265,
+        "author_else_both_fresh_500ms": 1249
+      },
+      "witnesses": {
+        "author_open": {
+          "tick": 3,
+          "time_us": 1701388802100000,
+          "quote_age_us": [
+            259524,
+            93585
+          ],
+          "okx": [
+            1701388801840476,
+            3772990,
+            3773000,
+            "1326",
+            "58"
+          ],
+          "binance": [
+            1701388802006415,
+            3771680,
+            3771690,
+            "8.464",
+            "3.267"
+          ]
+        },
+        "author_else": {
+          "tick": 38215,
+          "time_us": 1701415550500000,
+          "quote_age_us": [
+            102834,
+            35933
+          ],
+          "okx": [
+            1701415550397166,
+            3832980,
+            3832990,
+            "89",
+            "999"
+          ],
+          "binance": [
+            1701415550464067,
+            3833020,
+            3833040,
+            "0.04",
+            "0.003"
+          ]
+        }
+      }
+    },
+    "2024-01-01/ETH": {
+      "status": "scanned",
+      "counts": {
+        "common_poll": 123426,
+        "author_else": 123426,
+        "author_else_both_fresh_500ms": 115850
+      },
+      "witnesses": {
+        "author_else": {
+          "tick": 5,
+          "time_us": 1704067203500000,
+          "quote_age_us": [
+            8564,
+            49528
+          ],
+          "okx": [
+            1704067203491436,
+            228274,
+            228275,
+            "500",
+            "466"
+          ],
+          "binance": [
+            1704067203450472,
+            228377,
+            228378,
+            "83.514",
+            "59.89"
+          ]
+        }
+      }
+    },
+    "2024-01-01/BTC": {
+      "status": "scanned",
+      "counts": {
+        "common_poll": 123426,
+        "author_else": 123421,
+        "author_else_both_fresh_500ms": 117439,
+        "no_intent": 4,
+        "no_intent_both_fresh_500ms": 4,
+        "author_open": 1,
+        "author_open_both_fresh_500ms": 1
+      },
+      "witnesses": {
+        "author_else": {
+          "tick": 3,
+          "time_us": 1704067202100000,
+          "quote_age_us": [
+            7725,
+            86564
+          ],
+          "okx": [
+            1704067202092275,
+            4229560,
+            4229570,
+            "765",
+            "911"
+          ],
+          "binance": [
+            1704067202013436,
+            4231390,
+            4231400,
+            "19.61",
+            "0.875"
+          ]
+        },
+        "author_open": {
+          "tick": 91385,
+          "time_us": 1704131169500000,
+          "quote_age_us": [
+            29471,
+            100469
+          ],
+          "okx": [
+            1704131169470529,
+            4280330,
+            4280350,
+            "112",
+            "77"
+          ],
+          "binance": [
+            1704131169399531,
+            4279230,
+            4279240,
+            "15.829",
+            "2.419"
+          ]
+        }
+      }
+    },
+    "2024-07-01/ETH": {
+      "status": "scanned",
+      "counts": {
+        "common_poll": 123426,
+        "author_else": 123074,
+        "author_else_both_fresh_500ms": 121607,
+        "no_intent": 351,
+        "no_intent_both_fresh_500ms": 349,
+        "author_open": 1,
+        "author_open_both_fresh_500ms": 1
+      },
+      "witnesses": {
+        "author_else": {
+          "tick": 3,
+          "time_us": 1719792002100000,
+          "quote_age_us": [
+            140628,
+            254484
+          ],
+          "okx": [
+            1719792001959372,
+            343821,
+            343822,
+            "1059.1",
+            "637.7"
+          ],
+          "binance": [
+            1719792001845516,
+            343672,
+            343673,
+            "146.817",
+            "120.731"
+          ]
+        },
+        "author_open": {
+          "tick": 11276,
+          "time_us": 1719799893200000,
+          "quote_age_us": [
+            10720,
+            40671
+          ],
+          "okx": [
+            1719799893189280,
+            350392,
+            350394,
+            "47.5",
+            "229.8"
+          ],
+          "binance": [
+            1719799893159329,
+            348910,
+            349059,
+            "1.225",
+            "13.122"
+          ]
+        }
+      }
+    },
+    "2024-07-01/BTC": {
+      "status": "scanned",
+      "counts": {
+        "common_poll": 123426,
+        "author_open": 92085,
+        "author_open_both_fresh_500ms": 91104,
+        "no_intent": 26154,
+        "no_intent_both_fresh_500ms": 26041,
+        "author_else": 5187,
+        "author_else_both_fresh_500ms": 5163
+      },
+      "witnesses": {
+        "author_open": {
+          "tick": 3,
+          "time_us": 1719792002100000,
+          "quote_age_us": [
+            7689,
+            288873
+          ],
+          "okx": [
+            1719792002092311,
+            6279090,
+            6279100,
+            "992.3",
+            "973.7"
+          ],
+          "binance": [
+            1719792001811127,
+            6276600,
+            6276610,
+            "6.282",
+            "4.548"
+          ]
+        },
+        "author_else": {
+          "tick": 422,
+          "time_us": 1719792295400000,
+          "quote_age_us": [
+            7679,
+            9428
+          ],
+          "okx": [
+            1719792295392321,
+            6271600,
+            6271610,
+            "978.1",
+            "448.8"
+          ],
+          "binance": [
+            1719792295390572,
+            6271810,
+            6271820,
+            "1.928",
+            "32.887"
+          ]
+        }
+      }
+    }
+  },
+  "market_quotes": {
+    "2023-12-01/okex-swap/ETH-USDT-SWAP/quotes": {
+      "status": 200,
+      "url": "https://datasets.tardis.dev/v1/okex-swap/quotes/2023/12/01/ETH-USDT-SWAP.csv.gz",
+      "sha256": "8c7c6c6b54d960adfb6793344e76e7da6e43868293b9e256be5e03050aee4246",
+      "bytes": 23292007,
+      "filename": "2023-12-01-okex-swap-ETH-USDT-SWAP-quotes.csv.gz",
+      "rows": 2041904,
+      "remote_clock_ahead": 0
+    },
+    "2023-12-01/binance-futures/ETHUSDT/quotes": {
+      "status": 200,
+      "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2023/12/01/ETHUSDT.csv.gz",
+      "sha256": "9cd72bba1989540ba71df52c0f89c0ad83ed78dd55049f83bd1d3afe4eea362e",
+      "bytes": 17675187,
+      "filename": "2023-12-01-binance-futures-ETHUSDT-quotes.csv.gz",
+      "rows": 1159543,
+      "remote_clock_ahead": 0
+    },
+    "2023-12-01/okex-swap/BTC-USDT-SWAP/quotes": {
+      "status": 200,
+      "url": "https://datasets.tardis.dev/v1/okex-swap/quotes/2023/12/01/BTC-USDT-SWAP.csv.gz",
+      "sha256": "2bba5523a002631520dd253fdf1627b960f5e7241d8b31781bdf0bccff567d0f",
+      "bytes": 21851475,
+      "filename": "2023-12-01-okex-swap-BTC-USDT-SWAP-quotes.csv.gz",
+      "rows": 1921172,
+      "remote_clock_ahead": 0
+    },
+    "2023-12-01/binance-futures/BTCUSDT/quotes": {
+      "status": 200,
+      "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2023/12/01/BTCUSDT.csv.gz",
+      "sha256": "1c26deddfa3eca2e3c0194953dbe7860c0a06ed5699aca853d4368a53f079f65",
+      "bytes": 18210422,
+      "filename": "2023-12-01-binance-futures-BTCUSDT-quotes.csv.gz",
+      "rows": 1260926,
+      "remote_clock_ahead": 0
+    },
+    "2024-01-01/okex-swap/ETH-USDT-SWAP/quotes": {
+      "status": 200,
+      "url": "https://datasets.tardis.dev/v1/okex-swap/quotes/2024/01/01/ETH-USDT-SWAP.csv.gz",
+      "sha256": "b8d617e35672d8e146becb6a2401ca9e6c237829b3265148f46641a4c84fdee7",
+      "bytes": 14688106,
+      "filename": "2024-01-01-okex-swap-ETH-USDT-SWAP-quotes.csv.gz",
+      "rows": 1304880,
+      "remote_clock_ahead": 0
+    },
+    "2024-01-01/binance-futures/ETHUSDT/quotes": {
+      "status": 200,
+      "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2024/01/01/ETHUSDT.csv.gz",
+      "sha256": "89b5b9f49ddccd0af8732ae474ab3ca72c318071c441579a270fdf3fcb30626b",
+      "bytes": 15655370,
+      "filename": "2024-01-01-binance-futures-ETHUSDT-quotes.csv.gz",
+      "rows": 1072026,
+      "remote_clock_ahead": 0
+    },
+    "2024-01-01/okex-swap/BTC-USDT-SWAP/quotes": {
+      "status": 200,
+      "url": "https://datasets.tardis.dev/v1/okex-swap/quotes/2024/01/01/BTC-USDT-SWAP.csv.gz",
+      "sha256": "eab0e4192d3446d45dbf4e621e789d9c5a98c9d14ab967f22b793fc2bdabac1e",
+      "bytes": 16563345,
+      "filename": "2024-01-01-okex-swap-BTC-USDT-SWAP-quotes.csv.gz",
+      "rows": 1484191,
+      "remote_clock_ahead": 0
+    },
+    "2024-01-01/binance-futures/BTCUSDT/quotes": {
+      "status": 200,
+      "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2024/01/01/BTCUSDT.csv.gz",
+      "sha256": "bc0c632b31ba5d6f1486e4e2ff88e508fb75ddf80137b4f0752a8af54529124d",
+      "bytes": 15647426,
+      "filename": "2024-01-01-binance-futures-BTCUSDT-quotes.csv.gz",
+      "rows": 1122446,
+      "remote_clock_ahead": 0
+    },
+    "2024-07-01/okex-swap/ETH-USDT-SWAP/quotes": {
+      "status": 200,
+      "url": "https://datasets.tardis.dev/v1/okex-swap/quotes/2024/07/01/ETH-USDT-SWAP.csv.gz",
+      "sha256": "05a17094c885ea51af29a19481a3314247dc6b883bbb59635ddc4927db8b50a5",
+      "bytes": 24766378,
+      "filename": "2024-07-01-okex-swap-ETH-USDT-SWAP-quotes.csv.gz",
+      "rows": 2083543,
+      "remote_clock_ahead": 0
+    },
+    "2024-07-01/binance-futures/ETHUSDT/quotes": {
+      "status": 200,
+      "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2024/07/01/ETHUSDT.csv.gz",
+      "sha256": "9cfd8a0d9b90cc752a324d605bf53efb63bc5f178c45e23fc731dc0bc4f0a67b",
+      "bytes": 17886818,
+      "filename": "2024-07-01-binance-futures-ETHUSDT-quotes.csv.gz",
+      "rows": 1220193,
+      "remote_clock_ahead": 0
+    },
+    "2024-07-01/okex-swap/BTC-USDT-SWAP/quotes": {
+      "status": 200,
+      "url": "https://datasets.tardis.dev/v1/okex-swap/quotes/2024/07/01/BTC-USDT-SWAP.csv.gz",
+      "sha256": "e71b27989de012a58db67ff19099cf99f3fef0b0980b46388034b74c6e04da28",
+      "bytes": 28847254,
+      "filename": "2024-07-01-okex-swap-BTC-USDT-SWAP-quotes.csv.gz",
+      "rows": 2478578,
+      "remote_clock_ahead": 0
+    },
+    "2024-07-01/binance-futures/BTCUSDT/quotes": {
+      "status": 200,
+      "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2024/07/01/BTCUSDT.csv.gz",
+      "sha256": "6f55f511d0a9a15fa0f44c24b79fd319e461c0516ea01c82582559ca16637739",
+      "bytes": 16807845,
+      "filename": "2024-07-01-binance-futures-BTCUSDT-quotes.csv.gz",
+      "rows": 1205249,
+      "remote_clock_ahead": 0
+    }
+  },
+  "independent_native_checks": [
+    {
+      "scope": "January ETH",
+      "book_and_cap_causal_polls": 2569,
+      "counts": {
+        "else": 2569,
+        "else in cap": 1188,
+        "else in cap <=500ms": 435,
+        "else Binance full top5": 2564,
+        "else OKX full top5": 2568,
+        "else cap and full top5 both legs": 1183,
+        "else out of cap": 1381,
+        "else out of cap <=500ms": 467
+      },
+      "receipts": {
+        "job": "f4aacb9571e69fb01cab8742ef960c1371e87bf6c81b82e0a36c700f37d6005c",
+        "source_replay": "8faa577397963c005d88ce48c5c1ff92f38604f671695fd96f3444edf5b8c107"
+      },
+      "witnesses": {
+        "else in cap <=500ms": {
+          "decision_time": "2024-01-01T00:00:02.100000+00:00",
+          "time_us": 1704067202100000,
+          "quote_okx": [
+            1704067202000832,
+            "2282.74",
+            "2282.75",
+            1704067201997000
+          ],
+          "quote_binance": [
+            1704067201514763,
+            "2283.84",
+            "2283.85",
+            1704067200050000
+          ],
+          "okx_bid_minus_binance_ask": "-1.11",
+          "okx_ask_minus_binance_bid": "-1.09",
+          "legs_in_original_submission_order": [
+            {
+              "venue": "Binance",
+              "command": "sell",
+              "qty": 1,
+              "qty_unit": "base coin",
+              "author_limit_quote": "2238.16",
+              "visible_top5_qty_within_limit": "67.235",
+              "visible_full_size": true,
+              "book_capture_us": 1704067201514763,
+              "book_age_us": 585237,
+              "best_opposing_level": [
+                "2283.84",
+                "40.95"
+              ],
+              "recorded_mark_quote": "2283.85",
+              "mark_capture_age_us": 51354
+            },
+            {
+              "venue": "OKX",
+              "command": "buy",
+              "qty": 10,
+              "qty_unit": "contracts",
+              "author_limit_quote": "2328.4",
+              "visible_top5_qty_within_limit": "622",
+              "visible_full_size": true,
+              "book_capture_us": 1704067202090672,
+              "book_age_us": 9328,
+              "best_opposing_level": [
+                "2282.75",
+                "199"
+              ],
+              "recorded_mark_quote": "2283.32",
+              "mark_capture_age_us": 21229,
+              "okx_side_cap": "2328.57",
+              "okx_cap_age_us": 71207,
+              "okx_cap_capture_us": 1704067202028793,
+              "okx_cap_exchange_time_ms": 1704067202013,
+              "inside_captured_okx_cap": true
+            }
+          ]
+        },
+        "else out of cap <=500ms": {
+          "decision_time": "2024-01-01T00:00:14.700000+00:00",
+          "time_us": 1704067214700000,
+          "quote_okx": [
+            1704067214691001,
+            "2282.39",
+            "2282.4",
+            1704067214687000
+          ],
+          "quote_binance": [
+            1704067214692839,
+            "2283.38",
+            "2283.39",
+            1704067214681000
+          ],
+          "okx_bid_minus_binance_ask": "-1.00",
+          "okx_ask_minus_binance_bid": "-0.98",
+          "legs_in_original_submission_order": [
+            {
+              "venue": "Binance",
+              "command": "sell",
+              "qty": 1,
+              "qty_unit": "base coin",
+              "author_limit_quote": "2237.71",
+              "visible_top5_qty_within_limit": "125.310",
+              "visible_full_size": true,
+              "book_capture_us": 1704067214692839,
+              "book_age_us": 7161,
+              "best_opposing_level": [
+                "2283.38",
+                "83.07"
+              ],
+              "recorded_mark_quote": "2282.98",
+              "mark_capture_age_us": 599895
+            },
+            {
+              "venue": "OKX",
+              "command": "buy",
+              "qty": 10,
+              "qty_unit": "contracts",
+              "author_limit_quote": "2328.04",
+              "visible_top5_qty_within_limit": "1190",
+              "visible_full_size": true,
+              "book_capture_us": 1704067214691001,
+              "book_age_us": 8999,
+              "best_opposing_level": [
+                "2282.4",
+                "947"
+              ],
+              "recorded_mark_quote": "2282.01",
+              "mark_capture_age_us": 114036,
+              "okx_side_cap": "2327.99",
+              "okx_cap_age_us": 8990,
+              "okx_cap_capture_us": 1704067214691010,
+              "okx_cap_exchange_time_ms": 1704067214682,
+              "inside_captured_okx_cap": false
+            }
+          ]
+        }
+      },
+      "inputs": {
+        "quotes": [
+          {
+            "status": 200,
+            "url": "https://datasets.tardis.dev/v1/okex-swap/quotes/2024/01/01/ETH-USDT-SWAP.csv.gz",
+            "sha256": "b8d617e35672d8e146becb6a2401ca9e6c237829b3265148f46641a4c84fdee7",
+            "bytes": 14688106,
+            "filename": "2024-01-01-okex-swap-ETH-USDT-SWAP-quotes.csv.gz",
+            "rows": 1304880,
+            "remote_clock_ahead": 0
+          },
+          {
+            "status": 200,
+            "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2024/01/01/ETHUSDT.csv.gz",
+            "sha256": "89b5b9f49ddccd0af8732ae474ab3ca72c318071c441579a270fdf3fcb30626b",
+            "bytes": 15655370,
+            "filename": "2024-01-01-binance-futures-ETHUSDT-quotes.csv.gz",
+            "rows": 1072026,
+            "remote_clock_ahead": 0
+          }
+        ],
+        "book_mark_caps": {
+          "day": "2024-01-01",
+          "files": {
+            "2024-01-01/okex-swap/ETH-USDT-SWAP/book_snapshot_5": {
+              "status": 200,
+              "url": "https://datasets.tardis.dev/v1/okex-swap/book_snapshot_5/2024/01/01/ETH-USDT-SWAP.csv.gz",
+              "sha256": "f69ae2869d905748cff256b27c5e392554e88ad2767b0234791642177bb9851a",
+              "bytes": 25965925,
+              "filename": "2024-01-01-okex-swap-ETH-USDT-SWAP-book_snapshot_5.csv.gz"
+            },
+            "2024-01-01/okex-swap/ETH-USDT-SWAP/derivative_ticker": {
+              "status": 200,
+              "url": "https://datasets.tardis.dev/v1/okex-swap/derivative_ticker/2024/01/01/ETH-USDT-SWAP.csv.gz",
+              "sha256": "0e7013a57c952508c520918d095e1beab9e1bca850661d369a52c25bb3a789c5",
+              "bytes": 4115454,
+              "filename": "2024-01-01-okex-swap-ETH-USDT-SWAP-derivative_ticker.csv.gz"
+            },
+            "2024-01-01/binance-futures/ETHUSDT/book_snapshot_5": {
+              "status": 200,
+              "url": "https://datasets.tardis.dev/v1/binance-futures/book_snapshot_5/2024/01/01/ETHUSDT.csv.gz",
+              "sha256": "7465d9d3d4764efc65764c3cadc4ec9592c4761a475faa027686afcd49c0ea9f",
+              "bytes": 25095197,
+              "filename": "2024-01-01-binance-futures-ETHUSDT-book_snapshot_5.csv.gz"
+            },
+            "2024-01-01/binance-futures/ETHUSDT/derivative_ticker": {
+              "status": 200,
+              "url": "https://datasets.tardis.dev/v1/binance-futures/derivative_ticker/2024/01/01/ETHUSDT.csv.gz",
+              "sha256": "c74df02be22cb9851633dacdc98e53162c7550b0b71256dce278e5211851dd31",
+              "bytes": 1611039,
+              "filename": "2024-01-01-binance-futures-ETHUSDT-derivative_ticker.csv.gz"
+            }
+          },
+          "native_price_limits": [
+            {
+              "file": "okx-native-price-limit-2024-01-01-0000.ndjson.gz",
+              "offset_minutes": 0,
+              "sha256": "29db6ae01a02a53f46610bd2d375bca973d7483db5973761e4920c6f4c198e59",
+              "url": "https://api.tardis.dev/v1/data-feeds/okex-swap?from=2024-01-01&offset=0&sliceSize=10&filters=%5B%7B%22channel%22%3A%22price-limit%22%2C%22symbols%22%3A%5B%22ETH-USDT-SWAP%22%2C%22BTC-USDT-SWAP%22%5D%7D%5D",
+              "symbols": [
+                "ETH-USDT-SWAP",
+                "BTC-USDT-SWAP"
+              ],
+              "count": 869,
+              "first": [
+                "2024-01-01T00:00:00.9775425Z",
+                "BTC-USDT-SWAP",
+                "41448.5",
+                "43140.0",
+                1704067200961
+              ],
+              "last": [
+                "2024-01-01T00:09:59.6811878Z",
+                "BTC-USDT-SWAP",
+                "41571.6",
+                "43268.1",
+                1704067799663
+              ]
+            },
+            {
+              "file": "okx-native-price-limit-2024-01-01-0010.ndjson.gz",
+              "offset_minutes": 10,
+              "sha256": "df23eaa74a3af5728129e6de5afd67e70591e1ab7de66b9e7f08b16c4ec4b064",
+              "url": "https://api.tardis.dev/v1/data-feeds/okex-swap?from=2024-01-01&offset=10&sliceSize=10&filters=%5B%7B%22channel%22%3A%22price-limit%22%2C%22symbols%22%3A%5B%22ETH-USDT-SWAP%22%2C%22BTC-USDT-SWAP%22%5D%7D%5D",
+              "symbols": [
+                "ETH-USDT-SWAP",
+                "BTC-USDT-SWAP"
+              ],
+              "count": 900,
+              "first": [
+                "2024-01-01T00:10:00.7352921Z",
+                "ETH-USDT-SWAP",
+                "2245.47",
+                "2337.10",
+                1704067800721
+              ],
+              "last": [
+                "2024-01-01T00:19:59.5234503Z",
+                "BTC-USDT-SWAP",
+                "41625.6",
+                "43324.3",
+                1704068399507
+              ]
+            },
+            {
+              "file": "okx-native-price-limit-2024-01-01-0020.ndjson.gz",
+              "offset_minutes": 20,
+              "sha256": "88470537e29ef9feb353d1984827d58058117a23095104222d61f51695748674",
+              "url": "https://api.tardis.dev/v1/data-feeds/okex-swap?from=2024-01-01&offset=20&sliceSize=10&filters=%5B%7B%22channel%22%3A%22price-limit%22%2C%22symbols%22%3A%5B%22ETH-USDT-SWAP%22%2C%22BTC-USDT-SWAP%22%5D%7D%5D",
+              "symbols": [
+                "ETH-USDT-SWAP",
+                "BTC-USDT-SWAP"
+              ],
+              "count": 839,
+              "first": [
+                "2024-01-01T00:20:00.5621857Z",
+                "BTC-USDT-SWAP",
+                "41622.4",
+                "43320.9",
+                1704068400555
+              ],
+              "last": [
+                "2024-01-01T00:29:59.5566173Z",
+                "BTC-USDT-SWAP",
+                "41583.2",
+                "43280.2",
+                1704068999545
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "scope": "July ETH",
+      "book_and_cap_causal_polls": 855,
+      "counts": {
+        "else": 851,
+        "else in cap": 505,
+        "else Binance full top5": 846,
+        "else OKX full top5": 849,
+        "else cap and full top5 both legs": 498,
+        "else in cap <=500ms": 217,
+        "else out of cap": 346,
+        "else out of cap <=500ms": 148,
+        "opening": 1,
+        "opening out of cap": 1,
+        "opening Binance full top5": 1,
+        "opening OKX full top5": 1,
+        "opening cap and full top5 both legs": 0,
+        "no signal": 3
+      },
+      "receipts": {
+        "job": "546824bcfadd592f19f55f145d10a6ffe5b154e93c88fc284e3235cbe0af96cd",
+        "source_replay": "650ac703f3fd22f296b03a24e0cddffa70cba8b75c36090db6367463fe3cd7ae"
+      },
+      "witnesses": {
+        "else in cap <=500ms": {
+          "decision_time": "2024-07-01T02:10:02.200000+00:00",
+          "time_us": 1719799802200000,
+          "quote_okx": [
+            1719799802118658,
+            "3515.65",
+            "3515.66",
+            1719799802114000
+          ],
+          "quote_binance": [
+            1719799802155739,
+            "3515.32",
+            "3515.33",
+            1719799802153000
+          ],
+          "okx_bid_minus_binance_ask": "0.32",
+          "okx_ask_minus_binance_bid": "0.34",
+          "legs_in_original_submission_order": [
+            {
+              "venue": "Binance",
+              "command": "sell",
+              "qty": 1,
+              "qty_unit": "base coin",
+              "author_limit_quote": "3445.01",
+              "visible_top5_qty_within_limit": "42.178",
+              "visible_full_size": true,
+              "book_capture_us": 1719799802155739,
+              "book_age_us": 44261,
+              "best_opposing_level": [
+                "3515.32",
+                "42.068"
+              ],
+              "recorded_mark_quote": "3515.63",
+              "mark_capture_age_us": 81999
+            },
+            {
+              "venue": "OKX",
+              "command": "buy",
+              "qty": 10,
+              "qty_unit": "contracts",
+              "author_limit_quote": "3585.97",
+              "visible_top5_qty_within_limit": "1566.7",
+              "visible_full_size": true,
+              "book_capture_us": 1719799802118658,
+              "book_age_us": 81342,
+              "best_opposing_level": [
+                "3515.66",
+                "1351.7"
+              ],
+              "recorded_mark_quote": "3515.81",
+              "mark_capture_age_us": 27689,
+              "okx_side_cap": "3586.35",
+              "okx_cap_age_us": 196244,
+              "okx_cap_capture_us": 1719799802003756,
+              "okx_cap_exchange_time_ms": 1719799801993,
+              "inside_captured_okx_cap": true
+            }
+          ]
+        },
+        "else out of cap <=500ms": {
+          "decision_time": "2024-07-01T02:10:11.300000+00:00",
+          "time_us": 1719799811300000,
+          "quote_okx": [
+            1719799811258423,
+            "3515.64",
+            "3515.65",
+            1719799811254000
+          ],
+          "quote_binance": [
+            1719799811292852,
+            "3515.39",
+            "3515.4",
+            1719799811290000
+          ],
+          "okx_bid_minus_binance_ask": "0.24",
+          "okx_ask_minus_binance_bid": "0.26",
+          "legs_in_original_submission_order": [
+            {
+              "venue": "Binance",
+              "command": "sell",
+              "qty": 1,
+              "qty_unit": "base coin",
+              "author_limit_quote": "3445.08",
+              "visible_top5_qty_within_limit": "222.404",
+              "visible_full_size": true,
+              "book_capture_us": 1719799811292852,
+              "book_age_us": 7148,
+              "best_opposing_level": [
+                "3515.39",
+                "192.396"
+              ],
+              "recorded_mark_quote": "3515.15",
+              "mark_capture_age_us": 263142
+            },
+            {
+              "venue": "OKX",
+              "command": "buy",
+              "qty": 10,
+              "qty_unit": "contracts",
+              "author_limit_quote": "3585.96",
+              "visible_top5_qty_within_limit": "302.2",
+              "visible_full_size": true,
+              "book_capture_us": 1719799811278318,
+              "book_age_us": 21682,
+              "best_opposing_level": [
+                "3515.65",
+                "192.5"
+              ],
+              "recorded_mark_quote": "3515.28",
+              "mark_capture_age_us": 62813,
+              "okx_side_cap": "3585.87",
+              "okx_cap_age_us": 10565,
+              "okx_cap_capture_us": 1719799811289435,
+              "okx_cap_exchange_time_ms": 1719799811274,
+              "inside_captured_okx_cap": false
+            }
+          ]
+        },
+        "sole ETH opening": {
+          "decision_time": "2024-07-01T02:11:33.200000+00:00",
+          "time_us": 1719799893200000,
+          "quote_okx": [
+            1719799893189280,
+            "3503.92",
+            "3503.94",
+            1719799893184000
+          ],
+          "quote_binance": [
+            1719799893159329,
+            "3489.1",
+            "3490.59",
+            1719799893151000
+          ],
+          "okx_bid_minus_binance_ask": "13.33",
+          "okx_ask_minus_binance_bid": "14.84",
+          "legs_in_original_submission_order": [
+            {
+              "venue": "OKX",
+              "command": "sell",
+              "qty": 10,
+              "qty_unit": "contracts",
+              "author_limit_quote": "3433.84",
+              "visible_top5_qty_within_limit": "209.8",
+              "visible_full_size": true,
+              "book_capture_us": 1719799893189280,
+              "book_age_us": 10720,
+              "best_opposing_level": [
+                "3503.92",
+                "47.5"
+              ],
+              "recorded_mark_quote": "3508.53",
+              "mark_capture_age_us": 54626,
+              "okx_side_cap": "3444.37",
+              "okx_cap_age_us": 517476,
+              "okx_cap_capture_us": 1719799892682524,
+              "okx_cap_exchange_time_ms": 1719799892671,
+              "inside_captured_okx_cap": false
+            },
+            {
+              "venue": "Binance",
+              "command": "buy",
+              "qty": 1,
+              "qty_unit": "base coin",
+              "author_limit_quote": "3560.4",
+              "visible_top5_qty_within_limit": "24.428",
+              "visible_full_size": true,
+              "book_capture_us": 1719799893159329,
+              "book_age_us": 40671,
+              "best_opposing_level": [
+                "3490.59",
+                "13.122"
+              ],
+              "recorded_mark_quote": "3514.81634796",
+              "mark_capture_age_us": 827628
+            }
+          ],
+          "raw_witness_bracket": {
+            "raw_market_checks": [
+              {
+                "venue": "okx",
+                "quote_csv_verified": true,
+                "depth_csv_verified": true
+              },
+              {
+                "venue": "binance",
+                "quote_csv_verified": true,
+                "depth_csv_verified": true
+              }
+            ],
+            "last_okx_band_received_by_poll": {
+              "raw_capture_utc": "2024-07-01T02:11:32.6825233Z",
+              "capture_delta_milliseconds": -517.4767,
+              "sell_limit_floor": "3444.37",
+              "exchange_timestamp_ms": 1719799892671
+            },
+            "next_okx_band_packet_after_poll": {
+              "raw_capture_utc": "2024-07-01T02:11:33.7472215Z",
+              "capture_delta_milliseconds": 547.2215,
+              "sell_limit_floor": "3432.41",
+              "exchange_timestamp_ms": 1719799893732
+            },
+            "interpretation": "The captured sell floor moves across the authored limit between the two messages. The next update is after the simulated cutoff and was not used to authorize the source order. Actual submission latency and venue acknowledgement could change acceptance."
+          }
+        }
+      },
+      "inputs": {
+        "quotes": [
+          {
+            "status": 200,
+            "url": "https://datasets.tardis.dev/v1/okex-swap/quotes/2024/07/01/ETH-USDT-SWAP.csv.gz",
+            "sha256": "05a17094c885ea51af29a19481a3314247dc6b883bbb59635ddc4927db8b50a5",
+            "bytes": 24766378,
+            "filename": "2024-07-01-okex-swap-ETH-USDT-SWAP-quotes.csv.gz",
+            "rows": 2083543,
+            "remote_clock_ahead": 0
+          },
+          {
+            "status": 200,
+            "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2024/07/01/ETHUSDT.csv.gz",
+            "sha256": "9cfd8a0d9b90cc752a324d605bf53efb63bc5f178c45e23fc731dc0bc4f0a67b",
+            "bytes": 17886818,
+            "filename": "2024-07-01-binance-futures-ETHUSDT-quotes.csv.gz",
+            "rows": 1220193,
+            "remote_clock_ahead": 0
+          }
+        ],
+        "book_mark_caps": {
+          "day": "2024-07-01",
+          "files": {
+            "2024-07-01/okex-swap/ETH-USDT-SWAP/book_snapshot_5": {
+              "status": 200,
+              "url": "https://datasets.tardis.dev/v1/okex-swap/book_snapshot_5/2024/07/01/ETH-USDT-SWAP.csv.gz",
+              "sha256": "845f0de7e3a2cb403749dccf413abe415fc2e5bd1f51daf814e1523cd4a2d088",
+              "bytes": 38987808,
+              "filename": "2024-07-01-okex-swap-ETH-USDT-SWAP-book_snapshot_5.csv.gz"
+            },
+            "2024-07-01/okex-swap/ETH-USDT-SWAP/derivative_ticker": {
+              "status": 200,
+              "url": "https://datasets.tardis.dev/v1/okex-swap/derivative_ticker/2024/07/01/ETH-USDT-SWAP.csv.gz",
+              "sha256": "ddb5887b67a17c68c439a5a420474d8ffb1390d56116500292cfbbf55c77dd89",
+              "bytes": 4673752,
+              "filename": "2024-07-01-okex-swap-ETH-USDT-SWAP-derivative_ticker.csv.gz"
+            },
+            "2024-07-01/binance-futures/ETHUSDT/book_snapshot_5": {
+              "status": 200,
+              "url": "https://datasets.tardis.dev/v1/binance-futures/book_snapshot_5/2024/07/01/ETHUSDT.csv.gz",
+              "sha256": "6d4e5e0e8a467f6ba28ec7b6d728fb7b075ee5b4d56cc5dca5c502d4d0c71db0",
+              "bytes": 25440961,
+              "filename": "2024-07-01-binance-futures-ETHUSDT-book_snapshot_5.csv.gz"
+            },
+            "2024-07-01/binance-futures/ETHUSDT/derivative_ticker": {
+              "status": 200,
+              "url": "https://datasets.tardis.dev/v1/binance-futures/derivative_ticker/2024/07/01/ETHUSDT.csv.gz",
+              "sha256": "da4d859e5b193a0055d03ee0133289c8fcdaf01c3a3ca09eb90ac0428e13fc21",
+              "bytes": 1792365,
+              "filename": "2024-07-01-binance-futures-ETHUSDT-derivative_ticker.csv.gz"
+            },
+            "2024-07-01/okex-swap/BTC-USDT-SWAP/book_snapshot_5": {
+              "status": 200,
+              "url": "https://datasets.tardis.dev/v1/okex-swap/book_snapshot_5/2024/07/01/BTC-USDT-SWAP.csv.gz",
+              "sha256": "774bb89dc370681c677ca61159457b592e62e0c4bdec60efbe71776979ffb000",
+              "bytes": 44535140,
+              "filename": "2024-07-01-okex-swap-BTC-USDT-SWAP-book_snapshot_5.csv.gz"
+            },
+            "2024-07-01/okex-swap/BTC-USDT-SWAP/derivative_ticker": {
+              "status": 200,
+              "url": "https://datasets.tardis.dev/v1/okex-swap/derivative_ticker/2024/07/01/BTC-USDT-SWAP.csv.gz",
+              "sha256": "57773fac990d1d718375eeb0761afd106318fd4f1f95c97c30f3207ba5d1e22c",
+              "bytes": 5547741,
+              "filename": "2024-07-01-okex-swap-BTC-USDT-SWAP-derivative_ticker.csv.gz"
+            },
+            "2024-07-01/binance-futures/BTCUSDT/book_snapshot_5": {
+              "status": 200,
+              "url": "https://datasets.tardis.dev/v1/binance-futures/book_snapshot_5/2024/07/01/BTCUSDT.csv.gz",
+              "sha256": "822df7ed98a2d578aba93a3b0833317076a51eb4350847095c0467fa034ea6d1",
+              "bytes": 24574412,
+              "filename": "2024-07-01-binance-futures-BTCUSDT-book_snapshot_5.csv.gz"
+            },
+            "2024-07-01/binance-futures/BTCUSDT/derivative_ticker": {
+              "status": 200,
+              "url": "https://datasets.tardis.dev/v1/binance-futures/derivative_ticker/2024/07/01/BTCUSDT.csv.gz",
+              "sha256": "3df826c09dbf7a1a29065a2757b3a7a529c15debf224bad5302e248b1eb384e6",
+              "bytes": 1942102,
+              "filename": "2024-07-01-binance-futures-BTCUSDT-derivative_ticker.csv.gz"
+            }
+          },
+          "native_price_limits": [
+            {
+              "file": "okx-native-price-limit-2024-07-01-0130.ndjson.gz",
+              "offset_minutes": 130,
+              "sha256": "214219f0e4f74cf57ca165fb3a1e5e46286cf7c82e47a3d2ecb3ef0413a94a59",
+              "url": "https://api.tardis.dev/v1/data-feeds/okex-swap?from=2024-07-01&offset=130&sliceSize=10&filters=%5B%7B%22channel%22%3A%22price-limit%22%2C%22symbols%22%3A%5B%22ETH-USDT-SWAP%22%2C%22BTC-USDT-SWAP%22%5D%7D%5D",
+              "symbols": [
+                "ETH-USDT-SWAP",
+                "BTC-USDT-SWAP"
+              ],
+              "count": 1022,
+              "first": [
+                "2024-07-01T02:10:00.9722835Z",
+                "ETH-USDT-SWAP",
+                "3445.91",
+                "3586.58",
+                1719799800968
+              ],
+              "last": [
+                "2024-07-01T02:19:59.6164185Z",
+                "ETH-USDT-SWAP",
+                "3435.75",
+                "3576.03",
+                1719800399606
+              ]
+            }
+          ],
+          "window_from_to_seconds": [
+            7800,
+            8400
+          ]
+        }
+      }
+    },
+    {
+      "scope": "July BTC",
+      "book_and_cap_causal_polls": 854,
+      "counts": {
+        "opening": 805,
+        "opening in cap": 402,
+        "opening in cap <=500ms": 182,
+        "opening Binance full top5": 730,
+        "opening OKX full top5": 802,
+        "opening cap and full top5 both legs": 338,
+        "opening out of cap": 403,
+        "opening out of cap <=500ms": 162,
+        "no signal": 49
+      },
+      "receipts": {
+        "job": "2682630dfe22375063cc32158be1d46fa36571a4f56ff4f26948444586939094",
+        "source_replay": "b75aca12ff8ef6794c86df44c322dcae4f09bfbc314abf5f4b3a1bcb60555d4d"
+      },
+      "witnesses": {
+        "opening in cap <=500ms": {
+          "decision_time": "2024-07-01T02:10:02.200000+00:00",
+          "time_us": 1719799802200000,
+          "quote_okx": [
+            1719799802191850,
+            "63681.9",
+            "63682",
+            1719799802188000
+          ],
+          "quote_binance": [
+            1719799802153481,
+            "63666",
+            "63666.1",
+            1719799802151000
+          ],
+          "okx_bid_minus_binance_ask": "15.8",
+          "okx_ask_minus_binance_bid": "16",
+          "legs_in_original_submission_order": [
+            {
+              "venue": "OKX",
+              "command": "sell",
+              "qty": 10,
+              "qty_unit": "contracts",
+              "author_limit_quote": "62408.26",
+              "visible_top5_qty_within_limit": "205.5",
+              "visible_full_size": true,
+              "book_capture_us": 1719799802191850,
+              "book_age_us": 8150,
+              "best_opposing_level": [
+                "63681.9",
+                "118.6"
+              ],
+              "recorded_mark_quote": "63679.4",
+              "mark_capture_age_us": 6216,
+              "okx_side_cap": "62404.0",
+              "okx_cap_age_us": 196250,
+              "okx_cap_capture_us": 1719799802003750,
+              "okx_cap_exchange_time_ms": 1719799801992,
+              "inside_captured_okx_cap": true
+            },
+            {
+              "venue": "Binance",
+              "command": "buy",
+              "qty": 1,
+              "qty_unit": "base coin",
+              "author_limit_quote": "64939.42",
+              "visible_top5_qty_within_limit": "5.349",
+              "visible_full_size": true,
+              "book_capture_us": 1719799802153481,
+              "book_age_us": 46519,
+              "best_opposing_level": [
+                "63666.1",
+                "5.166"
+              ],
+              "recorded_mark_quote": "63666.50406383",
+              "mark_capture_age_us": 158192
+            }
+          ]
+        },
+        "opening out of cap <=500ms": {
+          "decision_time": "2024-07-01T02:10:10.600000+00:00",
+          "time_us": 1719799810600000,
+          "quote_okx": [
+            1719799810591584,
+            "63679.3",
+            "63679.4",
+            1719799810588000
+          ],
+          "quote_binance": [
+            1719799810549612,
+            "63666.6",
+            "63666.7",
+            1719799810547000
+          ],
+          "okx_bid_minus_binance_ask": "12.6",
+          "okx_ask_minus_binance_bid": "12.8",
+          "legs_in_original_submission_order": [
+            {
+              "venue": "OKX",
+              "command": "sell",
+              "qty": 10,
+              "qty_unit": "contracts",
+              "author_limit_quote": "62405.71",
+              "visible_top5_qty_within_limit": "584.9",
+              "visible_full_size": true,
+              "book_capture_us": 1719799810591584,
+              "book_age_us": 8416,
+              "best_opposing_level": [
+                "63679.3",
+                "412.3"
+              ],
+              "recorded_mark_quote": "63684.3",
+              "mark_capture_age_us": 19256,
+              "okx_side_cap": "62408.1",
+              "okx_cap_age_us": 387636,
+              "okx_cap_capture_us": 1719799810212364,
+              "okx_cap_exchange_time_ms": 1719799810204,
+              "inside_captured_okx_cap": false
+            },
+            {
+              "venue": "Binance",
+              "command": "buy",
+              "qty": 1,
+              "qty_unit": "base coin",
+              "author_limit_quote": "64940.03",
+              "visible_top5_qty_within_limit": "10.913",
+              "visible_full_size": true,
+              "book_capture_us": 1719799810549612,
+              "book_age_us": 50388,
+              "best_opposing_level": [
+                "63666.7",
+                "8.834"
+              ],
+              "recorded_mark_quote": "63673.8",
+              "mark_capture_age_us": 205495
+            }
+          ]
+        }
+      },
+      "inputs": {
+        "quotes": [
+          {
+            "status": 200,
+            "url": "https://datasets.tardis.dev/v1/okex-swap/quotes/2024/07/01/BTC-USDT-SWAP.csv.gz",
+            "sha256": "e71b27989de012a58db67ff19099cf99f3fef0b0980b46388034b74c6e04da28",
+            "bytes": 28847254,
+            "filename": "2024-07-01-okex-swap-BTC-USDT-SWAP-quotes.csv.gz",
+            "rows": 2478578,
+            "remote_clock_ahead": 0
+          },
+          {
+            "status": 200,
+            "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2024/07/01/BTCUSDT.csv.gz",
+            "sha256": "6f55f511d0a9a15fa0f44c24b79fd319e461c0516ea01c82582559ca16637739",
+            "bytes": 16807845,
+            "filename": "2024-07-01-binance-futures-BTCUSDT-quotes.csv.gz",
+            "rows": 1205249,
+            "remote_clock_ahead": 0
+          }
+        ],
+        "book_mark_caps": {
+          "day": "2024-07-01",
+          "files": {
+            "2024-07-01/okex-swap/ETH-USDT-SWAP/book_snapshot_5": {
+              "status": 200,
+              "url": "https://datasets.tardis.dev/v1/okex-swap/book_snapshot_5/2024/07/01/ETH-USDT-SWAP.csv.gz",
+              "sha256": "845f0de7e3a2cb403749dccf413abe415fc2e5bd1f51daf814e1523cd4a2d088",
+              "bytes": 38987808,
+              "filename": "2024-07-01-okex-swap-ETH-USDT-SWAP-book_snapshot_5.csv.gz"
+            },
+            "2024-07-01/okex-swap/ETH-USDT-SWAP/derivative_ticker": {
+              "status": 200,
+              "url": "https://datasets.tardis.dev/v1/okex-swap/derivative_ticker/2024/07/01/ETH-USDT-SWAP.csv.gz",
+              "sha256": "ddb5887b67a17c68c439a5a420474d8ffb1390d56116500292cfbbf55c77dd89",
+              "bytes": 4673752,
+              "filename": "2024-07-01-okex-swap-ETH-USDT-SWAP-derivative_ticker.csv.gz"
+            },
+            "2024-07-01/binance-futures/ETHUSDT/book_snapshot_5": {
+              "status": 200,
+              "url": "https://datasets.tardis.dev/v1/binance-futures/book_snapshot_5/2024/07/01/ETHUSDT.csv.gz",
+              "sha256": "6d4e5e0e8a467f6ba28ec7b6d728fb7b075ee5b4d56cc5dca5c502d4d0c71db0",
+              "bytes": 25440961,
+              "filename": "2024-07-01-binance-futures-ETHUSDT-book_snapshot_5.csv.gz"
+            },
+            "2024-07-01/binance-futures/ETHUSDT/derivative_ticker": {
+              "status": 200,
+              "url": "https://datasets.tardis.dev/v1/binance-futures/derivative_ticker/2024/07/01/ETHUSDT.csv.gz",
+              "sha256": "da4d859e5b193a0055d03ee0133289c8fcdaf01c3a3ca09eb90ac0428e13fc21",
+              "bytes": 1792365,
+              "filename": "2024-07-01-binance-futures-ETHUSDT-derivative_ticker.csv.gz"
+            },
+            "2024-07-01/okex-swap/BTC-USDT-SWAP/book_snapshot_5": {
+              "status": 200,
+              "url": "https://datasets.tardis.dev/v1/okex-swap/book_snapshot_5/2024/07/01/BTC-USDT-SWAP.csv.gz",
+              "sha256": "774bb89dc370681c677ca61159457b592e62e0c4bdec60efbe71776979ffb000",
+              "bytes": 44535140,
+              "filename": "2024-07-01-okex-swap-BTC-USDT-SWAP-book_snapshot_5.csv.gz"
+            },
+            "2024-07-01/okex-swap/BTC-USDT-SWAP/derivative_ticker": {
+              "status": 200,
+              "url": "https://datasets.tardis.dev/v1/okex-swap/derivative_ticker/2024/07/01/BTC-USDT-SWAP.csv.gz",
+              "sha256": "57773fac990d1d718375eeb0761afd106318fd4f1f95c97c30f3207ba5d1e22c",
+              "bytes": 5547741,
+              "filename": "2024-07-01-okex-swap-BTC-USDT-SWAP-derivative_ticker.csv.gz"
+            },
+            "2024-07-01/binance-futures/BTCUSDT/book_snapshot_5": {
+              "status": 200,
+              "url": "https://datasets.tardis.dev/v1/binance-futures/book_snapshot_5/2024/07/01/BTCUSDT.csv.gz",
+              "sha256": "822df7ed98a2d578aba93a3b0833317076a51eb4350847095c0467fa034ea6d1",
+              "bytes": 24574412,
+              "filename": "2024-07-01-binance-futures-BTCUSDT-book_snapshot_5.csv.gz"
+            },
+            "2024-07-01/binance-futures/BTCUSDT/derivative_ticker": {
+              "status": 200,
+              "url": "https://datasets.tardis.dev/v1/binance-futures/derivative_ticker/2024/07/01/BTCUSDT.csv.gz",
+              "sha256": "3df826c09dbf7a1a29065a2757b3a7a529c15debf224bad5302e248b1eb384e6",
+              "bytes": 1942102,
+              "filename": "2024-07-01-binance-futures-BTCUSDT-derivative_ticker.csv.gz"
+            }
+          },
+          "native_price_limits": [
+            {
+              "file": "okx-native-price-limit-2024-07-01-0130.ndjson.gz",
+              "offset_minutes": 130,
+              "sha256": "214219f0e4f74cf57ca165fb3a1e5e46286cf7c82e47a3d2ecb3ef0413a94a59",
+              "url": "https://api.tardis.dev/v1/data-feeds/okex-swap?from=2024-07-01&offset=130&sliceSize=10&filters=%5B%7B%22channel%22%3A%22price-limit%22%2C%22symbols%22%3A%5B%22ETH-USDT-SWAP%22%2C%22BTC-USDT-SWAP%22%5D%7D%5D",
+              "symbols": [
+                "ETH-USDT-SWAP",
+                "BTC-USDT-SWAP"
+              ],
+              "count": 1022,
+              "first": [
+                "2024-07-01T02:10:00.9722835Z",
+                "ETH-USDT-SWAP",
+                "3445.91",
+                "3586.58",
+                1719799800968
+              ],
+              "last": [
+                "2024-07-01T02:19:59.6164185Z",
+                "ETH-USDT-SWAP",
+                "3435.75",
+                "3576.03",
+                1719800399606
+              ]
+            }
+          ],
+          "window_from_to_seconds": [
+            7800,
+            8400
+          ]
+        }
+      }
+    }
+  ],
+  "primary_references": [
+    "https://www.fmz.com/syntax-guide/fun/futures/exchange.setdirection",
+    "https://www.fmz.com/syntax-guide/conventions/symbol",
+    "https://www.fmz.com/syntax-guide/exchanges/cex/okx",
+    "https://www.fmz.com/syntax-guide/exchanges/cex/binance",
+    "https://www.okx.com/en-gb/help/adjustment-of-face-value-for-usdt-margined-perpetual-swap-futures-trading",
+    "https://www.okx.com/en-gb/help/iii-price-limit-rules",
+    "https://www.okx.com/docs-v5/en/#public-data-websocket-price-limit-channel",
+    "https://docs.tardis.dev/historical-data-details/okex-swap",
+    "https://docs.tardis.dev/faq/data#what-is-the-difference-between-exchange-native-and-normalized-data-format"
+  ],
+  "reproduction_sha256": {
+    "stage4406.py": "983a6b1d1072ddcbc484c928efab7ca4b2f73dd36e02bdbbb1c5b1c694c8453a",
+    "depth4406.py": "9ad8d9ac8d8c3c4f02b0db4065f468a1ff5da02877612fc408ed8cd499f30a15",
+    "prepare4406.py": "7ca45eb7e1f3ff8bd1157d09b76d03a265170289424eca369f9ab8ef10eebe15",
+    "probe4406.cjs": "406ad0fe5cb3df7cae9facf5ad2c048a19bf6328e490d7732d3964412fe2a15d",
+    "depth_july4406.py": "4dbe0e66e298335f1e60c8709503a7a349ff49382279ac1722ea1a351272db55",
+    "prepare_july4406.py": "04bbaa33ac5c5441e2925d6046b52a9c70820386c42deeebd41520f28e93422a",
+    "verify4406.py": "cf0d2ddc524e2614090f35da32fe27acd518f28be787149d9e5113fe7daff70c",
+    "screen4406.json": "716669f9449800d518a12483f610323f9ff8c07be74db6819f2fed5b9e51d990",
+    "intent-first4406.json": "8faa577397963c005d88ce48c5c1ff92f38604f671695fd96f3444edf5b8c107",
+    "intent-repeat4406.json": "8faa577397963c005d88ce48c5c1ff92f38604f671695fd96f3444edf5b8c107",
+    "intent-july-ETH4406.json": "650ac703f3fd22f296b03a24e0cddffa70cba8b75c36090db6367463fe3cd7ae",
+    "intent-july-BTC4406.json": "b75aca12ff8ef6794c86df44c322dcae4f09bfbc314abf5f4b3a1bcb60555d4d"
+  }
+}

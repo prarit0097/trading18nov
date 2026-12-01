@@ -1,0 +1,472 @@
+{
+  "strategy_id": 5497,
+  "name": "Polling price buy and sell",
+  "venue": "Binance BTCUSDT spot",
+  "scope": {
+    "start_utc": "2022-12-01T00:15:00+00:00",
+    "end_exclusive_utc": "2022-12-01T04:15:00+00:00",
+    "started_flat_usdt": "1000",
+    "fee_model_per_side_in_quote_currency": "0.001",
+    "minimum_notional_assumption_usdt": 10,
+    "anchor_quote": [
+      1669853699958626,
+      1669853699953000,
+      1669853699958626,
+      1718882,
+      329000,
+      1718828,
+      73360000
+    ],
+    "published_arguments": {
+      "PRICE_PRECISION": "{\"BTC_USDT\":4, \"LTC_USDT\":6}",
+      "AMOUNT_PRECISION": "{\"BTC_USDT\":4, \"LTC_USDT\":6}",
+      "HANDS": "{\"BTC_USDT\":4, \"LTC_USDT\":6}",
+      "CAN_SELL_PRICE": "{\"BTC_USDT\":[5000,6000], \"LTC_USDT\":[50,60]}",
+      "CAN_BUY_PRICE": "{\"BTC_USDT\":[4000,5000], \"LTC_USDT\":[40,50]}"
+    },
+    "causal_arguments": {
+      "PRICE_PRECISION": "{\"BTC_USDT\":4, \"LTC_USDT\":6}",
+      "AMOUNT_PRECISION": "{\"BTC_USDT\":4, \"LTC_USDT\":6}",
+      "HANDS": "{\"BTC_USDT\":4, \"LTC_USDT\":6}",
+      "CAN_SELL_PRICE": "{\"BTC_USDT\":[17188.55,17532.32],\"LTC_USDT\":[50,60]}",
+      "CAN_BUY_PRICE": "{\"BTC_USDT\":[16844.78,17188.55],\"LTC_USDT\":[40,50]}"
+    },
+    "primary_api_delay_ms": 200,
+    "limits": "The unchanged strategy was tested on one configured BTC_USDT object. The active variant fixed the two custom BTC price bands 2% either side of the last prestart midpoint. Published bands are an unchanged flat control. Passive fills require strict side-correct signed through-prints and bounded volume. Taker fills require observed causal depth. Costs are a symmetric 10-bp quote benchmark. Closed wins are grouped by executed sell order with FIFO entry costs. Terminal inventory is marked at spot midpoint and is not force-filled."
+  },
+  "provenance": {
+    "source": {
+      "url": "https://www.fmz.com/strategy/202935",
+      "pinned_document_sha256": "cffcd8e3c0acdbba2db2628f980a4a98ddfda6a2b6a66a5dd3850fed6fbfeefa",
+      "publisher_sha256": "9e67450c7f899638fbe3e65db487afe781fc464f11a7e0e19b9ba9386404a1cb",
+      "body_sha256": "166592653656b709be4dfa0e4ed86afa85d05c9e4605ea03bf01ca312468cb72"
+    },
+    "trades": {
+      "url": "https://datasets.tardis.dev/v1/binance/trades/2022/12/01/BTCUSDT.csv.gz",
+      "sha256": "f5f4f85ba547d0446ee598f13f1bea76043c2c7965401f4696ddce0e16e0c24b",
+      "compressed_bytes": 60777605,
+      "rows": 895768,
+      "excluded_invalid": 0,
+      "first_avail_us": 1669853580000265,
+      "last_avail_us": 1669868099998381
+    },
+    "quotes": {
+      "url": "https://datasets.tardis.dev/v1/binance/quotes/2022/12/01/BTCUSDT.csv.gz",
+      "sha256": "32f50f0ae9edfbe1166f84a58d38a76a652555e073a2538a8d30c09865c62d12",
+      "compressed_bytes": 12303692,
+      "rows": 125954,
+      "excluded_invalid": 0,
+      "first_avail_us": 1669853580001752,
+      "last_avail_us": 1669868099946948
+    },
+    "book_snapshot_5": {
+      "url": "https://datasets.tardis.dev/v1/binance/book_snapshot_5/2022/12/01/BTCUSDT.csv.gz",
+      "sha256": "c91d9b2a9be55ac080679559a658ca13ad33e526dfbdf78ade755298a4d6016f",
+      "compressed_bytes": 31215914,
+      "rows": 142246,
+      "excluded_invalid": 0,
+      "first_avail_us": 1669853580001752,
+      "last_avail_us": 1669868099946948
+    }
+  },
+  "verification": {
+    "journal_sha256": "6d6df341835d7ac51e716e4a3ca8f8cbb39a2704015c78264e86f247b1ef2cd1",
+    "byte_identical_repeat": true,
+    "input_sha256": "754b8dde9a8805b86bd2c3320194cde5dc4a01b4a30e97f4eca6ddc2b4e66d53",
+    "stage_sha256": "e7e13fc5b972887d4ea0e0d76314c2defa5ba10345c24a075e2115f539e91ffb",
+    "worker_sha256": "f45364f332828c8139bffe4a884a5cadfe8399cc6bba4d81946766067f644eb5",
+    "independent_verifier_sha256": "d80c397a2db83fe8200c7417aa10c7d22f7ab52ff6de220b40bd1e79a8f4b15e"
+  },
+  "results": [
+    {
+      "arguments": "published",
+      "api_delay_ms": 200,
+      "closed_sell_orders": 0,
+      "gross_wins": 0,
+      "net_wins": 0,
+      "closed_gross_pnl_usdt": "0",
+      "closed_fees_usdt": "0",
+      "closed_net_pnl_usdt": "0",
+      "marked_gross_pnl_usdt": "0",
+      "marked_net_pnl_usdt": "0",
+      "gross_drawdown_usdt": "0",
+      "net_drawdown_usdt": "0",
+      "terminal_btc": "0",
+      "terminal_cash_usdt": "1000",
+      "terminal_pending_orders": 0,
+      "total_paid_fees_usdt": "0",
+      "verified_events": {
+        "round": 7957,
+        "account": 7956,
+        "ticker": 7956,
+        "orders": 397
+      },
+      "closed_ledger": []
+    },
+    {
+      "arguments": "causal",
+      "api_delay_ms": 200,
+      "closed_sell_orders": 18,
+      "gross_wins": 18,
+      "net_wins": 0,
+      "closed_gross_pnl_usdt": "1.2369277",
+      "closed_fees_usdt": "4.4569814691",
+      "closed_net_pnl_usdt": "-3.2200537691",
+      "marked_gross_pnl_usdt": "0.6591901000",
+      "marked_net_pnl_usdt": "-4.2112692629",
+      "gross_drawdown_usdt": "2.3480154000",
+      "net_drawdown_usdt": "5.9397396629",
+      "terminal_btc": "0.02406",
+      "terminal_cash_usdt": "582.8885745371",
+      "terminal_pending_orders": 0,
+      "total_paid_fees_usdt": "4.8704593629",
+      "verified_events": {
+        "round": 7951,
+        "account": 7949,
+        "ticker": 7949,
+        "order": 34,
+        "fill": 57,
+        "maker": 44,
+        "orders": 397,
+        "cancel": 5,
+        "taker": 13,
+        "reject": 17
+      },
+      "closed_ledger": [
+        {
+          "order": 3,
+          "qty": 650000,
+          "gross": "0.0077350",
+          "fees": "0.2234439350"
+        },
+        {
+          "order": 4,
+          "qty": 490000,
+          "gross": "0.0139160",
+          "fees": "0.1684504360"
+        },
+        {
+          "order": 7,
+          "qty": 700000,
+          "gross": "0.019268",
+          "fees": "0.240634012"
+        },
+        {
+          "order": 8,
+          "qty": 530000,
+          "gross": "0.013621",
+          "fees": "0.182191369"
+        },
+        {
+          "order": 9,
+          "qty": 1340000,
+          "gross": "0.0479160",
+          "fees": "0.4606778520"
+        },
+        {
+          "order": 10,
+          "qty": 260000,
+          "gross": "0.007670",
+          "fees": "0.089385010"
+        },
+        {
+          "order": 14,
+          "qty": 650000,
+          "gross": "0.16471",
+          "fees": "0.22353591"
+        },
+        {
+          "order": 15,
+          "qty": 490000,
+          "gross": "0.124166",
+          "fees": "0.168511686"
+        },
+        {
+          "order": 16,
+          "qty": 1340000,
+          "gross": "0.4419576",
+          "fees": "0.4608289224"
+        },
+        {
+          "order": 17,
+          "qty": 150000,
+          "gross": "0.0515100",
+          "fees": "0.0515857800"
+        },
+        {
+          "order": 20,
+          "qty": 650000,
+          "gross": "0.038675",
+          "fees": "0.223424695"
+        },
+        {
+          "order": 21,
+          "qty": 490000,
+          "gross": "0.0314580",
+          "fees": "0.16843015"
+        },
+        {
+          "order": 22,
+          "qty": 1340000,
+          "gross": "0.1272160",
+          "fees": "0.4606250840"
+        },
+        {
+          "order": 25,
+          "qty": 64000,
+          "gross": "0.0050304",
+          "fees": "0.0219988224"
+        },
+        {
+          "order": 26,
+          "qty": 1330000,
+          "gross": "0.0499111",
+          "fees": "0.4572245709"
+        },
+        {
+          "order": 29,
+          "qty": 660000,
+          "gross": "0.0207412",
+          "fees": "0.2268994028"
+        },
+        {
+          "order": 30,
+          "qty": 490000,
+          "gross": "0.012740",
+          "fees": "0.1684530820"
+        },
+        {
+          "order": 31,
+          "qty": 1340000,
+          "gross": "0.0586864",
+          "fees": "0.4606807496"
+        }
+      ]
+    },
+    {
+      "arguments": "causal",
+      "api_delay_ms": 100,
+      "closed_sell_orders": 15,
+      "gross_wins": 15,
+      "net_wins": 1,
+      "closed_gross_pnl_usdt": "1.0388447",
+      "closed_fees_usdt": "3.6064550493",
+      "closed_net_pnl_usdt": "-2.5676103493",
+      "marked_gross_pnl_usdt": "0.3753137000",
+      "marked_net_pnl_usdt": "-3.6831462813",
+      "gross_drawdown_usdt": "2.5755430000",
+      "net_drawdown_usdt": "5.5725382813",
+      "terminal_btc": "0.0263",
+      "terminal_cash_usdt": "544.9754527187",
+      "terminal_pending_orders": 0,
+      "total_paid_fees_usdt": "4.0584599813",
+      "verified_events": {
+        "round": 10248,
+        "account": 10246,
+        "ticker": 10246,
+        "order": 29,
+        "fill": 54,
+        "maker": 46,
+        "taker": 8,
+        "orders": 512,
+        "cancel": 4
+      },
+      "closed_ledger": [
+        {
+          "order": 3,
+          "qty": 650000,
+          "gross": "0.0169",
+          "fees": "0.2234531"
+        },
+        {
+          "order": 4,
+          "qty": 490000,
+          "gross": "0.0058310",
+          "fees": "0.1684423510"
+        },
+        {
+          "order": 5,
+          "qty": 1340000,
+          "gross": "0.0516920",
+          "fees": "0.460641916"
+        },
+        {
+          "order": 6,
+          "qty": 150000,
+          "gross": "0.005325",
+          "fees": "0.051563445"
+        },
+        {
+          "order": 8,
+          "qty": 1300000,
+          "gross": "0.0211047",
+          "fees": "0.4469188953"
+        },
+        {
+          "order": 13,
+          "qty": 650000,
+          "gross": "0.1457950",
+          "fees": "0.2235533950"
+        },
+        {
+          "order": 14,
+          "qty": 490000,
+          "gross": "0.108192",
+          "fees": "0.168523152"
+        },
+        {
+          "order": 15,
+          "qty": 1340000,
+          "gross": "0.3930400",
+          "fees": "0.4608084280"
+        },
+        {
+          "order": 16,
+          "qty": 150000,
+          "gross": "0.05199",
+          "fees": "0.05158878"
+        },
+        {
+          "order": 19,
+          "qty": 650000,
+          "gross": "0.0316550",
+          "fees": "0.2234253450"
+        },
+        {
+          "order": 20,
+          "qty": 490000,
+          "gross": "0.032830",
+          "fees": "0.1684373040"
+        },
+        {
+          "order": 21,
+          "qty": 370000,
+          "gross": "0.027616",
+          "fees": "0.127183416"
+        },
+        {
+          "order": 22,
+          "qty": 1120000,
+          "gross": "0.1089760",
+          "fees": "0.3849974240"
+        },
+        {
+          "order": 26,
+          "qty": 320000,
+          "gross": "0.010752",
+          "fees": "0.110012032"
+        },
+        {
+          "order": 27,
+          "qty": 980000,
+          "gross": "0.027146",
+          "fees": "0.336906066"
+        }
+      ]
+    },
+    {
+      "arguments": "causal",
+      "api_delay_ms": 500,
+      "closed_sell_orders": 12,
+      "gross_wins": 12,
+      "net_wins": 0,
+      "closed_gross_pnl_usdt": "1.0804897",
+      "closed_fees_usdt": "2.5889018423",
+      "closed_net_pnl_usdt": "-1.5084121423",
+      "marked_gross_pnl_usdt": "0.4130717000",
+      "marked_net_pnl_usdt": "-2.6364195963",
+      "gross_drawdown_usdt": "2.6207180000",
+      "net_drawdown_usdt": "4.5617315963",
+      "terminal_btc": "0.0268",
+      "terminal_cash_usdt": "537.4415444037",
+      "terminal_pending_orders": 0,
+      "total_paid_fees_usdt": "3.0494912963",
+      "verified_events": {
+        "round": 4756,
+        "account": 4755,
+        "ticker": 4754,
+        "order": 22,
+        "fill": 35,
+        "taker": 13,
+        "maker": 22,
+        "orders": 237,
+        "cancel": 2,
+        "reject": 11
+      },
+      "closed_ledger": [
+        {
+          "order": 3,
+          "qty": 650000,
+          "gross": "0.0103350",
+          "fees": "0.2234444550"
+        },
+        {
+          "order": 4,
+          "qty": 490000,
+          "gross": "0.012544",
+          "fees": "0.168447496"
+        },
+        {
+          "order": 5,
+          "qty": 1340000,
+          "gross": "0.050248",
+          "fees": "0.460658368"
+        },
+        {
+          "order": 7,
+          "qty": 150000,
+          "gross": "0.011145",
+          "fees": "0.051571605"
+        },
+        {
+          "order": 10,
+          "qty": 650000,
+          "gross": "0.18785",
+          "fees": "0.2235207"
+        },
+        {
+          "order": 12,
+          "qty": 370000,
+          "gross": "0.122026",
+          "fees": "0.127249956"
+        },
+        {
+          "order": 13,
+          "qty": 1120000,
+          "gross": "0.355460",
+          "fees": "0.38519446"
+        },
+        {
+          "order": 11,
+          "qty": 490000,
+          "gross": "0.1624652",
+          "fees": "0.1685333628"
+        },
+        {
+          "order": 16,
+          "qty": 570000,
+          "gross": "0.0448020",
+          "fees": "0.195925530"
+        },
+        {
+          "order": 19,
+          "qty": 320000,
+          "gross": "0.0272640",
+          "fees": "0.1099953920"
+        },
+        {
+          "order": 20,
+          "qty": 950000,
+          "gross": "0.0640010",
+          "fees": "0.3265465690"
+        },
+        {
+          "order": 17,
+          "qty": 430000,
+          "gross": "0.0323495",
+          "fees": "0.1478139485"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schema": "Historical same-position signed Bid-Ask execution reconstruction",
+  "coverage": [
+    [
+      6157,
+      "Tested · one actual closed Meteora Bid-Ask cbBTC/WSOL position",
+      "Decoded the exact one-sided BidAskImBalanced recipe and reconciled one full position lifecycle from 3 verified Solana receipts. The independent USD reference uses the last completed Coinbase one-minute candle before each on-chain cashflow. The calculation includes the exact WSOL automation debit and conservatively charges all 3 external sponsor network fees. The sample uses SOL as quote."
+    ]
+  ],
+  "results": [
+    {
+      "id": 6157,
+      "group": "Meteora DLMM | Historical closed Bid-Ask position",
+      "period": "2026-06-10 10:03:32–11:04:10 UTC",
+      "market": "Solana Meteora DLMM cbBTC/WSOL, 2 bps bins",
+      "currency": "USD",
+      "interval": "Signed Solana instructions and Anchor events",
+      "exit": "100% bin-range removal, exact fees transfer, and rent closure",
+      "trades": 1,
+      "unsettled": 0,
+      "gross": -0.6054525222,
+      "fees": 0.00321283147,
+      "execution": 0.0,
+      "after_fees": -0.60866535367,
+      "net": -0.60866535367,
+      "gross_wins": 0,
+      "fee_wins": 0,
+      "net_wins": 0,
+      "gross_dd": 0.6054525222,
+      "fee_dd": 0.60866535367,
+      "net_dd": 0.60866535367,
+      "net_dd_pct": 0.0020130232559900297
+    }
+  ],
+  "definition": "Gross includes actual LP fees earned before transaction and automation fees. The cash reconciliation shows an additional 9,280-lamport WSOL debit to the automation account. The recorded network cost charges all gas of the three involved transactions conservatively because opening and terminal closing receipts also roll other positions. Position rent was entirely reversible, 57,406,080 lamports from and back to the same rent account. The position owner had zero native SOL change on the three receipts. The USD ledger values actual funding and settlement using the latest completed independent Coinbase SOL/USD and BTC/USD 1-minute candles before each event. cbBTC is valued using its issuer-backed BTC exposure, and the BTC fee was retained. These references are marks on actual token amounts. Meteora-index marks and exit-bin SOL-equivalent accounting are retained as secondary checks. A quote-native SOL-equivalent comparison at the verified exit bin is positive; it is reported in the evidence. Network payer and owner differ.",
+  "scope": "Exact strategy enum, 41-bin range, actual entry/exit active bins, token transfers, fee collection, exact automation fee debit, account closure and receipt costs are observed. Full historical per-bin reserve/share snapshots were unavailable through the public RPCs. This is an execution observation and the drawdown is a one-position closed accounting drawdown; no intraposition drawdown or general out-of-sample win rate was estimated.",
+  "closed_drawdown_definition": "Peak-to-terminal drawdown on the single closed-position ledger, relative to the funded entry USD reference.",
+  "intrapositional_marked_drawdown_usd": null,
+  "independent_usd_accounting": {
+    "closed_price_witnesses": {
+      "open_sol": {
+        "product": "SOL-USD",
+        "bar_starts": 1781085720,
+        "bar_finished": 1781085780,
+        "position_event": 1781085812,
+        "usd_close": "63.5"
+      },
+      "exit_sol": {
+        "product": "SOL-USD",
+        "bar_starts": 1781089380,
+        "bar_finished": 1781089440,
+        "position_event": 1781089450,
+        "usd_close": "63.37"
+      },
+      "exit_btc": {
+        "product": "BTC-USD",
+        "bar_starts": 1781089380,
+        "bar_finished": 1781089440,
+        "position_event": 1781089450,
+        "usd_close": "61201.46"
+      }
+    },
+    "funded_usd": "302.3637962745",
+    "principal_only_pnl_usd": "-0.61892434864",
+    "claimed_lp_fees_usd": "0.01347182644",
+    "gross_before_automation_and_network_usd": "-0.60545252220",
+    "actual_owner_automation_fee_usd": "0.0005880736",
+    "owner_net_usd_mark": "-0.60604059580",
+    "sponsor_network_fee_upper_bound_usd": "0.00262475787",
+    "conservative_all_in_net_usd_mark": "-0.60866535367",
+    "observed_marked_drawdown_usd": null
+  },
+  "evidence": {
+    "file": "meteora-6157-bid-ask-evidence.json",
+    "sha256": "49e3ec39ead9459d3e4b0b7bb1abb8dc5706701f070bb8d311105de89e03ba95",
+    "verifier": "verify_meteora6157.py"
+  }
+}

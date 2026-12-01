@@ -1,0 +1,164 @@
+{
+  "coverage": [
+    [
+      4619,
+      "Tested · authored Binance spot order lifecycle",
+      "Published defaults replayed against recorded Binance BTCUSDT L2 and all signed trades. Crossing and strict-through resting fills, cancellations, ledger reserves and modeled fees validated."
+    ],
+    [
+      4620,
+      "Tested · authored Binance spot order lifecycle",
+      "Published defaults replayed against recorded Binance BTCUSDT L2 and all signed trades. Crossing and strict-through resting fills, cancellations, ledger reserves and modeled fees validated."
+    ]
+  ],
+  "results": [
+    {
+      "id": 4619,
+      "group": "Authored FMZ spot / dated Binance L2 and trades",
+      "period": "2021-09-01 00:00 to 2021-09-02 00:00 UTC",
+      "market": "Binance BTCUSDT spot",
+      "interval": "1s strategy polling, dated L2/prints",
+      "exit": "FIFO sale-fill slices at matched market events",
+      "quote_currency": "USDT",
+      "trades": 4994,
+      "unsettled": 45,
+      "gross_wins": 2401,
+      "fee_wins": 376,
+      "net_wins": 376,
+      "gross": -274.2612147,
+      "fees": 8593.9296703555,
+      "net": -8868.1908850555,
+      "after_fees": -8868.1908850555,
+      "funding": 0,
+      "execution": 0,
+      "gross_dd": 706.234469,
+      "fee_dd": 8868.1908850555,
+      "net_dd": 8868.1908850555,
+      "net_dd_pct": 0.09133514926925214
+    },
+    {
+      "id": 4620,
+      "group": "Authored FMZ spot / dated Binance L2 and trades",
+      "period": "2021-09-01 00:00 to 2021-09-02 00:00 UTC",
+      "market": "Binance BTCUSDT spot",
+      "interval": "60s strategy polling, dated L2/prints",
+      "exit": "FIFO sale-fill slices at matched market events",
+      "quote_currency": "USDT",
+      "trades": 658,
+      "unsettled": 5,
+      "gross_wins": 271,
+      "fee_wins": 79,
+      "net_wins": 79,
+      "gross": -85.3283142,
+      "fees": 863.555518082,
+      "net": -948.883832282,
+      "after_fees": -948.883832282,
+      "funding": 0,
+      "execution": 0,
+      "gross_dd": 115.2582672,
+      "fee_dd": 948.883832282,
+      "net_dd": 948.883832282,
+      "net_dd_pct": 0.0097727312801425
+    }
+  ],
+  "all_run_audits": [
+    {
+      "id": 4619,
+      "requests": 2894,
+      "rejected": {
+        "self-cross": 9,
+        "balance": 5
+      },
+      "cancellations": 2258,
+      "fill_slices": 9567,
+      "fee_all_fills": 8680.6622705486,
+      "marked_net": -8976.3990876486,
+      "marked_net_dd": 8991.9947382486,
+      "terminal_base": 1.77627,
+      "terminal_quote": 1407.5263216514,
+      "terminal_resting_orders": 0,
+      "buy_fill_slices": 4573,
+      "sell_fill_slices": 4994,
+      "orders_with_any_fill": 1571
+    },
+    {
+      "id": 4620,
+      "requests": 412,
+      "rejected": {},
+      "cancellations": 49,
+      "fill_slices": 1203,
+      "fee_all_fills": 866.1635936896,
+      "marked_net": -926.4103600896,
+      "marked_net_dd": 951.8214940896,
+      "terminal_base": 0.05394,
+      "terminal_quote": 93535.4824845104,
+      "terminal_resting_orders": 0,
+      "buy_fill_slices": 545,
+      "sell_fill_slices": 658,
+      "orders_with_any_fill": 365
+    }
+  ],
+  "market": {
+    "file": "spot-grid-market.json.gz",
+    "sha256": "f2c28f03cb3dbf0fdefa4daca078a327cb1684736c17f8bc0239578ee453a17f",
+    "start_us": 1630454400000000,
+    "end_us": 1630540800000000,
+    "poll_missing": [
+      1630454400000000,
+      1630454401000000
+    ],
+    "polls_available": 86398,
+    "depth_rows": 13756551,
+    "books_reset": 1,
+    "signed_prints": 1280384,
+    "raw": {
+      "binance-book.csv.gz": {
+        "url": "https://datasets.tardis.dev/v1/binance/incremental_book_L2/2021/09/01/BTCUSDT.csv.gz",
+        "sha256": "167f095b0c98a69c85651d1a991c9e2df97c65bccf161b28a62cbd17c4d441e6"
+      },
+      "binance-trades.csv.gz": {
+        "url": "https://datasets.tardis.dev/v1/binance/trades/2021/09/01/BTCUSDT.csv.gz",
+        "sha256": "4d22ba3f506223439ca03d8fcd81bcc95494b1c152e0ecf21cda18799830f8c2"
+      }
+    }
+  },
+  "publisher": {
+    "4619": {
+      "source_sha256": "dc78bcfc71303fd709152a3e2903ec02ac8f53fc11815a246673eee2e4d11296",
+      "document_sha256": "164f9b2a39fccb6db589ed3d079fd533f87f13605c1f0a7ff82fce3747c90c5d",
+      "publisher_sha256": "8ed6a1d88475ea3c8767a16bf2b527335a68f2220a7406efac546addeae71dfd",
+      "publisher_url": "https://www.fmz.com/strategy/304",
+      "params": {
+        "Interval": 2000,
+        "LoopInterval": 1,
+        "SlidePrice": 0.01,
+        "MaxDiff": 0.8,
+        "Lot": 0.2,
+        "MinStock": 0.0001
+      }
+    },
+    "4620": {
+      "source_sha256": "6dab036c863036c6ab3efbd565cef29f1fc83fffd58e36f06b0505b17969219a",
+      "document_sha256": "15495618f5a74c6952aa7031e281f6d85d8aaefa964130d86b7fc1a4c0d70313",
+      "publisher_sha256": "6a96f865c4a5390fe9f32c897558244df386ec07b5749786ae7e129a4bdc1b11",
+      "publisher_url": "https://www.fmz.com/strategy/348",
+      "params": {
+        "Interval": 2000,
+        "LoopInterval": 60,
+        "Step": 0.1,
+        "Lot": 0.05,
+        "MaxNets": 20,
+        "DisableLog": false,
+        "MinStock": 0.01
+      }
+    }
+  },
+  "independently_verified_raw_crossings": 12,
+  "scope": "One complete dated BTCUSDT spot search window, publisher-selected parameters with first eligible book start, scenario seed 50,000 USDT and one BTC, modeled 10 bp quote fee per fill. FIFO closes include sales of initial value-at-first-bid inventory. Active residual buys remain unsettled and mark separately. Resting orders fill only from signed prints strictly through the submitted level with one shared print budget. Crossing fills use visible L2 capacity. Host models no request transmission latency and excludes self-crosses. This alternate USDT venue scenario does not recreate the source author's historical CNY platform or proprietary simulation.",
+  "proof": {
+    "receipt_sha256": "094c62f12b60fe60af97380fdd1bb9cce6eac0528397ddbb61fc2f5a09c4e61b",
+    "worker_sha256": "cbb79d42e6038e5648b379762b0b9e725a8915a7250b2131934d1845bc0e361d",
+    "stager_sha256": "4be7b3e2c6e333f5c7a143cf346cf9bc2fdc7ca51f41e97956c6fc9b68860454",
+    "verifier_sha256": "8372bac2a30fe3fb68c741c524a720ead0b60ce4d5a46171903a7dd0873573f3"
+  }
+}

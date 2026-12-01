@@ -1,0 +1,691 @@
+{
+  "schema": "fmz_original_spot_triangle_causal_quote_diagnostic_v1",
+  "coverage": [
+    [
+      39,
+      "Pending - original spot triangle execution",
+      "Unchanged source replayed for 172,795 captured-quote polls. Across 56 compatible route-days and 9,676,398 usable 500ms route-polls, no route reached the fixed 0.0007 BTC/ETH trigger. The three-order execution branch and fees-adjusted performance remain unmeasured."
+    ]
+  ],
+  "results": [],
+  "source": {
+    "md_sha256": "256e03f1cbd2f4338bda518c9ce5a1c43dab2a5f60d4852b5dca21261d277c3f",
+    "html_sha256": "d68690a087ed3f4ffdf366f799e29b30779761194967c02673b9dd4358b1b271",
+    "js_sha256": "4c2936af9f24c6ab6402eefb7bc1bbf15707cbc1fb142fd460646c1e0c521da9",
+    "url": "https://www.fmz.com/strategy/144257",
+    "pinned_markdown": "https://raw.githubusercontent.com/fmzquant/strategies/7853bb2bf262c4567ac238d3552d97f0e50cb801/60%E8%A1%8C%E4%B8%89%E8%A7%92%E5%AF%B9%E5%86%B2%E7%AD%96%E7%95%A5%E6%95%99%E5%AD%A6.md",
+    "example": "Separate A venue ETH/BTC hedged by ETH/USDT and BTC/USDT on one B/C spot account.",
+    "deployment": "The author example fixes the pair structure without naming venue IDs, original balances or a backtest date.",
+    "author_program": {
+      "interval_ms": 500,
+      "strict_gap_btc_per_eth": 0.0007,
+      "base_eth_amount": 0.1,
+      "market_slide_multiplier": 1,
+      "tasks": [
+        [
+          "Sell",
+          "Buy",
+          "Sell"
+        ],
+        [
+          "Buy",
+          "Sell",
+          "Buy"
+        ]
+      ],
+      "market_order_boundary": "FMZ Go dispatches all three market orders before waiting. Spot market buys are quote sized and sells are base sized.",
+      "wallet_and_pnl_boundary": "B and C share a physical USDT wallet on the named configuration. Author LogProfit adds the two account views. An economically correct execution ledger must account for the shared assets once."
+    }
+  },
+  "historical_evidence": {
+    "complete_route_days": 56,
+    "complete_route_days_per_date": {
+      "2019-12-01": 10,
+      "2020-04-01": 10,
+      "2021-09-01": 18,
+      "2022-06-01": 18
+    },
+    "missing_route_days_due_to_missing_early_bitfinex_archive": 4,
+    "usable_route_polls": 9676398,
+    "strict_threshold_polls_both_directions": [
+      0,
+      0
+    ],
+    "datasets_verified_against_quoted_hashes": 48,
+    "largest_observed_executable_side_gap_btc_per_eth": 0.0004100441045235076,
+    "largest_observed_gap_witness": {
+      "day": "2021-09-01",
+      "legs": [
+        [
+          "poloniex",
+          "BTC_ETH"
+        ],
+        [
+          "huobi",
+          "ETHUSDT"
+        ],
+        [
+          "huobi",
+          "BTCUSDT"
+        ]
+      ],
+      "direction": "buy direct",
+      "utc": "2021-09-01T16:46:20.500000+00:00",
+      "capture_ages_us": [
+        32237,
+        93715,
+        89579
+      ]
+    },
+    "native_sample": {
+      "market": "Huobi ETH/BTC plus Binance ETH/USDT and BTC/USDT, 2021-09-01 UTC",
+      "seed": "Huobi 1 ETH and 0.5 BTC. Binance shared 1 ETH, 0.5 BTC and 5,000 USDT.",
+      "valid_range": "Start at the first usable three-feed poll, with zero modeled extra request latency.",
+      "no_order_intents": true,
+      "bounds": "recorded day end",
+      "twin_no_network_VM_runs": true,
+      "raw_files_verified": 3,
+      "raw_selected_samples_verified": 518400,
+      "independent_no_trigger_polls": 172795,
+      "native_replay_sha256": "b53cc556db964697b04856f495ad8318f96fdab5e746977cf532b8a4d14a797e",
+      "verifier_sha256": "b34aa17d2d98ac9ba68359b4d42c6bf2610fd19d393f665a50e5c2d985844e99"
+    },
+    "scope_limit": "Route-polls share captures across many comparisons. The no-order result pertains to the four public sample dates. A score requires time-ordered spot depth, executable quantities, exchange market rules, actual simulated order legs and a shared-wallet fee ledger after a valid trigger."
+  },
+  "market_sources": [
+    "https://docs.tardis.dev/downloadable-csv-files/overview",
+    "https://docs.tardis.dev/downloadable-csv-files/data-types#quotes",
+    "https://docs.tardis.dev/historical-data-details/poloniex"
+  ],
+  "fmz_execution_sources": [
+    "https://www.fmz.com/syntax-guide/fun/threads/exchange.go",
+    "https://www.fmz.com/syntax-guide/fun/trade/exchange.buy",
+    "https://www.fmz.com/syntax-guide/fun/trade/exchange.sell"
+  ],
+  "archived_quote_inputs": {
+    "2019-12-01/huobi/ETHBTC": {
+      "status": 200,
+      "url": "https://datasets.tardis.dev/v1/huobi/quotes/2019/12/01/ETHBTC.csv.gz",
+      "sha256": "407d73743ddabe3adb2469d5a7d3e562fb96f35f8cbe22f71553e74ac13132fa",
+      "bytes": 826740,
+      "rows": 53165,
+      "quote_neither_or_single_sided": 0,
+      "crossed_or_zero_bbo": 0,
+      "exchange_clock_ahead_rows": 0,
+      "blank_nonrecord_lines": 0
+    },
+    "2019-12-01/bitfinex/ETHBTC": {
+      "status": 400,
+      "url": "https://datasets.tardis.dev/v1/bitfinex/quotes/2019/12/01/ETHBTC.csv.gz"
+    },
+    "2019-12-01/okex/ETH-BTC": {
+      "status": 200,
+      "url": "https://datasets.tardis.dev/v1/okex/quotes/2019/12/01/ETH-BTC.csv.gz",
+      "sha256": "e33028484b7b9668c24db653a31671dc8e82a9edb9c948aa68fbf98eb3070e3a",
+      "bytes": 2549628,
+      "rows": 171396,
+      "quote_neither_or_single_sided": 0,
+      "crossed_or_zero_bbo": 0,
+      "exchange_clock_ahead_rows": 0,
+      "blank_nonrecord_lines": 1
+    },
+    "2019-12-01/binance/ETHBTC": {
+      "status": 200,
+      "url": "https://datasets.tardis.dev/v1/binance/quotes/2019/12/01/ETHBTC.csv.gz",
+      "sha256": "ed92ecb66e9aa88f80e10b845c902e4ed0831de703806d4a3608451384e29863",
+      "bytes": 2072156,
+      "rows": 158533,
+      "quote_neither_or_single_sided": 0,
+      "crossed_or_zero_bbo": 0,
+      "exchange_clock_ahead_rows": 0,
+      "blank_nonrecord_lines": 0
+    },
+    "2019-12-01/binance/ETHUSDT": {
+      "status": 200,
+      "url": "https://datasets.tardis.dev/v1/binance/quotes/2019/12/01/ETHUSDT.csv.gz",
+      "native_symbol": "ETHUSDT",
+      "sha256": "215eb123b2ceee4e6c54d6ec5be31fa1187ef6aed0636de446eaf0d61f9b40d2",
+      "bytes": 4838434,
+      "rows": 341478,
+      "quote_neither_or_single_sided": 0,
+      "crossed_or_zero_bbo": 0,
+      "exchange_clock_ahead_rows": 0,
+      "blank_nonrecord_lines": 0
+    },
+    "2019-12-01/binance/BTCUSDT": {
+      "status": 200,
+      "url": "https://datasets.tardis.dev/v1/binance/quotes/2019/12/01/BTCUSDT.csv.gz",
+      "native_symbol": "BTCUSDT",
+      "sha256": "5f7deb9a070edff8d13263a75e3521f19c533414bdc97281e9477f7106441287",
+      "bytes": 6709907,
+      "rows": 442189,
+      "quote_neither_or_single_sided": 0,
+      "crossed_or_zero_bbo": 0,
+      "exchange_clock_ahead_rows": 0,
+      "blank_nonrecord_lines": 0
+    },
+    "2019-12-01/huobi/ETHUSDT": {
+      "status": 200,
+      "url": "https://datasets.tardis.dev/v1/huobi/quotes/2019/12/01/ETHUSDT.csv.gz",
+      "native_symbol": "ETHUSDT",
+      "sha256": "a88370af46bee9883360934da686b43e8c9e6cb45f3a8156ed9f029abc09d495",
+      "bytes": 1194064,
+      "rows": 69511,
+      "quote_neither_or_single_sided": 0,
+      "crossed_or_zero_bbo": 0,
+      "exchange_clock_ahead_rows": 0,
+      "blank_nonrecord_lines": 0
+    },
+    "2019-12-01/huobi/BTCUSDT": {
+      "status": 200,
+      "url": "https://datasets.tardis.dev/v1/huobi/quotes/2019/12/01/BTCUSDT.csv.gz",
+      "native_symbol": "BTCUSDT",
+      "sha256": "e403b54c199dc85323688c0f25a48a531aefde0ab2c680c6403448cad0c5ee2e",
+      "bytes": 1704584,
+      "rows": 83642,
+      "quote_neither_or_single_sided": 0,
+      "crossed_or_zero_bbo": 0,
+      "exchange_clock_ahead_rows": 0,
+      "blank_nonrecord_lines": 0
+    },
+    "2020-04-01/huobi/ETHBTC": {
+      "status": 200,
+      "url": "https://datasets.tardis.dev/v1/huobi/quotes/2020/04/01/ETHBTC.csv.gz",
+      "sha256": "4b6559dca588d8abb42021dcc4649096bc1dac88119a6e78722217fd47393e44",
+      "bytes": 746499,
+      "rows": 46584,
+      "quote_neither_or_single_sided": 0,
+      "crossed_or_zero_bbo": 0,
+      "exchange_clock_ahead_rows": 0,
+      "blank_nonrecord_lines": 0
+    },
+    "2020-04-01/bitfinex/ETHBTC": {
+      "status": 400,
+      "url": "https://datasets.tardis.dev/v1/bitfinex/quotes/2020/04/01/ETHBTC.csv.gz"
+    },
+    "2020-04-01/okex/ETH-BTC": {
+      "status": 200,
+      "url": "https://datasets.tardis.dev/v1/okex/quotes/2020/04/01/ETH-BTC.csv.gz",
+      "sha256": "05f04501d80e371d6c65cdce41f5f5d2b50e17a00df490c2637887a37cbb38e8",
+      "bytes": 3752982,
+      "rows": 250044,
+      "quote_neither_or_single_sided": 0,
+      "crossed_or_zero_bbo": 0,
+      "exchange_clock_ahead_rows": 0,
+      "blank_nonrecord_lines": 0
+    },
+    "2020-04-01/binance/ETHBTC": {
+      "status": 200,
+      "url": "https://datasets.tardis.dev/v1/binance/quotes/2020/04/01/ETHBTC.csv.gz",
+      "sha256": "eb94b0cf2efdd6c3684e19248d77df21bacf1a20b018efa09a0dc7bdbd151532",
+      "bytes": 2251175,
+      "rows": 172405,
+      "quote_neither_or_single_sided": 0,
+      "crossed_or_zero_bbo": 0,
+      "exchange_clock_ahead_rows": 0,
+      "blank_nonrecord_lines": 0
+    },
+    "2020-04-01/binance/ETHUSDT": {
+      "status": 200,
+      "url": "https://datasets.tardis.dev/v1/binance/quotes/2020/04/01/ETHUSDT.csv.gz",
+      "native_symbol": "ETHUSDT",
+      "sha256": "e603f034e136d21a02e7f774d8d907c14411f80b4c95d9185fd50a0819efa025",
+      "bytes": 5943995,
+      "rows": 406902,
+      "quote_neither_or_single_sided": 0,
+      "crossed_or_zero_bbo": 0,
+      "exchange_clock_ahead_rows": 0,
+      "blank_nonrecord_lines": 0
+    },
+    "2020-04-01/binance/BTCUSDT": {
+      "status": 200,
+      "url": "https://datasets.tardis.dev/v1/binance/quotes/2020/04/01/BTCUSDT.csv.gz",
+      "native_symbol": "BTCUSDT",
+      "sha256": "eca35343b6d505dd5ea5755440b08c2eedcfe6748703e93d31a641455a7810bd",
+      "bytes": 9996741,
+      "rows": 611256,
+      "quote_neither_or_single_sided": 0,
+      "crossed_or_zero_bbo": 0,
+      "exchange_clock_ahead_rows": 0,
+      "blank_nonrecord_lines": 0
+    },
+    "2020-04-01/huobi/ETHUSDT": {
+      "status": 200,
+      "url": "https://datasets.tardis.dev/v1/huobi/quotes/2020/04/01/ETHUSDT.csv.gz",
+      "native_symbol": "ETHUSDT",
+      "sha256": "9fe4f4f737080c4978a44e519bbbc16aadb28556d1313dcdcf7fd2d3e815cbaa",
+      "bytes": 1232250,
+      "rows": 72391,
+      "quote_neither_or_single_sided": 0,
+      "crossed_or_zero_bbo": 0,
+      "exchange_clock_ahead_rows": 0,
+      "blank_nonrecord_lines": 0
+    },
+    "2020-04-01/huobi/BTCUSDT": {
+      "status": 200,
+      "url": "https://datasets.tardis.dev/v1/huobi/quotes/2020/04/01/BTCUSDT.csv.gz",
+      "native_symbol": "BTCUSDT",
+      "sha256": "e0ae1d7de693992f0f39bba6e59fcba6219a0e381c02e9a18366691490e80c69",
+      "bytes": 1742875,
+      "rows": 87409,
+      "quote_neither_or_single_sided": 0,
+      "crossed_or_zero_bbo": 0,
+      "exchange_clock_ahead_rows": 0,
+      "blank_nonrecord_lines": 0
+    },
+    "2021-09-01/huobi/ETHBTC": {
+      "status": 200,
+      "url": "https://datasets.tardis.dev/v1/huobi/quotes/2021/09/01/ETHBTC.csv.gz",
+      "sha256": "559f144e69b27971f31b9255fff2cdbba7d7ef81b9cf6ae90bd4e8b175a6c87d",
+      "bytes": 4219893,
+      "rows": 318539,
+      "quote_neither_or_single_sided": 0,
+      "crossed_or_zero_bbo": 0,
+      "exchange_clock_ahead_rows": 0,
+      "blank_nonrecord_lines": 0
+    },
+    "2021-09-01/bitfinex/ETHBTC": {
+      "status": 200,
+      "url": "https://datasets.tardis.dev/v1/bitfinex/quotes/2021/09/01/ETHBTC.csv.gz",
+      "sha256": "9171a0766addd4ce72a6c136131057535667cd623119c80248ac696ad98f00b8",
+      "bytes": 4089618,
+      "rows": 349404,
+      "quote_neither_or_single_sided": 0,
+      "crossed_or_zero_bbo": 0,
+      "exchange_clock_ahead_rows": 0,
+      "blank_nonrecord_lines": 0
+    },
+    "2021-09-01/okex/ETH-BTC": {
+      "status": 200,
+      "url": "https://datasets.tardis.dev/v1/okex/quotes/2021/09/01/ETH-BTC.csv.gz",
+      "sha256": "64f20fa44b3f4282dcd65e8c861577f8f5486dcd0c9db04fba78e1931da75fe5",
+      "bytes": 5174802,
+      "rows": 408707,
+      "quote_neither_or_single_sided": 0,
+      "crossed_or_zero_bbo": 0,
+      "exchange_clock_ahead_rows": 0,
+      "blank_nonrecord_lines": 0
+    },
+    "2021-09-01/binance/ETHBTC": {
+      "status": 200,
+      "url": "https://datasets.tardis.dev/v1/binance/quotes/2021/09/01/ETHBTC.csv.gz",
+      "sha256": "2a535474f2cabfc4697f047e16b51629bc43e6053822dba58ef05313adb60afe",
+      "bytes": 8525153,
+      "rows": 590777,
+      "quote_neither_or_single_sided": 0,
+      "crossed_or_zero_bbo": 0,
+      "exchange_clock_ahead_rows": 0,
+      "blank_nonrecord_lines": 0
+    },
+    "2021-09-01/binance/ETHUSDT": {
+      "status": 200,
+      "url": "https://datasets.tardis.dev/v1/binance/quotes/2021/09/01/ETHUSDT.csv.gz",
+      "native_symbol": "ETHUSDT",
+      "sha256": "88d4c34b253d2fd129f7ee719d2bba156555a2c1fcadaebe39add905c2116927",
+      "bytes": 11329104,
+      "rows": 731557,
+      "quote_neither_or_single_sided": 0,
+      "crossed_or_zero_bbo": 0,
+      "exchange_clock_ahead_rows": 0,
+      "blank_nonrecord_lines": 0
+    },
+    "2021-09-01/binance/BTCUSDT": {
+      "status": 200,
+      "url": "https://datasets.tardis.dev/v1/binance/quotes/2021/09/01/BTCUSDT.csv.gz",
+      "native_symbol": "BTCUSDT",
+      "sha256": "ed242a7cbee3e72d8c6439da5686e179c24bbe37aed5a5f20eae61f1cce95554",
+      "bytes": 10834705,
+      "rows": 697316,
+      "quote_neither_or_single_sided": 0,
+      "crossed_or_zero_bbo": 0,
+      "exchange_clock_ahead_rows": 0,
+      "blank_nonrecord_lines": 0
+    },
+    "2021-09-01/huobi/ETHUSDT": {
+      "status": 200,
+      "url": "https://datasets.tardis.dev/v1/huobi/quotes/2021/09/01/ETHUSDT.csv.gz",
+      "native_symbol": "ETHUSDT",
+      "sha256": "46b7102e1291c63b48c7aeded55b056defff35c054bdb613cd4515b9e043a237",
+      "bytes": 9469489,
+      "rows": 637230,
+      "quote_neither_or_single_sided": 0,
+      "crossed_or_zero_bbo": 0,
+      "exchange_clock_ahead_rows": 0,
+      "blank_nonrecord_lines": 0
+    },
+    "2021-09-01/huobi/BTCUSDT": {
+      "status": 200,
+      "url": "https://datasets.tardis.dev/v1/huobi/quotes/2021/09/01/BTCUSDT.csv.gz",
+      "native_symbol": "BTCUSDT",
+      "sha256": "6a324ef0421889ebe36eb45ba370949786fe6bc42747a8fd4ce94010951cbda3",
+      "bytes": 9349078,
+      "rows": 600592,
+      "quote_neither_or_single_sided": 0,
+      "crossed_or_zero_bbo": 0,
+      "exchange_clock_ahead_rows": 0,
+      "blank_nonrecord_lines": 0
+    },
+    "2022-06-01/huobi/ETHBTC": {
+      "status": 200,
+      "url": "https://datasets.tardis.dev/v1/huobi/quotes/2022/06/01/ETHBTC.csv.gz",
+      "sha256": "efbe81182e089b19227ab73ccbb2849df3e13fbd665f4500f57e96b5436325b9",
+      "bytes": 3376718,
+      "rows": 251803,
+      "quote_neither_or_single_sided": 0,
+      "crossed_or_zero_bbo": 0,
+      "exchange_clock_ahead_rows": 0,
+      "blank_nonrecord_lines": 0
+    },
+    "2022-06-01/bitfinex/ETHBTC": {
+      "status": 200,
+      "url": "https://datasets.tardis.dev/v1/bitfinex/quotes/2022/06/01/ETHBTC.csv.gz",
+      "sha256": "e0874fc9f5208706eccd65e2ee57069b965b34ca00ad35e4677f1930804c704b",
+      "bytes": 2591974,
+      "rows": 242160,
+      "quote_neither_or_single_sided": 0,
+      "crossed_or_zero_bbo": 0,
+      "exchange_clock_ahead_rows": 0,
+      "blank_nonrecord_lines": 0
+    },
+    "2022-06-01/okex/ETH-BTC": {
+      "status": 200,
+      "url": "https://datasets.tardis.dev/v1/okex/quotes/2022/06/01/ETH-BTC.csv.gz",
+      "sha256": "7a8d4a3409244ed1dca1a3c2328c32ced8eda4bdfc5ed56d6cd2e6c3508ac66f",
+      "bytes": 2884704,
+      "rows": 248969,
+      "quote_neither_or_single_sided": 0,
+      "crossed_or_zero_bbo": 0,
+      "exchange_clock_ahead_rows": 0,
+      "blank_nonrecord_lines": 0
+    },
+    "2022-06-01/binance/ETHBTC": {
+      "status": 200,
+      "url": "https://datasets.tardis.dev/v1/binance/quotes/2022/06/01/ETHBTC.csv.gz",
+      "sha256": "f8b66aecf4c8c3f3790d94e3d4d59c868ee0ce9397743bfcb3aa03cd2c42df4c",
+      "bytes": 5211833,
+      "rows": 380029,
+      "quote_neither_or_single_sided": 0,
+      "crossed_or_zero_bbo": 0,
+      "exchange_clock_ahead_rows": 0,
+      "blank_nonrecord_lines": 0
+    },
+    "2022-06-01/binance/ETHUSDT": {
+      "status": 200,
+      "url": "https://datasets.tardis.dev/v1/binance/quotes/2022/06/01/ETHUSDT.csv.gz",
+      "native_symbol": "ETHUSDT",
+      "sha256": "5326ef7d8542deab288173d0d056fde2343e67b0361542e367fb97162d052741",
+      "bytes": 8189184,
+      "rows": 533906,
+      "quote_neither_or_single_sided": 0,
+      "crossed_or_zero_bbo": 0,
+      "exchange_clock_ahead_rows": 0,
+      "blank_nonrecord_lines": 0
+    },
+    "2022-06-01/binance/BTCUSDT": {
+      "status": 200,
+      "url": "https://datasets.tardis.dev/v1/binance/quotes/2022/06/01/BTCUSDT.csv.gz",
+      "native_symbol": "BTCUSDT",
+      "sha256": "aacda3d91613871c95d23a0fcf04f4ca7ec55c81e788e533c4926f59211a7d31",
+      "bytes": 9068724,
+      "rows": 596143,
+      "quote_neither_or_single_sided": 0,
+      "crossed_or_zero_bbo": 0,
+      "exchange_clock_ahead_rows": 0,
+      "blank_nonrecord_lines": 0
+    },
+    "2022-06-01/huobi/ETHUSDT": {
+      "status": 200,
+      "url": "https://datasets.tardis.dev/v1/huobi/quotes/2022/06/01/ETHUSDT.csv.gz",
+      "native_symbol": "ETHUSDT",
+      "sha256": "fedef38f50f17e1827b95742293602c0a15c6084e34823140d06922fce91faa5",
+      "bytes": 6159442,
+      "rows": 414527,
+      "quote_neither_or_single_sided": 0,
+      "crossed_or_zero_bbo": 0,
+      "exchange_clock_ahead_rows": 0,
+      "blank_nonrecord_lines": 0
+    },
+    "2022-06-01/huobi/BTCUSDT": {
+      "status": 200,
+      "url": "https://datasets.tardis.dev/v1/huobi/quotes/2022/06/01/BTCUSDT.csv.gz",
+      "native_symbol": "BTCUSDT",
+      "sha256": "b22f41276ffc6c6a186c1b41ab1de7e064218abbd30cf55f2c5691cffe82a196",
+      "bytes": 7296808,
+      "rows": 463236,
+      "quote_neither_or_single_sided": 0,
+      "crossed_or_zero_bbo": 0,
+      "exchange_clock_ahead_rows": 0,
+      "blank_nonrecord_lines": 0
+    },
+    "2019-12-01/coinbase/ETH-BTC": {
+      "status": 200,
+      "url": "https://datasets.tardis.dev/v1/coinbase/quotes/2019/12/01/ETH-BTC.csv.gz",
+      "native_symbol": "ETH-BTC",
+      "sha256": "41fbbf9027a3a7ffbbd99cc79d68457c6c6191b4a12bd708d27044149e0d0860",
+      "bytes": 720384,
+      "rows": 54591,
+      "quote_neither_or_single_sided": 0,
+      "crossed_or_zero_bbo": 0,
+      "exchange_clock_ahead_rows": 0,
+      "blank_nonrecord_lines": 0
+    },
+    "2019-12-01/bitstamp/ETHBTC": {
+      "status": 200,
+      "url": "https://datasets.tardis.dev/v1/bitstamp/quotes/2019/12/01/ETHBTC.csv.gz",
+      "native_symbol": "ETHBTC",
+      "sha256": "f36ebfb9de5f8e8fb1b737d47a13c9af860401c886251aadabc5022e3ebecab7",
+      "bytes": 1680189,
+      "rows": 110549,
+      "quote_neither_or_single_sided": 0,
+      "crossed_or_zero_bbo": 0,
+      "exchange_clock_ahead_rows": 0,
+      "blank_nonrecord_lines": 0
+    },
+    "2019-12-01/gemini/ETHBTC": {
+      "status": 200,
+      "url": "https://datasets.tardis.dev/v1/gemini/quotes/2019/12/01/ETHBTC.csv.gz",
+      "native_symbol": "ETHBTC",
+      "sha256": "302bc5e5191bc51987332e0607f6a98cb167506884d8a9675b6b3f6eda33f337",
+      "bytes": 237488,
+      "rows": 22669,
+      "quote_neither_or_single_sided": 0,
+      "crossed_or_zero_bbo": 0,
+      "exchange_clock_ahead_rows": 0,
+      "blank_nonrecord_lines": 0
+    },
+    "2020-04-01/coinbase/ETH-BTC": {
+      "status": 200,
+      "url": "https://datasets.tardis.dev/v1/coinbase/quotes/2020/04/01/ETH-BTC.csv.gz",
+      "native_symbol": "ETH-BTC",
+      "sha256": "83c203958b5d9f785c077d4f62fa6c9926dde4735bacffdf5c069bac87706b40",
+      "bytes": 1915489,
+      "rows": 148861,
+      "quote_neither_or_single_sided": 0,
+      "crossed_or_zero_bbo": 0,
+      "exchange_clock_ahead_rows": 0,
+      "blank_nonrecord_lines": 0
+    },
+    "2020-04-01/bitstamp/ETHBTC": {
+      "status": 200,
+      "url": "https://datasets.tardis.dev/v1/bitstamp/quotes/2020/04/01/ETHBTC.csv.gz",
+      "native_symbol": "ETHBTC",
+      "sha256": "5fb83030e8e45ee09c5ddaad876a8535205c9ce0f3adb0e309921756a7ab21d7",
+      "bytes": 2013260,
+      "rows": 125047,
+      "quote_neither_or_single_sided": 0,
+      "crossed_or_zero_bbo": 0,
+      "exchange_clock_ahead_rows": 0,
+      "blank_nonrecord_lines": 0
+    },
+    "2020-04-01/gemini/ETHBTC": {
+      "status": 200,
+      "url": "https://datasets.tardis.dev/v1/gemini/quotes/2020/04/01/ETHBTC.csv.gz",
+      "native_symbol": "ETHBTC",
+      "sha256": "512e0b95711e81f917b43579533972850808357cee7bd2c6d9c31100b235dc38",
+      "bytes": 383735,
+      "rows": 39115,
+      "quote_neither_or_single_sided": 0,
+      "crossed_or_zero_bbo": 0,
+      "exchange_clock_ahead_rows": 0,
+      "blank_nonrecord_lines": 0
+    },
+    "2021-09-01/coinbase/ETH-BTC": {
+      "status": 200,
+      "url": "https://datasets.tardis.dev/v1/coinbase/quotes/2021/09/01/ETH-BTC.csv.gz",
+      "native_symbol": "ETH-BTC",
+      "sha256": "623547654c6c7cfdae684c256849206f4b1f30e08d2347e21da01d633783c72b",
+      "bytes": 8817695,
+      "rows": 614905,
+      "quote_neither_or_single_sided": 0,
+      "crossed_or_zero_bbo": 0,
+      "exchange_clock_ahead_rows": 0,
+      "blank_nonrecord_lines": 0
+    },
+    "2021-09-01/poloniex/BTC_ETH": {
+      "status": 200,
+      "url": "https://datasets.tardis.dev/v1/poloniex/quotes/2021/09/01/BTC_ETH.csv.gz",
+      "native_symbol": "BTC_ETH",
+      "sha256": "8d511093625209c31280c36fed759c57fedc60c817b14d81fd78f1b46c951626",
+      "bytes": 1877143,
+      "rows": 150574,
+      "quote_neither_or_single_sided": 0,
+      "crossed_or_zero_bbo": 0,
+      "exchange_clock_ahead_rows": 0,
+      "blank_nonrecord_lines": 0
+    },
+    "2021-09-01/gate-io/ETH_BTC": {
+      "status": 200,
+      "url": "https://datasets.tardis.dev/v1/gate-io/quotes/2021/09/01/ETH_BTC.csv.gz",
+      "native_symbol": "ETH_BTC",
+      "sha256": "280c3d404a7f3856abb610dbf8406de1566f6278144ff8c1a56d5bbf8a0a6c87",
+      "bytes": 917705,
+      "rows": 79468,
+      "quote_neither_or_single_sided": 0,
+      "crossed_or_zero_bbo": 0,
+      "exchange_clock_ahead_rows": 0,
+      "blank_nonrecord_lines": 0
+    },
+    "2021-09-01/bitstamp/ETHBTC": {
+      "status": 200,
+      "url": "https://datasets.tardis.dev/v1/bitstamp/quotes/2021/09/01/ETHBTC.csv.gz",
+      "native_symbol": "ETHBTC",
+      "sha256": "cfbbdbb3a6364cd3544fa772e6a114916b50a054a6195b14da384b4f09c47933",
+      "bytes": 1860087,
+      "rows": 110143,
+      "quote_neither_or_single_sided": 0,
+      "crossed_or_zero_bbo": 0,
+      "exchange_clock_ahead_rows": 0,
+      "blank_nonrecord_lines": 0
+    },
+    "2021-09-01/gemini/ETHBTC": {
+      "status": 200,
+      "url": "https://datasets.tardis.dev/v1/gemini/quotes/2021/09/01/ETHBTC.csv.gz",
+      "native_symbol": "ETHBTC",
+      "sha256": "7b25d2174177ffe910d1c5dc142d41b605c8e5c4fda82fade4e83f743d3f895b",
+      "bytes": 665436,
+      "rows": 56652,
+      "quote_neither_or_single_sided": 0,
+      "crossed_or_zero_bbo": 0,
+      "exchange_clock_ahead_rows": 0,
+      "blank_nonrecord_lines": 0
+    },
+    "2021-09-01/ftx/ETH-BTC": {
+      "status": 200,
+      "url": "https://datasets.tardis.dev/v1/ftx/quotes/2021/09/01/ETH-BTC.csv.gz",
+      "native_symbol": "ETH/BTC",
+      "sha256": "9b795c9893c3f3f18fd4a973e70c956f0529045eb01568bc007037ced6c37712",
+      "bytes": 2722525,
+      "rows": 191446,
+      "quote_neither_or_single_sided": 0,
+      "crossed_or_zero_bbo": 0,
+      "exchange_clock_ahead_rows": 0,
+      "blank_nonrecord_lines": 0
+    },
+    "2022-06-01/coinbase/ETH-BTC": {
+      "status": 200,
+      "url": "https://datasets.tardis.dev/v1/coinbase/quotes/2022/06/01/ETH-BTC.csv.gz",
+      "native_symbol": "ETH-BTC",
+      "sha256": "82f080caf72e92c57b1a288199b887a2d7adac6b8beb21b9800680e4db8f9624",
+      "bytes": 3753009,
+      "rows": 265006,
+      "quote_neither_or_single_sided": 0,
+      "crossed_or_zero_bbo": 0,
+      "exchange_clock_ahead_rows": 0,
+      "blank_nonrecord_lines": 0
+    },
+    "2022-06-01/poloniex/BTC_ETH": {
+      "status": 200,
+      "url": "https://datasets.tardis.dev/v1/poloniex/quotes/2022/06/01/BTC_ETH.csv.gz",
+      "native_symbol": "BTC_ETH",
+      "sha256": "bb0941cb6073064f8abdd09b747de3890abf11625dcced88bd02f8261125306f",
+      "bytes": 1812600,
+      "rows": 143450,
+      "quote_neither_or_single_sided": 0,
+      "crossed_or_zero_bbo": 0,
+      "exchange_clock_ahead_rows": 0,
+      "blank_nonrecord_lines": 0
+    },
+    "2022-06-01/gate-io/ETH_BTC": {
+      "status": 200,
+      "url": "https://datasets.tardis.dev/v1/gate-io/quotes/2022/06/01/ETH_BTC.csv.gz",
+      "native_symbol": "ETH_BTC",
+      "sha256": "7e0ecb3d9a97f6e983b587884b530b706b4e423703a14e844ed21fd911808813",
+      "bytes": 916371,
+      "rows": 74448,
+      "quote_neither_or_single_sided": 0,
+      "crossed_or_zero_bbo": 0,
+      "exchange_clock_ahead_rows": 0,
+      "blank_nonrecord_lines": 0
+    },
+    "2022-06-01/bitstamp/ETHBTC": {
+      "status": 200,
+      "url": "https://datasets.tardis.dev/v1/bitstamp/quotes/2022/06/01/ETHBTC.csv.gz",
+      "native_symbol": "ETHBTC",
+      "sha256": "616db97d9c93a06f0ffc3699102bbbe449b9ab09c871366900ff67e52f901e25",
+      "bytes": 625695,
+      "rows": 34032,
+      "quote_neither_or_single_sided": 0,
+      "crossed_or_zero_bbo": 0,
+      "exchange_clock_ahead_rows": 0,
+      "blank_nonrecord_lines": 0
+    },
+    "2022-06-01/gemini/ETHBTC": {
+      "status": 200,
+      "url": "https://datasets.tardis.dev/v1/gemini/quotes/2022/06/01/ETHBTC.csv.gz",
+      "native_symbol": "ETHBTC",
+      "sha256": "da8941331544b40630e400e20bdca40c82fd62eb102d7085cb2f1e467a56e7b6",
+      "bytes": 379388,
+      "rows": 33992,
+      "quote_neither_or_single_sided": 0,
+      "crossed_or_zero_bbo": 0,
+      "exchange_clock_ahead_rows": 0,
+      "blank_nonrecord_lines": 0
+    },
+    "2022-06-01/ftx/ETH-BTC": {
+      "status": 200,
+      "url": "https://datasets.tardis.dev/v1/ftx/quotes/2022/06/01/ETH-BTC.csv.gz",
+      "native_symbol": "ETH/BTC",
+      "sha256": "f1caab4e7e66e64d68eb64c78b039e9d3eb636a9472258f15cd338f9da7e42f4",
+      "bytes": 995228,
+      "rows": 69274,
+      "quote_neither_or_single_sided": 0,
+      "crossed_or_zero_bbo": 0,
+      "exchange_clock_ahead_rows": 0,
+      "blank_nonrecord_lines": 0
+    }
+  },
+  "reproduction_sha256": {
+    "screen39.py": "921744519a603defb997baabb50a3d3ba8bf8b2783da934c954f03cd405b90ce",
+    "supplemental39.py": "b40d5bad4e611c261f14df2cb972cab8085506a802246c2848a95d3e0984176d",
+    "quote-screen.json": "55044eb624047a740d34ee76a66b9cbee7259eb4a9c95e12006f1dffb14a6724",
+    "supplemental-screen.json": "76cd428f4a9a4ac1ba8cd34038506dd3239d4a343022e67debd042a471bb73d6",
+    "stage_probe39.py": "68dff00a56f36ecc4963278085782f448c30914db262fe9e52bf10fa787e72ba",
+    "probe39.cjs": "4368eac85d273408884e754b5967ba546110fdeea0e3f4499f5eb80f7e1d918f",
+    "native39_job.json.gz": "cd5184f3e05e829ab0caf6b2183bd43f7ee7b67b9a13ba806d0e85efc6479ef1",
+    "native39-first.json": "b53cc556db964697b04856f495ad8318f96fdab5e746977cf532b8a4d14a797e",
+    "native39-repeat.json": "b53cc556db964697b04856f495ad8318f96fdab5e746977cf532b8a4d14a797e",
+    "verify39.py": "b34aa17d2d98ac9ba68359b4d42c6bf2610fd19d393f665a50e5c2d985844e99",
+    "verified39-native.json": "58cdcf022f9a59915705b6c42265810d865fab013c4f9a57dac0c4a3597d31e1",
+    "report39.py": "26059063389a9191604302985a1957c505cb01e0c3819090b7f65dab9c9e110f"
+  }
+}

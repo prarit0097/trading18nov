@@ -1,0 +1,397 @@
+{
+  "strategy_id": 370,
+  "name": "Final-Formula-by-TraderShaman",
+  "scope": {
+    "venue": "Binance USD-M BTCUSDT perpetual",
+    "start_utc": "2022-12-01T00:15:00+00:00",
+    "end_exclusive_utc": "2022-12-01T04:15:00+00:00",
+    "arguments": {
+      "targetProfit": 5,
+      "amount": 0.05,
+      "totalEq": -1,
+      "isReset": false,
+      "pricePrecision": 2,
+      "amountPrecision": 2,
+      "isSimulate": false,
+      "SpecifyPosField": "",
+      "showLine": false
+    },
+    "starting_wallet_usdt": "100000",
+    "fee_rates": {
+      "maker": "0.0002",
+      "taker": "0.0005"
+    },
+    "notes": "Published defaults, modeled hedge-mode cold start and call delays. No author private daily parameters or multi-coin portfolio assertions. Historical depth, quotes, signed strict-through prints, and exchange mark. Host applies source 2-decimal truncation, then rejects orders off the historical 0.1 USDT market price lattice. No same-price maker queue presumed. Cutoff leaves positions open and marked; no synthetic liquidation."
+  },
+  "provenance": {
+    "source": {
+      "url": "https://www.fmz.com/strategy/371272",
+      "snapshot_sha256": "468b7351bf27860d74d88b7f6081ad3fe0a057d8b4d713f53b8826a810f8a477",
+      "pinned_document_sha256": "c5ccce5ab82a342ab1a4c75251d3139bdc939a7ca5c72d8b432ee043ff6a879d",
+      "body_sha256": "f25ab764aa19c68677c5ecfe1bc02c9c2ef3be36df645acdd587ae3b0d161be9"
+    },
+    "funding": {
+      "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2022-12.zip",
+      "sha256": "4218c78331bcc4dbeb5768fa112242a880971c1f2cfd1d3f32aaa26ca34069af",
+      "records_in_scope": 0,
+      "prior_funding_us": 1669852800001000,
+      "next_funding_us": 1669881600006000
+    },
+    "trades": {
+      "url": "https://datasets.tardis.dev/v1/binance-futures/trades/2022/12/01/BTCUSDT.csv.gz",
+      "sha256": "d855a57d4d76037deb764501d8f3325cb800690ec65dcb07a851ecb528aaa316",
+      "bytes": 23400942,
+      "scoped_rows": 311053,
+      "invalid_top_book_removed": 0,
+      "first_avail_us": 1669853580031826,
+      "last_avail_us": 1669868099804718
+    },
+    "book_snapshot_5": {
+      "url": "https://datasets.tardis.dev/v1/binance-futures/book_snapshot_5/2022/12/01/BTCUSDT.csv.gz",
+      "sha256": "7ed4ab0ffefc23dc27f6ebb894abbb624a1f7e667aac3dbb87c603c09e6fd233",
+      "bytes": 36940614,
+      "scoped_rows": 335224,
+      "invalid_top_book_removed": 0,
+      "first_avail_us": 1669853580025830,
+      "last_avail_us": 1669868099993376
+    },
+    "quotes": {
+      "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2022/12/01/BTCUSDT.csv.gz",
+      "sha256": "6769192b375d422593a668ce3fcb6910d241e296c5532f6e1f96ad2198bdc23e",
+      "bytes": 24124390,
+      "scoped_rows": 290393,
+      "invalid_top_book_removed": 0,
+      "first_avail_us": 1669853580025830,
+      "last_avail_us": 1669868099993376
+    },
+    "derivative_ticker": {
+      "url": "https://datasets.tardis.dev/v1/binance-futures/derivative_ticker/2022/12/01/BTCUSDT.csv.gz",
+      "sha256": "4954bef1344cbb66a9b3ba38ed46ea124b0d784a6c3ba1d95945d5deafa3de17",
+      "bytes": 2604959,
+      "scoped_rows": 28556,
+      "invalid_top_book_removed": 0,
+      "first_avail_us": 1669853580067263,
+      "last_avail_us": 1669868099579982,
+      "ticker_funding_timestamps_us": [
+        1669881600000000
+      ]
+    }
+  },
+  "primary_api_delay_ms": 200,
+  "verification": {
+    "journal_sha256": "183e7d5aa811a9b260f030d09cec7daaed993c262b200926dd71e067487c6488",
+    "byte_identical_two_runs": true,
+    "staged_input_sha256": "76c96f5bde89b7ebf4d2d4f5ac336b5c42005e52c59107682bb9c16674259fb3",
+    "stager_sha256": "eec65406f4ccdb3f99ad461c77147b9149ea5eafff2282fc3f2039712224f556",
+    "worker_sha256": "5a7cf0905527c0788dcd0c65db5cb7125c59b6b1c8b7439c4aff037012ee8b08",
+    "independent_audit_sha256": "5a43525c4fe277cbb9ff0c1b276398661d1e418ae35f6511a94c3a67350e5a8f"
+  },
+  "results": [
+    {
+      "api_delay_ms": 200,
+      "termination": "historical_data_cutoff",
+      "closed_round_trips": 6,
+      "gross_wins": 6,
+      "net_wins": 1,
+      "closed_gross_usdt": "12.0800000000000000000",
+      "closed_fees_usdt": "6.34775400",
+      "closed_net_usdt": "5.7322460000000000000",
+      "account_realized_gross_usdt": "12.0800000000000000000",
+      "account_total_paid_fees_usdt": "7.20496500",
+      "account_realized_net_usdt": "4.8750350000000000000",
+      "marked_gross_usdt": "9.4323255950000000000000",
+      "marked_net_usdt": "2.2273605950000000000000",
+      "marked_gross_drawdown_usdt": "12.5118469500000000000000",
+      "marked_net_drawdown_usdt": "18.5134909500000000000000",
+      "terminal_positions": [
+        {
+          "id": 7,
+          "side": -1,
+          "price": "1714421.999999999999999999999",
+          "qty": 250,
+          "entered": 250,
+          "exited": 0,
+          "gross": "0",
+          "fees": "0.85721100",
+          "opened_at": 1669857471128434
+        }
+      ],
+      "terminal_orders": [],
+      "peak_1x_reserved_collateral_usdt": "5160.0152500000000000000",
+      "verified_events": {
+        "ticker": 5665,
+        "position": 5665,
+        "direction": 11330,
+        "order": 5683,
+        "poll": 11497,
+        "sleep": 11495,
+        "fill": 72,
+        "maker": 71,
+        "cancel": 5662,
+        "reject": 5647,
+        "taker": 1
+      },
+      "rejects": {
+        "off_exchange_tick_after_fmz_truncation": 5647
+      },
+      "closed_ledger": [
+        {
+          "id": 1,
+          "side": 1,
+          "price": "1717270",
+          "qty": 0,
+          "entered": 50,
+          "exited": 50,
+          "gross": "0.250",
+          "fees": "0.34350400",
+          "opened_at": 1669853712396922,
+          "closed_at": 1669853731140435,
+          "net": "-0.09350400"
+        },
+        {
+          "id": 2,
+          "side": -1,
+          "price": "1718860.0000000000000000000",
+          "qty": 0,
+          "entered": 300,
+          "exited": 300,
+          "gross": "10.0800000000000000000",
+          "fees": "3.60456600",
+          "opened_at": 1669853758160534,
+          "closed_at": 1669856735400000,
+          "net": "6.4754340000000000000"
+        },
+        {
+          "id": 3,
+          "side": -1,
+          "price": "1715740",
+          "qty": 0,
+          "entered": 50,
+          "exited": 50,
+          "gross": "0.250",
+          "fees": "0.34309800",
+          "opened_at": 1669856780035840,
+          "closed_at": 1669856796336348,
+          "net": "-0.09309800"
+        },
+        {
+          "id": 4,
+          "side": 1,
+          "price": "1713980.0000000000000000000",
+          "qty": 0,
+          "entered": 100,
+          "exited": 100,
+          "gross": "0.5000000000000000000",
+          "fees": "0.68569200",
+          "opened_at": 1669856830382631,
+          "closed_at": 1669856878268150,
+          "net": "-0.1856920000000000000"
+        },
+        {
+          "id": 5,
+          "side": 1,
+          "price": "1713360.0000000000000000000",
+          "qty": 0,
+          "entered": 150,
+          "exited": 150,
+          "gross": "0.7500000000000000000",
+          "fees": "1.02816600",
+          "opened_at": 1669856923712264,
+          "closed_at": 1669857354738172,
+          "net": "-0.2781660000000000000"
+        },
+        {
+          "id": 6,
+          "side": 1,
+          "price": "1713390",
+          "qty": 0,
+          "entered": 50,
+          "exited": 50,
+          "gross": "0.250",
+          "fees": "0.34272800",
+          "opened_at": 1669857372998165,
+          "closed_at": 1669857447075337,
+          "net": "-0.09272800"
+        }
+      ]
+    },
+    {
+      "api_delay_ms": 100,
+      "termination": "historical_data_cutoff",
+      "closed_round_trips": 1,
+      "gross_wins": 1,
+      "net_wins": 0,
+      "closed_gross_usdt": "0.250",
+      "closed_fees_usdt": "0.34347600",
+      "closed_net_usdt": "-0.09347600",
+      "account_realized_gross_usdt": "0.250",
+      "account_total_paid_fees_usdt": "3.00501340",
+      "account_realized_net_usdt": "-2.75501340",
+      "marked_gross_usdt": "7.210520952000000000000",
+      "marked_net_usdt": "4.205507552000000000000",
+      "marked_gross_drawdown_usdt": "22.866234108000000000000",
+      "marked_net_drawdown_usdt": "23.2452191080000000000000",
+      "terminal_positions": [
+        {
+          "id": 2,
+          "side": -1,
+          "price": "1717221.200000000000000000000",
+          "qty": 400,
+          "entered": 400,
+          "exited": 0,
+          "gross": "0",
+          "fees": "2.66153740",
+          "opened_at": 1669853753080954
+        }
+      ],
+      "terminal_orders": [],
+      "peak_1x_reserved_collateral_usdt": "7727.5189025000000000000",
+      "verified_events": {
+        "ticker": 8425,
+        "position": 8425,
+        "direction": 16850,
+        "order": 8429,
+        "poll": 16864,
+        "sleep": 16860,
+        "fill": 25,
+        "maker": 19,
+        "cancel": 8420,
+        "reject": 8421,
+        "taker": 6
+      },
+      "rejects": {
+        "off_exchange_tick_after_fmz_truncation": 8421
+      },
+      "closed_ledger": [
+        {
+          "id": 1,
+          "side": 1,
+          "price": "1717130",
+          "qty": 0,
+          "entered": 50,
+          "exited": 50,
+          "gross": "0.250",
+          "fees": "0.34347600",
+          "opened_at": 1669853712759900,
+          "closed_at": 1669853724840689,
+          "net": "-0.09347600"
+        }
+      ]
+    },
+    {
+      "api_delay_ms": 500,
+      "termination": "historical_data_cutoff",
+      "closed_round_trips": 5,
+      "gross_wins": 5,
+      "net_wins": 0,
+      "closed_gross_usdt": "3.7550000000000000000000050",
+      "closed_fees_usdt": "6.18937750",
+      "closed_net_usdt": "-2.4343774999999999999999950",
+      "account_realized_gross_usdt": "3.7550000000000000000000050",
+      "account_total_paid_fees_usdt": "9.63557110",
+      "account_realized_net_usdt": "-5.8805710999999999999999950",
+      "marked_gross_usdt": "21.0366548412200000000000",
+      "marked_net_usdt": "11.4010837412200000000000",
+      "marked_gross_drawdown_usdt": "34.80308454300000000000000",
+      "marked_net_drawdown_usdt": "41.41595804300000000000000",
+      "terminal_positions": [
+        {
+          "id": 6,
+          "side": 1,
+          "price": "1713268.309859154929577464789",
+          "qty": 781,
+          "entered": 781,
+          "exited": 0,
+          "gross": "0",
+          "fees": "3.44619360",
+          "opened_at": 1669854677539561
+        }
+      ],
+      "terminal_orders": [],
+      "peak_1x_reserved_collateral_usdt": "14238.759352500000000000",
+      "verified_events": {
+        "ticker": 2994,
+        "position": 2994,
+        "direction": 5988,
+        "order": 3010,
+        "poll": 6160,
+        "sleep": 6145,
+        "fill": 78,
+        "maker": 71,
+        "cancel": 2979,
+        "reject": 2978,
+        "taker": 7
+      },
+      "rejects": {
+        "off_exchange_tick_after_fmz_truncation": 2978
+      },
+      "closed_ledger": [
+        {
+          "id": 1,
+          "side": 1,
+          "price": "1717290",
+          "qty": 0,
+          "entered": 50,
+          "exited": 50,
+          "gross": "0.250",
+          "fees": "0.34350800",
+          "opened_at": 1669853712396627,
+          "closed_at": 1669853731536964,
+          "net": "-0.09350800"
+        },
+        {
+          "id": 2,
+          "side": -1,
+          "price": "1719600.90909090909090909091",
+          "qty": 0,
+          "entered": 550,
+          "exited": 550,
+          "gross": "2.7550000000000000000000050",
+          "fees": "4.81456950",
+          "opened_at": 1669853758095877,
+          "closed_at": 1669854460651076,
+          "net": "-2.0595694999999999999999950"
+        },
+        {
+          "id": 3,
+          "side": 1,
+          "price": "1718410",
+          "qty": 0,
+          "entered": 50,
+          "exited": 50,
+          "gross": "0.25",
+          "fees": "0.34373200",
+          "opened_at": 1669854491476449,
+          "closed_at": 1669854519698261,
+          "net": "-0.09373200"
+        },
+        {
+          "id": 4,
+          "side": -1,
+          "price": "1719220",
+          "qty": 0,
+          "entered": 50,
+          "exited": 50,
+          "gross": "0.250",
+          "fees": "0.34379400",
+          "opened_at": 1669854541344456,
+          "closed_at": 1669854554847378,
+          "net": "-0.09379400"
+        },
+        {
+          "id": 5,
+          "side": -1,
+          "price": "1719120",
+          "qty": 0,
+          "entered": 50,
+          "exited": 50,
+          "gross": "0.25",
+          "fees": "0.34377400",
+          "opened_at": 1669854617542562,
+          "closed_at": 1669854660717595,
+          "net": "-0.09377400"
+        }
+      ]
+    }
+  ]
+}
