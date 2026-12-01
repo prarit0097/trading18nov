@@ -1,0 +1,385 @@
+{
+  "strategy_id": 4629,
+  "sources": {
+    "pinned_public_source": "https://raw.githubusercontent.com/fmzquant/strategies/7853bb2bf262c4567ac238d3552d97f0e50cb801/%E6%8C%87%E6%95%B0%E5%AF%B9%E5%86%B2%E4%BF%AE%E7%BD%97%E5%9C%BA-001.md",
+    "publisher": "https://www.fmz.com/strategy/322094",
+    "fmz_raw_io_contract": "https://www.fmz.com/syntax-guide/fun/io/exchange.ioapi-...",
+    "fmz_raw_account_requirements": "https://www.fmz.com/lang/en/syntax-guide/fun/market/exchange.getrawjson",
+    "fmz_truncate": "https://www.fmz.com/user-guide/strategy-framework-and-api-functions/global-functions",
+    "binance_quantity_ordered_parameter_shape": "https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/New-Order",
+    "2021_binance_min_notional_and_btc_example": "https://www.binance.com/en-BH/support/announcement/detail/76719bbaeeb847bbac4daa2906fcdcc0",
+    "historical_quote_receipts": {
+      "ADA": {
+        "bounded_slice_sha256": "ed11ab6a5dc663478d9dfb49e2663d1ff6d97945f12d757c666be75409df83e7",
+        "etag": "\"722491d40b8a310ffed8a596f478cc1c\"",
+        "full_file_content_length": "14888782",
+        "rows": 13629,
+        "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2021/11/01/ADAUSDT.csv.gz"
+      },
+      "ATOM": {
+        "bounded_slice_sha256": "64b33c317e88c1d9c78646ba1baabae5afd7121bee097717c707d64ea22efe2f",
+        "etag": "\"cc30098f314ecd013c0971746fef678b\"",
+        "full_file_content_length": "12744791",
+        "rows": 11456,
+        "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2021/11/01/ATOMUSDT.csv.gz"
+      },
+      "BAT": {
+        "bounded_slice_sha256": "f33aa3fb83a90f6365a60e8c74312c306f6e646e597fec302bcb2e3f45575e35",
+        "etag": "\"16f88532549fb39d872c6aaf6568060a\"",
+        "full_file_content_length": "8187966",
+        "rows": 8655,
+        "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2021/11/01/BATUSDT.csv.gz"
+      },
+      "BCH": {
+        "bounded_slice_sha256": "6fbd569ca7441e43c234c9cd7a981b88a84b59101b31edfbafa452dddf854126",
+        "etag": "\"5786ad697e402f629d724fb6d3da1982\"",
+        "full_file_content_length": "8000450",
+        "rows": 8278,
+        "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2021/11/01/BCHUSDT.csv.gz"
+      },
+      "BNB": {
+        "bounded_slice_sha256": "36bee4137d635c4c6295364cca0dbfd2bf21c1300d162f8ccaa3c2c85d2e7754",
+        "etag": "\"f8d1915ad4d2105f491887810d5f6f92\"",
+        "full_file_content_length": "14843433",
+        "rows": 12890,
+        "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2021/11/01/BNBUSDT.csv.gz"
+      },
+      "BTC": {
+        "bounded_slice_sha256": "5d20fde65e1868bae7387f13d7ea9a24b1164abf6121270997cc48163b79bbb1",
+        "etag": "\"3263428006c434a8dbf172d2e704a0be\"",
+        "full_file_content_length": "23501660",
+        "rows": 19431,
+        "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2021/11/01/BTCUSDT.csv.gz"
+      },
+      "DASH": {
+        "bounded_slice_sha256": "1901bcca7dc27b3796afc55e5d64f9c5f146914f1749931f4db14d71b965cdba",
+        "etag": "\"dcc72dca9fcd2fa0dc2a830e5d7f9e3b\"",
+        "full_file_content_length": "6316120",
+        "rows": 6360,
+        "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2021/11/01/DASHUSDT.csv.gz"
+      },
+      "EOS": {
+        "bounded_slice_sha256": "ff61cc18ad8a5a9f481cc4a329f6827be70e2f664d9b0027cf242cc568bda970",
+        "etag": "\"825df56ccd56d2ea2014efcaea990c6a\"",
+        "full_file_content_length": "9580955",
+        "rows": 11609,
+        "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2021/11/01/EOSUSDT.csv.gz"
+      },
+      "ETC": {
+        "bounded_slice_sha256": "2fc5151c2b63a58bc2a0dd10a6f19b101dd905248e64e3e6e6dacec01e41b405",
+        "etag": "\"72ec55a8f38490912439f41ea0c42074\"",
+        "full_file_content_length": "10086811",
+        "rows": 13124,
+        "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2021/11/01/ETCUSDT.csv.gz"
+      },
+      "ETH": {
+        "bounded_slice_sha256": "217a20a821e3f733054f51161041722522a5006bc367cdf39e98e36f37f5e857",
+        "etag": "\"1cba1a699fd068c9037429d0d162c149\"",
+        "full_file_content_length": "22092718",
+        "rows": 19140,
+        "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2021/11/01/ETHUSDT.csv.gz"
+      },
+      "IOST": {
+        "bounded_slice_sha256": "02389fec2ebeb29ad2b3fe266e68796034ece201e76ce588e75859fca71cf22f",
+        "etag": "\"bdb351fe087cb099fb2d3db84c4fd6f7\"",
+        "full_file_content_length": "8905604",
+        "rows": 9520,
+        "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2021/11/01/IOSTUSDT.csv.gz"
+      },
+      "IOTA": {
+        "bounded_slice_sha256": "48f9f30ee767d7fb5cc2a00aa31861ad990a6bf3357c98b39968027b0166390c",
+        "etag": "\"0cda836fbf0ff9d8be4267c02de5e21b\"",
+        "full_file_content_length": "6626087",
+        "rows": 8053,
+        "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2021/11/01/IOTAUSDT.csv.gz"
+      },
+      "LINK": {
+        "bounded_slice_sha256": "496671d7650880acf4738e1c97feefaa10f59454c867793c486cf5590c199222",
+        "etag": "\"309f27c6912082cbbc39f29613a6401b\"",
+        "full_file_content_length": "13854853",
+        "rows": 12569,
+        "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2021/11/01/LINKUSDT.csv.gz"
+      },
+      "LTC": {
+        "bounded_slice_sha256": "c51391723d879f7b9fb110f3d9e28830920310d01b3e5b617e3f393da0312179",
+        "etag": "\"6d056ff20b98898ae9ddfd419d55f997\"",
+        "full_file_content_length": "10919720",
+        "rows": 9553,
+        "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2021/11/01/LTCUSDT.csv.gz"
+      },
+      "NEO": {
+        "bounded_slice_sha256": "ad1f522a122350e989dae00c32cc387b8b513d13ec783a1e3673c40d93725a5f",
+        "etag": "\"efc2c31f17c2dd5f2fab403c106bdbbc\"",
+        "full_file_content_length": "9557986",
+        "rows": 12498,
+        "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2021/11/01/NEOUSDT.csv.gz"
+      },
+      "ONT": {
+        "bounded_slice_sha256": "7efb9b352c3cfcfc9d2a50f79c999cb4a66c79df6fe9a1b08b985cbcf34de591",
+        "etag": "\"d11831450b526dd76ce80ad10329d0fa\"",
+        "full_file_content_length": "6287730",
+        "rows": 7233,
+        "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2021/11/01/ONTUSDT.csv.gz"
+      },
+      "QTUM": {
+        "bounded_slice_sha256": "63f88c2c4ee460389de6d28ec594c4e2b46f491c8b3a0b0e1138cb027f6ebcf3",
+        "etag": "\"1e3fd62ac7ede656dc2eed46bb7bc924\"",
+        "full_file_content_length": "14939780",
+        "rows": 19895,
+        "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2021/11/01/QTUMUSDT.csv.gz"
+      },
+      "TRX": {
+        "bounded_slice_sha256": "4a48acf555fc6d6e169f90ab1051e0247007e2b103249b8047f82a140053a85d",
+        "etag": "\"4741a10db609055c20e19150ead10f81\"",
+        "full_file_content_length": "7906326",
+        "rows": 8679,
+        "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2021/11/01/TRXUSDT.csv.gz"
+      },
+      "VET": {
+        "bounded_slice_sha256": "6b1536fab1390cf419f6fbaab4f340cd934f0aaa2c1bc2efc57f464d9a72359f",
+        "etag": "\"da8190500ef79d0892e472e87ab569d9\"",
+        "full_file_content_length": "9047699",
+        "rows": 8602,
+        "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2021/11/01/VETUSDT.csv.gz"
+      },
+      "XLM": {
+        "bounded_slice_sha256": "da1446743b27ee8a8a42bdee7e79e26cafb752c1fa5abd66087b0110280904a4",
+        "etag": "\"b484ef4cd32392d9c64fc6f71f09eda5\"",
+        "full_file_content_length": "9026921",
+        "rows": 9606,
+        "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2021/11/01/XLMUSDT.csv.gz"
+      },
+      "XMR": {
+        "bounded_slice_sha256": "a4c997348d464c206173f0d6f966b6f8a7810cb940ace2922f85ff034f85c4f4",
+        "etag": "\"ed4470006562b80bea3c99880b39e526\"",
+        "full_file_content_length": "5387737",
+        "rows": 5748,
+        "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2021/11/01/XMRUSDT.csv.gz"
+      },
+      "XRP": {
+        "bounded_slice_sha256": "9b0db3930a892edbbd3d8fc17954ec35259eca7a536989599049633772cbff05",
+        "etag": "\"ec97ab05c2e3a8cdf4ed9417c4352e57\"",
+        "full_file_content_length": "15300737",
+        "rows": 14714,
+        "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2021/11/01/XRPUSDT.csv.gz"
+      },
+      "XTZ": {
+        "bounded_slice_sha256": "7b58b45cad9bb588c9fd9b60659ad8cece064221520cd3119568a3dded5c29c7",
+        "etag": "\"dfe158aa213ca03a2578e6481af08745\"",
+        "full_file_content_length": "6844198",
+        "rows": 7306,
+        "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2021/11/01/XTZUSDT.csv.gz"
+      },
+      "ZEC": {
+        "bounded_slice_sha256": "4b1e42bb50e2f51faa5855dc15c1bd17a08bc0d552147da5b8575726ad169bdc",
+        "etag": "\"d99af01720779fb819f64b8d62d6eab5\"",
+        "full_file_content_length": "7037633",
+        "rows": 9646,
+        "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2021/11/01/ZECUSDT.csv.gz"
+      }
+    }
+  },
+  "identity": {
+    "pinned_document_sha256": "68054f6cd423202ba1912c49a4c5626c734f2d9327eaab8e6841e66244e62bd6",
+    "published_logic_sha256": "eb429c868590b130a968bfde09e3b32552a9f9405a64b48ea7d2c97031e53484",
+    "historical_quote_manifest_sha256": "7dd2ca206d65efa478bdd99d0a5f98181f96c1a27a9d43e86363aea2a3c44ad9",
+    "verification_script_sha256": "6d84b8041adfac7996f93567d8ee275d989ab433de721ee4468135c8e96427a9"
+  },
+  "market_clock": {
+    "start_utc": "2021-11-01T00:00:05+00:00",
+    "end_utc": "2021-11-01T00:16:00+00:00",
+    "observations": 192,
+    "book_receipt_clock": "Tardis local_timestamp",
+    "source_symbols": [
+      "BTC",
+      "ETH",
+      "BCH",
+      "XRP",
+      "EOS",
+      "LTC",
+      "TRX",
+      "ETC",
+      "LINK",
+      "XLM",
+      "ADA",
+      "XMR",
+      "DASH",
+      "ZEC",
+      "XTZ",
+      "BNB",
+      "ATOM",
+      "ONT",
+      "IOTA",
+      "BAT",
+      "VET",
+      "NEO",
+      "QTUM",
+      "IOST"
+    ],
+    "quote_rows": 268194
+  },
+  "source_parameters": {
+    "TradeSymbols": "BTC,ETH,BCH,XRP,EOS,LTC,TRX,ETC,LINK,XLM,ADA,XMR,DASH,ZEC,XTZ,BNB,ATOM,ONT,IOTA,BAT,VET,NEO,QTUM,IOST",
+    "TradeValue": 50,
+    "DeviateValue": 20,
+    "IceValue": 20,
+    "LogInterval": 600,
+    "Interval": 5,
+    "MockTrading": false,
+    "MockTradingValue": 100000,
+    "Reset": false
+  },
+  "exact_offline_capital_flow": {
+    "python_missing_json_when_host_does_not_preload": true,
+    "fixture_host_json_supply": "diagnostic only",
+    "first_wallet_fixture": 1200,
+    "first_stop_usdt": 960,
+    "persisted_scenario_seed": 1000,
+    "persisted_stop_usdt": 800,
+    "fixture_margin_usdt": 800
+  },
+  "protected_equity_experiment": {
+    "fixture_margin": 700,
+    "seed": 1000,
+    "threshold": 800,
+    "replayed_positions": [
+      {
+        "fixture_btc_position": "-0.002",
+        "btc_buy_branch": true,
+        "btc_sell_branch": false,
+        "stop_sleep_calls": 24,
+        "exit_requests": 0,
+        "orders_from_guard": 0
+      },
+      {
+        "fixture_btc_position": "-0.001",
+        "btc_buy_branch": true,
+        "btc_sell_branch": false,
+        "stop_sleep_calls": 24,
+        "exit_requests": 0,
+        "orders_from_guard": 0
+      },
+      {
+        "fixture_btc_position": "0",
+        "btc_buy_branch": true,
+        "btc_sell_branch": false,
+        "stop_sleep_calls": 24,
+        "exit_requests": 0,
+        "orders_from_guard": 0
+      },
+      {
+        "fixture_btc_position": "0.001",
+        "btc_buy_branch": true,
+        "btc_sell_branch": false,
+        "stop_sleep_calls": 24,
+        "exit_requests": 0,
+        "orders_from_guard": 0
+      },
+      {
+        "fixture_btc_position": "0.002",
+        "btc_buy_branch": false,
+        "btc_sell_branch": true,
+        "stop_sleep_calls": 24,
+        "exit_requests": 0,
+        "orders_from_guard": 0
+      }
+    ],
+    "conditions": "With valid positive bid and ask, the unrounded branches cover quantities on both sides of the same minimum. With FMZ two-decimal truncation, the stock proof holds for tested lot-aligned quantity whenever bid times step exceeds one cent and source minimum sits on that step. Five exact source runs verify both long and short positions as well as flat. Out-of-lattice quantities extremely near the minimum can be rounding-sensitive. Branch bodies contain pass. Every source run returned, preserving position and enabling Process to run."
+  },
+  "cold_account_below_guard_market_diagnostic": {
+    "eth_requests_seen_by_inert_order_adapter": 108,
+    "known_venue_acceptances": 0,
+    "settled_fills": 0,
+    "btc_pre_size_count": 67,
+    "btc_dispatched_count_on_fixture_lot": 0,
+    "eth_pre_size_count": 108,
+    "eth_dispatched_count_on_fixture_lot": 108,
+    "eth_request_side_counts": {
+      "SELL": 108
+    },
+    "side_counts_before_size": {
+      "ETH SELL": 108,
+      "BTC SELL": 67
+    },
+    "btc_quote_price_range": [
+      "61229.61",
+      "61447.26"
+    ],
+    "eth_quote_price_range": [
+      "4281.7",
+      "4310.13"
+    ],
+    "first_eth_limit_handoff": {
+      "symbol": "ETHUSDT",
+      "side": "SELL",
+      "type": "LIMIT",
+      "timeInForce": "IOC",
+      "quantity": "0.004",
+      "price": "4287.37",
+      "timestamp": "1635724965000.0"
+    },
+    "last_eth_limit_handoff": {
+      "symbol": "ETHUSDT",
+      "side": "SELL",
+      "type": "LIMIT",
+      "timeInForce": "IOC",
+      "quantity": "0.004",
+      "price": "4304.5",
+      "timestamp": "1635725505000.0"
+    },
+    "bounded_ETH_bid_L1_after_request_clock": {
+      "0ms": {
+        "price_and_quantity_condition_present": 107,
+        "displayed_bid_amount_below_ioc": 1
+      },
+      "25ms": {
+        "price_and_quantity_condition_present": 103,
+        "displayed_bid_amount_below_ioc": 1,
+        "bid_below_limit": 4
+      },
+      "100ms": {
+        "price_and_quantity_condition_present": 93,
+        "bid_below_limit": 15
+      },
+      "250ms": {
+        "price_and_quantity_condition_present": 80,
+        "bid_below_limit": 27,
+        "displayed_bid_amount_below_ioc": 1
+      }
+    },
+    "latency_caveat": "The 0/25/100/250 ms delays are deterministic observations on quote receipt clocks. They do not establish the historical I/O latency, order queue priority, or actual fills.",
+    "supplemental_buy_counter_fixture": {
+      "wire_side": "BUY",
+      "counter_buy": 0,
+      "counter_sell": 109
+    },
+    "quantity_filter_assumption": "BTC and ETH synthetic 0.001 min and step, consistent with minimum observed quote quantity. No dated exchangeInfo receipt.",
+    "seven_hundred_margin_equity_stop_passes_without_fills": 192,
+    "simulated_display_profit_observation_counter": {
+      "totalProfit": 4,
+      "profitNumber": 3,
+      "tradeNumber": 109,
+      "buyNumber": 0,
+      "sellNumber": 109
+    },
+    "simulated_closed_trade_win_rate": null
+  },
+  "notes": [
+    "The preserved frozen Python runs only inside explicit fixture host globals. Source references json.loads without importing json. The FMZ example for GetRawJSON explicitly imports json. Historic docker preloading behavior has no supplied receipt, so the NameError establishes a standalone portability dependency.",
+    "Public 24-market books only supply historical index and BBO. Fixtures supply coherent flat account, 700/1000 seed/margin and assumed BTC and ETH minima. Other symbols are present in the original index and no other currency executions are modeled.",
+    "Author stop seed comes from the persisted init_balance or signed account wallet. Funding=0 is a separate reporting default. MockTradingValue does not initialize the live branch, and the native simulator exits before data.",
+    "The live source passes a decimal-text timestamp to the FMZ I/O signer. No signed historical request/response or exact adapter timestamp coercion is available. A recorded attempt with None is independently counted by the source. The historical flat-account ETH handoffs are all SELL. A supplemental BUY test on the final quoted book also increments the source SELL counter.",
+    "BTC order cap is 20 USDT before truncated base sizing. At approximate 61.4k BBO that is less than .001 BTC; observing a .001 lot and the first-party example supports the documented conditional rejection. It does not establish historical order filters on that date.",
+    "The basket's ticker cross-section changes orders. The basket requires BTC as reference. An ETH-only subset fails the source reference. An arbitrary smaller basket changes the authored 24-market index.",
+    "The source's win percentages sample account equity or unrealized position observations. They do not count closed trades. The source had three positive unrealized samples in four polling observations while the fixture contained zero fills.",
+    "Unresolved for a scored result: an attributable original deployment and persisted seed, dated filters and portfolio positions, FMZ signed-routing behavior and fill receipts, or a separately disclosed deterministic matched full-basket replay with a proven closed ledger. Preserve P&L, win rate and drawdown as unmeasured."
+  ],
+  "coverage": [
+    [
+      4629,
+      "Pending - equity stop does not flatten positions",
+      "The exact source preserves exposure at 70% margin equity under the 80% protector and proceeds to order intents. On one verified 24-market November 2021 tape, 67 BTC intents stay below an explicit 0.001-BTC lot fixture and 108 ETH IOC requests reach an inert recorder while equity is below the stop. Public books provide no accepted fills, original portfolio seed or closed performance."
+    ]
+  ],
+  "results": []
+}

@@ -1,0 +1,302 @@
+{
+  "id": 2248,
+  "source_sha256": "214b356a2221021f5c4f85087c5c75c81384a8f7313a7d5fc49004d9426e1d0c",
+  "publisher_screenshot_sha256": "d6baf588c45b9cabf207da7918c347fbac669f8a6cd8453a6cee66753e05d7fd",
+  "sources": {
+    "canonical_public_source": "https://raw.githubusercontent.com/fmzquant/strategies/7853bb2bf262c4567ac238d3552d97f0e50cb801/%E5%8F%8C%E8%BD%A8%E7%B3%BB%E7%BB%9F%E5%8A%A8%E9%87%8F%E4%BA%A4%E6%98%93%E7%AD%96%E7%95%A5Dual-track-System-Momentum-Trading-Strategy.md",
+    "publisher": "https://www.fmz.com/strategy/432892",
+    "publisher_image": "https://www.fmz.com/upload/asset/14d89ebcb1837aa119c.png",
+    "possible_author_same_family_UGAZ": "https://www.tradingview.com/script/xSCahcKw-RS-Khizon-UGAZ-Strategy-V0/",
+    "same_family_public_DWTI_listing": "https://es.tradingview.com/scripts/stochastic/page-4/?script_type=strategies&sort=recent",
+    "tradingview_current_unqualified_symbol": "https://www.tradingview.com/symbols/USOIL/",
+    "fxcm_specific_futures_CFD": "https://www.fxcm.com/eu/help/commodities-usoil/",
+    "fmz_v2_default_clock": "https://www.fmz.com/doc/9293",
+    "tradingview_v2_default_clock": "https://www.tradingview.com/pine-script-docs/concepts/other-timeframes-and-data/",
+    "EIA_official_nearby_settlement_comparison": "https://www.eia.gov/dnav/pet/hist/RCLC1D.htm",
+    "independent_CL_proxy_public_download": "https://trading-commodity.com/download/cl/"
+  },
+  "source_rules": {
+    "source_strategy_declared_capital": 100000,
+    "publisher_interface_initial_assets": 50000,
+    "entry_fixed_qty": 1,
+    "position_stacking": false,
+    "named_reference": "USOIL",
+    "reference_exchange_prefix_present": false,
+    "order_duration_dependence": "Default buy=true and sell=true disable explicit close calls. A change of position then requires a valid opposite entry/reversal. Mixed trend gates hold existing exposure. The archived functions compare levels rather than testing a one-bar crossover.",
+    "version_2_historical_clock": "Unshifted security expressions admit lookahead in default Pine v2, as documented by FMZ and TradingView. Historical open-time availability is modeled as a diagnostic only."
+  },
+  "native_btc_publisher_match": {
+    "published_seed": 50000,
+    "published_execution_events": 1,
+    "published_closeout_trades": 0,
+    "entry_signal_chart_open_utc": "2023-11-13T16:00:00+00:00",
+    "earliest_next_open_fill_utc": "2023-11-13T16:03:00+00:00",
+    "fill_base_size": 1,
+    "fill_side": "sell/open short",
+    "published_margin_usdt": "3686.6899",
+    "entry_price_usdt": "36866.899",
+    "min_base_data_bars": 680,
+    "published_commission_usdt": "3.6866899",
+    "published_estimated_return_usdt": "1439.9465296159979",
+    "published_closed_pnl_usdt": "0",
+    "published_open_pnl_usdt": "1422.499",
+    "published_marked_dd_pct": "1.046",
+    "terminal_chart_ohlcv_trade_archive": [
+      "35492.90",
+      "35509.10",
+      "35437.70",
+      "35444.40",
+      "679.792"
+    ],
+    "display_rounding_volume_tolerance": "0.002",
+    "terminal_chart_utc": "2023-11-15T01:57:00+00:00",
+    "terminal_trade_close": "35444.40",
+    "terminal_official_mark_close": "35444.40000000",
+    "funding": [
+      {
+        "utc": "2023-11-14T00:00:00+00:00",
+        "ratio": "0.00017382",
+        "mark_first_complete_minute_open": "36484.23073840",
+        "short_credit": "6.3416889869486880"
+      },
+      {
+        "utc": "2023-11-14T08:00:00+00:00",
+        "ratio": "0.00016369",
+        "mark_first_complete_minute_open": "36705.50000000",
+        "short_credit": "6.0083232950000000"
+      },
+      {
+        "utc": "2023-11-14T16:00:00.001000+00:00",
+        "ratio": "0.00014477",
+        "mark_first_complete_minute_open": "36164.43041373",
+        "short_credit": "5.2355245909956921"
+      },
+      {
+        "utc": "2023-11-15T00:00:00+00:00",
+        "ratio": "0.00010000",
+        "mark_first_complete_minute_open": "35560.60000000",
+        "short_credit": "3.5560600000000000"
+      }
+    ],
+    "public_funding_estimate": "21.1415968729443801",
+    "chart_implied_native_funding": "21.1342195159979",
+    "funding_residual": "0.0073773569464801",
+    "estimated_return_with_public_funding_on_native_price_basis": "1439.9539069729443801",
+    "native_status_free_usdt_before_truncation": "46330.7576296159979",
+    "matched_native_position_raster": {
+      "two_hour_tick_pixels": [
+        29,
+        128,
+        226,
+        325,
+        423,
+        522,
+        621,
+        719,
+        818,
+        916,
+        1015,
+        1113,
+        1212,
+        1311,
+        1409,
+        1508,
+        1606,
+        1705
+      ],
+      "short_strip_first_pixel": 31,
+      "short_strip_last_pixel": 1700,
+      "sequential_short_pixels": 1670,
+      "pixel_scan_y": 1700
+    }
+  },
+  "independent_wti_only_gate_diagnostic": {
+    "source_page": "https://trading-commodity.com/download/cl/",
+    "hourly_input_sha256": "6ff789436dd8e167a984a14f57ffb38a4fff7d582d7c051d81c37ff20cf740ca",
+    "daily_input_sha256": "247ec597f66db2e751df4351c60f2c094d41a282a76ae8f5bf89bce78d53a801",
+    "eia_daily_input_sha256": "ebfd9e772d3b75fc4ebef69bac6be4f395de28840efdfb6ae46ced9d921b0b80",
+    "historical_eia_crosschecks": [
+      {
+        "trade_day": "2023-11-10",
+        "eia_settlement": "77.17",
+        "downloaded_CL_close": "77.17"
+      },
+      {
+        "trade_day": "2023-11-13",
+        "eia_settlement": "78.26",
+        "downloaded_CL_close": "78.26"
+      },
+      {
+        "trade_day": "2023-11-14",
+        "eia_settlement": "78.26",
+        "downloaded_CL_close": "78.26"
+      },
+      {
+        "trade_day": "2023-11-15",
+        "eia_settlement": "76.66",
+        "downloaded_CL_close": "76.66"
+      }
+    ],
+    "market": "Independent NYMEX continuous front-month CL downloaded in New York exchange time.",
+    "signal_runs": [
+      {
+        "hourly_four_hour_start_ny_mod_4": 0,
+        "availability": "completed only",
+        "first_signal_daily": false,
+        "first_signal_four_hour": true,
+        "completed_bar_rows_with_both_down": 421,
+        "orders": 1,
+        "unsettled": 1,
+        "closed": 0,
+        "next_three_minute_open_utc": "2023-11-14T05:00:00+00:00",
+        "daily_source_close_utc": "2023-11-13T22:00:00+00:00",
+        "h4_source_close_utc": "2023-11-14T05:00:00+00:00",
+        "entry_delay_vs_author_receipt_minutes": 777.0
+      },
+      {
+        "hourly_four_hour_start_ny_mod_4": 0,
+        "availability": "v2-style early publish",
+        "first_signal_daily": false,
+        "first_signal_four_hour": true,
+        "completed_bar_rows_with_both_down": 501,
+        "orders": 1,
+        "unsettled": 1,
+        "closed": 0,
+        "next_three_minute_open_utc": "2023-11-14T01:00:00+00:00",
+        "daily_source_close_utc": "2023-11-14T22:00:00+00:00",
+        "h4_source_close_utc": "2023-11-14T05:00:00+00:00",
+        "entry_delay_vs_author_receipt_minutes": 537.0
+      },
+      {
+        "hourly_four_hour_start_ny_mod_4": 1,
+        "availability": "completed only",
+        "first_signal_daily": false,
+        "first_signal_four_hour": true,
+        "completed_bar_rows_with_both_down": 321,
+        "orders": 1,
+        "unsettled": 1,
+        "closed": 0,
+        "next_three_minute_open_utc": "2023-11-14T10:00:00+00:00",
+        "daily_source_close_utc": "2023-11-13T22:00:00+00:00",
+        "h4_source_close_utc": "2023-11-14T10:00:00+00:00",
+        "entry_delay_vs_author_receipt_minutes": 1077.0
+      },
+      {
+        "hourly_four_hour_start_ny_mod_4": 1,
+        "availability": "v2-style early publish",
+        "first_signal_daily": false,
+        "first_signal_four_hour": true,
+        "completed_bar_rows_with_both_down": 401,
+        "orders": 1,
+        "unsettled": 1,
+        "closed": 0,
+        "next_three_minute_open_utc": "2023-11-14T06:00:00+00:00",
+        "daily_source_close_utc": "2023-11-14T22:00:00+00:00",
+        "h4_source_close_utc": "2023-11-14T10:00:00+00:00",
+        "entry_delay_vs_author_receipt_minutes": 837.0
+      },
+      {
+        "hourly_four_hour_start_ny_mod_4": 2,
+        "availability": "completed only",
+        "first_signal_daily": false,
+        "first_signal_four_hour": true,
+        "completed_bar_rows_with_both_down": 301,
+        "orders": 1,
+        "unsettled": 1,
+        "closed": 0,
+        "next_three_minute_open_utc": "2023-11-14T11:00:00+00:00",
+        "daily_source_close_utc": "2023-11-13T22:00:00+00:00",
+        "h4_source_close_utc": "2023-11-14T11:00:00+00:00",
+        "entry_delay_vs_author_receipt_minutes": 1137.0
+      },
+      {
+        "hourly_four_hour_start_ny_mod_4": 2,
+        "availability": "v2-style early publish",
+        "first_signal_daily": false,
+        "first_signal_four_hour": true,
+        "completed_bar_rows_with_both_down": 381,
+        "orders": 1,
+        "unsettled": 1,
+        "closed": 0,
+        "next_three_minute_open_utc": "2023-11-14T07:00:00+00:00",
+        "daily_source_close_utc": "2023-11-14T22:00:00+00:00",
+        "h4_source_close_utc": "2023-11-14T11:00:00+00:00",
+        "entry_delay_vs_author_receipt_minutes": 897.0
+      },
+      {
+        "hourly_four_hour_start_ny_mod_4": 3,
+        "availability": "completed only",
+        "first_signal_daily": false,
+        "first_signal_four_hour": true,
+        "completed_bar_rows_with_both_down": 361,
+        "orders": 1,
+        "unsettled": 1,
+        "closed": 0,
+        "next_three_minute_open_utc": "2023-11-14T08:00:00+00:00",
+        "daily_source_close_utc": "2023-11-13T22:00:00+00:00",
+        "h4_source_close_utc": "2023-11-14T08:00:00+00:00",
+        "entry_delay_vs_author_receipt_minutes": 957.0
+      },
+      {
+        "hourly_four_hour_start_ny_mod_4": 3,
+        "availability": "v2-style early publish",
+        "first_signal_daily": false,
+        "first_signal_four_hour": true,
+        "completed_bar_rows_with_both_down": 441,
+        "orders": 1,
+        "unsettled": 1,
+        "closed": 0,
+        "next_three_minute_open_utc": "2023-11-14T04:00:00+00:00",
+        "daily_source_close_utc": "2023-11-14T22:00:00+00:00",
+        "h4_source_close_utc": "2023-11-14T08:00:00+00:00",
+        "entry_delay_vs_author_receipt_minutes": 717.0
+      }
+    ],
+    "notes": "Other-market sensitivity only. Daily close runs with an assumed 17:00 New York visibility mark and business date carry; compare independent lock-step bar opens versus closes for 4h. Dollar snapshot match does not equate NYMEX CL to the unqualified native FMZ USOIL series. All eight clock variants retain an open short with an entry materially later than the publisher."
+  },
+  "verified_market_archives": {
+    "BTCUSDT-1m-2023-11.zip": {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1m/BTCUSDT-1m-2023-11.zip",
+      "sha256": "63aa156170b2316927ae4c4928cc78866934a02b4bbc14c730b5fe4790383a80"
+    },
+    "mark-BTCUSDT-1m-2023-11.zip": {
+      "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1m/BTCUSDT-1m-2023-11.zip",
+      "sha256": "15297e53a960de47f6880ad76f895b9c59573a546d1017c0c288b10434b2b01c"
+    },
+    "BTCUSDT-fundingRate-2023-11.zip": {
+      "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2023-11.zip",
+      "sha256": "8015d2997f8d5e757ff3707ee87800ca30a74da0129daa747b64117f07bcc186"
+    },
+    "ETHUSDT-1m-2023-11.zip": {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/1m/ETHUSDT-1m-2023-11.zip",
+      "sha256": "5eeb6b99e8dc6889fe9d317f373f4f587c4c8d35de9ee2854a6471d6fd7b3e1b"
+    },
+    "mark-ETHUSDT-1m-2023-11.zip": {
+      "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1m/ETHUSDT-1m-2023-11.zip",
+      "sha256": "385f6efbbbfc9103394f6d5a6dbe54338f6aaff33ec6ad351cbb24c955224d38"
+    },
+    "ETHUSDT-fundingRate-2023-11.zip": {
+      "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2023-11.zip",
+      "sha256": "153ec1450eb5d999ce253e2c7ca2e81b79a523ff52dd18b14faefab8212b999b"
+    }
+  },
+  "source_limitations": [
+    "The saved FMZ backtest names only Binance BTC execution, while both USOIL signals request an unqualified symbol. The publisher's price and account plots do not print its oil provider, exact session, candle snapshot, or warmup. Current TradingView labels USOIL as TVC derived data. The FXCM contract rolls and expires, so ticker similarity alone cannot resolve original FMZ routing.",
+    "The dated publisher receipt lacks a completed trade. Its entry, terminal mark on traded candles, one executed leg, fees, exposure strip and most return components are independently constrained. This sets a native BTC open-position witness.",
+    "The independent WTI benchmark suppresses the historical initial short under every tested clock. No tested scope admits a closed source-verified performance row for BTC or ETH. The original broker series, session mapping and a complete causal order lifecycle remain needed for a scored result."
+  ],
+  "artifacts_sha256": {
+    "fetch2248.py": "6691b82d749ef22f7fcfcbd7f870362baab2d23a127be8deacbf5e891c9a8621",
+    "proxy2248.py": "526ecbaaadb41d53cdf07b5ee2ae7dd55ac2c8742a3115473872d3a5aa312095",
+    "verify2248.py": "44813c4545dc458a45eeae5609b98e1b2425e5142c4a6c997972edde29fd43fe",
+    "reproduce2248.md": "92fd119c5f94fe7747e61467a6285ea3d8c4352c938a1eada68fda26b8a7bb48"
+  },
+  "coverage": [
+    [
+      2248,
+      "Pending · verified publisher BTC open short and source oil clock mismatch",
+      "Exact first BTC next-open fill, one-event open-position chart, terminal OHLC, fees and four signed exchange funding receipts were reconciled. A free, independent dated NYMEX hourly substitute enters too late under every tested 4h alignment and clock. Host USOIL provenance and settled lifecycle remain unverified."
+    ]
+  ],
+  "results": []
+}

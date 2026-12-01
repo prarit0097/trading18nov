@@ -1,0 +1,65 @@
+{
+  "classification": "Native BTC chart and four fill economics reconciled, same-contract ETH model tested.",
+  "coverage": [
+    [
+      3828,
+      "Tested · publisher SWAP mapping and native fill economics",
+      "The uppercase SWAP alias tracks the trading contract's hourly close. All 338 visible prediction/band pixels matched. Four reconstructed BTC fills give exact native gross and fees, and the funding tape leaves a 0.0583 USDT estimate residual. Independent source math and venue candles support the distinct same-contract ETH transfer."
+    ]
+  ],
+  "results": [
+    {
+      "id": 3828,
+      "market": "BTCUSDT",
+      "group": "FMZ matched BTC perpetual SWAP alias",
+      "period": "2024-12-16 16:00 UTC to 2025-01-15 16:00 UTC exclusive",
+      "exit": "FMZ simulated quote at first qualifying hourly bracket",
+      "interval": "1h",
+      "archive_interval": "1m/1h",
+      "currency": "USDT",
+      "trades": 2,
+      "unsettled": 0,
+      "gross_wins": 1,
+      "fee_wins": 1,
+      "net_wins": 1,
+      "gross": 1162.9719,
+      "fees": 123.37363611,
+      "after_fees": 1039.59826389,
+      "execution": 0.0,
+      "funding": 112.03491927649911,
+      "net": 1151.633183166499,
+      "gross_dd": 3864.2625,
+      "fee_dd": 3929.19618375,
+      "net_dd": 3950.85790125,
+      "net_dd_pct": 0.079018738399768
+    },
+    {
+      "id": 3828,
+      "market": "ETHUSDT",
+      "group": "FMZ self-perpetual SWAP alias · ETH transfer",
+      "period": "2024-12-16 16:00 UTC to 2025-01-15 16:00 UTC exclusive",
+      "exit": "FMZ simulated quote at first qualifying hourly bracket",
+      "interval": "1h",
+      "archive_interval": "1m/1h",
+      "currency": "USDT",
+      "trades": 1,
+      "unsettled": 0,
+      "gross_wins": 0,
+      "fee_wins": 0,
+      "net_wins": 0,
+      "gross": -3381.89742,
+      "fees": 58.983827886,
+      "after_fees": -3440.881247886,
+      "execution": 0.0,
+      "funding": -9.702792222665634,
+      "net": -3450.5840401086657,
+      "gross_dd": 3381.89742,
+      "fee_dd": 3440.881247886,
+      "net_dd": 3450.5840401086657,
+      "net_dd_pct": 0.06901306106339458
+    }
+  ],
+  "source_report": "fmz-native-round92-3828-swap-factor-evidence.json",
+  "source_report_sha256": "8b673969402754a90f05bb1e78982556aa9e4424127625fa4345de8c521b8084",
+  "verifier": "assemble_fmz3828_r92.py"
+}
