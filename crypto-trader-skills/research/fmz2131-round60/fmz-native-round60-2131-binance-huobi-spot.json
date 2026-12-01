@@ -1,0 +1,397 @@
+{
+  "strategy_id": 2131,
+  "name": "Two-platforms hedging JS",
+  "market": "Binance and Huobi BTCUSDT spot",
+  "scope": {
+    "start_utc": "2022-12-01T00:15:00+00:00",
+    "planned_end_exclusive_utc": "2022-12-01T01:15:00+00:00",
+    "arguments": {
+      "MinSpreadA": 0.51,
+      "MinSpreadB": 0.52,
+      "MaxAmount": 0.3,
+      "BalanceTime": 10,
+      "LoopInterval": 200
+    },
+    "initial_each_venue_cash_usdt": "25000",
+    "initial_each_venue_coin_btc": "0.9",
+    "fees_in_quote_per_leg": {
+      "binance": "0.001",
+      "huobi": "0.002"
+    },
+    "primary_latency_ms": 50,
+    "notes": "Both markets report BTC_USDT to the unchanged source, which takes its 0.1 BTC general branch. No operator commands. Price and amount use common valid cents and 0.00001 BTC order increments. Orders use observed causal depth or side-correct strictly through signed prints. A hedge counts when both complete equally sized legs from one source opportunity. Open inventory is marked relative to the unchanged initial venue balances. Source 10 value is compared with milliseconds. Source cancelAll raises actual TypeError if a venue returns resting orders."
+  },
+  "provenance": {
+    "source": {
+      "url": "https://www.fmz.com/strategy/57556",
+      "pinned_document_sha256": "1508a9dbebd3032402b730bb56e440430e61a696c17763b8ea09b063f7d8e6d5",
+      "publisher_sha256": "057785214e59e544dea6d7dd5ae552b6aacb279b0e0c240f40f6f98f4f66f669",
+      "body_sha256": "dc262160f25bd906dd07375c8407068999e4ba5681edfcf56119d4d916ce81e4"
+    },
+    "binance": {
+      "depth": {
+        "url": "https://datasets.tardis.dev/v1/binance/book_snapshot_25/2022/12/01/BTCUSDT.csv.gz",
+        "sha256": "445a1113733bcb0a66174641447cb1b14fd7f57db78f2eb1ba6789d127d014ee",
+        "scoped_rows": 37180,
+        "excluded_invalid": 0,
+        "first_avail_us": 1669853580001752,
+        "last_avail_us": 1669857299942554
+      },
+      "quotes": {
+        "url": "https://datasets.tardis.dev/v1/binance/quotes/2022/12/01/BTCUSDT.csv.gz",
+        "sha256": "32f50f0ae9edfbe1166f84a58d38a76a652555e073a2538a8d30c09865c62d12",
+        "scoped_rows": 34423,
+        "excluded_invalid": 0,
+        "first_avail_us": 1669853580001752,
+        "last_avail_us": 1669857299942554
+      },
+      "trades": {
+        "url": "https://datasets.tardis.dev/v1/binance/trades/2022/12/01/BTCUSDT.csv.gz",
+        "sha256": "f5f4f85ba547d0446ee598f13f1bea76043c2c7965401f4696ddce0e16e0c24b",
+        "scoped_rows": 328224,
+        "excluded_invalid": 0,
+        "first_avail_us": 1669853580000265,
+        "last_avail_us": 1669857299999922
+      }
+    },
+    "huobi": {
+      "depth": {
+        "url": "https://datasets.tardis.dev/v1/huobi/book_snapshot_25/2022/12/01/btcusdt.csv.gz",
+        "sha256": "3b238e26a7ff55c3e3cdbd2c75c605bbdd43b460a06a3b43f82aea3b97aa23ad",
+        "scoped_rows": 33182,
+        "excluded_invalid": 1,
+        "first_avail_us": 1669853580012561,
+        "last_avail_us": 1669857299905108
+      },
+      "quotes": {
+        "url": "https://datasets.tardis.dev/v1/huobi/quotes/2022/12/01/btcusdt.csv.gz",
+        "sha256": "016427c3d0360776f8d3d0921dd8914491845193ea922da7bcf7ebdeac60b825",
+        "scoped_rows": 11286,
+        "excluded_invalid": 1,
+        "first_avail_us": 1669853580115422,
+        "last_avail_us": 1669857299439532
+      },
+      "trades": {
+        "url": "https://datasets.tardis.dev/v1/huobi/trades/2022/12/01/btcusdt.csv.gz",
+        "sha256": "728b2300683b1f2dd58a43f272adb854777f56818625e806c4661ddb68be16d0",
+        "scoped_rows": 2435,
+        "excluded_invalid": 0,
+        "first_avail_us": 1669853581773004,
+        "last_avail_us": 1669857299295831
+      }
+    }
+  },
+  "verification": {
+    "independent_audit_sha256": "05c76e109a85fffde093244ca1cce324c6e36817e2e433fafe00fac8689e5f3c",
+    "stage_sha256": "4ad4dfaa223dca79667c998770a88b32774dbf923c2c097528c9f75fdc23ff2d",
+    "input_sha256": "123a95ba1c87dcbb43ce62fec96ea8df2728e4abdeb41f8f3f016c8b2728c11c",
+    "worker_sha256": "9b2eb52b7b8830fc2065ae60f29364d0a1cd25ed064ac8feb48156fa19ad46ef",
+    "journal_sha256": "e88225eb6bcd391c8392413009e4c3231dcaab7fa05821e17a37c3ed9841875c",
+    "two_byte_identical_runs": true
+  },
+  "results": [
+    {
+      "api_delay_ms": 50,
+      "termination": "historical_cutoff",
+      "stop_utc": "2022-12-01T01:14:59.999999+00:00",
+      "closed_hedges": 7,
+      "gross_wins": 7,
+      "net_wins": 0,
+      "closed_gross_usdt": "2.5324223",
+      "closed_fees_usdt": "59.7488330138",
+      "closed_net_usdt": "-57.2164107138",
+      "marked_incremental_gross_usdt": "0.3074045000",
+      "marked_incremental_net_usdt": "-59.4414285138",
+      "marked_incremental_gross_dd_usdt": "22.2914505000",
+      "marked_incremental_net_dd_usdt": "63.9372978138",
+      "terminal_inventory_btc": [
+        "0.06666",
+        "1.73334"
+      ],
+      "terminal_cash_usdt": [
+        "39305.9209693732",
+        "10636.8626199130"
+      ],
+      "terminal_unfilled_orders": 0,
+      "terminal_pending_orders": [],
+      "total_fees_paid_usdt": "59.7488330138",
+      "executed_source_events": {
+        "poll": 16,
+        "account": 16,
+        "depth": 23984,
+        "order": 14,
+        "fill": 26,
+        "taker": 22,
+        "maker": 4
+      },
+      "closed_ledger": [
+        {
+          "operation": 26,
+          "close_us": 1669853708100000,
+          "quantity_btc": "0.20084",
+          "gross_usdt": "0.2571763",
+          "fee_usdt": "10.3541777635",
+          "net_usdt": "-10.0970014635"
+        },
+        {
+          "operation": 79,
+          "close_us": 1669853724600000,
+          "quantity_btc": "0.13635",
+          "gross_usdt": "0.5328675",
+          "fee_usdt": "7.0292676510",
+          "net_usdt": "-6.4964001510"
+        },
+        {
+          "operation": 93,
+          "close_us": 1669853729400000,
+          "quantity_btc": "0.10704",
+          "gross_usdt": "0.2055728",
+          "fee_usdt": "5.5186945184",
+          "net_usdt": "-5.3131217184"
+        },
+        {
+          "operation": 98,
+          "close_us": 1669853731500000,
+          "quantity_btc": "0.19682",
+          "gross_usdt": "0.6775427",
+          "fee_usdt": "10.1481164417",
+          "net_usdt": "-9.4705737417"
+        },
+        {
+          "operation": 99,
+          "close_us": 1669853732400000,
+          "quantity_btc": "0.25365",
+          "gross_usdt": "0.7382335",
+          "fee_usdt": "13.0781586010",
+          "net_usdt": "-12.3399251010"
+        },
+        {
+          "operation": 5800,
+          "close_us": 1669855443300000,
+          "quantity_btc": "0.16299",
+          "gross_usdt": "0.0896445",
+          "fee_usdt": "8.3881907055",
+          "net_usdt": "-8.2985462055"
+        },
+        {
+          "operation": 6055,
+          "close_us": 1669855520409127,
+          "quantity_btc": "0.10163",
+          "gross_usdt": "0.0313850",
+          "fee_usdt": "5.2322273327",
+          "net_usdt": "-5.2008423327"
+        }
+      ]
+    },
+    {
+      "api_delay_ms": 100,
+      "termination": "authored_cancel_index_typeerror",
+      "stop_utc": "2022-12-01T00:54:31.700000+00:00",
+      "closed_hedges": 8,
+      "gross_wins": 8,
+      "net_wins": 0,
+      "closed_gross_usdt": "2.7510726",
+      "closed_fees_usdt": "67.5876004245",
+      "closed_net_usdt": "-64.8365278245",
+      "marked_incremental_gross_usdt": "2.3315733500",
+      "marked_incremental_net_usdt": "-72.9382556481",
+      "marked_incremental_gross_dd_usdt": "22.4235000000",
+      "marked_incremental_net_dd_usdt": "72.9382556481",
+      "terminal_inventory_btc": [
+        "0.05054",
+        "1.75233"
+      ],
+      "terminal_cash_usdt": [
+        "39577.1773785901",
+        "10301.2307262118"
+      ],
+      "terminal_unfilled_orders": 1,
+      "terminal_pending_orders": [
+        {
+          "id": 17,
+          "group": 5906,
+          "side": -1,
+          "limit": 1713220,
+          "left": 287000,
+          "submitted": 1669856070900000
+        }
+      ],
+      "total_fees_paid_usdt": "75.2698289981",
+      "executed_source_events": {
+        "poll": 19,
+        "account": 20,
+        "depth": 11830,
+        "order": 18,
+        "fill": 44,
+        "taker": 38,
+        "maker": 6
+      },
+      "closed_ledger": [
+        {
+          "operation": 18,
+          "close_us": 1669853707800000,
+          "quantity_btc": "0.22837",
+          "gross_usdt": "0.2923136",
+          "fee_usdt": "11.7734691932",
+          "net_usdt": "-11.4811555932"
+        },
+        {
+          "operation": 59,
+          "close_us": 1669853725200000,
+          "quantity_btc": "0.13635",
+          "gross_usdt": "0.5419917",
+          "fee_usdt": "7.0292767752",
+          "net_usdt": "-6.4872850752"
+        },
+        {
+          "operation": 67,
+          "close_us": 1669853729400000,
+          "quantity_btc": "0.10704",
+          "gross_usdt": "0.2055728",
+          "fee_usdt": "5.5186945184",
+          "net_usdt": "-5.3131217184"
+        },
+        {
+          "operation": 68,
+          "close_us": 1669853730800000,
+          "quantity_btc": "0.13692",
+          "gross_usdt": "0.3886017",
+          "fee_usdt": "7.0593526005",
+          "net_usdt": "-6.6707509005"
+        },
+        {
+          "operation": 79,
+          "close_us": 1669853736200000,
+          "quantity_btc": "0.29132",
+          "gross_usdt": "0.8020312",
+          "fee_usdt": "15.0203727052",
+          "net_usdt": "-14.2183415052"
+        },
+        {
+          "operation": 4345,
+          "close_us": 1669855443600000,
+          "quantity_btc": "0.16299",
+          "gross_usdt": "0.097794",
+          "fee_usdt": "8.388182556",
+          "net_usdt": "-8.290388556"
+        },
+        {
+          "operation": 4470,
+          "close_us": 1669855494600000,
+          "quantity_btc": "0.10689",
+          "gross_usdt": "0.0988276",
+          "fee_usdt": "5.5011960160",
+          "net_usdt": "-5.4023684160"
+        },
+        {
+          "operation": 5900,
+          "close_us": 1669856067600000,
+          "quantity_btc": "0.142",
+          "gross_usdt": "0.32394",
+          "fee_usdt": "7.29705606",
+          "net_usdt": "-6.97311606"
+        }
+      ]
+    },
+    {
+      "api_delay_ms": 200,
+      "termination": "historical_cutoff",
+      "stop_utc": "2022-12-01T01:14:59.999999+00:00",
+      "closed_hedges": 8,
+      "gross_wins": 8,
+      "net_wins": 0,
+      "closed_gross_usdt": "3.1261725",
+      "closed_fees_usdt": "60.0224511746",
+      "closed_net_usdt": "-56.8962786746",
+      "marked_incremental_gross_usdt": "0.8870037000",
+      "marked_incremental_net_usdt": "-59.1354474746",
+      "marked_incremental_gross_dd_usdt": "22.4235000000",
+      "marked_incremental_net_dd_usdt": "63.6599102746",
+      "terminal_inventory_btc": [
+        "0.06136",
+        "1.73864"
+      ],
+      "terminal_cash_usdt": [
+        "39397.6061088968",
+        "10545.4976124286"
+      ],
+      "terminal_unfilled_orders": 0,
+      "terminal_pending_orders": [],
+      "total_fees_paid_usdt": "60.0224511746",
+      "executed_source_events": {
+        "poll": 18,
+        "account": 18,
+        "depth": 11964,
+        "order": 16,
+        "fill": 39,
+        "taker": 39
+      },
+      "closed_ledger": [
+        {
+          "operation": 12,
+          "close_us": 1669853708400000,
+          "quantity_btc": "0.20196",
+          "gross_usdt": "0.2701356",
+          "fee_usdt": "10.4119301724",
+          "net_usdt": "-10.1417945724"
+        },
+        {
+          "operation": 36,
+          "close_us": 1669853724600000,
+          "quantity_btc": "0.10499",
+          "gross_usdt": "0.4882035",
+          "fee_usdt": "5.4126397614",
+          "net_usdt": "-4.9244362614"
+        },
+        {
+          "operation": 44,
+          "close_us": 1669853731200000,
+          "quantity_btc": "0.11151",
+          "gross_usdt": "0.3140150",
+          "fee_usdt": "5.7492555539",
+          "net_usdt": "-5.4352405539"
+        },
+        {
+          "operation": 64,
+          "close_us": 1669853745000000,
+          "quantity_btc": "0.1003",
+          "gross_usdt": "0.1619129",
+          "fee_usdt": "5.1708696389",
+          "net_usdt": "-5.0089567389"
+        },
+        {
+          "operation": 66,
+          "close_us": 1669853748000000,
+          "quantity_btc": "0.1793",
+          "gross_usdt": "0.5795010",
+          "fee_usdt": "9.2447352570",
+          "net_usdt": "-8.6652342570"
+        },
+        {
+          "operation": 67,
+          "close_us": 1669853750400000,
+          "quantity_btc": "0.20194",
+          "gross_usdt": "0.8883028",
+          "fee_usdt": "10.4122987858",
+          "net_usdt": "-9.5239959858"
+        },
+        {
+          "operation": 2887,
+          "close_us": 1669855444200000,
+          "quantity_btc": "0.16299",
+          "gross_usdt": "0.3514025",
+          "fee_usdt": "8.3879289475",
+          "net_usdt": "-8.0365264475"
+        },
+        {
+          "operation": 3017,
+          "close_us": 1669855524000000,
+          "quantity_btc": "0.10163",
+          "gross_usdt": "0.0726992",
+          "fee_usdt": "5.2327930577",
+          "net_usdt": "-5.1600938577"
+        }
+      ]
+    }
+  ]
+}

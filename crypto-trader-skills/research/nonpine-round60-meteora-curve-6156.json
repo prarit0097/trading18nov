@@ -1,0 +1,52 @@
+{
+  "schema": "Closed Curve-shaped execution with independently timed quote valuation",
+  "coverage": [
+    [
+      6156,
+      "Tested · actual closed Meteora Curve cbBTC/USDC position",
+      "Exact one-sided CurveImBalanced funding on bins 6648–6668, live on-chain active bins 6668 at entry and 6692 at exit, and exact 100% removal, fee claims and closure. Both complete Solana receipts independently match."
+    ]
+  ],
+  "results": [
+    {
+      "id": 6156,
+      "group": "Meteora DLMM | Closed Curve-shaped liquidity",
+      "period": "2026-11-04 09:58:52–15:08:36 UTC",
+      "market": "Solana Meteora cbBTC/USDC, 10 bps bins",
+      "currency": "USDC",
+      "interval": "Two signed Solana receipts with independently timed Binance marks",
+      "exit": "100% range removal, fee receipt and position close",
+      "trades": 1,
+      "unsettled": 0,
+      "gross": 78.5888146076,
+      "fees": 0.01154654194,
+      "execution": 0.01225692975,
+      "after_fees": 78.57726806566,
+      "net": 78.56501113591,
+      "gross_wins": 1,
+      "fee_wins": 1,
+      "net_wins": 1,
+      "gross_dd": 0.0,
+      "fee_dd": 0.0,
+      "net_dd": 0.0,
+      "net_dd_pct": 0.0
+    }
+  ],
+  "scope": "One actual user position on an issuer-verified BTC exposure quoted in USDC. USDC is settled in native quote units. Retained cbBTC fees and paid SOL costs are marked to Binance BTC/USDC and SOL/USDC evidence using strictly completed one-minute candles before the related transaction. BTC-price valuation uses issuer backing. Neither cbBTC fees nor SOL costs were separately converted to USDC in these receipts.",
+  "fees": "Owner paid 120430 network lamports across the two receipts and 126165 additional lamports in a same-transaction native transfer on closing. The latter is attributed as execution cost. The exact 41899840-lamport owner-funded account rent returned to that owner at closure. Gross includes the actual earned fees and pool composition effects embedded in token deltas.",
+  "raw_token_amounts": {
+    "funded_usdc": "49999.999990",
+    "withdrawn_principal_usdc": "50000.031020",
+    "claimed_fees_usdc": "38.755168",
+    "claimed_fees_cbbtc": "0.00049654",
+    "net_cbbtc_satoshis": 49654,
+    "net_usdc_micro_units_before_sol_costs": 38786198
+  },
+  "intrapositional_marked_drawdown_usdc": null,
+  "drawdown_scope": "Closed position only, using decimal net_dd_pct ratio. Public evidence covers the exact range, allocation enum and entry and exit active bins. Historical individual bin reserve and share states and continuous marked drawdown are unavailable.",
+  "evidence": {
+    "file": "meteora-6156-curve-evidence.json",
+    "sha256": "a8f103a9c5da015b83548495df7810414be237318fb63e997dcd64b808f257cb",
+    "verifier": "verify_meteora6156.py"
+  }
+}

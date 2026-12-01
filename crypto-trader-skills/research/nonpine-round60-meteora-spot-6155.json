@@ -1,0 +1,56 @@
+{
+  "schema": "Closed Spot-shape execution with independently timed reference valuation",
+  "coverage": [
+    [
+      6155,
+      "Tested · actual Meteora Spot HYPE/cbBTC position",
+      "Exact SpotImBalanced opening, zero-gradient add-only top-up that expanded the upper bound by one bin, two nonzero fee claims, full signed exit and account closure. Complete five-transaction history matches two Solana RPCs. Coinbase BTC and HYPE prices are independent causal valuation references for retained wrapped assets. BTC is the quote asset in this observed scope."
+    ]
+  ],
+  "results": [
+    {
+      "id": 6155,
+      "group": "Meteora DLMM | Closed Spot-shaped liquidity",
+      "period": "2026-06-10 through 2026-06-15 UTC",
+      "market": "Meteora HYPE/cbBTC (USD marks), 20 bp bins",
+      "currency": "USD",
+      "interval": "Five signed Solana receipts and independent previous completed 1-minute Coinbase marks",
+      "exit": "Remove 100% across the position range and close the account",
+      "trades": 1,
+      "unsettled": 0,
+      "gross": 852.00050906103,
+      "fees": 0.01858912227,
+      "execution": 0.00100836028,
+      "net": 851.98091157848,
+      "after_fees": 851.98191993876,
+      "gross_wins": 1,
+      "fee_wins": 1,
+      "net_wins": 1,
+      "gross_dd": 0.0,
+      "fee_dd": 0.0,
+      "net_dd": 0.0,
+      "net_dd_pct": 0.0
+    }
+  ],
+  "scope": "Individual public on-chain position. USD P&L values actual SPL token flows with the latest completed Coinbase one-minute candle before each transaction. It marks the BTC and HYPE wrappers at corresponding native exposures, and does not claim that any payout was sold for USD. The verified bin range began at −4690 through −4622. The add-only top-up moved the upper position bound to −4621 and used zero X and Y gradients. Entry and exit active bins were −4656 and −4622. Historical pre/post per-bin account balances and intraposition marked drawdown are unavailable.",
+  "fee_scope": "Gross includes paid LP claim revenue and amounts after any pool composition effects already embedded by protocol. Solana receipt fees totaled 287048 lamports. Additional same-transaction native transfers totaled 15038 lamports and are reported as execution cost. The wallet paid all of them. Account rent of 57406080 lamports returned to the same owner on closure, so is omitted from permanent costs.",
+  "funded_tokens": {
+    "HYPE": "65.261680536",
+    "cbBTC": "0.05839960"
+  },
+  "withdrawn_tokens": {
+    "HYPE": "1.357036564",
+    "cbBTC": "0.11870746"
+  },
+  "fee_tokens": {
+    "HYPE": "1.664449183",
+    "cbBTC": "0.00163897"
+  },
+  "closed_drawdown_definition": "Single fully settled position at total contributed USD marks. net_dd_pct stores decimal ratio.",
+  "marked_drawdown_usd": null,
+  "evidence": {
+    "file": "meteora-6155-spot-evidence.json",
+    "sha256": "1d7b1141076c1135df52485a42bce548c9e29a16cc6eb30e80e57588bf4a8773",
+    "verifier": "verify_meteora6155.py"
+  }
+}

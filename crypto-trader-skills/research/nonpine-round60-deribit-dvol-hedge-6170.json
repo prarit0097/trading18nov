@@ -1,0 +1,65 @@
+{
+  "schema": "Observed contemporaneous derivative market evidence, no qualified portfolio result",
+  "coverage": [
+    [
+      6170,
+      "Pending · synchronized options and DVOL quotes, complete trading policy unresolved",
+      "Synchronized paid-free dated BTC call, put and BTC DVOL displayed quotes now verified for October 1, 2026, alongside exchange archival trades, Greeks and official October deliveries. A separate Deribit-published article specifies approximately 30-DTE ATM straddle and opposite DVOL sized 1:1 by dollar Vega. The prospective direction trigger, volatility-beta treatment, delta/vega roll and rebalance policy, margin, and joint exit convention remain unspecified. The quote and sizing evidence establish feasibility of a snapshot, with no qualified portfolio result."
+    ]
+  ],
+  "results": [],
+  "catalogue_source": "https://insights.deribit.com/industry/demystifying-dvol-futures/",
+  "supplementary_authored_initial_sizing": "https://insights.deribit.com/industry/decoding-option-flows-q2-2023/",
+  "direct_archive_window_summary": {
+    "windows_with_btc_option_prints": 9,
+    "btc_inverse_option_prints": 106,
+    "btc_linear_option_prints": 5
+  },
+  "quote_snapshot_counts": {
+    "linear_usdc": 1522,
+    "inverse_btc": 1777
+  },
+  "quote_scope": "October 1, 2026 first-of-month sample. Fixed 84,000 strike with the latest preceding call and put books at each DVOL quote update. Both option books are noncrossed, meet minimum displayed depths of 0.1 underlying-equivalent BTC in this audit, and are at most 60 seconds old. The counts are eligible observations of a fixed symbol study and are neither completed joint trades nor independent return samples. Quote and option-chain clocks use vendor capture arrival timestamps.",
+  "futures_contract": {
+    "instrument": "BTCDVOL_USDC-28OCT26",
+    "expiry_utc": "2026-10-28T08:00:00Z",
+    "official_delivery": 37.297,
+    "funding": "Dated contract without periodic funding, using daily 08:00 UTC settlement and cash delivery. Archive funding query for this expired instrument denied because it is not open. Official product specification is the funding authority.",
+    "expiry_index_twap_window": "07:00–08:00 UTC",
+    "contract_size_btc_dvol": 0.1
+  },
+  "options_contracts": {
+    "symbols": [
+      "BTC_USDC-30OCT26-84000-C",
+      "BTC_USDC-30OCT26-84000-P",
+      "BTC-30OCT26-84000-C",
+      "BTC-30OCT26-84000-P"
+    ],
+    "expiry_utc": "2026-10-30T08:00:00Z",
+    "official_linear_delivery_index": 78119.02,
+    "official_inverse_delivery_index": 78119.01,
+    "expiry_index_twap_window": "07:30–08:00 UTC",
+    "linear_premium_and_settlement_currency": "USDC per Deribit product specifications",
+    "inverse_premium_and_settlement_currency": "BTC"
+  },
+  "modeled_initial_sizing_only": {
+    "observation_utc": "2026-10-01T02:45:34.879039+00:00",
+    "actual_exchange_quoted_option_mark_vega_per_btc_usdc_per_point": [
+      "94.52311",
+      "94.52388"
+    ],
+    "modeled_option_amount_btc": "0.01",
+    "modeled_short_straddle_usdc_per_point": "-1.8904699",
+    "modeled_long_btc_dvol_amount": "1.9",
+    "modeled_long_btc_dvol_contracts": 19,
+    "modeled_initial_mismatch_usdc_per_one_matched_vol_point": "0.0095301",
+    "displayed_future_ask_amount": "6.2",
+    "indicative_full_bid_ask_distance_usdc_at_same_cutoff_before_fees": "18.12",
+    "scope": "Sizing diagnostic only. One point in the option mark volatility and one point in the DVOL futures contract are treated as equal for this illustration. Actual cross-instrument beta, slippage, margin, and portfolio returns are unmeasured."
+  },
+  "evidence": {
+    "file": "deribit-6170-overlap-evidence.json",
+    "sha256": "192c2f99994dfefa6ad808e4bb06db7490c3d674e6550fd8b0e80cf6f0dadacb",
+    "verifier": "verify_deribit6170.py"
+  }
+}

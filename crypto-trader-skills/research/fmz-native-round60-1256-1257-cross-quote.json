@@ -1,0 +1,2208 @@
+{
+  "schema": "fmz_cross_quote_verified_causal_spot_replay_v1",
+  "coverage": [
+    [
+      1256,
+      "Tested - unchanged cross-quote FMZ JS and recorded books",
+      "On a compatible OKX/Huobi historical day, 22 full spot hedge pairs replayed with timestamped depth on both execution venues and native BTC/USDT valuation. This scenario used a dated SetRate binding and ETH/BTC precision. The fixed-rate reported value differs from contemporaneous executable-currency P&L."
+    ],
+    [
+      1257,
+      "Tested - unchanged cross-quote FMZ JS and recorded books",
+      "On a compatible OKX/Huobi historical day, 22 full spot hedge pairs replayed with timestamped depth on both execution venues and native BTC/USDT valuation. This scenario used a dated SetRate binding and ETH/BTC precision. The fixed-rate reported value differs from contemporaneous executable-currency P&L."
+    ]
+  ],
+  "results": [
+    {
+      "id": 1256,
+      "group": "Exact authored FMZ spot / cross-quote with recorded FX",
+      "period": "2021-06-01 UTC",
+      "market": "OKX ETH/BTC + Huobi ETH/USDT; Huobi BTC/USDT valuation",
+      "interval": "500 ms capture grid; source 1 s polling plus order wait",
+      "exit": "Both spot hedge order quantities fully match; ETH inventory conserved",
+      "quote_currency": "USDT",
+      "trades": 22,
+      "unsettled": 0,
+      "gross": -3.286417705,
+      "fees": 30.3601114203828,
+      "after_fees": -33.6465291253828,
+      "execution": 0,
+      "funding": 0,
+      "net": -33.6465291253828,
+      "gross_wins": 0,
+      "fee_wins": 0,
+      "net_wins": 0,
+      "gross_dd": 3.286417705,
+      "fee_dd": 33.6465291253828,
+      "net_dd": 33.6465291253828,
+      "net_dd_pct": 0.0009284684813107235
+    },
+    {
+      "id": 1257,
+      "group": "Exact authored FMZ spot / cross-quote with recorded FX",
+      "period": "2021-06-01 UTC",
+      "market": "OKX ETH/BTC + Huobi ETH/USDT; Huobi BTC/USDT valuation",
+      "interval": "500 ms capture grid; source 1 s polling plus order wait",
+      "exit": "Both spot hedge order quantities fully match; ETH inventory conserved",
+      "quote_currency": "USDT",
+      "trades": 22,
+      "unsettled": 0,
+      "gross": -3.286417705,
+      "fees": 30.3601114203828,
+      "after_fees": -33.6465291253828,
+      "execution": 0,
+      "funding": 0,
+      "net": -33.6465291253828,
+      "gross_wins": 0,
+      "fee_wins": 0,
+      "net_wins": 0,
+      "gross_dd": 3.286417705,
+      "fee_dd": 33.6465291253828,
+      "net_dd": 33.6465291253828,
+      "net_dd_pct": 0.0009284684813107235
+    }
+  ],
+  "publisher": {
+    "1256": {
+      "author_page": "https://www.fmz.com/strategy/302834",
+      "tutorial": "https://www.fmz.com/digest-topic/7666",
+      "pinned_document": "https://github.com/fmzquant/strategies/blob/7853bb2bf262c4567ac238d3552d97f0e50cb801/%E4%B8%8D%E5%90%8C%E8%AE%A1%E4%BB%B7%E5%B8%81%E7%9A%84%E7%8E%B0%E8%B4%A7%E5%AF%B9%E5%86%B2%E7%AD%96%E7%95%A5-Ver11.md",
+      "source_sha256": "f437bd962ff64185788fc4fc6ccd84c91d44c3589c5a37f17dd600b4c785a44c",
+      "pinned_source_sha256": "65a3d433a714599270f7923b42b0ae95a1937222560f714e8573da6a7428c883",
+      "author_html_sha256": "11c208bcdc7097bea9c0b4da8834259c84c07fc097d47d734b5bc92547a24e13",
+      "publisher_parameters": {
+        "keepBalanceCyc": 300,
+        "diffAsPercentage": true,
+        "hedgeDiffPriceA2B": 20,
+        "hedgeDiffPriceB2A": 20,
+        "hedgeDiffPercentageA2B": 4,
+        "hedgeDiffPercentageB2A": 4,
+        "minHedgeAmount": 0.005,
+        "maxHedgeAmount": 0.2,
+        "rateA": 1,
+        "rateB": 1,
+        "isReset": false,
+        "pricePrecisionA": 2,
+        "amountPrecisionA": 3,
+        "pricePrecisionB": 2,
+        "amountPrecisionB": 3,
+        "slidePrice": 1,
+        "marginType": 0
+      },
+      "scenario_parameters": {
+        "keepBalanceCyc": 300,
+        "diffAsPercentage": true,
+        "hedgeDiffPriceA2B": 20,
+        "hedgeDiffPriceB2A": 20,
+        "hedgeDiffPercentageA2B": 4,
+        "hedgeDiffPercentageB2A": 4,
+        "minHedgeAmount": 0.005,
+        "maxHedgeAmount": 0.2,
+        "rateA": 37260.395,
+        "rateB": 1,
+        "isReset": false,
+        "pricePrecisionA": 5,
+        "amountPrecisionA": 3,
+        "pricePrecisionB": 2,
+        "amountPrecisionB": 3,
+        "slidePrice": 1,
+        "marginType": 0
+      }
+    },
+    "1257": {
+      "author_page": "https://www.fmz.com/strategy/298752",
+      "tutorial": "https://www.fmz.com/digest-topic/7593",
+      "pinned_document": "https://github.com/fmzquant/strategies/blob/7853bb2bf262c4567ac238d3552d97f0e50cb801/%E4%B8%8D%E5%90%8C%E8%AE%A1%E4%BB%B7%E5%B8%81%E7%9A%84%E7%8E%B0%E8%B4%A7%E5%AF%B9%E5%86%B2%E7%AD%96%E7%95%A5%E6%95%99%E5%AD%A6.md",
+      "source_sha256": "b7544f4ec17e81ad8e4f269619f64df488a0d165283c7e890209fe7cdff56f58",
+      "pinned_source_sha256": "27ec6d366b2cae588605ca689a91e11e1614b2f6e27c0e25b391b858ceb34c74",
+      "author_html_sha256": "ff32e8209de484d394d42bcd38c67ad3709cea3fb8e89af93b684811fa5a6328",
+      "publisher_parameters": {
+        "keepBalanceCyc": 300,
+        "diffAsPercentage": true,
+        "hedgeDiffPrice": 20,
+        "hedgeDiffPercentage": 0.04,
+        "minHedgeAmount": 0.005,
+        "maxHedgeAmount": 0.2,
+        "rateA": 1,
+        "rateB": 1,
+        "isReset": false,
+        "pricePrecisionA": 2,
+        "amountPrecisionA": 3,
+        "pricePrecisionB": 2,
+        "amountPrecisionB": 3
+      },
+      "scenario_parameters": {
+        "keepBalanceCyc": 300,
+        "diffAsPercentage": true,
+        "hedgeDiffPrice": 20,
+        "hedgeDiffPercentage": 0.04,
+        "minHedgeAmount": 0.005,
+        "maxHedgeAmount": 0.2,
+        "rateA": 37260.395,
+        "rateB": 1,
+        "isReset": false,
+        "pricePrecisionA": 5,
+        "amountPrecisionA": 3,
+        "pricePrecisionB": 2,
+        "amountPrecisionB": 3
+      }
+    }
+  },
+  "scope": {
+    "scenario": "2021-06-01 UTC, spaced scans of reconstructed order books for OKX ETH/BTC, Huobi ETH/USDT and Huobi BTC/USDT. Starting balances were 3 ETH per venue plus 10,000 USDT equivalent per quote wallet.",
+    "date_selection": "June 1 is a public archive day in the publisher's illustrated May to June period, with the same trial venues. The OKX quote leg was chosen as ETH/BTC to actually test cross-currency behavior.",
+    "author_example": "The #1256 screenshots are a separate author simulation. They show May 8 to June 12 2021, simulated ticks, OKEX ETH/USDT and Huobi ETH/USDT, identity rates, 30/3 USDT absolute thresholds, slidePrice 10 and 0.15% maker/0.20% taker fields. The present scenario keeps the catalogued 4% trigger and catalogued risk/sizing defaults.",
+    "scenario_overrides": "rateA is the first usable captured Huobi BTC/USDT quote midpoint (37,260.395 USDT/BTC). The OKX price precision is five decimal places, the observed ETH/BTC price grid. No runtime parameter-change commands. The JavaScript files were unchanged.",
+    "setrate": "Source receives OKX quote Balance and book prices multiplied by rateA once at launch. Order prices are divided by the same value and truncated to native price increments. ETH amounts remain in base units, rounded down to 0.001 ETH.",
+    "execution": "Modeled both author Go order submissions at the same causal book cut with zero added transmission delay, single-use recorded displayed capacity and 0.20% quote fee on each taker execution. Per-order exchange rejection from an unavailable private account or historical latency is outside the model. Each author 500 ms wait and follow-up balance refresh was preserved.",
+    "gross_and_net": "Economic per-pair cash differences in BTC were valued against the correctly sided live-captured Huobi BTC/USDT depth at that order time. No third FX order is part of either strategy. Gross excludes the two modeled execution fees. Net includes them. Terminal valuation uses the final capture for the accumulated BTC quote balance change and reflects BTC exposure retained after the hedge.",
+    "drawdown": "Maximum cumulative drawdown of event-time executable-FX valued pair outcomes. Percentage uses the initial marked USDT-equivalent value of both cash wallets and both ETH inventories.",
+    "scope_limit": "This is one archived spot day with an explicitly captured launch fixing. It measures this replay scenario, with no probability estimate for future trading. Both sources depleted the same pre-funded 3 ETH selling inventory, leaving ETH transfer between venues unmodeled."
+  },
+  "conversion_screen": {
+    "2021-03-01": {
+      "status": "scanned",
+      "fx_anchor": {
+        "capture": [
+          1614556800994464,
+          4513659000000,
+          4513660000000,
+          "1.08",
+          "0.16",
+          1614556800913000
+        ],
+        "cut_us": 1614556801000000,
+        "mid_quote": 45136.595
+      },
+      "counts": {
+        "usable": 172798,
+        "static_sell_B": 109913,
+        "static_sell_B_all_age_1s": 103971
+      },
+      "max_gap": {
+        "static_sell_A": {
+          "gap_pct": 0.0046311914023917855,
+          "gap_USDT": 6.549083,
+          "time_us": 1614557161000000,
+          "ages_us": [
+            141,
+            185371,
+            74657
+          ]
+        },
+        "static_sell_B": {
+          "gap_pct": 0.09777823586765204,
+          "gap_USDT": 145.5063808,
+          "time_us": 1614641216500000,
+          "ages_us": [
+            69862,
+            83747,
+            120978
+          ]
+        },
+        "spot_sell_A": {
+          "gap_pct": 0.0037847193889669456,
+          "gap_USDT": 5.52015545,
+          "time_us": 1614587166500000,
+          "ages_us": [
+            824,
+            63445,
+            123495
+          ]
+        },
+        "spot_sell_B": {
+          "gap_pct": 0.002354344609597695,
+          "gap_USDT": 3.3857364,
+          "time_us": 1614557863500000,
+          "ages_us": [
+            21601,
+            4371,
+            30737
+          ]
+        }
+      },
+      "fresh_witnesses": {
+        "static_sell_B": {
+          "time_us": 1614587107000000,
+          "ages_us": [
+            4934,
+            36923,
+            79239
+          ],
+          "a": [
+            1614587106995066,
+            3105000,
+            3106000,
+            "29.551209",
+            "15",
+            1614587106959000
+          ],
+          "b": [
+            1614587106963077,
+            145964000000,
+            145972000000,
+            "2",
+            "0.5",
+            1614587106910000
+          ],
+          "fx": [
+            1614587106920761,
+            4699799000000,
+            4699811000000,
+            "0.142656",
+            "0.001235270760870121",
+            1614587106893000
+          ],
+          "gap_USDT": 57.6973593,
+          "gap_pct": 0.04032810557391046,
+          "rate": 45136.595
+        }
+      }
+    },
+    "2021-06-01": {
+      "status": "scanned",
+      "fx_anchor": {
+        "capture": [
+          1622505602309299,
+          3726039000000,
+          3726040000000,
+          "0.095413",
+          "2.254150334837522",
+          1622505602303000
+        ],
+        "cut_us": 1622505602500000,
+        "mid_quote": 37260.395
+      },
+      "counts": {
+        "usable": 172795,
+        "static_sell_A": 358,
+        "static_sell_A_all_age_1s": 316
+      },
+      "max_gap": {
+        "static_sell_A": {
+          "gap_pct": 0.04225052272849201,
+          "gap_USDT": 109.0703422999997,
+          "time_us": 1622552807000000,
+          "ages_us": [
+            91509,
+            86637,
+            80753
+          ]
+        },
+        "static_sell_B": {
+          "gap_pct": 0.016736767058451087,
+          "gap_USDT": 45.46344150000031,
+          "time_us": 1622509066000000,
+          "ages_us": [
+            33801,
+            94354,
+            65570
+          ]
+        },
+        "spot_sell_A": {
+          "gap_pct": 0.0010675570323902515,
+          "gap_USDT": 2.746655,
+          "time_us": 1622551955000000,
+          "ages_us": [
+            24178,
+            89488,
+            9987456
+          ]
+        },
+        "spot_sell_B": {
+          "gap_pct": 0.0011290505163794235,
+          "gap_USDT": 2.853603400000305,
+          "time_us": 1622552805000000,
+          "ages_us": [
+            8080,
+            80126,
+            88709
+          ]
+        }
+      },
+      "fresh_witnesses": {
+        "static_sell_A": {
+          "time_us": 1622552804500000,
+          "ages_us": [
+            46047,
+            57169,
+            87378
+          ],
+          "a": [
+            1622552804453953,
+            7066000,
+            7068000,
+            "6.562193",
+            "2.433113",
+            1622552804415000
+          ],
+          "b": [
+            1622552804442831,
+            252889000000,
+            252937000000,
+            "0.5",
+            "0.5041857853932007",
+            1622552804401000
+          ],
+          "fx": [
+            1622552804412622,
+            3575486000000,
+            3575521000000,
+            "0.553485",
+            "0.185445",
+            1622552804402000
+          ],
+          "gap_USDT": 103.44951069999969,
+          "gap_pct": 0.04007867328015949,
+          "rate": 37260.395
+        }
+      }
+    },
+    "2021-09-01": {
+      "status": "scanned",
+      "fx_anchor": {
+        "capture": [
+          1630454400408889,
+          4710697000000,
+          4710698000000,
+          "0.05222",
+          "0.270936",
+          1630454400404000
+        ],
+        "cut_us": 1630454400500000,
+        "mid_quote": 47106.975
+      },
+      "counts": {
+        "usable": 172799,
+        "static_sell_B": 13,
+        "static_sell_B_all_age_1s": 13
+      },
+      "max_gap": {
+        "static_sell_A": {
+          "gap_pct": 0.012531197272308734,
+          "gap_USDT": 42.7199195,
+          "time_us": 1630459426000000,
+          "ages_us": [
+            27337,
+            93479,
+            92145
+          ]
+        },
+        "static_sell_B": {
+          "gap_pct": 0.04170786170949502,
+          "gap_USDT": 152.0534345,
+          "time_us": 1630518564000000,
+          "ages_us": [
+            36508,
+            88259,
+            88220
+          ]
+        },
+        "spot_sell_A": {
+          "gap_pct": 0.002552965152027975,
+          "gap_USDT": 9.65561925,
+          "time_us": 1630514814000000,
+          "ages_us": [
+            9772,
+            93707,
+            87008
+          ]
+        },
+        "spot_sell_B": {
+          "gap_pct": 0.0017083277868905557,
+          "gap_USDT": 6.05878135,
+          "time_us": 1630492514000000,
+          "ages_us": [
+            3472,
+            87852,
+            91412
+          ]
+        }
+      },
+      "fresh_witnesses": {
+        "static_sell_B": {
+          "time_us": 1630518560000000,
+          "ages_us": [
+            9636,
+            92054,
+            64082
+          ],
+          "a": [
+            1630518559990364,
+            7580000,
+            7583000,
+            "1.502",
+            "17.661709",
+            1630518559953000
+          ],
+          "b": [
+            1630518559907946,
+            371944000000,
+            371945000000,
+            "19.8733",
+            "0.0093",
+            1630518559902000
+          ],
+          "fx": [
+            1630518559935918,
+            4899999000000,
+            4900000000000,
+            "6.205648",
+            "65.63718651020409",
+            1630518559931000
+          ],
+          "gap_USDT": 147.31808575,
+          "gap_pct": 0.04041171535148427,
+          "rate": 47106.975
+        }
+      }
+    }
+  },
+  "quote_inputs": {
+    "2021-06-01/okex/ETH-BTC/quotes": {
+      "url": "https://datasets.tardis.dev/v1/okex/quotes/2021/06/01/ETH-BTC.csv.gz",
+      "file": "2021-06-01-okex-ETH-BTC-quotes.csv.gz",
+      "status": 200,
+      "bytes": 4319913,
+      "sha256": "82d2742ab8708d2b8a7884c0a1d8a41b1f834b9ac8e3b460679c02857ce0c29c",
+      "rows": 328315
+    },
+    "2021-06-01/huobi/ETHUSDT/quotes": {
+      "url": "https://datasets.tardis.dev/v1/huobi/quotes/2021/06/01/ETHUSDT.csv.gz",
+      "file": "2021-06-01-huobi-ETHUSDT-quotes.csv.gz",
+      "status": 200,
+      "bytes": 11410276,
+      "sha256": "f05ffbd96c683ced8617a0424120ea1133db03fead0e6d8cff71fd0dae5e976f",
+      "rows": 716171
+    },
+    "2021-06-01/huobi/BTCUSDT/quotes": {
+      "url": "https://datasets.tardis.dev/v1/huobi/quotes/2021/06/01/BTCUSDT.csv.gz",
+      "file": "2021-06-01-huobi-BTCUSDT-quotes.csv.gz",
+      "status": 200,
+      "bytes": 11058161,
+      "sha256": "d8941e557aa9df3414d76887122a9fdc72a8b94335ab3cf488db1aaea00bdc2b",
+      "rows": 669234
+    }
+  },
+  "market_inputs": {
+    "2021-06-01/okex/ETH-BTC/book_snapshot_5": {
+      "url": "https://datasets.tardis.dev/v1/okex/book_snapshot_5/2021/06/01/ETH-BTC.csv.gz",
+      "file": "2021-06-01-okex-ETH-BTC-book_snapshot_5.csv.gz",
+      "status": 200,
+      "bytes": 20104847,
+      "sha256": "3917b78a910dff14fd796190c6a46c42756935b9c970737ed88469525bfe42cf"
+    },
+    "2021-06-01/okex/ETH-BTC/trades": {
+      "url": "https://datasets.tardis.dev/v1/okex/trades/2021/06/01/ETH-BTC.csv.gz",
+      "file": "2021-06-01-okex-ETH-BTC-trades.csv.gz",
+      "status": 200,
+      "bytes": 405694,
+      "sha256": "daea242adec18d84eed026c9cf143c7589c23f36a146a78936970c6cd58a9728"
+    },
+    "2021-06-01/huobi/ETHUSDT/book_snapshot_5": {
+      "url": "https://datasets.tardis.dev/v1/huobi/book_snapshot_5/2021/06/01/ETHUSDT.csv.gz",
+      "file": "2021-06-01-huobi-ETHUSDT-book_snapshot_5.csv.gz",
+      "status": 200,
+      "bytes": 30536343,
+      "sha256": "4d5ce0ff8e77ccffc7b75558b675ba45921d2dcea131fe8c2dd33531da71c8a9"
+    },
+    "2021-06-01/huobi/ETHUSDT/trades": {
+      "url": "https://datasets.tardis.dev/v1/huobi/trades/2021/06/01/ETHUSDT.csv.gz",
+      "file": "2021-06-01-huobi-ETHUSDT-trades.csv.gz",
+      "status": 200,
+      "bytes": 13492990,
+      "sha256": "64ae216cdc58627f8c84dd0076bd16b3bd4c7c91adfd74bfd5a3f8020160ada0"
+    },
+    "2021-06-01/huobi/BTCUSDT/book_snapshot_5": {
+      "url": "https://datasets.tardis.dev/v1/huobi/book_snapshot_5/2021/06/01/BTCUSDT.csv.gz",
+      "file": "2021-06-01-huobi-BTCUSDT-book_snapshot_5.csv.gz",
+      "status": 200,
+      "bytes": 29197733,
+      "sha256": "13eeb53dcb124300c7ac9f689c120069d3d2357c7e6e4a9b9d43a2a20ea5abfe"
+    },
+    "2021-06-01/huobi/BTCUSDT/trades": {
+      "url": "https://datasets.tardis.dev/v1/huobi/trades/2021/06/01/BTCUSDT.csv.gz",
+      "file": "2021-06-01-huobi-BTCUSDT-trades.csv.gz",
+      "status": 200,
+      "bytes": 11538929,
+      "sha256": "0b03b2a11d6fc9cd2a9e551f1957145f288d341c5376a1bb59ce2e9ba7dc1332"
+    }
+  },
+  "audits": {
+    "raw_depth_rows_matched_at_order_times": [
+      {
+        "slot": 0,
+        "raw_rows_matched_at_fill_polls": 22
+      },
+      {
+        "slot": 1,
+        "raw_rows_matched_at_fill_polls": 22
+      },
+      {
+        "slot": 2,
+        "raw_rows_matched_at_fill_polls": 22
+      }
+    ],
+    "prepared_inputs": [
+      {
+        "name": "day-book60-0.json.gz",
+        "sha256": "c3bde6e9ad29e1f596bd6e89cd20a0556d3b62514b679479f906c6e158c10923",
+        "raw_input_sha256": "3917b78a910dff14fd796190c6a46c42756935b9c970737ed88469525bfe42cf",
+        "native_grid_observed_smallest_common_increment": "0.00001",
+        "native_price_decimal_places": 5,
+        "raw": 1061435,
+        "written": 172800,
+        "absent": 5,
+        "one_sided_or_crossed": 0
+      },
+      {
+        "name": "day-book60-1.json.gz",
+        "sha256": "e20d39be9185ede544ced07be00a64ba85a67d1066d9ab540d41013ae69390de",
+        "raw_input_sha256": "4d5ce0ff8e77ccffc7b75558b675ba45921d2dcea131fe8c2dd33531da71c8a9",
+        "native_grid_observed_smallest_common_increment": "0.01",
+        "native_price_decimal_places": 2,
+        "raw": 849607,
+        "written": 172800,
+        "absent": 1,
+        "one_sided_or_crossed": 0
+      },
+      {
+        "name": "day-book60-2.json.gz",
+        "sha256": "dde5c62d4d6839ef58c121e38f87e068dab1b1346e5eeb58bae02a3b1ab0671d",
+        "raw_input_sha256": "13eeb53dcb124300c7ac9f689c120069d3d2357c7e6e4a9b9d43a2a20ea5abfe",
+        "native_grid_observed_smallest_common_increment": "0.01",
+        "native_price_decimal_places": 2,
+        "raw": 818977,
+        "written": 172800,
+        "absent": 1,
+        "one_sided_or_crossed": 0
+      }
+    ],
+    "replays": {
+      "1256": {
+        "first_order": [
+          {
+            "id": 1,
+            "venue": 1,
+            "side": 1,
+            "tick": 94409,
+            "time": 1622552804500000,
+            "intro": 2530.37,
+            "size": 0.2,
+            "lim": 253037000000,
+            "q": 20000000,
+            "book_cut": 1622552804442831
+          },
+          {
+            "id": 2,
+            "venue": 0,
+            "side": -1,
+            "tick": 94409,
+            "time": 1622552804500000,
+            "intro": 2631.8195106999997,
+            "size": 0.2,
+            "lim": 7063000,
+            "q": 20000000,
+            "book_cut": 1622552804475073
+          }
+        ],
+        "first_fills": [
+          {
+            "id": 1,
+            "venue": 1,
+            "side": 1,
+            "tick": 94409,
+            "time": 1622552804500000,
+            "price": 252937000000,
+            "matched": 20000000,
+            "notional": "5058740000000000000",
+            "fee": "10117480000000000",
+            "levelRevision": 1622552804442831,
+            "capacity": 50418578
+          },
+          {
+            "id": 2,
+            "venue": 0,
+            "side": -1,
+            "tick": 94409,
+            "time": 1622552804500000,
+            "price": 7066000,
+            "matched": 20000000,
+            "notional": "141320000000000",
+            "fee": "282640000000",
+            "levelRevision": 1622552804475073,
+            "capacity": 656219300
+          }
+        ],
+        "replayed_scope_end": "sample exhausted",
+        "replay_counts": {
+          "polls": 86387,
+          "workSleeps": 22,
+          "orderWaits": 44,
+          "accountReads": [
+            309,
+            309
+          ],
+          "depthReads": [
+            86387,
+            86387
+          ],
+          "orderReads": [
+            330,
+            330
+          ],
+          "cancel": 0,
+          "effects": 0
+        },
+        "ledger_receipt_sha256": "b334ed44426dfb824d1ef5537a37b09906b28605c958228194fc97ca2fa61ee1",
+        "valuation_usdt": {
+          "gross": "-3.2864177050",
+          "net": "-33.6465291253828",
+          "fees": "30.3601114203828",
+          "fixed_anchor_reported_net": "282.45209511297410",
+          "gross_wins": 0,
+          "net_wins": 0,
+          "gross_dd": "3.2864177050",
+          "net_dd": "33.6465291253828",
+          "terminal_current_fx_cash_delta": "162.7742410196686"
+        },
+        "initial_seed_marked_equity_usdt": "36238.74132795960",
+        "cash_holdings_native_atoms_end": [
+          [
+            0,
+            4801163715800000
+          ],
+          [
+            600000000,
+            2.39312639956e+19
+          ]
+        ],
+        "cash_holdings_native_atoms_start": [
+          [
+            300000000,
+            2683814800000000
+          ],
+          [
+            300000000,
+            1e+20
+          ]
+        ],
+        "per_pair_currency_valuation": [
+          {
+            "time_us": 1622552804500000,
+            "gross": "-0.58631848",
+            "net": "-2.60864184304",
+            "fee_value": "2.02232336304",
+            "fixed_net": "18.625026335720",
+            "btc_cash_native": "0.014103736",
+            "fx_capture_us": 1622552804412622,
+            "fx_book": [
+              [
+                3575486000000,
+                55348500
+              ],
+              [
+                3575308000000,
+                137150900
+              ],
+              [
+                3574949000000,
+                212900
+              ],
+              [
+                3574476000000,
+                153200
+              ],
+              [
+                3574151000000,
+                100546800
+              ]
+            ]
+          },
+          {
+            "time_us": 1622552806000000,
+            "gross": "-0.36700624",
+            "net": "-2.38912022752",
+            "fee_value": "2.02211398752",
+            "fixed_net": "19.531067819920",
+            "btc_cash_native": "0.014123696",
+            "fx_capture_us": 1622552805915495,
+            "fx_book": [
+              [
+                3570838000000,
+                10443200
+              ],
+              [
+                3570803000000,
+                3951300
+              ],
+              [
+                3570802000000,
+                520900
+              ],
+              [
+                3570789000000,
+                553700
+              ],
+              [
+                3570284000000,
+                212900
+              ]
+            ]
+          },
+          {
+            "time_us": 1622552807500000,
+            "gross": "-0.1256247",
+            "net": "-0.7319590506",
+            "fee_value": "0.6063343506",
+            "fixed_net": "5.90434322145",
+            "btc_cash_native": "0.00423651",
+            "fx_capture_us": 1622552807415809,
+            "fx_book": [
+              [
+                3569394000000,
+                3666600
+              ],
+              [
+                3569141000000,
+                20000
+              ],
+              [
+                3569120000000,
+                100500
+              ],
+              [
+                3569007000000,
+                4028000
+              ],
+              [
+                3569006000000,
+                11520000
+              ]
+            ]
+          },
+          {
+            "time_us": 1622552809000000,
+            "gross": "-0.15054934",
+            "net": "-2.17483224132",
+            "fee_value": "2.02428290132",
+            "fixed_net": "19.170571568340",
+            "btc_cash_native": "0.014125692",
+            "fx_capture_us": 1622552808916872,
+            "fx_book": [
+              [
+                3574929000000,
+                339915800
+              ],
+              [
+                3574277000000,
+                7333300
+              ],
+              [
+                3574197000000,
+                13999900
+              ],
+              [
+                3573799000000,
+                317323600
+              ],
+              [
+                3573797000000,
+                126666600
+              ]
+            ]
+          },
+          {
+            "time_us": 1622552810500000,
+            "gross": "-0.1154665",
+            "net": "-2.141099567",
+            "fee_value": "2.025633067",
+            "fixed_net": "18.7011880715",
+            "btc_cash_native": "0.0141217",
+            "fx_capture_us": 1622552810412816,
+            "fx_book": [
+              [
+                3578449000000,
+                7002500
+              ],
+              [
+                3578258000000,
+                4000000
+              ],
+              [
+                3577966000000,
+                1111100
+              ],
+              [
+                3577603000000,
+                22000000
+              ],
+              [
+                3577526000000,
+                8696500
+              ]
+            ]
+          },
+          {
+            "time_us": 1622552812000000,
+            "gross": "-0.2299604",
+            "net": "-2.174323904",
+            "fee_value": "1.944363504",
+            "fixed_net": "17.953140548640",
+            "btc_cash_native": "0.013556832",
+            "fx_capture_us": 1622552811914019,
+            "fx_book": [
+              [
+                3577962000000,
+                73000
+              ],
+              [
+                3577550000000,
+                76724800
+              ],
+              [
+                3577451000000,
+                5600000
+              ],
+              [
+                3577193000000,
+                5350000
+              ],
+              [
+                3577191000000,
+                43224300
+              ]
+            ]
+          },
+          {
+            "time_us": 1622552817500000,
+            "gross": "-0.0424596896",
+            "net": "-0.2145772902208",
+            "fee_value": "0.1721176006208",
+            "fixed_net": "1.60754374192460",
+            "btc_cash_native": "0.00120085348",
+            "fx_capture_us": 1622552817411024,
+            "fx_book": [
+              [
+                3574304000000,
+                382500
+              ],
+              [
+                3573789000000,
+                13091700
+              ],
+              [
+                3573741000000,
+                50000
+              ],
+              [
+                3573700000000,
+                116100
+              ],
+              [
+                3573699000000,
+                39600
+              ]
+            ]
+          },
+          {
+            "time_us": 1622552819000000,
+            "gross": "-0.1860056",
+            "net": "-2.2108095888",
+            "fee_value": "2.0248039888",
+            "fixed_net": "19.24539081360",
+            "btc_cash_native": "0.01413168",
+            "fx_capture_us": 1622552818916274,
+            "fx_book": [
+              [
+                3574209000000,
+                136225300
+              ],
+              [
+                3574031000000,
+                120000000
+              ],
+              [
+                3573819000000,
+                120000000
+              ],
+              [
+                3573814000000,
+                48000
+              ],
+              [
+                3573613000000,
+                5284000
+              ]
+            ]
+          },
+          {
+            "time_us": 1622552820500000,
+            "gross": "-0.25322706",
+            "net": "-2.27877660588",
+            "fee_value": "2.02554954588",
+            "fixed_net": "18.950579065180",
+            "btc_cash_native": "0.014129684",
+            "fx_capture_us": 1622552820440216,
+            "fx_book": [
+              [
+                3575793000000,
+                7111100
+              ],
+              [
+                3575614000000,
+                139725300
+              ],
+              [
+                3575425000000,
+                887200
+              ],
+              [
+                3575424000000,
+                3815500
+              ],
+              [
+                3575420000000,
+                10400900
+              ]
+            ]
+          },
+          {
+            "time_us": 1622552856000000,
+            "gross": "-0.03547408",
+            "net": "-0.84630233184",
+            "fee_value": "0.81082825184",
+            "fixed_net": "7.4607932260720",
+            "btc_cash_native": "0.0056518736",
+            "fx_capture_us": 1622552855911732,
+            "fx_book": [
+              [
+                3579060000000,
+                837700
+              ],
+              [
+                3579057000000,
+                3330979000
+              ],
+              [
+                3578163000000,
+                1000000
+              ],
+              [
+                3577985000000,
+                8961800
+              ],
+              [
+                3577791000000,
+                100000
+              ]
+            ]
+          },
+          {
+            "time_us": 1622552857500000,
+            "gross": "-0.084486064",
+            "net": "-0.894976291872",
+            "fee_value": "0.810490227872",
+            "fixed_net": "7.4614158273360",
+            "btc_cash_native": "0.0056502768",
+            "fx_capture_us": 1622552857410734,
+            "fx_book": [
+              [
+                3578146000000,
+                13680500
+              ],
+              [
+                3578075000000,
+                342700
+              ],
+              [
+                3577319000000,
+                10731800
+              ],
+              [
+                3577318000000,
+                4612800
+              ],
+              [
+                3577168000000,
+                13972300
+              ]
+            ]
+          },
+          {
+            "time_us": 1622552869000000,
+            "gross": "-0.13489402",
+            "net": "-1.14742123432",
+            "fee_value": "1.01252721432",
+            "fixed_net": "9.343468161540",
+            "btc_cash_native": "0.007059852",
+            "fx_capture_us": 1622552868989884,
+            "fx_book": [
+              [
+                3577592000000,
+                4900
+              ],
+              [
+                3577510000000,
+                100000
+              ],
+              [
+                3577460000000,
+                100000
+              ],
+              [
+                3577454000000,
+                362700
+              ],
+              [
+                3577334000000,
+                7247200
+              ]
+            ]
+          },
+          {
+            "time_us": 1622552870500000,
+            "gross": "-0.03800064",
+            "net": "-0.84807183872",
+            "fee_value": "0.81007119872",
+            "fixed_net": "7.4409283304960",
+            "btc_cash_native": "0.0056462848",
+            "fx_capture_us": 1622552870419987,
+            "fx_book": [
+              [
+                3579235000000,
+                34831100
+              ],
+              [
+                3579147000000,
+                108897600
+              ],
+              [
+                3579146000000,
+                206702000
+              ],
+              [
+                3578967000000,
+                9034200
+              ],
+              [
+                3578966000000,
+                247257300
+              ]
+            ]
+          },
+          {
+            "time_us": 1622552883000000,
+            "gross": "-0.0603331944",
+            "net": "-0.869473327104",
+            "fee_value": "0.809140132704",
+            "fixed_net": "7.4844793342880",
+            "btc_cash_native": "0.0056414944",
+            "fx_capture_us": 1622552882933703,
+            "fx_book": [
+              [
+                3578148000000,
+                24
+              ],
+              [
+                3577959000000,
+                1500000
+              ],
+              [
+                3577598000000,
+                279500
+              ],
+              [
+                3577318000000,
+                912800
+              ],
+              [
+                3577248000000,
+                5786500
+              ]
+            ]
+          },
+          {
+            "time_us": 1622552885500000,
+            "gross": "-0.15785224",
+            "net": "-2.18144853552",
+            "fee_value": "2.02359629552",
+            "fixed_net": "18.669561832560",
+            "btc_cash_native": "0.014107728",
+            "fx_capture_us": 1622552885411256,
+            "fx_book": [
+              [
+                3578241000000,
+                6030000
+              ],
+              [
+                3577763000000,
+                235592700
+              ],
+              [
+                3577762000000,
+                9108700
+              ],
+              [
+                3577761000000,
+                8902700
+              ],
+              [
+                3577736000000,
+                335000
+              ]
+            ]
+          },
+          {
+            "time_us": 1622552887000000,
+            "gross": "-0.05574741",
+            "net": "-0.86541390472",
+            "fee_value": "0.80966649472",
+            "fixed_net": "7.459987731760",
+            "btc_cash_native": "0.005644688",
+            "fx_capture_us": 1622552886911964,
+            "fx_book": [
+              [
+                3578652000000,
+                144200
+              ],
+              [
+                3578637000000,
+                321100
+              ],
+              [
+                3578241000000,
+                30000
+              ],
+              [
+                3578056000000,
+                8902700
+              ],
+              [
+                3578001000000,
+                100000
+              ]
+            ]
+          },
+          {
+            "time_us": 1622552888500000,
+            "gross": "-0.067022424",
+            "net": "-0.876689979152",
+            "fee_value": "0.809667555152",
+            "fixed_net": "7.4382550323920",
+            "btc_cash_native": "0.0056438896",
+            "fx_capture_us": 1622552888407904,
+            "fx_book": [
+              [
+                3578713000000,
+                20200000
+              ],
+              [
+                3578416000000,
+                22869600
+              ],
+              [
+                3578415000000,
+                22000000
+              ],
+              [
+                3578335000000,
+                335000
+              ],
+              [
+                3578226000000,
+                128902700
+              ]
+            ]
+          },
+          {
+            "time_us": 1622552897000000,
+            "gross": "-0.1782641",
+            "net": "-2.2010435718",
+            "fee_value": "2.0227794718",
+            "fixed_net": "18.64083458730",
+            "btc_cash_native": "0.01410174",
+            "fx_capture_us": 1622552896913716,
+            "fx_book": [
+              [
+                3578243000000,
+                5113700
+              ],
+              [
+                3578242000000,
+                145886600
+              ],
+              [
+                3577975000000,
+                21733700
+              ],
+              [
+                3577959000000,
+                1500000
+              ],
+              [
+                3577772000000,
+                13972200
+              ]
+            ]
+          },
+          {
+            "time_us": 1622552899500000,
+            "gross": "-0.066453984",
+            "net": "-0.875898676032",
+            "fee_value": "0.809444692032",
+            "fixed_net": "7.4646183330240",
+            "btc_cash_native": "0.0056430912",
+            "fx_capture_us": 1622552899468149,
+            "fx_book": [
+              [
+                3578239000000,
+                12881000
+              ],
+              [
+                3577883000000,
+                8902700
+              ],
+              [
+                3577416000000,
+                3887000
+              ],
+              [
+                3577415000000,
+                22000000
+              ],
+              [
+                3577365000000,
+                40000000
+              ]
+            ]
+          },
+          {
+            "time_us": 1622552901000000,
+            "gross": "-0.17773152",
+            "net": "-2.20080805696",
+            "fee_value": "2.02307653696",
+            "fixed_net": "18.641058335720",
+            "btc_cash_native": "0.014103736",
+            "fx_capture_us": 1622552900911796,
+            "fx_book": [
+              [
+                3578264000000,
+                8100000
+              ],
+              [
+                3577884000000,
+                8902700
+              ],
+              [
+                3577470000000,
+                193500
+              ],
+              [
+                3577469000000,
+                22000000
+              ],
+              [
+                3577401000000,
+                29767300
+              ]
+            ]
+          },
+          {
+            "time_us": 1622552902500000,
+            "gross": "-0.12614972",
+            "net": "-2.14932942056",
+            "fee_value": "2.02317970056",
+            "fixed_net": "18.641058335720",
+            "btc_cash_native": "0.014103736",
+            "fx_capture_us": 1622552902412518,
+            "fx_book": [
+              [
+                3578629000000,
+                4159100
+              ],
+              [
+                3578592000000,
+                6000000
+              ],
+              [
+                3578414000000,
+                120000000
+              ],
+              [
+                3578413000000,
+                124200000
+              ],
+              [
+                3578265000000,
+                120000000
+              ]
+            ]
+          },
+          {
+            "time_us": 1622552905000000,
+            "gross": "-0.047390299",
+            "net": "-0.765511638402",
+            "fee_value": "0.718121339402",
+            "fixed_net": "6.6167848584915",
+            "btc_cash_native": "0.0050061177",
+            "fx_capture_us": 1622552904908432,
+            "fx_book": [
+              [
+                3578574000000,
+                20799600
+              ],
+              [
+                3578468000000,
+                8902700
+              ],
+              [
+                3578332000000,
+                22000000
+              ],
+              [
+                3578251000000,
+                587800
+              ],
+              [
+                3578105000000,
+                1000000
+              ]
+            ]
+          }
+        ]
+      },
+      "1257": {
+        "first_order": [
+          {
+            "id": 1,
+            "venue": 1,
+            "side": 1,
+            "tick": 94409,
+            "time": 1622552804500000,
+            "intro": 2581.09475535,
+            "size": 0.2,
+            "lim": 258109000000,
+            "q": 20000000,
+            "book_cut": 1622552804442831
+          },
+          {
+            "id": 2,
+            "venue": 0,
+            "side": -1,
+            "tick": 94409,
+            "time": 1622552804500000,
+            "intro": 2581.09475535,
+            "size": 0.2,
+            "lim": 6927000,
+            "q": 20000000,
+            "book_cut": 1622552804475073
+          }
+        ],
+        "first_fills": [
+          {
+            "id": 1,
+            "venue": 1,
+            "side": 1,
+            "tick": 94409,
+            "time": 1622552804500000,
+            "price": 252937000000,
+            "matched": 20000000,
+            "notional": "5058740000000000000",
+            "fee": "10117480000000000",
+            "levelRevision": 1622552804442831,
+            "capacity": 50418578
+          },
+          {
+            "id": 2,
+            "venue": 0,
+            "side": -1,
+            "tick": 94409,
+            "time": 1622552804500000,
+            "price": 7066000,
+            "matched": 20000000,
+            "notional": "141320000000000",
+            "fee": "282640000000",
+            "levelRevision": 1622552804475073,
+            "capacity": 656219300
+          }
+        ],
+        "replayed_scope_end": "sample exhausted",
+        "replay_counts": {
+          "polls": 86387,
+          "workSleeps": 22,
+          "orderWaits": 44,
+          "accountReads": [
+            309,
+            309
+          ],
+          "depthReads": [
+            86387,
+            86387
+          ],
+          "orderReads": [
+            330,
+            330
+          ],
+          "cancel": 0,
+          "effects": 0
+        },
+        "ledger_receipt_sha256": "c31e981f5f75481417c2b368179cda4ac4dbbc2a8984aef1dab21721331b7fa2",
+        "valuation_usdt": {
+          "gross": "-3.2864177050",
+          "net": "-33.6465291253828",
+          "fees": "30.3601114203828",
+          "fixed_anchor_reported_net": "282.45209511297410",
+          "gross_wins": 0,
+          "net_wins": 0,
+          "gross_dd": "3.2864177050",
+          "net_dd": "33.6465291253828",
+          "terminal_current_fx_cash_delta": "162.7742410196686"
+        },
+        "initial_seed_marked_equity_usdt": "36238.74132795960",
+        "cash_holdings_native_atoms_end": [
+          [
+            0,
+            4801163715800000
+          ],
+          [
+            600000000,
+            2.39312639956e+19
+          ]
+        ],
+        "cash_holdings_native_atoms_start": [
+          [
+            300000000,
+            2683814800000000
+          ],
+          [
+            300000000,
+            1e+20
+          ]
+        ],
+        "per_pair_currency_valuation": [
+          {
+            "time_us": 1622552804500000,
+            "gross": "-0.58631848",
+            "net": "-2.60864184304",
+            "fee_value": "2.02232336304",
+            "fixed_net": "18.625026335720",
+            "btc_cash_native": "0.014103736",
+            "fx_capture_us": 1622552804412622,
+            "fx_book": [
+              [
+                3575486000000,
+                55348500
+              ],
+              [
+                3575308000000,
+                137150900
+              ],
+              [
+                3574949000000,
+                212900
+              ],
+              [
+                3574476000000,
+                153200
+              ],
+              [
+                3574151000000,
+                100546800
+              ]
+            ]
+          },
+          {
+            "time_us": 1622552806000000,
+            "gross": "-0.36700624",
+            "net": "-2.38912022752",
+            "fee_value": "2.02211398752",
+            "fixed_net": "19.531067819920",
+            "btc_cash_native": "0.014123696",
+            "fx_capture_us": 1622552805915495,
+            "fx_book": [
+              [
+                3570838000000,
+                10443200
+              ],
+              [
+                3570803000000,
+                3951300
+              ],
+              [
+                3570802000000,
+                520900
+              ],
+              [
+                3570789000000,
+                553700
+              ],
+              [
+                3570284000000,
+                212900
+              ]
+            ]
+          },
+          {
+            "time_us": 1622552807500000,
+            "gross": "-0.1256247",
+            "net": "-0.7319590506",
+            "fee_value": "0.6063343506",
+            "fixed_net": "5.90434322145",
+            "btc_cash_native": "0.00423651",
+            "fx_capture_us": 1622552807415809,
+            "fx_book": [
+              [
+                3569394000000,
+                3666600
+              ],
+              [
+                3569141000000,
+                20000
+              ],
+              [
+                3569120000000,
+                100500
+              ],
+              [
+                3569007000000,
+                4028000
+              ],
+              [
+                3569006000000,
+                11520000
+              ]
+            ]
+          },
+          {
+            "time_us": 1622552809000000,
+            "gross": "-0.15054934",
+            "net": "-2.17483224132",
+            "fee_value": "2.02428290132",
+            "fixed_net": "19.170571568340",
+            "btc_cash_native": "0.014125692",
+            "fx_capture_us": 1622552808916872,
+            "fx_book": [
+              [
+                3574929000000,
+                339915800
+              ],
+              [
+                3574277000000,
+                7333300
+              ],
+              [
+                3574197000000,
+                13999900
+              ],
+              [
+                3573799000000,
+                317323600
+              ],
+              [
+                3573797000000,
+                126666600
+              ]
+            ]
+          },
+          {
+            "time_us": 1622552810500000,
+            "gross": "-0.1154665",
+            "net": "-2.141099567",
+            "fee_value": "2.025633067",
+            "fixed_net": "18.7011880715",
+            "btc_cash_native": "0.0141217",
+            "fx_capture_us": 1622552810412816,
+            "fx_book": [
+              [
+                3578449000000,
+                7002500
+              ],
+              [
+                3578258000000,
+                4000000
+              ],
+              [
+                3577966000000,
+                1111100
+              ],
+              [
+                3577603000000,
+                22000000
+              ],
+              [
+                3577526000000,
+                8696500
+              ]
+            ]
+          },
+          {
+            "time_us": 1622552812000000,
+            "gross": "-0.2299604",
+            "net": "-2.174323904",
+            "fee_value": "1.944363504",
+            "fixed_net": "17.953140548640",
+            "btc_cash_native": "0.013556832",
+            "fx_capture_us": 1622552811914019,
+            "fx_book": [
+              [
+                3577962000000,
+                73000
+              ],
+              [
+                3577550000000,
+                76724800
+              ],
+              [
+                3577451000000,
+                5600000
+              ],
+              [
+                3577193000000,
+                5350000
+              ],
+              [
+                3577191000000,
+                43224300
+              ]
+            ]
+          },
+          {
+            "time_us": 1622552817500000,
+            "gross": "-0.0424596896",
+            "net": "-0.2145772902208",
+            "fee_value": "0.1721176006208",
+            "fixed_net": "1.60754374192460",
+            "btc_cash_native": "0.00120085348",
+            "fx_capture_us": 1622552817411024,
+            "fx_book": [
+              [
+                3574304000000,
+                382500
+              ],
+              [
+                3573789000000,
+                13091700
+              ],
+              [
+                3573741000000,
+                50000
+              ],
+              [
+                3573700000000,
+                116100
+              ],
+              [
+                3573699000000,
+                39600
+              ]
+            ]
+          },
+          {
+            "time_us": 1622552819000000,
+            "gross": "-0.1860056",
+            "net": "-2.2108095888",
+            "fee_value": "2.0248039888",
+            "fixed_net": "19.24539081360",
+            "btc_cash_native": "0.01413168",
+            "fx_capture_us": 1622552818916274,
+            "fx_book": [
+              [
+                3574209000000,
+                136225300
+              ],
+              [
+                3574031000000,
+                120000000
+              ],
+              [
+                3573819000000,
+                120000000
+              ],
+              [
+                3573814000000,
+                48000
+              ],
+              [
+                3573613000000,
+                5284000
+              ]
+            ]
+          },
+          {
+            "time_us": 1622552820500000,
+            "gross": "-0.25322706",
+            "net": "-2.27877660588",
+            "fee_value": "2.02554954588",
+            "fixed_net": "18.950579065180",
+            "btc_cash_native": "0.014129684",
+            "fx_capture_us": 1622552820440216,
+            "fx_book": [
+              [
+                3575793000000,
+                7111100
+              ],
+              [
+                3575614000000,
+                139725300
+              ],
+              [
+                3575425000000,
+                887200
+              ],
+              [
+                3575424000000,
+                3815500
+              ],
+              [
+                3575420000000,
+                10400900
+              ]
+            ]
+          },
+          {
+            "time_us": 1622552856000000,
+            "gross": "-0.03547408",
+            "net": "-0.84630233184",
+            "fee_value": "0.81082825184",
+            "fixed_net": "7.4607932260720",
+            "btc_cash_native": "0.0056518736",
+            "fx_capture_us": 1622552855911732,
+            "fx_book": [
+              [
+                3579060000000,
+                837700
+              ],
+              [
+                3579057000000,
+                3330979000
+              ],
+              [
+                3578163000000,
+                1000000
+              ],
+              [
+                3577985000000,
+                8961800
+              ],
+              [
+                3577791000000,
+                100000
+              ]
+            ]
+          },
+          {
+            "time_us": 1622552857500000,
+            "gross": "-0.084486064",
+            "net": "-0.894976291872",
+            "fee_value": "0.810490227872",
+            "fixed_net": "7.4614158273360",
+            "btc_cash_native": "0.0056502768",
+            "fx_capture_us": 1622552857410734,
+            "fx_book": [
+              [
+                3578146000000,
+                13680500
+              ],
+              [
+                3578075000000,
+                342700
+              ],
+              [
+                3577319000000,
+                10731800
+              ],
+              [
+                3577318000000,
+                4612800
+              ],
+              [
+                3577168000000,
+                13972300
+              ]
+            ]
+          },
+          {
+            "time_us": 1622552869000000,
+            "gross": "-0.13489402",
+            "net": "-1.14742123432",
+            "fee_value": "1.01252721432",
+            "fixed_net": "9.343468161540",
+            "btc_cash_native": "0.007059852",
+            "fx_capture_us": 1622552868989884,
+            "fx_book": [
+              [
+                3577592000000,
+                4900
+              ],
+              [
+                3577510000000,
+                100000
+              ],
+              [
+                3577460000000,
+                100000
+              ],
+              [
+                3577454000000,
+                362700
+              ],
+              [
+                3577334000000,
+                7247200
+              ]
+            ]
+          },
+          {
+            "time_us": 1622552870500000,
+            "gross": "-0.03800064",
+            "net": "-0.84807183872",
+            "fee_value": "0.81007119872",
+            "fixed_net": "7.4409283304960",
+            "btc_cash_native": "0.0056462848",
+            "fx_capture_us": 1622552870419987,
+            "fx_book": [
+              [
+                3579235000000,
+                34831100
+              ],
+              [
+                3579147000000,
+                108897600
+              ],
+              [
+                3579146000000,
+                206702000
+              ],
+              [
+                3578967000000,
+                9034200
+              ],
+              [
+                3578966000000,
+                247257300
+              ]
+            ]
+          },
+          {
+            "time_us": 1622552883000000,
+            "gross": "-0.0603331944",
+            "net": "-0.869473327104",
+            "fee_value": "0.809140132704",
+            "fixed_net": "7.4844793342880",
+            "btc_cash_native": "0.0056414944",
+            "fx_capture_us": 1622552882933703,
+            "fx_book": [
+              [
+                3578148000000,
+                24
+              ],
+              [
+                3577959000000,
+                1500000
+              ],
+              [
+                3577598000000,
+                279500
+              ],
+              [
+                3577318000000,
+                912800
+              ],
+              [
+                3577248000000,
+                5786500
+              ]
+            ]
+          },
+          {
+            "time_us": 1622552885500000,
+            "gross": "-0.15785224",
+            "net": "-2.18144853552",
+            "fee_value": "2.02359629552",
+            "fixed_net": "18.669561832560",
+            "btc_cash_native": "0.014107728",
+            "fx_capture_us": 1622552885411256,
+            "fx_book": [
+              [
+                3578241000000,
+                6030000
+              ],
+              [
+                3577763000000,
+                235592700
+              ],
+              [
+                3577762000000,
+                9108700
+              ],
+              [
+                3577761000000,
+                8902700
+              ],
+              [
+                3577736000000,
+                335000
+              ]
+            ]
+          },
+          {
+            "time_us": 1622552887000000,
+            "gross": "-0.05574741",
+            "net": "-0.86541390472",
+            "fee_value": "0.80966649472",
+            "fixed_net": "7.459987731760",
+            "btc_cash_native": "0.005644688",
+            "fx_capture_us": 1622552886911964,
+            "fx_book": [
+              [
+                3578652000000,
+                144200
+              ],
+              [
+                3578637000000,
+                321100
+              ],
+              [
+                3578241000000,
+                30000
+              ],
+              [
+                3578056000000,
+                8902700
+              ],
+              [
+                3578001000000,
+                100000
+              ]
+            ]
+          },
+          {
+            "time_us": 1622552888500000,
+            "gross": "-0.067022424",
+            "net": "-0.876689979152",
+            "fee_value": "0.809667555152",
+            "fixed_net": "7.4382550323920",
+            "btc_cash_native": "0.0056438896",
+            "fx_capture_us": 1622552888407904,
+            "fx_book": [
+              [
+                3578713000000,
+                20200000
+              ],
+              [
+                3578416000000,
+                22869600
+              ],
+              [
+                3578415000000,
+                22000000
+              ],
+              [
+                3578335000000,
+                335000
+              ],
+              [
+                3578226000000,
+                128902700
+              ]
+            ]
+          },
+          {
+            "time_us": 1622552897000000,
+            "gross": "-0.1782641",
+            "net": "-2.2010435718",
+            "fee_value": "2.0227794718",
+            "fixed_net": "18.64083458730",
+            "btc_cash_native": "0.01410174",
+            "fx_capture_us": 1622552896913716,
+            "fx_book": [
+              [
+                3578243000000,
+                5113700
+              ],
+              [
+                3578242000000,
+                145886600
+              ],
+              [
+                3577975000000,
+                21733700
+              ],
+              [
+                3577959000000,
+                1500000
+              ],
+              [
+                3577772000000,
+                13972200
+              ]
+            ]
+          },
+          {
+            "time_us": 1622552899500000,
+            "gross": "-0.066453984",
+            "net": "-0.875898676032",
+            "fee_value": "0.809444692032",
+            "fixed_net": "7.4646183330240",
+            "btc_cash_native": "0.0056430912",
+            "fx_capture_us": 1622552899468149,
+            "fx_book": [
+              [
+                3578239000000,
+                12881000
+              ],
+              [
+                3577883000000,
+                8902700
+              ],
+              [
+                3577416000000,
+                3887000
+              ],
+              [
+                3577415000000,
+                22000000
+              ],
+              [
+                3577365000000,
+                40000000
+              ]
+            ]
+          },
+          {
+            "time_us": 1622552901000000,
+            "gross": "-0.17773152",
+            "net": "-2.20080805696",
+            "fee_value": "2.02307653696",
+            "fixed_net": "18.641058335720",
+            "btc_cash_native": "0.014103736",
+            "fx_capture_us": 1622552900911796,
+            "fx_book": [
+              [
+                3578264000000,
+                8100000
+              ],
+              [
+                3577884000000,
+                8902700
+              ],
+              [
+                3577470000000,
+                193500
+              ],
+              [
+                3577469000000,
+                22000000
+              ],
+              [
+                3577401000000,
+                29767300
+              ]
+            ]
+          },
+          {
+            "time_us": 1622552902500000,
+            "gross": "-0.12614972",
+            "net": "-2.14932942056",
+            "fee_value": "2.02317970056",
+            "fixed_net": "18.641058335720",
+            "btc_cash_native": "0.014103736",
+            "fx_capture_us": 1622552902412518,
+            "fx_book": [
+              [
+                3578629000000,
+                4159100
+              ],
+              [
+                3578592000000,
+                6000000
+              ],
+              [
+                3578414000000,
+                120000000
+              ],
+              [
+                3578413000000,
+                124200000
+              ],
+              [
+                3578265000000,
+                120000000
+              ]
+            ]
+          },
+          {
+            "time_us": 1622552905000000,
+            "gross": "-0.047390299",
+            "net": "-0.765511638402",
+            "fee_value": "0.718121339402",
+            "fixed_net": "6.6167848584915",
+            "btc_cash_native": "0.0050061177",
+            "fx_capture_us": 1622552904908432,
+            "fx_book": [
+              [
+                3578574000000,
+                20799600
+              ],
+              [
+                3578468000000,
+                8902700
+              ],
+              [
+                3578332000000,
+                22000000
+              ],
+              [
+                3578251000000,
+                587800
+              ],
+              [
+                3578105000000,
+                1000000
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "source_first_usable_BTC_USDT": {
+      "capture": [
+        1622505602309299,
+        3726039000000,
+        3726040000000,
+        "0.095413",
+        "2.254150334837522",
+        1622505602303000
+      ],
+      "cut_us": 1622505602500000,
+      "mid_quote": 37260.395
+    },
+    "verifier_sha256": "377565ba15bcfa6e84a11daf437321da1842146610d9c2bd00955412f0900ae5"
+  },
+  "references": [
+    "https://www.fmz.com/syntax-guide/fun/exchange/exchange.setrate",
+    "https://www.fmz.com/syntax-guide/fun/exchange/exchange.setprecision",
+    "https://www.fmz.com/syntax-guide/fun/threads/exchange.go",
+    "https://www.fmz.com/upload/asset/16ec60cc3fa9790ce6d0.png?width=1300",
+    "https://www.fmz.com/upload/asset/1731f543e6e347d5e880.png?width=1300",
+    "https://docs.tardis.dev/downloadable-csv-files/data-types#book_snapshot_5",
+    "https://docs.tardis.dev/historical-data-details/okex",
+    "https://docs.tardis.dev/historical-data-details/huobi.md"
+  ],
+  "reproduction_sha256": {
+    "screen60.py": "b453ecc462ba695ea29aa506123eebb90f5065ad9e9f11a8fdebd92d0f5f53fb",
+    "depth60.py": "4ca802856735180be74018c25561efdfd46c3e4747773ae22b9cfca862e28485",
+    "prepare60.py": "a2382b2d23bce148a1988d92721c9a701592b03f4370311573522f934165bba8",
+    "run60.cjs": "55b66bd02f518017ef1a2823ea1a8ff6d1ecdca6dc66818a96b4e464d18c0221",
+    "verify60.py": "377565ba15bcfa6e84a11daf437321da1842146610d9c2bd00955412f0900ae5",
+    "report60.py": "8d707bdd819c45209b6b59d071e154d712e9800a2611f34b1baa73d95d3f0be2",
+    "rate-screen60.json": "d7f3a52c7e58b41ea4b9dd0e727e1d86302ec81d782f9961ccf9a120687870c3",
+    "job60.json": "25f6f0ed6b59d78325639067c5b681fba2bcba0414b431f6f560aa8422aa41bf",
+    "verified60.json": "cbbb5b436c64cb60f8b95a5ad753fd37ac1f88183e32745e220dd87c766d84dd",
+    "native60-1256-first.json": "b334ed44426dfb824d1ef5537a37b09906b28605c958228194fc97ca2fa61ee1",
+    "native60-1256-repeat.json": "b334ed44426dfb824d1ef5537a37b09906b28605c958228194fc97ca2fa61ee1",
+    "native60-1257-first.json": "c31e981f5f75481417c2b368179cda4ac4dbbc2a8984aef1dab21721331b7fa2",
+    "native60-1257-repeat.json": "c31e981f5f75481417c2b368179cda4ac4dbbc2a8984aef1dab21721331b7fa2"
+  }
+}

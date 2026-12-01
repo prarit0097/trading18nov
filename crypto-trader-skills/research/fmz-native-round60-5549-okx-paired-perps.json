@@ -1,0 +1,390 @@
+{
+  "coverage": [
+    [
+      5549,
+      "Tested · authored OKX paired perpetual lifecycle",
+      "Unchanged source and authentic publisher settings ran on historical OKX BTC/ETH trades, depth, venue price limits, marks and H1 inputs. A separately labeled tutorial 0.1% grid sensitivity exercises closed reductions without changing the code."
+    ]
+  ],
+  "results": [
+    {
+      "id": 5549,
+      "group": "FMZ paired OKX perpetual / Publisher settings, forming H1",
+      "market": "OKX BTC and ETH USDT perpetual",
+      "period": "2024-07-01 00:15–04:15 UTC",
+      "interval": "2s decisions and 100 H1 ratio bars",
+      "exit": "Weighted-entry position reductions, one leg per fill",
+      "quote_currency": "USDT",
+      "trades": 0,
+      "unsettled": 2,
+      "gross_wins": 0,
+      "net_wins": 0,
+      "fee_wins": 0,
+      "gross": 0.0,
+      "fees": 0.0,
+      "after_fees": 0.0,
+      "net": 0.0,
+      "execution": 0,
+      "funding": 0,
+      "gross_dd": 0.0,
+      "fee_dd": 0.0,
+      "net_dd": 0.0,
+      "net_dd_pct": 0.0,
+      "realized_gross": 0.0,
+      "realized_after_fees": -0.17984785,
+      "realized_net": -0.17984785
+    },
+    {
+      "id": 5549,
+      "group": "FMZ paired OKX perpetual / Tutorial grid sensitivity, forming H1",
+      "market": "OKX BTC and ETH USDT perpetual",
+      "period": "2024-07-01 00:15–04:15 UTC",
+      "interval": "2s decisions and 100 H1 ratio bars",
+      "exit": "Weighted-entry position reductions, one leg per fill",
+      "quote_currency": "USDT",
+      "trades": 35,
+      "unsettled": 2,
+      "gross_wins": 19,
+      "net_wins": 19,
+      "fee_wins": 19,
+      "gross": 14.20867773796918,
+      "fees": 6.160240531456084,
+      "after_fees": 8.048437206513096,
+      "net": 8.048437206513096,
+      "execution": 0,
+      "funding": 0,
+      "gross_dd": 2.6740438016528927,
+      "fee_dd": 2.863506779752066,
+      "net_dd": 2.863506779752066,
+      "net_dd_pct": 0.0002863506779752066,
+      "realized_gross": 14.20867773796918,
+      "realized_after_fees": 6.31997823796918,
+      "realized_net": 6.31997823796918
+    },
+    {
+      "id": 5549,
+      "group": "FMZ paired OKX perpetual / Tutorial grid sensitivity, completed H1",
+      "market": "OKX BTC and ETH USDT perpetual",
+      "period": "2024-07-01 00:15–04:15 UTC",
+      "interval": "2s decisions and 100 H1 ratio bars",
+      "exit": "Weighted-entry position reductions, one leg per fill",
+      "quote_currency": "USDT",
+      "trades": 34,
+      "unsettled": 2,
+      "gross_wins": 18,
+      "net_wins": 18,
+      "fee_wins": 18,
+      "gross": 13.326377437844352,
+      "fees": 6.175079435798984,
+      "after_fees": 7.151298002045368,
+      "net": 7.151298002045368,
+      "execution": 0,
+      "funding": 0,
+      "gross_dd": 2.6805619834710743,
+      "fee_dd": 2.8700217024793386,
+      "net_dd": 2.8700217024793386,
+      "net_dd_pct": 0.0002870021702479339,
+      "realized_gross": 13.326377437844352,
+      "realized_after_fees": 5.423166187844353,
+      "realized_net": 5.423166187844353
+    }
+  ],
+  "audits": [
+    {
+      "case": "Publisher settings, forming H1",
+      "cap_or_margin_rejections": {},
+      "fill_slices": 2,
+      "close_slices": 0,
+      "fee_all_fills": 0.17984785,
+      "marked_pnl": 0.46955215,
+      "marked_dd": 1.06324785,
+      "terminal_contracts": [
+        "-0.3",
+        "0.5"
+      ]
+    },
+    {
+      "case": "Tutorial grid sensitivity, forming H1",
+      "cap_or_margin_rejections": {},
+      "fill_slices": 88,
+      "close_slices": 35,
+      "fee_all_fills": 7.8886995,
+      "marked_pnl": 5.7165005,
+      "marked_dd": 10.43788905,
+      "terminal_contracts": [
+        "-2.7",
+        "5.0"
+      ]
+    },
+    {
+      "case": "Tutorial grid sensitivity, completed H1",
+      "cap_or_margin_rejections": {},
+      "fill_slices": 87,
+      "close_slices": 34,
+      "fee_all_fills": 7.90321125,
+      "marked_pnl": 6.06008875,
+      "marked_dd": 10.43788905,
+      "terminal_contracts": [
+        "-2.7",
+        "5.0"
+      ]
+    }
+  ],
+  "scope": "One-way position model, 10,000 USDT starting cash, full-notional margin, 5 bp fee per fill, zero added request latency, observed top-five crossing and immediate unmatched cancellation. The observed dated one-decimal lot differs from current metadata, while exchange H1 volume confirms dated contract values. Marked output samples two-second polls. Closed rows count individual position-reduction fill slices, not paired flat-to-flat campaigns. No funding timestamp fell inside the sample.",
+  "raw_order_and_indicator_witnesses_checked": 825,
+  "source": {
+    "body_sha256": "2d3ee8acc451c1967fc9262df02648e831326f4885449882b8ad287f94e3f985",
+    "document_sha256": "07143a7ed27e82cd08b094df2346acbd7f78b44f5f67cc0f73238d956938da82",
+    "page_sha256": "2dba213a653499fd8a7fc907f6d2ce69cf3f0f8ff759f6159745b45dc381362b",
+    "url": "https://www.fmz.com/strategy/456143",
+    "publisher_args": {
+      "Pair_A": "BTC",
+      "Pair_B": "ETH",
+      "Quote": "USDT",
+      "Pct": 0.01,
+      "Trade_Value": 200,
+      "Ice_Value": 200,
+      "Max_Value": 2000,
+      "N": 100,
+      "Interval": 2
+    }
+  },
+  "adapters": {
+    "BTC-USDT-SWAP": {
+      "contract": "0.01",
+      "price_precision": 1,
+      "amount_precision": 1,
+      "lot": "0.1",
+      "minimum": "0.1",
+      "funding_timestamps": [
+        1719820800000000
+      ],
+      "raw": {
+        "2024-07-01-okex-swap-BTC-USDT-SWAP-book_snapshot_5.csv.gz": {
+          "sha256": "774bb89dc370681c677ca61159457b592e62e0c4bdec60efbe71776979ffb000",
+          "url": "https://datasets.tardis.dev/v1/okex-swap/book_snapshot_5/2024/07/01/BTC-USDT-SWAP.csv.gz"
+        },
+        "2024-07-01-okex-swap-BTC-USDT-SWAP-quotes.csv.gz": {
+          "sha256": "e71b27989de012a58db67ff19099cf99f3fef0b0980b46388034b74c6e04da28",
+          "url": "https://datasets.tardis.dev/v1/okex-swap/quotes/2024/07/01/BTC-USDT-SWAP.csv.gz"
+        },
+        "2024-07-01-okex-swap-BTC-USDT-SWAP-derivative_ticker.csv.gz": {
+          "sha256": "57773fac990d1d718375eeb0761afd106318fd4f1f95c97c30f3207ba5d1e22c",
+          "url": "https://datasets.tardis.dev/v1/okex-swap/derivative_ticker/2024/07/01/BTC-USDT-SWAP.csv.gz"
+        }
+      },
+      "observed_grid": {
+        "price": "0.1",
+        "amount": "0.1"
+      }
+    },
+    "ETH-USDT-SWAP": {
+      "contract": "0.1",
+      "price_precision": 2,
+      "amount_precision": 1,
+      "lot": "0.1",
+      "minimum": "0.1",
+      "funding_timestamps": [
+        1719820800000000
+      ],
+      "raw": {
+        "2024-07-01-okex-swap-ETH-USDT-SWAP-book_snapshot_5.csv.gz": {
+          "sha256": "845f0de7e3a2cb403749dccf413abe415fc2e5bd1f51daf814e1523cd4a2d088",
+          "url": "https://datasets.tardis.dev/v1/okex-swap/book_snapshot_5/2024/07/01/ETH-USDT-SWAP.csv.gz"
+        },
+        "2024-07-01-okex-swap-ETH-USDT-SWAP-quotes.csv.gz": {
+          "sha256": "05a17094c885ea51af29a19481a3314247dc6b883bbb59635ddc4927db8b50a5",
+          "url": "https://datasets.tardis.dev/v1/okex-swap/quotes/2024/07/01/ETH-USDT-SWAP.csv.gz"
+        },
+        "2024-07-01-okex-swap-ETH-USDT-SWAP-derivative_ticker.csv.gz": {
+          "sha256": "ddb5887b67a17c68c439a5a420474d8ffb1390d56116500292cfbbf55c77dd89",
+          "url": "https://datasets.tardis.dev/v1/okex-swap/derivative_ticker/2024/07/01/ETH-USDT-SWAP.csv.gz"
+        }
+      },
+      "observed_grid": {
+        "price": "0.01",
+        "amount": "0.1"
+      }
+    }
+  },
+  "input_files": {
+    "author-5549.html": {
+      "url": "https://www.fmz.com/strategy/456143",
+      "sha256": "2dba213a653499fd8a7fc907f6d2ce69cf3f0f8ff759f6159745b45dc381362b",
+      "bytes": 763956
+    },
+    "tardis-okex-swap.json": {
+      "url": "https://api.tardis.dev/v1/exchanges/okex-swap",
+      "sha256": "9651bd209e2414d4f606bbd7350dfddbcb5dcd4a5f9addad78e1f234b9592f7b",
+      "bytes": 305799
+    },
+    "BTC-USDT-SWAP-trades.csv.gz": {
+      "url": "https://datasets.tardis.dev/v1/okex-swap/trades/2024/07/01/BTC-USDT-SWAP.csv.gz",
+      "sha256": "546691cf1196eb0c349bed95a5ccd98233de9a2f3b65775f2d1e268880afae92",
+      "bytes": 9812078
+    },
+    "BTC-USDT-SWAP-hourly.json": {
+      "url": "https://app.okx.com/api/v5/market/history-candles?instId=BTC-USDT-SWAP&bar=1H&after=1719810900000&limit=120",
+      "sha256": "297af911a2c6038eb81fe1c70d99da68e251e8efcf7816798641174430368d40",
+      "bytes": 11789
+    },
+    "BTC-USDT-SWAP-instrument.json": {
+      "url": "https://app.okx.com/api/v5/public/instruments?instType=SWAP&instId=BTC-USDT-SWAP",
+      "sha256": "1a6eeb4c4cc625067010d0110718feaee4a6f03becc60f661b800acb4f5ac4e2",
+      "bytes": 1117
+    },
+    "ETH-USDT-SWAP-trades.csv.gz": {
+      "url": "https://datasets.tardis.dev/v1/okex-swap/trades/2024/07/01/ETH-USDT-SWAP.csv.gz",
+      "sha256": "057d80cb82520f2155287c6faa3a3d6588eb3563ded3c513d94083d3ab420fe1",
+      "bytes": 8266544
+    },
+    "ETH-USDT-SWAP-hourly.json": {
+      "url": "https://app.okx.com/api/v5/market/history-candles?instId=ETH-USDT-SWAP&bar=1H&after=1719810900000&limit=120",
+      "sha256": "8448aa67fc012395e9d11d3cea98bba73eda18470ccf10a0450ee38c525e427f",
+      "bytes": 11829
+    },
+    "ETH-USDT-SWAP-instrument.json": {
+      "url": "https://app.okx.com/api/v5/public/instruments?instType=SWAP&instId=ETH-USDT-SWAP",
+      "sha256": "5e5de901b73c7236f43fff8e6086cacac133d7d8cdbd02a7c229d865dbde784c",
+      "bytes": 1116
+    },
+    "caps-000.jsonl.gz": {
+      "url": "https://api.tardis.dev/v1/data-feeds/okex-swap?from=2024-07-01&offset=0&sliceSize=10&filters=%5B%7B%22channel%22%3A%22price-limit%22%2C%22symbols%22%3A%5B%22BTC-USDT-SWAP%22%2C%22ETH-USDT-SWAP%22%5D%7D%5D",
+      "sha256": "3eb89c10c9789a7e55aa2fe7e1304aaea3757f5823ffa3371519102d21919dd6",
+      "bytes": 15256
+    },
+    "caps-010.jsonl.gz": {
+      "url": "https://api.tardis.dev/v1/data-feeds/okex-swap?from=2024-07-01&offset=10&sliceSize=10&filters=%5B%7B%22channel%22%3A%22price-limit%22%2C%22symbols%22%3A%5B%22BTC-USDT-SWAP%22%2C%22ETH-USDT-SWAP%22%5D%7D%5D",
+      "sha256": "334df9632d0613a0c15ce724a65a7b0057e8cc88bd86f5c5af0cb1ad6b6292e7",
+      "bytes": 15763
+    },
+    "caps-020.jsonl.gz": {
+      "url": "https://api.tardis.dev/v1/data-feeds/okex-swap?from=2024-07-01&offset=20&sliceSize=10&filters=%5B%7B%22channel%22%3A%22price-limit%22%2C%22symbols%22%3A%5B%22BTC-USDT-SWAP%22%2C%22ETH-USDT-SWAP%22%5D%7D%5D",
+      "sha256": "ffc5d52f590d0a9db15ed3fdb88c494667510e901907437156803bf01f6756e7",
+      "bytes": 14720
+    },
+    "caps-030.jsonl.gz": {
+      "url": "https://api.tardis.dev/v1/data-feeds/okex-swap?from=2024-07-01&offset=30&sliceSize=10&filters=%5B%7B%22channel%22%3A%22price-limit%22%2C%22symbols%22%3A%5B%22BTC-USDT-SWAP%22%2C%22ETH-USDT-SWAP%22%5D%7D%5D",
+      "sha256": "8acac53eb12b8a37a86c571200cfee39d1e5410e25c840d247b363bd6c864bc4",
+      "bytes": 14986
+    },
+    "caps-040.jsonl.gz": {
+      "url": "https://api.tardis.dev/v1/data-feeds/okex-swap?from=2024-07-01&offset=40&sliceSize=10&filters=%5B%7B%22channel%22%3A%22price-limit%22%2C%22symbols%22%3A%5B%22BTC-USDT-SWAP%22%2C%22ETH-USDT-SWAP%22%5D%7D%5D",
+      "sha256": "3056188ab09ad2e8524c1e15d99ec7352dc36bfe20a15e90716d09a4199eaf03",
+      "bytes": 14483
+    },
+    "caps-050.jsonl.gz": {
+      "url": "https://api.tardis.dev/v1/data-feeds/okex-swap?from=2024-07-01&offset=50&sliceSize=10&filters=%5B%7B%22channel%22%3A%22price-limit%22%2C%22symbols%22%3A%5B%22BTC-USDT-SWAP%22%2C%22ETH-USDT-SWAP%22%5D%7D%5D",
+      "sha256": "d3bc95b7fde4a961cd1dc7e9b2cc516eb6f057f20f55145669c94476f748038d",
+      "bytes": 14233
+    },
+    "caps-060.jsonl.gz": {
+      "url": "https://api.tardis.dev/v1/data-feeds/okex-swap?from=2024-07-01&offset=60&sliceSize=10&filters=%5B%7B%22channel%22%3A%22price-limit%22%2C%22symbols%22%3A%5B%22BTC-USDT-SWAP%22%2C%22ETH-USDT-SWAP%22%5D%7D%5D",
+      "sha256": "0ae29bbec9733a17840c89269a32825a573fcc4205cbc64a37dc42ba2f5cbb8b",
+      "bytes": 17722
+    },
+    "caps-070.jsonl.gz": {
+      "url": "https://api.tardis.dev/v1/data-feeds/okex-swap?from=2024-07-01&offset=70&sliceSize=10&filters=%5B%7B%22channel%22%3A%22price-limit%22%2C%22symbols%22%3A%5B%22BTC-USDT-SWAP%22%2C%22ETH-USDT-SWAP%22%5D%7D%5D",
+      "sha256": "b1564277bb8c7a7a0d74b2fa6ccc32e2f5ead54220a477073d673958a9aef3d7",
+      "bytes": 20129
+    },
+    "caps-080.jsonl.gz": {
+      "url": "https://api.tardis.dev/v1/data-feeds/okex-swap?from=2024-07-01&offset=80&sliceSize=10&filters=%5B%7B%22channel%22%3A%22price-limit%22%2C%22symbols%22%3A%5B%22BTC-USDT-SWAP%22%2C%22ETH-USDT-SWAP%22%5D%7D%5D",
+      "sha256": "4b15ff5d30f8430b9a70c9ceb60f8440a94f9cbbd5261b08e9357993a7431e28",
+      "bytes": 18545
+    },
+    "caps-090.jsonl.gz": {
+      "url": "https://api.tardis.dev/v1/data-feeds/okex-swap?from=2024-07-01&offset=90&sliceSize=10&filters=%5B%7B%22channel%22%3A%22price-limit%22%2C%22symbols%22%3A%5B%22BTC-USDT-SWAP%22%2C%22ETH-USDT-SWAP%22%5D%7D%5D",
+      "sha256": "bcc8a81c1d5e007f40c4528a36dca136254be9a635ed88fba239fed67d64ccdb",
+      "bytes": 18497
+    },
+    "caps-100.jsonl.gz": {
+      "url": "https://api.tardis.dev/v1/data-feeds/okex-swap?from=2024-07-01&offset=100&sliceSize=10&filters=%5B%7B%22channel%22%3A%22price-limit%22%2C%22symbols%22%3A%5B%22BTC-USDT-SWAP%22%2C%22ETH-USDT-SWAP%22%5D%7D%5D",
+      "sha256": "fdd8c6545dd9f46dabb6652dd382930e10c2d14fd4198951943e85066cd86d5c",
+      "bytes": 17124
+    },
+    "caps-110.jsonl.gz": {
+      "url": "https://api.tardis.dev/v1/data-feeds/okex-swap?from=2024-07-01&offset=110&sliceSize=10&filters=%5B%7B%22channel%22%3A%22price-limit%22%2C%22symbols%22%3A%5B%22BTC-USDT-SWAP%22%2C%22ETH-USDT-SWAP%22%5D%7D%5D",
+      "sha256": "9cf0c14c7f29f5aa4c10b293497210a44e7e0391c10ea9395125df35efa46fb2",
+      "bytes": 16822
+    },
+    "caps-120.jsonl.gz": {
+      "url": "https://api.tardis.dev/v1/data-feeds/okex-swap?from=2024-07-01&offset=120&sliceSize=10&filters=%5B%7B%22channel%22%3A%22price-limit%22%2C%22symbols%22%3A%5B%22BTC-USDT-SWAP%22%2C%22ETH-USDT-SWAP%22%5D%7D%5D",
+      "sha256": "21e136ec608b79cdfe156af199d9f1972649bf6f4629cf570a56cb4f24a70c3d",
+      "bytes": 17902
+    },
+    "caps-130.jsonl.gz": {
+      "url": "https://api.tardis.dev/v1/data-feeds/okex-swap?from=2024-07-01&offset=130&sliceSize=10&filters=%5B%7B%22channel%22%3A%22price-limit%22%2C%22symbols%22%3A%5B%22BTC-USDT-SWAP%22%2C%22ETH-USDT-SWAP%22%5D%7D%5D",
+      "sha256": "214219f0e4f74cf57ca165fb3a1e5e46286cf7c82e47a3d2ecb3ef0413a94a59",
+      "bytes": 17599
+    },
+    "caps-140.jsonl.gz": {
+      "url": "https://api.tardis.dev/v1/data-feeds/okex-swap?from=2024-07-01&offset=140&sliceSize=10&filters=%5B%7B%22channel%22%3A%22price-limit%22%2C%22symbols%22%3A%5B%22BTC-USDT-SWAP%22%2C%22ETH-USDT-SWAP%22%5D%7D%5D",
+      "sha256": "2b5a9cffef64202c7bdc31ccc4cccea68203b0cc9c66221100b2f26446b95377",
+      "bytes": 15863
+    },
+    "caps-150.jsonl.gz": {
+      "url": "https://api.tardis.dev/v1/data-feeds/okex-swap?from=2024-07-01&offset=150&sliceSize=10&filters=%5B%7B%22channel%22%3A%22price-limit%22%2C%22symbols%22%3A%5B%22BTC-USDT-SWAP%22%2C%22ETH-USDT-SWAP%22%5D%7D%5D",
+      "sha256": "08029fd7b6dd7649631c59d7766feb6957a9cf426ed819e5dabd5fe7533c0919",
+      "bytes": 16797
+    },
+    "caps-160.jsonl.gz": {
+      "url": "https://api.tardis.dev/v1/data-feeds/okex-swap?from=2024-07-01&offset=160&sliceSize=10&filters=%5B%7B%22channel%22%3A%22price-limit%22%2C%22symbols%22%3A%5B%22BTC-USDT-SWAP%22%2C%22ETH-USDT-SWAP%22%5D%7D%5D",
+      "sha256": "a9eb1ee1b66538473e1a6b5ae45fdf6f3d4d97e2348ff98c58f33ddeb05020aa",
+      "bytes": 16371
+    },
+    "caps-170.jsonl.gz": {
+      "url": "https://api.tardis.dev/v1/data-feeds/okex-swap?from=2024-07-01&offset=170&sliceSize=10&filters=%5B%7B%22channel%22%3A%22price-limit%22%2C%22symbols%22%3A%5B%22BTC-USDT-SWAP%22%2C%22ETH-USDT-SWAP%22%5D%7D%5D",
+      "sha256": "fe700389629fe00bea52a5c27adb5330f056cce07299726a8d5f07511a4a0594",
+      "bytes": 14948
+    },
+    "caps-180.jsonl.gz": {
+      "url": "https://api.tardis.dev/v1/data-feeds/okex-swap?from=2024-07-01&offset=180&sliceSize=10&filters=%5B%7B%22channel%22%3A%22price-limit%22%2C%22symbols%22%3A%5B%22BTC-USDT-SWAP%22%2C%22ETH-USDT-SWAP%22%5D%7D%5D",
+      "sha256": "566c9fb04f0c0c1476fb087e44f6af15fe34fe81fa261a4c0a75203828901af7",
+      "bytes": 15092
+    },
+    "caps-190.jsonl.gz": {
+      "url": "https://api.tardis.dev/v1/data-feeds/okex-swap?from=2024-07-01&offset=190&sliceSize=10&filters=%5B%7B%22channel%22%3A%22price-limit%22%2C%22symbols%22%3A%5B%22BTC-USDT-SWAP%22%2C%22ETH-USDT-SWAP%22%5D%7D%5D",
+      "sha256": "026397b4a3a3310ccf509bffb786c18690fcfd45e2e2ba1e9167064933281b6b",
+      "bytes": 14032
+    },
+    "caps-200.jsonl.gz": {
+      "url": "https://api.tardis.dev/v1/data-feeds/okex-swap?from=2024-07-01&offset=200&sliceSize=10&filters=%5B%7B%22channel%22%3A%22price-limit%22%2C%22symbols%22%3A%5B%22BTC-USDT-SWAP%22%2C%22ETH-USDT-SWAP%22%5D%7D%5D",
+      "sha256": "caaa2fab1234d98d3af7e8317e17b160d79f772432d08eb0baf3a51116a15976",
+      "bytes": 13121
+    },
+    "caps-210.jsonl.gz": {
+      "url": "https://api.tardis.dev/v1/data-feeds/okex-swap?from=2024-07-01&offset=210&sliceSize=10&filters=%5B%7B%22channel%22%3A%22price-limit%22%2C%22symbols%22%3A%5B%22BTC-USDT-SWAP%22%2C%22ETH-USDT-SWAP%22%5D%7D%5D",
+      "sha256": "9b2497f275c6bd3f5e77d31c06ac69668863cc98bd07533316f0010a3148a649",
+      "bytes": 14613
+    },
+    "caps-220.jsonl.gz": {
+      "url": "https://api.tardis.dev/v1/data-feeds/okex-swap?from=2024-07-01&offset=220&sliceSize=10&filters=%5B%7B%22channel%22%3A%22price-limit%22%2C%22symbols%22%3A%5B%22BTC-USDT-SWAP%22%2C%22ETH-USDT-SWAP%22%5D%7D%5D",
+      "sha256": "556c0da6e72e5e6cbc569409a2ea7f0a87e2732afef8a30e064c5fd62c70ea26",
+      "bytes": 13771
+    },
+    "caps-230.jsonl.gz": {
+      "url": "https://api.tardis.dev/v1/data-feeds/okex-swap?from=2024-07-01&offset=230&sliceSize=10&filters=%5B%7B%22channel%22%3A%22price-limit%22%2C%22symbols%22%3A%5B%22BTC-USDT-SWAP%22%2C%22ETH-USDT-SWAP%22%5D%7D%5D",
+      "sha256": "2ba5559f7b7afeb05d2d7c8782c8ac98cce4b0c0ccb9d8279221baa27a20d7df",
+      "bytes": 12650
+    },
+    "caps-240.jsonl.gz": {
+      "url": "https://api.tardis.dev/v1/data-feeds/okex-swap?from=2024-07-01&offset=240&sliceSize=10&filters=%5B%7B%22channel%22%3A%22price-limit%22%2C%22symbols%22%3A%5B%22BTC-USDT-SWAP%22%2C%22ETH-USDT-SWAP%22%5D%7D%5D",
+      "sha256": "8d58e830f94276dd2c498a5c0721ed33949f63aa9b982b8a627147c5e085e2cd",
+      "bytes": 13787
+    },
+    "caps-250.jsonl.gz": {
+      "url": "https://api.tardis.dev/v1/data-feeds/okex-swap?from=2024-07-01&offset=250&sliceSize=10&filters=%5B%7B%22channel%22%3A%22price-limit%22%2C%22symbols%22%3A%5B%22BTC-USDT-SWAP%22%2C%22ETH-USDT-SWAP%22%5D%7D%5D",
+      "sha256": "62e074f8a506f225b4ac7bccf5e44841d0352c8dc50110c7efc92dc5543cb110",
+      "bytes": 12813
+    }
+  },
+  "hashes": {
+    "receipt": "3d8d330c30b030bd40c9ab81b27803d02cb5904d06b6c94d4624e8ea795d3b48",
+    "input": "902e758bbe2f230e9c1945358c70e21638cbfeeb52e66377244cb4961f4b09cf",
+    "worker": "4591d7e6426aaa416b40cc4beb8ce987d1a8c1ffac2bffde1d62cc46699a51f1",
+    "fetch_pair5549.py": "ebbaa96deb9af1d8c861f28562aef97d42aa80d56c3710586c1a2170d0f399e3",
+    "stage_pair5549.py": "0f36e0a47b572595171cf042af421e5f4ae01adfe88a8600f412c590c13b6873",
+    "verify_pair5549.py": "f68a2abd710cfbb775e396048b49bfcec92d21e63a9b4a9f66f80598f86ef1e9"
+  }
+}
