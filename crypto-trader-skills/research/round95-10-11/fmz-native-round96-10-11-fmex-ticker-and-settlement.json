@@ -1,0 +1,499 @@
+{
+  "round": 96,
+  "status": "pending",
+  "strategy_ids": [
+    10,
+    11
+  ],
+  "coverage": [
+    [
+      10,
+      "Pending \u00b7 archived official FMEX API and representative ladder intents verified",
+      "Venue-authored schemas and 11 genuine BTCUSD_P top-of-book snapshots support observed price and order-intent checks. Manual seed price, precise poll timestamps, order execution, cost/funding and creditor credit remain unverified."
+    ],
+    [
+      11,
+      "Pending \u00b7 archived official FMEX API and representative ladder intents verified",
+      "Venue-authored schemas and 11 genuine BTCUSD_P top-of-book snapshots support observed price and order-intent checks. Manual seed price, precise poll timestamps, order execution, cost/funding and creditor credit remain unverified."
+    ]
+  ],
+  "results": [],
+  "metrics": {
+    "win_rate": "Unmeasured",
+    "gross_pnl": "Unmeasured",
+    "net_pnl": "Unmeasured",
+    "drawdown": "Unmeasured"
+  },
+  "strategies": {
+    "10": {
+      "source_sha256": "b9c5e73c73499e321a80a10c991f6b24861621f3ac66b9a819d468c51aa6075a",
+      "document_sha256": "abac7a99790b413272b26cfbe0fb3dfcca1eff3aad1b2b906666b66cafd89794",
+      "settings": {
+        "Argument": "Default",
+        "Url": "https://api.fmex.com",
+        "maxPrice": 30000,
+        "minPrice": 9000,
+        "g_maxHoldingLong": 5000,
+        "g_maxHoldingShort": 32000,
+        "sp_baseAmountShort": 25000,
+        "sp_perAmount": 600,
+        "sp_baseAmountLong": 500,
+        "Interval": 3,
+        "RetryInterval": 1000,
+        "Debug": true,
+        "EnableErrorFilter": false,
+        "ApiList": "GetAccount,GetDepth,GetTicker,GetRecords,GetTrades,GetOrders,SetContractType"
+      },
+      "publisher": "https://www.fmz.com/strategy/178417",
+      "startup_position_rule": "Author describes manual predecessor position 1\u20131000 USD face, directional; recorded actual position and entry price absent.",
+      "ranking_vs_near_book": "Normal near-book ladder operates inside a position loop; source retains separate top-size imbalance ladder when flat.",
+      "shutdown": "Cancels working orders. The code does not flatten positions at shutdown.",
+      "matches_reader_defined_but_unused": true,
+      "accounts_reader_defined_but_unused": true,
+      "does_not_emit_log_profit_or_reward_credit": true,
+      "controls": {
+        "below_configured_min_with_oversize_position": {
+          "op": "order_intent",
+          "sample": 1,
+          "synthetic_elapsed_ms": 60000,
+          "onexit": false,
+          "type": "MARKET",
+          "direction": "LONG",
+          "quantity": 1200,
+          "price": null,
+          "post_only": false
+        },
+        "hypothetical_unrelated_position_also_activates_near_quotes": true,
+        "market_reduction_even_when_normal_placing_paused": true
+      }
+    },
+    "11": {
+      "source_sha256": "4b24630339d8234b71be805fbbb2696801cc933f57e0604a0a95afcd673f7bb3",
+      "document_sha256": "7d37eee202cf679f50fd7d01263b494808a01ef53ceeb7e13b23d24aa36ddfc6",
+      "settings": {
+        "Argument": "Default",
+        "Url": "https://api.fmex.com",
+        "maxPrice": 30000,
+        "minPrice": 9000,
+        "g_maxHoldingLong": 21000,
+        "g_maxHoldingShort": 5000,
+        "sp_baseAmountLong": 18000,
+        "sp_baseAmountShort": 600,
+        "sp_perAmount": 800,
+        "Interval": 3,
+        "RetryInterval": 5000,
+        "Debug": true,
+        "EnableErrorFilter": false,
+        "ApiList": "GetAccount,GetDepth,GetTicker,GetRecords,GetTrades,GetOrders,SetContractType"
+      },
+      "publisher": "https://www.fmz.com/strategy/178347",
+      "startup_position_rule": "Author describes manual predecessor position 1\u20131000 USD face, directional; recorded actual position and entry price absent.",
+      "ranking_vs_near_book": "Normal near-book ladder operates inside a position loop; source retains separate top-size imbalance ladder when flat.",
+      "shutdown": "Cancels working orders. The code does not flatten positions at shutdown.",
+      "matches_reader_defined_but_unused": true,
+      "accounts_reader_defined_but_unused": true,
+      "does_not_emit_log_profit_or_reward_credit": true,
+      "controls": {
+        "below_configured_min_with_oversize_position": {
+          "op": "order_intent",
+          "sample": 1,
+          "synthetic_elapsed_ms": 60000,
+          "onexit": false,
+          "type": "MARKET",
+          "direction": "SHORT",
+          "quantity": 800,
+          "price": null,
+          "post_only": false
+        },
+        "hypothetical_unrelated_position_also_activates_near_quotes": true,
+        "market_reduction_even_when_normal_placing_paused": true
+      }
+    }
+  },
+  "dated_issuer_api_and_fee_evidence": {
+    "issuer_document_archive": "https://web.archive.org/web/20200311155348id_/https://developer.fmex.com/zh.html",
+    "sha256": "f2b82fad3eb9f0d40811008d6d72d37efcafd92eaa48f8388cb1329d631510ca",
+    "title": "FMex API Documentation",
+    "documented_public_history": "The public API delivers recent market data. The documentation refers customers to venue support for a full series or historical data.",
+    "ticker_field_mapping": {
+      "0": "last trade price",
+      "1": "last trade contracts",
+      "2": "best bid",
+      "3": "best bid quantity",
+      "4": "best ask",
+      "5": "best ask quantity",
+      "9": "rolling 24-hour contracts",
+      "10": "rolling 24-hour BTC amount"
+    },
+    "exchange_order_matching": "/v3/contracts/orders/<order_id>/matches",
+    "positions": "/v3/broker/auth/contracts/positions",
+    "daily_volume": "/v3/broker/auth/contracts/trade_volumes",
+    "daily_fee": "/v3/broker/auth/contracts/user_fees",
+    "official_documentation_example_unattributed": {
+      "observed_taker_false": true,
+      "sample_qty_contracts": "994",
+      "sample_inverse_price": "13403",
+      "posted_fee_btc": "-0.000018540625233156",
+      "inverse_rate_recomputed_ratio": "-0.0002499999999999898068410462777",
+      "example_signed_maker_rate_ratio": "-0.00025",
+      "apparent_utc_timestamp": "2019-08-20T04:32:14.853000+00:00",
+      "evidentiary_boundary": "The example demonstrates fee units and sign. It does not attest general rates, live production fills or eligibility for either strategy."
+    }
+  },
+  "public_history_checks": [
+    {
+      "url": "https://developer.fmex.com/zh.html",
+      "transport_error": "<urlopen error [Errno 11002] getaddrinfo failed>"
+    },
+    {
+      "url": "https://api.fmex.com/v2/market/ticker/BTCUSD_P",
+      "transport_error": "<urlopen error [Errno 11002] getaddrinfo failed>"
+    },
+    {
+      "url": "https://api.fmextest.net/v2/market/ticker/BTCUSD_P",
+      "transport_error": "<urlopen error [Errno 11001] getaddrinfo failed>"
+    },
+    {
+      "url": "https://api.testnet.fmex.com/v2/market/ticker/BTCUSD_P",
+      "transport_error": "<urlopen error [Errno 11002] getaddrinfo failed>"
+    },
+    {
+      "url": "https://api.fmex.com/v2/market/trades/BTCUSD_P",
+      "transport_error": "<urlopen error [Errno 11002] getaddrinfo failed>"
+    },
+    {
+      "url": "https://archive.org/wayback/available?url=https%3A%2F%2Fdeveloper.fmex.com%2Fzh.html&timestamp=20200930",
+      "http": 200,
+      "resolved_url": "https://archive.org/wayback/available?url=https%3A%2F%2Fdeveloper.fmex.com%2Fzh.html&timestamp=20200930",
+      "body_prefix_sha256": "035ef5b8d4544f2e193898e39ee1542e244e75587b203af24be6eddc03de9296",
+      "archive_availability": {
+        "url": "https://developer.fmex.com/zh.html",
+        "archived_snapshots": {
+          "closest": {
+            "status": "200",
+            "available": true,
+            "url": "http://web.archive.org/web/20200311155348/https://developer.fmex.com/zh.html",
+            "timestamp": "20200311155348"
+          }
+        },
+        "timestamp": "20200930"
+      }
+    },
+    {
+      "url": "https://archive.org/wayback/available?url=https%3A%2F%2Fapi.fmex.com%2Fv2%2Fmarket%2Fticker%2FBTCUSD_P&timestamp=20200930",
+      "http": 200,
+      "resolved_url": "https://archive.org/wayback/available?url=https%3A%2F%2Fapi.fmex.com%2Fv2%2Fmarket%2Fticker%2FBTCUSD_P&timestamp=20200930",
+      "body_prefix_sha256": "df174d321b3607c0502da31eeb2b3ec08f79b178f1c9dab220c3a8f693472f15",
+      "archive_availability": {
+        "url": "https://api.fmex.com/v2/market/ticker/BTCUSD_P",
+        "archived_snapshots": {},
+        "timestamp": "20200930",
+        "error": {
+          "code": "timeout",
+          "message": "client timeout at 5.0 seconds"
+        }
+      }
+    },
+    {
+      "url": "https://archive.org/wayback/available?url=https%3A%2F%2Fapi.testnet.fmex.com%2Fv2%2Fmarket%2Fticker%2FBTCUSD_P&timestamp=20200930",
+      "http": 200,
+      "resolved_url": "https://archive.org/wayback/available?url=https%3A%2F%2Fapi.testnet.fmex.com%2Fv2%2Fmarket%2Fticker%2FBTCUSD_P&timestamp=20200930",
+      "body_prefix_sha256": "9e013df4c7df3d64a4f1d0f35f657cd84938cb0d8637a5c08ccbd477de847ad2",
+      "archive_availability": {
+        "url": "https://api.testnet.fmex.com/v2/market/ticker/BTCUSD_P",
+        "archived_snapshots": {},
+        "timestamp": "20200930",
+        "error": {
+          "code": "timeout",
+          "message": "client timeout at 5.0 seconds"
+        }
+      }
+    },
+    {
+      "url": "https://archive.org/wayback/available?url=https%3A%2F%2Fapi.fmex.com%2Fv2%2Fmarket%2Ftrades%2FBTCUSD_P&timestamp=20200930",
+      "http": 200,
+      "resolved_url": "https://archive.org/wayback/available?url=https%3A%2F%2Fapi.fmex.com%2Fv2%2Fmarket%2Ftrades%2FBTCUSD_P&timestamp=20200930",
+      "body_prefix_sha256": "ccbbfdc0f1f7795533d6bd0a33226840a2037c0f7a389c2c60e0d9fa5cd839bd",
+      "archive_availability": {
+        "url": "https://api.fmex.com/v2/market/trades/BTCUSD_P",
+        "archived_snapshots": {},
+        "timestamp": "20200930"
+      }
+    },
+    {
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&event=feed&eid=Futures_FMex&period=3600000&from=1601164800&to=1601510400&feeder=local&depth=5&trades=0&custom=0&symbol=BTC_USD.swap",
+      "http": 500,
+      "resolved_url": "https://q.fmz.com/data/history?detail=true&round=true&event=feed&eid=Futures_FMex&period=3600000&from=1601164800&to=1601510400&feeder=local&depth=5&trades=0&custom=0&symbol=BTC_USD.swap",
+      "body_prefix_sha256": "798187580ab1557b805a4a672dd2f6911da6572161dee748e7c26d33a2ee3487",
+      "platform_response": "Futures_FMex.BTC_USD.swap not found"
+    }
+  ],
+  "sources": {
+    "observed_FMEX_ticker_capture": "https://cppalliance.org/newsmedia/news/richards-september-update/",
+    "capture_publication_date": "2020-09-30",
+    "archive_replayed_rows_sha256": "d25f4a3b83513b180c60cdc5b51d2f87abb00ab901fd5c117f588af35c70ae4f",
+    "mirror_sha256": "451cc402a8acf70384cb2e328c69d842238a2c544499af873eddcf2a6ec6b7ba",
+    "FMEX_sustainable_mining_2019": "https://medium.com/@FCoinOfficial/zhang-jians-comprehensive-interpretation-about-the-first-appearance-of-fmex-contract-exchange-by-9cd633d760b4",
+    "debt_release_2020": "https://www.fmz.com/digest-topic/5834"
+  },
+  "frozen_artifact_reproduction_sha256": {
+    "fixtures10-11.json": "66411eb89fcdd89fd682fbe85e1923aeb1c43df23bfd63bfff652f877106b3ba",
+    "runtime10-11.json": "cfca295abe5fcbaece7cd90e5e66033f534138a30f1e0619015c82168ac7d664",
+    "replay_fmex10_11.cjs": "e3dc90e60f748784dd52e4df153e92ead646609c4281e2144b3619cf8148f40d",
+    "stage_fmex10_11.py": "03f5951d06c12a3154c0e94ef1982f055afbd039b5d15adb28cff98220403e80"
+  },
+  "observed_market_clips": {
+    "clock": "11 public ticker rows, 3 separately reported sessions; no raw time or request IDs. The replay uses fixed 3-second synthetic polls and isolated single-symbol state. The modeled position does not establish a historical bot submission.",
+    "clip_results": {
+      "1": {
+        "rows": 5,
+        "printed_last_price_range_usd": [
+          "10879",
+          "10879.5"
+        ],
+        "rolling_volume_changes": [
+          {
+            "last_price_usd": "10879.5",
+            "last_published_contract_qty": "1",
+            "rolling_contracts_delta": "1",
+            "rolling_btc_delta": "0.000091915990",
+            "same_price_fit_btc": "0.00009191598878624936807757709454",
+            "rounding_residual_btc": "1.21375063192242290546E-12"
+          },
+          {
+            "last_price_usd": "10879",
+            "last_published_contract_qty": "2",
+            "rolling_contracts_delta": "2",
+            "rolling_btc_delta": "0.000183840424",
+            "same_price_fit_btc": "0.0001838404265097895027116462910",
+            "rounding_residual_btc": "-2.5097895027116462910E-12"
+          },
+          {
+            "last_price_usd": "10879",
+            "last_published_contract_qty": "2",
+            "rolling_contracts_delta": "2",
+            "rolling_btc_delta": "0.000183840428",
+            "same_price_fit_btc": "0.0001838404265097895027116462910",
+            "rounding_residual_btc": "1.4902104972883537090E-12"
+          },
+          {
+            "last_price_usd": "10879",
+            "last_published_contract_qty": "1",
+            "rolling_contracts_delta": "1",
+            "rolling_btc_delta": "0.000091920217",
+            "same_price_fit_btc": "0.00009192021325489475135582314551",
+            "rounding_residual_btc": "3.74510524864417685449E-12"
+          }
+        ],
+        "public_source_last_prices": [
+          "10879",
+          "10879.5",
+          "10879",
+          "10879",
+          "10879"
+        ],
+        "checked_posted_limit_intent": {
+          "10": {
+            "seeded_near_and_imbalance_limit_count": 80,
+            "flat_imbalance_limit_count": 30,
+            "all_order_calls": [
+              "POST /v3/contracts/orders"
+            ],
+            "seeded_post_only_contracts_by_direction": {
+              "LONG": 48600,
+              "SHORT": 31800
+            },
+            "recorded_last_price_at_a_posted_level": 0,
+            "seeded_intent_price_spans": {
+              "LONG": [
+                10872,
+                10876
+              ],
+              "SHORT": [
+                10880.5,
+                10886.5
+              ]
+            }
+          },
+          "11": {
+            "seeded_near_and_imbalance_limit_count": 83,
+            "flat_imbalance_limit_count": 43,
+            "all_order_calls": [
+              "POST /v3/contracts/orders"
+            ],
+            "seeded_post_only_contracts_by_direction": {
+              "LONG": 106400,
+              "SHORT": 24000
+            },
+            "recorded_last_price_at_a_posted_level": 0,
+            "seeded_intent_price_spans": {
+              "LONG": [
+                10872,
+                10877.5
+              ],
+              "SHORT": [
+                10883,
+                10887
+              ]
+            }
+          }
+        }
+      },
+      "2": {
+        "rows": 5,
+        "printed_last_price_range_usd": [
+          "10859",
+          "10859.5"
+        ],
+        "rolling_volume_changes": [
+          {
+            "last_price_usd": "10859.5",
+            "last_published_contract_qty": "2",
+            "rolling_contracts_delta": "2",
+            "rolling_btc_delta": "0.000184170534",
+            "same_price_fit_btc": "0.0001841705419218196049541875777",
+            "rounding_residual_btc": "-7.9218196049541875777E-12"
+          },
+          {
+            "last_price_usd": "10859.5",
+            "last_published_contract_qty": "2",
+            "rolling_contracts_delta": "2",
+            "rolling_btc_delta": "0.000184170543",
+            "same_price_fit_btc": "0.0001841705419218196049541875777",
+            "rounding_residual_btc": "1.0781803950458124223E-12"
+          },
+          {
+            "last_price_usd": "10859",
+            "last_published_contract_qty": "1",
+            "rolling_contracts_delta": "2",
+            "rolling_btc_delta": "0.000184179024",
+            "same_price_fit_btc": "0.0001841790220093931301224790496",
+            "rounding_residual_btc": "1.9906068698775209504E-12"
+          },
+          {
+            "last_price_usd": "10859.5",
+            "last_published_contract_qty": "158",
+            "rolling_contracts_delta": "158",
+            "rolling_btc_delta": "0.014549472813",
+            "same_price_fit_btc": "0.01454947281182374879138081864",
+            "rounding_residual_btc": "1.17625120861918136E-12"
+          }
+        ],
+        "public_source_last_prices": [
+          "10859",
+          "10859.5",
+          "10859.5",
+          "10859",
+          "10859.5"
+        ],
+        "checked_posted_limit_intent": {
+          "10": {
+            "seeded_near_and_imbalance_limit_count": 50,
+            "flat_imbalance_limit_count": 0,
+            "all_order_calls": [
+              "POST /v3/contracts/orders"
+            ],
+            "seeded_post_only_contracts_by_direction": {
+              "LONG": 5400,
+              "SHORT": 21000
+            },
+            "recorded_last_price_at_a_posted_level": 0,
+            "seeded_intent_price_spans": {
+              "LONG": [
+                10854.5,
+                10856
+              ],
+              "SHORT": [
+                10860.5,
+                10866.5
+              ]
+            }
+          },
+          "11": {
+            "seeded_near_and_imbalance_limit_count": 40,
+            "flat_imbalance_limit_count": 0,
+            "all_order_calls": [
+              "POST /v3/contracts/orders"
+            ],
+            "seeded_post_only_contracts_by_direction": {
+              "LONG": 20000,
+              "SHORT": 7200
+            },
+            "recorded_last_price_at_a_posted_level": 0,
+            "seeded_intent_price_spans": {
+              "LONG": [
+                10854,
+                10857.5
+              ],
+              "SHORT": [
+                10863,
+                10864.5
+              ]
+            }
+          }
+        }
+      },
+      "3": {
+        "rows": 1,
+        "printed_last_price_range_usd": [
+          "10882",
+          "10882"
+        ],
+        "rolling_volume_changes": [],
+        "public_source_last_prices": [
+          "10882"
+        ],
+        "checked_posted_limit_intent": {
+          "10": {
+            "seeded_near_and_imbalance_limit_count": 16,
+            "flat_imbalance_limit_count": 6,
+            "all_order_calls": [
+              "POST /v3/contracts/orders"
+            ],
+            "seeded_post_only_contracts_by_direction": {
+              "LONG": 11880,
+              "SHORT": 4200
+            },
+            "recorded_last_price_at_a_posted_level": 0,
+            "seeded_intent_price_spans": {
+              "LONG": [
+                10875,
+                10879
+              ],
+              "SHORT": [
+                10883.5,
+                10889
+              ]
+            }
+          },
+          "11": {
+            "seeded_near_and_imbalance_limit_count": 17,
+            "flat_imbalance_limit_count": 9,
+            "all_order_calls": [
+              "POST /v3/contracts/orders"
+            ],
+            "seeded_post_only_contracts_by_direction": {
+              "LONG": 25600,
+              "SHORT": 1440
+            },
+            "recorded_last_price_at_a_posted_level": 0,
+            "seeded_intent_price_spans": {
+              "LONG": [
+                10875,
+                10880
+              ],
+              "SHORT": [
+                10886,
+                10887
+              ]
+            }
+          }
+        }
+      }
+    },
+    "precision": "Rolling volume deltas agree with the documented 1 USD face inverse convention at the displayed last price. One rolling volume transition is 2 contracts with last trade only 1, so ticker samples are not complete prints.",
+    "causal_scope": "All intent prices are away from every public last price in their respective clip. The wider unseen path can differ. No accepted order or strategy fill is inferred."
+  },
+  "debt_release_caveat": "2019 sustainable-mining FMEX token terms and later creditor debt credits use separate rules, with neither wallet payout attributable here.",
+  "required_next_evidence": "Exact BTCUSD_P timestamped ticker/depth and signed fills including manual starting inventory, native maker/taker and funding amounts, FMEX creditor rank/credit timestamps and effective cohort eligibility and realized BTC posting. Need attributable orders/cancels and a completed inventory cohort before scoring."
+}

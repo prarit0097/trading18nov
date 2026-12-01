@@ -1,0 +1,557 @@
+{
+  "strategy_id": 643,
+  "publisher_id": 157635,
+  "source_md_sha256": "125808d890147d2898263d46fad0377c607d135dd6ebe27b463c72b6ed0bce47",
+  "source_javascript_sha256": "e4558b8f326c331b7413056c911b5155c090d6479ee970df39a171d2abd3e119",
+  "coverage": [
+    [
+      643,
+      "Pending · on expiry original H1 gate blocks imbalance handling",
+      "At the November 1, 2019 weekly rollover the newly listed next-week contract has at most 16 H1 candles. In 18,799 market-driven BSV polls, the unchanged source skips the account position and all close calls. Original helper, BTC/ETH settings and attributed settled fills remain unverified."
+    ]
+  ],
+  "results": [],
+  "market_evidence": {
+    "date": "2019-11-01",
+    "first_poll_utc": "2019-11-01T08:20:03Z",
+    "last_poll_utc": "2019-11-01T23:59:57Z",
+    "poll_interval_ms": 3000,
+    "poll_count": 18799,
+    "official_expiry_rule_timestamp_utc": "2019-11-01T08:00:00Z",
+    "raw_dated_markets": {
+      "BSV": {
+        "old_this_week": "BSV-USD-191101",
+        "post_roll_this_week": "BSV-USD-191108",
+        "post_roll_next_week": "BSV-USD-191115",
+        "unaffected_quarter": "BSV-USD-191227",
+        "archived_maturities": {
+          "BSV-USD-191101": {
+            "id": "BSV-USD-191101",
+            "type": "future",
+            "dataTypes": [
+              "trades",
+              "incremental_book_L2",
+              "quotes",
+              "book_snapshot_5",
+              "book_snapshot_25",
+              "derivative_ticker",
+              "liquidations",
+              "book_ticker"
+            ],
+            "availableSince": "2019-10-18T00:00:00.000Z",
+            "availableTo": "2019-11-02T00:00:00.000Z"
+          },
+          "BSV-USD-191115": {
+            "id": "BSV-USD-191115",
+            "type": "future",
+            "dataTypes": [
+              "trades",
+              "incremental_book_L2",
+              "quotes",
+              "book_snapshot_5",
+              "book_snapshot_25",
+              "derivative_ticker",
+              "liquidations",
+              "book_ticker"
+            ],
+            "availableSince": "2019-11-01T00:00:00.000Z",
+            "availableTo": "2019-11-16T00:00:00.000Z"
+          },
+          "BSV-USD-191108": {
+            "id": "BSV-USD-191108",
+            "type": "future",
+            "dataTypes": [
+              "trades",
+              "incremental_book_L2",
+              "quotes",
+              "book_snapshot_5",
+              "book_snapshot_25",
+              "derivative_ticker",
+              "liquidations",
+              "book_ticker"
+            ],
+            "availableSince": "2019-10-25T00:00:00.000Z",
+            "availableTo": "2019-11-09T00:00:00.000Z"
+          },
+          "BSV-USD-191227": {
+            "id": "BSV-USD-191227",
+            "type": "future",
+            "dataTypes": [
+              "trades",
+              "incremental_book_L2",
+              "quotes",
+              "book_snapshot_5",
+              "book_snapshot_25",
+              "derivative_ticker",
+              "liquidations",
+              "book_ticker"
+            ],
+            "availableSince": "2019-09-13T00:00:00.000Z",
+            "availableTo": "2019-12-28T00:00:00.000Z"
+          }
+        },
+        "old_trades": {
+          "public_url": "https://datasets.tardis.dev/v1/okex-futures/trades/2019/11/01/BSV-USD-191101.csv.gz",
+          "sha256": "8acb4e3c58976d828846875790608167ca7d6da8b43d530458f329cde8669da0",
+          "row_count": 3176,
+          "compressed_bytes": 41759,
+          "first_event_utc": "2019-11-01T00:00:08.426000Z",
+          "last_event_utc": "2019-11-01T07:59:36.784000Z",
+          "first_received_utc": "2019-11-01T00:00:08.570384Z",
+          "last_received_utc": "2019-11-01T07:59:36.920254Z"
+        },
+        "new_trades": {
+          "public_url": "https://datasets.tardis.dev/v1/okex-futures/trades/2019/11/01/BSV-USD-191115.csv.gz",
+          "sha256": "34c52b749ae8a000e70a77c7d83b5efcdb91823545225c958bb317504c35a63d",
+          "row_count": 5132,
+          "compressed_bytes": 63514,
+          "first_event_utc": "2019-11-01T08:19:40.988000Z",
+          "last_event_utc": "2019-11-01T23:59:19.017000Z",
+          "first_received_utc": "2019-11-01T08:20:02.368277Z",
+          "last_received_utc": "2019-11-01T23:59:19.150688Z"
+        },
+        "new_nonempty_hours": 16,
+        "first_new_hour_utc": "2019-11-01T08:00:00Z",
+        "last_new_hour_utc": "2019-11-01T23:00:00Z",
+        "minimum_hour_cut_if_forming_bar_is_included_utc": "2019-11-03T10:00:00Z",
+        "minimum_hour_cut_if_only_closed_bars_utc": "2019-11-03T11:00:00Z"
+      },
+      "BTC": {
+        "old_this_week": "BTC-USD-191101",
+        "post_roll_this_week": "BTC-USD-191108",
+        "post_roll_next_week": "BTC-USD-191115",
+        "unaffected_quarter": "BTC-USD-191227",
+        "archived_maturities": {
+          "BTC-USD-191101": {
+            "id": "BTC-USD-191101",
+            "type": "future",
+            "dataTypes": [
+              "trades",
+              "incremental_book_L2",
+              "quotes",
+              "book_snapshot_5",
+              "book_snapshot_25",
+              "derivative_ticker",
+              "liquidations",
+              "book_ticker"
+            ],
+            "availableSince": "2019-10-18T00:00:00.000Z",
+            "availableTo": "2019-11-02T00:00:00.000Z"
+          },
+          "BTC-USD-191115": {
+            "id": "BTC-USD-191115",
+            "type": "future",
+            "dataTypes": [
+              "trades",
+              "incremental_book_L2",
+              "quotes",
+              "book_snapshot_5",
+              "book_snapshot_25",
+              "derivative_ticker",
+              "liquidations",
+              "book_ticker"
+            ],
+            "availableSince": "2019-11-01T00:00:00.000Z",
+            "availableTo": "2019-11-16T00:00:00.000Z"
+          },
+          "BTC-USD-191108": {
+            "id": "BTC-USD-191108",
+            "type": "future",
+            "dataTypes": [
+              "trades",
+              "incremental_book_L2",
+              "quotes",
+              "book_snapshot_5",
+              "book_snapshot_25",
+              "derivative_ticker",
+              "liquidations",
+              "book_ticker"
+            ],
+            "availableSince": "2019-10-25T00:00:00.000Z",
+            "availableTo": "2019-11-09T00:00:00.000Z"
+          },
+          "BTC-USD-191227": {
+            "id": "BTC-USD-191227",
+            "type": "future",
+            "dataTypes": [
+              "trades",
+              "incremental_book_L2",
+              "quotes",
+              "book_snapshot_5",
+              "book_snapshot_25",
+              "derivative_ticker",
+              "liquidations",
+              "book_ticker"
+            ],
+            "availableSince": "2019-09-13T00:00:00.000Z",
+            "availableTo": "2019-12-28T00:00:00.000Z"
+          }
+        },
+        "old_trades": {
+          "public_url": "https://datasets.tardis.dev/v1/okex-futures/trades/2019/11/01/BTC-USD-191101.csv.gz",
+          "sha256": "fcdb0689f32a4195a0e5d206ed9fdbc194f279978cbc711987ba2a40b87a5f3b",
+          "row_count": 27070,
+          "compressed_bytes": 355475,
+          "first_event_utc": "2019-11-01T00:00:02.844000Z",
+          "last_event_utc": "2019-11-01T08:00:00.324000Z",
+          "first_received_utc": "2019-11-01T00:00:02.981067Z",
+          "last_received_utc": "2019-11-01T08:00:00.464568Z"
+        },
+        "new_trades": {
+          "public_url": "https://datasets.tardis.dev/v1/okex-futures/trades/2019/11/01/BTC-USD-191115.csv.gz",
+          "sha256": "3dbaf9e82a7453b0532bcb0accbcfc391f5e7ba58fafbbf3d71800ec254bfaa3",
+          "row_count": 30658,
+          "compressed_bytes": 424495,
+          "first_event_utc": "2019-11-01T08:19:59.595000Z",
+          "last_event_utc": "2019-11-01T23:59:38.810000Z",
+          "first_received_utc": "2019-11-01T08:20:02.085883Z",
+          "last_received_utc": "2019-11-01T23:59:38.942033Z"
+        },
+        "new_nonempty_hours": 16,
+        "first_new_hour_utc": "2019-11-01T08:00:00Z",
+        "last_new_hour_utc": "2019-11-01T23:00:00Z",
+        "minimum_hour_cut_if_forming_bar_is_included_utc": "2019-11-03T10:00:00Z",
+        "minimum_hour_cut_if_only_closed_bars_utc": "2019-11-03T11:00:00Z"
+      },
+      "ETH": {
+        "old_this_week": "ETH-USD-191101",
+        "post_roll_this_week": "ETH-USD-191108",
+        "post_roll_next_week": "ETH-USD-191115",
+        "unaffected_quarter": "ETH-USD-191227",
+        "archived_maturities": {
+          "ETH-USD-191101": {
+            "id": "ETH-USD-191101",
+            "type": "future",
+            "dataTypes": [
+              "trades",
+              "incremental_book_L2",
+              "quotes",
+              "book_snapshot_5",
+              "book_snapshot_25",
+              "derivative_ticker",
+              "liquidations",
+              "book_ticker"
+            ],
+            "availableSince": "2019-10-18T00:00:00.000Z",
+            "availableTo": "2019-11-02T00:00:00.000Z"
+          },
+          "ETH-USD-191115": {
+            "id": "ETH-USD-191115",
+            "type": "future",
+            "dataTypes": [
+              "trades",
+              "incremental_book_L2",
+              "quotes",
+              "book_snapshot_5",
+              "book_snapshot_25",
+              "derivative_ticker",
+              "liquidations",
+              "book_ticker"
+            ],
+            "availableSince": "2019-11-01T00:00:00.000Z",
+            "availableTo": "2019-11-16T00:00:00.000Z"
+          },
+          "ETH-USD-191108": {
+            "id": "ETH-USD-191108",
+            "type": "future",
+            "dataTypes": [
+              "trades",
+              "incremental_book_L2",
+              "quotes",
+              "book_snapshot_5",
+              "book_snapshot_25",
+              "derivative_ticker",
+              "liquidations",
+              "book_ticker"
+            ],
+            "availableSince": "2019-10-25T00:00:00.000Z",
+            "availableTo": "2019-11-09T00:00:00.000Z"
+          },
+          "ETH-USD-191227": {
+            "id": "ETH-USD-191227",
+            "type": "future",
+            "dataTypes": [
+              "trades",
+              "incremental_book_L2",
+              "quotes",
+              "book_snapshot_5",
+              "book_snapshot_25",
+              "derivative_ticker",
+              "liquidations",
+              "book_ticker"
+            ],
+            "availableSince": "2019-09-13T00:00:00.000Z",
+            "availableTo": "2019-12-28T00:00:00.000Z"
+          }
+        },
+        "old_trades": {
+          "public_url": "https://datasets.tardis.dev/v1/okex-futures/trades/2019/11/01/ETH-USD-191101.csv.gz",
+          "sha256": "58e7c92ca6c7714e6599a520fc40ef3b7e98259be721e62d352005cdce5409ef",
+          "row_count": 10641,
+          "compressed_bytes": 142449,
+          "first_event_utc": "2019-11-01T00:00:13.109000Z",
+          "last_event_utc": "2019-11-01T07:59:59.640000Z",
+          "first_received_utc": "2019-11-01T00:00:13.240970Z",
+          "last_received_utc": "2019-11-01T07:59:59.774675Z"
+        },
+        "new_trades": {
+          "public_url": "https://datasets.tardis.dev/v1/okex-futures/trades/2019/11/01/ETH-USD-191115.csv.gz",
+          "sha256": "147599fbb3f09ecd71b5342589fdd5f3a0d6a5dce4f7bbe8dd01ff6ff32690cd",
+          "row_count": 12978,
+          "compressed_bytes": 177889,
+          "first_event_utc": "2019-11-01T08:19:45.156000Z",
+          "last_event_utc": "2019-11-01T23:59:42.501000Z",
+          "first_received_utc": "2019-11-01T08:20:02.365009Z",
+          "last_received_utc": "2019-11-01T23:59:42.631798Z"
+        },
+        "new_nonempty_hours": 16,
+        "first_new_hour_utc": "2019-11-01T08:00:00Z",
+        "last_new_hour_utc": "2019-11-01T23:00:00Z",
+        "minimum_hour_cut_if_forming_bar_is_included_utc": "2019-11-03T10:00:00Z",
+        "minimum_hour_cut_if_only_closed_bars_utc": "2019-11-03T11:00:00Z"
+      }
+    },
+    "data_shape": {
+      "pre_roll_BSV_old_quote_archive": {
+        "public_url": "https://datasets.tardis.dev/v1/okex-futures/quotes/2019/11/01/BSV-USD-191101.csv.gz",
+        "sha256": "a28a5b970408379c94a4937a066828c0579244f99deec361ac8fee98b8500083",
+        "row_count": 46457,
+        "compressed_bytes": 610688,
+        "first_event_utc": "2019-11-01T00:00:01.407000Z",
+        "last_event_utc": "2019-11-01T08:00:00.195000Z",
+        "first_received_utc": "2019-11-01T00:00:02.079622Z",
+        "last_received_utc": "2019-11-01T08:00:00.336390Z"
+      },
+      "post_roll_BSV_role_quote_archives": {
+        "this_week": {
+          "public_url": "https://datasets.tardis.dev/v1/okex-futures/quotes/2019/11/01/BSV-USD-191108.csv.gz",
+          "sha256": "fb977ae47f6ae58ca2395f4b6a166499c2cfdf2c92689c8a07a4c15abdde417b",
+          "row_count": 180932,
+          "compressed_bytes": 2357288,
+          "first_event_utc": "2019-11-01T00:00:01.393000Z",
+          "last_event_utc": "2019-11-01T23:59:59.839000Z",
+          "first_received_utc": "2019-11-01T00:00:02.079670Z",
+          "last_received_utc": "2019-11-01T23:59:59.968758Z"
+        },
+        "next_week": {
+          "public_url": "https://datasets.tardis.dev/v1/okex-futures/quotes/2019/11/01/BSV-USD-191115.csv.gz",
+          "sha256": "2313f237e49513f25e38b11ba861e17e483c6987aef64850dbb008d080e2f13b",
+          "row_count": 153758,
+          "compressed_bytes": 1992865,
+          "first_event_utc": "2019-11-01T08:20:00.505000Z",
+          "last_event_utc": "2019-11-01T23:59:59.544000Z",
+          "first_received_utc": "2019-11-01T08:20:02.368135Z",
+          "last_received_utc": "2019-11-01T23:59:59.687567Z"
+        },
+        "quarter": {
+          "public_url": "https://datasets.tardis.dev/v1/okex-futures/quotes/2019/11/01/BSV-USD-191227.csv.gz",
+          "sha256": "7bba08319813bc46f2c3e637f4cc4df6e0c85f6a7d55cad5dcde1776d4ee46f0",
+          "row_count": 274169,
+          "compressed_bytes": 3367050,
+          "first_event_utc": "2019-11-01T00:00:01.132000Z",
+          "last_event_utc": "2019-11-01T23:59:56.204000Z",
+          "first_received_utc": "2019-11-01T00:00:02.352130Z",
+          "last_received_utc": "2019-11-01T23:59:56.333180Z"
+        }
+      },
+      "frames_sha256": "8f57e2a670a2a27e58d5a821a0009f97cde2a383d7ab9a0b926f4bbe59e99dfd",
+      "catalog_sha256": "5de7f202b0d00fad4908124d07a9df8da10fa4a20e69758dd577ccd2d93467a9"
+    },
+    "surviving_BSV_weekly_reference": {
+      "market": "BSV-USD-191108",
+      "first_and_last_displayed_bid_usd": [
+        "128.39",
+        "129.54"
+      ],
+      "sampled_bid_extrema_usd": [
+        "125.82",
+        "130.66"
+      ],
+      "confirmed_position_or_profit": false
+    }
+  },
+  "unchanged_BSV_replay": {
+    "assumptions": [
+      "Venue-mapped post-roll this_week=BSV-USD-191108, next_week=BSV-USD-191115, quarter=BSV-USD-191227, using report timestamps received by the cutoff.",
+      "Source pinned for authored BSV. Only its initial dependency calls are permitted with inert local contract metadata and synthetic account input. These do not model the missing original template executions.",
+      "Existing current week is generously given 51 mock H1 records so the isolatable freshly issued next-week readiness check is reached. The stop occurs before any MA or order branch. Its 1–16 H1 counts derive from all nonempty trade hours on the actual new instrument.",
+      "A 100-lot unmatched long is a test account fixture after the earlier weekly leg expires. No assertion about any trader position or settled loss. This evidence does not assume where or how the expired leg would be priced.",
+      "Positive control overrides the unavailable history with a synthetic 51-row count and midpoint MA levels solely to verify the same source can reach its repair branch. Its simulated helper returns do not represent executions."
+    ],
+    "actual": {
+      "polls": 18799,
+      "accountReads": 18799,
+      "orderBookReads": 37598,
+      "records": {
+        "this_week": 18799,
+        "next_week": 18799,
+        "quarter": 0
+      },
+      "positionReads": 0,
+      "maCalls": 0,
+      "nextWeekH1Range": [
+        1,
+        16
+      ],
+      "newHistorySkips": 18799,
+      "simulatedHelperOrderCalls": [],
+      "fixture_unmatched_end": 100,
+      "periodicEquityReports": 0
+    },
+    "positive_control": {
+      "polls": 1,
+      "accountReads": 1,
+      "orderBookReads": 3,
+      "records": {
+        "this_week": 1,
+        "next_week": 1,
+        "quarter": 1
+      },
+      "positionReads": 1,
+      "maCalls": 3,
+      "nextWeekH1Range": [
+        51,
+        51
+      ],
+      "newHistorySkips": 0,
+      "simulatedHelperOrderCalls": [
+        {
+          "role": "quarter",
+          "action": "sell",
+          "direction": "closebuy",
+          "price": 128.89,
+          "quantity": 0,
+          "fixture_return": 0,
+          "flag": true,
+          "kind": "futures"
+        },
+        {
+          "role": "next_week",
+          "action": "sell",
+          "direction": "closebuy",
+          "price": 128.22,
+          "quantity": 0,
+          "fixture_return": 0,
+          "flag": true,
+          "kind": "futures"
+        },
+        {
+          "role": "this_week",
+          "action": "sell",
+          "direction": "closebuy",
+          "price": 128.39,
+          "quantity": 100,
+          "fixture_return": 100,
+          "flag": true,
+          "kind": "futures"
+        }
+      ],
+      "fixture_unmatched_end": 0,
+      "periodicEquityReports": 1
+    }
+  },
+  "template_recovery_public_checks": [
+    {
+      "source": "public-wpdm-record",
+      "url": "https://www.pcclean.io/wp-json/wp/v2/wpdmpro/23363",
+      "status": 404,
+      "file": "public-wpdm-record.txt",
+      "bytes": 1616,
+      "sha256": "743127f6b5a3f2eb63eed8c0e80176cef9fc872a3a6d73e05eb012507c5cc9ca",
+      "zip_magic": false,
+      "record_count": null
+    },
+    {
+      "source": "public-attachment-search",
+      "url": "https://www.pcclean.io/wp-json/wp/v2/media?search=okex&per_page=20",
+      "status": 404,
+      "file": "public-attachment-search.txt",
+      "bytes": 1616,
+      "sha256": "743127f6b5a3f2eb63eed8c0e80176cef9fc872a3a6d73e05eb012507c5cc9ca",
+      "zip_magic": false,
+      "record_count": null
+    },
+    {
+      "source": "public-article-search",
+      "url": "https://www.pcclean.io/wp-json/wp/v2/search?search=OKEx%E8%B7%A8%E6%9C%9F%E5%AF%B9%E5%86%B2&per_page=15",
+      "status": 404,
+      "file": "public-article-search.txt",
+      "bytes": 1616,
+      "sha256": "743127f6b5a3f2eb63eed8c0e80176cef9fc872a3a6d73e05eb012507c5cc9ca",
+      "zip_magic": false,
+      "record_count": null
+    },
+    {
+      "source": "wayback-wpdm-root",
+      "url": "https://web.archive.org/cdx/search/cdx?url=www.pcclean.io%2Fwp-json%2Fwp%2Fv2%2Fwpdmpro%2F23363&output=json",
+      "status": 200,
+      "file": "wayback-wpdm-root.txt",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "zip_magic": false,
+      "record_count": 0
+    },
+    {
+      "source": "wayback-201907-zip",
+      "url": "https://web.archive.org/cdx/search/cdx?url=www.pcclean.io%2Fwp-content%2Fuploads%2F2019%2F07%2F%2A&output=json&filter=mimetype%3Aapplication%2Fzip&collapse=urlkey&limit=50",
+      "status": 200,
+      "file": "wayback-201907-zip.txt",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "zip_magic": false,
+      "record_count": 0
+    },
+    {
+      "source": "wayback-201907-wpdm-zip",
+      "url": "https://web.archive.org/cdx/search/cdx?url=www.pcclean.io%2Fwp-content%2Fuploads%2Fwpdm-files%2F%2A&output=json&filter=mimetype%3Aapplication%2Fzip&collapse=urlkey&limit=50",
+      "status": 200,
+      "file": "wayback-201907-wpdm-zip.txt",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "zip_magic": false,
+      "record_count": 0
+    },
+    {
+      "source": "cc-2019-35-zip",
+      "url": "https://index.commoncrawl.org/CC-MAIN-2019-35-index?url=%2A.pcclean.io%2Fwp-content%2Fuploads%2Fwpdm-files%2F%2A&output=json&filter=mime%3Aapplication%2Fzip&limit=40",
+      "status": 502,
+      "file": "cc-2019-35-zip.txt",
+      "bytes": 158,
+      "sha256": "9f4d4d31a7029784918e4eb4c595e354d11fd400a38152dbfc48389fb09bf0b9",
+      "zip_magic": false,
+      "record_count": null
+    },
+    {
+      "source": "cc-2019-43-zip",
+      "url": "https://index.commoncrawl.org/CC-MAIN-2019-43-index?url=%2A.pcclean.io%2Fwp-content%2Fuploads%2Fwpdm-files%2F%2A&output=json&filter=mime%3Aapplication%2Fzip&limit=40",
+      "status": 502,
+      "file": "cc-2019-43-zip.txt",
+      "bytes": 158,
+      "sha256": "9f4d4d31a7029784918e4eb4c595e354d11fd400a38152dbfc48389fb09bf0b9",
+      "zip_magic": false,
+      "record_count": null
+    },
+    {
+      "source": "cc-2021-04-zip",
+      "url": "https://index.commoncrawl.org/CC-MAIN-2021-04-index?url=%2A.pcclean.io%2Fwp-content%2Fuploads%2Fwpdm-files%2F%2A&output=json&filter=mime%3Aapplication%2Fzip&limit=40",
+      "status": 503,
+      "file": "cc-2021-04-zip.txt",
+      "bytes": 198,
+      "sha256": "b46f362d4130de7e6d3e0f099ce85cce9764dba8ec18a9533fcdb9f09600ee4e",
+      "zip_magic": false,
+      "record_count": null
+    }
+  ],
+  "limitations": [
+    "Historical expiry rules and recorded first/last activity bind the role handover and H1 bar horizon. The exact FMZ alias transition, host backfill policy, venue settlement mark and original template package are still unverified.",
+    "Earliest lawful 51st distinct H1 bucket is a lower bound for the successor instrument if the host does not carry earlier contracts. Adequate archival bars after November 1, actual data gaps and outage delays may move admission later.",
+    "No live order or private account API participated in these checks. No BTC, ETH or BSV closed performance is recorded."
+  ],
+  "source_links": [
+    "https://www.fmz.com/strategy/157635",
+    "https://www.pcclean.io/45gd",
+    "https://www.okx.com/en-us/help/launch-of-futures-contract-daily-settlement-and-adjustments-of-perpetual-swap-settlement-and-funding-time",
+    "https://docs.tardis.dev/historical-data-details/okex-futures",
+    "https://api.tardis.dev/v1/exchanges/okex-futures"
+  ]
+}
