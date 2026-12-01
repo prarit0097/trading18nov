@@ -1,0 +1,7 @@
+# RSI #4957 original BTC/TOTAL2 strategy report
+
+The TradingView author displays a Binance BTC perpetual 1-hour backtest using 2-hour TOTAL2 with confirmed higher-timeframe values. Its full report specifies 100% equity sizing and zero commission and slippage. FMZ publishes a distinct 2023 window with related inputs. A read-only check matched two of the original report's terminal closed trade prices to Binance's independently published 1-hour opens and bounded the result with a 4 bp fee per side and the actual dated funding rate. [Original public strategy report](https://www.tradingview.com/script/4HXzjfjl-RSI-correlation-with-cryptoindices-strategy-version/) · [FMZ version](https://www.fmz.com/strategy/432350) · [Evidence](../fmz-publisher-round74-4957-rsi.json)
+
+Save the pinned catalogue markdown as `4957.md` in a scratch folder. Stage the three Binance archives and their `.CHECKSUM` files from the report's market URLs. Save the USD-M historical funding result as `funding-rate-api.json`. Run `python verify_rsi4957.py <scratch-folder> <output.json>`. [Binance historical funding query](https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&startTime=1650438000000&endTime=1650445200000&limit=4)
+
+The analysis stores two manually read, aggregate trade examples for verification. It does not redistribute a TradingView market-data series. A full same-rule after-cost history remains pending.

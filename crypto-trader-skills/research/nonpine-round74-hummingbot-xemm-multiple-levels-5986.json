@@ -1,0 +1,279 @@
+{
+  "schema": "nonpine-verified-native-evidence-v1",
+  "source_commit": "3351adad0a09f6a57a202219d3e52fe794672421",
+  "coverage": [
+    [
+      5986,
+      "Tested · BTC spot XEMM event-grid paired close",
+      "Unchanged Hummingbot controller decisions and executor method replay for one full OKX passive BTC buy and Binance market hedge. Signed maker through-print, matched native sequence and Binance depth confirm the bounded event-grid model. The published MEXC/Binance PEPE-USDT default and exact between-event private execution remain unverified."
+    ]
+  ],
+  "results": [
+    {
+      "id": 5986,
+      "group": "Hummingbot XEMM spot / native event-grid alternate",
+      "period": "2026-09-01 00:00:02–13:06:50 UTC",
+      "market": "OKX BTC-USDT spot maker and Binance BTCUSDT spot taker",
+      "quote_currency": "USDT",
+      "exit": "Authored maker completion sends the matched Binance market sell. Both orders done at next source control tick.",
+      "interval": "1 s executor control. 25 ms minimum order delay plus next native Binance depth event.",
+      "trades": 1,
+      "unsettled": 0,
+      "gross_wins": 1,
+      "fee_wins": 0,
+      "net_wins": 0,
+      "gross": 0.001019,
+      "fees": 0.013953719,
+      "after_fees": -0.012934719,
+      "net": -0.012934719,
+      "execution": 0,
+      "funding": 0.0,
+      "gross_dd": 0.0,
+      "fee_dd": 0.012934719,
+      "net_dd": 0.012934719,
+      "net_dd_pct": 3.621556155309981e-06,
+      "realized_gross": 0.001019,
+      "realized_after_fees": -0.012934719,
+      "realized_net": -0.012934719
+    }
+  ],
+  "pinned_source_sha256": {
+    "controller.py": "d18e1a7d99db6dd543c890b33b3d74cb87eae65bcdb0082a2c6e1cb77c2db883",
+    "executor.py": "475644e5c9b3d018b775584295c5890160730bd004e73f0748ff938cb776e035",
+    "trade_fee.py": "9d68b4f659710ab665ee32c887f5fec842fe3fe42b570899a3a69dba4d84a9f7",
+    "okx_utils.py": "b748a1eb1ae8fc416386b29ba402e808f68740734f172c8aba87727778ac6078",
+    "binance_utils.py": "02f7ba5a5a5551d1ed8c02b0c452313fabb9c1bb867b0fd59ee86b1d0095bc17"
+  },
+  "settings": {
+    "actual_pinned_defaults": {
+      "maker_connector": "mexc",
+      "maker_trading_pair": "PEPE-USDT",
+      "taker_connector": "binance",
+      "taker_trading_pair": "PEPE-USDT",
+      "buy_levels_targets_amount": "0.003,10-0.006,20-0.009,30",
+      "sell_levels_targets_amount": "0.003,10-0.006,20-0.009,30",
+      "min_profitability": 0.003,
+      "max_profitability": 0.01,
+      "max_executors_imbalance": 1
+    },
+    "actual_inherited_quote_budget": "100",
+    "parameters_varied": {
+      "maker_connector": [
+        "mexc",
+        "okx"
+      ],
+      "maker_trading_pair": [
+        "PEPE-USDT",
+        "BTC-USDT"
+      ],
+      "taker_trading_pair": [
+        "PEPE-USDT",
+        "BTC-USDT"
+      ],
+      "total_amount_quote": [
+        "100",
+        "94.29436293420"
+      ]
+    },
+    "why_budget_varied": "Budget is set from the first valid public OKX midpoint times 12 times 0.000100001 BTC. The tiny pre-quantization cushion floors to the same common BTC lot on each venue, and the other configured amounts scale as before. The budget was bound from startup depth, not a future fill or P&L.",
+    "source_intervals": "The executor class and orchestrator default to one second update time. The six first actions retain all three published targets, proportional weights, and min/max offsets on each side."
+  },
+  "scope_and_limits": {
+    "actual_mode": "Offline cash spot in inventory-in-both-venues model. Simulated seed 0.01 BTC and 1,000 USDT on each, enough for the six order submissions and hedge. No margin, borrowing, funding, transfer, or actual order.",
+    "assumptions": "The immutable executor class and controller action methods are bound to explicit offline connector/event test doubles. Only the selected executor is replayed using native callbacks; the six-level candidate search checks both sides and all risk offsets throughout. Market data service and exchange app links were read-only.",
+    "maker_witness": "The maker order rested at 77,515 starting 08:29:41.025 UTC, with its exact quantized 0.0001 BTC and no modeled cancellation through the witness. Public OKX sell-aggressor trade 1051852594 at 77,514.90 for 0.01001315 BTC strictly penetrated the resting price. Through-print quantity is over 100× modeled size. An equal-price touch would leave queue priority unresolved.",
+    "maker_feed_limit": "The provider raw OKX spot catalogue rejected price-limit as an unsupported archived spot channel. The buy limit is below the published best ask and within the modeled public tick/minimum-lot rules. Exact historical account acceptance and exact queue position were unavailable.",
+    "taker_witness": "Binance spends 25 ms minimum dispatch time from receipt of the OKX completion witness, then fills at the first next exchange-native depth event within 150 ms. The actual additional event-grid delay was 18.763 ms and top displayed depth was 0.57164 BTC at 77,525.19. Native bookTicker and depth sequence agree. All relevant later delivery timestamps are kept distinct from venue event timestamps. No subsequent data are used to create or reprice the maker order.",
+    "previous_model_rejected": "A capture-receipt snapshot held an optimistic 77,650 Binance bid, while the venue-native book and 806 pre-eligibility sell prints below the preceding native depth bid demonstrate stale displayed liquidity. The prior receipt-only estimate is not an accepted score. Exact results at the instant within the 100 ms batch cannot be established.",
+    "fees": "Use pinned Hummingbot connector fee defaults of 8 bps OKX maker and 10 bps Binance taker. Economic net marks the 0.00000008 BTC acquired-asset maker fee to its fill value, and subtracts the Binance USDT fee. Equal gross 0.0001 BTC fills relocate base inventory and leave no gross trade exposure. Fee asset debit reduces the initial matched aggregate base by 0.00000008 BTC.",
+    "drawdown": "Report closed paired execution equity only at the configured fees. Percentage uses the two preseeded wallets at launch mids. Capital mark-to-market over the holding period is outside this measure.",
+    "native_metric_caveat": "The source P&L method agrees for this maker BUY. It always subtracts maker notional from taker notional, so any future maker SELL must be reconciled independently for correct signed economic P&L."
+  },
+  "archive_references": {
+    "okx-book": {
+      "file": "2026-09-01-okx-book.csv.gz",
+      "sha256": "1014bcfa03d1aa1fb10fe62a988dbbda483df81d8ec9d83aa9eb3b4bc59208d7",
+      "url": "https://datasets.tardis.dev/v1/okex/book_snapshot_5/2026/09/01/BTC-USDT.csv.gz"
+    },
+    "okx-trades": {
+      "file": "2026-09-01-okx-trades.csv.gz",
+      "sha256": "cf898ea7204974518a78df0fdd5dd891f1a748e5228bc00ccd55eb3abf96bd27",
+      "url": "https://datasets.tardis.dev/v1/okex/trades/2026/09/01/BTC-USDT.csv.gz"
+    },
+    "binance-book": {
+      "file": "2026-09-01-binance-book.csv.gz",
+      "sha256": "b0aaf4f9398ca76569cf3879c2bc997a10fc1fe3b9551ff91e550d709ebad7d4",
+      "url": "https://datasets.tardis.dev/v1/binance/book_snapshot_5/2026/09/01/BTCUSDT.csv.gz"
+    },
+    "binance-trades": {
+      "file": "2026-09-01-binance-trades.csv.gz",
+      "sha256": "3fef1165d2683638a958d9b92745c442cdb2a8b0fdce77e2e22505da303eb8d3",
+      "url": "https://datasets.tardis.dev/v1/binance/trades/2026/09/01/BTCUSDT.csv.gz"
+    },
+    "binance-quotes": {
+      "file": "2026-09-01-binance-quotes.csv.gz",
+      "sha256": "d458e7dbc10aa0b626379c0a9904a43efe6fe49587de47dfba9b79d0ca892055",
+      "url": "https://datasets.tardis.dev/v1/binance/quotes/2026/09/01/BTCUSDT.csv.gz"
+    },
+    "native-binance-depth-and-bookTicker": {
+      "file": "native-binance-quote786.jsonl.gz",
+      "sha256": "f04706610522aab6e8599d503c22229dc974d096fc2f2d5799d285a5d8cea224",
+      "url": "https://api.tardis.dev/v1/data-feeds/binance?from=2026-09-01&offset=786&sliceSize=10&filters=%5B%7B%22channel%22%3A%22bookTicker%22%2C%22symbols%22%3A%5B%22btcusdt%22%5D%7D%2C%7B%22channel%22%3A%22depth%22%2C%22symbols%22%3A%5B%22btcusdt%22%5D%7D%5D",
+      "request_header": "Accept-Encoding: gzip"
+    }
+  },
+  "market_screening": {
+    "2025-05-01": {
+      "count": 0,
+      "screen_counts": {
+        "cancel": 63
+      },
+      "orders": 69
+    },
+    "2026-09-01": {
+      "count": 1,
+      "screen_counts": {
+        "cancel": 30,
+        "price_through_witnesses": 1
+      },
+      "orders": 36
+    },
+    "2026-10-01": {
+      "count": 0,
+      "screen_counts": {
+        "cancel": 45
+      },
+      "orders": 51
+    },
+    "2026-11-01": {
+      "count": 0,
+      "screen_counts": {
+        "cancel": 12
+      },
+      "orders": 18
+    }
+  },
+  "execution_witness": {
+    "scope": "Simulator fills a dispatched market order on the first Binance exchange-timestamped reconstructed depth event at or after the fixed 25 ms minimum order delay, with at most 150 ms extra. This event grid does not claim exact private matching inside the previous 100 ms batch.",
+    "market_submitted_us": 1788268009808031,
+    "earliest_fill_eligible_us": 1788268009833031,
+    "first_matching_event_us": 1788268009851794,
+    "event_delay_from_min_arrival_us": 18763,
+    "rejected_receipt_only_model_bid": 77650.0,
+    "previous_depth": {
+      "receipt": "2026-09-01T13:06:50.2870531Z",
+      "event": 1788268009754152,
+      "first_seq": 99512314011,
+      "last_seq": 99512315395
+    },
+    "previous_depth_bid": "77565.04",
+    "signed_prints_below_previous_bid_before_min_arrival": 806,
+    "direct_trade_witness": {
+      "exchange": "binance",
+      "symbol": "BTCUSDT",
+      "timestamp": "1788268009828910",
+      "local_timestamp": "1788268010346609",
+      "id": "6643820063",
+      "side": "sell",
+      "price": "77515.07",
+      "amount": "0.00026"
+    },
+    "matched_depth_native": {
+      "receipt": "2026-09-01T13:06:50.3401950Z",
+      "event": 1788268009851794,
+      "first_seq": 99512315396,
+      "last_seq": 99512316875
+    },
+    "matched_book_ticker_native": {
+      "receipt": "2026-09-01T13:06:50.3370219Z",
+      "seq": 99512316851,
+      "bid": "77525.19000000",
+      "bid_amount": "0.57164000",
+      "ask": "77544.07000000",
+      "ask_amount": "0.62824000"
+    },
+    "matched_snapshot": {
+      "exchange": "binance",
+      "symbol": "BTCUSDT",
+      "timestamp": "1788268009851794",
+      "local_timestamp": "1788268010340195",
+      "asks[0].price": "77544.07",
+      "asks[0].amount": "0.62824",
+      "bids[0].price": "77525.19",
+      "bids[0].amount": "0.57164",
+      "asks[1].price": "77545.36",
+      "asks[1].amount": "0.00644",
+      "bids[1].price": "77525.13",
+      "bids[1].amount": "0.00027",
+      "asks[2].price": "77547.8",
+      "asks[2].amount": "0.4",
+      "bids[2].price": "77524.81",
+      "bids[2].amount": "0.00007",
+      "asks[3].price": "77550.02",
+      "asks[3].amount": "0.4",
+      "bids[3].price": "77524.78",
+      "bids[3].amount": "0.00012",
+      "asks[4].price": "77550.7",
+      "asks[4].amount": "0.09027",
+      "bids[4].price": "77523.32",
+      "bids[4].amount": "0.00008"
+    },
+    "matched_base_qty": "0.0001"
+  },
+  "launch_marked_wallet_usdt": "3571.59145",
+  "gross_matched_btc": "0.00010000",
+  "maker_trade_witness": [
+    1788268009808031,
+    1788268009792000,
+    "1051852594",
+    "sell",
+    77514.9,
+    0.01001315
+  ],
+  "references": {
+    "controller": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/controllers/generic/xemm_multiple_levels.py",
+    "executor": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/executors/xemm_executor/xemm_executor.py",
+    "controller_base": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/controllers/controller_base.py",
+    "executor_orchestrator": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/executors/executor_orchestrator.py",
+    "okx_connector": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/connector/exchange/okx/okx_exchange.py",
+    "binance_connector": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/connector/exchange/binance/binance_exchange.py",
+    "okx_public_product": "https://my.okx.com/api/v5/public/instruments?instType=SPOT&instId=BTC-USDT",
+    "binance_public_product": "https://api.binance.com/api/v3/exchangeInfo?symbol=BTCUSDT",
+    "okx_price_caps": "https://www.okx.com/en-gb/help/iii-price-limit-rules",
+    "binance_capture": "https://docs.tardis.dev/historical-data-details/binance",
+    "okx_capture": "https://docs.tardis.dev/historical-data-details/okex"
+  },
+  "reproducibility": {
+    "commands": [
+      "py screen5986.py 2026-09-01",
+      "py venue_execution5986.py",
+      "py verify5986.py verified5986-event-grid.json",
+      "py verify5986.py verified5986-event-grid-repeat.json",
+      "py report5986.py"
+    ],
+    "repeat_replay_same_sha256": "89f887f30ec147f3a0801270e11bbe602add01ace9f0041f4d7667f7c0a04e5a",
+    "files_and_hashes": {
+      "screen5986.py": "966d603ff09c09e6b3c292233bb8bed2a5f390bde070c519df08d7c0cd4698f0",
+      "venue_execution5986.py": "dbcf2f23f4a376631783d0ab0121f82fca3334b3a0ba45f75a37a8019af3c1d1",
+      "verify5986.py": "736463e652eca91ad5df52f4a89976cc4502591f6ac5c7b7e111dc310a606e79",
+      "report5986.py": "dd07e92502e1e5dad3bd4d44d07d485da99b2312c837cc8c40ea154480a18299",
+      "venue_execution5986.json": "3e60a63bdcada95ba2cbb43afb8129545abfcc29261e8173698fea56fdd2008f",
+      "verified5986-event-grid.json": "89f887f30ec147f3a0801270e11bbe602add01ace9f0041f4d7667f7c0a04e5a",
+      "verified5986-event-grid-repeat.json": "89f887f30ec147f3a0801270e11bbe602add01ace9f0041f4d7667f7c0a04e5a",
+      "okx-rules-alt.json": "5868aba36f44605b113b2602986f4e2b2e08c55b6bb6381ee2d925be4ff03a12",
+      "binance-rules-alt.json": "91b6c4cb02bfc98c9fb40a52aceb1da16c6e5b0abd8695c158777128c38a06d5",
+      "cap-response.json": "83b399795bc7232430fea5dff20d2adcb4d09130d79aeb17e27113118c37b0a9",
+      "2025-05-01-screen5986.json": "801e5360ac0ae1f3d5fdc154cfaa42ed46fe4e3e1943b1a0c383bf16cc0d4b20",
+      "2026-09-01-screen5986.json": "c6146bb898e2810baaa6413a06f2acbfacc51d71537d6ecadd16cad54abc8013",
+      "2026-10-01-screen5986.json": "e3a8d1da354811782d028826a1a01cc9c12466c26ac77b71d636da8a392f2d71",
+      "screen5986.json": "adecb08b7ab564b87e2e81ccee2db8228da0ea55f214d6d55198be2bbebae786"
+    },
+    "published_script_sha256": {
+      "screen5986.py": "966d603ff09c09e6b3c292233bb8bed2a5f390bde070c519df08d7c0cd4698f0",
+      "venue_execution5986.py": "dbcf2f23f4a376631783d0ab0121f82fca3334b3a0ba45f75a37a8019af3c1d1",
+      "verify5986.py": "736463e652eca91ad5df52f4a89976cc4502591f6ac5c7b7e111dc310a606e79",
+      "report5986.py": "dd07e92502e1e5dad3bd4d44d07d485da99b2312c837cc8c40ea154480a18299"
+    },
+    "original_report_sha256": "11fed087e88f3814cae712f564ef1ba73f4617c49b79e30f3f615f2cbf26dc33"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "coverage": [
+    [
+      5980,
+      "Tested \u00b7 Hummingbot Base WETH/USDC LP rebalancer, modeled receipts and complete withdrawals",
+      "72 hours in the exact pool. 31 source-rule cycles including one terminal unwind, 15 net positive, \u22122.2962 USDC net across cycles after receipt-calibrated gas, and 2.9435 USDC closed drawdown. The wallet underperformed the identical passively held seed tokens by 2.5182 USDC. Scope uses a labeled 60s model, a historical pool event ledger and marked withdrawn assets."
+    ]
+  ],
+  "results": [
+    {
+      "id": 5980,
+      "group": "Hummingbot LP rebalancer \u00b7 receipt-calibrated Base WETH/USDC scenario",
+      "period": "2026-11-21 to 2026-11-24 UTC",
+      "market": "Base Uniswap v3 WETH/USDC 0.05% CLMM",
+      "quote_currency": "USDC",
+      "exit": "30 native threshold LP removals and one terminal full removal. Withdrawn assets marked at each exit.",
+      "interval": "60s historical poll, source default 1s. Gross includes pool fee income; modeled gas incl. 18 rejected mints is deducted.",
+      "trades": 31,
+      "unsettled": 0,
+      "gross_wins": 18,
+      "fee_wins": 15,
+      "net_wins": 15,
+      "gross": -1.8023117807463498,
+      "fees": 0.4938531077789264,
+      "after_fees": -2.296164888525276,
+      "net": -2.296164888525276,
+      "execution": 0,
+      "funding": 0,
+      "gross_dd": 2.701911456010503,
+      "fee_dd": 2.9435171100903803,
+      "net_dd": 2.9435171100903803,
+      "net_dd_pct": 0.014106243791430034
+    }
+  ],
+  "source_report": {
+    "path": "nonpine-round74-hummingbot-lp-rebalancer-5980.json",
+    "sha256": "c4f3feb3be3f82aea3bf46f548174b85ed8b04ea86ecc890ae3ed888a7cb03ec"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "coverage": [
+    [
+      4957,
+      "Pending · Publisher BTC/TOTAL2 report and two fill pairs verified",
+      "Original 1h BTC chart and 2h TOTAL2 yield 6,081 published zero-cost closed trades. Two terminal reversals match Binance UTC opens and their fee/funding bounds are verified. Whole-period after-cost replay and the separate FMZ 2023 window remain unverified."
+    ]
+  ],
+  "results": [],
+  "public_source_url": "https://www.tradingview.com/script/4HXzjfjl-RSI-correlation-with-cryptoindices-strategy-version/",
+  "fmz_publication": "https://www.fmz.com/strategy/432350",
+  "pinned_markdown_sha256": "df33a6ce2ba1b7113244125800abe0dd064bf94b49121effdf22f78d8cdfc0fd",
+  "published_btc_before_costs": {
+    "period_as_displayed": "2020-01-01 01:00 to 2022-04-20 13:00",
+    "market": "BINANCE:BTCUSDTPERP",
+    "bar": "1h",
+    "auxiliary": "CRYPTOCAP:TOTAL2 2h",
+    "initial_capital_usdt": 1000000,
+    "size": "100% equity",
+    "pyramiding": 1,
+    "commissions": 0,
+    "slippage_ticks": 0,
+    "closed_trades": 6081,
+    "profitable_trades": 3456,
+    "calculated_win_rate": 0.568327577701036,
+    "open_trades": 1,
+    "closed_pnl_report_units": 3945763.72,
+    "reported_open_pnl": -46941.94,
+    "reported_total_pnl": 3898821.78,
+    "closed_drawdown_report_units": 3703798.2,
+    "intrabar_drawdown_report_units": 3703798.46,
+    "reported_drawdown_pct": 55.45,
+    "note": "Symbol properties display USDT. Summary metric currency renders NONE. Published marks, commissions and fills are from the author-visible simulated report."
+  },
+  "independent_diagnostic": {
+    "date_utc": "2022-04-20",
+    "closed_trade_ids_checked": [
+      6080,
+      6081
+    ],
+    "open_price_points_matched": 3,
+    "displayed_clock_offset_hours_for_these_points": 2,
+    "closed_scope_gross_usdt": "-2819.01",
+    "modeled_taker_rate": "0.0004",
+    "modeled_fees_usdt": "7916.56",
+    "funding_signed_usdt": "-470.57",
+    "funding_reference": "08:00:00.003 UTC archive rate with same-minute archived mark range",
+    "modeled_net_after_fees_and_funding_usdt": "-11206.14",
+    "bounded_net_including_displayed_rounding_and_mark_range_usdt": [
+      "-11206.39",
+      "-11205.86"
+    ],
+    "limits": "Two already-published trades only. Inferred quantity from displayed closed P&L, checked against displayed rounded sizes. No spread or execution slippage. The source signal history and resulting compounding under costs were not recalculated."
+  },
+  "public_binance_evidence": [
+    {
+      "url": "https://data.binance.vision/data/futures/um/daily/klines/BTCUSDT/1h/BTCUSDT-1h-2022-04-20.zip",
+      "sha256": "cf0d711cd371deddad3c451c40e89c91df54e381ba02b0dd64ca4f8059d60d6f"
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/daily/markPriceKlines/BTCUSDT/1m/BTCUSDT-1m-2022-04-20.zip",
+      "sha256": "145731033640a7876d9b6947c5c5afb318e2561a4db02b1e4b3b60fd8ce7da65"
+    },
+    {
+      "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2022-04.zip",
+      "sha256": "57e2776cc68b3169fc9f8632dad67278f470cd453407a8ebe6c87963c8a31357"
+    }
+  ]
+}

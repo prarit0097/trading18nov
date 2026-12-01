@@ -1,0 +1,235 @@
+{
+  "strategy_id": 5980,
+  "strategy": "Hummingbot LP Rebalancer",
+  "evidence_class": "Counterfactual funded historical replay from pinned controller math, exact public pool states and receipt-calibrated gas, with explicit settlement model.",
+  "source": {
+    "hummingbot_release": "https://hummingbot.org/release-notes/2.18.0/",
+    "hummingbot_commit": "3351adad0a09f6a57a202219d3e52fe794672421",
+    "gateway_git_object": "72d3938bd5aee723c9ce607813f572b6444d34d9",
+    "official_gateway_docs": "https://hummingbot.org/exchanges/gateway/uniswap/",
+    "base_deployments": "https://docs.uniswap.org/contracts/v3/reference/deployments/base-deployments",
+    "fee_continuity": "https://github.com/Uniswap/v3-core/blob/v1.0.0/contracts/libraries/Tick.sol",
+    "base_network_fees": "https://docs.base.org/specifications/transactions/network-fees",
+    "base_operator_fee_sourceref": "https://specs.optimism.io/protocol/isthmus/predeploys.html#gaspriceoracle",
+    "archive_receipt_explorer_prefix": "https://basescan.org/tx/",
+    "source_pins": {
+      "lp_rebalancer.py": {
+        "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/controllers/generic/lp_rebalancer/lp_rebalancer.py",
+        "sha256": "8116d22b4d07cf5cd4ae63b8bdbb70757ee7bc4f761f74a50406c8364313d1d4"
+      },
+      "lp_executor.py": {
+        "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/executors/lp_executor/lp_executor.py",
+        "sha256": "481ea674abf13cb9ff4f72d8e20a6f857cd7e86330a2550e07fe097f99cbf6d9"
+      },
+      "data_types.py": {
+        "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/executors/lp_executor/data_types.py",
+        "sha256": "e84f8f22de4e178f90d61b68773ff1da901ef84582b30e356e041f36675b0294"
+      },
+      "README.md": {
+        "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/controllers/generic/lp_rebalancer/README.md",
+        "sha256": "5bd0aabeaf2780b03c9ae5c269ef76fc0bf408e3a84c68dc2631cfb34d4c79b0"
+      },
+      "TickMath.sol": {
+        "url": "https://github.com/Uniswap/v3-core/blob/v1.0.0/contracts/libraries/TickMath.sol",
+        "sha256": "83cf64b2ca84001effd16e007b49bac5359143b6c3132bfe42907b2426a0c5f5"
+      }
+    }
+  },
+  "scope": {
+    "start_utc": "2026-11-21T00:00:00+00:00",
+    "end_utc_exclusive": "2026-11-24T00:00:00+00:00",
+    "archive_blocks_closed_open": [
+      60144122,
+      61440122
+    ],
+    "chain_id": 8453,
+    "pool": "0xd0b53d9277642d899df5c87a3966a349a798f224",
+    "market": "Base Uniswap v3 WETH/USDC 0.05%",
+    "gateway_network": "ethereum-base",
+    "gateway_provider": "uniswap/clmm",
+    "pool_price_poll_seconds": 60,
+    "mint_budget_usdc": "50",
+    "width_pct": "0.5",
+    "offset_pct": "0.01",
+    "beyond_bound_rebalance_pct": "1",
+    "pair_price_limits": null,
+    "initial_side": "BUY",
+    "autoswap": false,
+    "keep_position": true,
+    "source_slippage_initial_pct": "0.05",
+    "starting_wallet_raw_weth_usdc_eth": [
+      61765328457863182,
+      100000000,
+      5000000000000000
+    ],
+    "gas_seed_also_in_passive_wallet": true,
+    "position_manager_allowance_model": "WETH and USDC pre-approved before window",
+    "terminal_assumption": "Native early-stop full LP removal with keep position true, marking withdrawn WETH/USDC. No simulated cash conversion."
+  },
+  "execution": {
+    "price_samples": 4321,
+    "second_provider_systematic_price_samples": 145,
+    "captured_pool_mint_burn_events_observed": 6999,
+    "active_tick_boundaries_with_reconciled_continuity": 62,
+    "gas_calibration_mint_receipts": 9,
+    "gas_calibration_close_receipts": 4,
+    "gas_wei_equation": "historical last-known L2 base fee + Gateway configured 1000000 wei tip, multiplied by per-role observed gas-used estimate, plus role observed L1 fee",
+    "source_gas_cost_controls": "Independent archived Gas Price Oracle calls give zero on all 50 open, close and retry blocks. Pure receipt samples contain direct same-pool NFT mints or full Burn+Collect+NFT destruction. Two providers matched the full receipt logs, gas used, effective price and L1 fee.",
+    "zero_liquidity_mint_handling": "18 invalid attempts from one-sided inputs after rounded ticks. No LP position was credited. Each is conservatively charged one full open gas proxy. Actual reverted transaction fees and recovery timing were not observed for this synthetic wallet.",
+    "close_and_reopen_model": "Initialized CLMM price-taking state, same-state confirmations with serialized close before next open, deterministic 60 second observations. Auction, mempool, changed block submission, network retries, and swaps of kept inventory were outside scope.",
+    "pool_fee_credit_model": "Canonical Q128 inside-growth across historical lower/upper ticks, signed gross-liquidity path never hits zero, small synthetic LP assumes observed pool liquidity and exchange fees unchanged. Fee amounts are marked at each withdrawal.",
+    "trade_mark_drawdown": "Closed cumulative per-cycle profit drawdown includes gas for retry attempts and divides percentage by the series running peak, initialized with both trading inventory and gas reserve.",
+    "active_wallet_drawdown": "Minute price marks include principal, idle wallet and native gas balance. Earned fees are credited when positions close, so interim unclaimed fees are excluded.",
+    "cash_treatment": "Out-of-pocket Base transaction fees are modeled. Cycle proceeds are withdrawn as tokens and attributed to USDC with the causal pool mark at each close. No additional USDC conversion or real strategy wallet performance is implied."
+  },
+  "primary": {
+    "modeled_open_close_cycles": 31,
+    "native_threshold_exits": 30,
+    "gross_principal_pnl": "-7.88673931627001849900433963",
+    "earned_lp_fee_at_close": "6.084427535523668773872216050",
+    "gas_at_event_marks": "0.4938531077789263589676659621",
+    "gross_before_gas": "-1.802311780746349725132123582",
+    "net_after_gas": "-2.296164888525276084099789545",
+    "wins_before_gas": 18,
+    "wins_after_gas": 15,
+    "all_retries_charged": 18,
+    "closed_cycle_gross_drawdown": [
+      "2.7019114560105029419962260",
+      "0.01293314274852801508515674238"
+    ],
+    "closed_cycle_net_drawdown": [
+      "2.9435171100903802914265221",
+      "0.01410624379143003343497064295"
+    ],
+    "full_wallet_mtm_drawdown_fee_credit_at_exit": [
+      "11.8934829449564547491806884",
+      "0.05340883504095088564983105245"
+    ],
+    "passive_wallet_mtm_drawdown": [
+      "9.1068480746781070837513407",
+      "0.04086783650209052220492085363"
+    ],
+    "idle_and_active_wallet_start_including_gas_reserve": "208.0951564977284385765422708",
+    "wallet_terminal_mark": "211.5646438071756167692234162",
+    "wallet_total_pnl": "3.4694873094471781926811454",
+    "passive_wallet_terminal_mark": "214.0828895411489672996159198",
+    "relative_to_passive_wallet_final_mark": "-2.5182457339733505303925036",
+    "gas_charged_wei_successful": 213297960405162,
+    "gas_charged_wei_zero_liquidity_retry": 72137580703556,
+    "ending_assets_raw_weth_usdc_eth": [
+      87651131094133237,
+      53738034,
+      4714564458891282
+    ],
+    "fee_atoms_weth_usdc": [
+      1832102990739425,
+      3031885
+    ]
+  },
+  "sensitivity": {
+    "receipt_max_costs_earned_pool_fee": {
+      "modeled_open_close_cycles": 31,
+      "native_threshold_exits": 30,
+      "gross_principal_pnl": "-7.88673931627001849900433963",
+      "earned_lp_fee_at_close": "6.084427535523668773872216050",
+      "gas_at_event_marks": "0.5817460975826319636246039959",
+      "gross_before_gas": "-1.802311780746349725132123582",
+      "net_after_gas": "-2.384057878328981688756727578",
+      "wins_before_gas": 18,
+      "wins_after_gas": 15,
+      "all_retries_charged": 18,
+      "closed_cycle_gross_drawdown": [
+        "2.7019114560105029419962260",
+        "0.01293314274852801508515674238"
+      ],
+      "closed_cycle_net_drawdown": [
+        "3.0029255652737215692018964",
+        "0.01439283978838467855478813150"
+      ],
+      "full_wallet_mtm_drawdown_fee_credit_at_exit": [
+        "11.9107284651940179863494434",
+        "0.05350288136427590549857752967"
+      ],
+      "passive_wallet_mtm_drawdown": [
+        "9.1068480746781070837513407",
+        "0.04086783650209052220492085363"
+      ],
+      "idle_and_active_wallet_start_including_gas_reserve": "208.0951564977284385765422708",
+      "wallet_terminal_mark": "211.4778011346273668475642392",
+      "wallet_total_pnl": "3.3826446368989282710219684",
+      "passive_wallet_terminal_mark": "214.0828895411489672996159198",
+      "relative_to_passive_wallet_final_mark": "-2.6050884065216004520516806",
+      "gas_charged_wei_successful": 248351133437307,
+      "gas_charged_wei_zero_liquidity_retry": 87907800909108,
+      "ending_assets_raw_weth_usdc_eth": [
+        87651131094133237,
+        53738034,
+        4663741065653585
+      ],
+      "fee_atoms_weth_usdc": [
+        1832102990739425,
+        3031885
+      ]
+    },
+    "receipt_max_costs_no_pool_fee": {
+      "modeled_open_close_cycles": 31,
+      "native_threshold_exits": 30,
+      "gross_principal_pnl": "-7.88673931627001849900433963",
+      "earned_lp_fee_at_close": "0E-24",
+      "gas_at_event_marks": "0.5817460975826319636246039959",
+      "gross_before_gas": "-7.88673931627001849900433963",
+      "net_after_gas": "-8.468485413852650462628943627",
+      "wins_before_gas": 5,
+      "wins_after_gas": 5,
+      "all_retries_charged": 18,
+      "closed_cycle_gross_drawdown": [
+        "7.8867393162700184990043398",
+        "0.03789967747930793355263809502"
+      ],
+      "closed_cycle_net_drawdown": [
+        "8.4684854138526504626289437",
+        "0.04069525478813867651707435565"
+      ],
+      "full_wallet_mtm_drawdown_fee_credit_at_exit": [
+        "12.3088175908036342690050271",
+        "0.05668395901852489525490855841"
+      ],
+      "passive_wallet_mtm_drawdown": [
+        "9.1068480746781070837513407",
+        "0.04086783650209052220492085363"
+      ],
+      "idle_and_active_wallet_start_including_gas_reserve": "208.0951564977284385765422708",
+      "wallet_terminal_mark": "205.3153750596673967016656049",
+      "wallet_total_pnl": "-2.7797814380610418748766659",
+      "passive_wallet_terminal_mark": "214.0828895411489672996159198",
+      "relative_to_passive_wallet_final_mark": "-8.7675144814815705979503149",
+      "gas_charged_wei_successful": 248351133437307,
+      "gas_charged_wei_zero_liquidity_retry": 87907800909108,
+      "ending_assets_raw_weth_usdc_eth": [
+        85819028103393812,
+        50706149,
+        4663741065653585
+      ],
+      "fee_atoms_weth_usdc": [
+        0,
+        0
+      ]
+    }
+  },
+  "evidence_sha256": {
+    "base5980pool.json": "90b2563e205036db29eaa56359b0d419dc92dbb42f38b99e63f145d81c729c7d",
+    "uni-base-weth-usdc-minute-checkpoint.json": "e3f2db12fba20db6930dc45264cf47795a82771f8bf841a6bd77f2c1575e29d2",
+    "lp-native-threshold-preflight5980.json": "8996b53fbb5f9e30978bf8108c8e3f6cd55c826861d7ae55aebe55043301943e",
+    "historical-fee-pairs5980.json": "8dc0b15239bf1b86afac9294a52eaffd2b10e092300d93337fa47ed41a2d1da5",
+    "tick-continuity5980.json": "30c459a51afd55a0662836dc22e3b3508cb7d33099f2e1d61982bbeda8219372",
+    "operator-fee-evidence5980.json": "ac833268d4d3edf3720fb91c5be7037cfdbdfd478da955780a95916312d8babe",
+    "fee-growth-result5980.json": "bdf8159cc797622f7e00cf38fee458ea078556b7300a688f96cba65b45cbb181",
+    "scored-model5980.json": "be42809239c1633ab86d0b4cdf385db831a81fdd73bb55e83534765b7b5cb63c",
+    "independent-grid5980.json": "9152c451ed24283c037e834b65f86840e18ad801ee29278d603d77cdf2a98f85"
+  },
+  "preconditions_and_open_questions": [
+    "Original example uses SOL on Solana by default. The pair/network and 60-second interval are published-config overrides chosen for an ETH reconstruction, and the authored LP decisions preserve all other available defaults.",
+    "A 72-hour one-pool counterfactual supports only this disclosed offline scope. The original 1-second loop, historical controller runtime, a real user's position and production fill rates were not measured.",
+    "The gas cost medians and componentwise maxima are receipt-anchored scenarios. They are realized gas only for the identified actors, and they are not absolute limits for an intended execution."
+  ]
+}
