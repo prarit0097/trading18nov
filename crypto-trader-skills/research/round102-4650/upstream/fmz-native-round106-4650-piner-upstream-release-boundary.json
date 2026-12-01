@@ -1,0 +1,92 @@
+{
+  "confirmed_semantics": {
+    "magnifier_calls_same_order_matcher_per_intrabar": true,
+    "magnifier_reexecutes_strategy_on_each_hour": false,
+    "source_declares_bar_magnifier": false,
+    "tagged_cancel_keeps_market_orders": true,
+    "tagged_flat_average_is_undefined": true
+  },
+  "coverage": [
+    [
+      4650,
+      "Pending · upstream Piner release and main retain uncancelled zero-market orders",
+      "The official npm and GitHub latest release is 0.13.0. Tagged and main broker source match. It retains market orders after cancellation, and the documented lower-timeframe magnifier invokes the same queue matcher independently per row. No released correction or independently validated causal envelope resolves the known same-row ordering gap. No replay or score was promoted."
+    ]
+  ],
+  "limitations": [
+    "Bar Magnifier can constrain the coarse daily path with ordered intrabars, but its matcher still fills against each intrabar range and opening price without repairing the unresolved queue or within-row ordering. Enabling it is a separate replay setting that the original script did not declare.",
+    "TradingView documents same-execution cancellation. A later market cancellation may be too late. The authored source requests and cancels while flat in one execution, the specific case the tagged broker excludes. This reference does not settle the historic FMZ engine.",
+    "No engine replay was started because registry and source checks did not identify a newer supported correction. The authored date-level close witness still requires actual FMZ quantity and cash settlement."
+  ],
+  "public_source_witnesses": [
+    {
+      "filename": "registry.json",
+      "http": 200,
+      "sha256": "e925094628cf17938bc9ff2150b515566fd08ee7e10cdd89e3c524a0efb476ae",
+      "url": "https://registry.npmjs.org/@heyphat%2Fpiner"
+    },
+    {
+      "filename": "releases.json",
+      "http": 200,
+      "sha256": "9c516f216c0e5a992017d2e6c2ad0841cfed7600d1f67138d1f73e940fa48b4f",
+      "url": "https://api.github.com/repos/heyphat/piner/releases"
+    },
+    {
+      "filename": "main-commit.json",
+      "http": 200,
+      "sha256": "1235f8788c9c332b68125f7fecfa85bf0becf08ce9df6bffe5f7672564a6c60c",
+      "url": "https://api.github.com/repos/heyphat/piner/commits/main"
+    },
+    {
+      "filename": "tag-ref.json",
+      "http": 200,
+      "sha256": "fb02d51faadb47786b1a32813bff0ee5b1f8ef8fcd4a5439cf3ccfb5177e4d8b",
+      "url": "https://api.github.com/repos/heyphat/piner/git/ref/tags/v0.13.0"
+    },
+    {
+      "filename": "tag-changelog.md",
+      "http": 200,
+      "sha256": "7855cea1049e2f91bdb02197239600e338fa55400191b7c0863433389aac0b09",
+      "url": "https://raw.githubusercontent.com/heyphat/piner/v0.13.0/CHANGELOG.md"
+    },
+    {
+      "filename": "tag-semantics.md",
+      "http": 200,
+      "sha256": "f65947e6e232fe37b4bb585a8d8317f332c40ef7609cfd42da10f4424c772172",
+      "url": "https://raw.githubusercontent.com/heyphat/piner/v0.13.0/docs/pine-semantics.md"
+    },
+    {
+      "filename": "tag-broker.ts",
+      "http": 200,
+      "sha256": "540afe378fcb29991811df0bc54d32681c1d4d4bb3e9da5e5b537523b22d19fb",
+      "url": "https://raw.githubusercontent.com/heyphat/piner/v0.13.0/src/runtime/builtins/strategy.ts"
+    },
+    {
+      "filename": "main-broker.ts",
+      "http": 200,
+      "sha256": "540afe378fcb29991811df0bc54d32681c1d4d4bb3e9da5e5b537523b22d19fb",
+      "url": "https://raw.githubusercontent.com/heyphat/piner/main/src/runtime/builtins/strategy.ts"
+    },
+    {
+      "filename": "tag-driver.ts",
+      "http": 200,
+      "sha256": "2ae0cbb9fdef78bea961def582139a2288bd259a5ccf057a3a70c1451c806cd5",
+      "url": "https://raw.githubusercontent.com/heyphat/piner/v0.13.0/src/engine/driver.ts"
+    }
+  ],
+  "references": {
+    "actual_magnifier_driver": "https://github.com/heyphat/piner/blob/v0.13.0/src/engine/driver.ts#L190-L209",
+    "actual_tagged_cancel": "https://github.com/heyphat/piner/blob/v0.13.0/src/runtime/builtins/strategy.ts#L1043-L1067",
+    "magnifier_contract": "https://github.com/heyphat/piner/blob/v0.13.0/docs/pine-semantics.md#9-bar-magnifier-use_bar_magnifier",
+    "tradingview_same_execution_market_cancel": "https://www.tradingview.com/pine-script-docs/concepts/strategies/#order-placement-and-cancellation"
+  },
+  "release_identity": {
+    "github_published_at_utc": "2026-08-22T02:11:52Z",
+    "github_release": "v0.13.0",
+    "main_and_tag_commit": "60c22b87c9f9656f856a69e00a06c3502be327ab",
+    "npm_latest": "0.13.0",
+    "npm_published_at_utc": "2026-08-22T02:11:35.156Z",
+    "tag_and_main_broker_sha256": "540afe378fcb29991811df0bc54d32681c1d4d4bb3e9da5e5b537523b22d19fb"
+  },
+  "results": []
+}

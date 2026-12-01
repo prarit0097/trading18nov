@@ -1,0 +1,5 @@
+# #4925 fixed tighter-deadband sensitivity
+
+Run only June 1, 2022 UTC using the already verified paired Binance spot archives and the exact Round 104 source, settings, starting balances and execution model. Change the published delta argument from 0.01 to 0.0025, one quarter of the default tolerance. The date was previously examined at the default. This is a configured sensitivity on a known session, with no selection among alternate thresholds. No spot fill is imposed. Use the prior 10-basis-point received-asset fee and a strict receive-time archive clock. The replay ends at the prior data or marketability boundary.
+
+Report all source-generated orders. An asset's incremental run starts from zero change against the opening wallet. Follow the prior FIFO difference accounting, weight the buys by units actually received, and require the opposite source order to offset the increment. Keep residuals and any additional opposite exposure. Describe any realized matched increment independently from the remaining marked wallet and any costs or market filters still uncertain.
