@@ -1,0 +1,222 @@
+{
+  "schema": "Verified public offer fields and documented settlement proof gap",
+  "coverage": [
+    [
+      6162,
+      "Pending · Bybit Buy Low archived active terms, no linked settlement",
+      "An older official Bybit screenshot discloses a three-day BTC/USDT Buy Low row (15 USDT, 41,500 strike, 77.94% displayed APR), but it is Active and the dates/ID are redacted. Public new offers are expiring proposals. No attributable completed buy-low record with exact confirmed rate and actual settlement was found."
+    ],
+    [
+      6163,
+      "Pending · Bybit Sell High archived active terms, no linked settlement",
+      "The same archived Bybit guide discloses a three-day BTC/USDT Sell High row (0.00015000 BTC, 42,500 strike, 89.19% displayed APR). The row is Active with redacted dates/ID and absent settlement. No attributable completed sell-high record with exact confirmed rate and actual settlement was found."
+    ]
+  ],
+  "results": [],
+  "methodology_source": "https://www.bybit.com/en/help-center/article/FAQ-Dual-Asset",
+  "public_observation": "Mainnet public product and quote REST captured six displayed BTC/USDT and ETH/USDT products at 1d, 3d and 5d, crossed against the same six product IDs in two anonymous live Earn WebSocket messages. No order or account endpoint was called. Quote timestamps and quote expiry are kept separate from product settlement.",
+  "archival_observation": "The April 11, 2026 archived Bybit help page links its older order-history illustration with a pair of active BTC orders. Its host establishes the illustrated orders were published by Bybit. The image carries no independently verified order venue environment, receipt or completed payoff.",
+  "subscription_terms": "Settle at 08:00 UTC according to Bybit’s documented first-party 30-minute spot-market average. Buy Low turns USDT into the base when reference is at or below the strike. Sell High turns the base into USDT when reference is at or above the strike. Interest is simple on a 365-day basis using the confirmed annualized rate, with fractional days where the product declares them.",
+  "exact_missing_evidence": "For each direction a same-order record from the venue must bind accepted annualized yield at full precision, precise amount, target, order/accrual times, maturity and actual settlement reference, payout coin and credited quantity. The authenticated Earn order history identifies settled reference and cashflows. Its visible estimated and selected rate fields cannot substitute for the confirmed position rate.",
+  "public_offer_summary": [
+    {
+      "base": "BTC",
+      "quote": "USDT",
+      "product_id": "164308",
+      "term": "1d",
+      "is_vip": false,
+      "accrual_starts_at_utc": "2026-11-30T08:00:00+00:00",
+      "exchange_product_settlement_utc": "2026-12-02T07:59:59+00:00",
+      "market_quote_captured_at_utc": "2026-12-01T06:28:59.022000+00:00",
+      "minimum_buy_low_usdt": "20",
+      "minimum_sell_high_base": "0.0003",
+      "sides": {
+        "buyLowPrice": {
+          "available_quote_count": 9,
+          "at_least_minimum_size_quote_count": 9,
+          "first_depth_eligible_strike": "60361.8",
+          "displayed_annualized_rate_percent": "319.299974",
+          "max_observed_subscribe_amount": "130382.2224",
+          "quote_expires_utc": "2026-12-01T06:29:07.672000+00:00"
+        },
+        "sellHighPrice": {
+          "available_quote_count": 7,
+          "at_least_minimum_size_quote_count": 7,
+          "first_depth_eligible_strike": "60362.4",
+          "displayed_annualized_rate_percent": "320.264854",
+          "max_observed_subscribe_amount": "2.60000129",
+          "quote_expires_utc": "2026-12-01T06:29:07.672000+00:00"
+        }
+      }
+    },
+    {
+      "base": "BTC",
+      "quote": "USDT",
+      "product_id": "164390",
+      "term": "3d",
+      "is_vip": true,
+      "accrual_starts_at_utc": "2026-11-30T08:00:00+00:00",
+      "exchange_product_settlement_utc": "2026-12-04T07:59:59+00:00",
+      "market_quote_captured_at_utc": "2026-12-01T06:28:59.300000+00:00",
+      "minimum_buy_low_usdt": "20",
+      "minimum_sell_high_base": "0.0003",
+      "sides": {
+        "buyLowPrice": {
+          "available_quote_count": 13,
+          "at_least_minimum_size_quote_count": 13,
+          "first_depth_eligible_strike": "60340",
+          "displayed_annualized_rate_percent": "176.552071",
+          "max_observed_subscribe_amount": "753681",
+          "quote_expires_utc": "2026-12-01T06:29:18.968000+00:00"
+        },
+        "sellHighPrice": {
+          "available_quote_count": 10,
+          "at_least_minimum_size_quote_count": 10,
+          "first_depth_eligible_strike": "60500",
+          "displayed_annualized_rate_percent": "196.080489",
+          "max_observed_subscribe_amount": "50.082073",
+          "quote_expires_utc": "2026-12-01T06:29:27.277000+00:00"
+        }
+      }
+    },
+    {
+      "base": "BTC",
+      "quote": "USDT",
+      "product_id": "164391",
+      "term": "5d",
+      "is_vip": true,
+      "accrual_starts_at_utc": "2026-11-30T08:00:00+00:00",
+      "exchange_product_settlement_utc": "2026-12-06T07:59:59+00:00",
+      "market_quote_captured_at_utc": "2026-12-01T06:28:59.464000+00:00",
+      "minimum_buy_low_usdt": "20",
+      "minimum_sell_high_base": "0.0003",
+      "sides": {
+        "buyLowPrice": {
+          "available_quote_count": 14,
+          "at_least_minimum_size_quote_count": 14,
+          "first_depth_eligible_strike": "60362.6",
+          "displayed_annualized_rate_percent": "104.96079",
+          "max_observed_subscribe_amount": "50000",
+          "quote_expires_utc": "2026-12-01T06:29:30+00:00"
+        },
+        "sellHighPrice": {
+          "available_quote_count": 10,
+          "at_least_minimum_size_quote_count": 10,
+          "first_depth_eligible_strike": "60500",
+          "displayed_annualized_rate_percent": "136.185313",
+          "max_observed_subscribe_amount": "4.99836239",
+          "quote_expires_utc": "2026-12-01T06:29:47.288000+00:00"
+        }
+      }
+    },
+    {
+      "base": "ETH",
+      "quote": "USDT",
+      "product_id": "164395",
+      "term": "1d",
+      "is_vip": true,
+      "accrual_starts_at_utc": "2026-11-30T08:00:00+00:00",
+      "exchange_product_settlement_utc": "2026-12-02T07:59:59+00:00",
+      "market_quote_captured_at_utc": "2026-12-01T06:28:59.194000+00:00",
+      "minimum_buy_low_usdt": "20",
+      "minimum_sell_high_base": "0.009",
+      "sides": {
+        "buyLowPrice": {
+          "available_quote_count": 6,
+          "at_least_minimum_size_quote_count": 6,
+          "first_depth_eligible_strike": "1696.27",
+          "displayed_annualized_rate_percent": "419.356008",
+          "max_observed_subscribe_amount": "145336.4136",
+          "quote_expires_utc": "2026-12-01T06:29:03.123000+00:00"
+        },
+        "sellHighPrice": {
+          "available_quote_count": 8,
+          "at_least_minimum_size_quote_count": 8,
+          "first_depth_eligible_strike": "1696.27",
+          "displayed_annualized_rate_percent": "417.683722",
+          "max_observed_subscribe_amount": "272.00320707",
+          "quote_expires_utc": "2026-12-01T06:29:03.123000+00:00"
+        }
+      }
+    },
+    {
+      "base": "ETH",
+      "quote": "USDT",
+      "product_id": "164396",
+      "term": "3d",
+      "is_vip": true,
+      "accrual_starts_at_utc": "2026-11-30T08:00:00+00:00",
+      "exchange_product_settlement_utc": "2026-12-04T07:59:59+00:00",
+      "market_quote_captured_at_utc": "2026-12-01T06:28:59.397000+00:00",
+      "minimum_buy_low_usdt": "20",
+      "minimum_sell_high_base": "0.009",
+      "sides": {
+        "buyLowPrice": {
+          "available_quote_count": 12,
+          "at_least_minimum_size_quote_count": 12,
+          "first_depth_eligible_strike": "1693",
+          "displayed_annualized_rate_percent": "222.251592",
+          "max_observed_subscribe_amount": "500000",
+          "quote_expires_utc": "2026-12-01T06:29:18.943000+00:00"
+        },
+        "sellHighPrice": {
+          "available_quote_count": 13,
+          "at_least_minimum_size_quote_count": 13,
+          "first_depth_eligible_strike": "1700",
+          "displayed_annualized_rate_percent": "239.180647",
+          "max_observed_subscribe_amount": "750.70779416",
+          "quote_expires_utc": "2026-12-01T06:29:52.527000+00:00"
+        }
+      }
+    },
+    {
+      "base": "ETH",
+      "quote": "USDT",
+      "product_id": "164313",
+      "term": "5d",
+      "is_vip": false,
+      "accrual_starts_at_utc": "2026-11-30T08:00:00+00:00",
+      "exchange_product_settlement_utc": "2026-12-06T07:59:59+00:00",
+      "market_quote_captured_at_utc": "2026-12-01T06:28:59.554000+00:00",
+      "minimum_buy_low_usdt": "20",
+      "minimum_sell_high_base": "0.009",
+      "sides": {
+        "buyLowPrice": {
+          "available_quote_count": 8,
+          "at_least_minimum_size_quote_count": 8,
+          "first_depth_eligible_strike": "1694.75",
+          "displayed_annualized_rate_percent": "129.162256",
+          "max_observed_subscribe_amount": "950000",
+          "quote_expires_utc": "2026-12-01T06:29:13.590000+00:00"
+        },
+        "sellHighPrice": {
+          "available_quote_count": 8,
+          "at_least_minimum_size_quote_count": 8,
+          "first_depth_eligible_strike": "1695.25",
+          "displayed_annualized_rate_percent": "153.315655",
+          "max_observed_subscribe_amount": "560.06225534",
+          "quote_expires_utc": "2026-12-01T06:29:09.305000+00:00"
+        }
+      }
+    }
+  ],
+  "testnet_example": {
+    "environment": "Official API documentation response fixtures referencing Testnet",
+    "direction": "BuyLow",
+    "position_state": "Active",
+    "order_state": "Success",
+    "amount_usdt": "20",
+    "strike_usdt_per_eth": "2325",
+    "term": "3d",
+    "selected_annualized_rate_percent": "857.565",
+    "estimated_annualized_rate_percent": "771.8085",
+    "confirmed_active_position_annualized_rate_percent": "902.7",
+    "completed_settlement_price": null,
+    "completed_settlement_amount": null
+  },
+  "evidence": {
+    "file": "bybit-dual-asset-6162-6163-evidence.json",
+    "sha256": "3c24de41bfad5bb6b09376c067f68663cb5f706f3c026a23d43507056e0b5aa8",
+    "verifier": "verify_bybit6162_6163.py"
+  }
+}

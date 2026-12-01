@@ -1,0 +1,441 @@
+{
+  "strategy_id": 1407,
+  "name": "割庄神器",
+  "venue": "Binance USD-M BTCUSDT perpetual",
+  "scope": {
+    "start_utc": "2022-12-01T00:15:00+00:00",
+    "planned_cutoff_utc": "2022-12-01T04:15:00+00:00",
+    "primary_latency_ms": 50,
+    "arguments": {
+      "a": "0.002",
+      "k": 11,
+      "g2": 100,
+      "xx": 0,
+      "pc": 50
+    },
+    "starting_wallet_usdt": "1000",
+    "margin_mode": "Hypothetical single-symbol cross margin",
+    "fee_rates": {
+      "maker": "0.0002",
+      "taker": "0.0005"
+    },
+    "prior_binance_btcusdt_tier_reference": "https://www.binance.com/en/support/announcement/detail/f55d25695ca8453ab4c132c1fd4dc36a",
+    "notes": "100x is the original leverage setting in a hypothetical eligible isolated research host. To avoid importing uncertain real $ collateral or precise historical tier boundaries, the assumed cross wallet is tested against a 100% notional upper bound across all observed marks. Marketable orders use visible causal depth and passive orders use signed strict-through trades. The host truncates to authored decimal precision before applying the observed 0.1 USDT tick filter. Venue-rejected commands return null and preserve the source crash. Assets[1] in the modeled host is USDT for LogProfit; the actual requester’s private account ordering is unavailable. The public strategy poster’s 2020 account anecdote has no reproducible trade ledger."
+  },
+  "provenance": {
+    "source": {
+      "url": "https://www.fmz.com/strategy/191622",
+      "publisher_sha256": "af1fa7b350580b2991ea4c55fcf3238e8950e33006344a24c7da7edafcbb5543",
+      "pinned_document_sha256": "d6b4a79717f610ee4d48b36581de45791ca20b841186b85ef35b7be617d1ba34",
+      "body_sha256": "c56b946931968b4d6ccac62c3cb43ee787e5de33922c6b66a79d62e25605a5ef",
+      "poster_deployment_comment_sha256": "b8814d81a752f19c0cb3e70a73acbb8b408622824bf7d38b14345e4e1b59dd8b",
+      "cited_robot_url": "https://www.fmz.com/robot/185031",
+      "cited_robot_page_sha256": "5158f42969569f3007947d62cbfae33fa9da650eb28c6d2a7206fd5cce60b8ce",
+      "cited_robot_state": "Public response contained only the application root loader without execution records."
+    },
+    "trades": {
+      "url": "https://datasets.tardis.dev/v1/binance-futures/trades/2022/12/01/BTCUSDT.csv.gz",
+      "sha256": "d855a57d4d76037deb764501d8f3325cb800690ec65dcb07a851ecb528aaa316",
+      "bytes": 23400942,
+      "scoped_rows": 311053,
+      "invalid_top_book_removed": 0,
+      "first_avail_us": 1669853580031826,
+      "last_avail_us": 1669868099804718,
+      "scoped_rows_with_day_warmup": 343662
+    },
+    "book_snapshot_5": {
+      "url": "https://datasets.tardis.dev/v1/binance-futures/book_snapshot_5/2022/12/01/BTCUSDT.csv.gz",
+      "sha256": "7ed4ab0ffefc23dc27f6ebb894abbb624a1f7e667aac3dbb87c603c09e6fd233",
+      "bytes": 36940614,
+      "scoped_rows": 335224,
+      "invalid_top_book_removed": 0,
+      "first_avail_us": 1669853580025830,
+      "last_avail_us": 1669868099993376
+    },
+    "quotes": {
+      "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2022/12/01/BTCUSDT.csv.gz",
+      "sha256": "6769192b375d422593a668ce3fcb6910d241e296c5532f6e1f96ad2198bdc23e",
+      "bytes": 24124390,
+      "scoped_rows": 290393,
+      "invalid_top_book_removed": 0,
+      "first_avail_us": 1669853580025830,
+      "last_avail_us": 1669868099993376
+    },
+    "derivative_ticker": {
+      "url": "https://datasets.tardis.dev/v1/binance-futures/derivative_ticker/2022/12/01/BTCUSDT.csv.gz",
+      "sha256": "4954bef1344cbb66a9b3ba38ed46ea124b0d784a6c3ba1d95945d5deafa3de17",
+      "bytes": 2604959,
+      "scoped_rows": 28556,
+      "invalid_top_book_removed": 0,
+      "first_avail_us": 1669853580067263,
+      "last_avail_us": 1669868099579982,
+      "ticker_funding_timestamps_us": [
+        1669881600000000
+      ]
+    },
+    "funding": {
+      "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2022-12.zip",
+      "sha256": "4218c78331bcc4dbeb5768fa112242a880971c1f2cfd1d3f32aaa26ca34069af",
+      "records_in_scope": 0,
+      "prior_funding_us": 1669852800001000,
+      "next_funding_us": 1669881600006000
+    },
+    "official_minutes": {
+      "url": "https://data.binance.vision/data/futures/um/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2022-12-01.zip",
+      "sha256": "2b370dcfdb0ceb2cd6fe12c47268b4ce7fbeaa6a1132283a14a56b760712df16",
+      "rows": 1440,
+      "reconstructed_minutes_verified": 254
+    },
+    "official_days": {
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1d/BTCUSDT-1d-2022-11.zip",
+      "sha256": "62f762325984c36ab67cb12112a329b935dd8a646198bc0d44700b1553e9cfe1",
+      "rows": 30
+    }
+  },
+  "verification": {
+    "independent_audit_sha256": "5093b03f0b1b6b8bd79ce2b0322457f005f0a435c916e42f99b83ed090c3eb9d",
+    "stage_sha256": "5d7ff464cd3616e471b0e5d60ea212cc43995e0431d6ca00083ff6f6497d4cfb",
+    "worker_sha256": "b7798255a299753caeec3cab147de4637af8892df71c8bb226feb38f6e6ae940",
+    "input_sha256": "1edebd07199090d68e4898f657edf0079796f2386f948ff8c7a041f32d32426a",
+    "journal_sha256": "30eb4f00d439fcf3de3362073518e0624c78cf00b4de474b988c84a50c0107d3",
+    "two_byte_identical_runs": true
+  },
+  "results": [
+    {
+      "api_delay_ms": 50,
+      "terminal_utc": "2022-12-01T00:19:01.496000+00:00",
+      "termination": "authored_null_order_dereference",
+      "closed_round_trips": 3,
+      "gross_wins": 3,
+      "net_wins": 0,
+      "closed_gross_usdt": "0.066",
+      "closed_fees_usdt": "0.07221120",
+      "closed_net_usdt": "-0.00621120",
+      "account_total_paid_fees_usdt": "0.10316610",
+      "marked_gross_usdt": "0.002791436700000000000",
+      "marked_net_usdt": "-0.100374663300000000000",
+      "marked_gross_drawdown_usdt": "0.075453926700000000000",
+      "marked_net_drawdown_usdt": "0.108596139920000000000",
+      "terminal_position": {
+        "id": 4,
+        "side": 1,
+        "size": 6,
+        "price": "171935.000000000000000000000",
+        "in": 6,
+        "out": 0,
+        "pnl": "0",
+        "fees": "0.03095490",
+        "opened_at": 1669853857476000
+      },
+      "terminal_orders": [
+        {
+          "id": 15,
+          "side": 1,
+          "reduce": 0,
+          "limit": 171715,
+          "remaining": 2,
+          "posted": 1669853939596000,
+          "matched": 0,
+          "cost": 0,
+          "status": 0
+        },
+        {
+          "id": 16,
+          "side": -1,
+          "reduce": 1,
+          "limit": 171935,
+          "remaining": 2,
+          "posted": 1669853939846000,
+          "matched": 0,
+          "cost": 0,
+          "status": 0
+        }
+      ],
+      "absolute_position_units": "milli-BTC",
+      "price_integer_units": "deci-USDT",
+      "risk_proof": {
+        "worst_observed_mark_notional_usdt": "137.6756",
+        "min_equity_usdt": "999.320109217840000000000",
+        "min_excess_at_100pct_margin_usdt": "861.627337717840000000000",
+        "peak_selected_100x_reserve_usdt": "1.3917260012466"
+      },
+      "events_verified": {
+        "account": 23,
+        "ticker": 4,
+        "position": 13,
+        "records": 10,
+        "direction": 17,
+        "order": 16,
+        "fill": 11,
+        "taker": 4,
+        "status": 101,
+        "maker": 7,
+        "cancel": 5,
+        "reject": 1,
+        "source_error": 1
+      },
+      "closed_ledger": [
+        {
+          "id": 1,
+          "side": 1,
+          "size": 0,
+          "price": "171779",
+          "in": 2,
+          "out": 2,
+          "pnl": "0.022",
+          "fees": "0.02405346",
+          "opened_at": 1669853702114000,
+          "closed_at": 1669853785898335
+        },
+        {
+          "id": 2,
+          "side": 1,
+          "size": 0,
+          "price": "171911",
+          "in": 2,
+          "out": 2,
+          "pnl": "0.022",
+          "fees": "0.02407194",
+          "opened_at": 1669853793768000,
+          "closed_at": 1669853816641014
+        },
+        {
+          "id": 3,
+          "side": 1,
+          "size": 0,
+          "price": "172010",
+          "in": 2,
+          "out": 2,
+          "pnl": "0.022",
+          "fees": "0.0240858",
+          "opened_at": 1669853825622000,
+          "closed_at": 1669853849762476
+        }
+      ]
+    },
+    {
+      "api_delay_ms": 100,
+      "terminal_utc": "2022-12-01T00:19:00.946000+00:00",
+      "termination": "authored_null_order_dereference",
+      "closed_round_trips": 3,
+      "gross_wins": 3,
+      "net_wins": 0,
+      "closed_gross_usdt": "0.066",
+      "closed_fees_usdt": "0.07221456",
+      "closed_net_usdt": "-0.00621456",
+      "account_total_paid_fees_usdt": "0.10316946",
+      "marked_gross_usdt": "-0.003007939920000000000",
+      "marked_net_usdt": "-0.106177399920000000000",
+      "marked_gross_drawdown_usdt": "0.075453926700000000000",
+      "marked_net_drawdown_usdt": "0.108599499920000000000",
+      "terminal_position": {
+        "id": 4,
+        "side": 1,
+        "size": 6,
+        "price": "171935.000000000000000000000",
+        "in": 6,
+        "out": 0,
+        "pnl": "0",
+        "fees": "0.03095490",
+        "opened_at": 1669853858776000
+      },
+      "terminal_orders": [
+        {
+          "id": 15,
+          "side": 1,
+          "reduce": 0,
+          "limit": 171715,
+          "remaining": 2,
+          "posted": 1669853938946000,
+          "matched": 0,
+          "cost": 0,
+          "status": 0
+        },
+        {
+          "id": 16,
+          "side": -1,
+          "reduce": 1,
+          "limit": 171935,
+          "remaining": 2,
+          "posted": 1669853939246000,
+          "matched": 0,
+          "cost": 0,
+          "status": 0
+        }
+      ],
+      "absolute_position_units": "milli-BTC",
+      "price_integer_units": "deci-USDT",
+      "risk_proof": {
+        "worst_observed_mark_notional_usdt": "137.6756",
+        "min_equity_usdt": "999.320105857840000000000",
+        "min_excess_at_100pct_margin_usdt": "861.627334357840000000000",
+        "peak_selected_100x_reserve_usdt": "1.3917260012466"
+      },
+      "events_verified": {
+        "account": 23,
+        "ticker": 4,
+        "position": 13,
+        "records": 10,
+        "direction": 17,
+        "order": 16,
+        "fill": 11,
+        "taker": 4,
+        "status": 97,
+        "maker": 7,
+        "cancel": 5,
+        "reject": 1,
+        "source_error": 1
+      },
+      "closed_ledger": [
+        {
+          "id": 1,
+          "side": 1,
+          "size": 0,
+          "price": "171779",
+          "in": 2,
+          "out": 2,
+          "pnl": "0.022",
+          "fees": "0.02405346",
+          "opened_at": 1669853702464000,
+          "closed_at": 1669853785898335
+        },
+        {
+          "id": 2,
+          "side": 1,
+          "size": 0,
+          "price": "171935",
+          "in": 2,
+          "out": 2,
+          "pnl": "0.022",
+          "fees": "0.02407530",
+          "opened_at": 1669853792168000,
+          "closed_at": 1669853816694324
+        },
+        {
+          "id": 3,
+          "side": 1,
+          "size": 0,
+          "price": "172010",
+          "in": 2,
+          "out": 2,
+          "pnl": "0.022",
+          "fees": "0.0240858",
+          "opened_at": 1669853825472000,
+          "closed_at": 1669853849762476
+        }
+      ]
+    },
+    {
+      "api_delay_ms": 200,
+      "terminal_utc": "2022-12-01T00:19:03.546000+00:00",
+      "termination": "authored_null_order_dereference",
+      "closed_round_trips": 3,
+      "gross_wins": 3,
+      "net_wins": 0,
+      "closed_gross_usdt": "0.066",
+      "closed_fees_usdt": "0.07220938",
+      "closed_net_usdt": "-0.00620938",
+      "account_total_paid_fees_usdt": "0.10316230",
+      "marked_gross_usdt": "0.02480612466",
+      "marked_net_usdt": "-0.07835617534",
+      "marked_gross_drawdown_usdt": "0.07105392670",
+      "marked_net_drawdown_usdt": "0.10359373992",
+      "terminal_position": {
+        "id": 4,
+        "side": 1,
+        "size": 6,
+        "price": "171924",
+        "in": 6,
+        "out": 0,
+        "pnl": "0",
+        "fees": "0.03095292",
+        "opened_at": 1669853860776000
+      },
+      "terminal_orders": [
+        {
+          "id": 15,
+          "side": 1,
+          "reduce": 0,
+          "limit": 171704,
+          "remaining": 2,
+          "posted": 1669853941346000,
+          "matched": 0,
+          "cost": 0,
+          "status": 0
+        },
+        {
+          "id": 16,
+          "side": -1,
+          "reduce": 1,
+          "limit": 171924,
+          "remaining": 2,
+          "posted": 1669853941746000,
+          "matched": 0,
+          "cost": 0,
+          "status": 0
+        }
+      ],
+      "absolute_position_units": "milli-BTC",
+      "price_integer_units": "deci-USDT",
+      "risk_proof": {
+        "worst_observed_mark_notional_usdt": "137.6734",
+        "min_equity_usdt": "999.32671301784",
+        "min_excess_at_100pct_margin_usdt": "861.63614261784",
+        "peak_selected_100x_reserve_usdt": "1.3917104612466"
+      },
+      "events_verified": {
+        "account": 23,
+        "ticker": 4,
+        "position": 13,
+        "records": 10,
+        "direction": 17,
+        "order": 16,
+        "fill": 10,
+        "taker": 4,
+        "status": 91,
+        "maker": 6,
+        "cancel": 5,
+        "reject": 1,
+        "source_error": 1
+      },
+      "closed_ledger": [
+        {
+          "id": 1,
+          "side": 1,
+          "size": 0,
+          "price": "171765",
+          "in": 2,
+          "out": 2,
+          "pnl": "0.022",
+          "fees": "0.0240515",
+          "opened_at": 1669853703164000,
+          "closed_at": 1669853782066171
+        },
+        {
+          "id": 2,
+          "side": 1,
+          "size": 0,
+          "price": "171916",
+          "in": 2,
+          "out": 2,
+          "pnl": "0.022",
+          "fees": "0.02407264",
+          "opened_at": 1669853793268000,
+          "closed_at": 1669853816646379
+        },
+        {
+          "id": 3,
+          "side": 1,
+          "size": 0,
+          "price": "172006",
+          "in": 2,
+          "out": 2,
+          "pnl": "0.022",
+          "fees": "0.02408524",
+          "opened_at": 1669853824572000,
+          "closed_at": 1669853849671509
+        }
+      ]
+    }
+  ]
+}

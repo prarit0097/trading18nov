@@ -1,0 +1,4088 @@
+{
+  "schema": "Bybit public offer observations and documented order evidence boundary",
+  "sources": [
+    "https://www.bybit.com/en/help-center/article/FAQ-Dual-Asset",
+    "https://www.bybit.com/en/help-center/article/Introduction-to-Dual-Asset",
+    "https://www.bybit.com/en/help-center/article/How-to-Self-Export-Account-Data",
+    "https://bybit-exchange.github.io/docs/v5/finance/advanced-earn/websocket/dual-asset-offer"
+  ],
+  "official_document_fixtures": {
+    "guide": {
+      "source": "https://www.bybit.com/en/help-center/article/How-to-Get-Started-With-Dual-Asset",
+      "testnet_image_count": 9,
+      "testnet_images": [
+        "https://testnet.bybit.com/common-static/cht-static/help-center-svc/article/0620f7cec41d7217c865c47716dbbcc0.png",
+        "https://testnet.bybit.com/common-static/cht-static/help-center-svc/article/e68a99a059bea659929b3f0d0c46f988.png",
+        "https://testnet.bybit.com/common-static/cht-static/help-center-svc/article/d8d9e488a4f42c69713e5ae678e5cc68.png",
+        "https://testnet.bybit.com/common-static/cht-static/help-center-svc/article/d132f6fc382275789eb6d5e82763efbe.png",
+        "https://testnet.bybit.com/common-static/cht-static/help-center-svc/article/aec4a841100a0f6fe55adfeeb52ed62c.png",
+        "https://testnet.bybit.com/common-static/cht-static/help-center-svc/article/21ee7ce819411badb752113a4d7b068f.png",
+        "https://testnet.bybit.com/common-static/cht-static/help-center-svc/article/c5dd51e50706efda57f7a22ccc036661.png",
+        "https://testnet.bybit.com/common-static/cht-static/help-center-svc/article/684f37584066dbf91a75c392ce9f1320.png",
+        "https://testnet.bybit.com/common-static/cht-static/help-center-svc/article/c6e33c3d2c20f3de2079198dbfec86d3.png"
+      ],
+      "completed_history_description": true
+    },
+    "product-info": {
+      "source": "https://bybit-exchange.github.io/docs/v5/finance/advanced-earn/dual-asset/product-info",
+      "testnet_request_host": true,
+      "authentication_required": false,
+      "requires_earn_permission": false,
+      "fixture": [
+        {
+          "retCode": 0,
+          "retMsg": "",
+          "result": {
+            "category": "DualAssets",
+            "list": [
+              {
+                "category": "DualAssets",
+                "productId": "36340",
+                "baseCoin": "XRP",
+                "quoteCoin": "USDT",
+                "expectReceiveAt": "1773908399000",
+                "duration": "1d",
+                "status": "Available",
+                "isVipProduct": false,
+                "subscribeStartAt": "1773734400000",
+                "subscribeEndAt": "1773820799000",
+                "applyStartAt": "1773734400000",
+                "settlementTime": "1773907199000",
+                "minPurchaseQuoteAmount": "10",
+                "minPurchaseBaseAmount": "10",
+                "remainingAmountQuote": "1000000",
+                "remainingAmountBase": "10000",
+                "orderPrecisionDigitalQuote": 4,
+                "orderPrecisionDigitalBase": 2
+              }
+            ]
+          },
+          "retExtInfo": {},
+          "time": 1773814359231
+        }
+      ]
+    },
+    "product-quote": {
+      "source": "https://bybit-exchange.github.io/docs/v5/finance/advanced-earn/dual-asset/product-quote",
+      "testnet_request_host": true,
+      "authentication_required": false,
+      "requires_earn_permission": false,
+      "fixture": [
+        {
+          "retCode": 0,
+          "retMsg": "",
+          "result": {
+            "category": "DualAssets",
+            "list": [
+              {
+                "productId": "36340",
+                "currentPrice": "1.5275",
+                "buyLowPrice": [
+                  {
+                    "selectPrice": "1.52",
+                    "apyE8": "810810000",
+                    "maxInvestmentAmount": "2000",
+                    "expiredAt": "1773814863140"
+                  },
+                  {
+                    "selectPrice": "1.51",
+                    "apyE8": "770310000",
+                    "maxInvestmentAmount": "2000",
+                    "expiredAt": "1773814863140"
+                  },
+                  {
+                    "selectPrice": "1.5",
+                    "apyE8": "729810000",
+                    "maxInvestmentAmount": "2000",
+                    "expiredAt": "1773814863140"
+                  },
+                  {
+                    "selectPrice": "1.4",
+                    "apyE8": "33927427",
+                    "maxInvestmentAmount": "15982.7136",
+                    "expiredAt": "1773814764000"
+                  },
+                  {
+                    "selectPrice": "1.45",
+                    "apyE8": "47326344",
+                    "maxInvestmentAmount": "15982.7136",
+                    "expiredAt": "1773814764000"
+                  },
+                  {
+                    "selectPrice": "1.527398",
+                    "apyE8": "259263094",
+                    "maxInvestmentAmount": "15982.7136",
+                    "expiredAt": "1773814770000"
+                  }
+                ],
+                "sellHighPrice": [
+                  {
+                    "selectPrice": "1.54",
+                    "apyE8": "729810000",
+                    "maxInvestmentAmount": "1309.92",
+                    "expiredAt": "1773814863140"
+                  },
+                  {
+                    "selectPrice": "1.55",
+                    "apyE8": "49979611",
+                    "maxInvestmentAmount": "10480",
+                    "expiredAt": "1773814764000"
+                  },
+                  {
+                    "selectPrice": "1.52",
+                    "apyE8": "810810000",
+                    "maxInvestmentAmount": "1309.92",
+                    "expiredAt": "1773814863140"
+                  },
+                  {
+                    "selectPrice": "1.53",
+                    "apyE8": "770310000",
+                    "maxInvestmentAmount": "1309.92",
+                    "expiredAt": "1773814863140"
+                  }
+                ]
+              }
+            ]
+          },
+          "retExtInfo": {},
+          "time": 1773814753684
+        }
+      ]
+    },
+    "position": {
+      "source": "https://bybit-exchange.github.io/docs/v5/finance/advanced-earn/dual-asset/position",
+      "testnet_request_host": true,
+      "authentication_required": true,
+      "requires_earn_permission": true,
+      "fixture": [
+        {
+          "retCode": 0,
+          "retMsg": "",
+          "result": {
+            "category": "DualAssets",
+            "list": [
+              {
+                "positionId": "19035",
+                "productId": "36320",
+                "category": "DualAssets",
+                "baseCoin": "ETH",
+                "quoteCoin": "USDT",
+                "investCoin": "USDT",
+                "amount": "20",
+                "apyE8": "902700000",
+                "direction": "BuyLow",
+                "targetPrice": "2325",
+                "settlementTime": "1774079999000",
+                "status": "Active",
+                "orderId": "ef9644c2-0c98-40e5-ae33-8aa5b6d85058",
+                "duration": "3d",
+                "expectReturnCoin": "USDT",
+                "expectReturnAmount": "21.4838",
+                "accountType": "UNIFIED",
+                "toAccountType": "FUND",
+                "yieldStartAt": "1773820799000",
+                "yieldEndAt": "1774079999000"
+              }
+            ],
+            "nextPageCursor": ""
+          },
+          "retExtInfo": {},
+          "time": 1773815399307
+        }
+      ]
+    },
+    "order": {
+      "source": "https://bybit-exchange.github.io/docs/v5/finance/advanced-earn/dual-asset/order",
+      "testnet_request_host": true,
+      "authentication_required": true,
+      "requires_earn_permission": true,
+      "fixture": [
+        {
+          "retCode": 0,
+          "retMsg": "",
+          "result": {
+            "category": "DualAssets",
+            "list": [
+              {
+                "orderId": "ef9644c2-0c98-40e5-ae33-8aa5b6d85058",
+                "orderLinkId": "54b3589b-da55-4b17-acdd-aa75912c9eb9",
+                "productId": "36320",
+                "category": "DualAssets",
+                "orderType": "Stake",
+                "amount": "20",
+                "coin": "USDT",
+                "baseCoin": "ETH",
+                "quoteCoin": "USDT",
+                "status": "Success",
+                "createdTime": "1773815357000",
+                "updatedTime": "1773815357000",
+                "direction": "BuyLow",
+                "targetPrice": "2325",
+                "settlementTime": "0",
+                "estimateApyE8": "771808500",
+                "duration": "3d",
+                "accountType": "UNIFIED",
+                "toAccountType": "",
+                "selectApyE8": "857565000",
+                "isVip": false,
+                "settlementCoin": "ETH",
+                "settlementAmount": "0",
+                "orderMode": "Normal",
+                "settlementPrice": "",
+                "refundStatus": "",
+                "trialBonusAmount": "",
+                "trialBonusPnl": ""
+              }
+            ],
+            "nextPageCursor": ""
+          },
+          "retExtInfo": {},
+          "time": 1773815392318
+        }
+      ]
+    },
+    "create-order": {
+      "source": "https://bybit-exchange.github.io/docs/v5/finance/advanced-earn/dual-asset/create-order",
+      "testnet_request_host": true,
+      "authentication_required": true,
+      "requires_earn_permission": true,
+      "fixture": [
+        {
+          "retCode": 0,
+          "retMsg": "",
+          "result": {
+            "orderId": "97f198e9-b14b-4703-b4a6-a4aa06ba1499",
+            "orderLinkId": "54b3589b-da55-4b17-acdd-aa75912c9eb"
+          },
+          "retExtInfo": {},
+          "time": 1773815412459
+        }
+      ]
+    }
+  },
+  "mainnet_public_rest": {
+    "BTC": {
+      "market": "BTC",
+      "product_info": {
+        "url": "https://api.bybit.com/v5/earn/advance/product?category=DualAssets&coin=BTC",
+        "http_status": 200,
+        "server_result": {
+          "retCode": 0,
+          "retMsg": "",
+          "result": {
+            "category": "DualAssets",
+            "list": [
+              {
+                "category": "DualAssets",
+                "productId": "164407",
+                "baseCoin": "BTC",
+                "quoteCoin": "USDT",
+                "expectReceiveAt": "1806049199000",
+                "duration": "115d",
+                "status": "Available",
+                "isVipProduct": false,
+                "subscribeStartAt": "1796025600000",
+                "subscribeEndAt": "1796111999000",
+                "applyStartAt": "1796025600000",
+                "settlementTime": "1806047999000",
+                "minPurchaseQuoteAmount": "20",
+                "minPurchaseBaseAmount": "0.0003",
+                "remainingAmountQuote": "4000000",
+                "remainingAmountBase": "66.2667",
+                "orderPrecisionDigitalQuote": 4,
+                "orderPrecisionDigitalBase": 8
+              },
+              {
+                "category": "DualAssets",
+                "productId": "164384",
+                "baseCoin": "ETH",
+                "quoteCoin": "BTC",
+                "expectReceiveAt": "1796113199000",
+                "duration": "8h",
+                "status": "SoldOut",
+                "isVipProduct": true,
+                "subscribeStartAt": "1796025600000",
+                "subscribeEndAt": "1796083199000",
+                "applyStartAt": "1796025600000",
+                "settlementTime": "1796111999000",
+                "minPurchaseQuoteAmount": "0.0003",
+                "minPurchaseBaseAmount": "0.009",
+                "remainingAmountQuote": "16.5666",
+                "remainingAmountBase": "589.539",
+                "orderPrecisionDigitalQuote": 8,
+                "orderPrecisionDigitalBase": 8
+              },
+              {
+                "category": "DualAssets",
+                "productId": "164408",
+                "baseCoin": "BTC",
+                "quoteCoin": "USDT",
+                "expectReceiveAt": "1806049199000",
+                "duration": "115d",
+                "status": "Available",
+                "isVipProduct": true,
+                "subscribeStartAt": "1796025600000",
+                "subscribeEndAt": "1796111999000",
+                "applyStartAt": "1796025600000",
+                "settlementTime": "1806047999000",
+                "minPurchaseQuoteAmount": "20",
+                "minPurchaseBaseAmount": "0.0003",
+                "remainingAmountQuote": "4000000",
+                "remainingAmountBase": "66.2667",
+                "orderPrecisionDigitalQuote": 4,
+                "orderPrecisionDigitalBase": 8
+              },
+              {
+                "category": "DualAssets",
+                "productId": "164390",
+                "baseCoin": "BTC",
+                "quoteCoin": "USDT",
+                "expectReceiveAt": "1796372399000",
+                "duration": "3d",
+                "status": "Available",
+                "isVipProduct": true,
+                "subscribeStartAt": "1796025600000",
+                "subscribeEndAt": "1796111999000",
+                "applyStartAt": "1796025600000",
+                "settlementTime": "1796371199000",
+                "minPurchaseQuoteAmount": "20",
+                "minPurchaseBaseAmount": "0.0003",
+                "remainingAmountQuote": "4000000",
+                "remainingAmountBase": "66.2667",
+                "orderPrecisionDigitalQuote": 4,
+                "orderPrecisionDigitalBase": 8
+              },
+              {
+                "category": "DualAssets",
+                "productId": "164308",
+                "baseCoin": "BTC",
+                "quoteCoin": "USDT",
+                "expectReceiveAt": "1796199599000",
+                "duration": "1d",
+                "status": "Available",
+                "isVipProduct": false,
+                "subscribeStartAt": "1796025600000",
+                "subscribeEndAt": "1796111999000",
+                "applyStartAt": "1796025600000",
+                "settlementTime": "1796198399000",
+                "minPurchaseQuoteAmount": "20",
+                "minPurchaseBaseAmount": "0.0003",
+                "remainingAmountQuote": "4000000",
+                "remainingAmountBase": "66.2667",
+                "orderPrecisionDigitalQuote": 4,
+                "orderPrecisionDigitalBase": 8
+              },
+              {
+                "category": "DualAssets",
+                "productId": "164391",
+                "baseCoin": "BTC",
+                "quoteCoin": "USDT",
+                "expectReceiveAt": "1796545199000",
+                "duration": "5d",
+                "status": "Available",
+                "isVipProduct": true,
+                "subscribeStartAt": "1796025600000",
+                "subscribeEndAt": "1796111999000",
+                "applyStartAt": "1796025600000",
+                "settlementTime": "1796543999000",
+                "minPurchaseQuoteAmount": "20",
+                "minPurchaseBaseAmount": "0.0003",
+                "remainingAmountQuote": "4000000",
+                "remainingAmountBase": "66.2667",
+                "orderPrecisionDigitalQuote": 4,
+                "orderPrecisionDigitalBase": 8
+              },
+              {
+                "category": "DualAssets",
+                "productId": "164377",
+                "baseCoin": "ETH",
+                "quoteCoin": "BTC",
+                "expectReceiveAt": "1796372399000",
+                "duration": "3d",
+                "status": "Available",
+                "isVipProduct": false,
+                "subscribeStartAt": "1796025600000",
+                "subscribeEndAt": "1796111999000",
+                "applyStartAt": "1796025600000",
+                "settlementTime": "1796371199000",
+                "minPurchaseQuoteAmount": "0.0003",
+                "minPurchaseBaseAmount": "0.009",
+                "remainingAmountQuote": "16.5666",
+                "remainingAmountBase": "589.539",
+                "orderPrecisionDigitalQuote": 8,
+                "orderPrecisionDigitalBase": 8
+              },
+              {
+                "category": "DualAssets",
+                "productId": "164392",
+                "baseCoin": "BTC",
+                "quoteCoin": "USDT",
+                "expectReceiveAt": "1796977199000",
+                "duration": "10d",
+                "status": "Available",
+                "isVipProduct": true,
+                "subscribeStartAt": "1796025600000",
+                "subscribeEndAt": "1796111999000",
+                "applyStartAt": "1796025600000",
+                "settlementTime": "1796975999000",
+                "minPurchaseQuoteAmount": "20",
+                "minPurchaseBaseAmount": "0.0003",
+                "remainingAmountQuote": "4000000",
+                "remainingAmountBase": "66.2667",
+                "orderPrecisionDigitalQuote": 4,
+                "orderPrecisionDigitalBase": 8
+              },
+              {
+                "category": "DualAssets",
+                "productId": "164311",
+                "baseCoin": "BTC",
+                "quoteCoin": "USDT",
+                "expectReceiveAt": "1796545199000",
+                "duration": "5d",
+                "status": "Available",
+                "isVipProduct": false,
+                "subscribeStartAt": "1796025600000",
+                "subscribeEndAt": "1796111999000",
+                "applyStartAt": "1796025600000",
+                "settlementTime": "1796543999000",
+                "minPurchaseQuoteAmount": "20",
+                "minPurchaseBaseAmount": "0.0003",
+                "remainingAmountQuote": "4000000",
+                "remainingAmountBase": "66.2667",
+                "orderPrecisionDigitalQuote": 4,
+                "orderPrecisionDigitalBase": 8
+              },
+              {
+                "category": "DualAssets",
+                "productId": "164309",
+                "baseCoin": "BTC",
+                "quoteCoin": "USDT",
+                "expectReceiveAt": "1796372399000",
+                "duration": "3d",
+                "status": "Available",
+                "isVipProduct": false,
+                "subscribeStartAt": "1796025600000",
+                "subscribeEndAt": "1796111999000",
+                "applyStartAt": "1796025600000",
+                "settlementTime": "1796371199000",
+                "minPurchaseQuoteAmount": "20",
+                "minPurchaseBaseAmount": "0.0003",
+                "remainingAmountQuote": "4000000",
+                "remainingAmountBase": "66.2667",
+                "orderPrecisionDigitalQuote": 4,
+                "orderPrecisionDigitalBase": 8
+              },
+              {
+                "category": "DualAssets",
+                "productId": "164380",
+                "baseCoin": "BTC",
+                "quoteCoin": "USDT",
+                "expectReceiveAt": "1796977199000",
+                "duration": "10d",
+                "status": "Available",
+                "isVipProduct": false,
+                "subscribeStartAt": "1796025600000",
+                "subscribeEndAt": "1796111999000",
+                "applyStartAt": "1796025600000",
+                "settlementTime": "1796975999000",
+                "minPurchaseQuoteAmount": "20",
+                "minPurchaseBaseAmount": "0.0003",
+                "remainingAmountQuote": "3000000",
+                "remainingAmountBase": "49.7",
+                "orderPrecisionDigitalQuote": 4,
+                "orderPrecisionDigitalBase": 8
+              },
+              {
+                "category": "DualAssets",
+                "productId": "164394",
+                "baseCoin": "BTC",
+                "quoteCoin": "USDT",
+                "expectReceiveAt": "1801210799000",
+                "duration": "59d",
+                "status": "Available",
+                "isVipProduct": true,
+                "subscribeStartAt": "1796025600000",
+                "subscribeEndAt": "1796111999000",
+                "applyStartAt": "1796025600000",
+                "settlementTime": "1801209599000",
+                "minPurchaseQuoteAmount": "20",
+                "minPurchaseBaseAmount": "0.0003",
+                "remainingAmountQuote": "4000000",
+                "remainingAmountBase": "66.2667",
+                "orderPrecisionDigitalQuote": 4,
+                "orderPrecisionDigitalBase": 8
+              },
+              {
+                "category": "DualAssets",
+                "productId": "164401",
+                "baseCoin": "ETH",
+                "quoteCoin": "BTC",
+                "expectReceiveAt": "1796199599000",
+                "duration": "1d",
+                "status": "Available",
+                "isVipProduct": true,
+                "subscribeStartAt": "1796025600000",
+                "subscribeEndAt": "1796111999000",
+                "applyStartAt": "1796025600000",
+                "settlementTime": "1796198399000",
+                "minPurchaseQuoteAmount": "0.0003",
+                "minPurchaseBaseAmount": "0.009",
+                "remainingAmountQuote": "16.5666",
+                "remainingAmountBase": "589.539",
+                "orderPrecisionDigitalQuote": 8,
+                "orderPrecisionDigitalBase": 8
+              },
+              {
+                "category": "DualAssets",
+                "productId": "164379",
+                "baseCoin": "ETH",
+                "quoteCoin": "BTC",
+                "expectReceiveAt": "1796545199000",
+                "duration": "5d",
+                "status": "Available",
+                "isVipProduct": false,
+                "subscribeStartAt": "1796025600000",
+                "subscribeEndAt": "1796111999000",
+                "applyStartAt": "1796025600000",
+                "settlementTime": "1796543999000",
+                "minPurchaseQuoteAmount": "0.0003",
+                "minPurchaseBaseAmount": "0.009",
+                "remainingAmountQuote": "16.5666",
+                "remainingAmountBase": "589.539",
+                "orderPrecisionDigitalQuote": 8,
+                "orderPrecisionDigitalBase": 8
+              },
+              {
+                "category": "DualAssets",
+                "productId": "164402",
+                "baseCoin": "ETH",
+                "quoteCoin": "BTC",
+                "expectReceiveAt": "1796372399000",
+                "duration": "3d",
+                "status": "Available",
+                "isVipProduct": true,
+                "subscribeStartAt": "1796025600000",
+                "subscribeEndAt": "1796111999000",
+                "applyStartAt": "1796025600000",
+                "settlementTime": "1796371199000",
+                "minPurchaseQuoteAmount": "0.0003",
+                "minPurchaseBaseAmount": "0.009",
+                "remainingAmountQuote": "16.5666",
+                "remainingAmountBase": "589.539",
+                "orderPrecisionDigitalQuote": 8,
+                "orderPrecisionDigitalBase": 8
+              },
+              {
+                "category": "DualAssets",
+                "productId": "164344",
+                "baseCoin": "BTC",
+                "quoteCoin": "USDT",
+                "expectReceiveAt": "1796113199000",
+                "duration": "8h",
+                "status": "SoldOut",
+                "isVipProduct": true,
+                "subscribeStartAt": "1796025600000",
+                "subscribeEndAt": "1796083199000",
+                "applyStartAt": "1796025600000",
+                "settlementTime": "1796111999000",
+                "minPurchaseQuoteAmount": "20",
+                "minPurchaseBaseAmount": "0.0003",
+                "remainingAmountQuote": "4000000",
+                "remainingAmountBase": "66.2667",
+                "orderPrecisionDigitalQuote": 4,
+                "orderPrecisionDigitalBase": 8
+              },
+              {
+                "category": "DualAssets",
+                "productId": "164403",
+                "baseCoin": "ETH",
+                "quoteCoin": "BTC",
+                "expectReceiveAt": "1796545199000",
+                "duration": "5d",
+                "status": "Available",
+                "isVipProduct": true,
+                "subscribeStartAt": "1796025600000",
+                "subscribeEndAt": "1796111999000",
+                "applyStartAt": "1796025600000",
+                "settlementTime": "1796543999000",
+                "minPurchaseQuoteAmount": "0.0003",
+                "minPurchaseBaseAmount": "0.009",
+                "remainingAmountQuote": "16.5666",
+                "remainingAmountBase": "589.539",
+                "orderPrecisionDigitalQuote": 8,
+                "orderPrecisionDigitalBase": 8
+              },
+              {
+                "category": "DualAssets",
+                "productId": "164373",
+                "baseCoin": "BTC",
+                "quoteCoin": "USDT",
+                "expectReceiveAt": "1801210799000",
+                "duration": "59d",
+                "status": "Available",
+                "isVipProduct": false,
+                "subscribeStartAt": "1796025600000",
+                "subscribeEndAt": "1796111999000",
+                "applyStartAt": "1796025600000",
+                "settlementTime": "1801209599000",
+                "minPurchaseQuoteAmount": "20",
+                "minPurchaseBaseAmount": "0.0003",
+                "remainingAmountQuote": "4000000",
+                "remainingAmountBase": "66.2667",
+                "orderPrecisionDigitalQuote": 4,
+                "orderPrecisionDigitalBase": 8
+              },
+              {
+                "category": "DualAssets",
+                "productId": "164389",
+                "baseCoin": "BTC",
+                "quoteCoin": "USDT",
+                "expectReceiveAt": "1796199599000",
+                "duration": "1d",
+                "status": "Available",
+                "isVipProduct": true,
+                "subscribeStartAt": "1796025600000",
+                "subscribeEndAt": "1796111999000",
+                "applyStartAt": "1796025600000",
+                "settlementTime": "1796198399000",
+                "minPurchaseQuoteAmount": "20",
+                "minPurchaseBaseAmount": "0.0003",
+                "remainingAmountQuote": "4000000",
+                "remainingAmountBase": "66.2667",
+                "orderPrecisionDigitalQuote": 4,
+                "orderPrecisionDigitalBase": 8
+              },
+              {
+                "category": "DualAssets",
+                "productId": "164410",
+                "baseCoin": "BTC",
+                "quoteCoin": "USDT",
+                "expectReceiveAt": "1813911599000",
+                "duration": "206d",
+                "status": "Available",
+                "isVipProduct": true,
+                "subscribeStartAt": "1796025600000",
+                "subscribeEndAt": "1796111999000",
+                "applyStartAt": "1796025600000",
+                "settlementTime": "1813910399000",
+                "minPurchaseQuoteAmount": "20",
+                "minPurchaseBaseAmount": "0.0003",
+                "remainingAmountQuote": "4000000",
+                "remainingAmountBase": "66.2667",
+                "orderPrecisionDigitalQuote": 4,
+                "orderPrecisionDigitalBase": 8
+              },
+              {
+                "category": "DualAssets",
+                "productId": "164409",
+                "baseCoin": "BTC",
+                "quoteCoin": "USDT",
+                "expectReceiveAt": "1813911599000",
+                "duration": "206d",
+                "status": "Available",
+                "isVipProduct": false,
+                "subscribeStartAt": "1796025600000",
+                "subscribeEndAt": "1796111999000",
+                "applyStartAt": "1796025600000",
+                "settlementTime": "1813910399000",
+                "minPurchaseQuoteAmount": "20",
+                "minPurchaseBaseAmount": "0.0003",
+                "remainingAmountQuote": "4000000",
+                "remainingAmountBase": "66.2667",
+                "orderPrecisionDigitalQuote": 4,
+                "orderPrecisionDigitalBase": 8
+              },
+              {
+                "category": "DualAssets",
+                "productId": "164376",
+                "baseCoin": "ETH",
+                "quoteCoin": "BTC",
+                "expectReceiveAt": "1796199599000",
+                "duration": "1d",
+                "status": "Available",
+                "isVipProduct": false,
+                "subscribeStartAt": "1796025600000",
+                "subscribeEndAt": "1796111999000",
+                "applyStartAt": "1796025600000",
+                "settlementTime": "1796198399000",
+                "minPurchaseQuoteAmount": "0.0003",
+                "minPurchaseBaseAmount": "0.009",
+                "remainingAmountQuote": "16.5666",
+                "remainingAmountBase": "589.539",
+                "orderPrecisionDigitalQuote": 8,
+                "orderPrecisionDigitalBase": 8
+              },
+              {
+                "category": "DualAssets",
+                "productId": "164372",
+                "baseCoin": "BTC",
+                "quoteCoin": "USDT",
+                "expectReceiveAt": "1798186799000",
+                "duration": "24d",
+                "status": "Available",
+                "isVipProduct": false,
+                "subscribeStartAt": "1796025600000",
+                "subscribeEndAt": "1796111999000",
+                "applyStartAt": "1796025600000",
+                "settlementTime": "1798185599000",
+                "minPurchaseQuoteAmount": "20",
+                "minPurchaseBaseAmount": "0.0003",
+                "remainingAmountQuote": "4000000",
+                "remainingAmountBase": "66.2667",
+                "orderPrecisionDigitalQuote": 4,
+                "orderPrecisionDigitalBase": 8
+              },
+              {
+                "category": "DualAssets",
+                "productId": "164393",
+                "baseCoin": "BTC",
+                "quoteCoin": "USDT",
+                "expectReceiveAt": "1798186799000",
+                "duration": "24d",
+                "status": "Available",
+                "isVipProduct": true,
+                "subscribeStartAt": "1796025600000",
+                "subscribeEndAt": "1796111999000",
+                "applyStartAt": "1796025600000",
+                "settlementTime": "1798185599000",
+                "minPurchaseQuoteAmount": "20",
+                "minPurchaseBaseAmount": "0.0003",
+                "remainingAmountQuote": "4000000",
+                "remainingAmountBase": "66.2667",
+                "orderPrecisionDigitalQuote": 4,
+                "orderPrecisionDigitalBase": 8
+              }
+            ]
+          },
+          "retExtInfo": {},
+          "time": 1796106538843
+        }
+      },
+      "quote_batches": [
+        {
+          "product": {
+            "category": "DualAssets",
+            "productId": "164308",
+            "baseCoin": "BTC",
+            "quoteCoin": "USDT",
+            "expectReceiveAt": "1796199599000",
+            "duration": "1d",
+            "status": "Available",
+            "isVipProduct": false,
+            "subscribeStartAt": "1796025600000",
+            "subscribeEndAt": "1796111999000",
+            "applyStartAt": "1796025600000",
+            "settlementTime": "1796198399000",
+            "minPurchaseQuoteAmount": "20",
+            "minPurchaseBaseAmount": "0.0003",
+            "remainingAmountQuote": "4000000",
+            "remainingAmountBase": "66.2667",
+            "orderPrecisionDigitalQuote": 4,
+            "orderPrecisionDigitalBase": 8
+          },
+          "quotes": {
+            "url": "https://api.bybit.com/v5/earn/advance/product-extra-info?category=DualAssets&productId=164308",
+            "http_status": 200,
+            "server_result": {
+              "retCode": 0,
+              "retMsg": "",
+              "result": {
+                "category": "DualAssets",
+                "list": [
+                  {
+                    "productId": "164308",
+                    "currentPrice": "60362.11",
+                    "buyLowPrice": [
+                      {
+                        "selectPrice": "60361.8",
+                        "apyE8": "319299974",
+                        "maxInvestmentAmount": "130382.2224",
+                        "expiredAt": "1796106547672"
+                      },
+                      {
+                        "selectPrice": "60000",
+                        "apyE8": "261865646",
+                        "maxInvestmentAmount": "780000",
+                        "expiredAt": "1796106558459"
+                      },
+                      {
+                        "selectPrice": "59500",
+                        "apyE8": "174818375",
+                        "maxInvestmentAmount": "780000",
+                        "expiredAt": "1796106558459"
+                      },
+                      {
+                        "selectPrice": "59000",
+                        "apyE8": "115020042",
+                        "maxInvestmentAmount": "780000",
+                        "expiredAt": "1796106558459"
+                      },
+                      {
+                        "selectPrice": "58500",
+                        "apyE8": "76342963",
+                        "maxInvestmentAmount": "5000000",
+                        "expiredAt": "1796106567277"
+                      },
+                      {
+                        "selectPrice": "58000",
+                        "apyE8": "51021919",
+                        "maxInvestmentAmount": "3169253.7985",
+                        "expiredAt": "1796106544672"
+                      },
+                      {
+                        "selectPrice": "57500",
+                        "apyE8": "35134441",
+                        "maxInvestmentAmount": "2152272.4638",
+                        "expiredAt": "1796106544672"
+                      },
+                      {
+                        "selectPrice": "57000",
+                        "apyE8": "23320154",
+                        "maxInvestmentAmount": "780000",
+                        "expiredAt": "1796106558459"
+                      },
+                      {
+                        "selectPrice": "56000",
+                        "apyE8": "3960265",
+                        "maxInvestmentAmount": "5000000",
+                        "expiredAt": "1796106567277"
+                      }
+                    ],
+                    "sellHighPrice": [
+                      {
+                        "selectPrice": "60362.4",
+                        "apyE8": "320264854",
+                        "maxInvestmentAmount": "2.60000129",
+                        "expiredAt": "1796106547672"
+                      },
+                      {
+                        "selectPrice": "61000",
+                        "apyE8": "161896749",
+                        "maxInvestmentAmount": "50.082073",
+                        "expiredAt": "1796106567277"
+                      },
+                      {
+                        "selectPrice": "61500",
+                        "apyE8": "96628489",
+                        "maxInvestmentAmount": "50.082073",
+                        "expiredAt": "1796106567277"
+                      },
+                      {
+                        "selectPrice": "62000",
+                        "apyE8": "57333410",
+                        "maxInvestmentAmount": "50.082073",
+                        "expiredAt": "1796106567277"
+                      },
+                      {
+                        "selectPrice": "62500",
+                        "apyE8": "36675018",
+                        "maxInvestmentAmount": "12.47999779",
+                        "expiredAt": "1796106558459"
+                      },
+                      {
+                        "selectPrice": "63000",
+                        "apyE8": "15609497",
+                        "maxInvestmentAmount": "50.082073",
+                        "expiredAt": "1796106567277"
+                      },
+                      {
+                        "selectPrice": "63500",
+                        "apyE8": "8462407",
+                        "maxInvestmentAmount": "12.28346722",
+                        "expiredAt": "1796106558459"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "retExtInfo": {},
+              "time": 1796106539022
+            }
+          }
+        },
+        {
+          "product": {
+            "category": "DualAssets",
+            "productId": "164390",
+            "baseCoin": "BTC",
+            "quoteCoin": "USDT",
+            "expectReceiveAt": "1796372399000",
+            "duration": "3d",
+            "status": "Available",
+            "isVipProduct": true,
+            "subscribeStartAt": "1796025600000",
+            "subscribeEndAt": "1796111999000",
+            "applyStartAt": "1796025600000",
+            "settlementTime": "1796371199000",
+            "minPurchaseQuoteAmount": "20",
+            "minPurchaseBaseAmount": "0.0003",
+            "remainingAmountQuote": "4000000",
+            "remainingAmountBase": "66.2667",
+            "orderPrecisionDigitalQuote": 4,
+            "orderPrecisionDigitalBase": 8
+          },
+          "quotes": {
+            "url": "https://api.bybit.com/v5/earn/advance/product-extra-info?category=DualAssets&productId=164390",
+            "http_status": 200,
+            "server_result": {
+              "retCode": 0,
+              "retMsg": "",
+              "result": {
+                "category": "DualAssets",
+                "list": [
+                  {
+                    "productId": "164390",
+                    "currentPrice": "60362.11",
+                    "buyLowPrice": [
+                      {
+                        "selectPrice": "60340",
+                        "apyE8": "176552071",
+                        "maxInvestmentAmount": "753681",
+                        "expiredAt": "1796106558968"
+                      },
+                      {
+                        "selectPrice": "60000",
+                        "apyE8": "180115148",
+                        "maxInvestmentAmount": "753681",
+                        "expiredAt": "1796106558968"
+                      },
+                      {
+                        "selectPrice": "59500",
+                        "apyE8": "144180167",
+                        "maxInvestmentAmount": "780000",
+                        "expiredAt": "1796106558968"
+                      },
+                      {
+                        "selectPrice": "59000",
+                        "apyE8": "115371091",
+                        "maxInvestmentAmount": "780000",
+                        "expiredAt": "1796106558968"
+                      },
+                      {
+                        "selectPrice": "58500",
+                        "apyE8": "91641755",
+                        "maxInvestmentAmount": "780000",
+                        "expiredAt": "1796106558968"
+                      },
+                      {
+                        "selectPrice": "58000",
+                        "apyE8": "73333032",
+                        "maxInvestmentAmount": "780000",
+                        "expiredAt": "1796106558968"
+                      },
+                      {
+                        "selectPrice": "57500",
+                        "apyE8": "57727390",
+                        "maxInvestmentAmount": "780000",
+                        "expiredAt": "1796106558968"
+                      },
+                      {
+                        "selectPrice": "57000",
+                        "apyE8": "47005168",
+                        "maxInvestmentAmount": "780000",
+                        "expiredAt": "1796106558968"
+                      },
+                      {
+                        "selectPrice": "56500",
+                        "apyE8": "33131387",
+                        "maxInvestmentAmount": "950000",
+                        "expiredAt": "1796106558248"
+                      },
+                      {
+                        "selectPrice": "56000",
+                        "apyE8": "30156333",
+                        "maxInvestmentAmount": "780000",
+                        "expiredAt": "1796106558968"
+                      },
+                      {
+                        "selectPrice": "55500",
+                        "apyE8": "2420936",
+                        "maxInvestmentAmount": "780000",
+                        "expiredAt": "1796106558968"
+                      },
+                      {
+                        "selectPrice": "55000",
+                        "apyE8": "20618454",
+                        "maxInvestmentAmount": "780000",
+                        "expiredAt": "1796106558968"
+                      },
+                      {
+                        "selectPrice": "54000",
+                        "apyE8": "3382166",
+                        "maxInvestmentAmount": "5000000",
+                        "expiredAt": "1796106567277"
+                      }
+                    ],
+                    "sellHighPrice": [
+                      {
+                        "selectPrice": "60500",
+                        "apyE8": "196080489",
+                        "maxInvestmentAmount": "50.082073",
+                        "expiredAt": "1796106567277"
+                      },
+                      {
+                        "selectPrice": "61000",
+                        "apyE8": "151033468",
+                        "maxInvestmentAmount": "50.082073",
+                        "expiredAt": "1796106567277"
+                      },
+                      {
+                        "selectPrice": "61500",
+                        "apyE8": "112523047",
+                        "maxInvestmentAmount": "9.10200123",
+                        "expiredAt": "1796106558968"
+                      },
+                      {
+                        "selectPrice": "62000",
+                        "apyE8": "82426264",
+                        "maxInvestmentAmount": "12.5806404",
+                        "expiredAt": "1796106558968"
+                      },
+                      {
+                        "selectPrice": "62500",
+                        "apyE8": "60369886",
+                        "maxInvestmentAmount": "11.67000292",
+                        "expiredAt": "1796106558968"
+                      },
+                      {
+                        "selectPrice": "63000",
+                        "apyE8": "41972120",
+                        "maxInvestmentAmount": "12.38094559",
+                        "expiredAt": "1796106558968"
+                      },
+                      {
+                        "selectPrice": "63500",
+                        "apyE8": "22309331",
+                        "maxInvestmentAmount": "12.28346722",
+                        "expiredAt": "1796106558968"
+                      },
+                      {
+                        "selectPrice": "64000",
+                        "apyE8": "20105793",
+                        "maxInvestmentAmount": "50.082073",
+                        "expiredAt": "1796106567277"
+                      },
+                      {
+                        "selectPrice": "64500",
+                        "apyE8": "9407601",
+                        "maxInvestmentAmount": "12.09301662",
+                        "expiredAt": "1796106558968"
+                      },
+                      {
+                        "selectPrice": "65000",
+                        "apyE8": "9136613",
+                        "maxInvestmentAmount": "11.99999469",
+                        "expiredAt": "1796106558968"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "retExtInfo": {},
+              "time": 1796106539300
+            }
+          }
+        },
+        {
+          "product": {
+            "category": "DualAssets",
+            "productId": "164391",
+            "baseCoin": "BTC",
+            "quoteCoin": "USDT",
+            "expectReceiveAt": "1796545199000",
+            "duration": "5d",
+            "status": "Available",
+            "isVipProduct": true,
+            "subscribeStartAt": "1796025600000",
+            "subscribeEndAt": "1796111999000",
+            "applyStartAt": "1796025600000",
+            "settlementTime": "1796543999000",
+            "minPurchaseQuoteAmount": "20",
+            "minPurchaseBaseAmount": "0.0003",
+            "remainingAmountQuote": "4000000",
+            "remainingAmountBase": "66.2667",
+            "orderPrecisionDigitalQuote": 4,
+            "orderPrecisionDigitalBase": 8
+          },
+          "quotes": {
+            "url": "https://api.bybit.com/v5/earn/advance/product-extra-info?category=DualAssets&productId=164391",
+            "http_status": 200,
+            "server_result": {
+              "retCode": 0,
+              "retMsg": "",
+              "result": {
+                "category": "DualAssets",
+                "list": [
+                  {
+                    "productId": "164391",
+                    "currentPrice": "60362.09",
+                    "buyLowPrice": [
+                      {
+                        "selectPrice": "60362.6",
+                        "apyE8": "104960790",
+                        "maxInvestmentAmount": "50000",
+                        "expiredAt": "1796106570000"
+                      },
+                      {
+                        "selectPrice": "60000",
+                        "apyE8": "131949577",
+                        "maxInvestmentAmount": "299923.6522",
+                        "expiredAt": "1796106587288"
+                      },
+                      {
+                        "selectPrice": "59500",
+                        "apyE8": "110303553",
+                        "maxInvestmentAmount": "950000",
+                        "expiredAt": "1796106548294"
+                      },
+                      {
+                        "selectPrice": "59000",
+                        "apyE8": "89886391",
+                        "maxInvestmentAmount": "950000",
+                        "expiredAt": "1796106541130"
+                      },
+                      {
+                        "selectPrice": "58500",
+                        "apyE8": "73472243",
+                        "maxInvestmentAmount": "950000",
+                        "expiredAt": "1796106550017"
+                      },
+                      {
+                        "selectPrice": "58000",
+                        "apyE8": "60830126",
+                        "maxInvestmentAmount": "950000",
+                        "expiredAt": "1796106553742"
+                      },
+                      {
+                        "selectPrice": "57500",
+                        "apyE8": "48492765",
+                        "maxInvestmentAmount": "950000",
+                        "expiredAt": "1796106553883"
+                      },
+                      {
+                        "selectPrice": "57000",
+                        "apyE8": "40840673",
+                        "maxInvestmentAmount": "950000",
+                        "expiredAt": "1796106542535"
+                      },
+                      {
+                        "selectPrice": "56500",
+                        "apyE8": "32246370",
+                        "maxInvestmentAmount": "950000",
+                        "expiredAt": "1796106548460"
+                      },
+                      {
+                        "selectPrice": "56000",
+                        "apyE8": "25893318",
+                        "maxInvestmentAmount": "950000",
+                        "expiredAt": "1796106554142"
+                      },
+                      {
+                        "selectPrice": "55500",
+                        "apyE8": "21147450",
+                        "maxInvestmentAmount": "950000",
+                        "expiredAt": "1796106551047"
+                      },
+                      {
+                        "selectPrice": "55000",
+                        "apyE8": "16672703",
+                        "maxInvestmentAmount": "950000",
+                        "expiredAt": "1796106558381"
+                      },
+                      {
+                        "selectPrice": "54500",
+                        "apyE8": "12546295",
+                        "maxInvestmentAmount": "950000",
+                        "expiredAt": "1796106558444"
+                      },
+                      {
+                        "selectPrice": "54000",
+                        "apyE8": "5109192",
+                        "maxInvestmentAmount": "950000",
+                        "expiredAt": "1796106551282"
+                      }
+                    ],
+                    "sellHighPrice": [
+                      {
+                        "selectPrice": "60500",
+                        "apyE8": "136185313",
+                        "maxInvestmentAmount": "4.99836239",
+                        "expiredAt": "1796106587288"
+                      },
+                      {
+                        "selectPrice": "61000",
+                        "apyE8": "108445377",
+                        "maxInvestmentAmount": "15.73834976",
+                        "expiredAt": "1796106542004"
+                      },
+                      {
+                        "selectPrice": "61500",
+                        "apyE8": "86037589",
+                        "maxInvestmentAmount": "15.73834976",
+                        "expiredAt": "1796106549387"
+                      },
+                      {
+                        "selectPrice": "62000",
+                        "apyE8": "66596337",
+                        "maxInvestmentAmount": "15.73834976",
+                        "expiredAt": "1796106549347"
+                      },
+                      {
+                        "selectPrice": "62500",
+                        "apyE8": "50562046",
+                        "maxInvestmentAmount": "15.73834976",
+                        "expiredAt": "1796106549236"
+                      },
+                      {
+                        "selectPrice": "63000",
+                        "apyE8": "37944637",
+                        "maxInvestmentAmount": "15.73834976",
+                        "expiredAt": "1796106549134"
+                      },
+                      {
+                        "selectPrice": "63500",
+                        "apyE8": "27032854",
+                        "maxInvestmentAmount": "15.73834976",
+                        "expiredAt": "1796106542344"
+                      },
+                      {
+                        "selectPrice": "64000",
+                        "apyE8": "17297565",
+                        "maxInvestmentAmount": "4.99737172",
+                        "expiredAt": "1796106587288"
+                      },
+                      {
+                        "selectPrice": "64500",
+                        "apyE8": "10961061",
+                        "maxInvestmentAmount": "4.99836239",
+                        "expiredAt": "1796106587288"
+                      },
+                      {
+                        "selectPrice": "65000",
+                        "apyE8": "5860136",
+                        "maxInvestmentAmount": "4.99836239",
+                        "expiredAt": "1796106587288"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "retExtInfo": {},
+              "time": 1796106539464
+            }
+          }
+        }
+      ]
+    },
+    "ETH": {
+      "market": "ETH",
+      "product_info": {
+        "url": "https://api.bybit.com/v5/earn/advance/product?category=DualAssets&coin=ETH",
+        "http_status": 200,
+        "server_result": {
+          "retCode": 0,
+          "retMsg": "",
+          "result": {
+            "category": "DualAssets",
+            "list": [
+              {
+                "category": "DualAssets",
+                "productId": "164374",
+                "baseCoin": "ETH",
+                "quoteCoin": "USDT",
+                "expectReceiveAt": "1798186799000",
+                "duration": "24d",
+                "status": "Available",
+                "isVipProduct": false,
+                "subscribeStartAt": "1796025600000",
+                "subscribeEndAt": "1796111999000",
+                "applyStartAt": "1796025600000",
+                "settlementTime": "1798185599000",
+                "minPurchaseQuoteAmount": "20",
+                "minPurchaseBaseAmount": "0.009",
+                "remainingAmountQuote": "3000000",
+                "remainingAmountBase": "1768.617",
+                "orderPrecisionDigitalQuote": 4,
+                "orderPrecisionDigitalBase": 8
+              },
+              {
+                "category": "DualAssets",
+                "productId": "164381",
+                "baseCoin": "ETH",
+                "quoteCoin": "USDT",
+                "expectReceiveAt": "1796977199000",
+                "duration": "10d",
+                "status": "Available",
+                "isVipProduct": false,
+                "subscribeStartAt": "1796025600000",
+                "subscribeEndAt": "1796111999000",
+                "applyStartAt": "1796025600000",
+                "settlementTime": "1796975999000",
+                "minPurchaseQuoteAmount": "20",
+                "minPurchaseBaseAmount": "0.009",
+                "remainingAmountQuote": "3000000",
+                "remainingAmountBase": "1768.617",
+                "orderPrecisionDigitalQuote": 4,
+                "orderPrecisionDigitalBase": 8
+              },
+              {
+                "category": "DualAssets",
+                "productId": "164384",
+                "baseCoin": "ETH",
+                "quoteCoin": "BTC",
+                "expectReceiveAt": "1796113199000",
+                "duration": "8h",
+                "status": "SoldOut",
+                "isVipProduct": true,
+                "subscribeStartAt": "1796025600000",
+                "subscribeEndAt": "1796083199000",
+                "applyStartAt": "1796025600000",
+                "settlementTime": "1796111999000",
+                "minPurchaseQuoteAmount": "0.0003",
+                "minPurchaseBaseAmount": "0.009",
+                "remainingAmountQuote": "16.5666",
+                "remainingAmountBase": "589.539",
+                "orderPrecisionDigitalQuote": 8,
+                "orderPrecisionDigitalBase": 8
+              },
+              {
+                "category": "DualAssets",
+                "productId": "164396",
+                "baseCoin": "ETH",
+                "quoteCoin": "USDT",
+                "expectReceiveAt": "1796372399000",
+                "duration": "3d",
+                "status": "Available",
+                "isVipProduct": true,
+                "subscribeStartAt": "1796025600000",
+                "subscribeEndAt": "1796111999000",
+                "applyStartAt": "1796025600000",
+                "settlementTime": "1796371199000",
+                "minPurchaseQuoteAmount": "20",
+                "minPurchaseBaseAmount": "0.009",
+                "remainingAmountQuote": "3000000",
+                "remainingAmountBase": "1768.617",
+                "orderPrecisionDigitalQuote": 4,
+                "orderPrecisionDigitalBase": 8
+              },
+              {
+                "category": "DualAssets",
+                "productId": "164395",
+                "baseCoin": "ETH",
+                "quoteCoin": "USDT",
+                "expectReceiveAt": "1796199599000",
+                "duration": "1d",
+                "status": "Available",
+                "isVipProduct": true,
+                "subscribeStartAt": "1796025600000",
+                "subscribeEndAt": "1796111999000",
+                "applyStartAt": "1796025600000",
+                "settlementTime": "1796198399000",
+                "minPurchaseQuoteAmount": "20",
+                "minPurchaseBaseAmount": "0.009",
+                "remainingAmountQuote": "3000000",
+                "remainingAmountBase": "1768.617",
+                "orderPrecisionDigitalQuote": 4,
+                "orderPrecisionDigitalBase": 8
+              },
+              {
+                "category": "DualAssets",
+                "productId": "164400",
+                "baseCoin": "ETH",
+                "quoteCoin": "USDT",
+                "expectReceiveAt": "1801210799000",
+                "duration": "59d",
+                "status": "Available",
+                "isVipProduct": true,
+                "subscribeStartAt": "1796025600000",
+                "subscribeEndAt": "1796111999000",
+                "applyStartAt": "1796025600000",
+                "settlementTime": "1801209599000",
+                "minPurchaseQuoteAmount": "20",
+                "minPurchaseBaseAmount": "0.009",
+                "remainingAmountQuote": "3000000",
+                "remainingAmountBase": "1768.617",
+                "orderPrecisionDigitalQuote": 4,
+                "orderPrecisionDigitalBase": 8
+              },
+              {
+                "category": "DualAssets",
+                "productId": "164413",
+                "baseCoin": "ETH",
+                "quoteCoin": "USDT",
+                "expectReceiveAt": "1813911599000",
+                "duration": "206d",
+                "status": "Available",
+                "isVipProduct": false,
+                "subscribeStartAt": "1796025600000",
+                "subscribeEndAt": "1796111999000",
+                "applyStartAt": "1796025600000",
+                "settlementTime": "1813910399000",
+                "minPurchaseQuoteAmount": "20",
+                "minPurchaseBaseAmount": "0.009",
+                "remainingAmountQuote": "3000000",
+                "remainingAmountBase": "1768.617",
+                "orderPrecisionDigitalQuote": 4,
+                "orderPrecisionDigitalBase": 8
+              },
+              {
+                "category": "DualAssets",
+                "productId": "164312",
+                "baseCoin": "ETH",
+                "quoteCoin": "USDT",
+                "expectReceiveAt": "1796372399000",
+                "duration": "3d",
+                "status": "Available",
+                "isVipProduct": false,
+                "subscribeStartAt": "1796025600000",
+                "subscribeEndAt": "1796111999000",
+                "applyStartAt": "1796025600000",
+                "settlementTime": "1796371199000",
+                "minPurchaseQuoteAmount": "20",
+                "minPurchaseBaseAmount": "0.009",
+                "remainingAmountQuote": "3000000",
+                "remainingAmountBase": "1768.617",
+                "orderPrecisionDigitalQuote": 4,
+                "orderPrecisionDigitalBase": 8
+              },
+              {
+                "category": "DualAssets",
+                "productId": "164377",
+                "baseCoin": "ETH",
+                "quoteCoin": "BTC",
+                "expectReceiveAt": "1796372399000",
+                "duration": "3d",
+                "status": "Available",
+                "isVipProduct": false,
+                "subscribeStartAt": "1796025600000",
+                "subscribeEndAt": "1796111999000",
+                "applyStartAt": "1796025600000",
+                "settlementTime": "1796371199000",
+                "minPurchaseQuoteAmount": "0.0003",
+                "minPurchaseBaseAmount": "0.009",
+                "remainingAmountQuote": "16.5666",
+                "remainingAmountBase": "589.539",
+                "orderPrecisionDigitalQuote": 8,
+                "orderPrecisionDigitalBase": 8
+              },
+              {
+                "category": "DualAssets",
+                "productId": "164310",
+                "baseCoin": "ETH",
+                "quoteCoin": "USDT",
+                "expectReceiveAt": "1796199599000",
+                "duration": "1d",
+                "status": "Available",
+                "isVipProduct": false,
+                "subscribeStartAt": "1796025600000",
+                "subscribeEndAt": "1796111999000",
+                "applyStartAt": "1796025600000",
+                "settlementTime": "1796198399000",
+                "minPurchaseQuoteAmount": "20",
+                "minPurchaseBaseAmount": "0.009",
+                "remainingAmountQuote": "3000000",
+                "remainingAmountBase": "1768.617",
+                "orderPrecisionDigitalQuote": 4,
+                "orderPrecisionDigitalBase": 8
+              },
+              {
+                "category": "DualAssets",
+                "productId": "164401",
+                "baseCoin": "ETH",
+                "quoteCoin": "BTC",
+                "expectReceiveAt": "1796199599000",
+                "duration": "1d",
+                "status": "Available",
+                "isVipProduct": true,
+                "subscribeStartAt": "1796025600000",
+                "subscribeEndAt": "1796111999000",
+                "applyStartAt": "1796025600000",
+                "settlementTime": "1796198399000",
+                "minPurchaseQuoteAmount": "0.0003",
+                "minPurchaseBaseAmount": "0.009",
+                "remainingAmountQuote": "16.5666",
+                "remainingAmountBase": "589.539",
+                "orderPrecisionDigitalQuote": 8,
+                "orderPrecisionDigitalBase": 8
+              },
+              {
+                "category": "DualAssets",
+                "productId": "164379",
+                "baseCoin": "ETH",
+                "quoteCoin": "BTC",
+                "expectReceiveAt": "1796545199000",
+                "duration": "5d",
+                "status": "Available",
+                "isVipProduct": false,
+                "subscribeStartAt": "1796025600000",
+                "subscribeEndAt": "1796111999000",
+                "applyStartAt": "1796025600000",
+                "settlementTime": "1796543999000",
+                "minPurchaseQuoteAmount": "0.0003",
+                "minPurchaseBaseAmount": "0.009",
+                "remainingAmountQuote": "16.5666",
+                "remainingAmountBase": "589.539",
+                "orderPrecisionDigitalQuote": 8,
+                "orderPrecisionDigitalBase": 8
+              },
+              {
+                "category": "DualAssets",
+                "productId": "164398",
+                "baseCoin": "ETH",
+                "quoteCoin": "USDT",
+                "expectReceiveAt": "1796977199000",
+                "duration": "10d",
+                "status": "Available",
+                "isVipProduct": true,
+                "subscribeStartAt": "1796025600000",
+                "subscribeEndAt": "1796111999000",
+                "applyStartAt": "1796025600000",
+                "settlementTime": "1796975999000",
+                "minPurchaseQuoteAmount": "20",
+                "minPurchaseBaseAmount": "0.009",
+                "remainingAmountQuote": "3000000",
+                "remainingAmountBase": "1768.617",
+                "orderPrecisionDigitalQuote": 4,
+                "orderPrecisionDigitalBase": 8
+              },
+              {
+                "category": "DualAssets",
+                "productId": "164402",
+                "baseCoin": "ETH",
+                "quoteCoin": "BTC",
+                "expectReceiveAt": "1796372399000",
+                "duration": "3d",
+                "status": "Available",
+                "isVipProduct": true,
+                "subscribeStartAt": "1796025600000",
+                "subscribeEndAt": "1796111999000",
+                "applyStartAt": "1796025600000",
+                "settlementTime": "1796371199000",
+                "minPurchaseQuoteAmount": "0.0003",
+                "minPurchaseBaseAmount": "0.009",
+                "remainingAmountQuote": "16.5666",
+                "remainingAmountBase": "589.539",
+                "orderPrecisionDigitalQuote": 8,
+                "orderPrecisionDigitalBase": 8
+              },
+              {
+                "category": "DualAssets",
+                "productId": "164345",
+                "baseCoin": "ETH",
+                "quoteCoin": "USDT",
+                "expectReceiveAt": "1796113199000",
+                "duration": "8h",
+                "status": "SoldOut",
+                "isVipProduct": true,
+                "subscribeStartAt": "1796025600000",
+                "subscribeEndAt": "1796083199000",
+                "applyStartAt": "1796025600000",
+                "settlementTime": "1796111999000",
+                "minPurchaseQuoteAmount": "20",
+                "minPurchaseBaseAmount": "0.009",
+                "remainingAmountQuote": "3000000",
+                "remainingAmountBase": "1768.617",
+                "orderPrecisionDigitalQuote": 4,
+                "orderPrecisionDigitalBase": 8
+              },
+              {
+                "category": "DualAssets",
+                "productId": "164403",
+                "baseCoin": "ETH",
+                "quoteCoin": "BTC",
+                "expectReceiveAt": "1796545199000",
+                "duration": "5d",
+                "status": "Available",
+                "isVipProduct": true,
+                "subscribeStartAt": "1796025600000",
+                "subscribeEndAt": "1796111999000",
+                "applyStartAt": "1796025600000",
+                "settlementTime": "1796543999000",
+                "minPurchaseQuoteAmount": "0.0003",
+                "minPurchaseBaseAmount": "0.009",
+                "remainingAmountQuote": "16.5666",
+                "remainingAmountBase": "589.539",
+                "orderPrecisionDigitalQuote": 8,
+                "orderPrecisionDigitalBase": 8
+              },
+              {
+                "category": "DualAssets",
+                "productId": "164414",
+                "baseCoin": "ETH",
+                "quoteCoin": "USDT",
+                "expectReceiveAt": "1813911599000",
+                "duration": "206d",
+                "status": "Available",
+                "isVipProduct": true,
+                "subscribeStartAt": "1796025600000",
+                "subscribeEndAt": "1796111999000",
+                "applyStartAt": "1796025600000",
+                "settlementTime": "1813910399000",
+                "minPurchaseQuoteAmount": "20",
+                "minPurchaseBaseAmount": "0.009",
+                "remainingAmountQuote": "3000000",
+                "remainingAmountBase": "1768.617",
+                "orderPrecisionDigitalQuote": 4,
+                "orderPrecisionDigitalBase": 8
+              },
+              {
+                "category": "DualAssets",
+                "productId": "164313",
+                "baseCoin": "ETH",
+                "quoteCoin": "USDT",
+                "expectReceiveAt": "1796545199000",
+                "duration": "5d",
+                "status": "Available",
+                "isVipProduct": false,
+                "subscribeStartAt": "1796025600000",
+                "subscribeEndAt": "1796111999000",
+                "applyStartAt": "1796025600000",
+                "settlementTime": "1796543999000",
+                "minPurchaseQuoteAmount": "20",
+                "minPurchaseBaseAmount": "0.009",
+                "remainingAmountQuote": "3000000",
+                "remainingAmountBase": "1768.617",
+                "orderPrecisionDigitalQuote": 4,
+                "orderPrecisionDigitalBase": 8
+              },
+              {
+                "category": "DualAssets",
+                "productId": "164375",
+                "baseCoin": "ETH",
+                "quoteCoin": "USDT",
+                "expectReceiveAt": "1801210799000",
+                "duration": "59d",
+                "status": "Available",
+                "isVipProduct": false,
+                "subscribeStartAt": "1796025600000",
+                "subscribeEndAt": "1796111999000",
+                "applyStartAt": "1796025600000",
+                "settlementTime": "1801209599000",
+                "minPurchaseQuoteAmount": "20",
+                "minPurchaseBaseAmount": "0.009",
+                "remainingAmountQuote": "3000000",
+                "remainingAmountBase": "1768.617",
+                "orderPrecisionDigitalQuote": 4,
+                "orderPrecisionDigitalBase": 8
+              },
+              {
+                "category": "DualAssets",
+                "productId": "164412",
+                "baseCoin": "ETH",
+                "quoteCoin": "USDT",
+                "expectReceiveAt": "1806049199000",
+                "duration": "115d",
+                "status": "Available",
+                "isVipProduct": true,
+                "subscribeStartAt": "1796025600000",
+                "subscribeEndAt": "1796111999000",
+                "applyStartAt": "1796025600000",
+                "settlementTime": "1806047999000",
+                "minPurchaseQuoteAmount": "20",
+                "minPurchaseBaseAmount": "0.009",
+                "remainingAmountQuote": "3000000",
+                "remainingAmountBase": "1768.617",
+                "orderPrecisionDigitalQuote": 4,
+                "orderPrecisionDigitalBase": 8
+              },
+              {
+                "category": "DualAssets",
+                "productId": "164376",
+                "baseCoin": "ETH",
+                "quoteCoin": "BTC",
+                "expectReceiveAt": "1796199599000",
+                "duration": "1d",
+                "status": "Available",
+                "isVipProduct": false,
+                "subscribeStartAt": "1796025600000",
+                "subscribeEndAt": "1796111999000",
+                "applyStartAt": "1796025600000",
+                "settlementTime": "1796198399000",
+                "minPurchaseQuoteAmount": "0.0003",
+                "minPurchaseBaseAmount": "0.009",
+                "remainingAmountQuote": "16.5666",
+                "remainingAmountBase": "589.539",
+                "orderPrecisionDigitalQuote": 8,
+                "orderPrecisionDigitalBase": 8
+              },
+              {
+                "category": "DualAssets",
+                "productId": "164399",
+                "baseCoin": "ETH",
+                "quoteCoin": "USDT",
+                "expectReceiveAt": "1798186799000",
+                "duration": "24d",
+                "status": "Available",
+                "isVipProduct": true,
+                "subscribeStartAt": "1796025600000",
+                "subscribeEndAt": "1796111999000",
+                "applyStartAt": "1796025600000",
+                "settlementTime": "1798185599000",
+                "minPurchaseQuoteAmount": "20",
+                "minPurchaseBaseAmount": "0.009",
+                "remainingAmountQuote": "3000000",
+                "remainingAmountBase": "1768.617",
+                "orderPrecisionDigitalQuote": 4,
+                "orderPrecisionDigitalBase": 8
+              },
+              {
+                "category": "DualAssets",
+                "productId": "164397",
+                "baseCoin": "ETH",
+                "quoteCoin": "USDT",
+                "expectReceiveAt": "1796545199000",
+                "duration": "5d",
+                "status": "Available",
+                "isVipProduct": true,
+                "subscribeStartAt": "1796025600000",
+                "subscribeEndAt": "1796111999000",
+                "applyStartAt": "1796025600000",
+                "settlementTime": "1796543999000",
+                "minPurchaseQuoteAmount": "20",
+                "minPurchaseBaseAmount": "0.009",
+                "remainingAmountQuote": "3000000",
+                "remainingAmountBase": "1768.617",
+                "orderPrecisionDigitalQuote": 4,
+                "orderPrecisionDigitalBase": 8
+              },
+              {
+                "category": "DualAssets",
+                "productId": "164411",
+                "baseCoin": "ETH",
+                "quoteCoin": "USDT",
+                "expectReceiveAt": "1806049199000",
+                "duration": "115d",
+                "status": "Available",
+                "isVipProduct": false,
+                "subscribeStartAt": "1796025600000",
+                "subscribeEndAt": "1796111999000",
+                "applyStartAt": "1796025600000",
+                "settlementTime": "1806047999000",
+                "minPurchaseQuoteAmount": "20",
+                "minPurchaseBaseAmount": "0.009",
+                "remainingAmountQuote": "3000000",
+                "remainingAmountBase": "1768.617",
+                "orderPrecisionDigitalQuote": 4,
+                "orderPrecisionDigitalBase": 8
+              }
+            ]
+          },
+          "retExtInfo": {},
+          "time": 1796106538683
+        }
+      },
+      "quote_batches": [
+        {
+          "product": {
+            "category": "DualAssets",
+            "productId": "164395",
+            "baseCoin": "ETH",
+            "quoteCoin": "USDT",
+            "expectReceiveAt": "1796199599000",
+            "duration": "1d",
+            "status": "Available",
+            "isVipProduct": true,
+            "subscribeStartAt": "1796025600000",
+            "subscribeEndAt": "1796111999000",
+            "applyStartAt": "1796025600000",
+            "settlementTime": "1796198399000",
+            "minPurchaseQuoteAmount": "20",
+            "minPurchaseBaseAmount": "0.009",
+            "remainingAmountQuote": "3000000",
+            "remainingAmountBase": "1768.617",
+            "orderPrecisionDigitalQuote": 4,
+            "orderPrecisionDigitalBase": 8
+          },
+          "quotes": {
+            "url": "https://api.bybit.com/v5/earn/advance/product-extra-info?category=DualAssets&productId=164395",
+            "http_status": 200,
+            "server_result": {
+              "retCode": 0,
+              "retMsg": "",
+              "result": {
+                "category": "DualAssets",
+                "list": [
+                  {
+                    "productId": "164395",
+                    "currentPrice": "1696.24",
+                    "buyLowPrice": [
+                      {
+                        "selectPrice": "1696.27",
+                        "apyE8": "419356008",
+                        "maxInvestmentAmount": "145336.4136",
+                        "expiredAt": "1796106543123"
+                      },
+                      {
+                        "selectPrice": "1675",
+                        "apyE8": "237285914",
+                        "maxInvestmentAmount": "2850000",
+                        "expiredAt": "1796106548677"
+                      },
+                      {
+                        "selectPrice": "1650",
+                        "apyE8": "147137514",
+                        "maxInvestmentAmount": "500000",
+                        "expiredAt": "1796106558839"
+                      },
+                      {
+                        "selectPrice": "1625",
+                        "apyE8": "43687504",
+                        "maxInvestmentAmount": "500000",
+                        "expiredAt": "1796106558839"
+                      },
+                      {
+                        "selectPrice": "1600",
+                        "apyE8": "44580425",
+                        "maxInvestmentAmount": "500000",
+                        "expiredAt": "1796106558839"
+                      },
+                      {
+                        "selectPrice": "1550",
+                        "apyE8": "10104213",
+                        "maxInvestmentAmount": "260275.6688",
+                        "expiredAt": "1796106540123"
+                      }
+                    ],
+                    "sellHighPrice": [
+                      {
+                        "selectPrice": "1696.27",
+                        "apyE8": "417683722",
+                        "maxInvestmentAmount": "272.00320707",
+                        "expiredAt": "1796106543123"
+                      },
+                      {
+                        "selectPrice": "1725",
+                        "apyE8": "192580898",
+                        "maxInvestmentAmount": "750.72994688",
+                        "expiredAt": "1796106552484"
+                      },
+                      {
+                        "selectPrice": "1750",
+                        "apyE8": "104233513",
+                        "maxInvestmentAmount": "285.71428571",
+                        "expiredAt": "1796106558839"
+                      },
+                      {
+                        "selectPrice": "1775",
+                        "apyE8": "41644856",
+                        "maxInvestmentAmount": "750.72994688",
+                        "expiredAt": "1796106552484"
+                      },
+                      {
+                        "selectPrice": "1800",
+                        "apyE8": "26533569",
+                        "maxInvestmentAmount": "277.77790878",
+                        "expiredAt": "1796106558839"
+                      },
+                      {
+                        "selectPrice": "1825",
+                        "apyE8": "5961542",
+                        "maxInvestmentAmount": "200.24996462",
+                        "expiredAt": "1796106558839"
+                      },
+                      {
+                        "selectPrice": "1850",
+                        "apyE8": "7353146",
+                        "maxInvestmentAmount": "750.72994688",
+                        "expiredAt": "1796106552484"
+                      },
+                      {
+                        "selectPrice": "1875",
+                        "apyE8": "373876",
+                        "maxInvestmentAmount": "266.66627364",
+                        "expiredAt": "1796106558839"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "retExtInfo": {},
+              "time": 1796106539194
+            }
+          }
+        },
+        {
+          "product": {
+            "category": "DualAssets",
+            "productId": "164396",
+            "baseCoin": "ETH",
+            "quoteCoin": "USDT",
+            "expectReceiveAt": "1796372399000",
+            "duration": "3d",
+            "status": "Available",
+            "isVipProduct": true,
+            "subscribeStartAt": "1796025600000",
+            "subscribeEndAt": "1796111999000",
+            "applyStartAt": "1796025600000",
+            "settlementTime": "1796371199000",
+            "minPurchaseQuoteAmount": "20",
+            "minPurchaseBaseAmount": "0.009",
+            "remainingAmountQuote": "3000000",
+            "remainingAmountBase": "1768.617",
+            "orderPrecisionDigitalQuote": 4,
+            "orderPrecisionDigitalBase": 8
+          },
+          "quotes": {
+            "url": "https://api.bybit.com/v5/earn/advance/product-extra-info?category=DualAssets&productId=164396",
+            "http_status": 200,
+            "server_result": {
+              "retCode": 0,
+              "retMsg": "",
+              "result": {
+                "category": "DualAssets",
+                "list": [
+                  {
+                    "productId": "164396",
+                    "currentPrice": "1696.24",
+                    "buyLowPrice": [
+                      {
+                        "selectPrice": "1693",
+                        "apyE8": "222251592",
+                        "maxInvestmentAmount": "500000",
+                        "expiredAt": "1796106558943"
+                      },
+                      {
+                        "selectPrice": "1675",
+                        "apyE8": "190795066",
+                        "maxInvestmentAmount": "2000000",
+                        "expiredAt": "1796106592527"
+                      },
+                      {
+                        "selectPrice": "1650",
+                        "apyE8": "135734271",
+                        "maxInvestmentAmount": "500000",
+                        "expiredAt": "1796106558943"
+                      },
+                      {
+                        "selectPrice": "1625",
+                        "apyE8": "95748409",
+                        "maxInvestmentAmount": "500000",
+                        "expiredAt": "1796106558943"
+                      },
+                      {
+                        "selectPrice": "1600",
+                        "apyE8": "67340176",
+                        "maxInvestmentAmount": "500000",
+                        "expiredAt": "1796106558943"
+                      },
+                      {
+                        "selectPrice": "1550",
+                        "apyE8": "33868262",
+                        "maxInvestmentAmount": "500000",
+                        "expiredAt": "1796106558943"
+                      },
+                      {
+                        "selectPrice": "1500",
+                        "apyE8": "18319962",
+                        "maxInvestmentAmount": "500000",
+                        "expiredAt": "1796106558943"
+                      },
+                      {
+                        "selectPrice": "1475",
+                        "apyE8": "1267378",
+                        "maxInvestmentAmount": "500000",
+                        "expiredAt": "1796106558943"
+                      },
+                      {
+                        "selectPrice": "1450",
+                        "apyE8": "9359811",
+                        "maxInvestmentAmount": "500000",
+                        "expiredAt": "1796106558943"
+                      },
+                      {
+                        "selectPrice": "1425",
+                        "apyE8": "655922",
+                        "maxInvestmentAmount": "500000",
+                        "expiredAt": "1796106558943"
+                      },
+                      {
+                        "selectPrice": "1400",
+                        "apyE8": "667636",
+                        "maxInvestmentAmount": "500000",
+                        "expiredAt": "1796106558943"
+                      },
+                      {
+                        "selectPrice": "1375",
+                        "apyE8": "424859",
+                        "maxInvestmentAmount": "500000",
+                        "expiredAt": "1796106558943"
+                      }
+                    ],
+                    "sellHighPrice": [
+                      {
+                        "selectPrice": "1700",
+                        "apyE8": "239180647",
+                        "maxInvestmentAmount": "750.70779416",
+                        "expiredAt": "1796106592527"
+                      },
+                      {
+                        "selectPrice": "1725",
+                        "apyE8": "163102410",
+                        "maxInvestmentAmount": "750.70779416",
+                        "expiredAt": "1796106592527"
+                      },
+                      {
+                        "selectPrice": "1750",
+                        "apyE8": "107406124",
+                        "maxInvestmentAmount": "285.71428571",
+                        "expiredAt": "1796106558943"
+                      },
+                      {
+                        "selectPrice": "1775",
+                        "apyE8": "70102181",
+                        "maxInvestmentAmount": "750.70779416",
+                        "expiredAt": "1796106592527"
+                      },
+                      {
+                        "selectPrice": "1800",
+                        "apyE8": "46375924",
+                        "maxInvestmentAmount": "750.70779416",
+                        "expiredAt": "1796106592527"
+                      },
+                      {
+                        "selectPrice": "1825",
+                        "apyE8": "30842915",
+                        "maxInvestmentAmount": "273.97243314",
+                        "expiredAt": "1796106558943"
+                      },
+                      {
+                        "selectPrice": "1850",
+                        "apyE8": "22296604",
+                        "maxInvestmentAmount": "750.70779416",
+                        "expiredAt": "1796106592527"
+                      },
+                      {
+                        "selectPrice": "1875",
+                        "apyE8": "16462681",
+                        "maxInvestmentAmount": "750.70779416",
+                        "expiredAt": "1796106592527"
+                      },
+                      {
+                        "selectPrice": "1900",
+                        "apyE8": "12581480",
+                        "maxInvestmentAmount": "750.70779416",
+                        "expiredAt": "1796106592527"
+                      },
+                      {
+                        "selectPrice": "1925",
+                        "apyE8": "1031801",
+                        "maxInvestmentAmount": "259.74036692",
+                        "expiredAt": "1796106558943"
+                      },
+                      {
+                        "selectPrice": "1950",
+                        "apyE8": "8123108",
+                        "maxInvestmentAmount": "750.70779416",
+                        "expiredAt": "1796106592527"
+                      },
+                      {
+                        "selectPrice": "1975",
+                        "apyE8": "709891",
+                        "maxInvestmentAmount": "253.16464651",
+                        "expiredAt": "1796106558943"
+                      },
+                      {
+                        "selectPrice": "2000",
+                        "apyE8": "4648812",
+                        "maxInvestmentAmount": "750.70779416",
+                        "expiredAt": "1796106592527"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "retExtInfo": {},
+              "time": 1796106539397
+            }
+          }
+        },
+        {
+          "product": {
+            "category": "DualAssets",
+            "productId": "164313",
+            "baseCoin": "ETH",
+            "quoteCoin": "USDT",
+            "expectReceiveAt": "1796545199000",
+            "duration": "5d",
+            "status": "Available",
+            "isVipProduct": false,
+            "subscribeStartAt": "1796025600000",
+            "subscribeEndAt": "1796111999000",
+            "applyStartAt": "1796025600000",
+            "settlementTime": "1796543999000",
+            "minPurchaseQuoteAmount": "20",
+            "minPurchaseBaseAmount": "0.009",
+            "remainingAmountQuote": "3000000",
+            "remainingAmountBase": "1768.617",
+            "orderPrecisionDigitalQuote": 4,
+            "orderPrecisionDigitalBase": 8
+          },
+          "quotes": {
+            "url": "https://api.bybit.com/v5/earn/advance/product-extra-info?category=DualAssets&productId=164313",
+            "http_status": 200,
+            "server_result": {
+              "retCode": 0,
+              "retMsg": "",
+              "result": {
+                "category": "DualAssets",
+                "list": [
+                  {
+                    "productId": "164313",
+                    "currentPrice": "1696.24",
+                    "buyLowPrice": [
+                      {
+                        "selectPrice": "1694.75",
+                        "apyE8": "129162256",
+                        "maxInvestmentAmount": "950000",
+                        "expiredAt": "1796106553590"
+                      },
+                      {
+                        "selectPrice": "1675",
+                        "apyE8": "93783662",
+                        "maxInvestmentAmount": "2850000",
+                        "expiredAt": "1796106550443"
+                      },
+                      {
+                        "selectPrice": "1650",
+                        "apyE8": "86332225",
+                        "maxInvestmentAmount": "2850000",
+                        "expiredAt": "1796106543054"
+                      },
+                      {
+                        "selectPrice": "1625",
+                        "apyE8": "50345682",
+                        "maxInvestmentAmount": "2850000",
+                        "expiredAt": "1796106557931"
+                      },
+                      {
+                        "selectPrice": "1600",
+                        "apyE8": "11719881",
+                        "maxInvestmentAmount": "2850000",
+                        "expiredAt": "1796106557716"
+                      },
+                      {
+                        "selectPrice": "1575",
+                        "apyE8": "6636060",
+                        "maxInvestmentAmount": "2850000",
+                        "expiredAt": "1796106553687"
+                      },
+                      {
+                        "selectPrice": "1550",
+                        "apyE8": "7283122",
+                        "maxInvestmentAmount": "2850000",
+                        "expiredAt": "1796106553477"
+                      },
+                      {
+                        "selectPrice": "1525",
+                        "apyE8": "13121250",
+                        "maxInvestmentAmount": "2850000",
+                        "expiredAt": "1796106545076"
+                      }
+                    ],
+                    "sellHighPrice": [
+                      {
+                        "selectPrice": "1695.25",
+                        "apyE8": "153315655",
+                        "maxInvestmentAmount": "560.06225534",
+                        "expiredAt": "1796106549305"
+                      },
+                      {
+                        "selectPrice": "1725",
+                        "apyE8": "111841461",
+                        "maxInvestmentAmount": "1680.18676602",
+                        "expiredAt": "1796106554999"
+                      },
+                      {
+                        "selectPrice": "1750",
+                        "apyE8": "78475142",
+                        "maxInvestmentAmount": "1680.18676602",
+                        "expiredAt": "1796106541729"
+                      },
+                      {
+                        "selectPrice": "1775",
+                        "apyE8": "55013378",
+                        "maxInvestmentAmount": "1680.18676602",
+                        "expiredAt": "1796106548855"
+                      },
+                      {
+                        "selectPrice": "1800",
+                        "apyE8": "37849693",
+                        "maxInvestmentAmount": "1680.18676602",
+                        "expiredAt": "1796106549711"
+                      },
+                      {
+                        "selectPrice": "1825",
+                        "apyE8": "23798212",
+                        "maxInvestmentAmount": "1680.18676602",
+                        "expiredAt": "1796106549026"
+                      },
+                      {
+                        "selectPrice": "1850",
+                        "apyE8": "17127075",
+                        "maxInvestmentAmount": "1680.18676602",
+                        "expiredAt": "1796106549721"
+                      },
+                      {
+                        "selectPrice": "1875",
+                        "apyE8": "10264804",
+                        "maxInvestmentAmount": "1680.18676602",
+                        "expiredAt": "1796106549147"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "retExtInfo": {},
+              "time": 1796106539554
+            }
+          }
+        }
+      ]
+    }
+  },
+  "mainnet_public_websocket": {
+    "url": "wss://stream.bybit.com/v5/public/fp",
+    "local_subscribe_ms": 1796106632745,
+    "subscription": {
+      "op": "subscribe",
+      "args": [
+        "earn.dualassets.offers"
+      ]
+    },
+    "witnesses": [
+      {
+        "original_product_count": 124,
+        "publication_fields": {
+          "topic": "earn.dualassets.offers"
+        },
+        "matched_proposals": [
+          {
+            "p": "164395",
+            "c": "1696.46",
+            "b": [
+              {
+                "s": "1600",
+                "a": "44580425",
+                "m": "500000",
+                "x": "1796106652699"
+              },
+              {
+                "s": "1650",
+                "a": "144994096",
+                "m": "500000",
+                "x": "1796106652699"
+              },
+              {
+                "s": "1696.36",
+                "a": "414509767",
+                "m": "73690.3128",
+                "x": "1796106642221"
+              },
+              {
+                "s": "1675",
+                "a": "236567754",
+                "m": "429798",
+                "x": "1796106652699"
+              },
+              {
+                "s": "1625",
+                "a": "43687504",
+                "m": "500000",
+                "x": "1796106652699"
+              },
+              {
+                "s": "1550",
+                "a": "10104213",
+                "m": "184022.2175",
+                "x": "1796106639221"
+              }
+            ],
+            "s": [
+              {
+                "s": "1696.37",
+                "a": "418952225",
+                "m": "57.59694422",
+                "x": "1796106642221"
+              },
+              {
+                "s": "1800",
+                "a": "26431580",
+                "m": "750.68569255",
+                "x": "1796106692545"
+              },
+              {
+                "s": "1725",
+                "a": "192939704",
+                "m": "750.68569255",
+                "x": "1796106692545"
+              },
+              {
+                "s": "1875",
+                "a": "560815",
+                "m": "266.66647017",
+                "x": "1796106652699"
+              },
+              {
+                "s": "1750",
+                "a": "104119346",
+                "m": "285.71436992",
+                "x": "1796106652699"
+              },
+              {
+                "s": "1825",
+                "a": "5961542",
+                "m": "200.24993221",
+                "x": "1796106652699"
+              },
+              {
+                "s": "1850",
+                "a": "7331690",
+                "m": "750.68569255",
+                "x": "1796106692545"
+              },
+              {
+                "s": "1775",
+                "a": "41271258",
+                "m": "281.69010763",
+                "x": "1796106652699"
+              }
+            ]
+          },
+          {
+            "p": "164391",
+            "c": "60366.81",
+            "b": [
+              {
+                "s": "54000",
+                "a": "5045884",
+                "m": "950000",
+                "x": "1796106640097"
+              },
+              {
+                "s": "55500",
+                "a": "20676177",
+                "m": "950000",
+                "x": "1796106651212"
+              },
+              {
+                "s": "58000",
+                "a": "60336652",
+                "m": "950000",
+                "x": "1796106642081"
+              },
+              {
+                "s": "59500",
+                "a": "110902649",
+                "m": "950000",
+                "x": "1796106636325"
+              },
+              {
+                "s": "56000",
+                "a": "24923754",
+                "m": "950000",
+                "x": "1796106642959"
+              },
+              {
+                "s": "59000",
+                "a": "90078836",
+                "m": "950000",
+                "x": "1796106651299"
+              },
+              {
+                "s": "56500",
+                "a": "31723047",
+                "m": "950000",
+                "x": "1796106646973"
+              },
+              {
+                "s": "57000",
+                "a": "41035382",
+                "m": "950000",
+                "x": "1796106640927"
+              },
+              {
+                "s": "57500",
+                "a": "48669542",
+                "m": "950000",
+                "x": "1796106642215"
+              },
+              {
+                "s": "55000",
+                "a": "16641357",
+                "m": "950000",
+                "x": "1796106646749"
+              },
+              {
+                "s": "54500",
+                "a": "12519347",
+                "m": "950000",
+                "x": "1796106646208"
+              },
+              {
+                "s": "58500",
+                "a": "73165881",
+                "m": "950000",
+                "x": "1796106650128"
+              },
+              {
+                "s": "60000",
+                "a": "131841125",
+                "m": "299923.6522",
+                "x": "1796106692359"
+              },
+              {
+                "s": "60364.6",
+                "a": "105825060",
+                "m": "50000",
+                "x": "1796106670000"
+              }
+            ],
+            "s": [
+              {
+                "s": "64000",
+                "a": "17571601",
+                "m": "15.73752589",
+                "x": "1796106637471"
+              },
+              {
+                "s": "65000",
+                "a": "5853220",
+                "m": "4.99850828",
+                "x": "1796106692359"
+              },
+              {
+                "s": "61500",
+                "a": "86126428",
+                "m": "15.73752589",
+                "x": "1796106647398"
+              },
+              {
+                "s": "62500",
+                "a": "48934269",
+                "m": "15.73752589",
+                "x": "1796106647551"
+              },
+              {
+                "s": "63500",
+                "a": "25882553",
+                "m": "15.73752589",
+                "x": "1796106641245"
+              },
+              {
+                "s": "64500",
+                "a": "11443098",
+                "m": "15.73752589",
+                "x": "1796106647430"
+              },
+              {
+                "s": "60500",
+                "a": "136874221",
+                "m": "15.73752589",
+                "x": "1796106647332"
+              },
+              {
+                "s": "61000",
+                "a": "108287200",
+                "m": "15.73752589",
+                "x": "1796106641072"
+              },
+              {
+                "s": "62000",
+                "a": "67943335",
+                "m": "15.73752589",
+                "x": "1796106647839"
+              },
+              {
+                "s": "63000",
+                "a": "37622477",
+                "m": "15.73752589",
+                "x": "1796106649644"
+              }
+            ]
+          },
+          {
+            "p": "164390",
+            "c": "60366.81",
+            "b": [
+              {
+                "s": "59000",
+                "a": "116202809",
+                "m": "780000",
+                "x": "1796106652832"
+              },
+              {
+                "s": "57000",
+                "a": "47005168",
+                "m": "780000",
+                "x": "1796106652832"
+              },
+              {
+                "s": "56000",
+                "a": "30156333",
+                "m": "780000",
+                "x": "1796106652832"
+              },
+              {
+                "s": "57500",
+                "a": "58689512",
+                "m": "780000",
+                "x": "1796106652832"
+              },
+              {
+                "s": "59500",
+                "a": "144180167",
+                "m": "780000",
+                "x": "1796106652832"
+              },
+              {
+                "s": "60283",
+                "a": "175779013",
+                "m": "780000",
+                "x": "1796106652832"
+              },
+              {
+                "s": "56500",
+                "a": "33096781",
+                "m": "780000",
+                "x": "1796106652832"
+              },
+              {
+                "s": "55500",
+                "a": "2420936",
+                "m": "780000",
+                "x": "1796106652832"
+              },
+              {
+                "s": "58000",
+                "a": "73333032",
+                "m": "780000",
+                "x": "1796106652832"
+              },
+              {
+                "s": "55000",
+                "a": "20618454",
+                "m": "780000",
+                "x": "1796106652832"
+              },
+              {
+                "s": "60000",
+                "a": "180646137",
+                "m": "5000000",
+                "x": "1796106692359"
+              },
+              {
+                "s": "58500",
+                "a": "92606405",
+                "m": "780000",
+                "x": "1796106652832"
+              },
+              {
+                "s": "54000",
+                "a": "3127802",
+                "m": "5000000",
+                "x": "1796106692359"
+              }
+            ],
+            "s": [
+              {
+                "s": "63000",
+                "a": "41936134",
+                "m": "50.08505302",
+                "x": "1796106692359"
+              },
+              {
+                "s": "64000",
+                "a": "20172550",
+                "m": "12.18749176",
+                "x": "1796106652832"
+              },
+              {
+                "s": "65000",
+                "a": "9203455",
+                "m": "50.08505302",
+                "x": "1796106692359"
+              },
+              {
+                "s": "60500",
+                "a": "196126962",
+                "m": "9.67200353",
+                "x": "1796106652832"
+              },
+              {
+                "s": "61000",
+                "a": "149986462",
+                "m": "12.78687742",
+                "x": "1796106652832"
+              },
+              {
+                "s": "62500",
+                "a": "58321137",
+                "m": "50.08505302",
+                "x": "1796106692359"
+              },
+              {
+                "s": "64500",
+                "a": "9407601",
+                "m": "12.09301932",
+                "x": "1796106652832"
+              },
+              {
+                "s": "62000",
+                "a": "82189219",
+                "m": "50.08505302",
+                "x": "1796106692359"
+              },
+              {
+                "s": "61500",
+                "a": "112591115",
+                "m": "50.08505302",
+                "x": "1796106692359"
+              },
+              {
+                "s": "63500",
+                "a": "22309331",
+                "m": "12.28347166",
+                "x": "1796106652832"
+              }
+            ]
+          },
+          {
+            "p": "164396",
+            "c": "1696.46",
+            "b": [
+              {
+                "s": "1625",
+                "a": "94997102",
+                "m": "500000",
+                "x": "1796106652803"
+              },
+              {
+                "s": "1475",
+                "a": "1267378",
+                "m": "500000",
+                "x": "1796106652803"
+              },
+              {
+                "s": "1500",
+                "a": "18319962",
+                "m": "500000",
+                "x": "1796106652803"
+              },
+              {
+                "s": "1550",
+                "a": "34214248",
+                "m": "500000",
+                "x": "1796106652803"
+              },
+              {
+                "s": "1650",
+                "a": "134627511",
+                "m": "415717",
+                "x": "1796106652803"
+              },
+              {
+                "s": "1425",
+                "a": "655922",
+                "m": "500000",
+                "x": "1796106652803"
+              },
+              {
+                "s": "1375",
+                "a": "424859",
+                "m": "500000",
+                "x": "1796106652803"
+              },
+              {
+                "s": "1600",
+                "a": "66653032",
+                "m": "500000",
+                "x": "1796106652803"
+              },
+              {
+                "s": "1400",
+                "a": "667636",
+                "m": "500000",
+                "x": "1796106652803"
+              },
+              {
+                "s": "1450",
+                "a": "9359811",
+                "m": "500000",
+                "x": "1796106652803"
+              },
+              {
+                "s": "1693",
+                "a": "222251592",
+                "m": "380007",
+                "x": "1796106652803"
+              },
+              {
+                "s": "1675",
+                "a": "189358186",
+                "m": "2000000",
+                "x": "1796106692545"
+              }
+            ],
+            "s": [
+              {
+                "s": "1975",
+                "a": "709891",
+                "m": "253.16423611",
+                "x": "1796106652803"
+              },
+              {
+                "s": "1925",
+                "a": "1031801",
+                "m": "259.7402827",
+                "x": "1796106652803"
+              },
+              {
+                "s": "2000",
+                "a": "4623221",
+                "m": "750.68569255",
+                "x": "1796106692545"
+              },
+              {
+                "s": "1750",
+                "a": "107502931",
+                "m": "285.71436992",
+                "x": "1796106652803"
+              },
+              {
+                "s": "1800",
+                "a": "46173784",
+                "m": "277.77784327",
+                "x": "1796106652803"
+              },
+              {
+                "s": "1950",
+                "a": "8274827",
+                "m": "750.68569255",
+                "x": "1796106692545"
+              },
+              {
+                "s": "1900",
+                "a": "12826856",
+                "m": "750.68569255",
+                "x": "1796106692545"
+              },
+              {
+                "s": "1850",
+                "a": "22230511",
+                "m": "270.27044551",
+                "x": "1796106652803"
+              },
+              {
+                "s": "1875",
+                "a": "16346546",
+                "m": "750.68569255",
+                "x": "1796106692545"
+              },
+              {
+                "s": "1700",
+                "a": "238758412",
+                "m": "750.68569255",
+                "x": "1796106692545"
+              },
+              {
+                "s": "1725",
+                "a": "163320286",
+                "m": "750.68569255",
+                "x": "1796106692545"
+              },
+              {
+                "s": "1775",
+                "a": "70274586",
+                "m": "750.68569255",
+                "x": "1796106692545"
+              },
+              {
+                "s": "1825",
+                "a": "30930580",
+                "m": "750.68569255",
+                "x": "1796106692545"
+              }
+            ]
+          },
+          {
+            "p": "164313",
+            "c": "1696.46",
+            "b": [
+              {
+                "s": "1650",
+                "a": "76018055",
+                "m": "2850000",
+                "x": "1796106641901"
+              },
+              {
+                "s": "1625",
+                "a": "66890502",
+                "m": "2850000",
+                "x": "1796106646265"
+              },
+              {
+                "s": "1600",
+                "a": "12651799",
+                "m": "2850000",
+                "x": "1796106646652"
+              },
+              {
+                "s": "1525",
+                "a": "9919995",
+                "m": "2850000",
+                "x": "1796106633658"
+              },
+              {
+                "s": "1550",
+                "a": "7386897",
+                "m": "2850000",
+                "x": "1796106642097"
+              },
+              {
+                "s": "1575",
+                "a": "6718774",
+                "m": "2850000",
+                "x": "1796106642309"
+              },
+              {
+                "s": "1694.75",
+                "a": "125115744",
+                "m": "950000",
+                "x": "1796106642483"
+              },
+              {
+                "s": "1675",
+                "a": "92326511",
+                "m": "2850000",
+                "x": "1796106650797"
+              }
+            ],
+            "s": [
+              {
+                "s": "1825",
+                "a": "25802667",
+                "m": "1680.05800621",
+                "x": "1796106649393"
+              },
+              {
+                "s": "1700",
+                "a": "154380494",
+                "m": "1680.05800621",
+                "x": "1796106642399"
+              },
+              {
+                "s": "1725",
+                "a": "111398379",
+                "m": "49.97907407",
+                "x": "1796106692545"
+              },
+              {
+                "s": "1750",
+                "a": "77974441",
+                "m": "1680.05800621",
+                "x": "1796106640058"
+              },
+              {
+                "s": "1775",
+                "a": "54301027",
+                "m": "1680.05800621",
+                "x": "1796106647311"
+              },
+              {
+                "s": "1800",
+                "a": "35571967",
+                "m": "1680.05800621",
+                "x": "1796106649978"
+              },
+              {
+                "s": "1850",
+                "a": "15253067",
+                "m": "1680.05800621",
+                "x": "1796106649826"
+              },
+              {
+                "s": "1875",
+                "a": "10135866",
+                "m": "1680.05800621",
+                "x": "1796106647447"
+              }
+            ]
+          },
+          {
+            "p": "164308",
+            "c": "60366.81",
+            "b": [
+              {
+                "s": "56500",
+                "a": "2920750",
+                "m": "5000000",
+                "x": "1796106692359"
+              },
+              {
+                "s": "56000",
+                "a": "3854656",
+                "m": "5000000",
+                "x": "1796106692359"
+              },
+              {
+                "s": "60364.2",
+                "a": "316850139",
+                "m": "212483.6736",
+                "x": "1796106640519"
+              },
+              {
+                "s": "60000",
+                "a": "260027242",
+                "m": "780000",
+                "x": "1796106652833"
+              },
+              {
+                "s": "58500",
+                "a": "75900148",
+                "m": "780000",
+                "x": "1796106652833"
+              },
+              {
+                "s": "59500",
+                "a": "177784540",
+                "m": "780000",
+                "x": "1796106652833"
+              },
+              {
+                "s": "59000",
+                "a": "117908100",
+                "m": "780000",
+                "x": "1796106652833"
+              },
+              {
+                "s": "57500",
+                "a": "35134441",
+                "m": "2623207.534",
+                "x": "1796106637519"
+              },
+              {
+                "s": "58000",
+                "a": "51024952",
+                "m": "780000",
+                "x": "1796106652833"
+              },
+              {
+                "s": "57000",
+                "a": "23320154",
+                "m": "780000",
+                "x": "1796106652833"
+              }
+            ],
+            "s": [
+              {
+                "s": "62500",
+                "a": "34728395",
+                "m": "12.48000349",
+                "x": "1796106652833"
+              },
+              {
+                "s": "63000",
+                "a": "15208975",
+                "m": "12.380959",
+                "x": "1796106652833"
+              },
+              {
+                "s": "63500",
+                "a": "8804637",
+                "m": "12.28347166",
+                "x": "1796106652833"
+              },
+              {
+                "s": "60365",
+                "a": "320585558",
+                "m": "4.51995582",
+                "x": "1796106640519"
+              },
+              {
+                "s": "61000",
+                "a": "155308310",
+                "m": "50.08505302",
+                "x": "1796106692359"
+              },
+              {
+                "s": "61500",
+                "a": "92985603",
+                "m": "50.08505302",
+                "x": "1796106692359"
+              },
+              {
+                "s": "62000",
+                "a": "56618987",
+                "m": "50.08505302",
+                "x": "1796106692359"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "original_product_count": 111,
+        "publication_fields": {
+          "topic": "earn.dualassets.offers"
+        },
+        "matched_proposals": [
+          {
+            "p": "164395",
+            "c": "1696.46",
+            "b": [
+              {
+                "s": "1625",
+                "a": "43687504",
+                "m": "500000",
+                "x": "1796106654229"
+              },
+              {
+                "s": "1600",
+                "a": "44580425",
+                "m": "500000",
+                "x": "1796106654229"
+              },
+              {
+                "s": "1650",
+                "a": "144994096",
+                "m": "500000",
+                "x": "1796106654229"
+              },
+              {
+                "s": "1550",
+                "a": "10104213",
+                "m": "184022.2175",
+                "x": "1796106639221"
+              },
+              {
+                "s": "1696.36",
+                "a": "414509767",
+                "m": "73690.3128",
+                "x": "1796106642221"
+              },
+              {
+                "s": "1675",
+                "a": "236567754",
+                "m": "429798",
+                "x": "1796106654229"
+              }
+            ],
+            "s": [
+              {
+                "s": "1750",
+                "a": "104119346",
+                "m": "285.71436992",
+                "x": "1796106654229"
+              },
+              {
+                "s": "1696.37",
+                "a": "418952225",
+                "m": "57.59694422",
+                "x": "1796106642221"
+              },
+              {
+                "s": "1800",
+                "a": "26431580",
+                "m": "750.68569255",
+                "x": "1796106692545"
+              },
+              {
+                "s": "1725",
+                "a": "192939704",
+                "m": "750.68569255",
+                "x": "1796106692545"
+              },
+              {
+                "s": "1825",
+                "a": "5961542",
+                "m": "200.24993221",
+                "x": "1796106654229"
+              },
+              {
+                "s": "1850",
+                "a": "7331690",
+                "m": "750.68569255",
+                "x": "1796106692545"
+              },
+              {
+                "s": "1775",
+                "a": "41271258",
+                "m": "281.69010763",
+                "x": "1796106654229"
+              },
+              {
+                "s": "1875",
+                "a": "560815",
+                "m": "266.66647017",
+                "x": "1796106654229"
+              }
+            ]
+          },
+          {
+            "p": "164390",
+            "c": "60367.33",
+            "b": [
+              {
+                "s": "55500",
+                "a": "2420936",
+                "m": "780000",
+                "x": "1796106653852"
+              },
+              {
+                "s": "58000",
+                "a": "73333032",
+                "m": "780000",
+                "x": "1796106653852"
+              },
+              {
+                "s": "56000",
+                "a": "30156333",
+                "m": "780000",
+                "x": "1796106653852"
+              },
+              {
+                "s": "55000",
+                "a": "20618454",
+                "m": "780000",
+                "x": "1796106653852"
+              },
+              {
+                "s": "59000",
+                "a": "116202809",
+                "m": "780000",
+                "x": "1796106653852"
+              },
+              {
+                "s": "60000",
+                "a": "180646137",
+                "m": "5000000",
+                "x": "1796106692359"
+              },
+              {
+                "s": "60283",
+                "a": "175779013",
+                "m": "780000",
+                "x": "1796106653852"
+              },
+              {
+                "s": "57000",
+                "a": "47005168",
+                "m": "780000",
+                "x": "1796106653852"
+              },
+              {
+                "s": "58500",
+                "a": "92606405",
+                "m": "780000",
+                "x": "1796106653852"
+              },
+              {
+                "s": "57500",
+                "a": "58689512",
+                "m": "780000",
+                "x": "1796106653852"
+              },
+              {
+                "s": "54000",
+                "a": "3127802",
+                "m": "5000000",
+                "x": "1796106692359"
+              },
+              {
+                "s": "59500",
+                "a": "144180167",
+                "m": "780000",
+                "x": "1796106653852"
+              },
+              {
+                "s": "56500",
+                "a": "33096781",
+                "m": "780000",
+                "x": "1796106653852"
+              }
+            ],
+            "s": [
+              {
+                "s": "60500",
+                "a": "196126962",
+                "m": "9.67192022",
+                "x": "1796106653852"
+              },
+              {
+                "s": "64000",
+                "a": "20172550",
+                "m": "12.18738678",
+                "x": "1796106653852"
+              },
+              {
+                "s": "63000",
+                "a": "41936134",
+                "m": "50.08505302",
+                "x": "1796106692359"
+              },
+              {
+                "s": "62500",
+                "a": "58321137",
+                "m": "50.08505302",
+                "x": "1796106692359"
+              },
+              {
+                "s": "61000",
+                "a": "149891511",
+                "m": "50.08505302",
+                "x": "1796106692359"
+              },
+              {
+                "s": "61500",
+                "a": "112752920",
+                "m": "12.68282032",
+                "x": "1796106653852"
+              },
+              {
+                "s": "63500",
+                "a": "22309331",
+                "m": "12.28336585",
+                "x": "1796106653852"
+              },
+              {
+                "s": "64500",
+                "a": "9407601",
+                "m": "12.09291515",
+                "x": "1796106653852"
+              },
+              {
+                "s": "62000",
+                "a": "82189219",
+                "m": "50.08505302",
+                "x": "1796106692359"
+              },
+              {
+                "s": "65000",
+                "a": "9203455",
+                "m": "50.08505302",
+                "x": "1796106692359"
+              }
+            ]
+          },
+          {
+            "p": "164391",
+            "c": "60367.33",
+            "b": [
+              {
+                "s": "57500",
+                "a": "48669542",
+                "m": "950000",
+                "x": "1796106642215"
+              },
+              {
+                "s": "57000",
+                "a": "40593355",
+                "m": "950000",
+                "x": "1796106652638"
+              },
+              {
+                "s": "56500",
+                "a": "31723047",
+                "m": "950000",
+                "x": "1796106646973"
+              },
+              {
+                "s": "56000",
+                "a": "24923754",
+                "m": "950000",
+                "x": "1796106642959"
+              },
+              {
+                "s": "59500",
+                "a": "110902649",
+                "m": "950000",
+                "x": "1796106636325"
+              },
+              {
+                "s": "58000",
+                "a": "60336652",
+                "m": "950000",
+                "x": "1796106642081"
+              },
+              {
+                "s": "55500",
+                "a": "20676177",
+                "m": "950000",
+                "x": "1796106651212"
+              },
+              {
+                "s": "55000",
+                "a": "16641357",
+                "m": "950000",
+                "x": "1796106646749"
+              },
+              {
+                "s": "54500",
+                "a": "12519347",
+                "m": "950000",
+                "x": "1796106646208"
+              },
+              {
+                "s": "54000",
+                "a": "4888297",
+                "m": "950000",
+                "x": "1796106651840"
+              },
+              {
+                "s": "59000",
+                "a": "90078836",
+                "m": "950000",
+                "x": "1796106651299"
+              },
+              {
+                "s": "60000",
+                "a": "131841125",
+                "m": "299923.6522",
+                "x": "1796106692359"
+              },
+              {
+                "s": "60364.6",
+                "a": "105825060",
+                "m": "50000",
+                "x": "1796106670000"
+              },
+              {
+                "s": "58500",
+                "a": "73165881",
+                "m": "950000",
+                "x": "1796106650128"
+              }
+            ],
+            "s": [
+              {
+                "s": "60500",
+                "a": "136874221",
+                "m": "15.73703057",
+                "x": "1796106647332"
+              },
+              {
+                "s": "61500",
+                "a": "86126428",
+                "m": "15.73703057",
+                "x": "1796106647398"
+              },
+              {
+                "s": "62500",
+                "a": "48934269",
+                "m": "15.73703057",
+                "x": "1796106647551"
+              },
+              {
+                "s": "63500",
+                "a": "26113796",
+                "m": "15.73703057",
+                "x": "1796106653006"
+              },
+              {
+                "s": "64500",
+                "a": "11443098",
+                "m": "15.73703057",
+                "x": "1796106647430"
+              },
+              {
+                "s": "65000",
+                "a": "5853220",
+                "m": "4.99850828",
+                "x": "1796106692359"
+              },
+              {
+                "s": "61000",
+                "a": "108271092",
+                "m": "15.73703057",
+                "x": "1796106652921"
+              },
+              {
+                "s": "62000",
+                "a": "67943335",
+                "m": "15.73703057",
+                "x": "1796106647839"
+              },
+              {
+                "s": "63000",
+                "a": "37622477",
+                "m": "15.73703057",
+                "x": "1796106649644"
+              },
+              {
+                "s": "64000",
+                "a": "17571601",
+                "m": "15.73703057",
+                "x": "1796106637471"
+              }
+            ]
+          },
+          {
+            "p": "164308",
+            "c": "60367.33",
+            "b": [
+              {
+                "s": "60000",
+                "a": "260027242",
+                "m": "780000",
+                "x": "1796106653854"
+              },
+              {
+                "s": "58000",
+                "a": "51024952",
+                "m": "780000",
+                "x": "1796106653854"
+              },
+              {
+                "s": "57000",
+                "a": "23320154",
+                "m": "780000",
+                "x": "1796106653854"
+              },
+              {
+                "s": "57500",
+                "a": "35134441",
+                "m": "2623207.534",
+                "x": "1796106637519"
+              },
+              {
+                "s": "59000",
+                "a": "117908100",
+                "m": "780000",
+                "x": "1796106653854"
+              },
+              {
+                "s": "56500",
+                "a": "2920750",
+                "m": "5000000",
+                "x": "1796106692359"
+              },
+              {
+                "s": "58500",
+                "a": "75900148",
+                "m": "780000",
+                "x": "1796106653854"
+              },
+              {
+                "s": "59500",
+                "a": "177784540",
+                "m": "780000",
+                "x": "1796106653854"
+              },
+              {
+                "s": "56000",
+                "a": "3854656",
+                "m": "5000000",
+                "x": "1796106692359"
+              },
+              {
+                "s": "60364.2",
+                "a": "316850139",
+                "m": "212483.6736",
+                "x": "1796106640519"
+              }
+            ],
+            "s": [
+              {
+                "s": "61000",
+                "a": "155308310",
+                "m": "50.08505302",
+                "x": "1796106692359"
+              },
+              {
+                "s": "63000",
+                "a": "15208975",
+                "m": "12.38085235",
+                "x": "1796106653854"
+              },
+              {
+                "s": "61500",
+                "a": "92985603",
+                "m": "50.08505302",
+                "x": "1796106692359"
+              },
+              {
+                "s": "62500",
+                "a": "34728395",
+                "m": "12.47989599",
+                "x": "1796106653854"
+              },
+              {
+                "s": "63500",
+                "a": "8804637",
+                "m": "12.28336585",
+                "x": "1796106653854"
+              },
+              {
+                "s": "62000",
+                "a": "56618987",
+                "m": "50.08505302",
+                "x": "1796106692359"
+              },
+              {
+                "s": "60365",
+                "a": "320585558",
+                "m": "4.51995582",
+                "x": "1796106640519"
+              }
+            ]
+          },
+          {
+            "p": "164313",
+            "c": "1696.46",
+            "b": [
+              {
+                "s": "1675",
+                "a": "92326511",
+                "m": "2850000",
+                "x": "1796106650797"
+              },
+              {
+                "s": "1694.75",
+                "a": "125115744",
+                "m": "950000",
+                "x": "1796106642483"
+              },
+              {
+                "s": "1600",
+                "a": "12651799",
+                "m": "2850000",
+                "x": "1796106646652"
+              },
+              {
+                "s": "1550",
+                "a": "7386897",
+                "m": "2850000",
+                "x": "1796106642097"
+              },
+              {
+                "s": "1575",
+                "a": "6718774",
+                "m": "2850000",
+                "x": "1796106642309"
+              },
+              {
+                "s": "1525",
+                "a": "6176710",
+                "m": "2850000",
+                "x": "1796106643774"
+              },
+              {
+                "s": "1625",
+                "a": "66890502",
+                "m": "2850000",
+                "x": "1796106646265"
+              },
+              {
+                "s": "1650",
+                "a": "76018055",
+                "m": "2850000",
+                "x": "1796106641901"
+              }
+            ],
+            "s": [
+              {
+                "s": "1725",
+                "a": "111398379",
+                "m": "49.97907407",
+                "x": "1796106692545"
+              },
+              {
+                "s": "1750",
+                "a": "78527754",
+                "m": "1679.96887636",
+                "x": "1796106651733"
+              },
+              {
+                "s": "1775",
+                "a": "54301027",
+                "m": "1679.96887636",
+                "x": "1796106647311"
+              },
+              {
+                "s": "1850",
+                "a": "15253067",
+                "m": "1679.96887636",
+                "x": "1796106649826"
+              },
+              {
+                "s": "1875",
+                "a": "10135866",
+                "m": "1679.96887636",
+                "x": "1796106647447"
+              },
+              {
+                "s": "1700",
+                "a": "154380494",
+                "m": "1679.96887636",
+                "x": "1796106642399"
+              },
+              {
+                "s": "1800",
+                "a": "35571967",
+                "m": "1679.96887636",
+                "x": "1796106649978"
+              },
+              {
+                "s": "1825",
+                "a": "25802667",
+                "m": "1679.96887636",
+                "x": "1796106649393"
+              }
+            ]
+          },
+          {
+            "p": "164396",
+            "c": "1696.46",
+            "b": [
+              {
+                "s": "1625",
+                "a": "94956078",
+                "m": "500000",
+                "x": "1796106653823"
+              },
+              {
+                "s": "1650",
+                "a": "134627511",
+                "m": "415717",
+                "x": "1796106653823"
+              },
+              {
+                "s": "1375",
+                "a": "424859",
+                "m": "500000",
+                "x": "1796106653823"
+              },
+              {
+                "s": "1600",
+                "a": "66653032",
+                "m": "500000",
+                "x": "1796106653823"
+              },
+              {
+                "s": "1500",
+                "a": "18319962",
+                "m": "500000",
+                "x": "1796106653823"
+              },
+              {
+                "s": "1400",
+                "a": "667636",
+                "m": "500000",
+                "x": "1796106653823"
+              },
+              {
+                "s": "1675",
+                "a": "189358186",
+                "m": "2000000",
+                "x": "1796106692545"
+              },
+              {
+                "s": "1693",
+                "a": "222251592",
+                "m": "380007",
+                "x": "1796106653823"
+              },
+              {
+                "s": "1425",
+                "a": "655922",
+                "m": "500000",
+                "x": "1796106653823"
+              },
+              {
+                "s": "1475",
+                "a": "1267378",
+                "m": "500000",
+                "x": "1796106653823"
+              },
+              {
+                "s": "1550",
+                "a": "34214248",
+                "m": "500000",
+                "x": "1796106653823"
+              },
+              {
+                "s": "1450",
+                "a": "9359811",
+                "m": "500000",
+                "x": "1796106653823"
+              }
+            ],
+            "s": [
+              {
+                "s": "1725",
+                "a": "163320286",
+                "m": "750.68569255",
+                "x": "1796106692545"
+              },
+              {
+                "s": "1750",
+                "a": "107502931",
+                "m": "285.71436992",
+                "x": "1796106653823"
+              },
+              {
+                "s": "2000",
+                "a": "4623221",
+                "m": "750.68569255",
+                "x": "1796106692545"
+              },
+              {
+                "s": "1950",
+                "a": "8274827",
+                "m": "750.68569255",
+                "x": "1796106692545"
+              },
+              {
+                "s": "1850",
+                "a": "22230511",
+                "m": "270.26985605",
+                "x": "1796106653823"
+              },
+              {
+                "s": "1800",
+                "a": "46173784",
+                "m": "277.77784327",
+                "x": "1796106653823"
+              },
+              {
+                "s": "1775",
+                "a": "70274586",
+                "m": "750.68569255",
+                "x": "1796106692545"
+              },
+              {
+                "s": "1975",
+                "a": "709891",
+                "m": "253.16423611",
+                "x": "1796106653823"
+              },
+              {
+                "s": "1925",
+                "a": "1031801",
+                "m": "259.7402827",
+                "x": "1796106653823"
+              },
+              {
+                "s": "1900",
+                "a": "12826856",
+                "m": "750.68569255",
+                "x": "1796106692545"
+              },
+              {
+                "s": "1825",
+                "a": "30930580",
+                "m": "750.68569255",
+                "x": "1796106692545"
+              },
+              {
+                "s": "1875",
+                "a": "16346546",
+                "m": "750.68569255",
+                "x": "1796106692545"
+              },
+              {
+                "s": "1700",
+                "a": "238891044",
+                "m": "106.30017801",
+                "x": "1796106653823"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "ack": {
+      "success": true,
+      "ret_msg": "",
+      "op": "subscribe"
+    }
+  },
+  "archive_index_checks": {
+    "catalogue": {
+      "target": "https://www.bybit.com/en/earn/dualasset",
+      "query": "https://archive.org/wayback/available?url=https%3A%2F%2Fwww.bybit.com%2Fen%2Fearn%2Fdualasset&timestamp=20261001",
+      "response": {
+        "url": "https://www.bybit.com/en/earn/dualasset",
+        "archived_snapshots": {},
+        "timestamp": "20261001"
+      }
+    },
+    "public_quote_endpoint": {
+      "target": "https://api.bybit.com/v5/earn/advance/product-extra-info",
+      "query": "https://archive.org/wayback/available?url=https%3A%2F%2Fapi.bybit.com%2Fv5%2Fearn%2Fadvance%2Fproduct-extra-info&timestamp=20261001",
+      "response": {
+        "url": "https://api.bybit.com/v5/earn/advance/product-extra-info",
+        "archived_snapshots": {},
+        "timestamp": "20261001",
+        "error": {
+          "code": "upstream_error",
+          "message": "query failed with status_code=403"
+        }
+      }
+    },
+    "public_product_endpoint": {
+      "target": "https://api.bybit.com/v5/earn/advance/product",
+      "query": "https://archive.org/wayback/available?url=https%3A%2F%2Fapi.bybit.com%2Fv5%2Fearn%2Fadvance%2Fproduct&timestamp=20261001",
+      "response": {
+        "url": "https://api.bybit.com/v5/earn/advance/product",
+        "archived_snapshots": {},
+        "timestamp": "20261001",
+        "error": {
+          "code": "upstream_error",
+          "message": "query failed with status_code=403"
+        }
+      }
+    },
+    "official_guide": {
+      "target": "https://www.bybit.com/en/help-center/article/How-to-Get-Started-With-Dual-Asset",
+      "query": "https://archive.org/wayback/available?url=https%3A%2F%2Fwww.bybit.com%2Fen%2Fhelp-center%2Farticle%2FHow-to-Get-Started-With-Dual-Asset&timestamp=20261001",
+      "response": {
+        "url": "https://www.bybit.com/en/help-center/article/How-to-Get-Started-With-Dual-Asset",
+        "archived_snapshots": {
+          "closest": {
+            "status": "200",
+            "available": true,
+            "url": "http://web.archive.org/web/20260411090834/https://www.bybit.com/en/help-center/article/How-to-Get-Started-With-Dual-Asset",
+            "timestamp": "20260411090834"
+          }
+        },
+        "timestamp": "20261001"
+      }
+    }
+  },
+  "archived_help_order_history": {
+    "guide_archive_timestamp": "20260411090834",
+    "guide_archive_source": "https://web.archive.org/web/20260411090834/https://www.bybit.com/en/help-center/article/How-to-Get-Started-With-Dual-Asset",
+    "illustration_source": "https://www.bybit.com/common-static/cht-static/help-center-svc/article/b3eecf774da492fafcde72b8c081c123.jpg",
+    "illustration_sha256": "6625b4e8eee355f47766aab9f0d036d2ff6f7ae61ef5e769890f31cf73104d59",
+    "visually_transcribed_active_rows": [
+      {
+        "product_label": "BTC_USDT_3D",
+        "direction": "BuyLow",
+        "displayed_apr_percent": "77.94",
+        "principal": "15.0000",
+        "principal_currency": "USDT",
+        "target_price_usdt": "41500.0000",
+        "term": "3d",
+        "status": "Active",
+        "order_id": null,
+        "order_time": null,
+        "settlement_time": null,
+        "settlement_price": null,
+        "proceeds": null
+      },
+      {
+        "product_label": "BTC_USDT_3D",
+        "direction": "SellHigh",
+        "displayed_apr_percent": "89.19",
+        "principal": "0.00015000",
+        "principal_currency": "BTC",
+        "target_price_usdt": "42500.0000",
+        "term": "3d",
+        "status": "Active",
+        "order_id": null,
+        "order_time": null,
+        "settlement_time": null,
+        "settlement_price": null,
+        "proceeds": null
+      }
+    ],
+    "provenance_scope": "Bybit public tutorial image. The image host alone does not establish the original order environment. Order IDs/dates are redacted and settlement prices/proceeds are blank."
+  },
+  "public_offer_summary": [
+    {
+      "base": "BTC",
+      "quote": "USDT",
+      "product_id": "164308",
+      "term": "1d",
+      "is_vip": false,
+      "accrual_starts_at_utc": "2026-11-30T08:00:00+00:00",
+      "exchange_product_settlement_utc": "2026-12-02T07:59:59+00:00",
+      "market_quote_captured_at_utc": "2026-12-01T06:28:59.022000+00:00",
+      "minimum_buy_low_usdt": "20",
+      "minimum_sell_high_base": "0.0003",
+      "sides": {
+        "buyLowPrice": {
+          "available_quote_count": 9,
+          "at_least_minimum_size_quote_count": 9,
+          "first_depth_eligible_strike": "60361.8",
+          "displayed_annualized_rate_percent": "319.299974",
+          "max_observed_subscribe_amount": "130382.2224",
+          "quote_expires_utc": "2026-12-01T06:29:07.672000+00:00"
+        },
+        "sellHighPrice": {
+          "available_quote_count": 7,
+          "at_least_minimum_size_quote_count": 7,
+          "first_depth_eligible_strike": "60362.4",
+          "displayed_annualized_rate_percent": "320.264854",
+          "max_observed_subscribe_amount": "2.60000129",
+          "quote_expires_utc": "2026-12-01T06:29:07.672000+00:00"
+        }
+      }
+    },
+    {
+      "base": "BTC",
+      "quote": "USDT",
+      "product_id": "164390",
+      "term": "3d",
+      "is_vip": true,
+      "accrual_starts_at_utc": "2026-11-30T08:00:00+00:00",
+      "exchange_product_settlement_utc": "2026-12-04T07:59:59+00:00",
+      "market_quote_captured_at_utc": "2026-12-01T06:28:59.300000+00:00",
+      "minimum_buy_low_usdt": "20",
+      "minimum_sell_high_base": "0.0003",
+      "sides": {
+        "buyLowPrice": {
+          "available_quote_count": 13,
+          "at_least_minimum_size_quote_count": 13,
+          "first_depth_eligible_strike": "60340",
+          "displayed_annualized_rate_percent": "176.552071",
+          "max_observed_subscribe_amount": "753681",
+          "quote_expires_utc": "2026-12-01T06:29:18.968000+00:00"
+        },
+        "sellHighPrice": {
+          "available_quote_count": 10,
+          "at_least_minimum_size_quote_count": 10,
+          "first_depth_eligible_strike": "60500",
+          "displayed_annualized_rate_percent": "196.080489",
+          "max_observed_subscribe_amount": "50.082073",
+          "quote_expires_utc": "2026-12-01T06:29:27.277000+00:00"
+        }
+      }
+    },
+    {
+      "base": "BTC",
+      "quote": "USDT",
+      "product_id": "164391",
+      "term": "5d",
+      "is_vip": true,
+      "accrual_starts_at_utc": "2026-11-30T08:00:00+00:00",
+      "exchange_product_settlement_utc": "2026-12-06T07:59:59+00:00",
+      "market_quote_captured_at_utc": "2026-12-01T06:28:59.464000+00:00",
+      "minimum_buy_low_usdt": "20",
+      "minimum_sell_high_base": "0.0003",
+      "sides": {
+        "buyLowPrice": {
+          "available_quote_count": 14,
+          "at_least_minimum_size_quote_count": 14,
+          "first_depth_eligible_strike": "60362.6",
+          "displayed_annualized_rate_percent": "104.96079",
+          "max_observed_subscribe_amount": "50000",
+          "quote_expires_utc": "2026-12-01T06:29:30+00:00"
+        },
+        "sellHighPrice": {
+          "available_quote_count": 10,
+          "at_least_minimum_size_quote_count": 10,
+          "first_depth_eligible_strike": "60500",
+          "displayed_annualized_rate_percent": "136.185313",
+          "max_observed_subscribe_amount": "4.99836239",
+          "quote_expires_utc": "2026-12-01T06:29:47.288000+00:00"
+        }
+      }
+    },
+    {
+      "base": "ETH",
+      "quote": "USDT",
+      "product_id": "164395",
+      "term": "1d",
+      "is_vip": true,
+      "accrual_starts_at_utc": "2026-11-30T08:00:00+00:00",
+      "exchange_product_settlement_utc": "2026-12-02T07:59:59+00:00",
+      "market_quote_captured_at_utc": "2026-12-01T06:28:59.194000+00:00",
+      "minimum_buy_low_usdt": "20",
+      "minimum_sell_high_base": "0.009",
+      "sides": {
+        "buyLowPrice": {
+          "available_quote_count": 6,
+          "at_least_minimum_size_quote_count": 6,
+          "first_depth_eligible_strike": "1696.27",
+          "displayed_annualized_rate_percent": "419.356008",
+          "max_observed_subscribe_amount": "145336.4136",
+          "quote_expires_utc": "2026-12-01T06:29:03.123000+00:00"
+        },
+        "sellHighPrice": {
+          "available_quote_count": 8,
+          "at_least_minimum_size_quote_count": 8,
+          "first_depth_eligible_strike": "1696.27",
+          "displayed_annualized_rate_percent": "417.683722",
+          "max_observed_subscribe_amount": "272.00320707",
+          "quote_expires_utc": "2026-12-01T06:29:03.123000+00:00"
+        }
+      }
+    },
+    {
+      "base": "ETH",
+      "quote": "USDT",
+      "product_id": "164396",
+      "term": "3d",
+      "is_vip": true,
+      "accrual_starts_at_utc": "2026-11-30T08:00:00+00:00",
+      "exchange_product_settlement_utc": "2026-12-04T07:59:59+00:00",
+      "market_quote_captured_at_utc": "2026-12-01T06:28:59.397000+00:00",
+      "minimum_buy_low_usdt": "20",
+      "minimum_sell_high_base": "0.009",
+      "sides": {
+        "buyLowPrice": {
+          "available_quote_count": 12,
+          "at_least_minimum_size_quote_count": 12,
+          "first_depth_eligible_strike": "1693",
+          "displayed_annualized_rate_percent": "222.251592",
+          "max_observed_subscribe_amount": "500000",
+          "quote_expires_utc": "2026-12-01T06:29:18.943000+00:00"
+        },
+        "sellHighPrice": {
+          "available_quote_count": 13,
+          "at_least_minimum_size_quote_count": 13,
+          "first_depth_eligible_strike": "1700",
+          "displayed_annualized_rate_percent": "239.180647",
+          "max_observed_subscribe_amount": "750.70779416",
+          "quote_expires_utc": "2026-12-01T06:29:52.527000+00:00"
+        }
+      }
+    },
+    {
+      "base": "ETH",
+      "quote": "USDT",
+      "product_id": "164313",
+      "term": "5d",
+      "is_vip": false,
+      "accrual_starts_at_utc": "2026-11-30T08:00:00+00:00",
+      "exchange_product_settlement_utc": "2026-12-06T07:59:59+00:00",
+      "market_quote_captured_at_utc": "2026-12-01T06:28:59.554000+00:00",
+      "minimum_buy_low_usdt": "20",
+      "minimum_sell_high_base": "0.009",
+      "sides": {
+        "buyLowPrice": {
+          "available_quote_count": 8,
+          "at_least_minimum_size_quote_count": 8,
+          "first_depth_eligible_strike": "1694.75",
+          "displayed_annualized_rate_percent": "129.162256",
+          "max_observed_subscribe_amount": "950000",
+          "quote_expires_utc": "2026-12-01T06:29:13.590000+00:00"
+        },
+        "sellHighPrice": {
+          "available_quote_count": 8,
+          "at_least_minimum_size_quote_count": 8,
+          "first_depth_eligible_strike": "1695.25",
+          "displayed_annualized_rate_percent": "153.315655",
+          "max_observed_subscribe_amount": "560.06225534",
+          "quote_expires_utc": "2026-12-01T06:29:09.305000+00:00"
+        }
+      }
+    }
+  ],
+  "same_id_testnet_fixture_comparison": {
+    "environment": "Official API documentation response fixtures referencing Testnet",
+    "direction": "BuyLow",
+    "position_state": "Active",
+    "order_state": "Success",
+    "amount_usdt": "20",
+    "strike_usdt_per_eth": "2325",
+    "term": "3d",
+    "selected_annualized_rate_percent": "857.565",
+    "estimated_annualized_rate_percent": "771.8085",
+    "confirmed_active_position_annualized_rate_percent": "902.7",
+    "completed_settlement_price": null,
+    "completed_settlement_amount": null
+  }
+}

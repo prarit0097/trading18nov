@@ -1,0 +1,263 @@
+{
+  "coverage": [
+    [
+      4628,
+      "Tested · original three-asset BTC basket and shared quote wallet",
+      "Unchanged authored basket, original equal target weights and tolerance bands ran on date-aligned Binance ETH/BTC, LTC/BTC and BNB/BTC market events with one shared BTC quote wallet. The near-target start had no orders and an explicitly imbalanced start completed a reallocation sale."
+    ]
+  ],
+  "results": [
+    {
+      "id": 4628,
+      "group": "Authored FMZ shared BTC basket / Near target starting weights",
+      "market": "Binance ETH/BTC, LTC/BTC and BNB/BTC",
+      "period": "2021-05-01 00:10–06:10 UTC",
+      "interval": "1s adapter reads, 10s loop delay, immediate cancel",
+      "exit": "FIFO allocation reductions aggregated per executed sell order",
+      "quote_currency": "BTC",
+      "trades": 0,
+      "unsettled": 0,
+      "gross": 0.0,
+      "fees": 0.0,
+      "after_fees": 0.0,
+      "net": 0.0,
+      "gross_dd": 0.0,
+      "fee_dd": 0.0,
+      "net_dd": 0.0,
+      "net_dd_pct": 0.0,
+      "gross_wins": 0,
+      "fee_wins": 0,
+      "net_wins": 0,
+      "execution": 0,
+      "funding": 0
+    },
+    {
+      "id": 4628,
+      "group": "Authored FMZ shared BTC basket / Imbalanced starting weights",
+      "market": "Binance ETH/BTC, LTC/BTC and BNB/BTC",
+      "period": "2021-05-01 00:10–06:10 UTC",
+      "interval": "1s adapter reads, 10s loop delay, immediate cancel",
+      "exit": "FIFO allocation reductions aggregated per executed sell order",
+      "quote_currency": "BTC",
+      "trades": 1,
+      "unsettled": 5,
+      "gross": 8.26e-06,
+      "fees": 0.000199986312,
+      "after_fees": -0.000191726312,
+      "net": -0.000191726312,
+      "gross_dd": 0.0,
+      "fee_dd": 0.000191726312,
+      "net_dd": 0.000191726312,
+      "net_dd_pct": 0.000191726312,
+      "gross_wins": 1,
+      "fee_wins": 0,
+      "net_wins": 0,
+      "execution": 0,
+      "funding": 0
+    }
+  ],
+  "case_audits": [
+    {
+      "scenario": "Near target starting weights",
+      "seed": {
+        "cash": 0.25011550400000004,
+        "assets": {
+          "ETH": [
+            5.221,
+            0.047876
+          ],
+          "LTC": [
+            53.18,
+            0.004701
+          ],
+          "BNB": [
+            23.34,
+            0.010708
+          ]
+        },
+        "equity": 1,
+        "weights": [
+          0.25,
+          0.25,
+          0.25
+        ]
+      },
+      "submissions": 0,
+      "fill_slices": 0,
+      "cancellations": 0,
+      "all_fees_btc": 0.0,
+      "marked_gross_btc": 0.008257348,
+      "marked_pnl_btc": 0.008257348,
+      "marked_dd_btc": 0.011638602,
+      "cash_btc": 0.250115504,
+      "assets": {
+        "ETH": "5.221",
+        "LTC": "53.18",
+        "BNB": "23.34"
+      }
+    },
+    {
+      "scenario": "Imbalanced starting weights",
+      "seed": {
+        "cash": 0.2501395759999999,
+        "assets": {
+          "ETH": [
+            9.399,
+            0.047876
+          ],
+          "LTC": [
+            31.9,
+            0.004701
+          ],
+          "BNB": [
+            14,
+            0.010708
+          ]
+        },
+        "equity": 1,
+        "weights": [
+          0.45,
+          0.15,
+          0.15
+        ]
+      },
+      "submissions": 4,
+      "fill_slices": 7,
+      "cancellations": 1,
+      "all_fees_btc": 0.000400083302,
+      "marked_gross_btc": 0.008173046,
+      "marked_pnl_btc": 0.007772962698,
+      "marked_dd_btc": 0.011703172,
+      "cash_btc": 0.249628814698,
+      "assets": {
+        "ETH": "5.222",
+        "LTC": "53.17",
+        "BNB": "23.34"
+      }
+    }
+  ],
+  "independent_raw_selections": 49852,
+  "scope": "The publisher specifies one exchange object per asset and no exact baseline venue, dates or weights. Two alternate starting books each mark to one BTC. Fees are modeled as 10 bp of executed BTC notional. Trade admission uses the observed size lattice and modeled 0.0001 BTC minimum. Visible crossing depth alone is executed and every remaining order is immediately canceled as the source directs. Closed net only scores executed sells against seeded or subsequent FIFO cost. Marked net includes all cash, inventory and all fees. Aggregate preallocation inventory was not retrospectively selected for profit.",
+  "source": {
+    "js_sha256": "78b4ec8971c24a706c0b9a7e7cac250a9a416b30cfe0343df8dfaae7141615dd",
+    "md_sha256": "711eef97a8e814174cf4fee69be4b89e17d502ffdb7de061cedeb587ba752b96",
+    "publisher_sha256": "ab662a7227f8493e74bd9454e0397fe0b3449b083b1e7667b44e42a240393c68",
+    "url": "https://www.fmz.com/strategy/120581",
+    "params": {
+      "Ratio": "0.25|0.25|0.25",
+      "BaseAsset": "BTC",
+      "ToBuy": "0.1|0.1|0.1",
+      "ToSell": "0.1|0.1|0.1",
+      "Interval": 10,
+      "diff": 0.01
+    }
+  },
+  "markets": {
+    "ETH": {
+      "proof": {
+        "quotes": {
+          "file": "ETHBTC-quotes.csv.gz",
+          "sha256": "4cd1e8c06dac5027af14c19ad65b89205fe17dd39ac1f0754bd54ddac66482e5",
+          "url": "https://datasets.tardis.dev/v1/binance/quotes/2021/05/01/ETHBTC.csv.gz",
+          "bytes": 6352365,
+          "rows": 117511,
+          "first_us": 1619827620252692,
+          "last_us": 1619849399923436
+        },
+        "book_snapshot_5": {
+          "file": "ETHBTC-book_snapshot_5.csv.gz",
+          "sha256": "c5279c4cedd1906e7991c0b10b60e804841f35eb683e2b6aa207264a3cc9c0f6",
+          "url": "https://datasets.tardis.dev/v1/binance/book_snapshot_5/2021/05/01/ETHBTC.csv.gz",
+          "bytes": 13480166,
+          "rows": 148587,
+          "first_us": 1619827620075471,
+          "last_us": 1619849399923436
+        },
+        "trades": {
+          "file": "ETHBTC-trades.csv.gz",
+          "sha256": "502540a13a20acfdf0dfed63b6a1bb9ff35275431053440c72522d36a86afc99",
+          "url": "https://datasets.tardis.dev/v1/binance/trades/2021/05/01/ETHBTC.csv.gz",
+          "bytes": 4541778,
+          "rows": 91350,
+          "first_us": 1619827620219514,
+          "last_us": 1619849398187140
+        }
+      },
+      "quantity_lattice": 0.001,
+      "price_lattice": 1e-06
+    },
+    "LTC": {
+      "proof": {
+        "quotes": {
+          "file": "LTCBTC-quotes.csv.gz",
+          "sha256": "fc07e8d6e59020b1432a8c8a0d662b7234a3bba06fdcef2902638efb17514d16",
+          "url": "https://datasets.tardis.dev/v1/binance/quotes/2021/05/01/LTCBTC.csv.gz",
+          "bytes": 3051003,
+          "rows": 69536,
+          "first_us": 1619827620144876,
+          "last_us": 1619849399914263
+        },
+        "book_snapshot_5": {
+          "file": "LTCBTC-book_snapshot_5.csv.gz",
+          "sha256": "f8509268f7fd5642cd2617bee458ff109270542d4f012766c3f1523b1df5aed4",
+          "url": "https://datasets.tardis.dev/v1/binance/book_snapshot_5/2021/05/01/LTCBTC.csv.gz",
+          "bytes": 6601588,
+          "rows": 107921,
+          "first_us": 1619827620144876,
+          "last_us": 1619849399914263
+        },
+        "trades": {
+          "file": "LTCBTC-trades.csv.gz",
+          "sha256": "f1e6976482941d27666e94583fcf6491026b1faf26cfefee4ec8e5e712e0eea7",
+          "url": "https://datasets.tardis.dev/v1/binance/trades/2021/05/01/LTCBTC.csv.gz",
+          "bytes": 711905,
+          "rows": 14477,
+          "first_us": 1619827620137800,
+          "last_us": 1619849399926584
+        }
+      },
+      "quantity_lattice": 0.01,
+      "price_lattice": 1e-06
+    },
+    "BNB": {
+      "proof": {
+        "quotes": {
+          "file": "BNBBTC-quotes.csv.gz",
+          "sha256": "5e8db4738e4ff208185ed100773456d74f14d90bb64b351ad109a8977cc9a903",
+          "url": "https://datasets.tardis.dev/v1/binance/quotes/2021/05/01/BNBBTC.csv.gz",
+          "bytes": 3908512,
+          "rows": 82831,
+          "first_us": 1619827620044841,
+          "last_us": 1619849399823015
+        },
+        "book_snapshot_5": {
+          "file": "BNBBTC-book_snapshot_5.csv.gz",
+          "sha256": "15461192c9bd87a3109cb808ac1a340f107fd2b1ce855dead77e8680533b6b39",
+          "url": "https://datasets.tardis.dev/v1/binance/book_snapshot_5/2021/05/01/BNBBTC.csv.gz",
+          "bytes": 9857406,
+          "rows": 128163,
+          "first_us": 1619827620044841,
+          "last_us": 1619849399914232
+        },
+        "trades": {
+          "file": "BNBBTC-trades.csv.gz",
+          "sha256": "8b4f7de3ff3e76e9d0bce3019eaf07ba5f0d5c0d5088ec84b93de1463e1de162",
+          "url": "https://datasets.tardis.dev/v1/binance/trades/2021/05/01/BNBBTC.csv.gz",
+          "bytes": 2838013,
+          "rows": 77646,
+          "first_us": 1619827620141757,
+          "last_us": 1619849399794444
+        }
+      },
+      "quantity_lattice": 0.01,
+      "price_lattice": 1e-06
+    }
+  },
+  "hashes": {
+    "receipt": "965da2930c8df3fcaa934719ad6b4ea078810108c3e0c3eaa4f26ac0e74a8f90",
+    "input": "917ecbdde05376c67388cf8cf895f980a6b6bbef9e99f9f3687d833ccd8ab848",
+    "worker": "3f3a04990d179ca3fe7fa47d0a0c53930273fc336702226e959022b2628b7fcd",
+    "stager": "de4a582af2b271cd5ad97890c25b8541775b534dd885f826ea962824a702078a",
+    "verifier": "1115332da5dabb4c671a30666abe7b9ff324ea7e518def3574e395616fe9e779"
+  }
+}

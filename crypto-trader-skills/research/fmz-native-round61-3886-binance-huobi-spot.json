@@ -1,0 +1,427 @@
+{
+  "schema": "fmz_causal_btc_spot_two_venue_hedge_v1",
+  "coverage": [
+    [
+      3886,
+      "Tested - exact spot hedge with recorded two-venue book",
+      "Full recorded Apr 1 2020 BTCUSDT quote/book replay with unchanged source and author example funding. Two completed modeled hedge pairs with independently verified depth and balance, one rejected standalone buy. Source summary floors native BTC too early, so workbook P&L uses atom-level reconciled accounting."
+    ]
+  ],
+  "results": [
+    {
+      "id": 3886,
+      "group": "Authored FMZ spot / fee-aware paired order replay",
+      "market": "Binance and Huobi BTCUSDT spot",
+      "period": "2020-04-01 UTC",
+      "interval": "300 ms modeled callback; exchange-native quotes and captured book levels",
+      "exit": "Both venue limits fully match recorded depth, followed by the original balance check",
+      "quote_currency": "USDT",
+      "trades": 2,
+      "unsettled": 0,
+      "gross": 16.45821125,
+      "fees": 7.7022601995,
+      "after_fees": 8.7559510505,
+      "execution": 0,
+      "funding": 0,
+      "net": 8.7559510505,
+      "gross_wins": 2,
+      "fee_wins": 2,
+      "net_wins": 2,
+      "gross_dd": 0.0,
+      "fee_dd": 0.0,
+      "net_dd": 0.0,
+      "net_dd_pct": 0.0
+    }
+  ],
+  "source": {
+    "author": "https://www.fmz.com/strategy/194150",
+    "pinned_document": "https://github.com/fmzquant/strategies/blob/7853bb2bf262c4567ac238d3552d97f0e50cb801/%E5%A4%9A%E5%B9%B3%E5%8F%B0%E5%AF%B9%E5%86%B2%E7%A8%B3%E5%AE%9A%E5%A5%97%E5%88%A9.md",
+    "document_sha256": "5033b42ad9a8acfa8fac9b3a8d6f224d11087e143ab0db1689d88af218109112",
+    "source_sha256": "622d635c7cf7b361bdd04f4e845f10481970064870493f2e1cbcbcf79409c6f3",
+    "html_sha256": "410ef7473fe25ea77c8fb04a0a9f971853b328616c7b49d1c3ee2914b4938c25",
+    "numeric_and_typed_defaults": {
+      "Interval": 500,
+      "TickInterval": 300,
+      "MaxDiff": 3,
+      "SlidePrice": 0.1,
+      "SlideRatio": 2,
+      "StopPriceL": 1000,
+      "StopPriceH": 9000,
+      "optFeeTimeout": 30,
+      "AmountOnce": 0.2,
+      "UseMarketOrder": false,
+      "StopWhenLoss": false,
+      "MaxLoss": "50",
+      "SMSAPI": "http://"
+    }
+  },
+  "scope": {
+    "assigned_venue_and_time": "Binance BTCUSDT and Huobi BTCUSDT on Apr 1 2020 UTC. This is the public recorded day following the first author publication. The author did not name the venue pair or dates.",
+    "initial_seed": "The described example supplies quote cash to one exchange and BTC to the other. The replay assigns 3,000 USDT to Binance and 0.45 BTC to Huobi, with neither venue receiving the other asset.",
+    "parameters": "All numeric and typed parameters match the author's HTML. The quoted-dollar illustration uses native USDT, so both legs use the same currency. The source has no exchange-rate API call.",
+    "modeled_exchange_inputs": "Fee 0.10% Binance and 0.20% Huobi each side, buys charged in BTC and sells in USDT. Both venue minimums are modeled as 0.001 BTC and 10 USDT, with six order-amount decimals. Native price truncation follows the recorded cent grids. Historical private account fee tier and min-order payload were unavailable.",
+    "execution": "Each exact limit order is submitted in source order at a 300ms recorded capture cutoff with no added transport delay. Available depth is filled only inside submitted limits and at recorded prices, and each consumed capacity is used once. Buy funds are reserved at the submitted limit. The original balance check runs on the next 300ms tick. The authored SMS setting is disabled and its callback is never exercised.",
+    "pnl": "Pair gross P&L comprises USDT cash delta plus the gross BTC difference at the author's contemporaneous two-venue bid average. Buy fee inventory is valued using the same mark and quote fees are subtracted directly. Drawdown is over completed pairs. The rejected standalone attempt contributes zero and is preserved in the audit. These results describe a single small historical execution model.",
+    "source_profit_issue": "After first pair the true total is 0.4499998 BTC. The strategy rounds down to 0.449 BTC before calculating its Profit display, making the first log negative and introducing roughly a 0.001 BTC valuation error. Exact balances provide economic scoring.",
+    "rejected_attempt": "On the second opportunity the order required 1238.69766042 USDT at the submitted price. Huobi had 1237.95912 USDT. The source's cash sizing does not reserve the full proposed price after adding its hedge offset. Failed buy acknowledgement prevents the sell leg."
+  },
+  "rejected_event_utc": "2020-04-01T23:31:27.900000+00:00",
+  "raw_quote_sources": {
+    "Binance": {
+      "filename": "2020-04-01-binance-BTCUSDT-quotes.csv.gz",
+      "sha256": "eca35343b6d505dd5ea5755440b08c2eedcfe6748703e93d31a641455a7810bd"
+    },
+    "Huobi": {
+      "filename": "2020-04-01-huobi-BTCUSDT-quotes.csv.gz",
+      "sha256": "e0ae1d7de693992f0f39bba6e59fcba6219a0e381c02e9a18366691490e80c69"
+    }
+  },
+  "depth_and_trades": {
+    "binance/book_snapshot_5": {
+      "filename": "2020-04-01-binance-BTCUSDT-book_snapshot_5.csv.gz",
+      "bytes": 25928536,
+      "sha256": "e3f42f7feefd57bf2ef86a7f0032894f0bb0e654fc0dd59f1fcb03f3fce3fac2",
+      "url": "https://datasets.tardis.dev/v1/binance/book_snapshot_5/2020/04/01/BTCUSDT.csv.gz"
+    },
+    "binance/trades": {
+      "filename": "2020-04-01-binance-BTCUSDT-trades.csv.gz",
+      "bytes": 11503498,
+      "sha256": "414276f573a7853261bcc7ca517b93d9f6bdba500be930064c3b6be1abee9e78",
+      "url": "https://datasets.tardis.dev/v1/binance/trades/2020/04/01/BTCUSDT.csv.gz"
+    },
+    "huobi/book_snapshot_5": {
+      "filename": "2020-04-01-huobi-BTCUSDT-book_snapshot_5.csv.gz",
+      "bytes": 4388022,
+      "sha256": "5534bb91b1ce38a90c88c3ed38a8ae68f3f5265301e009ffaf889cd021da90aa",
+      "url": "https://datasets.tardis.dev/v1/huobi/book_snapshot_5/2020/04/01/BTCUSDT.csv.gz"
+    },
+    "huobi/trades": {
+      "filename": "2020-04-01-huobi-BTCUSDT-trades.csv.gz",
+      "bytes": 6395635,
+      "sha256": "0320b8f7543878a018352b20b46d7433e4fa3877835cf84669e8a5e358e63167",
+      "url": "https://datasets.tardis.dev/v1/huobi/trades/2020/04/01/BTCUSDT.csv.gz"
+    }
+  },
+  "staged_capture_manifest": [
+    {
+      "venue": "binance",
+      "depth": false,
+      "name": "prepared-binance-quote3886.json.gz",
+      "sha256": "b1a212629e4a8c2e1c17cd889ef8b084798265ffbaa9b075a757582d3b6c7657",
+      "raw_sha256": "eca35343b6d505dd5ea5755440b08c2eedcfe6748703e93d31a641455a7810bd",
+      "raw_rows": 611256,
+      "observed_native_price_grid_atoms": 0
+    },
+    {
+      "venue": "binance",
+      "depth": true,
+      "name": "prepared-binance-book3886.json.gz",
+      "sha256": "267cb3fb98cdfdd6c7c9267a7aab0720ed26780e972d987964affd9f4162d807",
+      "raw_sha256": "e3f42f7feefd57bf2ef86a7f0032894f0bb0e654fc0dd59f1fcb03f3fce3fac2",
+      "raw_rows": 755241,
+      "observed_native_price_grid_atoms": 1000000
+    },
+    {
+      "venue": "huobi",
+      "depth": false,
+      "name": "prepared-huobi-quote3886.json.gz",
+      "sha256": "6271315ccd3a13152937c84bbe5b6c6cf8d15ad73dc3f66fc8ca5210c1f5b1cd",
+      "raw_sha256": "e0ae1d7de693992f0f39bba6e59fcba6219a0e381c02e9a18366691490e80c69",
+      "raw_rows": 87409,
+      "observed_native_price_grid_atoms": 0
+    },
+    {
+      "venue": "huobi",
+      "depth": true,
+      "name": "prepared-huobi-book3886.json.gz",
+      "sha256": "6193cba4818ebecf4f618b69fa66826ff731422b00134f735fa55d8952e430ac",
+      "raw_sha256": "5534bb91b1ce38a90c88c3ed38a8ae68f3f5265301e009ffaf889cd021da90aa",
+      "raw_rows": 94464,
+      "observed_native_price_grid_atoms": 1000000
+    }
+  ],
+  "independent_ledger": {
+    "proof_sha": "ff5cf36c800cd5ad11f18dcc1301ccb5bdbe267951935682f216efd823cc024a",
+    "exact_valid_both_leg_cycles": 2,
+    "rejections": [
+      {
+        "tick": 282293,
+        "time": 1585783887900000,
+        "required_USDT": "1238.69766042",
+        "available_USDT": "1237.95912"
+      }
+    ],
+    "events": {
+      "163113": {
+        "time_utc": "2020-04-01T13:35:33.900000+00:00",
+        "gross": "5.342648",
+        "fees": "3.719865748",
+        "net": "1.622782252",
+        "mid_for_base_fee": 6188.74,
+        "orders": [
+          {
+            "id": 1,
+            "venue": 0,
+            "side": 1,
+            "clock": 1585748133900000,
+            "tick": 163113,
+            "authored_price": 6188.849,
+            "authored_qty": 0.2002,
+            "limit": 618884000000,
+            "qty": 20020000,
+            "book": 1585748133873229,
+            "executions": [
+              {
+                "price": 617550000000,
+                "qty": 20020000,
+                "capacity": 225002300,
+                "value": "12363351000000000000",
+                "feeBTCAtoms": 20020,
+                "feeQuoteAtoms": "0"
+              }
+            ],
+            "rejection": null
+          },
+          {
+            "id": 2,
+            "venue": 1,
+            "side": -1,
+            "clock": 1585748133900000,
+            "tick": 163113,
+            "authored_price": 6188.851,
+            "authored_qty": 0.2,
+            "limit": 618885000000,
+            "qty": 20000000,
+            "book": 1585748133380599,
+            "executions": [
+              {
+                "price": 620220000000,
+                "qty": 20000000,
+                "capacity": 29034000,
+                "value": "12404400000000000000",
+                "feeBTCAtoms": 0,
+                "feeQuoteAtoms": "24808800000000000"
+              }
+            ],
+            "rejection": null
+          }
+        ]
+      },
+      "284081": {
+        "time_utc": "2020-04-01T23:40:24.300000+00:00",
+        "gross": "11.115563250",
+        "fees": "3.9823944515",
+        "net": "7.1331687985",
+        "mid_for_base_fee": 6616.315,
+        "orders": [
+          {
+            "id": 4,
+            "venue": 0,
+            "side": 1,
+            "clock": 1585784424300000,
+            "tick": 284081,
+            "authored_price": 6616.8640000000005,
+            "authored_qty": 0.2002,
+            "limit": 661686000000,
+            "qty": 20020000,
+            "book": 1585784424080958,
+            "executions": [
+              {
+                "price": 658897000000,
+                "qty": 20020000,
+                "capacity": 9377024200,
+                "value": "13191117940000000000",
+                "feeBTCAtoms": 20020,
+                "feeQuoteAtoms": "0"
+              }
+            ],
+            "rejection": null
+          },
+          {
+            "id": 5,
+            "venue": 1,
+            "side": -1,
+            "clock": 1585784424300000,
+            "tick": 284081,
+            "authored_price": 6616.866,
+            "authored_qty": 0.2,
+            "limit": 661686000000,
+            "qty": 20000000,
+            "book": 1585784423365810,
+            "executions": [
+              {
+                "price": 664476000000,
+                "qty": 386500,
+                "capacity": 386500,
+                "value": "256819974000000000",
+                "feeBTCAtoms": 0,
+                "feeQuoteAtoms": "513639948000000"
+              },
+              {
+                "price": 664473000000,
+                "qty": 606000,
+                "capacity": 606000,
+                "value": "402670638000000000",
+                "feeBTCAtoms": 0,
+                "feeQuoteAtoms": "805341276000000"
+              },
+              {
+                "price": 664461000000,
+                "qty": 1500000,
+                "capacity": 1500000,
+                "value": "996691500000000000",
+                "feeBTCAtoms": 0,
+                "feeQuoteAtoms": "1993383000000000"
+              },
+              {
+                "price": 664451000000,
+                "qty": 455500,
+                "capacity": 455500,
+                "value": "302657430500000000",
+                "feeBTCAtoms": 0,
+                "feeQuoteAtoms": "605314861000000"
+              },
+              {
+                "price": 664450000000,
+                "qty": 17052000,
+                "capacity": 85065400,
+                "value": "11330201400000000000",
+                "feeBTCAtoms": 0,
+                "feeQuoteAtoms": "22660402800000000"
+              }
+            ],
+            "rejection": null
+          }
+        ]
+      }
+    },
+    "pnl_USDT": {
+      "gross": "16.458211250",
+      "fees": "7.7022601995",
+      "net": "8.7559510505",
+      "gross_wins": 2,
+      "net_wins": 2,
+      "gross_dd": "0",
+      "net_dd": "0",
+      "initial_equity": "5885.58675"
+    },
+    "source_profit_lines": [
+      {
+        "time": 1585748134200000,
+        "tick": 163114,
+        "source_args": [
+          -4.565,
+          "Spread: ",
+          -22.825,
+          "Balance: ",
+          3001.624,
+          "Stocks: ",
+          0.449
+        ],
+        "orders_seen": 2,
+        "wallet_state": [
+          {
+            "base": 19999980,
+            "cash": "17636649000000000000"
+          },
+          {
+            "base": 25000000,
+            "cash": "12379591200000000000"
+          }
+        ]
+      },
+      {
+        "time": 1585783888200000,
+        "tick": 282294,
+        "source_args": [
+          -4.987,
+          "Spread: ",
+          -2.257,
+          "Balance: ",
+          3001.624,
+          "Stocks: ",
+          0.449
+        ],
+        "orders_seen": 3,
+        "wallet_state": [
+          {
+            "base": 19999980,
+            "cash": "17636649000000000000"
+          },
+          {
+            "base": 25000000,
+            "cash": "12379591200000000000"
+          }
+        ]
+      },
+      {
+        "time": 1585784424600000,
+        "tick": 284082,
+        "source_args": [
+          2.141,
+          "Spread: ",
+          35.64,
+          "Balance: ",
+          3008.758,
+          "Stocks: ",
+          0.449
+        ],
+        "orders_seen": 5,
+        "wallet_state": [
+          {
+            "base": 39999960,
+            "cash": "4445531060000000000"
+          },
+          {
+            "base": 5000000,
+            "cash": "25642054060615000000"
+          }
+        ]
+      }
+    ],
+    "seed": [
+      {
+        "base": 0,
+        "cash": "30000000000000000000"
+      },
+      {
+        "base": 45000000,
+        "cash": "0"
+      }
+    ],
+    "ending": [
+      {
+        "base": 39999960,
+        "cash": "4445531060000000000"
+      },
+      {
+        "base": 5000000,
+        "cash": "25642054060615000000"
+      }
+    ],
+    "matching_staged_book_and_quote_witnesses_per_kind": 3,
+    "source_polls": 287975,
+    "verifier_sha": "32d89d464ddf55d3a7ded7d0279cc243ac470ea154baa4c83be718f8a216d6f4"
+  },
+  "references": [
+    "https://www.fmz.com/strategy/194150",
+    "https://docs.tardis.dev/historical-data-details/binance",
+    "https://docs.tardis.dev/historical-data-details/huobi.md",
+    "https://docs.tardis.dev/downloadable-csv-files/data-types#book_snapshot_5",
+    "https://www.binance.com/en/support/announcement/detail/75e7ec0fd096403f9733e0e2688feb8b",
+    "https://square.htx.com/huobi-global-lowers-fees-for-institutional-high-volume-traders/"
+  ],
+  "reproduction_sha256": {
+    "download3886.py": "df851739626ee26cd65e28d4682c4337cfd624cfd449bfd25ec49d2153845c2c",
+    "prepare4352.py": "28f91dfdc4cc7cce81c957a7a330b1befc02ab002c292a645d332994c1412710",
+    "screen3886.py": "18929a8a02a0ad47afcdadd23a271a5664b66b44da0c8862209319da15e7715b",
+    "prepare3886.py": "aaaa4092520badb8072f21a20dc0b524834c6ea2adfd682ebe0717d1869c4151",
+    "run3886.cjs": "ad547a4b9ff323e8821505feec53cd1d5a042d43153c5727e9503c61d1c51560",
+    "verify3886.py": "32d89d464ddf55d3a7ded7d0279cc243ac470ea154baa4c83be718f8a216d6f4",
+    "report3886.py": "1da17a26dd0829108c680130fb63906ca06e7fbae235de10a482b82f072a2659",
+    "verified3886.json": "d9797e2a100bbe6ef88f2fcdc2705a68fe6ce716db0fa2c898906dc2e52dbb63",
+    "job3886.json": "8b43cc45e87d96c25584e65ace46390690402077f69e0fc3785879ff7c79621b",
+    "native3886-first.json": "ff5cf36c800cd5ad11f18dcc1301ccb5bdbe267951935682f216efd823cc024a",
+    "native3886-repeat.json": "ff5cf36c800cd5ad11f18dcc1301ccb5bdbe267951935682f216efd823cc024a"
+  }
+}

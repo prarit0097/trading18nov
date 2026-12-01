@@ -1,0 +1,88 @@
+{
+  "coverage": [
+    [
+      6175,
+      "Protocol history and rules needed",
+      "Luxor reports actual January USD NDF execution cohorts at $62 and $63 with its $70.69 final fixing and expiration cash settlement. The $63 cohort returned +$7.69 gross per PH/s-day to a buyer or -$7.69 to a seller. Trade-specific size, fee, collateral and credited final cashflows remain unverified. May $78 execution and $82.23 calendar index average remain a benchmark comparison."
+    ]
+  ],
+  "results": [],
+  "market": "Luxor OTC USD-denominated monthly Bitcoin hashprice NDF",
+  "january_2023": {
+    "term_date_start_inclusive": "2023-01-01",
+    "term_date_end_exclusive": "2023-02-01",
+    "calendar_days": 31,
+    "source_reported_final_fixing": "70.69",
+    "rate_units": "USD per PH/s per day",
+    "rate_at_display_precision": true,
+    "normalization_ph_s": 1,
+    "trades": [
+      {
+        "trade_date": "2022-12-27",
+        "execution_time": null,
+        "quoted_execution_rate": "62.00",
+        "buyer_gross_per_ph_s_day": "8.69",
+        "seller_gross_per_ph_s_day": "-8.69",
+        "normalized_buyer_gross_usd": "269.39",
+        "normalized_seller_gross_usd": "-269.39",
+        "participant_daily_hashrate_ph_s": null,
+        "participant_fee_usd": null,
+        "participant_collateral": null,
+        "participant_final_cashflow": null
+      },
+      {
+        "trade_date": "2022-12-30",
+        "execution_time": null,
+        "quoted_execution_rate": "63.00",
+        "buyer_gross_per_ph_s_day": "7.69",
+        "seller_gross_per_ph_s_day": "-7.69",
+        "normalized_buyer_gross_usd": "238.39",
+        "normalized_seller_gross_usd": "-238.39",
+        "participant_daily_hashrate_ph_s": null,
+        "participant_fee_usd": null,
+        "participant_collateral": null,
+        "participant_final_cashflow": null
+      }
+    ],
+    "scope": "Venue-reported execution cohorts and common January fixing. $7.69 gross buyer unit difference for the $63 cohort is printed by the venue. Cash amounts for hypothetical flat 1 PH/s scale the monthly rate difference across 31 days. No account-level cash was inferred."
+  },
+  "may_2023": {
+    "reported_last_trade_rate": "78.00",
+    "trade_report_cutoff_utc": "2023-05-01T00:00:00Z",
+    "trade_date": null,
+    "published_may_calendar_index_mean": "82.23",
+    "direct_named_contract_fixing": null,
+    "normalized_buyer_gross_benchmark_difference_usd": "131.13",
+    "normalized_seller_gross_benchmark_difference_usd": "-131.13",
+    "prior_april_venue_reported_fixing": "77.87",
+    "prior_april_calendar_index_mean": "77.87",
+    "scope": "May executed price and rounded month benchmark differ by $4.23 per PH/s-day. April agreement is a corroboration of the benchmark, with no direct named May fixing or participant payment in those two May sources."
+  },
+  "dated_settlement": {
+    "original_model": "Initial margin at trade. Final P&L in cash or stablecoin and remaining initial margin returned at expiry. A daily average and daily mark data do not establish an interim cash disbursement.",
+    "fixing_basis": "The contemporaneous Position Manager averages daily Hashprice Index references across the contract. Month length uses the published January standardized term. An exact buyer or seller agreement and any rounding or collateral-specific clauses remain unavailable.",
+    "daily_model_change_announcement": "2023-07-10",
+    "later_model": "Luxor announced daily 15-second observation averaging for settlements, dynamic daily margin release and a bullet-monthly change. Current advertised margin or cashflow assumptions were not applied to early 2023."
+  },
+  "sources": {
+    "jan": "https://hashrateindex.com/blog/january-luxor-hashrate-derivatives-recap/",
+    "manager": "https://hashrateindex.com/blog/luxors-position-manager/",
+    "upgrade": "https://hashrateindex.com/blog/luxor-now-offers-6-month-forward-contracts-bullet-monthlies-daily-settlement-and-dynamic-margin/",
+    "standard": "https://hashrateindex.com/blog/luxor-launches-standardized-monthly-btc-denominated-hashprice-forwards/",
+    "may_weekly": "https://blog.derivatives.luxor.tech/content/files/2023/05/Weekly-Hashrate-Market-Update--01-May-23-.pdf#page=1",
+    "may_roundup": "https://hashrateindex.com/blog/hashrate-index-roundup-june-4-2023/",
+    "dpo": "https://luxor.tech/news/corporate-news/article/luxor-and-digital-power-optimization-execute-first-btc-denominated-hashprice-ndf",
+    "contract_api": "https://docs.luxor.tech/platform/api/derivatives/get-contract-details",
+    "legal_disclosure": "https://luxor.tech/mining/derivatives/disclosure",
+    "bitmine": "https://www.sec.gov/Archives/edgar/data/1829311/000168316825004278/bitmine_424b4.htm",
+    "terms_2026": "https://luxor.tech/mining/mining-pool/tos",
+    "current_terms": "https://docs.luxor.tech/platform/derivatives/luxor-contract-and-market-details/luxors-nondeliverable-bitcoin-hashrate-forward"
+  },
+  "evidence_file": "luxor-hashprice-6175-evidence.json",
+  "evidence_sha256": "e6163dc66d141331f530a17027c75323d2ee29e46dcb09a469bd59b26f129e70",
+  "remaining": [
+    "Dated participant or anonymized execution confirmation linking actual side and daily size to one of the matched fills.",
+    "Same contract final ledger or an attributable cleared cashflow, exact costs and collateral terms. Monthly day count and realized gross unit difference are already established for January.",
+    "Verified trade-level portfolio series and sufficient dated marks to measure after-cost win rate and drawdown."
+  ]
+}

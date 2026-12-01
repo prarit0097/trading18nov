@@ -1,0 +1,173 @@
+{
+  "schema": "fmz_manual_command_plugin_scope_diagnostic_v1",
+  "coverage": [
+    [
+      4352,
+      "Excluded candidate - one-shot TON/DOT order plugin",
+      "Exact publisher defaults are TON and DOT. A single externally supplied command opens, closes or reverses two positions. The source contains no autonomous timed entry/exit lifecycle. The dated order witness assesses commands and book capacity. Performance remains unmeasured."
+    ]
+  ],
+  "results": [],
+  "exclusion_candidate": {
+    "id": 4352,
+    "publisher_page": "https://www.fmz.com/strategy/455638",
+    "classification": "FMZ Plugin",
+    "default_markets": [
+      "TON_USDT.swap",
+      "DOT_USDT.swap"
+    ],
+    "allow_caller_supplied_symbols": true,
+    "author_strategy_lifecycle": "One invocation takes caller direction and returns after market order submission. It has no market-scanning loop, entry clock, scheduled hold, autonomous close, fill polling or execution confirmation.",
+    "separate_chart": "The related author's chart shows BTC_USDT.swap as a display benchmark. This plugin places orders only on its two caller-selected symbols. A related chart or autonomous pair strategy is a separate source.",
+    "win_rate": null,
+    "gross_PnL": null,
+    "net_PnL": null,
+    "drawdown": null,
+    "metric_status": "Unmeasured (original external invocation/settlement path absent)."
+  },
+  "publisher": {
+    "exact_defaults": {
+      "SYMBOL1": "TON_USDT.swap",
+      "SYMBOL2": "DOT_USDT.swap",
+      "VALUE": 20,
+      "DIRECTION": 0
+    },
+    "exact_source": {
+      "document_sha256": "51418c11c86b43b6f8832a6b47e06637a0dca9c76a408630589318bf0bc0eacc",
+      "source_sha256": "c3008bf9bbb9f406cb058ae76361ac9a1d36342b567dc4039ea7875f85ea67d2",
+      "html_sha256": "b75d1f7a32b94d63f86283bcd7d4071e232a6355b6e3313355fcf720601efdc9"
+    },
+    "pinned_document": "https://github.com/fmzquant/strategies/blob/7853bb2bf262c4567ac238d3552d97f0e50cb801/%E5%A5%97%E5%88%A9%E4%B8%8B%E5%8D%95.md"
+  },
+  "historical_command_evidence": {
+    "day": "2024-08-01",
+    "cut_capture_utc": "2024-08-01T00:01:00+00:00",
+    "venue": "OKX linear TON-USDT and DOT-USDT perpetual in modeled live GetMarkets layout",
+    "origin": "Each ticker Last is the most recently received actual signed trade. Latest reconstructed depth and top-of-book receipts were independently re-read from the raw archives.",
+    "mark_to_market_or_settlement": "Unmeasured",
+    "default_order_capacity_witness": [
+      {
+        "symbol": "TON_USDT.swap",
+        "side": "buy",
+        "last_trade_price": "6.755",
+        "last_trade_id": "49285035",
+        "quantity_contracts": "2",
+        "quote_top_price": "6.755",
+        "visible_side_quantity_contracts": "1759",
+        "conditional_notional_USDT": "13.510"
+      },
+      {
+        "symbol": "DOT_USDT.swap",
+        "side": "sell",
+        "last_trade_price": "5.397",
+        "last_trade_id": "204714386",
+        "quantity_contracts": "3",
+        "quote_top_price": "5.396",
+        "visible_side_quantity_contracts": "999",
+        "conditional_notional_USDT": "16.188"
+      }
+    ],
+    "all_command_verbs": {
+      "publisher_default": [
+        "buy",
+        "sell"
+      ],
+      "alternate_direction": [
+        "sell",
+        "buy"
+      ],
+      "no_position_close_probe": [],
+      "conditional_close_from_seed": [
+        "closebuy",
+        "closesell"
+      ],
+      "conditional_reverse_from_seed": [
+        "closebuy",
+        "sell",
+        "closesell",
+        "buy"
+      ],
+      "cold_backtest_metadata_probe": []
+    },
+    "market_binding": {
+      "assumed_face_values": {
+        "TON-USDT-SWAP": 1,
+        "DOT-USDT-SWAP": 1
+      },
+      "size_grid": "Whole contract amount precision observed across the entire signed-print archive for both markets.",
+      "limitation": "The 1 TON and 1 DOT face values come from public contract references. The actual Aug 1 GetMarkets payload and account position mode were not recovered. Metadata API was HTTP 401. Example intent quantities are conditional on this identified face-value binding. Separate seeded close/reverse probes are behavior controls, with hypothetical positions.",
+      "cold_snapshot": "FMZ documents GetMarkets initially returns only a default market in backtests. The cold snapshot control submits zero orders and fails at AmountPrecision. The code caches this first map before GetTicker calls. Live catalog control supplies both markets."
+    },
+    "receipts_sha256": "911bf1ebb3cc417d7ab7790ef06cac961fb8b57c34f8997a0401aef244e94543"
+  },
+  "market_inputs": {
+    "TON-USDT-SWAP/meta": {
+      "url": "https://api.tardis.dev/v1/instruments/okex-swap/TON-USDT-SWAP",
+      "status": 401
+    },
+    "TON-USDT-SWAP/book_snapshot_5": {
+      "url": "https://datasets.tardis.dev/v1/okex-swap/book_snapshot_5/2024/08/01/TON-USDT-SWAP.csv.gz",
+      "status": 200,
+      "file": "2024-08-01-TON-USDT-SWAP-book_snapshot_5.csv.gz",
+      "bytes": 32531108,
+      "sha256": "89590f53fcef5197ae2243496a05a5d5b586b0e872fbfb84841618f3fd31bb12"
+    },
+    "TON-USDT-SWAP/trades": {
+      "url": "https://datasets.tardis.dev/v1/okex-swap/trades/2024/08/01/TON-USDT-SWAP.csv.gz",
+      "status": 200,
+      "file": "2024-08-01-TON-USDT-SWAP-trades.csv.gz",
+      "bytes": 1355697,
+      "sha256": "7c583c68fa641dbe8a49d8e58d0234ef2ebbafb8280944215442b763611d871f"
+    },
+    "TON-USDT-SWAP/quotes": {
+      "url": "https://datasets.tardis.dev/v1/okex-swap/quotes/2024/08/01/TON-USDT-SWAP.csv.gz",
+      "status": 200,
+      "file": "2024-08-01-TON-USDT-SWAP-quotes.csv.gz",
+      "bytes": 11835707,
+      "sha256": "5d502ac1d1684b4e66bac19bc10bed21ed427faa8d3b547d9bdf12935e0a2744"
+    },
+    "DOT-USDT-SWAP/meta": {
+      "url": "https://api.tardis.dev/v1/instruments/okex-swap/DOT-USDT-SWAP",
+      "status": 401
+    },
+    "DOT-USDT-SWAP/book_snapshot_5": {
+      "url": "https://datasets.tardis.dev/v1/okex-swap/book_snapshot_5/2024/08/01/DOT-USDT-SWAP.csv.gz",
+      "status": 200,
+      "file": "2024-08-01-DOT-USDT-SWAP-book_snapshot_5.csv.gz",
+      "bytes": 39679916,
+      "sha256": "19d0578a19a8bc396c3bd865197c05b48ca505be3ae55f481a93882ceb0a4180"
+    },
+    "DOT-USDT-SWAP/trades": {
+      "url": "https://datasets.tardis.dev/v1/okex-swap/trades/2024/08/01/DOT-USDT-SWAP.csv.gz",
+      "status": 200,
+      "file": "2024-08-01-DOT-USDT-SWAP-trades.csv.gz",
+      "bytes": 1290884,
+      "sha256": "88d02ca2234c327822e4dfd82eeca933b8b8dd7d18a280c4b0cf34bafd4d6ec8"
+    },
+    "DOT-USDT-SWAP/quotes": {
+      "url": "https://datasets.tardis.dev/v1/okex-swap/quotes/2024/08/01/DOT-USDT-SWAP.csv.gz",
+      "status": 200,
+      "file": "2024-08-01-DOT-USDT-SWAP-quotes.csv.gz",
+      "bytes": 13392372,
+      "sha256": "fa6caac4ca73ce0c1a3bb40383367da676c579018e4296ddea0e8311110761ef"
+    }
+  },
+  "reproduction_sha256": {
+    "download4352.py": "2b1a1df6dca9f8a740b1d4550e392951bb87231da100ffa53f8371f605bfe099",
+    "prepare4352.py": "28f91dfdc4cc7cce81c957a7a330b1befc02ab002c292a645d332994c1412710",
+    "probe4352.cjs": "337f42aa6b41a252f55cef1a5cfb48eb863bbeb9d9ca77ddc37153a3c8a4504b",
+    "verify4352.py": "2489f014e7488e7961dcd326d98c0827f1211ac172dfb729bb4b11785a25955a",
+    "job4352.json": "e0540b0155f22b5006dbef535c1c6e4e8b907ff63982602247aff8986107e62e",
+    "native4352-first.json": "911bf1ebb3cc417d7ab7790ef06cac961fb8b57c34f8997a0401aef244e94543",
+    "native4352-repeat.json": "911bf1ebb3cc417d7ab7790ef06cac961fb8b57c34f8997a0401aef244e94543"
+  },
+  "references": [
+    "https://www.fmz.com/strategy/455638",
+    "https://www.fmz.com/strategy/455637",
+    "https://www.fmz.com/syntax-guide/fun/market/exchange.getmarkets",
+    "https://www.fmz.com/syntax-guide/fun/trade/exchange.createorder",
+    "https://www.okx.com/id/help/okx-to-enable-margin-trading-savings-and-list-perpetual-for-ton",
+    "https://www.okx.com/pt-pt/help/margin-trading-and-savings-for-dot-and-dotusdt-perpetual-swap-now-available-again",
+    "https://docs.tardis.dev/historical-data-details/okex-swap"
+  ]
+}
