@@ -1,0 +1,77 @@
+{
+  "strategy_id": 4547,
+  "source_revision": "7853bb2bf262c4567ac238d3552d97f0e50cb801",
+  "as_of_utc": "2026-12-01T17:29:22.3267134Z",
+  "status": "Pending",
+  "source_evidence": [
+    {
+      "kind": "APEUSDT USD-M launch",
+      "url": "https://www.binance.com/lo-LA/support/announcement/detail/bb98f3f2625143fc9d5d98c3aae55b1a",
+      "effective_utc": "2022-03-17T15:00:00Z"
+    },
+    {
+      "kind": "SCUSDT USD-M automatic settlement and delisting",
+      "url": "https://www.binance.com/en/support/announcement/detail/6ce355dedc5d438abde7b5dc99b3a56d",
+      "settlement_utc": "2022-06-17T09:00:00Z"
+    },
+    {
+      "kind": "Binance public archive maintainer statement",
+      "url": "https://github.com/binance/binance-public-data/issues/371",
+      "published_date": "2026-10-06",
+      "summary": "Binance no longer provides historical L2 or its download script. The public archive does not cover order books before May 2023."
+    },
+    {
+      "kind": "Previously released original L2 readme",
+      "url": "https://github.com/binance/binance-public-data/diffs/0?commit=e8cdb38250d443e8b948f6cf7e37207614a7ad43&name=master&sha1=4d66fc593d6afa301c9266aed28598f8fc76d6a4&sha2=e8cdb38250d443e8b948f6cf7e37207614a7ad43&short_path=eefa7af&w=false",
+      "summary": "The historical program required a whitelisted API key. Its temporary 20-level snapshot series covered BTCUSDT only."
+    },
+    {
+      "kind": "L2WS own coverage and free tier",
+      "url": "https://data.l2ws.com/",
+      "summary": "USD-M futures capture began on 2026-08-21. Its free demo hour covers 2026-08-18 spot streams."
+    },
+    {
+      "kind": "Tardis anonymous sample rule",
+      "url": "https://docs.tardis.dev/api/http-api-reference",
+      "summary": "The earlier receipt verifies that anonymous historical API requests can access only the first day of a month and that the 2022-06-14 target returned 401."
+    }
+  ],
+  "earliest_bound": "2022-03-17T15:00:00Z before 168-bar warmup",
+  "latest_bound": "2022-06-17T09:00:00Z",
+  "eligible_first_days_in_original_2022_listing_interval": [
+    "2022-04-01",
+    "2022-05-01",
+    "2022-06-01"
+  ],
+  "prior_first_day_audits": "All three eligible first days were previously audited without BTC/ETH selection.",
+  "remaining_evidence": "June 14 time-aligned causal full asks and deployed legacy FMZ adapter depth semantics. No new replay and no fills.",
+  "previous_evidence": [
+    {
+      "file": "research/remaining-backtest-round104-coverage.json",
+      "sha256": "be9b08e5b79c757943075ee450722ed06e361237f9d57f8a5c5fff3e309e17eb"
+    },
+    {
+      "file": "research/round102-4547/april/april1-candidate-audit.json",
+      "sha256": "e128fa79ca350197c42a26a641dc93061ff30562c4f7834e6423efc9be4c6ee8"
+    },
+    {
+      "file": "research/round102-4547/may/may1-candidate-audit.json",
+      "sha256": "8a34d92d475821237683b37bfb27c2eff79f1924656e08599ffbb5297e71a451"
+    },
+    {
+      "file": "research/round102-4547/first-day-audit.json",
+      "sha256": "44dd82a39f1f6b8bf15b0929f22a8244c57acc8a4efcaa4009373dc4b5a237b6"
+    },
+    {
+      "file": "research/round101-4547/tardis-capture-gate.json",
+      "sha256": "02c8cbf9c5d633aa8b52bed82136df15b25ce75cb57d8a48937bee07b9bfc627"
+    }
+  ],
+  "quota": {
+    "weekly_window_minutes": 10080,
+    "weekly_used_percent": 85,
+    "weekly_remaining_percent": 15,
+    "five_hour_window": "Not reported"
+  },
+  "results": []
+}
