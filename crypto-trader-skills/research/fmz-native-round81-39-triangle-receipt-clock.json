@@ -1,0 +1,1437 @@
+{
+  "schema": "fmz_original_three_leg_archived_quote_depth_order_and_fee_boundary_v1",
+  "coverage": [
+    [
+      39,
+      "Pending - exact venue plus qualified and filled spot triangle",
+      "Four additional public days across 36 distinct-venue route-days produced no strict 0.0007 BTC/ETH entry, even across every BBO update. The closest raw gap is 0.0005747217 BTC/ETH and the exchange-native Coinbase book frame arrived about 4h27m after its event timestamp. Controlled source tests show failed third leg and shared wallet accounting paths. The A/B venue identity, applicable account fees and closed execution remain unverified."
+    ]
+  ],
+  "results": [],
+  "metrics": {
+    "scored_closed_hedges": null,
+    "win_rate": null,
+    "gross_pnl": null,
+    "net_pnl": null,
+    "maximum_drawdown": null
+  },
+  "source": {
+    "publisher": "https://www.fmz.com/strategy/144257",
+    "published": "2019-04-16",
+    "author": "FMZ 小小梦",
+    "document_sha256": "256e03f1cbd2f4338bda518c9ce5a1c43dab2a5f60d4852b5dca21261d277c3f",
+    "live_publisher_document_sha256": "d68690a087ed3f4ffdf366f799e29b30779761194967c02673b9dd4358b1b271",
+    "code_sha256_exact_publisher_match": "4c2936af9f24c6ab6402eefb7bc1bbf15707cbc1fb142fd460646c1e0c521da9",
+    "original_defaults": {
+      "A": "ETH_BTC on one venue",
+      "B": "ETH_USDT on a different venue",
+      "C": "BTC_USDT in B physical account",
+      "pre_funded_author_comment": "The publisher explains that all three assets are needed. Actual initial quantities, trading venues and accounts were never specified in this release. A commenter reported code 50011, compatible with OKX limits, without binding either authored venue.",
+      "q_eth": "0.1",
+      "strict_gap_btc_per_eth": "0.0007",
+      "market_order_slide_multiplier": 1,
+      "minimum_loop_tail_sleep_ms": 500
+    },
+    "source_poll": "Parallel request launch, then per-lane waits. The 500ms sleep happens after work. Neither prices nor account snapshots are atomically clocked. The historical scan considers one causal as-of cutoff across all lanes to avoid presenting mixed-clock observations as fills."
+  },
+  "historical_screen": {
+    "dates": [
+      "2019-05-01",
+      "2019-07-01",
+      "2019-08-01",
+      "2021-10-01"
+    ],
+    "counts": {
+      "route_days": 36,
+      "recorded_bbo_messages": 11102385,
+      "usable_500ms_polls": 6220562,
+      "usable_event_polls": 48177808,
+      "raw_500ms_threshold_polls": 0,
+      "raw_all_event_threshold_polls": 0,
+      "event_threshold_polls_causal_5s": 0
+    },
+    "usable_event_polls_within_5s_both_recorded_fields": 45049159,
+    "actual_quote_manifest": [
+      {
+        "day": "2019-05-01",
+        "venue": "binance",
+        "symbol": "ETHBTC",
+        "url": "https://datasets.tardis.dev/v1/binance/quotes/2019/05/01/ETHBTC.csv.gz",
+        "http": 200,
+        "file": "2019-05-01-binance-ETHBTC-quotes.csv.gz",
+        "bytes": 992531,
+        "sha256": "f4e0a9514386a4467fc40175ae54930cc01b16ecde35c4fb4f15e941edda46d2",
+        "has_quote_rows": true,
+        "message_count": 68527,
+        "exchange_ahead_of_receive_rows": 0
+      },
+      {
+        "day": "2019-05-01",
+        "venue": "binance",
+        "symbol": "ETHUSDT",
+        "url": "https://datasets.tardis.dev/v1/binance/quotes/2019/05/01/ETHUSDT.csv.gz",
+        "http": 200,
+        "file": "2019-05-01-binance-ETHUSDT-quotes.csv.gz",
+        "bytes": 1062161,
+        "sha256": "ed2badeba054d52c1ca891bf151fe790db5c4ad085b680b79a081e45164db849",
+        "has_quote_rows": true,
+        "message_count": 67766,
+        "exchange_ahead_of_receive_rows": 0
+      },
+      {
+        "day": "2019-05-01",
+        "venue": "binance",
+        "symbol": "BTCUSDT",
+        "url": "https://datasets.tardis.dev/v1/binance/quotes/2019/05/01/BTCUSDT.csv.gz",
+        "http": 200,
+        "file": "2019-05-01-binance-BTCUSDT-quotes.csv.gz",
+        "bytes": 1263495,
+        "sha256": "a2f925e689a003d2f194ed4807a3c2c1eaaa91b0c7c3c2faaf250a0764d4a55b",
+        "has_quote_rows": true,
+        "message_count": 75061,
+        "exchange_ahead_of_receive_rows": 0
+      },
+      {
+        "day": "2019-05-01",
+        "venue": "huobi",
+        "symbol": "ETHBTC",
+        "url": "https://datasets.tardis.dev/v1/huobi/quotes/2019/05/01/ETHBTC.csv.gz",
+        "http": 400
+      },
+      {
+        "day": "2019-05-01",
+        "venue": "huobi",
+        "symbol": "ETHUSDT",
+        "url": "https://datasets.tardis.dev/v1/huobi/quotes/2019/05/01/ETHUSDT.csv.gz",
+        "http": 400
+      },
+      {
+        "day": "2019-05-01",
+        "venue": "huobi",
+        "symbol": "BTCUSDT",
+        "url": "https://datasets.tardis.dev/v1/huobi/quotes/2019/05/01/BTCUSDT.csv.gz",
+        "http": 400
+      },
+      {
+        "day": "2019-05-01",
+        "venue": "okex",
+        "symbol": "ETH-BTC",
+        "url": "https://datasets.tardis.dev/v1/okex/quotes/2019/05/01/ETH-BTC.csv.gz",
+        "http": 200,
+        "file": "2019-05-01-okex-ETH-BTC-quotes.csv.gz",
+        "bytes": 1695445,
+        "sha256": "8f44f1b2fbdd5667d9a6e586adf4a4689cea45102057b4bd3f016d8436678b9a",
+        "has_quote_rows": true,
+        "message_count": 108480,
+        "exchange_ahead_of_receive_rows": 0
+      },
+      {
+        "day": "2019-05-01",
+        "venue": "okex",
+        "symbol": "ETH-USDT",
+        "url": "https://datasets.tardis.dev/v1/okex/quotes/2019/05/01/ETH-USDT.csv.gz",
+        "http": 200,
+        "file": "2019-05-01-okex-ETH-USDT-quotes.csv.gz",
+        "bytes": 2083085,
+        "sha256": "cbdadc736216a5192437190067157b1bb357361b08ac8ebcc2d7ec5d6ab54939",
+        "has_quote_rows": true,
+        "message_count": 120825,
+        "exchange_ahead_of_receive_rows": 0
+      },
+      {
+        "day": "2019-05-01",
+        "venue": "okex",
+        "symbol": "BTC-USDT",
+        "url": "https://datasets.tardis.dev/v1/okex/quotes/2019/05/01/BTC-USDT.csv.gz",
+        "http": 200,
+        "file": "2019-05-01-okex-BTC-USDT-quotes.csv.gz",
+        "bytes": 2120069,
+        "sha256": "3dc95c51d21dbc0e963e901fbd3853b1c288710d100770f5fc783b968575874d",
+        "has_quote_rows": true,
+        "message_count": 124128,
+        "exchange_ahead_of_receive_rows": 0
+      },
+      {
+        "day": "2019-05-01",
+        "venue": "coinbase",
+        "symbol": "ETH-BTC",
+        "url": "https://datasets.tardis.dev/v1/coinbase/quotes/2019/05/01/ETH-BTC.csv.gz",
+        "http": 200,
+        "file": "2019-05-01-coinbase-ETH-BTC-quotes.csv.gz",
+        "bytes": 2170695,
+        "sha256": "786955087e5b330a45d0a2fa48262485240733b32ec939d300b600d30e6db0e8",
+        "has_quote_rows": true,
+        "message_count": 192703,
+        "exchange_ahead_of_receive_rows": 0
+      },
+      {
+        "day": "2019-05-01",
+        "venue": "bitstamp",
+        "symbol": "ETHBTC",
+        "url": "https://datasets.tardis.dev/v1/bitstamp/quotes/2019/05/01/ETHBTC.csv.gz",
+        "http": 200,
+        "file": "2019-05-01-bitstamp-ETHBTC-quotes.csv.gz",
+        "bytes": 964226,
+        "sha256": "e6ae6ea6d18684cd1afc8009a742edc24dad6d09f2d4f29c35824e222a076e1d",
+        "has_quote_rows": true,
+        "message_count": 59440,
+        "exchange_ahead_of_receive_rows": 0
+      },
+      {
+        "day": "2019-05-01",
+        "venue": "gemini",
+        "symbol": "ETHBTC",
+        "url": "https://datasets.tardis.dev/v1/gemini/quotes/2019/05/01/ETHBTC.csv.gz",
+        "http": 400
+      },
+      {
+        "day": "2019-05-01",
+        "venue": "poloniex",
+        "symbol": "BTC_ETH",
+        "url": "https://datasets.tardis.dev/v1/poloniex/quotes/2019/05/01/BTC_ETH.csv.gz",
+        "http": 400
+      },
+      {
+        "day": "2019-07-01",
+        "venue": "binance",
+        "symbol": "ETHBTC",
+        "url": "https://datasets.tardis.dev/v1/binance/quotes/2019/07/01/ETHBTC.csv.gz",
+        "http": 200,
+        "file": "2019-07-01-binance-ETHBTC-quotes.csv.gz",
+        "bytes": 1302732,
+        "sha256": "2eaa60796dc798949f93052724dbd009d847ac96255c4bf52c1d72ae145ca462",
+        "has_quote_rows": true,
+        "message_count": 80953,
+        "exchange_ahead_of_receive_rows": 0
+      },
+      {
+        "day": "2019-07-01",
+        "venue": "binance",
+        "symbol": "ETHUSDT",
+        "url": "https://datasets.tardis.dev/v1/binance/quotes/2019/07/01/ETHUSDT.csv.gz",
+        "http": 200,
+        "file": "2019-07-01-binance-ETHUSDT-quotes.csv.gz",
+        "bytes": 1488043,
+        "sha256": "1a494406cbbe1f7fc5703872f2cc1aacd2b27963b86640147fdfc1557b18e4cb",
+        "has_quote_rows": true,
+        "message_count": 82886,
+        "exchange_ahead_of_receive_rows": 0
+      },
+      {
+        "day": "2019-07-01",
+        "venue": "binance",
+        "symbol": "BTCUSDT",
+        "url": "https://datasets.tardis.dev/v1/binance/quotes/2019/07/01/BTCUSDT.csv.gz",
+        "http": 200,
+        "file": "2019-07-01-binance-BTCUSDT-quotes.csv.gz",
+        "bytes": 1787788,
+        "sha256": "89303209acbd20be9a46728c53b4565d97361c5e931978c39b25ce4a8f34cbee",
+        "has_quote_rows": true,
+        "message_count": 85930,
+        "exchange_ahead_of_receive_rows": 0
+      },
+      {
+        "day": "2019-07-01",
+        "venue": "huobi",
+        "symbol": "ETHBTC",
+        "url": "https://datasets.tardis.dev/v1/huobi/quotes/2019/07/01/ETHBTC.csv.gz",
+        "http": 400
+      },
+      {
+        "day": "2019-07-01",
+        "venue": "huobi",
+        "symbol": "ETHUSDT",
+        "url": "https://datasets.tardis.dev/v1/huobi/quotes/2019/07/01/ETHUSDT.csv.gz",
+        "http": 400
+      },
+      {
+        "day": "2019-07-01",
+        "venue": "huobi",
+        "symbol": "BTCUSDT",
+        "url": "https://datasets.tardis.dev/v1/huobi/quotes/2019/07/01/BTCUSDT.csv.gz",
+        "http": 400
+      },
+      {
+        "day": "2019-07-01",
+        "venue": "okex",
+        "symbol": "ETH-BTC",
+        "url": "https://datasets.tardis.dev/v1/okex/quotes/2019/07/01/ETH-BTC.csv.gz",
+        "http": 200,
+        "file": "2019-07-01-okex-ETH-BTC-quotes.csv.gz",
+        "bytes": 2266024,
+        "sha256": "72a0f9b2461a3803c25fc9af17bf25840a4085725e5c4a08d1bf734558e9e0d7",
+        "has_quote_rows": true,
+        "message_count": 130154,
+        "exchange_ahead_of_receive_rows": 0
+      },
+      {
+        "day": "2019-07-01",
+        "venue": "okex",
+        "symbol": "ETH-USDT",
+        "url": "https://datasets.tardis.dev/v1/okex/quotes/2019/07/01/ETH-USDT.csv.gz",
+        "http": 200,
+        "file": "2019-07-01-okex-ETH-USDT-quotes.csv.gz",
+        "bytes": 2635077,
+        "sha256": "b844404f3340834c5d6a31658fb8e5b15658db9c8ded71ef195ca0979529b0b6",
+        "has_quote_rows": true,
+        "message_count": 140234,
+        "exchange_ahead_of_receive_rows": 0
+      },
+      {
+        "day": "2019-07-01",
+        "venue": "okex",
+        "symbol": "BTC-USDT",
+        "url": "https://datasets.tardis.dev/v1/okex/quotes/2019/07/01/BTC-USDT.csv.gz",
+        "http": 200,
+        "file": "2019-07-01-okex-BTC-USDT-quotes.csv.gz",
+        "bytes": 2962375,
+        "sha256": "5f8f7c17e8b884191e8124f9bec1505f3e97764eb9d2421e79edacb4e0d83474",
+        "has_quote_rows": true,
+        "message_count": 150955,
+        "exchange_ahead_of_receive_rows": 0
+      },
+      {
+        "day": "2019-07-01",
+        "venue": "coinbase",
+        "symbol": "ETH-BTC",
+        "url": "https://datasets.tardis.dev/v1/coinbase/quotes/2019/07/01/ETH-BTC.csv.gz",
+        "http": 200,
+        "file": "2019-07-01-coinbase-ETH-BTC-quotes.csv.gz",
+        "bytes": 2470108,
+        "sha256": "4ccf2f1dc06c4131da97c1b657d5d243ba8df8676d3ed4c81ac2a95bf8fdd081",
+        "has_quote_rows": true,
+        "message_count": 195197,
+        "exchange_ahead_of_receive_rows": 0
+      },
+      {
+        "day": "2019-07-01",
+        "venue": "bitstamp",
+        "symbol": "ETHBTC",
+        "url": "https://datasets.tardis.dev/v1/bitstamp/quotes/2019/07/01/ETHBTC.csv.gz",
+        "http": 200,
+        "file": "2019-07-01-bitstamp-ETHBTC-quotes.csv.gz",
+        "bytes": 1414584,
+        "sha256": "d49f1ddfceacbab8514c89eeb235407ae7fc4ee1f95b7fb801f5eef2fac7ce17",
+        "has_quote_rows": true,
+        "message_count": 83749,
+        "exchange_ahead_of_receive_rows": 0
+      },
+      {
+        "day": "2019-07-01",
+        "venue": "gemini",
+        "symbol": "ETHBTC",
+        "url": "https://datasets.tardis.dev/v1/gemini/quotes/2019/07/01/ETHBTC.csv.gz",
+        "http": 400
+      },
+      {
+        "day": "2019-07-01",
+        "venue": "poloniex",
+        "symbol": "BTC_ETH",
+        "url": "https://datasets.tardis.dev/v1/poloniex/quotes/2019/07/01/BTC_ETH.csv.gz",
+        "http": 400
+      },
+      {
+        "day": "2019-08-01",
+        "venue": "binance",
+        "symbol": "ETHBTC",
+        "url": "https://datasets.tardis.dev/v1/binance/quotes/2019/08/01/ETHBTC.csv.gz",
+        "http": 200,
+        "file": "2019-08-01-binance-ETHBTC-quotes.csv.gz",
+        "bytes": 961162,
+        "sha256": "c8f60c18fd41a9b868cd605b603e9daf2d8186c874de1b168df63814e308e6b7",
+        "has_quote_rows": true,
+        "message_count": 66624,
+        "exchange_ahead_of_receive_rows": 0
+      },
+      {
+        "day": "2019-08-01",
+        "venue": "binance",
+        "symbol": "ETHUSDT",
+        "url": "https://datasets.tardis.dev/v1/binance/quotes/2019/08/01/ETHUSDT.csv.gz",
+        "http": 200,
+        "file": "2019-08-01-binance-ETHUSDT-quotes.csv.gz",
+        "bytes": 1030909,
+        "sha256": "040f40d4e17c8347685f48da211f93e0bd7f45c6ab1825cb50434c4d7ad1e157",
+        "has_quote_rows": true,
+        "message_count": 63232,
+        "exchange_ahead_of_receive_rows": 0
+      },
+      {
+        "day": "2019-08-01",
+        "venue": "binance",
+        "symbol": "BTCUSDT",
+        "url": "https://datasets.tardis.dev/v1/binance/quotes/2019/08/01/BTCUSDT.csv.gz",
+        "http": 200,
+        "file": "2019-08-01-binance-BTCUSDT-quotes.csv.gz",
+        "bytes": 1529395,
+        "sha256": "d8312ca497fdbeeee0f1a746acbebfcbf14427006c8edd5238e22c0d2f3d9f23",
+        "has_quote_rows": true,
+        "message_count": 80815,
+        "exchange_ahead_of_receive_rows": 0
+      },
+      {
+        "day": "2019-08-01",
+        "venue": "huobi",
+        "symbol": "ETHBTC",
+        "url": "https://datasets.tardis.dev/v1/huobi/quotes/2019/08/01/ETHBTC.csv.gz",
+        "http": 400
+      },
+      {
+        "day": "2019-08-01",
+        "venue": "huobi",
+        "symbol": "ETHUSDT",
+        "url": "https://datasets.tardis.dev/v1/huobi/quotes/2019/08/01/ETHUSDT.csv.gz",
+        "http": 400
+      },
+      {
+        "day": "2019-08-01",
+        "venue": "huobi",
+        "symbol": "BTCUSDT",
+        "url": "https://datasets.tardis.dev/v1/huobi/quotes/2019/08/01/BTCUSDT.csv.gz",
+        "http": 400
+      },
+      {
+        "day": "2019-08-01",
+        "venue": "okex",
+        "symbol": "ETH-BTC",
+        "url": "https://datasets.tardis.dev/v1/okex/quotes/2019/08/01/ETH-BTC.csv.gz",
+        "http": 200,
+        "file": "2019-08-01-okex-ETH-BTC-quotes.csv.gz",
+        "bytes": 2654203,
+        "sha256": "2372e02836a586a332ee9d2d4738c6ae34e9e198bddb1b50e88c585d9d0b74eb",
+        "has_quote_rows": true,
+        "message_count": 184568,
+        "exchange_ahead_of_receive_rows": 0
+      },
+      {
+        "day": "2019-08-01",
+        "venue": "okex",
+        "symbol": "ETH-USDT",
+        "url": "https://datasets.tardis.dev/v1/okex/quotes/2019/08/01/ETH-USDT.csv.gz",
+        "http": 200,
+        "file": "2019-08-01-okex-ETH-USDT-quotes.csv.gz",
+        "bytes": 3833141,
+        "sha256": "77c3ef62a44b70f06826835bd5f654d0a97635801f3ae346c2e7f0fff54966a2",
+        "has_quote_rows": true,
+        "message_count": 257434,
+        "exchange_ahead_of_receive_rows": 0
+      },
+      {
+        "day": "2019-08-01",
+        "venue": "okex",
+        "symbol": "BTC-USDT",
+        "url": "https://datasets.tardis.dev/v1/okex/quotes/2019/08/01/BTC-USDT.csv.gz",
+        "http": 200,
+        "file": "2019-08-01-okex-BTC-USDT-quotes.csv.gz",
+        "bytes": 5193400,
+        "sha256": "f7d36242cdfcef6eb65e97917452b8b5411b8317a66b637b573f6f0871d1f43a",
+        "has_quote_rows": true,
+        "message_count": 324092,
+        "exchange_ahead_of_receive_rows": 0
+      },
+      {
+        "day": "2019-08-01",
+        "venue": "coinbase",
+        "symbol": "ETH-BTC",
+        "url": "https://datasets.tardis.dev/v1/coinbase/quotes/2019/08/01/ETH-BTC.csv.gz",
+        "http": 200,
+        "file": "2019-08-01-coinbase-ETH-BTC-quotes.csv.gz",
+        "bytes": 1165101,
+        "sha256": "9e4f9c36ada4dd6c4b62b8a2a997ffda43f967f64cd0093976eee2ac852a6ca2",
+        "has_quote_rows": true,
+        "message_count": 102064,
+        "exchange_ahead_of_receive_rows": 0
+      },
+      {
+        "day": "2019-08-01",
+        "venue": "bitstamp",
+        "symbol": "ETHBTC",
+        "url": "https://datasets.tardis.dev/v1/bitstamp/quotes/2019/08/01/ETHBTC.csv.gz",
+        "http": 200,
+        "file": "2019-08-01-bitstamp-ETHBTC-quotes.csv.gz",
+        "bytes": 978173,
+        "sha256": "88b395fe1f334cedbdd67cef8059c9eec1c12e212a30240761a74a4323d74b36",
+        "has_quote_rows": true,
+        "message_count": 62290,
+        "exchange_ahead_of_receive_rows": 0
+      },
+      {
+        "day": "2019-08-01",
+        "venue": "gemini",
+        "symbol": "ETHBTC",
+        "url": "https://datasets.tardis.dev/v1/gemini/quotes/2019/08/01/ETHBTC.csv.gz",
+        "http": 400
+      },
+      {
+        "day": "2019-08-01",
+        "venue": "poloniex",
+        "symbol": "BTC_ETH",
+        "url": "https://datasets.tardis.dev/v1/poloniex/quotes/2019/08/01/BTC_ETH.csv.gz",
+        "http": 400
+      },
+      {
+        "day": "2021-10-01",
+        "venue": "binance",
+        "symbol": "ETHBTC",
+        "url": "https://datasets.tardis.dev/v1/binance/quotes/2021/10/01/ETHBTC.csv.gz",
+        "http": 200,
+        "file": "2021-10-01-binance-ETHBTC-quotes.csv.gz",
+        "bytes": 7665946,
+        "sha256": "1168fbc81685bd08b3a5e94c856bcf0d128ec343475ff1cd5458d823e49b8f5d",
+        "has_quote_rows": true,
+        "message_count": 550023,
+        "exchange_ahead_of_receive_rows": 0
+      },
+      {
+        "day": "2021-10-01",
+        "venue": "binance",
+        "symbol": "ETHUSDT",
+        "url": "https://datasets.tardis.dev/v1/binance/quotes/2021/10/01/ETHUSDT.csv.gz",
+        "http": 200,
+        "file": "2021-10-01-binance-ETHUSDT-quotes.csv.gz",
+        "bytes": 10085377,
+        "sha256": "352a3c70430f31ecb913b9220e08207ea85f14a8a64a48c9cdd57bf7ed5cdf01",
+        "has_quote_rows": true,
+        "message_count": 660456,
+        "exchange_ahead_of_receive_rows": 0
+      },
+      {
+        "day": "2021-10-01",
+        "venue": "binance",
+        "symbol": "BTCUSDT",
+        "url": "https://datasets.tardis.dev/v1/binance/quotes/2021/10/01/BTCUSDT.csv.gz",
+        "http": 200,
+        "file": "2021-10-01-binance-BTCUSDT-quotes.csv.gz",
+        "bytes": 10227365,
+        "sha256": "0a088ae1f470fbb3ef12e8ef6747a7bdbbb0b7f08c41c61aed10b21f99779959",
+        "has_quote_rows": true,
+        "message_count": 656221,
+        "exchange_ahead_of_receive_rows": 0
+      },
+      {
+        "day": "2021-10-01",
+        "venue": "huobi",
+        "symbol": "ETHBTC",
+        "url": "https://datasets.tardis.dev/v1/huobi/quotes/2021/10/01/ETHBTC.csv.gz",
+        "http": 200,
+        "file": "2021-10-01-huobi-ETHBTC-quotes.csv.gz",
+        "bytes": 4619658,
+        "sha256": "e89bd18165496d4ebeb2df627f4146a504143c0e46b1573623450b4c9919bf9c",
+        "has_quote_rows": true,
+        "message_count": 357033,
+        "exchange_ahead_of_receive_rows": 0
+      },
+      {
+        "day": "2021-10-01",
+        "venue": "huobi",
+        "symbol": "ETHUSDT",
+        "url": "https://datasets.tardis.dev/v1/huobi/quotes/2021/10/01/ETHUSDT.csv.gz",
+        "http": 200,
+        "file": "2021-10-01-huobi-ETHUSDT-quotes.csv.gz",
+        "bytes": 8050409,
+        "sha256": "aab294b02d53e94ab3dd9cb478a24559dcb9770299782ed8a26dfea7e620a9ce",
+        "has_quote_rows": true,
+        "message_count": 554127,
+        "exchange_ahead_of_receive_rows": 0
+      },
+      {
+        "day": "2021-10-01",
+        "venue": "huobi",
+        "symbol": "BTCUSDT",
+        "url": "https://datasets.tardis.dev/v1/huobi/quotes/2021/10/01/BTCUSDT.csv.gz",
+        "http": 200,
+        "file": "2021-10-01-huobi-BTCUSDT-quotes.csv.gz",
+        "bytes": 7619829,
+        "sha256": "29ea435de14a680ca6f354572fed4f1f7b8fd01b14c70c113fd60aa5dfb02eb1",
+        "has_quote_rows": true,
+        "message_count": 501069,
+        "exchange_ahead_of_receive_rows": 0
+      },
+      {
+        "day": "2021-10-01",
+        "venue": "okex",
+        "symbol": "ETH-BTC",
+        "url": "https://datasets.tardis.dev/v1/okex/quotes/2021/10/01/ETH-BTC.csv.gz",
+        "http": 200,
+        "file": "2021-10-01-okex-ETH-BTC-quotes.csv.gz",
+        "bytes": 5239741,
+        "sha256": "f28d4099d53a3208a88888ee86d4d609d96ec7ad6583ade77edb870bac92de79",
+        "has_quote_rows": true,
+        "message_count": 424700,
+        "exchange_ahead_of_receive_rows": 0
+      },
+      {
+        "day": "2021-10-01",
+        "venue": "okex",
+        "symbol": "ETH-USDT",
+        "url": "https://datasets.tardis.dev/v1/okex/quotes/2021/10/01/ETH-USDT.csv.gz",
+        "http": 200,
+        "file": "2021-10-01-okex-ETH-USDT-quotes.csv.gz",
+        "bytes": 21719161,
+        "sha256": "057a6da683e6d71b70690bff4a83646b6fc1e4233a3ea5d67bbe9f374cb8ebe8",
+        "has_quote_rows": true,
+        "message_count": 1726714,
+        "exchange_ahead_of_receive_rows": 0
+      },
+      {
+        "day": "2021-10-01",
+        "venue": "okex",
+        "symbol": "BTC-USDT",
+        "url": "https://datasets.tardis.dev/v1/okex/quotes/2021/10/01/BTC-USDT.csv.gz",
+        "http": 200,
+        "file": "2021-10-01-okex-BTC-USDT-quotes.csv.gz",
+        "bytes": 25964069,
+        "sha256": "1aa7ab81efc2704dcfc421cffee272b35342b96c43969a34a50b2c3fda4bdd42",
+        "has_quote_rows": true,
+        "message_count": 1963849,
+        "exchange_ahead_of_receive_rows": 0
+      },
+      {
+        "day": "2021-10-01",
+        "venue": "coinbase",
+        "symbol": "ETH-BTC",
+        "url": "https://datasets.tardis.dev/v1/coinbase/quotes/2021/10/01/ETH-BTC.csv.gz",
+        "http": 200,
+        "file": "2021-10-01-coinbase-ETH-BTC-quotes.csv.gz",
+        "bytes": 6863373,
+        "sha256": "dd11dd0d18000e8c28e015093efefd554b3a129b890635f77e16cb1ea7ab3297",
+        "has_quote_rows": true,
+        "message_count": 469841,
+        "exchange_ahead_of_receive_rows": 0
+      },
+      {
+        "day": "2021-10-01",
+        "venue": "bitstamp",
+        "symbol": "ETHBTC",
+        "url": "https://datasets.tardis.dev/v1/bitstamp/quotes/2021/10/01/ETHBTC.csv.gz",
+        "http": 200,
+        "file": "2021-10-01-bitstamp-ETHBTC-quotes.csv.gz",
+        "bytes": 1866032,
+        "sha256": "284478a1d1928bc4547e7161bf9a00fd918cac7b56073d3d59ee8bd4681c6b24",
+        "has_quote_rows": true,
+        "message_count": 107848,
+        "exchange_ahead_of_receive_rows": 0
+      },
+      {
+        "day": "2021-10-01",
+        "venue": "gemini",
+        "symbol": "ETHBTC",
+        "url": "https://datasets.tardis.dev/v1/gemini/quotes/2021/10/01/ETHBTC.csv.gz",
+        "http": 200,
+        "file": "2021-10-01-gemini-ETHBTC-quotes.csv.gz",
+        "bytes": 944961,
+        "sha256": "618e861d471703ed885f229797cc7b5b4a152c4d3f6758597840f83e42095b9b",
+        "has_quote_rows": true,
+        "message_count": 83932,
+        "exchange_ahead_of_receive_rows": 0
+      },
+      {
+        "day": "2021-10-01",
+        "venue": "poloniex",
+        "symbol": "BTC_ETH",
+        "url": "https://datasets.tardis.dev/v1/poloniex/quotes/2021/10/01/BTC_ETH.csv.gz",
+        "http": 200,
+        "file": "2021-10-01-poloniex-BTC_ETH-quotes.csv.gz",
+        "bytes": 1724090,
+        "sha256": "93aec042dc59d8ceb53d2b05f69b3f5f19cbaa648442eb710bfcb5c5e96fc769",
+        "has_quote_rows": true,
+        "message_count": 138465,
+        "exchange_ahead_of_receive_rows": 0
+      }
+    ],
+    "notes": "The date and venue matrix was fixed before screening. A differs from B/C, which share one exchange. One screen uses receive-time 500ms UTC ticks. One screens every unique received BBO change time, using same-lane row order for exact-time ties. The strict sensitivity requires both exchange-event and local-receipt ages at most five seconds. This is a diagnostic restriction rather than a source gate, and an old quote timestamp does not prove a market outage. These are signals and capacities only.",
+    "interpretation": "The strongest sampled common-cut gap never meets the strict original threshold. Routes reuse some message lanes, so the recorded route-poll counts represent diagnostic comparisons, not independent investment observations. No inference is made for omitted dates or unsynchronized native requests.",
+    "largest_raw_market_event": {
+      "day": "2019-08-01",
+      "route": [
+        [
+          "coinbase",
+          "ETH-BTC"
+        ],
+        [
+          "okex",
+          "ETH-USDT"
+        ],
+        [
+          "okex",
+          "BTC-USDT"
+        ]
+      ],
+      "witness": {
+        "asof_utc": "2019-08-01T20:37:56.583038+00:00",
+        "gap_btc_per_eth": 0.0005747217039354727,
+        "direction": "direct sell",
+        "lanes": [
+          {
+            "recv": 1564691875451221,
+            "exch": 1564675839663000,
+            "ask_size": 30.5,
+            "ask": 0.02135,
+            "bid": 0.02134,
+            "bid_size": 102.90153685
+          },
+          {
+            "recv": 1564691876272642,
+            "exch": 1564691876060000,
+            "ask_size": 4.218909,
+            "ask": 217.02,
+            "bid": 217.01,
+            "bid_size": 0.225192
+          },
+          {
+            "recv": 1564691876583038,
+            "exch": 1564691876421000,
+            "ask_size": 0.1,
+            "ask": 10451.3,
+            "bid": 10451.1,
+            "bid_size": 0.01916906
+          }
+        ],
+        "all_exchange_clock_le_cut": true,
+        "oldest_latest_update_age_us": 1131817
+      }
+    },
+    "largest_with_5s_normalized_time_sensitivity": {
+      "day": "2021-10-01",
+      "route": [
+        [
+          "poloniex",
+          "BTC_ETH"
+        ],
+        [
+          "okex",
+          "ETH-USDT"
+        ],
+        [
+          "okex",
+          "BTC-USDT"
+        ]
+      ],
+      "witness": {
+        "asof_utc": "2021-10-01T10:28:47.836746+00:00",
+        "gap_btc_per_eth": 0.0005695818172404971,
+        "direction": "direct sell",
+        "lanes": [
+          {
+            "recv": 1633084127795088,
+            "exch": 1633084127795088,
+            "ask_size": 3.0,
+            "ask": 0.06860176,
+            "bid": 0.0685706,
+            "bid_size": 2.04685465
+          },
+          {
+            "recv": 1633084127836746,
+            "exch": 1633084127794000,
+            "ask_size": 0.2,
+            "ask": 3152.33,
+            "bid": 3152.32,
+            "bid_size": 0.018355
+          },
+          {
+            "recv": 1633084127827380,
+            "exch": 1633084127783000,
+            "ask_size": 0.22132069,
+            "ask": 46357.2,
+            "bid": 46357.1,
+            "bid_size": 0.01108351
+          }
+        ],
+        "all_exchange_clock_le_cut": true,
+        "oldest_latest_update_age_us": 41658
+      }
+    }
+  },
+  "strongest_raw_gap_capacity_and_market_clock": {
+    "separate_normalized_books_and_prints": {
+      "market": [
+        [
+          "coinbase",
+          "ETH-BTC"
+        ],
+        [
+          "okex",
+          "ETH-USDT"
+        ],
+        [
+          "okex",
+          "BTC-USDT"
+        ]
+      ],
+      "cut_receive_utc": "2019-08-01T20:37:56.583038+00:00",
+      "quotes_decoded_at_cut": {
+        "coinbase:ETH-BTC": {
+          "latest_decoded_bbo": {
+            "asks[0].price": "0.02135",
+            "asks[0].amount": "30.5",
+            "bids[0].price": "0.02134",
+            "bids[0].amount": "102.90153685"
+          },
+          "at_exchange_us": 1564675839764000,
+          "at_receive_us": 1564691875968673,
+          "exchange_to_receive_us": 16036204673,
+          "rows": 33,
+          "rows_at_or_before_cut": 24
+        },
+        "okex:ETH-USDT": {
+          "latest_decoded_bbo": {
+            "asks[0].price": "217.02",
+            "asks[0].amount": "4.218909",
+            "bids[0].price": "217.01",
+            "bids[0].amount": "0.225192"
+          },
+          "at_exchange_us": 1564691876322000,
+          "at_receive_us": 1564691876506520,
+          "exchange_to_receive_us": 184520,
+          "rows": 81,
+          "rows_at_or_before_cut": 42
+        },
+        "okex:BTC-USDT": {
+          "latest_decoded_bbo": {
+            "asks[0].price": "10451.3",
+            "asks[0].amount": "0.1",
+            "bids[0].price": "10451.1",
+            "bids[0].amount": "0.01916906"
+          },
+          "at_exchange_us": 1564691876421000,
+          "at_receive_us": 1564691876583038,
+          "exchange_to_receive_us": 162038,
+          "rows": 82,
+          "rows_at_or_before_cut": 42
+        }
+      },
+      "archived_prints": {
+        "coinbase:ETH-BTC": {
+          "last_causally_available_print": {
+            "exchange": "coinbase",
+            "symbol": "ETH-BTC",
+            "timestamp": "1564675836281000",
+            "local_timestamp": "1564691868201641",
+            "id": "8061548",
+            "side": "sell",
+            "price": "0.02134",
+            "amount": "0.11020489"
+          },
+          "recorded_rows_before_cut_in_selected_6s": 0,
+          "six_second_taker_side_groups": {
+            "buy": {
+              "rows": 0,
+              "base_total": "0"
+            },
+            "sell": {
+              "rows": 0,
+              "base_total": "0"
+            }
+          },
+          "exchange_to_receive_us": 16031920641
+        },
+        "okex:ETH-USDT": {
+          "last_causally_available_print": {
+            "exchange": "okex",
+            "symbol": "ETH-USDT",
+            "timestamp": "1564691875825000",
+            "local_timestamp": "1564691876056715",
+            "id": "2045995426",
+            "side": "sell",
+            "price": "217.01",
+            "amount": "0.0618"
+          },
+          "recorded_rows_before_cut_in_selected_6s": 33,
+          "six_second_taker_side_groups": {
+            "buy": {
+              "rows": 31,
+              "base_total": "194.651352"
+            },
+            "sell": {
+              "rows": 2,
+              "base_total": "0.131183"
+            }
+          },
+          "exchange_to_receive_us": 231715
+        },
+        "okex:BTC-USDT": {
+          "last_causally_available_print": {
+            "exchange": "okex",
+            "symbol": "BTC-USDT",
+            "timestamp": "1564691876272000",
+            "local_timestamp": "1564691876456038",
+            "id": "1850993887",
+            "side": "sell",
+            "price": "10451",
+            "amount": "0.04544732"
+          },
+          "recorded_rows_before_cut_in_selected_6s": 48,
+          "six_second_taker_side_groups": {
+            "buy": {
+              "rows": 35,
+              "base_total": "2.88301550"
+            },
+            "sell": {
+              "rows": 13,
+              "base_total": "0.29136301"
+            }
+          },
+          "exchange_to_receive_us": 184038
+        }
+      },
+      "input_manifest": [
+        {
+          "file": "witness-coinbase-ETH-BTC-book_snapshot_5.csv",
+          "venue": "coinbase",
+          "symbol": "ETH-BTC",
+          "kind": "book_snapshot_5",
+          "source": "https://datasets.tardis.dev/v1/coinbase/book_snapshot_5/2019/08/01/ETH-BTC.csv.gz",
+          "rows": 33,
+          "sha256": "3c06fbf28954f663f283fbb03d0b87d994163364fe49adf07ee15af2b901e856"
+        },
+        {
+          "file": "witness-coinbase-ETH-BTC-trades.csv",
+          "venue": "coinbase",
+          "symbol": "ETH-BTC",
+          "kind": "trades",
+          "source": "https://datasets.tardis.dev/v1/coinbase/trades/2019/08/01/ETH-BTC.csv.gz",
+          "rows": 1,
+          "sha256": "b085c129be7d6d77ca8e3fcc58cd5e85a2eccc0da281d113cb57871dad2fc95a"
+        },
+        {
+          "file": "witness-okex-ETH-USDT-book_snapshot_5.csv",
+          "venue": "okex",
+          "symbol": "ETH-USDT",
+          "kind": "book_snapshot_5",
+          "source": "https://datasets.tardis.dev/v1/okex/book_snapshot_5/2019/08/01/ETH-USDT.csv.gz",
+          "rows": 81,
+          "sha256": "91cb156d5ae6997c3d0814341ce2f05aa9a9b72579378ff8972e94867c0027bb"
+        },
+        {
+          "file": "witness-okex-ETH-USDT-trades.csv",
+          "venue": "okex",
+          "symbol": "ETH-USDT",
+          "kind": "trades",
+          "source": "https://datasets.tardis.dev/v1/okex/trades/2019/08/01/ETH-USDT.csv.gz",
+          "rows": 47,
+          "sha256": "2ea8119e4dc36ce4ee9e598e1126e39e604574e497b991ce1bb980bca3f73aa5"
+        },
+        {
+          "file": "witness-okex-BTC-USDT-book_snapshot_5.csv",
+          "venue": "okex",
+          "symbol": "BTC-USDT",
+          "kind": "book_snapshot_5",
+          "source": "https://datasets.tardis.dev/v1/okex/book_snapshot_5/2019/08/01/BTC-USDT.csv.gz",
+          "rows": 82,
+          "sha256": "462b3dbe88b45ebada2197cf4ffb854fa2754817faf9ba34dad023ea5da99b02"
+        },
+        {
+          "file": "witness-okex-BTC-USDT-trades.csv",
+          "venue": "okex",
+          "symbol": "BTC-USDT",
+          "kind": "trades",
+          "source": "https://datasets.tardis.dev/v1/okex/trades/2019/08/01/BTC-USDT.csv.gz",
+          "rows": 107,
+          "sha256": "772ef1f66251d0419eaf64dd6f9a7ce02b8d947956f11ffbb07c95c78c96cc30"
+        }
+      ],
+      "source_threshold_and_sizes": {
+        "raw_gap_btc_per_eth": "0.00057472170393547090736860235",
+        "source_required_strict_gap_btc_per_eth": "0.0007",
+        "hypothetical_presize_if_only_the_unchanged_source_amount_is_applied": {
+          "A_ETH_sell": "0.1",
+          "B_quote_USDT_buy": "21.702",
+          "C_BTC_sell": "0.002076527829606452909263139765"
+        },
+        "capacity_conclusion": "All three displayed sizes cover the dimensional quantities under this raw view. The origin timestamps of the books do not line up, the trigger is false, and no fills can be inferred."
+      },
+      "independence_limit": "Journal reads from separate normalized quote, five-level book and signed-print files of the same recorder. The timestamp mismatch is directly observed. The capture files do not identify its infrastructure cause."
+    },
+    "exchange_native_message_clock_comparison": {
+      "comparison": [
+        {
+          "native_market": "ETH-BTC",
+          "receipt_utc": "2019-08-01T20:37:55.4512214Z",
+          "exchange_event_utc": "2019-08-01T16:10:39.663Z",
+          "exchange_to_receipt_us": 16035788221,
+          "capture_sha256": "d62cc42c4de08f9f0c81611f9bfcb1a159a9f247a266bff1c24d9e78a13e31a8",
+          "native_raw_url": "https://api.tardis.dev/v1/data-feeds/coinbase?from=2019-08-01&offset=1237&filters=%5B%7B%22channel%22%3A+%22l2update%22%2C+%22symbols%22%3A+%5B%22ETH-BTC%22%5D%7D%2C+%7B%22channel%22%3A+%22match%22%2C+%22symbols%22%3A+%5B%22ETH-BTC%22%5D%7D%5D"
+        },
+        {
+          "native_market": "ETH-USDT",
+          "receipt_utc": "2019-08-01T20:37:56.2726429Z",
+          "exchange_event_utc": "2019-08-01T20:37:56.060Z",
+          "exchange_to_receipt_us": 212642,
+          "capture_sha256": "8d0b229d5cfb50934e7b5834a03c4489e7e5fa447c730303e901c0248e62111a",
+          "native_raw_url": "https://api.tardis.dev/v1/data-feeds/okex?from=2019-08-01&offset=1237&filters=%5B%7B%22channel%22%3A+%22spot%2Fdepth%22%2C+%22symbols%22%3A+%5B%22ETH-USDT%22%5D%7D%2C+%7B%22channel%22%3A+%22spot%2Ftrade%22%2C+%22symbols%22%3A+%5B%22ETH-USDT%22%5D%7D%5D"
+        },
+        {
+          "native_market": "BTC-USDT",
+          "receipt_utc": "2019-08-01T20:37:56.5830384Z",
+          "exchange_event_utc": "2019-08-01T20:37:56.421Z",
+          "exchange_to_receipt_us": 162038,
+          "capture_sha256": "66ccd5642627edd68574feb7f5f8e1e15936edc2356f20b42133a3aec86b897d",
+          "native_raw_url": "https://api.tardis.dev/v1/data-feeds/okex?from=2019-08-01&offset=1237&filters=%5B%7B%22channel%22%3A+%22spot%2Fdepth%22%2C+%22symbols%22%3A+%5B%22BTC-USDT%22%5D%7D%2C+%7B%22channel%22%3A+%22spot%2Ftrade%22%2C+%22symbols%22%3A+%5B%22BTC-USDT%22%5D%7D%5D"
+        }
+      ],
+      "alternative_normalized_clock_scope": {
+        "description": "The two recorded normalized time fields coincide on the Poloniex best 5s-sensitivity witness. Raw Poloniex response has a separate epoch-like field in both update rows. No claim of independently clock-aligned proof is made from equality of the normalized fields.",
+        "receipt_utc": "2021-10-01T10:28:47.7950887Z",
+        "native_update_message": [
+          148,
+          1258592898,
+          [
+            [
+              "o",
+              0,
+              "0.06861586",
+              "0.00000000",
+              "1633084127651"
+            ],
+            [
+              "o",
+              0,
+              "0.06860176",
+              "3.00000000",
+              "1633084127651"
+            ]
+          ],
+          "BTC_ETH"
+        ],
+        "sha256": "b383b123f641b974e11e45fa2189d200f4276ca6f277ebb14df6f19bfc42175f"
+      }
+    },
+    "conclusion": "The strongest raw point can be bound to three archived native quote messages and reconstructed best-level quantities, but their exchange clocks differ materially. Even on this favorable receipt-time view, the gap remains below the authored threshold. The nearby signed prints do not identify our hypothetical market orders and cannot complete a lifecycle."
+  },
+  "native_runtime_controls": {
+    "scope": "Invented quotes, account balances, outcomes and cost assumption drive unmodified teaching source. They show order-accounting boundaries and provide no historical performance.",
+    "cases": [
+      {
+        "name": "Both shared-wallet snapshots before or after same set of fills; all orders settle before the account reads",
+        "original_source_reported": 7.800974999997808,
+        "single_shared_wallet_marked_change": 7.800974999997808,
+        "portfolio_asset_changes": {
+          "BTC": 0.00019499999999994522,
+          "ETH": 0,
+          "USDT": 0
+        },
+        "acceptances": [
+          true,
+          true,
+          true
+        ],
+        "order_intents": [
+          {
+            "event": "dispatch",
+            "now": 0,
+            "tag": "A",
+            "method": "Sell",
+            "args": [
+              -1,
+              0.1,
+              "ETH_BTC"
+            ]
+          },
+          {
+            "event": "dispatch",
+            "now": 0,
+            "tag": "B",
+            "method": "Buy",
+            "args": [
+              -1,
+              200.20000000000002,
+              "ETH_USDT"
+            ]
+          },
+          {
+            "event": "dispatch",
+            "now": 0,
+            "tag": "C",
+            "method": "Sell",
+            "args": [
+              -1,
+              0.005005000000000001,
+              "BTC_USDT"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "B account read before completion of C leg",
+        "original_source_reported": -192.39902500000224,
+        "single_shared_wallet_marked_change": 7.800974999997808,
+        "portfolio_asset_changes": {
+          "BTC": 0.00019499999999994522,
+          "ETH": 0,
+          "USDT": 0
+        },
+        "acceptances": [
+          true,
+          true,
+          true
+        ],
+        "order_intents": [
+          {
+            "event": "dispatch",
+            "now": 0,
+            "tag": "A",
+            "method": "Sell",
+            "args": [
+              -1,
+              0.1,
+              "ETH_BTC"
+            ]
+          },
+          {
+            "event": "dispatch",
+            "now": 0,
+            "tag": "B",
+            "method": "Buy",
+            "args": [
+              -1,
+              200.20000000000002,
+              "ETH_USDT"
+            ]
+          },
+          {
+            "event": "dispatch",
+            "now": 0,
+            "tag": "C",
+            "method": "Sell",
+            "args": [
+              -1,
+              0.005005000000000001,
+              "BTC_USDT"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "All fills before both wallet reads with identical illustrative quote-valued fee",
+        "original_source_reported": 6.7921490000007285,
+        "single_shared_wallet_marked_change": 7.192549000000719,
+        "portfolio_asset_changes": {
+          "BTC": 0.00018980000000001773,
+          "ETH": 0,
+          "USDT": -0.40039999999999054
+        },
+        "acceptances": [
+          true,
+          true,
+          true
+        ],
+        "order_intents": [
+          {
+            "event": "dispatch",
+            "now": 0,
+            "tag": "A",
+            "method": "Sell",
+            "args": [
+              -1,
+              0.1,
+              "ETH_BTC"
+            ]
+          },
+          {
+            "event": "dispatch",
+            "now": 0,
+            "tag": "B",
+            "method": "Buy",
+            "args": [
+              -1,
+              200.20000000000002,
+              "ETH_USDT"
+            ]
+          },
+          {
+            "event": "dispatch",
+            "now": 0,
+            "tag": "C",
+            "method": "Sell",
+            "args": [
+              -1,
+              0.005005000000000001,
+              "BTC_USDT"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "C returns no ID and never settles",
+        "original_source_reported": -192.37400000000522,
+        "single_shared_wallet_marked_change": 7.825999999994821,
+        "portfolio_asset_changes": {
+          "BTC": 0.005199999999999871,
+          "ETH": 0,
+          "USDT": -200.20000000000005
+        },
+        "acceptances": [
+          true,
+          true,
+          false
+        ],
+        "order_intents": [
+          {
+            "event": "dispatch",
+            "now": 0,
+            "tag": "A",
+            "method": "Sell",
+            "args": [
+              -1,
+              0.1,
+              "ETH_BTC"
+            ]
+          },
+          {
+            "event": "dispatch",
+            "now": 0,
+            "tag": "B",
+            "method": "Buy",
+            "args": [
+              -1,
+              200.20000000000002,
+              "ETH_USDT"
+            ]
+          },
+          {
+            "event": "dispatch",
+            "now": 0,
+            "tag": "C",
+            "method": "Sell",
+            "args": [
+              -1,
+              0.005005000000000001,
+              "BTC_USDT"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "500 USDT gate passes with 501 but 600.10 order is refused",
+        "original_source_reported": 79.9599875000032,
+        "single_shared_wallet_marked_change": 79.9599875000032,
+        "portfolio_asset_changes": {
+          "BTC": 0.0019975000000000964,
+          "ETH": -0.10000000000000009,
+          "USDT": 600.0999999999999
+        },
+        "acceptances": [
+          true,
+          false,
+          true
+        ],
+        "order_intents": [
+          {
+            "event": "dispatch",
+            "now": 0,
+            "tag": "A",
+            "method": "Sell",
+            "args": [
+              -1,
+              0.1,
+              "ETH_BTC"
+            ]
+          },
+          {
+            "event": "dispatch",
+            "now": 0,
+            "tag": "B",
+            "method": "Buy",
+            "args": [
+              -1,
+              600.1,
+              "ETH_USDT"
+            ]
+          },
+          {
+            "event": "dispatch",
+            "now": 0,
+            "tag": "C",
+            "method": "Sell",
+            "args": [
+              -1,
+              0.0150025,
+              "BTC_USDT"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Incorrect separate quote ledgers accepted by the original validation",
+        "original_source_reported": -192.39902500000224,
+        "single_shared_wallet_marked_change": 7.800974999997808,
+        "portfolio_asset_changes": {
+          "BTC": 0.00019499999999994522,
+          "ETH": 0,
+          "USDT": 0
+        },
+        "acceptances": [
+          true,
+          true,
+          true
+        ],
+        "order_intents": [
+          {
+            "event": "dispatch",
+            "now": 0,
+            "tag": "A",
+            "method": "Sell",
+            "args": [
+              -1,
+              0.1,
+              "ETH_BTC"
+            ]
+          },
+          {
+            "event": "dispatch",
+            "now": 0,
+            "tag": "B",
+            "method": "Buy",
+            "args": [
+              -1,
+              200.20000000000002,
+              "ETH_USDT"
+            ]
+          },
+          {
+            "event": "dispatch",
+            "now": 0,
+            "tag": "C",
+            "method": "Sell",
+            "args": [
+              -1,
+              0.005005000000000001,
+              "BTC_USD"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Reverse order side and quote amount control",
+        "original_source_reported": 204.35109999999986,
+        "single_shared_wallet_marked_change": 4.351099999999974,
+        "portfolio_asset_changes": {
+          "BTC": 0,
+          "ETH": 0,
+          "USDT": 4.351099999999974
+        },
+        "acceptances": [
+          true,
+          true,
+          true
+        ],
+        "order_intents": [
+          {
+            "event": "dispatch",
+            "now": 0,
+            "tag": "A",
+            "method": "Buy",
+            "args": [
+              -1,
+              0.00489,
+              "ETH_BTC"
+            ]
+          },
+          {
+            "event": "dispatch",
+            "now": 0,
+            "tag": "B",
+            "method": "Sell",
+            "args": [
+              -1,
+              0.1,
+              "ETH_USDT"
+            ]
+          },
+          {
+            "event": "dispatch",
+            "now": 0,
+            "tag": "C",
+            "method": "Buy",
+            "args": [
+              -1,
+              195.6489,
+              "BTC_USDT"
+            ]
+          }
+        ]
+      }
+    ],
+    "principles": [
+      "Both directional branches send three market Go calls before waiting for the first result. The source has no per-leg status, partial fill, or three-leg completion check. A third order returning null still leads to profit logging without liquidating residual inventory.",
+      "If B and C share the same physical USDT wallet, their account Balance snapshots can be read at different completion stages. The controlled same-fill comparison has a 200.20 USDT source display divergence when B is read before C settlement. A second controlled case with both reads after fees still counts the shared 0.4004 USDT cost twice.",
+      "Source inventory gates use constant 500 USDT rather than checking actual order quote size. Controlled 501 USDT accepted the guard for a 600.10 USDT submission, which the fixture rejected while the other legs executed.",
+      "Source checks only the direct base and direct quote links. A misconfigured B=ETH/USDT versus C=BTC/USD reaches its execution path in the unchanged source. No mismatched route was used in historical data."
+    ]
+  },
+  "fee_evidence": {
+    "2019_counterpart_A": {
+      "venue": "Coinbase Pro",
+      "public_fee_change_effective": "2019-03-23T01:00:00Z",
+      "documented_lower_volume_tier_30d_less_than_USD": 100000,
+      "maker_pct": "0.15",
+      "taker_pct": "0.25",
+      "source": {
+        "name": "coinbase-fee-march-2019",
+        "url": "https://www.coinbase.com/en-nl/blog/coinbase-pro-market-structure-update",
+        "status": 200,
+        "sha256": "5c9ded1b30b6e740c4c2e5f0d14cf1cc629d2e3bc3b960f759063b60987d2ecf",
+        "bytes": 381885,
+        "fee_images": [
+          {
+            "alt": "New Fee Schedule",
+            "src": "https://images.ctfassets.net/sygt3q11s4a9/3mg5SRTWMlDWmOcbdu0kAP/247153d12a33f75a1a04516953b17980/1_D9Yu17XDtHu9gBrvNOH7PQ.png"
+          }
+        ]
+      },
+      "image_sha256": "0b51e08ed783a35cbc2bc9b6fd34a71a0dba150407c5e17f5bcd64413e7542f0",
+      "next_published_update": "https://www.coinbase.com/en-nl/blog/updates-to-coinbase-pro-fee-structure"
+    },
+    "2019_counterpart_B_and_C": {
+      "venue": "OKEx spot",
+      "dated_fee_table_announcement": "https://www.okx.com/en-us/help/futures-trading-liquidation-mode-settings-and-fees-update",
+      "table_spot_tier": "Lv1 less than 1000 BTC trailing 30-day spot trading volume",
+      "maker_pct": "0.10",
+      "taker_pct": "0.15",
+      "source": {
+        "name": "okx-2019-spot-fee-table",
+        "url": "https://static.okx.com/cdn/assets/plugins/announcements/contentful/360030318632.jpg",
+        "status": 200,
+        "sha256": "d9f7d36913c23afa78987d4416dc889795e2ca5495ffe2540c87f1f7ec4614ec",
+        "bytes": 171190
+      }
+    },
+    "unbound_elements": "The public schedules document fees by tier. The author chose no actual A/B venues, account fee tiers, discount fee asset, executed prices or fills. None of these reference values was applied to a historical ledger."
+  },
+  "remaining_requirements": "Recover an original named setup or publish an explicitly separate supported instantiation, with three aligned effective receipt/exchange feeds, admitted funded balances and exact live-in-period spot filter/fee terms. Show one actual threshold admission and all three capacity/filled order results and reconcile the two account views into economic assets. No qualifying score exists for this research checkpoint.",
+  "references": {
+    "FMZ_market_buy": "https://www.fmz.com/syntax-guide/fun/trade/exchange.buy",
+    "FMZ_parallel_Go": "https://www.fmz.com/syntax-guide/fun/threads/exchange.go",
+    "OKX_50011": "https://app.okx.com/docs-v5/en/",
+    "Coinbase_native_archive": "https://docs.tardis.dev/historical-data-details/coinbase",
+    "Poloniex_old_book_native": "https://docs.tardis.dev/historical-data-details/poloniex",
+    "archive_event_types": "https://docs.tardis.dev/downloadable-csv-files/data-types"
+  },
+  "reproduction": {
+    "commands": [
+      "python collect_39_market.py scratch",
+      "python verify_39_market.py scratch",
+      "python collect_39_witness.py scratch",
+      "python verify_39_witness.py scratch",
+      "python collect_39_native_clocks.py scratch",
+      "python verify_39_raw_clocks.py scratch",
+      "node verify_39_lifecycle.cjs scratch"
+    ],
+    "archival_proofs_sha256": {
+      "screen39-r81.json": "c921edd6e2b6e04c225c63e7b768fd72f407af4933d215de8d67e79bd0cd83df",
+      "verified39-witness.json": "10659541cdfaa601d12b1e2c704808f6f41be0ef3aaeeccab70038933632d665",
+      "witness39-native-clocks.json": "4b7b03c2e31ed8d6ee626bc40759ba2da100555248959a61e518b23afcf5e9d4",
+      "native39-controls.json": "3944556f6a1f21afff49d1674d21da02cd40a7265d24963a5230535088058f46"
+    },
+    "previous_work": "fmz-native-round59-39-spot-triangle.json",
+    "published_script_sha256": {
+      "collect_39_market.py": "640610149699f03f5e4a5e0dd678d4efef8a59da9ee732677ee2d1446f608914",
+      "collect_39_native_clocks.py": "23116a7de9e25c85c113a26c3a6c8ce3fdf78c99b95418c8830fa6cb8609309e",
+      "collect_39_witness.py": "14c00be3ac55de8923682f4b50bddec71442ee2db73257737b09c03186d7d9fa",
+      "verify_39_lifecycle.cjs": "d8fbc8ba3ec64488d9aa702d8835afe150ecc14f223a38a8d08510458d466d31",
+      "verify_39_market.py": "e6a4627c279e07d1af519e1ef78a1200e1c406ce215d2adb2367bc7e60848e3e",
+      "verify_39_raw_clocks.py": "01bc7fac9696827765b5dfa2f1e21fe3db44c202bf800dbc9b27b8fa0facd891",
+      "verify_39_witness.py": "b2897b47a189bba7e0741f46df11273c9d55d9e1803d18b86eea0f3350ac2d76"
+    }
+  }
+}

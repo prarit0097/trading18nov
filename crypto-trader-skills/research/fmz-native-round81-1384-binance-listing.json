@@ -1,0 +1,1511 @@
+{
+  "catalogue_source_revision": "7853bb2bf262c4567ac238d3552d97f0e50cb801",
+  "coverage": [
+    [
+      1384,
+      "Pending · Binance listing prints verified, original fills and full close missing",
+      "Recovered six checksum-verified listing tapes: the four advertised 4 Nov 2021 DAR markets and two later BTC-quoted openings. Exact published code generates five market-buy requests and at most one partial sell request, then returns without fill confirmation. Public trades cannot determine the author's pair, executable opening book, account fills and fees, or liquidation of residual inventory. Author's 10% loss is a self-report."
+    ]
+  ],
+  "mechanics_scope": {
+    "admission": "Buy and sell mocks record arguments and return no order ID. No fill or cost is modeled from prints. FMZ documents quote-currency market buys, base-currency market sells and precision truncation, so the amount/3 sell argument is not one-third of known bought inventory.",
+    "cost_reference": "Binance public regular rate 10 bps per filled leg, with 2021 option of 25% discount when paying with BNB. Rates are context only. Author account tier, rebate denomination and fills are absent.",
+    "data_gap": "Public file checks for DARBTC bookTicker, bookDepth and depth on Binance Vision returned 404. A no-key Tardis incremental L2 probe for the exact date returned 404. The published archives establish prints; first ID 0 and timing cannot certify offered liquidity.",
+    "input_model": "Diagnostic bridge uses last archived print strictly earlier than an emulated poll. Six first-print clocks start one millisecond after declared opening; exploratory alternate clocks start one millisecond after second print. Each clock has instantaneous mock API responses and only native Sleep intervals, with a 120-second diagnostic boundary. Neither clock establishes the author's actual GetTicker response or order submit time.",
+    "terminal": "The sole Sell runs after a strictly higher ticker and hard-coded 15-second wait. The source returns even if Sell reports no ID. It contains no further sell, protective stop, fill-status query, or liquidation of residual holdings."
+  },
+  "public_opening_prints": {
+    "DAR": {
+      "listing_utc": "2021-11-04T08:00:00+00:00",
+      "official_announcement": "https://www.binance.com/en/support/announcement/detail/28c68286fe9340cd97740774b4e13af9",
+      "pairs": {
+        "DARBNB": {
+          "archive_url": "https://data.binance.vision/data/spot/daily/trades/DARBNB/DARBNB-trades-2021-11-04.zip",
+          "checksum_url": "https://data.binance.vision/data/spot/daily/trades/DARBNB/DARBNB-trades-2021-11-04.zip.CHECKSUM",
+          "first_public_print_clock_mock": {
+            "quote_poll_count": 2,
+            "returned_with_unchecked_empty_order_status": true,
+            "start_listing_offset_ms": 1,
+            "sum_truncated_quote_requests": 9290336,
+            "unfilled_mock_calls": [
+              {
+                "documented_amount_unit": "quote",
+                "documented_integer_truncation": 4795013,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "1199.00000000",
+                  "buyer_is_maker": false,
+                  "id": 0,
+                  "listing_offset_ms": 0,
+                  "price_quote_per_base": "0.00004171",
+                  "quote_amount": "0.05001029"
+                },
+                "listing_offset_ms": 1,
+                "raw_fmz_amount": 4795013.18628626,
+                "side": "buy"
+              },
+              {
+                "documented_amount_unit": "quote",
+                "documented_integer_truncation": 2397506,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "1199.00000000",
+                  "buyer_is_maker": false,
+                  "id": 0,
+                  "listing_offset_ms": 0,
+                  "price_quote_per_base": "0.00004171",
+                  "quote_amount": "0.05001029"
+                },
+                "listing_offset_ms": 1,
+                "raw_fmz_amount": 2397506.59314313,
+                "side": "buy"
+              },
+              {
+                "documented_amount_unit": "quote",
+                "documented_integer_truncation": 1198753,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "1199.00000000",
+                  "buyer_is_maker": false,
+                  "id": 0,
+                  "listing_offset_ms": 0,
+                  "price_quote_per_base": "0.00004171",
+                  "quote_amount": "0.05001029"
+                },
+                "listing_offset_ms": 1,
+                "raw_fmz_amount": 1198753.29657157,
+                "side": "buy"
+              },
+              {
+                "documented_amount_unit": "quote",
+                "documented_integer_truncation": 599376,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "1199.00000000",
+                  "buyer_is_maker": false,
+                  "id": 0,
+                  "listing_offset_ms": 0,
+                  "price_quote_per_base": "0.00004171",
+                  "quote_amount": "0.05001029"
+                },
+                "listing_offset_ms": 1,
+                "raw_fmz_amount": 599376.648285783,
+                "side": "buy"
+              },
+              {
+                "documented_amount_unit": "quote",
+                "documented_integer_truncation": 299688,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "1199.00000000",
+                  "buyer_is_maker": false,
+                  "id": 0,
+                  "listing_offset_ms": 0,
+                  "price_quote_per_base": "0.00004171",
+                  "quote_amount": "0.05001029"
+                },
+                "listing_offset_ms": 1,
+                "raw_fmz_amount": 299688.324142891,
+                "side": "buy"
+              },
+              {
+                "documented_amount_unit": "base",
+                "documented_integer_truncation": 1598337,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "8.00000000",
+                  "buyer_is_maker": false,
+                  "id": 2968,
+                  "listing_offset_ms": 14999,
+                  "price_quote_per_base": "0.01579618",
+                  "quote_amount": "0.12636944"
+                },
+                "listing_offset_ms": 15001,
+                "raw_fmz_amount": 1598337.72876209,
+                "side": "sell"
+              }
+            ]
+          },
+          "first_trade": {
+            "base_amount": "1199.00000000",
+            "buyer_is_maker": false,
+            "id": 0,
+            "listing_offset_ms": 0,
+            "price_quote_per_base": "0.00004171",
+            "quote_amount": "0.05001029"
+          },
+          "observed_first_15s_print_turnover_base": "144224.00000000",
+          "observed_first_15s_print_turnover_quote": "2013.95178154",
+          "rows": 108418,
+          "second_public_print_clock_alternative": {
+            "quote_poll_count": 2,
+            "returned_with_unchecked_empty_order_status": true,
+            "start_listing_offset_ms": 360,
+            "sum_truncated_quote_requests": 1937500,
+            "unfilled_mock_calls": [
+              {
+                "documented_amount_unit": "quote",
+                "documented_integer_truncation": 1000000,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "2029.00000000",
+                  "buyer_is_maker": true,
+                  "id": 1,
+                  "listing_offset_ms": 359,
+                  "price_quote_per_base": "0.00020000",
+                  "quote_amount": "0.40580000"
+                },
+                "listing_offset_ms": 360,
+                "raw_fmz_amount": 1000000.0,
+                "side": "buy"
+              },
+              {
+                "documented_amount_unit": "quote",
+                "documented_integer_truncation": 500000,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "2029.00000000",
+                  "buyer_is_maker": true,
+                  "id": 1,
+                  "listing_offset_ms": 359,
+                  "price_quote_per_base": "0.00020000",
+                  "quote_amount": "0.40580000"
+                },
+                "listing_offset_ms": 360,
+                "raw_fmz_amount": 500000.0,
+                "side": "buy"
+              },
+              {
+                "documented_amount_unit": "quote",
+                "documented_integer_truncation": 250000,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "2029.00000000",
+                  "buyer_is_maker": true,
+                  "id": 1,
+                  "listing_offset_ms": 359,
+                  "price_quote_per_base": "0.00020000",
+                  "quote_amount": "0.40580000"
+                },
+                "listing_offset_ms": 360,
+                "raw_fmz_amount": 250000.0,
+                "side": "buy"
+              },
+              {
+                "documented_amount_unit": "quote",
+                "documented_integer_truncation": 125000,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "2029.00000000",
+                  "buyer_is_maker": true,
+                  "id": 1,
+                  "listing_offset_ms": 359,
+                  "price_quote_per_base": "0.00020000",
+                  "quote_amount": "0.40580000"
+                },
+                "listing_offset_ms": 360,
+                "raw_fmz_amount": 125000.0,
+                "side": "buy"
+              },
+              {
+                "documented_amount_unit": "quote",
+                "documented_integer_truncation": 62500,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "2029.00000000",
+                  "buyer_is_maker": true,
+                  "id": 1,
+                  "listing_offset_ms": 359,
+                  "price_quote_per_base": "0.00020000",
+                  "quote_amount": "0.40580000"
+                },
+                "listing_offset_ms": 360,
+                "raw_fmz_amount": 62500.0,
+                "side": "buy"
+              },
+              {
+                "documented_amount_unit": "base",
+                "documented_integer_truncation": 333333,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "55.00000000",
+                  "buyer_is_maker": false,
+                  "id": 3135,
+                  "listing_offset_ms": 15353,
+                  "price_quote_per_base": "0.01464515",
+                  "quote_amount": "0.80548325"
+                },
+                "listing_offset_ms": 15360,
+                "raw_fmz_amount": 333333.333333333,
+                "side": "sell"
+              }
+            ]
+          },
+          "second_trade": {
+            "base_amount": "2029.00000000",
+            "buyer_is_maker": true,
+            "id": 1,
+            "listing_offset_ms": 359,
+            "price_quote_per_base": "0.00020000",
+            "quote_amount": "0.40580000"
+          },
+          "sha256": "46baed43874954c9ddbf12bd3128a3d087a3e719ef7e1533e954d16caaad56e0"
+        },
+        "DARBTC": {
+          "archive_url": "https://data.binance.vision/data/spot/daily/trades/DARBTC/DARBTC-trades-2021-11-04.zip",
+          "checksum_url": "https://data.binance.vision/data/spot/daily/trades/DARBTC/DARBTC-trades-2021-11-04.zip.CHECKSUM",
+          "first_public_print_clock_mock": {
+            "quote_poll_count": 2,
+            "returned_with_unchecked_empty_order_status": true,
+            "start_listing_offset_ms": 1,
+            "sum_truncated_quote_requests": 1076388886,
+            "unfilled_mock_calls": [
+              {
+                "documented_amount_unit": "quote",
+                "documented_integer_truncation": 555555555,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "278.00000000",
+                  "buyer_is_maker": false,
+                  "id": 0,
+                  "listing_offset_ms": 0,
+                  "price_quote_per_base": "0.00000036",
+                  "quote_amount": "0.00010008"
+                },
+                "listing_offset_ms": 1,
+                "raw_fmz_amount": 555555555.555556,
+                "side": "buy"
+              },
+              {
+                "documented_amount_unit": "quote",
+                "documented_integer_truncation": 277777777,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "278.00000000",
+                  "buyer_is_maker": false,
+                  "id": 0,
+                  "listing_offset_ms": 0,
+                  "price_quote_per_base": "0.00000036",
+                  "quote_amount": "0.00010008"
+                },
+                "listing_offset_ms": 1,
+                "raw_fmz_amount": 277777777.777778,
+                "side": "buy"
+              },
+              {
+                "documented_amount_unit": "quote",
+                "documented_integer_truncation": 138888888,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "278.00000000",
+                  "buyer_is_maker": false,
+                  "id": 0,
+                  "listing_offset_ms": 0,
+                  "price_quote_per_base": "0.00000036",
+                  "quote_amount": "0.00010008"
+                },
+                "listing_offset_ms": 1,
+                "raw_fmz_amount": 138888888.888889,
+                "side": "buy"
+              },
+              {
+                "documented_amount_unit": "quote",
+                "documented_integer_truncation": 69444444,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "278.00000000",
+                  "buyer_is_maker": false,
+                  "id": 0,
+                  "listing_offset_ms": 0,
+                  "price_quote_per_base": "0.00000036",
+                  "quote_amount": "0.00010008"
+                },
+                "listing_offset_ms": 1,
+                "raw_fmz_amount": 69444444.4444444,
+                "side": "buy"
+              },
+              {
+                "documented_amount_unit": "quote",
+                "documented_integer_truncation": 34722222,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "278.00000000",
+                  "buyer_is_maker": false,
+                  "id": 0,
+                  "listing_offset_ms": 0,
+                  "price_quote_per_base": "0.00000036",
+                  "quote_amount": "0.00010008"
+                },
+                "listing_offset_ms": 1,
+                "raw_fmz_amount": 34722222.2222222,
+                "side": "buy"
+              },
+              {
+                "documented_amount_unit": "base",
+                "documented_integer_truncation": 185185185,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "15.00000000",
+                  "buyer_is_maker": true,
+                  "id": 19,
+                  "listing_offset_ms": 14009,
+                  "price_quote_per_base": "0.00003247",
+                  "quote_amount": "0.00048705"
+                },
+                "listing_offset_ms": 15001,
+                "raw_fmz_amount": 185185185.185185,
+                "side": "sell"
+              }
+            ]
+          },
+          "first_trade": {
+            "base_amount": "278.00000000",
+            "buyer_is_maker": false,
+            "id": 0,
+            "listing_offset_ms": 0,
+            "price_quote_per_base": "0.00000036",
+            "quote_amount": "0.00010008"
+          },
+          "observed_first_15s_print_turnover_base": "4671.00000000",
+          "observed_first_15s_print_turnover_quote": "0.03522129",
+          "rows": 170943,
+          "second_public_print_clock_alternative": {
+            "quote_poll_count": 2,
+            "returned_with_unchecked_empty_order_status": true,
+            "start_listing_offset_ms": 3417,
+            "sum_truncated_quote_requests": 215277775,
+            "unfilled_mock_calls": [
+              {
+                "documented_amount_unit": "quote",
+                "documented_integer_truncation": 111111111,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "816.00000000",
+                  "buyer_is_maker": true,
+                  "id": 1,
+                  "listing_offset_ms": 3416,
+                  "price_quote_per_base": "0.00000180",
+                  "quote_amount": "0.00146880"
+                },
+                "listing_offset_ms": 3417,
+                "raw_fmz_amount": 111111111.111111,
+                "side": "buy"
+              },
+              {
+                "documented_amount_unit": "quote",
+                "documented_integer_truncation": 55555555,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "816.00000000",
+                  "buyer_is_maker": true,
+                  "id": 1,
+                  "listing_offset_ms": 3416,
+                  "price_quote_per_base": "0.00000180",
+                  "quote_amount": "0.00146880"
+                },
+                "listing_offset_ms": 3417,
+                "raw_fmz_amount": 55555555.5555556,
+                "side": "buy"
+              },
+              {
+                "documented_amount_unit": "quote",
+                "documented_integer_truncation": 27777777,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "816.00000000",
+                  "buyer_is_maker": true,
+                  "id": 1,
+                  "listing_offset_ms": 3416,
+                  "price_quote_per_base": "0.00000180",
+                  "quote_amount": "0.00146880"
+                },
+                "listing_offset_ms": 3417,
+                "raw_fmz_amount": 27777777.7777778,
+                "side": "buy"
+              },
+              {
+                "documented_amount_unit": "quote",
+                "documented_integer_truncation": 13888888,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "816.00000000",
+                  "buyer_is_maker": true,
+                  "id": 1,
+                  "listing_offset_ms": 3416,
+                  "price_quote_per_base": "0.00000180",
+                  "quote_amount": "0.00146880"
+                },
+                "listing_offset_ms": 3417,
+                "raw_fmz_amount": 13888888.8888889,
+                "side": "buy"
+              },
+              {
+                "documented_amount_unit": "quote",
+                "documented_integer_truncation": 6944444,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "816.00000000",
+                  "buyer_is_maker": true,
+                  "id": 1,
+                  "listing_offset_ms": 3416,
+                  "price_quote_per_base": "0.00000180",
+                  "quote_amount": "0.00146880"
+                },
+                "listing_offset_ms": 3417,
+                "raw_fmz_amount": 6944444.44444444,
+                "side": "buy"
+              },
+              {
+                "documented_amount_unit": "base",
+                "documented_integer_truncation": 37037037,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "10.00000000",
+                  "buyer_is_maker": true,
+                  "id": 39,
+                  "listing_offset_ms": 18350,
+                  "price_quote_per_base": "0.00004290",
+                  "quote_amount": "0.00042900"
+                },
+                "listing_offset_ms": 18417,
+                "raw_fmz_amount": 37037037.037037,
+                "side": "sell"
+              }
+            ]
+          },
+          "second_trade": {
+            "base_amount": "816.00000000",
+            "buyer_is_maker": true,
+            "id": 1,
+            "listing_offset_ms": 3416,
+            "price_quote_per_base": "0.00000180",
+            "quote_amount": "0.00146880"
+          },
+          "sha256": "65f94188073c6921991ab1c70e3d8804e6417f36ab6fdf535405c62ccefea7bd"
+        },
+        "DARBUSD": {
+          "archive_url": "https://data.binance.vision/data/spot/daily/trades/DARBUSD/DARBUSD-trades-2021-11-04.zip",
+          "checksum_url": "https://data.binance.vision/data/spot/daily/trades/DARBUSD/DARBUSD-trades-2021-11-04.zip.CHECKSUM",
+          "first_public_print_clock_mock": {
+            "quote_poll_count": 2,
+            "returned_with_unchecked_empty_order_status": true,
+            "start_listing_offset_ms": 1,
+            "sum_truncated_quote_requests": 16774,
+            "unfilled_mock_calls": [
+              {
+                "documented_amount_unit": "quote",
+                "documented_integer_truncation": 8658,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "433.00000000",
+                  "buyer_is_maker": false,
+                  "id": 0,
+                  "listing_offset_ms": 0,
+                  "price_quote_per_base": "0.02310000",
+                  "quote_amount": "10.00230000"
+                },
+                "listing_offset_ms": 1,
+                "raw_fmz_amount": 8658.00865800866,
+                "side": "buy"
+              },
+              {
+                "documented_amount_unit": "quote",
+                "documented_integer_truncation": 4329,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "433.00000000",
+                  "buyer_is_maker": false,
+                  "id": 0,
+                  "listing_offset_ms": 0,
+                  "price_quote_per_base": "0.02310000",
+                  "quote_amount": "10.00230000"
+                },
+                "listing_offset_ms": 1,
+                "raw_fmz_amount": 4329.00432900433,
+                "side": "buy"
+              },
+              {
+                "documented_amount_unit": "quote",
+                "documented_integer_truncation": 2164,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "433.00000000",
+                  "buyer_is_maker": false,
+                  "id": 0,
+                  "listing_offset_ms": 0,
+                  "price_quote_per_base": "0.02310000",
+                  "quote_amount": "10.00230000"
+                },
+                "listing_offset_ms": 1,
+                "raw_fmz_amount": 2164.50216450216,
+                "side": "buy"
+              },
+              {
+                "documented_amount_unit": "quote",
+                "documented_integer_truncation": 1082,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "433.00000000",
+                  "buyer_is_maker": false,
+                  "id": 0,
+                  "listing_offset_ms": 0,
+                  "price_quote_per_base": "0.02310000",
+                  "quote_amount": "10.00230000"
+                },
+                "listing_offset_ms": 1,
+                "raw_fmz_amount": 1082.25108225108,
+                "side": "buy"
+              },
+              {
+                "documented_amount_unit": "quote",
+                "documented_integer_truncation": 541,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "433.00000000",
+                  "buyer_is_maker": false,
+                  "id": 0,
+                  "listing_offset_ms": 0,
+                  "price_quote_per_base": "0.02310000",
+                  "quote_amount": "10.00230000"
+                },
+                "listing_offset_ms": 1,
+                "raw_fmz_amount": 541.125541125541,
+                "side": "buy"
+              },
+              {
+                "documented_amount_unit": "base",
+                "documented_integer_truncation": 2886,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "37.00000000",
+                  "buyer_is_maker": true,
+                  "id": 13781,
+                  "listing_offset_ms": 14998,
+                  "price_quote_per_base": "7.80759000",
+                  "quote_amount": "288.88083000"
+                },
+                "listing_offset_ms": 15001,
+                "raw_fmz_amount": 2886.00288600289,
+                "side": "sell"
+              }
+            ]
+          },
+          "first_trade": {
+            "base_amount": "433.00000000",
+            "buyer_is_maker": false,
+            "id": 0,
+            "listing_offset_ms": 0,
+            "price_quote_per_base": "0.02310000",
+            "quote_amount": "10.00230000"
+          },
+          "observed_first_15s_print_turnover_base": "772033.00000000",
+          "observed_first_15s_print_turnover_quote": "6412800.15594000",
+          "rows": 926933,
+          "second_public_print_clock_alternative": {
+            "quote_poll_count": 2,
+            "returned_with_unchecked_empty_order_status": true,
+            "start_listing_offset_ms": 778,
+            "sum_truncated_quote_requests": 3352,
+            "unfilled_mock_calls": [
+              {
+                "documented_amount_unit": "quote",
+                "documented_integer_truncation": 1731,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "1179.00000000",
+                  "buyer_is_maker": true,
+                  "id": 1,
+                  "listing_offset_ms": 777,
+                  "price_quote_per_base": "0.11550000",
+                  "quote_amount": "136.17450000"
+                },
+                "listing_offset_ms": 778,
+                "raw_fmz_amount": 1731.60173160173,
+                "side": "buy"
+              },
+              {
+                "documented_amount_unit": "quote",
+                "documented_integer_truncation": 865,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "1179.00000000",
+                  "buyer_is_maker": true,
+                  "id": 1,
+                  "listing_offset_ms": 777,
+                  "price_quote_per_base": "0.11550000",
+                  "quote_amount": "136.17450000"
+                },
+                "listing_offset_ms": 778,
+                "raw_fmz_amount": 865.800865800866,
+                "side": "buy"
+              },
+              {
+                "documented_amount_unit": "quote",
+                "documented_integer_truncation": 432,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "1179.00000000",
+                  "buyer_is_maker": true,
+                  "id": 1,
+                  "listing_offset_ms": 777,
+                  "price_quote_per_base": "0.11550000",
+                  "quote_amount": "136.17450000"
+                },
+                "listing_offset_ms": 778,
+                "raw_fmz_amount": 432.900432900433,
+                "side": "buy"
+              },
+              {
+                "documented_amount_unit": "quote",
+                "documented_integer_truncation": 216,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "1179.00000000",
+                  "buyer_is_maker": true,
+                  "id": 1,
+                  "listing_offset_ms": 777,
+                  "price_quote_per_base": "0.11550000",
+                  "quote_amount": "136.17450000"
+                },
+                "listing_offset_ms": 778,
+                "raw_fmz_amount": 216.450216450216,
+                "side": "buy"
+              },
+              {
+                "documented_amount_unit": "quote",
+                "documented_integer_truncation": 108,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "1179.00000000",
+                  "buyer_is_maker": true,
+                  "id": 1,
+                  "listing_offset_ms": 777,
+                  "price_quote_per_base": "0.11550000",
+                  "quote_amount": "136.17450000"
+                },
+                "listing_offset_ms": 778,
+                "raw_fmz_amount": 108.225108225108,
+                "side": "buy"
+              },
+              {
+                "documented_amount_unit": "base",
+                "documented_integer_truncation": 577,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "82.00000000",
+                  "buyer_is_maker": false,
+                  "id": 14090,
+                  "listing_offset_ms": 15772,
+                  "price_quote_per_base": "7.89990000",
+                  "quote_amount": "647.79180000"
+                },
+                "listing_offset_ms": 15778,
+                "raw_fmz_amount": 577.200577200577,
+                "side": "sell"
+              }
+            ]
+          },
+          "second_trade": {
+            "base_amount": "1179.00000000",
+            "buyer_is_maker": true,
+            "id": 1,
+            "listing_offset_ms": 777,
+            "price_quote_per_base": "0.11550000",
+            "quote_amount": "136.17450000"
+          },
+          "sha256": "59713a842bf77a5c7705a40c2f26ca50e7b56a69dc8f75110032394d9cef0067"
+        },
+        "DARUSDT": {
+          "archive_url": "https://data.binance.vision/data/spot/daily/trades/DARUSDT/DARUSDT-trades-2021-11-04.zip",
+          "checksum_url": "https://data.binance.vision/data/spot/daily/trades/DARUSDT/DARUSDT-trades-2021-11-04.zip.CHECKSUM",
+          "first_public_print_clock_mock": {
+            "quote_poll_count": 2,
+            "returned_with_unchecked_empty_order_status": true,
+            "start_listing_offset_ms": 1,
+            "sum_truncated_quote_requests": 16844,
+            "unfilled_mock_calls": [
+              {
+                "documented_amount_unit": "quote",
+                "documented_integer_truncation": 8695,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "435.00000000",
+                  "buyer_is_maker": false,
+                  "id": 0,
+                  "listing_offset_ms": 0,
+                  "price_quote_per_base": "0.02300000",
+                  "quote_amount": "10.00500000"
+                },
+                "listing_offset_ms": 1,
+                "raw_fmz_amount": 8695.65217391304,
+                "side": "buy"
+              },
+              {
+                "documented_amount_unit": "quote",
+                "documented_integer_truncation": 4347,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "435.00000000",
+                  "buyer_is_maker": false,
+                  "id": 0,
+                  "listing_offset_ms": 0,
+                  "price_quote_per_base": "0.02300000",
+                  "quote_amount": "10.00500000"
+                },
+                "listing_offset_ms": 1,
+                "raw_fmz_amount": 4347.82608695652,
+                "side": "buy"
+              },
+              {
+                "documented_amount_unit": "quote",
+                "documented_integer_truncation": 2173,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "435.00000000",
+                  "buyer_is_maker": false,
+                  "id": 0,
+                  "listing_offset_ms": 0,
+                  "price_quote_per_base": "0.02300000",
+                  "quote_amount": "10.00500000"
+                },
+                "listing_offset_ms": 1,
+                "raw_fmz_amount": 2173.91304347826,
+                "side": "buy"
+              },
+              {
+                "documented_amount_unit": "quote",
+                "documented_integer_truncation": 1086,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "435.00000000",
+                  "buyer_is_maker": false,
+                  "id": 0,
+                  "listing_offset_ms": 0,
+                  "price_quote_per_base": "0.02300000",
+                  "quote_amount": "10.00500000"
+                },
+                "listing_offset_ms": 1,
+                "raw_fmz_amount": 1086.95652173913,
+                "side": "buy"
+              },
+              {
+                "documented_amount_unit": "quote",
+                "documented_integer_truncation": 543,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "435.00000000",
+                  "buyer_is_maker": false,
+                  "id": 0,
+                  "listing_offset_ms": 0,
+                  "price_quote_per_base": "0.02300000",
+                  "quote_amount": "10.00500000"
+                },
+                "listing_offset_ms": 1,
+                "raw_fmz_amount": 543.478260869565,
+                "side": "buy"
+              },
+              {
+                "documented_amount_unit": "base",
+                "documented_integer_truncation": 2898,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "238.00000000",
+                  "buyer_is_maker": true,
+                  "id": 34126,
+                  "listing_offset_ms": 15000,
+                  "price_quote_per_base": "7.77193000",
+                  "quote_amount": "1849.71934000"
+                },
+                "listing_offset_ms": 15001,
+                "raw_fmz_amount": 2898.55072463768,
+                "side": "sell"
+              }
+            ]
+          },
+          "first_trade": {
+            "base_amount": "435.00000000",
+            "buyer_is_maker": false,
+            "id": 0,
+            "listing_offset_ms": 0,
+            "price_quote_per_base": "0.02300000",
+            "quote_amount": "10.00500000"
+          },
+          "observed_first_15s_print_turnover_base": "2495709.00000000",
+          "observed_first_15s_print_turnover_quote": "21831107.72133000",
+          "rows": 1816968,
+          "second_public_print_clock_alternative": {
+            "quote_poll_count": 2,
+            "returned_with_unchecked_empty_order_status": true,
+            "start_listing_offset_ms": 316,
+            "sum_truncated_quote_requests": 3367,
+            "unfilled_mock_calls": [
+              {
+                "documented_amount_unit": "quote",
+                "documented_integer_truncation": 1739,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "991.00000000",
+                  "buyer_is_maker": true,
+                  "id": 1,
+                  "listing_offset_ms": 315,
+                  "price_quote_per_base": "0.11500000",
+                  "quote_amount": "113.96500000"
+                },
+                "listing_offset_ms": 316,
+                "raw_fmz_amount": 1739.13043478261,
+                "side": "buy"
+              },
+              {
+                "documented_amount_unit": "quote",
+                "documented_integer_truncation": 869,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "991.00000000",
+                  "buyer_is_maker": true,
+                  "id": 1,
+                  "listing_offset_ms": 315,
+                  "price_quote_per_base": "0.11500000",
+                  "quote_amount": "113.96500000"
+                },
+                "listing_offset_ms": 316,
+                "raw_fmz_amount": 869.565217391304,
+                "side": "buy"
+              },
+              {
+                "documented_amount_unit": "quote",
+                "documented_integer_truncation": 434,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "991.00000000",
+                  "buyer_is_maker": true,
+                  "id": 1,
+                  "listing_offset_ms": 315,
+                  "price_quote_per_base": "0.11500000",
+                  "quote_amount": "113.96500000"
+                },
+                "listing_offset_ms": 316,
+                "raw_fmz_amount": 434.782608695652,
+                "side": "buy"
+              },
+              {
+                "documented_amount_unit": "quote",
+                "documented_integer_truncation": 217,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "991.00000000",
+                  "buyer_is_maker": true,
+                  "id": 1,
+                  "listing_offset_ms": 315,
+                  "price_quote_per_base": "0.11500000",
+                  "quote_amount": "113.96500000"
+                },
+                "listing_offset_ms": 316,
+                "raw_fmz_amount": 217.391304347826,
+                "side": "buy"
+              },
+              {
+                "documented_amount_unit": "quote",
+                "documented_integer_truncation": 108,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "991.00000000",
+                  "buyer_is_maker": true,
+                  "id": 1,
+                  "listing_offset_ms": 315,
+                  "price_quote_per_base": "0.11500000",
+                  "quote_amount": "113.96500000"
+                },
+                "listing_offset_ms": 316,
+                "raw_fmz_amount": 108.695652173913,
+                "side": "buy"
+              },
+              {
+                "documented_amount_unit": "base",
+                "documented_integer_truncation": 579,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "373.00000000",
+                  "buyer_is_maker": true,
+                  "id": 34410,
+                  "listing_offset_ms": 15315,
+                  "price_quote_per_base": "7.77194000",
+                  "quote_amount": "2898.93362000"
+                },
+                "listing_offset_ms": 15316,
+                "raw_fmz_amount": 579.710144927536,
+                "side": "sell"
+              }
+            ]
+          },
+          "second_trade": {
+            "base_amount": "991.00000000",
+            "buyer_is_maker": true,
+            "id": 1,
+            "listing_offset_ms": 315,
+            "price_quote_per_base": "0.11500000",
+            "quote_amount": "113.96500000"
+          },
+          "sha256": "765c8a24bdffbeb6317321e117df70df69be183df42fdb19060f240024141b50"
+        }
+      },
+      "role": "Author-reported opening, historical quote pair unspecified"
+    },
+    "ENS": {
+      "listing_utc": "2021-11-10T07:00:00+00:00",
+      "official_announcement": "https://www.binance.com/en/support/announcement/detail/6dcf651bba03484b87666d49474f8c07",
+      "pairs": {
+        "ENSBTC": {
+          "archive_url": "https://data.binance.vision/data/spot/daily/trades/ENSBTC/ENSBTC-trades-2021-11-10.zip",
+          "checksum_url": "https://data.binance.vision/data/spot/daily/trades/ENSBTC/ENSBTC-trades-2021-11-10.zip.CHECKSUM",
+          "first_public_print_clock_mock": {
+            "quote_poll_count": 2,
+            "returned_with_unchecked_empty_order_status": true,
+            "start_listing_offset_ms": 1,
+            "sum_truncated_quote_requests": 594688,
+            "unfilled_mock_calls": [
+              {
+                "documented_amount_unit": "quote",
+                "documented_integer_truncation": 306936,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "0.16000000",
+                  "buyer_is_maker": false,
+                  "id": 0,
+                  "listing_offset_ms": 0,
+                  "price_quote_per_base": "0.00065160",
+                  "quote_amount": "0.00010425"
+                },
+                "listing_offset_ms": 1,
+                "raw_fmz_amount": 306936.771025169,
+                "side": "buy"
+              },
+              {
+                "documented_amount_unit": "quote",
+                "documented_integer_truncation": 153468,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "0.16000000",
+                  "buyer_is_maker": false,
+                  "id": 0,
+                  "listing_offset_ms": 0,
+                  "price_quote_per_base": "0.00065160",
+                  "quote_amount": "0.00010425"
+                },
+                "listing_offset_ms": 1,
+                "raw_fmz_amount": 153468.385512584,
+                "side": "buy"
+              },
+              {
+                "documented_amount_unit": "quote",
+                "documented_integer_truncation": 76734,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "0.16000000",
+                  "buyer_is_maker": false,
+                  "id": 0,
+                  "listing_offset_ms": 0,
+                  "price_quote_per_base": "0.00065160",
+                  "quote_amount": "0.00010425"
+                },
+                "listing_offset_ms": 1,
+                "raw_fmz_amount": 76734.1927562922,
+                "side": "buy"
+              },
+              {
+                "documented_amount_unit": "quote",
+                "documented_integer_truncation": 38367,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "0.16000000",
+                  "buyer_is_maker": false,
+                  "id": 0,
+                  "listing_offset_ms": 0,
+                  "price_quote_per_base": "0.00065160",
+                  "quote_amount": "0.00010425"
+                },
+                "listing_offset_ms": 1,
+                "raw_fmz_amount": 38367.0963781461,
+                "side": "buy"
+              },
+              {
+                "documented_amount_unit": "quote",
+                "documented_integer_truncation": 19183,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "0.16000000",
+                  "buyer_is_maker": false,
+                  "id": 0,
+                  "listing_offset_ms": 0,
+                  "price_quote_per_base": "0.00065160",
+                  "quote_amount": "0.00010425"
+                },
+                "listing_offset_ms": 1,
+                "raw_fmz_amount": 19183.5481890731,
+                "side": "buy"
+              },
+              {
+                "documented_amount_unit": "base",
+                "documented_integer_truncation": 102312,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "12.89000000",
+                  "buyer_is_maker": false,
+                  "id": 885,
+                  "listing_offset_ms": 14530,
+                  "price_quote_per_base": "0.00101780",
+                  "quote_amount": "0.01311944"
+                },
+                "listing_offset_ms": 15001,
+                "raw_fmz_amount": 102312.25700839,
+                "side": "sell"
+              }
+            ]
+          },
+          "first_trade": {
+            "base_amount": "0.16000000",
+            "buyer_is_maker": false,
+            "id": 0,
+            "listing_offset_ms": 0,
+            "price_quote_per_base": "0.00065160",
+            "quote_amount": "0.00010425"
+          },
+          "observed_first_15s_print_turnover_base": "2334.81000000",
+          "observed_first_15s_print_turnover_quote": "2.50099560",
+          "rows": 78729,
+          "second_public_print_clock_alternative": {
+            "quote_poll_count": 499,
+            "returned_with_unchecked_empty_order_status": true,
+            "start_listing_offset_ms": 90,
+            "sum_truncated_quote_requests": 271926,
+            "unfilled_mock_calls": [
+              {
+                "documented_amount_unit": "quote",
+                "documented_integer_truncation": 140350,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "1.18000000",
+                  "buyer_is_maker": false,
+                  "id": 1,
+                  "listing_offset_ms": 89,
+                  "price_quote_per_base": "0.00142500",
+                  "quote_amount": "0.00168150"
+                },
+                "listing_offset_ms": 90,
+                "raw_fmz_amount": 140350.877192982,
+                "side": "buy"
+              },
+              {
+                "documented_amount_unit": "quote",
+                "documented_integer_truncation": 70175,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "1.18000000",
+                  "buyer_is_maker": false,
+                  "id": 1,
+                  "listing_offset_ms": 89,
+                  "price_quote_per_base": "0.00142500",
+                  "quote_amount": "0.00168150"
+                },
+                "listing_offset_ms": 90,
+                "raw_fmz_amount": 70175.4385964912,
+                "side": "buy"
+              },
+              {
+                "documented_amount_unit": "quote",
+                "documented_integer_truncation": 35087,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "1.18000000",
+                  "buyer_is_maker": false,
+                  "id": 1,
+                  "listing_offset_ms": 89,
+                  "price_quote_per_base": "0.00142500",
+                  "quote_amount": "0.00168150"
+                },
+                "listing_offset_ms": 90,
+                "raw_fmz_amount": 35087.7192982456,
+                "side": "buy"
+              },
+              {
+                "documented_amount_unit": "quote",
+                "documented_integer_truncation": 17543,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "1.18000000",
+                  "buyer_is_maker": false,
+                  "id": 1,
+                  "listing_offset_ms": 89,
+                  "price_quote_per_base": "0.00142500",
+                  "quote_amount": "0.00168150"
+                },
+                "listing_offset_ms": 90,
+                "raw_fmz_amount": 17543.8596491228,
+                "side": "buy"
+              },
+              {
+                "documented_amount_unit": "quote",
+                "documented_integer_truncation": 8771,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "1.18000000",
+                  "buyer_is_maker": false,
+                  "id": 1,
+                  "listing_offset_ms": 89,
+                  "price_quote_per_base": "0.00142500",
+                  "quote_amount": "0.00168150"
+                },
+                "listing_offset_ms": 90,
+                "raw_fmz_amount": 8771.9298245614,
+                "side": "buy"
+              },
+              {
+                "documented_amount_unit": "base",
+                "documented_integer_truncation": 46783,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "150.00000000",
+                  "buyer_is_maker": false,
+                  "id": 1507,
+                  "listing_offset_ms": 29999,
+                  "price_quote_per_base": "0.00255000",
+                  "quote_amount": "0.38250000"
+                },
+                "listing_offset_ms": 30000,
+                "raw_fmz_amount": 46783.6257309942,
+                "side": "sell"
+              }
+            ]
+          },
+          "second_trade": {
+            "base_amount": "1.18000000",
+            "buyer_is_maker": false,
+            "id": 1,
+            "listing_offset_ms": 89,
+            "price_quote_per_base": "0.00142500",
+            "quote_amount": "0.00168150"
+          },
+          "sha256": "6e973c426dde9f04abc57e5f3ea4d5b95a3b6501d63a6e24bb3b90e47fee0325"
+        }
+      },
+      "role": "Exploratory follow-on BTC-quoted listing, no author-use claim"
+    },
+    "MOVR": {
+      "listing_utc": "2021-11-08T06:00:00+00:00",
+      "official_announcement": "https://www.binance.com/en/support/announcement/detail/cfef2fc1127d4a9fbeb8f29f4f223cf8",
+      "pairs": {
+        "MOVRBTC": {
+          "archive_url": "https://data.binance.vision/data/spot/daily/trades/MOVRBTC/MOVRBTC-trades-2021-11-08.zip",
+          "checksum_url": "https://data.binance.vision/data/spot/daily/trades/MOVRBTC/MOVRBTC-trades-2021-11-08.zip.CHECKSUM",
+          "first_public_print_clock_mock": {
+            "quote_poll_count": 2,
+            "returned_with_unchecked_empty_order_status": true,
+            "start_listing_offset_ms": 1,
+            "sum_truncated_quote_requests": 65321,
+            "unfilled_mock_calls": [
+              {
+                "documented_amount_unit": "quote",
+                "documented_integer_truncation": 33715,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "0.01700000",
+                  "buyer_is_maker": false,
+                  "id": 0,
+                  "listing_offset_ms": 0,
+                  "price_quote_per_base": "0.00593200",
+                  "quote_amount": "0.00010084"
+                },
+                "listing_offset_ms": 1,
+                "raw_fmz_amount": 33715.4416722859,
+                "side": "buy"
+              },
+              {
+                "documented_amount_unit": "quote",
+                "documented_integer_truncation": 16857,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "0.01700000",
+                  "buyer_is_maker": false,
+                  "id": 0,
+                  "listing_offset_ms": 0,
+                  "price_quote_per_base": "0.00593200",
+                  "quote_amount": "0.00010084"
+                },
+                "listing_offset_ms": 1,
+                "raw_fmz_amount": 16857.720836143,
+                "side": "buy"
+              },
+              {
+                "documented_amount_unit": "quote",
+                "documented_integer_truncation": 8428,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "0.01700000",
+                  "buyer_is_maker": false,
+                  "id": 0,
+                  "listing_offset_ms": 0,
+                  "price_quote_per_base": "0.00593200",
+                  "quote_amount": "0.00010084"
+                },
+                "listing_offset_ms": 1,
+                "raw_fmz_amount": 8428.86041807148,
+                "side": "buy"
+              },
+              {
+                "documented_amount_unit": "quote",
+                "documented_integer_truncation": 4214,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "0.01700000",
+                  "buyer_is_maker": false,
+                  "id": 0,
+                  "listing_offset_ms": 0,
+                  "price_quote_per_base": "0.00593200",
+                  "quote_amount": "0.00010084"
+                },
+                "listing_offset_ms": 1,
+                "raw_fmz_amount": 4214.43020903574,
+                "side": "buy"
+              },
+              {
+                "documented_amount_unit": "quote",
+                "documented_integer_truncation": 2107,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "0.01700000",
+                  "buyer_is_maker": false,
+                  "id": 0,
+                  "listing_offset_ms": 0,
+                  "price_quote_per_base": "0.00593200",
+                  "quote_amount": "0.00010084"
+                },
+                "listing_offset_ms": 1,
+                "raw_fmz_amount": 2107.21510451787,
+                "side": "buy"
+              },
+              {
+                "documented_amount_unit": "base",
+                "documented_integer_truncation": 11238,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "0.26700000",
+                  "buyer_is_maker": false,
+                  "id": 704,
+                  "listing_offset_ms": 14976,
+                  "price_quote_per_base": "0.00714400",
+                  "quote_amount": "0.00190744"
+                },
+                "listing_offset_ms": 15001,
+                "raw_fmz_amount": 11238.4805574286,
+                "side": "sell"
+              }
+            ]
+          },
+          "first_trade": {
+            "base_amount": "0.01700000",
+            "buyer_is_maker": false,
+            "id": 0,
+            "listing_offset_ms": 0,
+            "price_quote_per_base": "0.00593200",
+            "quote_amount": "0.00010084"
+          },
+          "observed_first_15s_print_turnover_base": "200.81600000",
+          "observed_first_15s_print_turnover_quote": "1.42398950",
+          "rows": 14553,
+          "second_public_print_clock_alternative": {
+            "quote_poll_count": 3496,
+            "returned_with_unchecked_empty_order_status": false,
+            "start_listing_offset_ms": 159,
+            "sum_truncated_quote_requests": 51941,
+            "unfilled_mock_calls": [
+              {
+                "documented_amount_unit": "quote",
+                "documented_integer_truncation": 26809,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "0.01700000",
+                  "buyer_is_maker": false,
+                  "id": 1,
+                  "listing_offset_ms": 158,
+                  "price_quote_per_base": "0.00746000",
+                  "quote_amount": "0.00012682"
+                },
+                "listing_offset_ms": 159,
+                "raw_fmz_amount": 26809.6514745308,
+                "side": "buy"
+              },
+              {
+                "documented_amount_unit": "quote",
+                "documented_integer_truncation": 13404,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "0.01700000",
+                  "buyer_is_maker": false,
+                  "id": 1,
+                  "listing_offset_ms": 158,
+                  "price_quote_per_base": "0.00746000",
+                  "quote_amount": "0.00012682"
+                },
+                "listing_offset_ms": 159,
+                "raw_fmz_amount": 13404.8257372654,
+                "side": "buy"
+              },
+              {
+                "documented_amount_unit": "quote",
+                "documented_integer_truncation": 6702,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "0.01700000",
+                  "buyer_is_maker": false,
+                  "id": 1,
+                  "listing_offset_ms": 158,
+                  "price_quote_per_base": "0.00746000",
+                  "quote_amount": "0.00012682"
+                },
+                "listing_offset_ms": 159,
+                "raw_fmz_amount": 6702.41286863271,
+                "side": "buy"
+              },
+              {
+                "documented_amount_unit": "quote",
+                "documented_integer_truncation": 3351,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "0.01700000",
+                  "buyer_is_maker": false,
+                  "id": 1,
+                  "listing_offset_ms": 158,
+                  "price_quote_per_base": "0.00746000",
+                  "quote_amount": "0.00012682"
+                },
+                "listing_offset_ms": 159,
+                "raw_fmz_amount": 3351.20643431635,
+                "side": "buy"
+              },
+              {
+                "documented_amount_unit": "quote",
+                "documented_integer_truncation": 1675,
+                "fmz_price_argument": -1,
+                "last_print": {
+                  "base_amount": "0.01700000",
+                  "buyer_is_maker": false,
+                  "id": 1,
+                  "listing_offset_ms": 158,
+                  "price_quote_per_base": "0.00746000",
+                  "quote_amount": "0.00012682"
+                },
+                "listing_offset_ms": 159,
+                "raw_fmz_amount": 1675.60321715818,
+                "side": "buy"
+              }
+            ]
+          },
+          "second_trade": {
+            "base_amount": "0.01700000",
+            "buyer_is_maker": false,
+            "id": 1,
+            "listing_offset_ms": 158,
+            "price_quote_per_base": "0.00746000",
+            "quote_amount": "0.00012682"
+          },
+          "sha256": "48a7d60e860b688deab5d17da8ed9db04a1b2340af483932b793f400832eca45"
+        }
+      },
+      "role": "Exploratory follow-on BTC-quoted listing, no author-use claim"
+    }
+  },
+  "results": [],
+  "source_audit": {
+    "calls": [
+      [
+        2,
+        "Log"
+      ],
+      [
+        2,
+        "exchange.GetAccount"
+      ],
+      [
+        3,
+        "Log"
+      ],
+      [
+        3,
+        "exchange.GetCurrency"
+      ],
+      [
+        5,
+        "exchange.GetTicker"
+      ],
+      [
+        7,
+        "Log"
+      ],
+      [
+        8,
+        "exchange.SetPrecision"
+      ],
+      [
+        10,
+        "exchange.Buy"
+      ],
+      [
+        11,
+        "exchange.Buy"
+      ],
+      [
+        12,
+        "exchange.Buy"
+      ],
+      [
+        13,
+        "exchange.Buy"
+      ],
+      [
+        14,
+        "exchange.Buy"
+      ],
+      [
+        15,
+        "Sleep"
+      ],
+      [
+        18,
+        "exchange.GetTicker"
+      ],
+      [
+        20,
+        "exchange.Sell"
+      ],
+      [
+        21,
+        "Log"
+      ],
+      [
+        24,
+        "Sleep"
+      ],
+      [
+        27,
+        "Sleep"
+      ],
+      [
+        30,
+        "Sleep"
+      ]
+    ],
+    "document_sha256": "b53c9680909c6640b0af00566160eec148e90d8a25b285b33d0b8ea506bbcf13",
+    "exact_fmz_public_preview_match": true,
+    "extracted_python_sha256": "28f948c182d18f238e54ac794af7e6131a0a5f5157b03553dacae3f1335daa8a"
+  },
+  "sources": {
+    "binance_2021_bnb_fee_discount": "https://www.binance.com/en/support/announcement/detail/2af5831727164545b8a2c665fae8bc04",
+    "binance_public_data_schema": "https://github.com/binance/binance-public-data/",
+    "binance_quote_order_qty_2019_enablement": "https://github.com/binance/binance-spot-api-docs/blob/master/CHANGELOG.md#2019-11-22",
+    "binance_standard_spot_fee": "https://www.binance.com/en/support/faq/detail/115000429332",
+    "fmz_binance_spot_amount_units": "https://www.fmz.com/syntax-guide/exchanges/cex/binance",
+    "fmz_historical_precision_documentation": "https://www.fmz.com/bbs-topic/5447",
+    "original_fmz": "https://www.fmz.com/strategy/324178",
+    "pinned_source": "https://github.com/fmzquant/strategies/blob/7853bb2bf262c4567ac238d3552d97f0e50cb801/%E5%86%B2%E5%B8%81%E5%AE%89%E6%96%B0%E4%B8%8A%E5%B8%81%E5%BC%80%E7%9B%98.md"
+  },
+  "strategy_id": 1384
+}

@@ -1,0 +1,155 @@
+{
+  "catalogue_source_revision": "7853bb2bf262c4567ac238d3552d97f0e50cb801",
+  "coverage": [
+    [
+      115,
+      "Excluded · Published BTC target-position follower",
+      "The original FMZ publication and pinned source verify a spot-position executor. It consumes externally calculated UDP targets and supplies no V-reversal decision formula or autonomous entry/exit policy. The published client is covered by local mechanics checks. The upstream signal strategy remains unevaluable without its producer or dated signal records and matched account/venue evidence."
+    ]
+  ],
+  "mechanics_fixture": {
+    "explicit_upstream_zero_before_termination": {
+      "ack_count": 5,
+      "final_stocks": 0.0,
+      "orders": [
+        [
+          "buy",
+          110,
+          0.11
+        ],
+        [
+          "sell",
+          -1,
+          0.12
+        ],
+        [
+          "sell",
+          -1,
+          0.04
+        ]
+      ],
+      "ticker_reads": 3
+    },
+    "repeated_target_when_buy_fill_not_visible": {
+      "ack_count": 2,
+      "final_stocks": 0.05,
+      "orders": [
+        [
+          "buy",
+          110,
+          0.11
+        ],
+        [
+          "buy",
+          110,
+          0.11
+        ]
+      ],
+      "ticker_reads": 2
+    },
+    "scope": "Exact pinned trade and recSig function bodies only. Synthetic input, fake exchange and fake datagram transport, local literal parsing substitute. Original main and network never started. No economic history or performance score inferred.",
+    "unchanged_target_and_termination": {
+      "ack_count": 4,
+      "final_stocks": 0.04,
+      "orders": [
+        [
+          "buy",
+          110,
+          0.11
+        ],
+        [
+          "sell",
+          -1,
+          0.12
+        ]
+      ],
+      "ticker_reads": 2
+    }
+  },
+  "protocol_and_source_scope": {
+    "input": "Old Python UDP receives a symbol-to-target-holdings mapping computed outside the client. No timestamp, sequence number, fill identifier, or venue identifier is read from a signal payload.",
+    "local_formula": "round(external target × 0.1, 4), compared with stored rounded Stocks. Ticker is queried only after the target differs from those holdings.",
+    "missing_historical_inputs": [
+      "Identifiable upstream producer or complete published original timestamped datagram sequence",
+      "Bound FMZ venue/pair, starting holdings and fill/account updates",
+      "Market quotes aligned to receipt/submit time, actual fee terms and terminal position"
+    ],
+    "order_mapping": "Positive difference submits a buy limit at the observed ask plus 10; negative difference submits a market sell through the FMZ -1 convention. The configured exchange/current pair is reused, even when a different dictionary key appears. The local string 'buy-market' is unused.",
+    "state": "Starting inventory and a 60-tick heartbeat refresh read the configured account. After an order the strategy rereads available Stocks without querying order status.",
+    "terminal_policy": "A zero upstream target can request a complete sell. Programme termination closes the receiver thread and has no flatten/cancel path."
+  },
+  "results": [],
+  "source_audit": {
+    "author_profile_public_lives_count": 0,
+    "author_profile_public_strategy_count": 1,
+    "author_profile_public_topics_count": 0,
+    "code_sha256": "db3ac8393adda86204809dd1fc09b6b1c78eb482b47313db1966efeeeff025f3",
+    "document_sha256": "2c37cfb5a50ddecb80c78a6ef4358f483a8b7c9e9ed78301da08a441a9bede07",
+    "exchange_call_sites": [
+      [
+        26,
+        "exchange.GetTicker"
+      ],
+      [
+        31,
+        "exchange.Buy"
+      ],
+      [
+        38,
+        "exchange.Sell"
+      ],
+      [
+        42,
+        "exchange.GetAccount"
+      ],
+      [
+        101,
+        "exchange.GetAccount"
+      ],
+      [
+        133,
+        "exchange.GetAccount"
+      ]
+    ],
+    "exporter_modified_local_display": "2018-09-27 21:45:01",
+    "line_basis": "One-based lines in the exported Python source block",
+    "live_preview_source_matches_export": true,
+    "publisher_created_local_display": "2018-09-17 22:00:11",
+    "publisher_public_comments": 0,
+    "wire_call_sites": [
+      [
+        58,
+        "c.recvfrom"
+      ],
+      [
+        77,
+        "c.sendto"
+      ],
+      [
+        82,
+        "eval"
+      ],
+      [
+        91,
+        "c.sendto"
+      ],
+      [
+        113,
+        "c.sendto"
+      ],
+      [
+        114,
+        "c.recvfrom"
+      ]
+    ]
+  },
+  "sources": {
+    "archived_source": "https://github.com/fmzquant/strategies/blob/7853bb2bf262c4567ac238d3552d97f0e50cb801/BTC-V%E5%8F%8D%E7%AD%96%E7%95%A5.md",
+    "author_profile": "https://www.fmz.com/user/8e13fa4489380f8531589af72649dc8c",
+    "fmz_current_pair_semantics": "https://www.fmz.com/syntax-guide/fun/trade",
+    "fmz_order_semantics": "https://www.fmz.com/bbs-topic/9091",
+    "fmz_python_tools_listing": "https://www.fmz.com/square/9/s%3Atag%3APython/1",
+    "original_fmz_listing": "https://www.fmz.com/strategy/117202"
+  },
+  "strategy_id": 115
+}
