@@ -1,0 +1,261 @@
+{
+  "schema_version": 1,
+  "id": 6165,
+  "title": "OKX knock-in fixed coupon note",
+  "coverage": [
+    [
+      6165,
+      "Pending · public OKX OTC booking boundary and dated post-fixing delivery sensitivity verified",
+      "OKX Singapore documents restricted app-product access and the OTC master requires separately issued confirmation. A 100-trade public RFQ sample contains only listed BTC/ETH option legs. Three issuer endpoints agree on 88 complete BTC spot/index hours after the prior adverse expiry; the illustrative conversion marks 70,842.10–79,753.09 USDT before coupons, without linked note acceptance, charges or actual credit."
+    ]
+  ],
+  "results": [],
+  "metrics": {
+    "complete_public_hourly_rows_per_series": 88,
+    "public_rfqs_inspected": 100,
+    "qualifying_terminal_notes": 0
+  },
+  "publisher_app_availability": {
+    "issuer_date": "2026-10-22",
+    "first_party": "https://www.okx.com/en-sg/learn/singapore-structured-products",
+    "locale_mirror": "https://www.okx.com/en-eu/learn/singapore-structured-products",
+    "access": "October Singapore expansion describes eligible accredited investors or users with derivative access, and in-app live terms and subscription. The cited article says the products are unavailable via the web platform.",
+    "settlement_missing": "No issued order terms, funding posting or credit for a named note in the checked app announcement."
+  },
+  "issuer_admission_and_credit_clock": {
+    "master_terms": "https://www.okx.com/en-gb/help/structured-products-subscription-terms",
+    "specific_terms": "https://www.okx.com/en-us/help/fixed-coupon-product-terms",
+    "australian_terms": "https://www.okx.com/en-au/help/fixed-coupon-product-terms-au",
+    "platform_and_bilateral_order_boundary": "Master §4.3 requires OKX to send its confirmation before negotiated OTC is legally binding. Interim market terms are indicative. In-app status, when available for that route, is described as a reference.",
+    "operational_delivery_clock": "Product terms §5.2(10) target settlement on coupon date or within two business days of expiry/termination, without a specific time guarantee."
+  },
+  "listed_block_tape_boundary": {
+    "published_api_documentation": "https://www.okx.com/docs-v5/en/#block-trading-rest-api-get-public-multi-leg-transactions-of-block-trades",
+    "public_blocks_in_identical_regional_sample": 100,
+    "first_and_last_reported_block_execution_utc": [
+      "2026-11-28T13:11:22.390000+00:00",
+      "2026-12-01T15:18:39.360000+00:00"
+    ],
+    "sample_legs": 139,
+    "listed_option_legs_by_market": {
+      "BTC-USD": 76,
+      "BTC-USD_UM": 26,
+      "ETH-USD": 33,
+      "ETH-USD_UM": 4
+    },
+    "visible_leg_fields": [
+      "instId",
+      "px",
+      "side",
+      "sz",
+      "tradeId"
+    ],
+    "scope": "Bounded public RFQ tape sample. Optional listed block hedges are single/multiple leg records and do not link FCN order terms, coupon schedule or wallet credits. This sample does not establish absence across historical dates."
+  },
+  "conditional_prior_absolute_vs_ratio_context": {
+    "source_report_sha256": "bdafd695c9ddf45ca9464787d3e94d438695ac9f3f2d14d2ae6531eeaee23a19",
+    "source_market_window_sha256": "5b6188e635c4983a9d6b7575a79429ca8bda4ec7c53562949ebd0080a2517d75",
+    "synthetic_issue_date": "2026-10-24",
+    "synthetic_expiry_date": "2026-11-21",
+    "illustration_initial_spot_usd": "90000",
+    "illustration_strike_usdt_proxy": "81000",
+    "illustration_barrier_usdt_proxy": "63000",
+    "actual_public_listed_option_entry_benchmark_usd": "80707.2198339690374691",
+    "listed_fixing_before_maturity": {
+      "price": "61677.0862709764613132",
+      "n_option_contracts": 108,
+      "ts": 1795161600000
+    },
+    "listed_fixing_at_maturity": {
+      "price": "58004.2681271767217166",
+      "n_option_contracts": 62,
+      "ts": 1795248000000
+    },
+    "absolute_strike_percent_above_public_entry_proxy": "0.3627682463022145255307180989022342501179900",
+    "base_case_scope": "Nominal illustrative levels only. Public entry benchmark was beneath the absolute strike, so the issuer illustration is not a replication of the depicted 90,000 spot or a verified offered note.",
+    "ratio_matched_strike_price_in_USD_proxy": "72636.497850572133722190",
+    "ratio_matched_KI_barrier_price_in_USD_proxy": "56495.053883778326228370",
+    "earliest_own_scope_date_of_minimum_lower_barrier_observation": "2026-11-21",
+    "minimum_all_28_observation_lower_bounds_usd": "57748.4",
+    "ratio_replay_branch_if_own_listed_reference_applies": "Principal retained in investment currency because no KI occurred under the tighter ratio threshold. Distinct illustrative comparison.",
+    "range_coverage": 28,
+    "payout_scope": "Conditional only, no investor note identified."
+  },
+  "conditional_post_fixing_mark_stress": {
+    "spot": {
+      "closed_hourly_rows": 88,
+      "first_hour": [
+        "1795248000000",
+        "57996.4",
+        "58146.3",
+        "57382.1",
+        "57803.7",
+        "650.70866775",
+        "37580571.355877356",
+        "37580571.355877356",
+        "1"
+      ],
+      "final_hour": [
+        "1795561200000",
+        "59990.4",
+        "60065.2",
+        "59769.4",
+        "59827.3",
+        "98.12376915",
+        "5879957.43030731",
+        "5879957.43030731",
+        "1"
+      ],
+      "minimum_hour_open_utc": "2026-11-21T08:00:00+00:00",
+      "maximum_hour_open_utc": "2026-11-23T14:00:00+00:00",
+      "lowest_observed_price": "57382.1",
+      "highest_observed_price": "64600",
+      "full_time_bounds_utc": [
+        "2026-11-21T08:00:00+00:00",
+        "2026-11-25T00:00:00+00:00"
+      ]
+    },
+    "conditional_first_hour_open": {
+      "mark_price_usdt_per_btc": "57996.4",
+      "received_btc_if_converted": "1.2345679012345679012345679012345679012345679",
+      "principal_usdt_equivalent": "71600.493827160493827160493827160493827160494",
+      "principal_pnl_usdt_before_coupon_cost": "-28399.506172839506172839506172839506172839506",
+      "total_coupon_usdt_per_annual_percentage_point": "76.712328767123287671232876712328767123287671",
+      "break_even_coupon_simple_apr_percent_excluding_fees": "370.20784832451499118165784832451499118165785"
+    },
+    "conditional_minimum_spot_mark": {
+      "mark_price_usdt_per_btc": "57382.1",
+      "received_btc_if_converted": "1.2345679012345679012345679012345679012345679",
+      "principal_usdt_equivalent": "70842.098765432098765432098765432098765432099",
+      "principal_pnl_usdt_before_coupon_cost": "-29157.901234567901234567901234567901234567901",
+      "total_coupon_usdt_per_annual_percentage_point": "76.712328767123287671232876712328767123287671",
+      "break_even_coupon_simple_apr_percent_excluding_fees": "380.09406966490299823633156966490299823633157"
+    },
+    "conditional_maximum_spot_mark": {
+      "mark_price_usdt_per_btc": "64600",
+      "received_btc_if_converted": "1.2345679012345679012345679012345679012345679",
+      "principal_usdt_equivalent": "79753.086419753086419753086419753086419753086",
+      "principal_pnl_usdt_before_coupon_cost": "-20246.913580246913580246913580246913580246914",
+      "total_coupon_usdt_per_annual_percentage_point": "76.712328767123287671232876712328767123287671",
+      "break_even_coupon_simple_apr_percent_excluding_fees": "263.93298059964726631393298059964726631393299"
+    },
+    "index": {
+      "closed_hourly_rows": 88,
+      "first_hour": [
+        "1795248000000",
+        "57880",
+        "58026.1",
+        "57275.5",
+        "57694.1",
+        "1"
+      ],
+      "final_hour": [
+        "1795561200000",
+        "59893.1",
+        "59979.5",
+        "59682.9",
+        "59745.2",
+        "1"
+      ],
+      "minimum_hour_open_utc": "2026-11-21T08:00:00+00:00",
+      "maximum_hour_open_utc": "2026-11-23T14:00:00+00:00",
+      "lowest_observed_price": "57275.5",
+      "highest_observed_price": "64514.9",
+      "full_time_bounds_utc": [
+        "2026-11-21T08:00:00+00:00",
+        "2026-11-25T00:00:00+00:00"
+      ]
+    },
+    "time_model": "Expiry Sat Nov 21 at 08:00 UTC through the end of the second following Monday–Friday UTC weekday. Holiday regime, actual note credit time and guarantee are unspecified. Clause 5.2(10) describes an operational target, so price window is a modeled stress only.",
+    "value_model": "Market marks on the conditional 1.2345679012 BTC delivered from 100,000/81,000. The price extremes are unsigned hourly highs/lows rather than simulated executable closes. Coupons, fee or sale are not observed."
+  },
+  "market_input_receipts": {
+    "receipt-window-spot-openapi.okx.com.json": {
+      "url": "https://openapi.okx.com/api/v5/market/history-candles?instId=BTC-USDT&bar=1H&before=1795247999999&after=1795564800000&limit=100",
+      "sha256": "e83c00b87ae0ec1731be1eee40118da2a0624772580ef8db448d36bddf29a97a",
+      "bytes": 10367,
+      "status": 200,
+      "code": "0",
+      "rows": 88,
+      "received_utc": "2026-12-01T15:39:24.711695+00:00"
+    },
+    "receipt-window-index-openapi.okx.com.json": {
+      "url": "https://openapi.okx.com/api/v5/market/history-index-candles?instId=BTC-USD&bar=1H&before=1795247999999&after=1795564800000&limit=100",
+      "sha256": "1960413b4890b3cf7d21a758cbf99928b0f5c771286c799f471a549b1e7092e0",
+      "bytes": 5408,
+      "status": 200,
+      "code": "0",
+      "rows": 88,
+      "received_utc": "2026-12-01T15:39:24.720150+00:00"
+    },
+    "public-block-openapi.okx.com.json": {
+      "url": "https://openapi.okx.com/api/v5/rfq/public-trades",
+      "sha256": "681480a897334200fc952585b3129ff0d8e170a9b163b2764d37e79cfd8b7dc0",
+      "bytes": 26524,
+      "status": 200,
+      "code": "0",
+      "rows": 100,
+      "received_utc": "2026-12-01T15:39:24.736002+00:00"
+    },
+    "receipt-window-spot-tr.okx.com.json": {
+      "url": "https://tr.okx.com/api/v5/market/history-candles?instId=BTC-USDT&bar=1H&before=1795247999999&after=1795564800000&limit=100",
+      "sha256": "e83c00b87ae0ec1731be1eee40118da2a0624772580ef8db448d36bddf29a97a",
+      "bytes": 10367,
+      "status": 200,
+      "code": "0",
+      "rows": 88,
+      "received_utc": "2026-12-01T15:39:24.739993+00:00"
+    },
+    "receipt-window-index-tr.okx.com.json": {
+      "url": "https://tr.okx.com/api/v5/market/history-index-candles?instId=BTC-USD&bar=1H&before=1795247999999&after=1795564800000&limit=100",
+      "sha256": "1960413b4890b3cf7d21a758cbf99928b0f5c771286c799f471a549b1e7092e0",
+      "bytes": 5408,
+      "status": 200,
+      "code": "0",
+      "rows": 88,
+      "received_utc": "2026-12-01T15:39:24.752140+00:00"
+    },
+    "public-block-tr.okx.com.json": {
+      "url": "https://tr.okx.com/api/v5/rfq/public-trades",
+      "sha256": "681480a897334200fc952585b3129ff0d8e170a9b163b2764d37e79cfd8b7dc0",
+      "bytes": 26524,
+      "status": 200,
+      "code": "0",
+      "rows": 100,
+      "received_utc": "2026-12-01T15:39:24.936845+00:00"
+    },
+    "receipt-window-spot-us.okx.com.json": {
+      "url": "https://us.okx.com/api/v5/market/history-candles?instId=BTC-USDT&bar=1H&before=1795247999999&after=1795564800000&limit=100",
+      "sha256": "e83c00b87ae0ec1731be1eee40118da2a0624772580ef8db448d36bddf29a97a",
+      "bytes": 10367,
+      "status": 200,
+      "code": "0",
+      "rows": 88,
+      "received_utc": "2026-12-01T15:39:25.712514+00:00"
+    },
+    "receipt-window-index-us.okx.com.json": {
+      "url": "https://us.okx.com/api/v5/market/history-index-candles?instId=BTC-USD&bar=1H&before=1795247999999&after=1795564800000&limit=100",
+      "sha256": "1960413b4890b3cf7d21a758cbf99928b0f5c771286c799f471a549b1e7092e0",
+      "bytes": 5408,
+      "status": 200,
+      "code": "0",
+      "rows": 88,
+      "received_utc": "2026-12-01T15:39:25.873774+00:00"
+    },
+    "public-block-us.okx.com.json": {
+      "url": "https://us.okx.com/api/v5/rfq/public-trades",
+      "error": "JSONDecodeError"
+    }
+  },
+  "remaining_requirement": "Same issuer-confirmed note order with exact dates, underlying reference and sampling, strike/barrier, rate/amount, actual principal and coupon credit times and currencies, and fees.",
+  "refs": [
+    "https://www.okx.com/en-sg/learn/singapore-structured-products",
+    "https://www.okx.com/en-eu/learn/singapore-structured-products",
+    "https://www.okx.com/en-gb/help/structured-products-subscription-terms",
+    "https://www.okx.com/en-us/help/fixed-coupon-product-terms",
+    "https://www.okx.com/en-au/help/fixed-coupon-product-terms-au",
+    "https://www.okx.com/en-us/help/okx-otc-structured-products-now-live",
+    "https://www.okx.com/docs-v5/en/#block-trading-rest-api-get-public-multi-leg-transactions-of-block-trades",
+    "https://www.okx.com/docs-v5/en/#rest-api-market-data-get-candlesticks-history"
+  ]
+}

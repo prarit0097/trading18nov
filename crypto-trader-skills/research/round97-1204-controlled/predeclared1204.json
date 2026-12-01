@@ -1,0 +1,36 @@
+{
+  "id": 1204,
+  "frozen_r96_report_sha256": "2d476fb3ab4bc6aae3877378d6d94eaa02a42e590d8ccbd3c6ccd9ce38edcb54",
+  "route": [
+    "ETHDAI",
+    "ETHBTC",
+    "BTCDAI"
+  ],
+  "start_utc": "2022-07-01T00:29:28Z",
+  "max_observation_seconds": 45,
+  "primary_latency_ms": 20,
+  "sensitivity_latency_ms": [
+    10,
+    40
+  ],
+  "authored_mode": "Buy only",
+  "maker_quantity_cap_eth": 2,
+  "min_hedge_eth": 1,
+  "max_hedge_eth": [
+    1,
+    2
+  ],
+  "reason": "The 1-ETH source default slices a two-ETH maker order. Matching the published maximum-hedge setting to the existing two-ETH entry cap assesses whether a single parcel reduces the timing and settlement exposure of splitting that exact order. Keep both declared configurations at all three existing latency settings. The July event is already known, so this is an in-sample execution audit, not independent strategy validation.",
+  "unchanged": [
+    "source code",
+    "maker/cancel spread parameters",
+    "quote freshness and stale-snapshot limit",
+    "passive maker activation and price-time witness",
+    "conservative quote depletion",
+    "lot precision",
+    "seed DAI"
+  ],
+  "closure": "No working orders and independently exact ETH and BTC inventory equals initial balances. Model fees in a separately funded BNB account under the published June 2022 discount; preserve actual received-asset fees as a failure sensitivity if useful. No dust buyback or new terminal policy.",
+  "disclosure": "Previous R96 lots were observed before this analysis. Because the tape and candidate are already examined, any resulting supported alternate is retrospective even with fixed configuration and sensitivity grid. No actual author account ownership or fills.",
+  "status": "frozen before the R97 matched-size run"
+}

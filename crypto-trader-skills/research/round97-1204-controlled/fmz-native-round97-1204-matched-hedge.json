@@ -1,0 +1,851 @@
+{
+  "id": 1204,
+  "title": "Triangular arbitrage from small-asset order-book spreads",
+  "status": "tested_bounded_in_sample_source_configuration",
+  "coverage": [
+    [
+      1204,
+      "Tested · one dated Binance triangle, author-configured sizing sensitivity",
+      "Exactly one flat 40 ms replay of the unchanged public Buy-only source and matched two-ETH hedge cap. The 20 ms primary and all other active cells retain inventory. Predeclared grid refers to an already examined July clip. The single positive close does not estimate future win probability or original author-account outcomes."
+    ]
+  ],
+  "results": [
+    {
+      "id": 1204,
+      "group": "FMZ Buy-only matched-size triangle / 40ms in-sample sensitivity",
+      "period": "2022-07-01 00:29:28.000–00:29:29.280 UTC",
+      "market": "Binance spot ETHDAI / ETHBTC / BTCDAI",
+      "quote_currency": "DAI",
+      "exit": "Original hedge sells exact 2 ETH and 0.10685 BTC; zero outstanding ETH/BTC inventory.",
+      "interval": "40 ms modeled exchange-call latency, volume and BBO event replay",
+      "trades": 1,
+      "unsettled": 0,
+      "gross_wins": 1,
+      "fee_wins": 1,
+      "net_wins": 1,
+      "gross": 9.517653,
+      "fees": 4.93646746125,
+      "after_fees": 4.58118553875,
+      "net": 4.58118553875,
+      "execution": 0,
+      "funding": 0,
+      "gross_dd": 0,
+      "fee_dd": 0,
+      "net_dd": 0,
+      "net_dd_pct": 0,
+      "realized_gross": 9.517653,
+      "realized_after_fees": 4.58118553875,
+      "realized_net": 4.58118553875
+    }
+  ],
+  "source_link": "https://www.fmz.com/strategy/365407",
+  "source_markdown_sha256": "3643778b0d91207ff548bb25b594067a545fa298245f0fd3027f1acdfe59fb36",
+  "source_javascript_sha256": "63a3109b8be1f6c7d04adeaed86a0592c1143d856462fbd3e8a689506dfe3aba",
+  "frozen_baseline": "Round96 fmz-native-round96-1204-maker-btc-dust.json",
+  "frozen_baseline_sha256": "2d476fb3ab4bc6aae3877378d6d94eaa02a42e590d8ccbd3c6ccd9ce38edcb54",
+  "archive_stage_sha256": "2765ed35c5ca90f1929d16e7127e51f67ef408465068fb626465301ed61f280c",
+  "repeat_runtime_sha256": "7edb74cbf20bce1fbe56378d7237d464ff598251ce5b97b248c99983e3d43d2c",
+  "fixed_experiment": {
+    "id": 1204,
+    "frozen_r96_report_sha256": "2d476fb3ab4bc6aae3877378d6d94eaa02a42e590d8ccbd3c6ccd9ce38edcb54",
+    "route": [
+      "ETHDAI",
+      "ETHBTC",
+      "BTCDAI"
+    ],
+    "start_utc": "2022-07-01T00:29:28Z",
+    "max_observation_seconds": 45,
+    "primary_latency_ms": 20,
+    "sensitivity_latency_ms": [
+      10,
+      40
+    ],
+    "authored_mode": "Buy only",
+    "maker_quantity_cap_eth": 2,
+    "min_hedge_eth": 1,
+    "max_hedge_eth": [
+      1,
+      2
+    ],
+    "reason": "The 1-ETH source default slices a two-ETH maker order. Matching the published maximum-hedge setting to the existing two-ETH entry cap assesses whether a single parcel reduces the timing and settlement exposure of splitting that exact order. Keep both declared configurations at all three existing latency settings. The July event is already known, so this is an in-sample execution audit, not independent strategy validation.",
+    "unchanged": [
+      "source code",
+      "maker/cancel spread parameters",
+      "quote freshness and stale-snapshot limit",
+      "passive maker activation and price-time witness",
+      "conservative quote depletion",
+      "lot precision",
+      "seed DAI"
+    ],
+    "closure": "No working orders and independently exact ETH and BTC inventory equals initial balances. Model fees in a separately funded BNB account under the published June 2022 discount; preserve actual received-asset fees as a failure sensitivity if useful. No dust buyback or new terminal policy.",
+    "disclosure": "Previous R96 lots were observed before this analysis. Because the tape and candidate are already examined, any resulting supported alternate is retrospective even with fixed configuration and sensitivity grid. No actual author account ownership or fills.",
+    "status": "frozen before the R97 matched-size run"
+  },
+  "independent_six_cell_results_and_test_control": {
+    "raw_repeat_sha256": "7edb74cbf20bce1fbe56378d7237d464ff598251ce5b97b248c99983e3d43d2c",
+    "official_maker_trade_matches": 19273,
+    "cases": [
+      {
+        "scope": "published Test",
+        "orders": 0
+      },
+      {
+        "max_hedge_eth": 1,
+        "latency_us": 10000,
+        "maker_accepted_us": 1656635368010000,
+        "maker_filled_us": 1656635368218459,
+        "final_active_order_count": 0,
+        "source_pending_eth": "0",
+        "terminal_eth": "0.0000",
+        "terminal_btc": "0.0000075266",
+        "exact_flat": false,
+        "gross_dai": "10.1344944",
+        "fee_dai_equivalent": "4.93750887968717400",
+        "net_dai_after_modeled_fees_before_residue_mark": "5.19698552031282600",
+        "retained_mark_dai": "0.154780916232",
+        "terminal_bid_marked_net_dai": "5.35176643654482600",
+        "bnb_initial": "0.1",
+        "bnb_modeled_debit": "0.02220102913528405575539568346",
+        "bnb_modeled_remaining": "0.07779897086471594424460431654",
+        "fee_conversions": [
+          {
+            "leg": "ETHDAI",
+            "dai_equivalent": "0.71787515850",
+            "bnb": "0.003227855928507194244604316547",
+            "bnb_dai_trade_id": "816992",
+            "conversion_age_us": 6100386,
+            "historical_bnb_dai_price": "222.40000000"
+          },
+          {
+            "leg": "ETHDAI",
+            "dai_equivalent": "0.92279484150",
+            "bnb": "0.004149257380845323741007194245",
+            "bnb_dai_trade_id": "816992",
+            "conversion_age_us": 6100459,
+            "historical_bnb_dai_price": "222.40000000"
+          },
+          {
+            "leg": "ETHBTC",
+            "dai_equivalent": "0.82429577711717400",
+            "bnb": "0.003706365904303839928057553957",
+            "bnb_dai_trade_id": "816992",
+            "conversion_age_us": 6932000,
+            "historical_bnb_dai_price": "222.40000000"
+          },
+          {
+            "leg": "BTCDAI",
+            "dai_equivalent": "0.824170760400",
+            "bnb": "0.003705803778776978417266187050",
+            "bnb_dai_trade_id": "816992",
+            "conversion_age_us": 6952000,
+            "historical_bnb_dai_price": "222.40000000"
+          },
+          {
+            "leg": "ETHBTC",
+            "dai_equivalent": "0.8242722317700",
+            "bnb": "0.003706260034937050359712230216",
+            "bnb_dai_trade_id": "816992",
+            "conversion_age_us": 7032000,
+            "historical_bnb_dai_price": "222.40000000"
+          },
+          {
+            "leg": "BTCDAI",
+            "dai_equivalent": "0.824100110400",
+            "bnb": "0.003705486107913669064748201439",
+            "bnb_dai_trade_id": "816992",
+            "conversion_age_us": 7052000,
+            "historical_bnb_dai_price": "222.40000000"
+          }
+        ],
+        "hedge_orders": [
+          {
+            "leg": 1,
+            "submitted_us": 1656635369040000,
+            "arrived_us": 1656635369050000,
+            "market_data_age_us": 59319,
+            "requested": "1",
+            "executed": "1",
+            "proceeds": "0.0534445266",
+            "levels": [
+              [
+                "0.053445",
+                "0.5266"
+              ],
+              [
+                "0.053444",
+                "0.4734"
+              ]
+            ]
+          },
+          {
+            "leg": 2,
+            "submitted_us": 1656635369060000,
+            "arrived_us": 1656635369070000,
+            "market_data_age_us": 276145,
+            "requested": "0.05344452659999999",
+            "executed": "0.05344",
+            "proceeds": "1098.8943472",
+            "levels": [
+              [
+                "20564.52",
+                "0.03"
+              ],
+              [
+                "20561.38",
+                "0.02344"
+              ]
+            ]
+          },
+          {
+            "leg": 1,
+            "submitted_us": 1656635369140000,
+            "arrived_us": 1656635369150000,
+            "market_data_age_us": 57804,
+            "requested": "1",
+            "executed": "1",
+            "proceeds": "0.053443",
+            "levels": [
+              [
+                "0.053443",
+                "1"
+              ]
+            ]
+          },
+          {
+            "leg": 2,
+            "submitted_us": 1656635369160000,
+            "arrived_us": 1656635369170000,
+            "market_data_age_us": 376145,
+            "requested": "0.053443",
+            "executed": "0.05344",
+            "proceeds": "1098.8001472",
+            "levels": [
+              [
+                "20561.38",
+                "0.05344"
+              ]
+            ]
+          }
+        ],
+        "marked_drawdown": null,
+        "reason_for_terminal_stop": "交易对差价比例过小"
+      },
+      {
+        "max_hedge_eth": 1,
+        "latency_us": 20000,
+        "maker_accepted_us": 1656635368020000,
+        "maker_filled_us": 1656635368218459,
+        "final_active_order_count": 0,
+        "source_pending_eth": "1",
+        "terminal_eth": "1.0000",
+        "terminal_btc": "0.000003",
+        "exact_flat": false,
+        "gross_dai": "-1088.6656528",
+        "fee_dai_equivalent": "3.2891129921700",
+        "net_dai_after_modeled_fees_before_residue_mark": "-1091.9547657921700",
+        "retained_mark_dai": "1094.66169356",
+        "terminal_bid_marked_net_dai": "2.7069277678300",
+        "bnb_initial": "0.1",
+        "bnb_modeled_debit": "0.01478917712306654676258992806",
+        "bnb_modeled_remaining": "0.08521082287693345323741007194",
+        "fee_conversions": [
+          {
+            "leg": "ETHDAI",
+            "dai_equivalent": "0.71787515850",
+            "bnb": "0.003227855928507194244604316547",
+            "bnb_dai_trade_id": "816992",
+            "conversion_age_us": 6100386,
+            "historical_bnb_dai_price": "222.40000000"
+          },
+          {
+            "leg": "ETHDAI",
+            "dai_equivalent": "0.92279484150",
+            "bnb": "0.004149257380845323741007194245",
+            "bnb_dai_trade_id": "816992",
+            "conversion_age_us": 6100459,
+            "historical_bnb_dai_price": "222.40000000"
+          },
+          {
+            "leg": "ETHBTC",
+            "dai_equivalent": "0.8242722317700",
+            "bnb": "0.003706260034937050359712230216",
+            "bnb_dai_trade_id": "816992",
+            "conversion_age_us": 6982000,
+            "historical_bnb_dai_price": "222.40000000"
+          },
+          {
+            "leg": "BTCDAI",
+            "dai_equivalent": "0.824170760400",
+            "bnb": "0.003705803778776978417266187050",
+            "bnb_dai_trade_id": "816992",
+            "conversion_age_us": 7022000,
+            "historical_bnb_dai_price": "222.40000000"
+          }
+        ],
+        "hedge_orders": [
+          {
+            "leg": 1,
+            "submitted_us": 1656635369080000,
+            "arrived_us": 1656635369100000,
+            "market_data_age_us": 7804,
+            "requested": "1",
+            "executed": "1",
+            "proceeds": "0.053443",
+            "levels": [
+              [
+                "0.053443",
+                "1"
+              ]
+            ]
+          },
+          {
+            "leg": 2,
+            "submitted_us": 1656635369120000,
+            "arrived_us": 1656635369140000,
+            "market_data_age_us": 346145,
+            "requested": "0.053443",
+            "executed": "0.05344",
+            "proceeds": "1098.8943472",
+            "levels": [
+              [
+                "20564.52",
+                "0.03"
+              ],
+              [
+                "20561.38",
+                "0.02344"
+              ]
+            ]
+          }
+        ],
+        "marked_drawdown": null,
+        "reason_for_terminal_stop": "交易对差价比例过小"
+      },
+      {
+        "max_hedge_eth": 1,
+        "latency_us": 40000,
+        "maker_accepted_us": 1656635368040000,
+        "maker_filled_us": 1656635368218459,
+        "final_active_order_count": 0,
+        "source_pending_eth": "0",
+        "terminal_eth": "0.0000",
+        "terminal_btc": "0.000005",
+        "exact_flat": false,
+        "gross_dai": "8.9008116",
+        "fee_dai_equivalent": "4.9356192454500",
+        "net_dai_after_modeled_fees_before_residue_mark": "3.9651923545500",
+        "retained_mark_dai": "0.10293015",
+        "terminal_bid_marked_net_dai": "4.0681225045500",
+        "bnb_initial": "0.1",
+        "bnb_modeled_debit": "0.02219253257846223021582733813",
+        "bnb_modeled_remaining": "0.07780746742153776978417266187",
+        "fee_conversions": [
+          {
+            "leg": "ETHDAI",
+            "dai_equivalent": "0.71787515850",
+            "bnb": "0.003227855928507194244604316547",
+            "bnb_dai_trade_id": "816992",
+            "conversion_age_us": 6100386,
+            "historical_bnb_dai_price": "222.40000000"
+          },
+          {
+            "leg": "ETHDAI",
+            "dai_equivalent": "0.92279484150",
+            "bnb": "0.004149257380845323741007194245",
+            "bnb_dai_trade_id": "816992",
+            "conversion_age_us": 6100459,
+            "historical_bnb_dai_price": "222.40000000"
+          },
+          {
+            "leg": "ETHBTC",
+            "dai_equivalent": "0.8239946107500",
+            "bnb": "0.003705011738983812949640287770",
+            "bnb_dai_trade_id": "816992",
+            "conversion_age_us": 7082000,
+            "historical_bnb_dai_price": "222.40000000"
+          },
+          {
+            "leg": "BTCDAI",
+            "dai_equivalent": "0.823862339700",
+            "bnb": "0.003704416995053956834532374101",
+            "bnb_dai_trade_id": "816992",
+            "conversion_age_us": 7162000,
+            "historical_bnb_dai_price": "222.40000000"
+          },
+          {
+            "leg": "ETHBTC",
+            "dai_equivalent": "0.82360902600",
+            "bnb": "0.003703277994604316546762589928",
+            "bnb_dai_trade_id": "816992",
+            "conversion_age_us": 7332000,
+            "historical_bnb_dai_price": "222.40000000"
+          },
+          {
+            "leg": "BTCDAI",
+            "dai_equivalent": "0.82348326900",
+            "bnb": "0.003702712540467625899280575540",
+            "bnb_dai_trade_id": "816992",
+            "conversion_age_us": 7412000,
+            "historical_bnb_dai_price": "222.40000000"
+          }
+        ],
+        "hedge_orders": [
+          {
+            "leg": 1,
+            "submitted_us": 1656635369160000,
+            "arrived_us": 1656635369200000,
+            "market_data_age_us": 9216,
+            "requested": "1",
+            "executed": "1",
+            "proceeds": "0.053425",
+            "levels": [
+              [
+                "0.053425",
+                "1"
+              ]
+            ]
+          },
+          {
+            "leg": 2,
+            "submitted_us": 1656635369240000,
+            "arrived_us": 1656635369280000,
+            "market_data_age_us": 486145,
+            "requested": "0.053425",
+            "executed": "0.05342",
+            "proceeds": "1098.4831196",
+            "levels": [
+              [
+                "20564.52",
+                "0.03"
+              ],
+              [
+                "20561.38",
+                "0.02342"
+              ]
+            ]
+          },
+          {
+            "leg": 1,
+            "submitted_us": 1656635369410000,
+            "arrived_us": 1656635369450000,
+            "market_data_age_us": 59100,
+            "requested": "1",
+            "executed": "1",
+            "proceeds": "0.0534",
+            "levels": [
+              [
+                "0.0534",
+                "1"
+              ]
+            ]
+          },
+          {
+            "leg": 2,
+            "submitted_us": 1656635369490000,
+            "arrived_us": 1656635369530000,
+            "market_data_age_us": 35538,
+            "requested": "0.0534",
+            "executed": "0.0534",
+            "proceeds": "1097.977692",
+            "levels": [
+              [
+                "20561.38",
+                "0.0534"
+              ]
+            ]
+          }
+        ],
+        "marked_drawdown": null,
+        "reason_for_terminal_stop": "交易对差价比例过小"
+      },
+      {
+        "max_hedge_eth": 2,
+        "latency_us": 10000,
+        "maker_accepted_us": 1656635368010000,
+        "maker_filled_us": 1656635368218459,
+        "final_active_order_count": 0,
+        "source_pending_eth": "0",
+        "terminal_eth": "0.0000",
+        "terminal_btc": "0.0000085266",
+        "exact_flat": false,
+        "gross_dai": "10.1344944",
+        "fee_dai_equivalent": "4.93752430307717400",
+        "net_dai_after_modeled_fees_before_residue_mark": "5.19697009692282600",
+        "retained_mark_dai": "0.175528843398",
+        "terminal_bid_marked_net_dai": "5.37249894032082600",
+        "bnb_initial": "0.1",
+        "bnb_modeled_debit": "0.02220109848505923561151079137",
+        "bnb_modeled_remaining": "0.07779890151494076438848920863",
+        "fee_conversions": [
+          {
+            "leg": "ETHDAI",
+            "dai_equivalent": "0.71787515850",
+            "bnb": "0.003227855928507194244604316547",
+            "bnb_dai_trade_id": "816992",
+            "conversion_age_us": 6100386,
+            "historical_bnb_dai_price": "222.40000000"
+          },
+          {
+            "leg": "ETHDAI",
+            "dai_equivalent": "0.92279484150",
+            "bnb": "0.004149257380845323741007194245",
+            "bnb_dai_trade_id": "816992",
+            "conversion_age_us": 6100459,
+            "historical_bnb_dai_price": "222.40000000"
+          },
+          {
+            "leg": "ETHBTC",
+            "dai_equivalent": "1.64858343227717400",
+            "bnb": "0.007412695289016070143884892086",
+            "bnb_dai_trade_id": "816992",
+            "conversion_age_us": 6932000,
+            "historical_bnb_dai_price": "222.40000000"
+          },
+          {
+            "leg": "BTCDAI",
+            "dai_equivalent": "1.648270870800",
+            "bnb": "0.007411289886690647482014388489",
+            "bnb_dai_trade_id": "816992",
+            "conversion_age_us": 6952000,
+            "historical_bnb_dai_price": "222.40000000"
+          }
+        ],
+        "hedge_orders": [
+          {
+            "leg": 1,
+            "submitted_us": 1656635369040000,
+            "arrived_us": 1656635369050000,
+            "market_data_age_us": 59319,
+            "requested": "2",
+            "executed": "2",
+            "proceeds": "0.1068885266",
+            "levels": [
+              [
+                "0.053445",
+                "0.5266"
+              ],
+              [
+                "0.053444",
+                "1.4734"
+              ]
+            ]
+          },
+          {
+            "leg": 2,
+            "submitted_us": 1656635369060000,
+            "arrived_us": 1656635369070000,
+            "market_data_age_us": 276145,
+            "requested": "0.1068885266",
+            "executed": "0.10688",
+            "proceeds": "2197.6944944",
+            "levels": [
+              [
+                "20564.52",
+                "0.03"
+              ],
+              [
+                "20561.38",
+                "0.07688"
+              ]
+            ]
+          }
+        ],
+        "marked_drawdown": null,
+        "reason_for_terminal_stop": "交易对差价比例过小"
+      },
+      {
+        "max_hedge_eth": 2,
+        "latency_us": 20000,
+        "maker_accepted_us": 1656635368020000,
+        "maker_filled_us": 1656635368218459,
+        "final_active_order_count": 0,
+        "source_pending_eth": "0",
+        "terminal_eth": "0.0000",
+        "terminal_btc": "0.000006",
+        "exact_flat": false,
+        "gross_dai": "10.1344944",
+        "fee_dai_equivalent": "4.9374853343400",
+        "net_dai_after_modeled_fees_before_residue_mark": "5.1970090656600",
+        "retained_mark_dai": "0.12338712",
+        "terminal_bid_marked_net_dai": "5.3203961856600",
+        "bnb_initial": "0.1",
+        "bnb_modeled_debit": "0.02220092326591726618705035971",
+        "bnb_modeled_remaining": "0.07779907673408273381294964029",
+        "fee_conversions": [
+          {
+            "leg": "ETHDAI",
+            "dai_equivalent": "0.71787515850",
+            "bnb": "0.003227855928507194244604316547",
+            "bnb_dai_trade_id": "816992",
+            "conversion_age_us": 6100386,
+            "historical_bnb_dai_price": "222.40000000"
+          },
+          {
+            "leg": "ETHDAI",
+            "dai_equivalent": "0.92279484150",
+            "bnb": "0.004149257380845323741007194245",
+            "bnb_dai_trade_id": "816992",
+            "conversion_age_us": 6100459,
+            "historical_bnb_dai_price": "222.40000000"
+          },
+          {
+            "leg": "ETHBTC",
+            "dai_equivalent": "1.6485444635400",
+            "bnb": "0.007412520069874100719424460432",
+            "bnb_dai_trade_id": "816992",
+            "conversion_age_us": 6982000,
+            "historical_bnb_dai_price": "222.40000000"
+          },
+          {
+            "leg": "BTCDAI",
+            "dai_equivalent": "1.648270870800",
+            "bnb": "0.007411289886690647482014388489",
+            "bnb_dai_trade_id": "816992",
+            "conversion_age_us": 7022000,
+            "historical_bnb_dai_price": "222.40000000"
+          }
+        ],
+        "hedge_orders": [
+          {
+            "leg": 1,
+            "submitted_us": 1656635369080000,
+            "arrived_us": 1656635369100000,
+            "market_data_age_us": 7804,
+            "requested": "2",
+            "executed": "2",
+            "proceeds": "0.106886",
+            "levels": [
+              [
+                "0.053443",
+                "2"
+              ]
+            ]
+          },
+          {
+            "leg": 2,
+            "submitted_us": 1656635369120000,
+            "arrived_us": 1656635369140000,
+            "market_data_age_us": 346145,
+            "requested": "0.106886",
+            "executed": "0.10688",
+            "proceeds": "2197.6944944",
+            "levels": [
+              [
+                "20564.52",
+                "0.03"
+              ],
+              [
+                "20561.38",
+                "0.07688"
+              ]
+            ]
+          }
+        ],
+        "marked_drawdown": null,
+        "reason_for_terminal_stop": "交易对差价比例过小"
+      },
+      {
+        "max_hedge_eth": 2,
+        "latency_us": 40000,
+        "maker_accepted_us": 1656635368040000,
+        "maker_filled_us": 1656635368218459,
+        "final_active_order_count": 0,
+        "source_pending_eth": "0",
+        "terminal_eth": "0.0000",
+        "terminal_btc": "0.000000",
+        "exact_flat": true,
+        "gross_dai": "9.5176530",
+        "fee_dai_equivalent": "4.9364674612500",
+        "net_dai_after_modeled_fees_before_residue_mark": "4.5811855387500",
+        "retained_mark_dai": "0E-8",
+        "terminal_bid_marked_net_dai": "4.5811855387500",
+        "bnb_initial": "0.1",
+        "bnb_modeled_debit": "0.02219634649842625899280575540",
+        "bnb_modeled_remaining": "0.07780365350157374100719424460",
+        "fee_conversions": [
+          {
+            "leg": "ETHDAI",
+            "dai_equivalent": "0.71787515850",
+            "bnb": "0.003227855928507194244604316547",
+            "bnb_dai_trade_id": "816992",
+            "conversion_age_us": 6100386,
+            "historical_bnb_dai_price": "222.40000000"
+          },
+          {
+            "leg": "ETHDAI",
+            "dai_equivalent": "0.92279484150",
+            "bnb": "0.004149257380845323741007194245",
+            "bnb_dai_trade_id": "816992",
+            "conversion_age_us": 6100459,
+            "historical_bnb_dai_price": "222.40000000"
+          },
+          {
+            "leg": "ETHBTC",
+            "dai_equivalent": "1.6479892215000",
+            "bnb": "0.007410023477967625899280575540",
+            "bnb_dai_trade_id": "816992",
+            "conversion_age_us": 7082000,
+            "historical_bnb_dai_price": "222.40000000"
+          },
+          {
+            "leg": "BTCDAI",
+            "dai_equivalent": "1.647808239750",
+            "bnb": "0.007409209711106115107913669065",
+            "bnb_dai_trade_id": "816992",
+            "conversion_age_us": 7162000,
+            "historical_bnb_dai_price": "222.40000000"
+          }
+        ],
+        "hedge_orders": [
+          {
+            "leg": 1,
+            "submitted_us": 1656635369160000,
+            "arrived_us": 1656635369200000,
+            "market_data_age_us": 9216,
+            "requested": "2",
+            "executed": "2",
+            "proceeds": "0.106850",
+            "levels": [
+              [
+                "0.053425",
+                "2"
+              ]
+            ]
+          },
+          {
+            "leg": 2,
+            "submitted_us": 1656635369240000,
+            "arrived_us": 1656635369280000,
+            "market_data_age_us": 486145,
+            "requested": "0.10685",
+            "executed": "0.10685",
+            "proceeds": "2197.0776530",
+            "levels": [
+              [
+                "20564.52",
+                "0.03"
+              ],
+              [
+                "20561.38",
+                "0.07685"
+              ]
+            ]
+          }
+        ],
+        "marked_drawdown": {
+          "displayed_bid_depth_mark_dai": "3.94935184150",
+          "displayed_bid_depth_mark_fraction": "0.0003579043513556957742935360586",
+          "initial_quote_denominator_dai": "11034.40",
+          "observed_mark_times": 29,
+          "period_end_us": 1656635369280000
+        },
+        "reason_for_terminal_stop": "交易对差价比例过小"
+      }
+    ]
+  },
+  "raw_stream_crosscheck": {
+    "maker": {
+      "submission_us": 1656635368040000,
+      "latest_public_bbo_us": 1656635368021150,
+      "bbo": {
+        "u": 844607582,
+        "s": "ETHDAI",
+        "b": "1096.14000000",
+        "B": "0.41500000",
+        "a": "1103.39000000",
+        "A": "0.41500000"
+      }
+    },
+    "ethbtc": {
+      "submission_us": 1656635369200000,
+      "latest_public_bbo_us": 1656635369153753,
+      "bbo": {
+        "u": 5504244633,
+        "s": "ETHBTC",
+        "b": "0.05342500",
+        "B": "2.41670000",
+        "a": "0.05348800",
+        "A": "2.05000000"
+      },
+      "last_l2_us": 1656635369190784,
+      "official_signed_trades_after_last_l2": [
+        {
+          "id": "352653972",
+          "price": "0.05342500",
+          "qty": "0.05870000",
+          "time_us": 1656635369195000,
+          "side": "sell"
+        }
+      ],
+      "conservative_size_after_all_public_sells_eth": "2.35800000"
+    },
+    "btcdai": {
+      "submission_us": 1656635369280000,
+      "latest_public_bbo_us": 1656635368715687,
+      "bbo": {
+        "u": 507475929,
+        "s": "BTCDAI",
+        "b": "20564.52000000",
+        "B": "0.03000000",
+        "a": "20670.20000000",
+        "A": "0.12617000"
+      },
+      "last_l2_us": 1656635368793855,
+      "depth_id": 507475929,
+      "official_prints_between_l2_and_arrival": [],
+      "required_visible_size": [
+        [
+          "20564.52",
+          "0.03"
+        ],
+        [
+          "20561.38",
+          "0.07685"
+        ]
+      ],
+      "observed_size": [
+        [
+          "20564.52",
+          "0.03"
+        ],
+        [
+          "20561.38",
+          "0.22943"
+        ]
+      ]
+    }
+  },
+  "fees_and_capital": {
+    "starting_DAI_quote_capital": "11034.40",
+    "separately_funded_modeled_BNB": "0.1",
+    "starting_BNB_DAI_value": "22.24 at the latest causal public BNBDAI price",
+    "actual_author_fee_schedule": "not observed",
+    "booked_simulated_DAI_wallet_change_before_fee_asset": "9.517653",
+    "modeled_DAI_equivalent_BNB_debit": "4.93646746125",
+    "economics_note": "DAI-equivalent fees use the original 0.075% rate and causal public conversion proxy. The model values commission at its recorded accrual time. Historical Binance exact commission conversion averages and an actual author account are unavailable.",
+    "drawdown_scope": "Workbook closed drawdowns are zero because there is one profitable flat closure. Separate depth-walk mark drawdown uses 29 causal quote/fill times, an 11034.40 DAI quote-capital denominator, and fees in DAI-equivalent. Separately reserved BNB is excluded from the marked denominator. Price impact and data age remain model assumptions."
+  },
+  "sources": {
+    "binance_spot_precision_notice": "https://www.binance.com/zh-CN/support/announcement/detail/6925d618ab6b47e2936cc4614eaad64b",
+    "fmz_precision_reference": "https://www.fmz.com/bbs-topic/5447",
+    "binance_dated_bnb_discount": "https://www.binance.com/en/support/announcement/detail/844f0bae047d4be4903303cb743734e1",
+    "binance_fee_currency": "https://www.binance.com/en-NZ/support/faq/detail/115000583311/",
+    "binance_official_prints": "https://github.com/binance/binance-public-data",
+    "archived_binance_market_data": "https://docs.tardis.dev/historical-data-details/binance"
+  },
+  "file_proofs": {
+    "README.md": "58139c24a83ca108fd4786b6446cd2dabf0154d925ce23158d4decc01adadb7f",
+    "predeclared1204.json": "798b5301020b0ab2c6eb0e8d80c097da2c7f7c9d0f2c7450eb3aa52f863ffc79",
+    "stage_1204_matched.py": "72aa06d1e287fcf368b7d3fbf11be28aa2cce05a94513adb3e9b9a28e844c9a4",
+    "replay_1204_matched.cjs": "fdcdba2e5420545d601248e88e09d094befea1b048a35bc7a37cf485e939a900",
+    "fetch_1204_bnb.py": "ee1a428b9078bd9228962fb941bf2f020de01a30e19b746ecb7385fd85209b42",
+    "bnb-fee-input1204.json": "ce6c2b0ca289e1cfb720ac70e54554c8a58c9e19bbec83700bdfe3f0d8ad31cc",
+    "verify_1204_matched.py": "561bc58ff644f5b9d7459da5a3474e23d9f8dd867a3c5e73a8459577f5edd9eb",
+    "independent-matched1204.json": "708a96bf8fa408ec8619432e6ee546b5accb36b7132ea00545c3f44ea640a554",
+    "fetch_1204_wire.py": "f5f9a7be1fac8bdeb4b8032bba1a0eb6349ab653406569d90a93fa220f197ceb",
+    "wire-input1204.json": "bab760302addd45c507ebf4e2c94208094c84845220b2bc299e2dffeb7079bc6",
+    "verify_1204_wire.py": "2dc76f8cc5179ca87affccc7026123647ff35cc5969a5c516476e121ab7c56f9",
+    "independent-wire1204.json": "54a797f47b6feb72208c042d295fcf5f7ef9857318052472f4276fdc873a1580",
+    "build_1204_matched_report.py": "1f88eac2846a7cd131d9824ec781d9fac5265203478534ab009e1517c08cace6"
+  }
+}

@@ -1,0 +1,1600 @@
+{
+  "status": "pending_no_score",
+  "strategy_id": 4021,
+  "authored_feed": null,
+  "required_for_original": [
+    "Exact FMZ resolver identity, dated daily and 240-minute closes and chart availability times",
+    "Native loading or equivalent attestations on settings plus closure of the opposite-signal position"
+  ],
+  "prior_report_sha256": "880dcae8bb5a2cd4c9f230fcf40a06333939e4c14f10eea8b89b05631d064f85",
+  "source_document_sha256": "6a2514b6109866ad2b5bd44438222741c88f7e7e25355a0acdb9152001e46834",
+  "broker_provenance": {
+    "source_notes": {
+      "July_FXCM_Israel_notice": "https://www.fxcm.com/il/client-notifications/25-07-23/",
+      "August_FXCM_Israel_notice": "https://www.fxcm.com/il/client-notifications/22-08-23/",
+      "FXCM_UK_product": "https://www.fxcm.com/uk/help/commodities-ngas/",
+      "TradingView_symbol": "https://www.tradingview.com/symbols/NGAS/",
+      "EIA_settlement_definitions": "https://www.eia.gov/dnav/ng/TblDefs/ng_pri_fut_tbldef2.asp",
+      "EIA_near": "https://www.eia.gov/dnav/ng/hist/rngc1d.htm",
+      "EIA_second": "https://www.eia.gov/dnav/ng/hist/rngc2d.htm"
+    },
+    "historic_FXCM_Israel_NGAS_contract_expiries": {
+      "2023-08": "2023-07-25",
+      "2023-09": "2023-08-25",
+      "2023-10": "2023-09-25"
+    },
+    "limits": [
+      "Notices are first-party, dated customer contract metadata, not historical quote data or proof of FMZ/TradingView vendor routing. Their generic 17:15 New York close should not establish the exact NGAS chart-feed roll clock; current UK product guidance gives 17:00 and current notes say Fridays use a 16:45 bid/ask.",
+      "FXCM vends history via ForexConnect, but the free static sample did not deliver either tested commodity symbol. Current TradingView attribution does not pin this 2023 FMZ source."
+    ],
+    "daily_proof": {
+      "2023-08-23": {
+        "EIA_first": "2.497",
+        "EIA_second": "2.592",
+        "Trading_Commodity_near": "2.497"
+      },
+      "2023-08-24": {
+        "EIA_first": "2.519",
+        "EIA_second": "2.636",
+        "Trading_Commodity_near": "2.519"
+      },
+      "2023-08-25": {
+        "EIA_first": "2.540",
+        "EIA_second": "2.657",
+        "Trading_Commodity_near": "2.657"
+      },
+      "2023-08-28": {
+        "EIA_first": "2.579",
+        "EIA_second": "2.665",
+        "Trading_Commodity_near": "2.665"
+      },
+      "2023-08-29": {
+        "EIA_first": "2.556",
+        "EIA_second": "2.662",
+        "Trading_Commodity_near": "2.662"
+      }
+    },
+    "nearby_hourly_gap": {
+      "last_pre_gap": {
+        "datetime_et": "2023-08-24 16:00",
+        "open": "2.514",
+        "high": "2.521",
+        "low": "2.511",
+        "close": "2.515",
+        "volume": "309"
+      },
+      "first_post_gap": {
+        "datetime_et": "2023-08-24 18:00",
+        "open": "2.637",
+        "high": "2.637",
+        "low": "2.627",
+        "close": "2.629",
+        "volume": "187"
+      },
+      "change": "0.122",
+      "interpretation": "Published proxy has a gap at Aug24 18:00 New York; the next attached trade-date settlement matches the second NYMEX contract rather than the expiring one that FXCM lists through Aug25. This does not identify the CFD chart timestamps or overnight quote basis."
+    },
+    "direct_http_intake": {
+      "expiry-2023-07-25.html": {
+        "url": "https://www.fxcm.com/il/client-notifications/25-07-23/",
+        "http": 403,
+        "mime": "text/html; charset=UTF-8",
+        "bytes": 5554,
+        "is_gzip": false,
+        "sha256": "2d965ab003631e2e481e211f4a700051c9a848a33a707dbb967340469640a8f5"
+      },
+      "expiry-2023-08-22.html": {
+        "url": "https://www.fxcm.com/il/client-notifications/22-08-23/",
+        "http": 403,
+        "mime": "text/html; charset=UTF-8",
+        "bytes": 5576,
+        "is_gzip": false,
+        "sha256": "6edc7764800c2b6210530e34cbf223272aa2b8dc93d6a5a4a932aa2499ebfa33"
+      },
+      "fxcm-ngas.html": {
+        "url": "https://www.fxcm.com/uk/help/commodities-ngas/",
+        "http": 403,
+        "mime": "text/html; charset=UTF-8",
+        "bytes": 5530,
+        "is_gzip": false,
+        "sha256": "7925a409dbfd25bf9f25e7b828d0b469eb321d728dd535681032ac077ae78c53"
+      },
+      "fxcm-symbols.md": {
+        "url": "https://raw.githubusercontent.com/fxcm/ForexConnectAPI/master/AvailableSymbols.md",
+        "http": 200,
+        "mime": "text/plain; charset=utf-8",
+        "bytes": 1437,
+        "is_gzip": false,
+        "sha256": "41d3a22037ac51b161848c9aa1cb1a355541c041e20182d06dea3e99474e4451"
+      },
+      "fxcm-candledata.md": {
+        "url": "https://raw.githubusercontent.com/fxcm/MarketData/master/README.md",
+        "http": 200,
+        "mime": "text/plain; charset=utf-8",
+        "bytes": 7753,
+        "is_gzip": false,
+        "sha256": "f96c8f7045be2f8be6c2f2bbebafa7c729f4586d3a250fb2a034639c0f831552"
+      },
+      "eia-ng1.html": {
+        "url": "https://www.eia.gov/dnav/ng/hist/rngc1d.htm",
+        "http": 200,
+        "mime": "text/html",
+        "bytes": 351864,
+        "is_gzip": false,
+        "sha256": "4ba68a5e7b9de70cbc4f25df9a3846a064a7b93447efa3d4e30288bcd419c5c4"
+      },
+      "eia-ng2.html": {
+        "url": "https://www.eia.gov/dnav/ng/hist/rngc2d.htm",
+        "http": 200,
+        "mime": "text/html",
+        "bytes": 351870,
+        "is_gzip": false,
+        "sha256": "40c5b9dad64db62f2dfbbd4e3fe43fa52bbe2b469d528c59c41b23a451189658"
+      },
+      "eia-definitions.html": {
+        "url": "https://www.eia.gov/dnav/ng/TblDefs/ng_pri_fut_tbldef2.asp",
+        "http": 200,
+        "mime": "text/html",
+        "bytes": 6655,
+        "is_gzip": false,
+        "sha256": "110ec983961ddf9d5e046ddf0ca19feb47f387eeb4ba6dacf48dd54adb2ecfce"
+      },
+      "sample-documented-EURUSD-H1-2020": {
+        "url": "https://candledata.fxcorporate.com/H1/EURUSD/2020/1.csv.gz",
+        "http": 404,
+        "mime": "text/html; charset=iso-8859-1",
+        "bytes": 196,
+        "is_gzip": false,
+        "sha256": "80c3fe2ae1062abf56456f52518bd670f9ec3917b7f85e152b347ac6b6faf880"
+      },
+      "sample-current-control-EURUSD-H1-2023": {
+        "url": "https://candledata.fxcorporate.com/H1/EURUSD/2023/34.csv.gz",
+        "http": 200,
+        "mime": "application/x-gzip",
+        "bytes": 2400,
+        "is_gzip": true,
+        "sha256": "e138294b8e78917c2c2729b4f70d0ce0aa962597d88aacefd0560640a034bab3"
+      },
+      "sample-quote-NATGAS-H1-2023": {
+        "url": "https://candledata.fxcorporate.com/H1/NATGAS/2023/34.csv.gz",
+        "http": 404,
+        "mime": "text/html; charset=iso-8859-1",
+        "bytes": 196,
+        "is_gzip": false,
+        "sha256": "80c3fe2ae1062abf56456f52518bd670f9ec3917b7f85e152b347ac6b6faf880"
+      },
+      "sample-quote-NGAS-H1-2023": {
+        "url": "https://candledata.fxcorporate.com/H1/NGAS/2023/34.csv.gz",
+        "http": 404,
+        "mime": "text/html; charset=iso-8859-1",
+        "bytes": 196,
+        "is_gzip": false,
+        "sha256": "80c3fe2ae1062abf56456f52518bd670f9ec3917b7f85e152b347ac6b6faf880"
+      },
+      "sample-quote-NATGAS-D1-2023": {
+        "url": "https://candledata.fxcorporate.com/D1/NATGAS/2023.csv.gz",
+        "http": 404,
+        "mime": "text/html; charset=iso-8859-1",
+        "bytes": 196,
+        "is_gzip": false,
+        "sha256": "80c3fe2ae1062abf56456f52518bd670f9ec3917b7f85e152b347ac6b6faf880"
+      },
+      "sample-quote-NGAS-D1-2023": {
+        "url": "https://candledata.fxcorporate.com/D1/NGAS/2023.csv.gz",
+        "http": 404,
+        "mime": "text/html; charset=iso-8859-1",
+        "bytes": 196,
+        "is_gzip": false,
+        "sha256": "80c3fe2ae1062abf56456f52518bd670f9ec3917b7f85e152b347ac6b6faf880"
+      }
+    },
+    "artifact_sha256": {
+      "fxcm-symbols.md": "41d3a22037ac51b161848c9aa1cb1a355541c041e20182d06dea3e99474e4451",
+      "fxcm-candledata.md": "f96c8f7045be2f8be6c2f2bbebafa7c729f4586d3a250fb2a034639c0f831552",
+      "eia-ng1.html": "4ba68a5e7b9de70cbc4f25df9a3846a064a7b93447efa3d4e30288bcd419c5c4",
+      "eia-ng2.html": "40c5b9dad64db62f2dfbbd4e3fe43fa52bbe2b469d528c59c41b23a451189658",
+      "eia-definitions.html": "110ec983961ddf9d5e046ddf0ca19feb47f387eeb4ba6dacf48dd54adb2ecfce",
+      "official4021-intake.json": "585f013d40dfe3d14ce6f46bab56cfc616ff490bdb83b240e774c644784481c3"
+    }
+  },
+  "bounded_CME_proxy_BBO_execution_diagnostic": {
+    "selection": "Prior tested 18:00-aligned New York H4 phase 2 UTC-clock causal case, chosen before archive price inspection. Same-unit ETH is a disclosed alternate market.",
+    "confirmed_events": [
+      [
+        "2023-08-13T01:00:00+00:00",
+        1,
+        "2023-08-11T21:00:00+00:00",
+        "2023-08-11T21:00:00+00:00"
+      ],
+      [
+        "2023-08-30T21:00:00+00:00",
+        -1,
+        "2023-08-30T21:00:00+00:00",
+        "2023-08-30T21:00:00+00:00"
+      ],
+      [
+        "2023-09-05T21:00:00+00:00",
+        1,
+        "2023-09-05T21:00:00+00:00",
+        "2023-09-05T21:00:00+00:00"
+      ]
+    ],
+    "top_of_book_assumption": "One-unit from flat and two units on opposite target reversal, static last venue event strictly before the assumed submit time plus 100 ms, freshness <=1s, require displayed side capacity. Stop at first unsupported order; no future selection or depth invention.",
+    "cost_model": "Assumed 5 bps taker fees per leg, dated archive funding and one-minute mark, closed net drawdown from 50,000 USDT, no arbitrary terminal liquidation.",
+    "symbols": {
+      "BTCUSDT": {
+        "quote_witnesses": [
+          {
+            "intent_ms": 1691888400000,
+            "assumed_arrival_ms": 1691888400100,
+            "target_position": 1,
+            "base_qty": 1,
+            "side": "ask",
+            "pre_arrival_BBO": {
+              "update_id": "3157694573808",
+              "best_bid_price": "29443.90000000",
+              "best_bid_qty": "34.03300000",
+              "best_ask_price": "29444.00000000",
+              "best_ask_qty": "8.56500000",
+              "transaction_time": "1691888400093",
+              "event_time": "1691888400098"
+            },
+            "first_post_arrival_BBO": {
+              "update_id": "3157694574373",
+              "best_bid_price": "29443.90000000",
+              "best_bid_qty": "34.18300000",
+              "best_ask_price": "29444.00000000",
+              "best_ask_qty": "8.56500000",
+              "transaction_time": "1691888400104",
+              "event_time": "1691888400110"
+            },
+            "price": "29444.00000000",
+            "capacity": "8.56500000",
+            "top_fully_supports_modeled_order": true,
+            "fresh": true,
+            "archive_sha256": "4dee05e98138094bc3f08bb8a70039af9c8d536dc3e258fca75c88a07b530173",
+            "archive_url": "https://data.binance.vision/data/futures/um/daily/bookTicker/BTCUSDT/BTCUSDT-bookTicker-2023-08-13.zip"
+          },
+          {
+            "intent_ms": 1693429200000,
+            "assumed_arrival_ms": 1693429200100,
+            "target_position": -1,
+            "base_qty": 2,
+            "side": "bid",
+            "pre_arrival_BBO": {
+              "update_id": "3217421287679",
+              "best_bid_price": "27233.90000000",
+              "best_bid_qty": "6.60800000",
+              "best_ask_price": "27234.00000000",
+              "best_ask_qty": "11.59400000",
+              "transaction_time": "1693429200071",
+              "event_time": "1693429200075"
+            },
+            "first_post_arrival_BBO": {
+              "update_id": "3217421294246",
+              "best_bid_price": "27233.90000000",
+              "best_bid_qty": "6.60800000",
+              "best_ask_price": "27234.00000000",
+              "best_ask_qty": "11.49800000",
+              "transaction_time": "1693429200178",
+              "event_time": "1693429200183"
+            },
+            "price": "27233.90000000",
+            "capacity": "6.60800000",
+            "top_fully_supports_modeled_order": true,
+            "fresh": true,
+            "archive_sha256": "5553e3ab76329dadacd2f3ec66592af299f0d0048f1619273f14db4f9bc862f5",
+            "archive_url": "https://data.binance.vision/data/futures/um/daily/bookTicker/BTCUSDT/BTCUSDT-bookTicker-2023-08-30.zip"
+          },
+          {
+            "intent_ms": 1693947600000,
+            "assumed_arrival_ms": 1693947600100,
+            "target_position": 1,
+            "base_qty": 2,
+            "side": "ask",
+            "pre_arrival_BBO": {
+              "update_id": "3236830745376",
+              "best_bid_price": "25701.30000000",
+              "best_bid_qty": "15.51200000",
+              "best_ask_price": "25701.40000000",
+              "best_ask_qty": "4.56000000",
+              "transaction_time": "1693947600085",
+              "event_time": "1693947600089"
+            },
+            "first_post_arrival_BBO": {
+              "update_id": "3236830746974",
+              "best_bid_price": "25701.30000000",
+              "best_bid_qty": "15.51200000",
+              "best_ask_price": "25701.40000000",
+              "best_ask_qty": "4.55200000",
+              "transaction_time": "1693947600103",
+              "event_time": "1693947600109"
+            },
+            "price": "25701.40000000",
+            "capacity": "4.56000000",
+            "top_fully_supports_modeled_order": true,
+            "fresh": true,
+            "archive_sha256": "2d16d24bb5d74187c5f396c36cd17c74994294cfc0806058f8cab5b4976aba42",
+            "archive_url": "https://data.binance.vision/data/futures/um/daily/bookTicker/BTCUSDT/BTCUSDT-bookTicker-2023-09-05.zip"
+          }
+        ],
+        "modeled_executed_prefix_orders": 3,
+        "closed_diagnostic": [
+          {
+            "entry_ms": 1691888400100,
+            "exit_ms": 1693429200100,
+            "position": 1,
+            "gross": "-2210.10000000",
+            "fee": "28.338950000000",
+            "after_fee": "-2238.438950000000",
+            "funding": "-51.5453257236657864",
+            "net": "-2289.9842757236657864",
+            "funding_receipts": [
+              {
+                "time_ms": 1691913600000,
+                "rate": "0.00004637",
+                "mark": "29385.50000000",
+                "signed_usdt": "-1.3626056350000000"
+              },
+              {
+                "time_ms": 1691942400000,
+                "rate": "0.00010000",
+                "mark": "29363.60228767",
+                "signed_usdt": "-2.9363602287670000"
+              },
+              {
+                "time_ms": 1691971200001,
+                "rate": "0.00010000",
+                "mark": "29293.60451013",
+                "signed_usdt": "-2.9293604510130000"
+              },
+              {
+                "time_ms": 1692000000000,
+                "rate": "0.00010000",
+                "mark": "29410.50000000",
+                "signed_usdt": "-2.9410500000000000"
+              },
+              {
+                "time_ms": 1692028800000,
+                "rate": "0.00010000",
+                "mark": "29592.90000000",
+                "signed_usdt": "-2.9592900000000000"
+              },
+              {
+                "time_ms": 1692057600001,
+                "rate": "0.00010000",
+                "mark": "29419.50000000",
+                "signed_usdt": "-2.9419500000000000"
+              },
+              {
+                "time_ms": 1692086400000,
+                "rate": "0.00010000",
+                "mark": "29396.80000000",
+                "signed_usdt": "-2.9396800000000000"
+              },
+              {
+                "time_ms": 1692115200000,
+                "rate": "0.00010000",
+                "mark": "29316.00693956",
+                "signed_usdt": "-2.9316006939560000"
+              },
+              {
+                "time_ms": 1692144000000,
+                "rate": "0.00010000",
+                "mark": "29188.80000000",
+                "signed_usdt": "-2.9188800000000000"
+              },
+              {
+                "time_ms": 1692172800001,
+                "rate": "0.00010000",
+                "mark": "29187.95872161",
+                "signed_usdt": "-2.9187958721610000"
+              },
+              {
+                "time_ms": 1692201600000,
+                "rate": "0.00010000",
+                "mark": "29098.85854396",
+                "signed_usdt": "-2.9098858543960000"
+              },
+              {
+                "time_ms": 1692230400000,
+                "rate": "0.00010000",
+                "mark": "28716.37077839",
+                "signed_usdt": "-2.8716370778390000"
+              },
+              {
+                "time_ms": 1692259200000,
+                "rate": "0.00010000",
+                "mark": "28614.52511355",
+                "signed_usdt": "-2.8614525113550000"
+              },
+              {
+                "time_ms": 1692288000000,
+                "rate": "0.00010000",
+                "mark": "27920.80000000",
+                "signed_usdt": "-2.7920800000000000"
+              },
+              {
+                "time_ms": 1692316800000,
+                "rate": "0.00010000",
+                "mark": "26610.08380037",
+                "signed_usdt": "-2.6610083800370000"
+              },
+              {
+                "time_ms": 1692345600000,
+                "rate": "-4.6E-7",
+                "mark": "26414.91099634",
+                "signed_usdt": "0.0121508590583164"
+              },
+              {
+                "time_ms": 1692374400000,
+                "rate": "0.00005166",
+                "mark": "25993.10000000",
+                "signed_usdt": "-1.3428035460000000"
+              },
+              {
+                "time_ms": 1692403200000,
+                "rate": "-0.00000274",
+                "mark": "26042",
+                "signed_usdt": "0.07135508"
+              },
+              {
+                "time_ms": 1692432000000,
+                "rate": "-0.00000322",
+                "mark": "25906.80000000",
+                "signed_usdt": "0.0834198960000000"
+              },
+              {
+                "time_ms": 1692460800000,
+                "rate": "-0.00005286",
+                "mark": "26201.35374359",
+                "signed_usdt": "1.3850035588861674"
+              },
+              {
+                "time_ms": 1692489600000,
+                "rate": "-0.00003069",
+                "mark": "26088.40000000",
+                "signed_usdt": "0.8006529960000000"
+              },
+              {
+                "time_ms": 1692518400000,
+                "rate": "-0.00004364",
+                "mark": "26074.19046520",
+                "signed_usdt": "1.1378776719013280"
+              },
+              {
+                "time_ms": 1692547200000,
+                "rate": "-0.00000193",
+                "mark": "26095",
+                "signed_usdt": "0.05036335"
+              },
+              {
+                "time_ms": 1692576000000,
+                "rate": "-0.00002797",
+                "mark": "26177.81023810",
+                "signed_usdt": "0.7321933523596570"
+              },
+              {
+                "time_ms": 1692604800000,
+                "rate": "0.00000816",
+                "mark": "26012",
+                "signed_usdt": "-0.21225792"
+              },
+              {
+                "time_ms": 1692633600000,
+                "rate": "-0.00001619",
+                "mark": "25926.31254396",
+                "signed_usdt": "0.4197470000867124"
+              },
+              {
+                "time_ms": 1692662400000,
+                "rate": "-0.00000308",
+                "mark": "26115.40000000",
+                "signed_usdt": "0.0804354320000000"
+              },
+              {
+                "time_ms": 1692691200000,
+                "rate": "-0.00001928",
+                "mark": "26094.02626629",
+                "signed_usdt": "0.5030928264140712"
+              },
+              {
+                "time_ms": 1692720000000,
+                "rate": "0.00003048",
+                "mark": "25928.94016484",
+                "signed_usdt": "-0.7903140962243232"
+              },
+              {
+                "time_ms": 1692748800000,
+                "rate": "0.00000739",
+                "mark": "26044.50000000",
+                "signed_usdt": "-0.1924688550000000"
+              },
+              {
+                "time_ms": 1692777600000,
+                "rate": "-0.00001020",
+                "mark": "26045.30000000",
+                "signed_usdt": "0.2656620600000000"
+              },
+              {
+                "time_ms": 1692806400000,
+                "rate": "0.00003247",
+                "mark": "26134.30000000",
+                "signed_usdt": "-0.8485807210000000"
+              },
+              {
+                "time_ms": 1692835200000,
+                "rate": "-0.00002822",
+                "mark": "26422.24245490",
+                "signed_usdt": "0.7456356820772780"
+              },
+              {
+                "time_ms": 1692864000000,
+                "rate": "0.00002506",
+                "mark": "26464.59056723",
+                "signed_usdt": "-0.6632026396147838"
+              },
+              {
+                "time_ms": 1692892800000,
+                "rate": "0.00004900",
+                "mark": "25986",
+                "signed_usdt": "-1.27331400"
+              },
+              {
+                "time_ms": 1692921600000,
+                "rate": "-0.00000659",
+                "mark": "26164.90932784",
+                "signed_usdt": "0.1724267524704656"
+              },
+              {
+                "time_ms": 1692950400000,
+                "rate": "0.00002802",
+                "mark": "25969.40000000",
+                "signed_usdt": "-0.7276625880000000"
+              },
+              {
+                "time_ms": 1692979200000,
+                "rate": "0.00005218",
+                "mark": "25919.73688645",
+                "signed_usdt": "-1.3524918707349610"
+              },
+              {
+                "time_ms": 1693008000000,
+                "rate": "0.00003820",
+                "mark": "26051.80000000",
+                "signed_usdt": "-0.9951787600000000"
+              },
+              {
+                "time_ms": 1693036800000,
+                "rate": "0.00005334",
+                "mark": "26039.70000000",
+                "signed_usdt": "-1.3889575980000000"
+              },
+              {
+                "time_ms": 1693065600000,
+                "rate": "0.00002096",
+                "mark": "26040.20000000",
+                "signed_usdt": "-0.5458025920000000"
+              },
+              {
+                "time_ms": 1693094400000,
+                "rate": "9.9E-7",
+                "mark": "26004.30000000",
+                "signed_usdt": "-0.0257442570000000"
+              },
+              {
+                "time_ms": 1693123200000,
+                "rate": "0.00003976",
+                "mark": "26028.60305782",
+                "signed_usdt": "-1.0348972575789232"
+              },
+              {
+                "time_ms": 1693152000000,
+                "rate": "0.00001232",
+                "mark": "26110.80000000",
+                "signed_usdt": "-0.3216850560000000"
+              },
+              {
+                "time_ms": 1693180800000,
+                "rate": "-0.00000395",
+                "mark": "26087.70000000",
+                "signed_usdt": "0.1030464150000000"
+              },
+              {
+                "time_ms": 1693209600001,
+                "rate": "0.00004424",
+                "mark": "25923",
+                "signed_usdt": "-1.14683352"
+              },
+              {
+                "time_ms": 1693238400001,
+                "rate": "0.00004524",
+                "mark": "26091.30000000",
+                "signed_usdt": "-1.1803704120000000"
+              },
+              {
+                "time_ms": 1693267200000,
+                "rate": "0.00000824",
+                "mark": "26109.56262120",
+                "signed_usdt": "-0.2151427959986880"
+              },
+              {
+                "time_ms": 1693296000000,
+                "rate": "0.00003769",
+                "mark": "25992.94626374",
+                "signed_usdt": "-0.9796741446803606"
+              },
+              {
+                "time_ms": 1693324800000,
+                "rate": "-0.00010934",
+                "mark": "27414.06266667",
+                "signed_usdt": "2.9974536119736978"
+              },
+              {
+                "time_ms": 1693353600000,
+                "rate": "0.00004868",
+                "mark": "27701.79442353",
+                "signed_usdt": "-1.3485233525374404"
+              },
+              {
+                "time_ms": 1693382400000,
+                "rate": "0.00005731",
+                "mark": "27427.10000000",
+                "signed_usdt": "-1.5718471010000000"
+              },
+              {
+                "time_ms": 1693411200000,
+                "rate": "0.00003944",
+                "mark": "27192",
+                "signed_usdt": "-1.07245248"
+              }
+            ]
+          },
+          {
+            "entry_ms": 1693429200100,
+            "exit_ms": 1693947600100,
+            "position": -1,
+            "gross": "1532.50000000",
+            "fee": "26.467650000000",
+            "after_fee": "1506.032350000000",
+            "funding": "14.1985663574091987",
+            "net": "1520.2309163574091987",
+            "funding_receipts": [
+              {
+                "time_ms": 1693440000000,
+                "rate": "0.00002909",
+                "mark": "27290.50000000",
+                "signed_usdt": "0.7938806450000000"
+              },
+              {
+                "time_ms": 1693468800000,
+                "rate": "0.00006859",
+                "mark": "27249.70684982",
+                "signed_usdt": "1.8690573928291538"
+              },
+              {
+                "time_ms": 1693497600000,
+                "rate": "0.00008105",
+                "mark": "26912.60000000",
+                "signed_usdt": "2.1812662300000000"
+              },
+              {
+                "time_ms": 1693526400000,
+                "rate": "0.00002583",
+                "mark": "25928.10000000",
+                "signed_usdt": "0.6697228230000000"
+              },
+              {
+                "time_ms": 1693555200000,
+                "rate": "0.00005968",
+                "mark": "25975.68258627",
+                "signed_usdt": "1.5502287367485936"
+              },
+              {
+                "time_ms": 1693584000001,
+                "rate": "0.00006254",
+                "mark": "25802.02096471",
+                "signed_usdt": "1.6136583911329634"
+              },
+              {
+                "time_ms": 1693612800000,
+                "rate": "0.00004998",
+                "mark": "25795.60000000",
+                "signed_usdt": "1.2892640880000000"
+              },
+              {
+                "time_ms": 1693641600000,
+                "rate": "0.00001937",
+                "mark": "25783.90000000",
+                "signed_usdt": "0.4994341430000000"
+              },
+              {
+                "time_ms": 1693670400000,
+                "rate": "-0.00002018",
+                "mark": "25883.41475882",
+                "signed_usdt": "-0.5223273098329876"
+              },
+              {
+                "time_ms": 1693699200000,
+                "rate": "0.00004839",
+                "mark": "25858.16474510",
+                "signed_usdt": "1.2512765920153890"
+              },
+              {
+                "time_ms": 1693728000000,
+                "rate": "0.00000235",
+                "mark": "25941.40000000",
+                "signed_usdt": "0.0609622900000000"
+              },
+              {
+                "time_ms": 1693756800000,
+                "rate": "0.00002890",
+                "mark": "25859.78109671",
+                "signed_usdt": "0.7473476736949190"
+              },
+              {
+                "time_ms": 1693785600000,
+                "rate": "0.00002690",
+                "mark": "25962.10000000",
+                "signed_usdt": "0.6983804900000000"
+              },
+              {
+                "time_ms": 1693814400000,
+                "rate": "0.00001469",
+                "mark": "25953.80000000",
+                "signed_usdt": "0.3812613220000000"
+              },
+              {
+                "time_ms": 1693843200000,
+                "rate": "-0.00001059",
+                "mark": "25803.90000000",
+                "signed_usdt": "-0.2732633010000000"
+              },
+              {
+                "time_ms": 1693872000000,
+                "rate": "5.3E-7",
+                "mark": "25814.10000000",
+                "signed_usdt": "0.0136814730000000"
+              },
+              {
+                "time_ms": 1693900800000,
+                "rate": "0.00001975",
+                "mark": "25724.74581373",
+                "signed_usdt": "0.5080637298211675"
+              },
+              {
+                "time_ms": 1693929600000,
+                "rate": "0.00003366",
+                "mark": "25747.80000000",
+                "signed_usdt": "0.8666709480000000"
+              }
+            ]
+          }
+        ],
+        "whole_proxy_path_supported_at_top": true,
+        "ending_open_or_unresolved": {
+          "side": 1,
+          "entry": "25701.40000000",
+          "last_complete_mark": "25153.11763919",
+          "cutoff_ms": 1694476800000,
+          "funding": "-5.3575217199075768",
+          "funding_receipts": [
+            {
+              "time_ms": 1693958400000,
+              "rate": "0.00001737",
+              "mark": "25779.70000000",
+              "signed_usdt": "-0.4477933890000000"
+            },
+            {
+              "time_ms": 1693987200000,
+              "rate": "-0.00002763",
+              "mark": "25715",
+              "signed_usdt": "0.71050545"
+            },
+            {
+              "time_ms": 1694016000001,
+              "rate": "0.00002135",
+              "mark": "25576.30000000",
+              "signed_usdt": "-0.5460540050000000"
+            },
+            {
+              "time_ms": 1694044800000,
+              "rate": "0.00003830",
+              "mark": "25746.40366344",
+              "signed_usdt": "-0.9860872603097520"
+            },
+            {
+              "time_ms": 1694073600000,
+              "rate": "0.00003883",
+              "mark": "25752.14359707",
+              "signed_usdt": "-0.9999557358742281"
+            },
+            {
+              "time_ms": 1694102400000,
+              "rate": "0.00006924",
+              "mark": "25767.94131502",
+              "signed_usdt": "-1.7841722566519848"
+            },
+            {
+              "time_ms": 1694131200000,
+              "rate": "-0.00001525",
+              "mark": "26240.18847985",
+              "signed_usdt": "0.4001628743177125"
+            },
+            {
+              "time_ms": 1694160000000,
+              "rate": "0.00000512",
+              "mark": "26246.39955495",
+              "signed_usdt": "-0.1343815657213440"
+            },
+            {
+              "time_ms": 1694188800000,
+              "rate": "-0.00001691",
+              "mark": "25830.78610989",
+              "signed_usdt": "0.4367985931182399"
+            },
+            {
+              "time_ms": 1694217600000,
+              "rate": "-0.00005057",
+              "mark": "25899.96359705",
+              "signed_usdt": "1.3097611591028185"
+            },
+            {
+              "time_ms": 1694246400000,
+              "rate": "-0.00000377",
+              "mark": "25873.97313553",
+              "signed_usdt": "0.0975448787209481"
+            },
+            {
+              "time_ms": 1694275200000,
+              "rate": "0.00001423",
+              "mark": "25882.04935714",
+              "signed_usdt": "-0.3683015623521022"
+            },
+            {
+              "time_ms": 1694304000000,
+              "rate": "-7.3E-7",
+              "mark": "25892.60000000",
+              "signed_usdt": "0.0189015980000000"
+            },
+            {
+              "time_ms": 1694332800000,
+              "rate": "0.00003294",
+              "mark": "25843",
+              "signed_usdt": "-0.85126842"
+            },
+            {
+              "time_ms": 1694361600000,
+              "rate": "0.00002609",
+              "mark": "25764.10000000",
+              "signed_usdt": "-0.6721853690000000"
+            },
+            {
+              "time_ms": 1694390400000,
+              "rate": "-0.00000300",
+              "mark": "25829.01832418",
+              "signed_usdt": "0.0774870549725400"
+            },
+            {
+              "time_ms": 1694419200000,
+              "rate": "0.00001823",
+              "mark": "25801.99914695",
+              "signed_usdt": "-0.4703704444488985"
+            },
+            {
+              "time_ms": 1694448000001,
+              "rate": "0.00001838",
+              "mark": "25105.17999084",
+              "signed_usdt": "-0.4614332082316392"
+            },
+            {
+              "time_ms": 1694476800000,
+              "rate": "0.00002730",
+              "mark": "25153.11763919",
+              "signed_usdt": "-0.6866801115498870"
+            }
+          ]
+        },
+        "closed_metrics": {
+          "trade_count": 2,
+          "net_wins": 1,
+          "gross": "-677.60000000",
+          "after_fees": "-732.406600000000",
+          "net": "-769.7533593662565877",
+          "closed_drawdown_usdt": "2289.9842757236657864"
+        }
+      },
+      "ETHUSDT": {
+        "quote_witnesses": [
+          {
+            "intent_ms": 1691888400000,
+            "assumed_arrival_ms": 1691888400100,
+            "target_position": 1,
+            "base_qty": 1,
+            "side": "ask",
+            "pre_arrival_BBO": {
+              "update_id": "3157694573614",
+              "best_bid_price": "1850.37000000",
+              "best_bid_qty": "439.10900000",
+              "best_ask_price": "1850.38000000",
+              "best_ask_qty": "19.71500000",
+              "transaction_time": "1691888400089",
+              "event_time": "1691888400095"
+            },
+            "first_post_arrival_BBO": {
+              "update_id": "3157694574071",
+              "best_bid_price": "1850.37000000",
+              "best_bid_qty": "439.20900000",
+              "best_ask_price": "1850.38000000",
+              "best_ask_qty": "19.71500000",
+              "transaction_time": "1691888400097",
+              "event_time": "1691888400103"
+            },
+            "price": "1850.38000000",
+            "capacity": "19.71500000",
+            "top_fully_supports_modeled_order": true,
+            "fresh": true,
+            "archive_sha256": "c71f15f0befdf394ca63147f445027549e66c74aab341d3c157ac47a1ea41355",
+            "archive_url": "https://data.binance.vision/data/futures/um/daily/bookTicker/ETHUSDT/ETHUSDT-bookTicker-2023-08-13.zip"
+          },
+          {
+            "intent_ms": 1693429200000,
+            "assumed_arrival_ms": 1693429200100,
+            "target_position": -1,
+            "base_qty": 2,
+            "side": "bid",
+            "pre_arrival_BBO": {
+              "update_id": "3217421287673",
+              "best_bid_price": "1703.09000000",
+              "best_bid_qty": "46.25800000",
+              "best_ask_price": "1703.10000000",
+              "best_ask_qty": "14.73400000",
+              "transaction_time": "1693429200070",
+              "event_time": "1693429200075"
+            },
+            "first_post_arrival_BBO": {
+              "update_id": "3217421291139",
+              "best_bid_price": "1703.09000000",
+              "best_bid_qty": "46.24400000",
+              "best_ask_price": "1703.10000000",
+              "best_ask_qty": "14.73400000",
+              "transaction_time": "1693429200117",
+              "event_time": "1693429200121"
+            },
+            "price": "1703.09000000",
+            "capacity": "46.25800000",
+            "top_fully_supports_modeled_order": true,
+            "fresh": true,
+            "archive_sha256": "4fddae5cead6c53a21db1a935f976e800c3ec5ad26eb3207124b414841691f2f",
+            "archive_url": "https://data.binance.vision/data/futures/um/daily/bookTicker/ETHUSDT/ETHUSDT-bookTicker-2023-08-30.zip"
+          },
+          {
+            "intent_ms": 1693947600000,
+            "assumed_arrival_ms": 1693947600100,
+            "target_position": 1,
+            "base_qty": 2,
+            "side": "ask",
+            "pre_arrival_BBO": {
+              "update_id": "3236830744354",
+              "best_bid_price": "1628.97000000",
+              "best_bid_qty": "27.55800000",
+              "best_ask_price": "1628.98000000",
+              "best_ask_qty": "139.68800000",
+              "transaction_time": "1693947600069",
+              "event_time": "1693947600074"
+            },
+            "first_post_arrival_BBO": {
+              "update_id": "3236830747086",
+              "best_bid_price": "1628.97000000",
+              "best_bid_qty": "27.51900000",
+              "best_ask_price": "1628.98000000",
+              "best_ask_qty": "139.68800000",
+              "transaction_time": "1693947600105",
+              "event_time": "1693947600111"
+            },
+            "price": "1628.98000000",
+            "capacity": "139.68800000",
+            "top_fully_supports_modeled_order": true,
+            "fresh": true,
+            "archive_sha256": "0da46fd8ce71bfff18e0da9e5b85a01c76492097dc99652b8465663137ce3d9e",
+            "archive_url": "https://data.binance.vision/data/futures/um/daily/bookTicker/ETHUSDT/ETHUSDT-bookTicker-2023-09-05.zip"
+          }
+        ],
+        "modeled_executed_prefix_orders": 3,
+        "closed_diagnostic": [
+          {
+            "entry_ms": 1691888400100,
+            "exit_ms": 1693429200100,
+            "position": 1,
+            "gross": "-147.29000000",
+            "fee": "1.776735000000",
+            "after_fee": "-149.066735000000",
+            "funding": "-1.2722592084761843",
+            "net": "-150.3389942084761843",
+            "funding_receipts": [
+              {
+                "time_ms": 1691913600000,
+                "rate": "0.00003083",
+                "mark": "1848.95000000",
+                "signed_usdt": "-0.0570031285000000"
+              },
+              {
+                "time_ms": 1691942400000,
+                "rate": "0.00009458",
+                "mark": "1847.41559701",
+                "signed_usdt": "-0.1747285671652058"
+              },
+              {
+                "time_ms": 1691971200001,
+                "rate": "0.00010000",
+                "mark": "1840.09000000",
+                "signed_usdt": "-0.1840090000000000"
+              },
+              {
+                "time_ms": 1692000000000,
+                "rate": "0.00010000",
+                "mark": "1849.04555251",
+                "signed_usdt": "-0.1849045552510000"
+              },
+              {
+                "time_ms": 1692028800000,
+                "rate": "0.00009882",
+                "mark": "1852.69000000",
+                "signed_usdt": "-0.1830828258000000"
+              },
+              {
+                "time_ms": 1692057600001,
+                "rate": "0.00007579",
+                "mark": "1844.82506262",
+                "signed_usdt": "-0.1398192914959698"
+              },
+              {
+                "time_ms": 1692086400000,
+                "rate": "0.00009894",
+                "mark": "1843.01235963",
+                "signed_usdt": "-0.1823476428617922"
+              },
+              {
+                "time_ms": 1692115200000,
+                "rate": "0.00008909",
+                "mark": "1839.60858431",
+                "signed_usdt": "-0.1638907287761779"
+              },
+              {
+                "time_ms": 1692144000000,
+                "rate": "0.00007286",
+                "mark": "1828.29659901",
+                "signed_usdt": "-0.1332096902038686"
+              },
+              {
+                "time_ms": 1692172800001,
+                "rate": "0.00009487",
+                "mark": "1826.69716863",
+                "signed_usdt": "-0.1732987603879281"
+              },
+              {
+                "time_ms": 1692201600000,
+                "rate": "0.00010000",
+                "mark": "1819.96224118",
+                "signed_usdt": "-0.1819962241180000"
+              },
+              {
+                "time_ms": 1692230400000,
+                "rate": "0.00010000",
+                "mark": "1807.19000000",
+                "signed_usdt": "-0.1807190000000000"
+              },
+              {
+                "time_ms": 1692259200000,
+                "rate": "0.00007426",
+                "mark": "1799.40189804",
+                "signed_usdt": "-0.1336235849484504"
+              },
+              {
+                "time_ms": 1692288000000,
+                "rate": "0.00007146",
+                "mark": "1738.41352745",
+                "signed_usdt": "-0.1242270306715770"
+              },
+              {
+                "time_ms": 1692316800000,
+                "rate": "-0.00017498",
+                "mark": "1681.11232941",
+                "signed_usdt": "0.2941610354001618"
+              },
+              {
+                "time_ms": 1692345600000,
+                "rate": "0.00008602",
+                "mark": "1689.68000000",
+                "signed_usdt": "-0.1453462736000000"
+              },
+              {
+                "time_ms": 1692374400000,
+                "rate": "0.00002951",
+                "mark": "1660.12391176",
+                "signed_usdt": "-0.0489902566360376"
+              },
+              {
+                "time_ms": 1692403200000,
+                "rate": "-0.00004580",
+                "mark": "1660.76000000",
+                "signed_usdt": "0.0760628080000000"
+              },
+              {
+                "time_ms": 1692432000000,
+                "rate": "-0.00007861",
+                "mark": "1660.29000000",
+                "signed_usdt": "0.1305153969000000"
+              },
+              {
+                "time_ms": 1692460800000,
+                "rate": "-0.00008349",
+                "mark": "1682.39000000",
+                "signed_usdt": "0.1404627411000000"
+              },
+              {
+                "time_ms": 1692489600000,
+                "rate": "-0.00011445",
+                "mark": "1668.72638738",
+                "signed_usdt": "0.1909857350356410"
+              },
+              {
+                "time_ms": 1692518400000,
+                "rate": "-0.00009092",
+                "mark": "1664.99096078",
+                "signed_usdt": "0.1513809781541176"
+              },
+              {
+                "time_ms": 1692547200000,
+                "rate": "-0.00001625",
+                "mark": "1670.45000000",
+                "signed_usdt": "0.0271448125000000"
+              },
+              {
+                "time_ms": 1692576000000,
+                "rate": "-0.00004010",
+                "mark": "1684.15000000",
+                "signed_usdt": "0.0675344150000000"
+              },
+              {
+                "time_ms": 1692604800000,
+                "rate": "-0.00004365",
+                "mark": "1670.96000000",
+                "signed_usdt": "0.0729374040000000"
+              },
+              {
+                "time_ms": 1692633600000,
+                "rate": "0.00000592",
+                "mark": "1656.81660784",
+                "signed_usdt": "-0.0098083543184128"
+              },
+              {
+                "time_ms": 1692662400000,
+                "rate": "0.00003645",
+                "mark": "1666.79289631",
+                "signed_usdt": "-0.0607546010704995"
+              },
+              {
+                "time_ms": 1692691200000,
+                "rate": "-0.00006552",
+                "mark": "1665.72162589",
+                "signed_usdt": "0.1091380809283128"
+              },
+              {
+                "time_ms": 1692720000000,
+                "rate": "-0.00003757",
+                "mark": "1649.28476863",
+                "signed_usdt": "0.0619636287574291"
+              },
+              {
+                "time_ms": 1692748800000,
+                "rate": "-0.00002059",
+                "mark": "1634.32000000",
+                "signed_usdt": "0.0336506488000000"
+              },
+              {
+                "time_ms": 1692777600000,
+                "rate": "-0.00000160",
+                "mark": "1644.54000000",
+                "signed_usdt": "0.0026312640000000"
+              },
+              {
+                "time_ms": 1692806400000,
+                "rate": "0.00000334",
+                "mark": "1656.54000000",
+                "signed_usdt": "-0.0055328436000000"
+              },
+              {
+                "time_ms": 1692835200000,
+                "rate": "0.00002659",
+                "mark": "1679.10039873",
+                "signed_usdt": "-0.0446472796022307"
+              },
+              {
+                "time_ms": 1692864000000,
+                "rate": "-0.00000957",
+                "mark": "1673.82491042",
+                "signed_usdt": "0.0160185043927194"
+              },
+              {
+                "time_ms": 1692892800000,
+                "rate": "-0.00001897",
+                "mark": "1642.77000000",
+                "signed_usdt": "0.0311633469000000"
+              },
+              {
+                "time_ms": 1692921600000,
+                "rate": "-0.00002692",
+                "mark": "1660.23863137",
+                "signed_usdt": "0.0446936239564804"
+              },
+              {
+                "time_ms": 1692950400000,
+                "rate": "-0.00001529",
+                "mark": "1650.54000000",
+                "signed_usdt": "0.0252367566000000"
+              },
+              {
+                "time_ms": 1692979200000,
+                "rate": "0.00000498",
+                "mark": "1645.50068431",
+                "signed_usdt": "-0.0081945934078638"
+              },
+              {
+                "time_ms": 1693008000000,
+                "rate": "0.00003560",
+                "mark": "1653.25000000",
+                "signed_usdt": "-0.0588557000000000"
+              },
+              {
+                "time_ms": 1693036800000,
+                "rate": "-5.5E-7",
+                "mark": "1652.12000000",
+                "signed_usdt": "0.0009086660000000"
+              },
+              {
+                "time_ms": 1693065600000,
+                "rate": "-0.00006303",
+                "mark": "1650.66960655",
+                "signed_usdt": "0.1040417053008465"
+              },
+              {
+                "time_ms": 1693094400000,
+                "rate": "0.00000399",
+                "mark": "1646.29000000",
+                "signed_usdt": "-0.0065686971000000"
+              },
+              {
+                "time_ms": 1693123200000,
+                "rate": "0.00001535",
+                "mark": "1647.81000000",
+                "signed_usdt": "-0.0252938835000000"
+              },
+              {
+                "time_ms": 1693152000000,
+                "rate": "0.00002696",
+                "mark": "1654.67000000",
+                "signed_usdt": "-0.0446099032000000"
+              },
+              {
+                "time_ms": 1693180800000,
+                "rate": "-0.00000176",
+                "mark": "1657.60694314",
+                "signed_usdt": "0.0029173882199264"
+              },
+              {
+                "time_ms": 1693209600001,
+                "rate": "-0.00004850",
+                "mark": "1640.90000000",
+                "signed_usdt": "0.0795836500000000"
+              },
+              {
+                "time_ms": 1693238400001,
+                "rate": "0.00005739",
+                "mark": "1647.99000000",
+                "signed_usdt": "-0.0945781461000000"
+              },
+              {
+                "time_ms": 1693267200000,
+                "rate": "0.00003145",
+                "mark": "1652.50000000",
+                "signed_usdt": "-0.0519711250000000"
+              },
+              {
+                "time_ms": 1693296000000,
+                "rate": "0.00001139",
+                "mark": "1646.76393235",
+                "signed_usdt": "-0.0187566411894665"
+              },
+              {
+                "time_ms": 1693324800000,
+                "rate": "-0.00012730",
+                "mark": "1715.44223529",
+                "signed_usdt": "0.2183757965524170"
+              },
+              {
+                "time_ms": 1693353600000,
+                "rate": "0.00007488",
+                "mark": "1728.79752954",
+                "signed_usdt": "-0.1294523590119552"
+              },
+              {
+                "time_ms": 1693382400000,
+                "rate": "0.00007249",
+                "mark": "1716.91000000",
+                "signed_usdt": "-0.1244588059000000"
+              },
+              {
+                "time_ms": 1693411200000,
+                "rate": "0.00004644",
+                "mark": "1703.01682941",
+                "signed_usdt": "-0.0790881015578004"
+              }
+            ]
+          },
+          {
+            "entry_ms": 1693429200100,
+            "exit_ms": 1693947600100,
+            "position": -1,
+            "gross": "74.11000000",
+            "fee": "1.666035000000",
+            "after_fee": "72.443965000000",
+            "funding": "0.2000442357942724",
+            "net": "72.6440092357942724",
+            "funding_receipts": [
+              {
+                "time_ms": 1693440000000,
+                "rate": "0.00003628",
+                "mark": "1704.38000000",
+                "signed_usdt": "0.0618349064000000"
+              },
+              {
+                "time_ms": 1693468800000,
+                "rate": "0.00005955",
+                "mark": "1705.74081961",
+                "signed_usdt": "0.1015768658077755"
+              },
+              {
+                "time_ms": 1693497600000,
+                "rate": "0.00002375",
+                "mark": "1688.23000000",
+                "signed_usdt": "0.0400954625000000"
+              },
+              {
+                "time_ms": 1693526400000,
+                "rate": "0.00003532",
+                "mark": "1645.27000000",
+                "signed_usdt": "0.0581109364000000"
+              },
+              {
+                "time_ms": 1693555200000,
+                "rate": "-0.00001812",
+                "mark": "1645.44000000",
+                "signed_usdt": "-0.0298153728000000"
+              },
+              {
+                "time_ms": 1693584000001,
+                "rate": "0.00002457",
+                "mark": "1633.89861181",
+                "signed_usdt": "0.0401448888921717"
+              },
+              {
+                "time_ms": 1693612800000,
+                "rate": "0.00000805",
+                "mark": "1628.19000000",
+                "signed_usdt": "0.0131069295000000"
+              },
+              {
+                "time_ms": 1693641600000,
+                "rate": "-0.00001621",
+                "mark": "1630.70872656",
+                "signed_usdt": "-0.0264337884575376"
+              },
+              {
+                "time_ms": 1693670400000,
+                "rate": "0.00000605",
+                "mark": "1637.96000000",
+                "signed_usdt": "0.0099096580000000"
+              },
+              {
+                "time_ms": 1693699200000,
+                "rate": "0.00001390",
+                "mark": "1636.32415401",
+                "signed_usdt": "0.0227449057407390"
+              },
+              {
+                "time_ms": 1693728000000,
+                "rate": "-0.00002475",
+                "mark": "1634.95000000",
+                "signed_usdt": "-0.0404650125000000"
+              },
+              {
+                "time_ms": 1693756800000,
+                "rate": "-0.00000621",
+                "mark": "1632.23953122",
+                "signed_usdt": "-0.0101362074888762"
+              },
+              {
+                "time_ms": 1693785600000,
+                "rate": "-7.5E-7",
+                "mark": "1635.02000000",
+                "signed_usdt": "-0.0012262650000000"
+              },
+              {
+                "time_ms": 1693814400000,
+                "rate": "-0.00007752",
+                "mark": "1638.07000000",
+                "signed_usdt": "-0.1269831864000000"
+              },
+              {
+                "time_ms": 1693843200000,
+                "rate": "0.00000980",
+                "mark": "1625.33000000",
+                "signed_usdt": "0.0159282340000000"
+              },
+              {
+                "time_ms": 1693872000000,
+                "rate": "0.00003126",
+                "mark": "1630.09000000",
+                "signed_usdt": "0.0509566134000000"
+              },
+              {
+                "time_ms": 1693900800000,
+                "rate": "0.00000290",
+                "mark": "1624.33000000",
+                "signed_usdt": "0.0047105570000000"
+              },
+              {
+                "time_ms": 1693929600000,
+                "rate": "0.00000977",
+                "mark": "1636.04000000",
+                "signed_usdt": "0.0159841108000000"
+              }
+            ]
+          }
+        ],
+        "whole_proxy_path_supported_at_top": true,
+        "ending_open_or_unresolved": {
+          "side": 1,
+          "entry": "1628.98000000",
+          "last_complete_mark": "1551.16731961",
+          "cutoff_ms": 1694476800000,
+          "funding": "-0.9272549089916820",
+          "funding_receipts": [
+            {
+              "time_ms": 1693958400000,
+              "rate": "0.00002880",
+              "mark": "1633.64651055",
+              "signed_usdt": "-0.0470490195038400"
+            },
+            {
+              "time_ms": 1693987200000,
+              "rate": "-0.00003144",
+              "mark": "1628.42000000",
+              "signed_usdt": "0.0511975248000000"
+            },
+            {
+              "time_ms": 1694016000001,
+              "rate": "0.00005701",
+              "mark": "1622.58763924",
+              "signed_usdt": "-0.0925037213130724"
+            },
+            {
+              "time_ms": 1694044800000,
+              "rate": "0.00004502",
+              "mark": "1632.33000000",
+              "signed_usdt": "-0.0734874966000000"
+            },
+            {
+              "time_ms": 1694073600000,
+              "rate": "0.00007831",
+              "mark": "1635.18426863",
+              "signed_usdt": "-0.1280512800764153"
+            },
+            {
+              "time_ms": 1694102400000,
+              "rate": "0.00004354",
+              "mark": "1629.82271765",
+              "signed_usdt": "-0.0709624811264810"
+            },
+            {
+              "time_ms": 1694131200000,
+              "rate": "0.00005596",
+              "mark": "1647.32015098",
+              "signed_usdt": "-0.0921840356488408"
+            },
+            {
+              "time_ms": 1694160000000,
+              "rate": "0.00002685",
+              "mark": "1646.09000000",
+              "signed_usdt": "-0.0441975165000000"
+            },
+            {
+              "time_ms": 1694188800000,
+              "rate": "0.00002497",
+              "mark": "1627.89000000",
+              "signed_usdt": "-0.0406484133000000"
+            },
+            {
+              "time_ms": 1694217600000,
+              "rate": "0.00005008",
+              "mark": "1635.78000000",
+              "signed_usdt": "-0.0819198624000000"
+            },
+            {
+              "time_ms": 1694246400000,
+              "rate": "0.00002832",
+              "mark": "1633.73000000",
+              "signed_usdt": "-0.0462672336000000"
+            },
+            {
+              "time_ms": 1694275200000,
+              "rate": "0.00004629",
+              "mark": "1634.47000000",
+              "signed_usdt": "-0.0756596163000000"
+            },
+            {
+              "time_ms": 1694304000000,
+              "rate": "0.00003947",
+              "mark": "1634.80000000",
+              "signed_usdt": "-0.0645255560000000"
+            },
+            {
+              "time_ms": 1694332800000,
+              "rate": "0.00001527",
+              "mark": "1624.16532941",
+              "signed_usdt": "-0.0248010045800907"
+            },
+            {
+              "time_ms": 1694361600000,
+              "rate": "0.00000775",
+              "mark": "1619.04154923",
+              "signed_usdt": "-0.0125475720065325"
+            },
+            {
+              "time_ms": 1694390400000,
+              "rate": "0.00004838",
+              "mark": "1616.63353529",
+              "signed_usdt": "-0.0782127304373302"
+            },
+            {
+              "time_ms": 1694419200000,
+              "rate": "0.00005747",
+              "mark": "1611.56713161",
+              "signed_usdt": "-0.0926167630536267"
+            },
+            {
+              "time_ms": 1694448000001,
+              "rate": "-0.00000625",
+              "mark": "1562.09723725",
+              "signed_usdt": "0.0097631077328125"
+            },
+            {
+              "time_ms": 1694476800000,
+              "rate": "-0.00004991",
+              "mark": "1551.16731961",
+              "signed_usdt": "0.0774187609217351"
+            }
+          ]
+        },
+        "closed_metrics": {
+          "trade_count": 2,
+          "net_wins": 1,
+          "gross": "-73.18000000",
+          "after_fees": "-76.622770000000",
+          "net": "-77.6949849726819119",
+          "closed_drawdown_usdt": "150.3389942084761843"
+        }
+      }
+    },
+    "authored_scope_limit": "NG near contract archive is explicitly a proxy and does not reproduce #4021 exact native feed. BBO is recorded market evidence conditional on the proxy clock, not historical strategy execution. Host rules/depth beyond first unsupported quote remain unverified."
+  },
+  "native_metrics": {
+    "closed": null,
+    "win_rate": null,
+    "gross": null,
+    "after_fees": null,
+    "net": null,
+    "drawdown": null
+  }
+}

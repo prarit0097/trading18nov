@@ -1,0 +1,1549 @@
+{
+  "status": "pending_no_score",
+  "source": "https://www.fmz.com/strategy/157372",
+  "pinned_source_sha256": "0df47dfba0dfa4a120f23e5a76ddf1a2d63d8cd8846e2fca904361264f7bd47f",
+  "pinned_runtime_sha256": "423ee34ab945fdfc165ee3f539c5ae1891cf51bac6d94c48a0373f64b5732e5d",
+  "scope": "Exact caller, official indicator/numeric helper, authored BSV-only sizing key, synthetic bar/quote transitions and separately mocked missing order helper. No market fill, Bitcoin or Ethereum result, account use or trading activity.",
+  "independently_varied_contract": "Four modeled opening fills, closing helper modeled to fill zero, two or four at each of the six source exits. A short entry requests the same action verb buy with SetDirection sell, so the withdrawn helper defines real buy/sell routing.",
+  "case_count": 18,
+  "stranded_cases": 12,
+  "source_result": "Close results are discarded for every tested exit. An existing exchange position is read for display, and local arrays are only reset when the exchange response is empty. Remaining qty never repopulates local stops. The next matching signal can add four more untracked or partially tracked contracts.",
+  "absent_observations": [
+    "Original template return/fill guarantees for force=true",
+    "Deployment BTC/ETH sizing/market/bar period settings",
+    "Historical admitted open and final close with verifiable net fees"
+  ],
+  "metrics": {
+    "closed_trades": null,
+    "win_rate": null,
+    "gross_pnl": null,
+    "net_pnl": null,
+    "drawdown": null
+  },
+  "cases": [
+    {
+      "side": "long",
+      "route": "stop",
+      "closed": 0,
+      "indicator_values": [
+        2.1080720175325274,
+        103,
+        97,
+        101,
+        99
+      ],
+      "quotes": [
+        [
+          97,
+          96.95
+        ],
+        [
+          91,
+          90.95
+        ],
+        [
+          97,
+          96.95
+        ]
+      ],
+      "snapshots": [
+        {
+          "poll": 0,
+          "venue": 4,
+          "tracked_long": 1,
+          "tracked_short": 0
+        },
+        {
+          "poll": 1,
+          "venue": 4,
+          "tracked_long": 0,
+          "tracked_short": 0
+        },
+        {
+          "poll": 2,
+          "venue": 8,
+          "tracked_long": 1,
+          "tracked_short": 0
+        }
+      ],
+      "calls": [
+        {
+          "poll": 0,
+          "verb": "buy",
+          "price": 97,
+          "requested": 9,
+          "force": false,
+          "direction": "buy",
+          "returned": 4,
+          "caller": "at main (unchanged-157372.js:54:22)"
+        },
+        {
+          "poll": 1,
+          "verb": "buy",
+          "price": 91,
+          "requested": 9,
+          "force": false,
+          "direction": "buy",
+          "returned": 0,
+          "caller": "at main (unchanged-157372.js:91:23)"
+        },
+        {
+          "poll": 1,
+          "verb": "sell",
+          "price": 90.95,
+          "requested": 4,
+          "force": true,
+          "direction": "closebuy",
+          "returned": 0,
+          "caller": "at main (unchanged-157372.js:131:8)"
+        },
+        {
+          "poll": 2,
+          "verb": "buy",
+          "price": 97,
+          "requested": 9,
+          "force": false,
+          "direction": "buy",
+          "returned": 4,
+          "caller": "at main (unchanged-157372.js:54:22)"
+        }
+      ]
+    },
+    {
+      "side": "long",
+      "route": "stop",
+      "closed": 2,
+      "indicator_values": [
+        2.1080720175325274,
+        103,
+        97,
+        101,
+        99
+      ],
+      "quotes": [
+        [
+          97,
+          96.95
+        ],
+        [
+          91,
+          90.95
+        ],
+        [
+          97,
+          96.95
+        ]
+      ],
+      "snapshots": [
+        {
+          "poll": 0,
+          "venue": 4,
+          "tracked_long": 1,
+          "tracked_short": 0
+        },
+        {
+          "poll": 1,
+          "venue": 2,
+          "tracked_long": 0,
+          "tracked_short": 0
+        },
+        {
+          "poll": 2,
+          "venue": 6,
+          "tracked_long": 1,
+          "tracked_short": 0
+        }
+      ],
+      "calls": [
+        {
+          "poll": 0,
+          "verb": "buy",
+          "price": 97,
+          "requested": 9,
+          "force": false,
+          "direction": "buy",
+          "returned": 4,
+          "caller": "at main (unchanged-157372.js:54:22)"
+        },
+        {
+          "poll": 1,
+          "verb": "buy",
+          "price": 91,
+          "requested": 9,
+          "force": false,
+          "direction": "buy",
+          "returned": 0,
+          "caller": "at main (unchanged-157372.js:91:23)"
+        },
+        {
+          "poll": 1,
+          "verb": "sell",
+          "price": 90.95,
+          "requested": 4,
+          "force": true,
+          "direction": "closebuy",
+          "returned": 2,
+          "caller": "at main (unchanged-157372.js:131:8)"
+        },
+        {
+          "poll": 2,
+          "verb": "buy",
+          "price": 97,
+          "requested": 9,
+          "force": false,
+          "direction": "buy",
+          "returned": 4,
+          "caller": "at main (unchanged-157372.js:54:22)"
+        }
+      ]
+    },
+    {
+      "side": "long",
+      "route": "stop",
+      "closed": 4,
+      "indicator_values": [
+        2.1080720175325274,
+        103,
+        97,
+        101,
+        99
+      ],
+      "quotes": [
+        [
+          97,
+          96.95
+        ],
+        [
+          91,
+          90.95
+        ],
+        [
+          97,
+          96.95
+        ]
+      ],
+      "snapshots": [
+        {
+          "poll": 0,
+          "venue": 4,
+          "tracked_long": 1,
+          "tracked_short": 0
+        },
+        {
+          "poll": 1,
+          "venue": 0,
+          "tracked_long": 0,
+          "tracked_short": 0
+        },
+        {
+          "poll": 2,
+          "venue": 4,
+          "tracked_long": 1,
+          "tracked_short": 0
+        }
+      ],
+      "calls": [
+        {
+          "poll": 0,
+          "verb": "buy",
+          "price": 97,
+          "requested": 9,
+          "force": false,
+          "direction": "buy",
+          "returned": 4,
+          "caller": "at main (unchanged-157372.js:54:22)"
+        },
+        {
+          "poll": 1,
+          "verb": "buy",
+          "price": 91,
+          "requested": 9,
+          "force": false,
+          "direction": "buy",
+          "returned": 0,
+          "caller": "at main (unchanged-157372.js:91:23)"
+        },
+        {
+          "poll": 1,
+          "verb": "sell",
+          "price": 90.95,
+          "requested": 4,
+          "force": true,
+          "direction": "closebuy",
+          "returned": 4,
+          "caller": "at main (unchanged-157372.js:131:8)"
+        },
+        {
+          "poll": 2,
+          "verb": "buy",
+          "price": 97,
+          "requested": 9,
+          "force": false,
+          "direction": "buy",
+          "returned": 4,
+          "caller": "at main (unchanged-157372.js:54:22)"
+        }
+      ]
+    },
+    {
+      "side": "long",
+      "route": "target",
+      "closed": 0,
+      "indicator_values": [
+        2.1080720175325274,
+        103,
+        97,
+        101,
+        99
+      ],
+      "quotes": [
+        [
+          97,
+          96.95
+        ],
+        [
+          104.05,
+          104
+        ],
+        [
+          97,
+          96.95
+        ]
+      ],
+      "snapshots": [
+        {
+          "poll": 0,
+          "venue": 4,
+          "tracked_long": 1,
+          "tracked_short": 0
+        },
+        {
+          "poll": 1,
+          "venue": 4,
+          "tracked_long": 0,
+          "tracked_short": 0
+        },
+        {
+          "poll": 2,
+          "venue": 8,
+          "tracked_long": 1,
+          "tracked_short": 0
+        }
+      ],
+      "calls": [
+        {
+          "poll": 0,
+          "verb": "buy",
+          "price": 97,
+          "requested": 9,
+          "force": false,
+          "direction": "buy",
+          "returned": 4,
+          "caller": "at main (unchanged-157372.js:54:22)"
+        },
+        {
+          "poll": 1,
+          "verb": "buy",
+          "price": 104,
+          "requested": 10,
+          "force": false,
+          "direction": "sell",
+          "returned": 0,
+          "caller": "at main (unchanged-157372.js:71:22)"
+        },
+        {
+          "poll": 1,
+          "verb": "sell",
+          "price": 104,
+          "requested": 4,
+          "force": true,
+          "direction": "closebuy",
+          "returned": 0,
+          "caller": "at main (unchanged-157372.js:156:8)"
+        },
+        {
+          "poll": 2,
+          "verb": "buy",
+          "price": 97,
+          "requested": 9,
+          "force": false,
+          "direction": "buy",
+          "returned": 4,
+          "caller": "at main (unchanged-157372.js:54:22)"
+        }
+      ]
+    },
+    {
+      "side": "long",
+      "route": "target",
+      "closed": 2,
+      "indicator_values": [
+        2.1080720175325274,
+        103,
+        97,
+        101,
+        99
+      ],
+      "quotes": [
+        [
+          97,
+          96.95
+        ],
+        [
+          104.05,
+          104
+        ],
+        [
+          97,
+          96.95
+        ]
+      ],
+      "snapshots": [
+        {
+          "poll": 0,
+          "venue": 4,
+          "tracked_long": 1,
+          "tracked_short": 0
+        },
+        {
+          "poll": 1,
+          "venue": 2,
+          "tracked_long": 0,
+          "tracked_short": 0
+        },
+        {
+          "poll": 2,
+          "venue": 6,
+          "tracked_long": 1,
+          "tracked_short": 0
+        }
+      ],
+      "calls": [
+        {
+          "poll": 0,
+          "verb": "buy",
+          "price": 97,
+          "requested": 9,
+          "force": false,
+          "direction": "buy",
+          "returned": 4,
+          "caller": "at main (unchanged-157372.js:54:22)"
+        },
+        {
+          "poll": 1,
+          "verb": "buy",
+          "price": 104,
+          "requested": 10,
+          "force": false,
+          "direction": "sell",
+          "returned": 0,
+          "caller": "at main (unchanged-157372.js:71:22)"
+        },
+        {
+          "poll": 1,
+          "verb": "sell",
+          "price": 104,
+          "requested": 4,
+          "force": true,
+          "direction": "closebuy",
+          "returned": 2,
+          "caller": "at main (unchanged-157372.js:156:8)"
+        },
+        {
+          "poll": 2,
+          "verb": "buy",
+          "price": 97,
+          "requested": 9,
+          "force": false,
+          "direction": "buy",
+          "returned": 4,
+          "caller": "at main (unchanged-157372.js:54:22)"
+        }
+      ]
+    },
+    {
+      "side": "long",
+      "route": "target",
+      "closed": 4,
+      "indicator_values": [
+        2.1080720175325274,
+        103,
+        97,
+        101,
+        99
+      ],
+      "quotes": [
+        [
+          97,
+          96.95
+        ],
+        [
+          104.05,
+          104
+        ],
+        [
+          97,
+          96.95
+        ]
+      ],
+      "snapshots": [
+        {
+          "poll": 0,
+          "venue": 4,
+          "tracked_long": 1,
+          "tracked_short": 0
+        },
+        {
+          "poll": 1,
+          "venue": 0,
+          "tracked_long": 0,
+          "tracked_short": 0
+        },
+        {
+          "poll": 2,
+          "venue": 4,
+          "tracked_long": 1,
+          "tracked_short": 0
+        }
+      ],
+      "calls": [
+        {
+          "poll": 0,
+          "verb": "buy",
+          "price": 97,
+          "requested": 9,
+          "force": false,
+          "direction": "buy",
+          "returned": 4,
+          "caller": "at main (unchanged-157372.js:54:22)"
+        },
+        {
+          "poll": 1,
+          "verb": "buy",
+          "price": 104,
+          "requested": 10,
+          "force": false,
+          "direction": "sell",
+          "returned": 0,
+          "caller": "at main (unchanged-157372.js:71:22)"
+        },
+        {
+          "poll": 1,
+          "verb": "sell",
+          "price": 104,
+          "requested": 4,
+          "force": true,
+          "direction": "closebuy",
+          "returned": 4,
+          "caller": "at main (unchanged-157372.js:156:8)"
+        },
+        {
+          "poll": 2,
+          "verb": "buy",
+          "price": 97,
+          "requested": 9,
+          "force": false,
+          "direction": "buy",
+          "returned": 4,
+          "caller": "at main (unchanged-157372.js:54:22)"
+        }
+      ]
+    },
+    {
+      "side": "long",
+      "route": "channel",
+      "closed": 0,
+      "indicator_values": [
+        2.1080720175325274,
+        103,
+        97,
+        101,
+        99
+      ],
+      "quotes": [
+        [
+          97,
+          96.95
+        ],
+        [
+          101.05,
+          101
+        ],
+        [
+          97,
+          96.95
+        ]
+      ],
+      "snapshots": [
+        {
+          "poll": 0,
+          "venue": 4,
+          "tracked_long": 1,
+          "tracked_short": 0
+        },
+        {
+          "poll": 1,
+          "venue": 4,
+          "tracked_long": 0,
+          "tracked_short": 0
+        },
+        {
+          "poll": 2,
+          "venue": 8,
+          "tracked_long": 1,
+          "tracked_short": 0
+        }
+      ],
+      "calls": [
+        {
+          "poll": 0,
+          "verb": "buy",
+          "price": 97,
+          "requested": 9,
+          "force": false,
+          "direction": "buy",
+          "returned": 4,
+          "caller": "at main (unchanged-157372.js:54:22)"
+        },
+        {
+          "poll": 1,
+          "verb": "sell",
+          "price": 101,
+          "requested": 4,
+          "force": true,
+          "direction": "closebuy",
+          "returned": 0,
+          "caller": "at main (unchanged-157372.js:180:8)"
+        },
+        {
+          "poll": 2,
+          "verb": "buy",
+          "price": 97,
+          "requested": 9,
+          "force": false,
+          "direction": "buy",
+          "returned": 4,
+          "caller": "at main (unchanged-157372.js:54:22)"
+        }
+      ]
+    },
+    {
+      "side": "long",
+      "route": "channel",
+      "closed": 2,
+      "indicator_values": [
+        2.1080720175325274,
+        103,
+        97,
+        101,
+        99
+      ],
+      "quotes": [
+        [
+          97,
+          96.95
+        ],
+        [
+          101.05,
+          101
+        ],
+        [
+          97,
+          96.95
+        ]
+      ],
+      "snapshots": [
+        {
+          "poll": 0,
+          "venue": 4,
+          "tracked_long": 1,
+          "tracked_short": 0
+        },
+        {
+          "poll": 1,
+          "venue": 2,
+          "tracked_long": 0,
+          "tracked_short": 0
+        },
+        {
+          "poll": 2,
+          "venue": 6,
+          "tracked_long": 1,
+          "tracked_short": 0
+        }
+      ],
+      "calls": [
+        {
+          "poll": 0,
+          "verb": "buy",
+          "price": 97,
+          "requested": 9,
+          "force": false,
+          "direction": "buy",
+          "returned": 4,
+          "caller": "at main (unchanged-157372.js:54:22)"
+        },
+        {
+          "poll": 1,
+          "verb": "sell",
+          "price": 101,
+          "requested": 4,
+          "force": true,
+          "direction": "closebuy",
+          "returned": 2,
+          "caller": "at main (unchanged-157372.js:180:8)"
+        },
+        {
+          "poll": 2,
+          "verb": "buy",
+          "price": 97,
+          "requested": 9,
+          "force": false,
+          "direction": "buy",
+          "returned": 4,
+          "caller": "at main (unchanged-157372.js:54:22)"
+        }
+      ]
+    },
+    {
+      "side": "long",
+      "route": "channel",
+      "closed": 4,
+      "indicator_values": [
+        2.1080720175325274,
+        103,
+        97,
+        101,
+        99
+      ],
+      "quotes": [
+        [
+          97,
+          96.95
+        ],
+        [
+          101.05,
+          101
+        ],
+        [
+          97,
+          96.95
+        ]
+      ],
+      "snapshots": [
+        {
+          "poll": 0,
+          "venue": 4,
+          "tracked_long": 1,
+          "tracked_short": 0
+        },
+        {
+          "poll": 1,
+          "venue": 0,
+          "tracked_long": 0,
+          "tracked_short": 0
+        },
+        {
+          "poll": 2,
+          "venue": 4,
+          "tracked_long": 1,
+          "tracked_short": 0
+        }
+      ],
+      "calls": [
+        {
+          "poll": 0,
+          "verb": "buy",
+          "price": 97,
+          "requested": 9,
+          "force": false,
+          "direction": "buy",
+          "returned": 4,
+          "caller": "at main (unchanged-157372.js:54:22)"
+        },
+        {
+          "poll": 1,
+          "verb": "sell",
+          "price": 101,
+          "requested": 4,
+          "force": true,
+          "direction": "closebuy",
+          "returned": 4,
+          "caller": "at main (unchanged-157372.js:180:8)"
+        },
+        {
+          "poll": 2,
+          "verb": "buy",
+          "price": 97,
+          "requested": 9,
+          "force": false,
+          "direction": "buy",
+          "returned": 4,
+          "caller": "at main (unchanged-157372.js:54:22)"
+        }
+      ]
+    },
+    {
+      "side": "short",
+      "route": "stop",
+      "closed": 0,
+      "indicator_values": [
+        2.1080720175325274,
+        103,
+        97,
+        101,
+        99
+      ],
+      "quotes": [
+        [
+          103.05,
+          103
+        ],
+        [
+          109.05,
+          109
+        ],
+        [
+          103.05,
+          103
+        ]
+      ],
+      "snapshots": [
+        {
+          "poll": 0,
+          "venue": 4,
+          "tracked_long": 0,
+          "tracked_short": 1
+        },
+        {
+          "poll": 1,
+          "venue": 4,
+          "tracked_long": 0,
+          "tracked_short": 0
+        },
+        {
+          "poll": 2,
+          "venue": 8,
+          "tracked_long": 0,
+          "tracked_short": 1
+        }
+      ],
+      "calls": [
+        {
+          "poll": 0,
+          "verb": "buy",
+          "price": 103,
+          "requested": 10,
+          "force": false,
+          "direction": "sell",
+          "returned": 4,
+          "caller": "at main (unchanged-157372.js:71:22)"
+        },
+        {
+          "poll": 1,
+          "verb": "buy",
+          "price": 109,
+          "requested": 10,
+          "force": false,
+          "direction": "sell",
+          "returned": 0,
+          "caller": "at main (unchanged-157372.js:111:23)"
+        },
+        {
+          "poll": 1,
+          "verb": "sell",
+          "price": 109.05,
+          "requested": 4,
+          "force": true,
+          "direction": "closesell",
+          "returned": 0,
+          "caller": "at main (unchanged-157372.js:143:8)"
+        },
+        {
+          "poll": 2,
+          "verb": "buy",
+          "price": 103,
+          "requested": 10,
+          "force": false,
+          "direction": "sell",
+          "returned": 4,
+          "caller": "at main (unchanged-157372.js:71:22)"
+        }
+      ]
+    },
+    {
+      "side": "short",
+      "route": "stop",
+      "closed": 2,
+      "indicator_values": [
+        2.1080720175325274,
+        103,
+        97,
+        101,
+        99
+      ],
+      "quotes": [
+        [
+          103.05,
+          103
+        ],
+        [
+          109.05,
+          109
+        ],
+        [
+          103.05,
+          103
+        ]
+      ],
+      "snapshots": [
+        {
+          "poll": 0,
+          "venue": 4,
+          "tracked_long": 0,
+          "tracked_short": 1
+        },
+        {
+          "poll": 1,
+          "venue": 2,
+          "tracked_long": 0,
+          "tracked_short": 0
+        },
+        {
+          "poll": 2,
+          "venue": 6,
+          "tracked_long": 0,
+          "tracked_short": 1
+        }
+      ],
+      "calls": [
+        {
+          "poll": 0,
+          "verb": "buy",
+          "price": 103,
+          "requested": 10,
+          "force": false,
+          "direction": "sell",
+          "returned": 4,
+          "caller": "at main (unchanged-157372.js:71:22)"
+        },
+        {
+          "poll": 1,
+          "verb": "buy",
+          "price": 109,
+          "requested": 10,
+          "force": false,
+          "direction": "sell",
+          "returned": 0,
+          "caller": "at main (unchanged-157372.js:111:23)"
+        },
+        {
+          "poll": 1,
+          "verb": "sell",
+          "price": 109.05,
+          "requested": 4,
+          "force": true,
+          "direction": "closesell",
+          "returned": 2,
+          "caller": "at main (unchanged-157372.js:143:8)"
+        },
+        {
+          "poll": 2,
+          "verb": "buy",
+          "price": 103,
+          "requested": 10,
+          "force": false,
+          "direction": "sell",
+          "returned": 4,
+          "caller": "at main (unchanged-157372.js:71:22)"
+        }
+      ]
+    },
+    {
+      "side": "short",
+      "route": "stop",
+      "closed": 4,
+      "indicator_values": [
+        2.1080720175325274,
+        103,
+        97,
+        101,
+        99
+      ],
+      "quotes": [
+        [
+          103.05,
+          103
+        ],
+        [
+          109.05,
+          109
+        ],
+        [
+          103.05,
+          103
+        ]
+      ],
+      "snapshots": [
+        {
+          "poll": 0,
+          "venue": 4,
+          "tracked_long": 0,
+          "tracked_short": 1
+        },
+        {
+          "poll": 1,
+          "venue": 0,
+          "tracked_long": 0,
+          "tracked_short": 0
+        },
+        {
+          "poll": 2,
+          "venue": 4,
+          "tracked_long": 0,
+          "tracked_short": 1
+        }
+      ],
+      "calls": [
+        {
+          "poll": 0,
+          "verb": "buy",
+          "price": 103,
+          "requested": 10,
+          "force": false,
+          "direction": "sell",
+          "returned": 4,
+          "caller": "at main (unchanged-157372.js:71:22)"
+        },
+        {
+          "poll": 1,
+          "verb": "buy",
+          "price": 109,
+          "requested": 10,
+          "force": false,
+          "direction": "sell",
+          "returned": 0,
+          "caller": "at main (unchanged-157372.js:111:23)"
+        },
+        {
+          "poll": 1,
+          "verb": "sell",
+          "price": 109.05,
+          "requested": 4,
+          "force": true,
+          "direction": "closesell",
+          "returned": 4,
+          "caller": "at main (unchanged-157372.js:143:8)"
+        },
+        {
+          "poll": 2,
+          "verb": "buy",
+          "price": 103,
+          "requested": 10,
+          "force": false,
+          "direction": "sell",
+          "returned": 4,
+          "caller": "at main (unchanged-157372.js:71:22)"
+        }
+      ]
+    },
+    {
+      "side": "short",
+      "route": "target",
+      "closed": 0,
+      "indicator_values": [
+        2.1080720175325274,
+        103,
+        97,
+        101,
+        99
+      ],
+      "quotes": [
+        [
+          103.05,
+          103
+        ],
+        [
+          96,
+          95.95
+        ],
+        [
+          103.05,
+          103
+        ]
+      ],
+      "snapshots": [
+        {
+          "poll": 0,
+          "venue": 4,
+          "tracked_long": 0,
+          "tracked_short": 1
+        },
+        {
+          "poll": 1,
+          "venue": 4,
+          "tracked_long": 0,
+          "tracked_short": 0
+        },
+        {
+          "poll": 2,
+          "venue": 8,
+          "tracked_long": 0,
+          "tracked_short": 1
+        }
+      ],
+      "calls": [
+        {
+          "poll": 0,
+          "verb": "buy",
+          "price": 103,
+          "requested": 10,
+          "force": false,
+          "direction": "sell",
+          "returned": 4,
+          "caller": "at main (unchanged-157372.js:71:22)"
+        },
+        {
+          "poll": 1,
+          "verb": "buy",
+          "price": 96,
+          "requested": 9,
+          "force": false,
+          "direction": "buy",
+          "returned": 0,
+          "caller": "at main (unchanged-157372.js:54:22)"
+        },
+        {
+          "poll": 1,
+          "verb": "sell",
+          "price": 96,
+          "requested": 4,
+          "force": true,
+          "direction": "closesell",
+          "returned": 0,
+          "caller": "at main (unchanged-157372.js:168:8)"
+        },
+        {
+          "poll": 2,
+          "verb": "buy",
+          "price": 103,
+          "requested": 10,
+          "force": false,
+          "direction": "sell",
+          "returned": 4,
+          "caller": "at main (unchanged-157372.js:71:22)"
+        }
+      ]
+    },
+    {
+      "side": "short",
+      "route": "target",
+      "closed": 2,
+      "indicator_values": [
+        2.1080720175325274,
+        103,
+        97,
+        101,
+        99
+      ],
+      "quotes": [
+        [
+          103.05,
+          103
+        ],
+        [
+          96,
+          95.95
+        ],
+        [
+          103.05,
+          103
+        ]
+      ],
+      "snapshots": [
+        {
+          "poll": 0,
+          "venue": 4,
+          "tracked_long": 0,
+          "tracked_short": 1
+        },
+        {
+          "poll": 1,
+          "venue": 2,
+          "tracked_long": 0,
+          "tracked_short": 0
+        },
+        {
+          "poll": 2,
+          "venue": 6,
+          "tracked_long": 0,
+          "tracked_short": 1
+        }
+      ],
+      "calls": [
+        {
+          "poll": 0,
+          "verb": "buy",
+          "price": 103,
+          "requested": 10,
+          "force": false,
+          "direction": "sell",
+          "returned": 4,
+          "caller": "at main (unchanged-157372.js:71:22)"
+        },
+        {
+          "poll": 1,
+          "verb": "buy",
+          "price": 96,
+          "requested": 9,
+          "force": false,
+          "direction": "buy",
+          "returned": 0,
+          "caller": "at main (unchanged-157372.js:54:22)"
+        },
+        {
+          "poll": 1,
+          "verb": "sell",
+          "price": 96,
+          "requested": 4,
+          "force": true,
+          "direction": "closesell",
+          "returned": 2,
+          "caller": "at main (unchanged-157372.js:168:8)"
+        },
+        {
+          "poll": 2,
+          "verb": "buy",
+          "price": 103,
+          "requested": 10,
+          "force": false,
+          "direction": "sell",
+          "returned": 4,
+          "caller": "at main (unchanged-157372.js:71:22)"
+        }
+      ]
+    },
+    {
+      "side": "short",
+      "route": "target",
+      "closed": 4,
+      "indicator_values": [
+        2.1080720175325274,
+        103,
+        97,
+        101,
+        99
+      ],
+      "quotes": [
+        [
+          103.05,
+          103
+        ],
+        [
+          96,
+          95.95
+        ],
+        [
+          103.05,
+          103
+        ]
+      ],
+      "snapshots": [
+        {
+          "poll": 0,
+          "venue": 4,
+          "tracked_long": 0,
+          "tracked_short": 1
+        },
+        {
+          "poll": 1,
+          "venue": 0,
+          "tracked_long": 0,
+          "tracked_short": 0
+        },
+        {
+          "poll": 2,
+          "venue": 4,
+          "tracked_long": 0,
+          "tracked_short": 1
+        }
+      ],
+      "calls": [
+        {
+          "poll": 0,
+          "verb": "buy",
+          "price": 103,
+          "requested": 10,
+          "force": false,
+          "direction": "sell",
+          "returned": 4,
+          "caller": "at main (unchanged-157372.js:71:22)"
+        },
+        {
+          "poll": 1,
+          "verb": "buy",
+          "price": 96,
+          "requested": 9,
+          "force": false,
+          "direction": "buy",
+          "returned": 0,
+          "caller": "at main (unchanged-157372.js:54:22)"
+        },
+        {
+          "poll": 1,
+          "verb": "sell",
+          "price": 96,
+          "requested": 4,
+          "force": true,
+          "direction": "closesell",
+          "returned": 4,
+          "caller": "at main (unchanged-157372.js:168:8)"
+        },
+        {
+          "poll": 2,
+          "verb": "buy",
+          "price": 103,
+          "requested": 10,
+          "force": false,
+          "direction": "sell",
+          "returned": 4,
+          "caller": "at main (unchanged-157372.js:71:22)"
+        }
+      ]
+    },
+    {
+      "side": "short",
+      "route": "channel",
+      "closed": 0,
+      "indicator_values": [
+        2.1080720175325274,
+        103,
+        97,
+        101,
+        99
+      ],
+      "quotes": [
+        [
+          103.05,
+          103
+        ],
+        [
+          99,
+          98.95
+        ],
+        [
+          103.05,
+          103
+        ]
+      ],
+      "snapshots": [
+        {
+          "poll": 0,
+          "venue": 4,
+          "tracked_long": 0,
+          "tracked_short": 1
+        },
+        {
+          "poll": 1,
+          "venue": 4,
+          "tracked_long": 0,
+          "tracked_short": 0
+        },
+        {
+          "poll": 2,
+          "venue": 8,
+          "tracked_long": 0,
+          "tracked_short": 1
+        }
+      ],
+      "calls": [
+        {
+          "poll": 0,
+          "verb": "buy",
+          "price": 103,
+          "requested": 10,
+          "force": false,
+          "direction": "sell",
+          "returned": 4,
+          "caller": "at main (unchanged-157372.js:71:22)"
+        },
+        {
+          "poll": 1,
+          "verb": "sell",
+          "price": 99,
+          "requested": 4,
+          "force": true,
+          "direction": "closesell",
+          "returned": 0,
+          "caller": "at main (unchanged-157372.js:189:8)"
+        },
+        {
+          "poll": 2,
+          "verb": "buy",
+          "price": 103,
+          "requested": 10,
+          "force": false,
+          "direction": "sell",
+          "returned": 4,
+          "caller": "at main (unchanged-157372.js:71:22)"
+        }
+      ]
+    },
+    {
+      "side": "short",
+      "route": "channel",
+      "closed": 2,
+      "indicator_values": [
+        2.1080720175325274,
+        103,
+        97,
+        101,
+        99
+      ],
+      "quotes": [
+        [
+          103.05,
+          103
+        ],
+        [
+          99,
+          98.95
+        ],
+        [
+          103.05,
+          103
+        ]
+      ],
+      "snapshots": [
+        {
+          "poll": 0,
+          "venue": 4,
+          "tracked_long": 0,
+          "tracked_short": 1
+        },
+        {
+          "poll": 1,
+          "venue": 2,
+          "tracked_long": 0,
+          "tracked_short": 0
+        },
+        {
+          "poll": 2,
+          "venue": 6,
+          "tracked_long": 0,
+          "tracked_short": 1
+        }
+      ],
+      "calls": [
+        {
+          "poll": 0,
+          "verb": "buy",
+          "price": 103,
+          "requested": 10,
+          "force": false,
+          "direction": "sell",
+          "returned": 4,
+          "caller": "at main (unchanged-157372.js:71:22)"
+        },
+        {
+          "poll": 1,
+          "verb": "sell",
+          "price": 99,
+          "requested": 4,
+          "force": true,
+          "direction": "closesell",
+          "returned": 2,
+          "caller": "at main (unchanged-157372.js:189:8)"
+        },
+        {
+          "poll": 2,
+          "verb": "buy",
+          "price": 103,
+          "requested": 10,
+          "force": false,
+          "direction": "sell",
+          "returned": 4,
+          "caller": "at main (unchanged-157372.js:71:22)"
+        }
+      ]
+    },
+    {
+      "side": "short",
+      "route": "channel",
+      "closed": 4,
+      "indicator_values": [
+        2.1080720175325274,
+        103,
+        97,
+        101,
+        99
+      ],
+      "quotes": [
+        [
+          103.05,
+          103
+        ],
+        [
+          99,
+          98.95
+        ],
+        [
+          103.05,
+          103
+        ]
+      ],
+      "snapshots": [
+        {
+          "poll": 0,
+          "venue": 4,
+          "tracked_long": 0,
+          "tracked_short": 1
+        },
+        {
+          "poll": 1,
+          "venue": 0,
+          "tracked_long": 0,
+          "tracked_short": 0
+        },
+        {
+          "poll": 2,
+          "venue": 4,
+          "tracked_long": 0,
+          "tracked_short": 1
+        }
+      ],
+      "calls": [
+        {
+          "poll": 0,
+          "verb": "buy",
+          "price": 103,
+          "requested": 10,
+          "force": false,
+          "direction": "sell",
+          "returned": 4,
+          "caller": "at main (unchanged-157372.js:71:22)"
+        },
+        {
+          "poll": 1,
+          "verb": "sell",
+          "price": 99,
+          "requested": 4,
+          "force": true,
+          "direction": "closesell",
+          "returned": 4,
+          "caller": "at main (unchanged-157372.js:189:8)"
+        },
+        {
+          "poll": 2,
+          "verb": "buy",
+          "price": 103,
+          "requested": 10,
+          "force": false,
+          "direction": "sell",
+          "returned": 4,
+          "caller": "at main (unchanged-157372.js:71:22)"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,266 @@
+{
+  "schema_version": 1,
+  "strategy_id": 5962,
+  "coverage": [
+    [
+      5962,
+      "Tested · BTC configured sizing and signed-print modeled exits",
+      "Exact rebuilt publisher callbacks, pinned controller sizing with configured 400 USDT quote, native volatility-adjusted stop and fee calculation, and sufficient observed directional futures prints support two closed modeled BTC paths. Regular 5bp cost sensitivity and 4bp connector fallback both lose. Original deployed model and contemporaneous BBO unavailable."
+    ]
+  ],
+  "results": [
+    {
+      "id": 5962,
+      "source": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/controllers/directional_trading/ai_livestream.py",
+      "source_sha256": "93ee16aadb2f4675aa46f8c797566f15b9c04947978fea6b25ae2266be51e203",
+      "group": "Hummingbot · configured BTC sizing signed-print replay",
+      "period": "2025-03-07 two exact BTC callback windows UTC",
+      "market": "BTCUSDT",
+      "interval": "1s",
+      "archive_interval": "1s spot candles and signed USD-M futures aggregates",
+      "currency": "USDT",
+      "quote_currency": "USDT",
+      "market_data": "Official Binance USD-M signed prints; same-direction future tape-size witnesses, missing contemporaneous BBO.",
+      "exit": "Pinned fee-inclusive stop-loss control then first same-side aggregate market proxy; no account.",
+      "trades": 2,
+      "unsettled": 0,
+      "execution": 0,
+      "gross_wins": 1,
+      "fee_wins": 0,
+      "net_wins": 0,
+      "gross": 0.0046,
+      "after_fees": -0.3518527,
+      "fees": 0.3564527,
+      "funding": 0,
+      "net": -0.3518527,
+      "gross_dd": 0.0002,
+      "fee_dd": 0.3518527,
+      "net_dd": 0.3518527,
+      "net_dd_pct": 0.00087963175
+    }
+  ],
+  "scope": "Two source-confirmed research callback episodes, no autonomous candidate search and no account. Source’s exact persisted model, real broker receipt and complete historical bot latency are not recovered.",
+  "configuration": {
+    "explicit_changes": {
+      "trading_pair": "BTC-USDT",
+      "total_amount_quote_usdt": "400"
+    },
+    "nominal_account_start_usdt": "400",
+    "inherited_leverage": 20,
+    "inherited_slots_per_side": 2,
+    "inherited_cooldown_seconds": 300,
+    "inherited_time_limit_seconds": 2700,
+    "sizing_step_btc": "0.001",
+    "historical_minimum_notional_usdt": "100",
+    "step_scope": "Current first-party rule plus contemporaneous observed exact executed .001/.002 BTC quantity-grid support. No March 2025 exchangeInfo snapshot was found."
+  },
+  "execution_basis": {
+    "submit": "First one-second tick after marker; midpoint of most recent strictly preceding observed signed buy and sell prints for source sizing.",
+    "fills": "First strictly later aggressive sell/buy print for entry/exit whose recorded size covers the entire lot. An observed historical trade is a replay proxy and does not guarantee matching for our counterfactual.",
+    "barrier_clock": "Next one-second tick after entry; ask proxy is most recent strictly earlier BUY-aggressor print. The native position executor calculates fee-inclusive return using that modeled ask. Native first stop branch cancels before the profit limit is created.",
+    "fees": "Market orders assumed at publicly documented regular USD-M 5 bps each side. The exact historic account commission schedule is unavailable. Hummingbot reads exchange commission records on live fills; unmodified connector fallback 4 bps also applied in a separate control.",
+    "funding": "Official archive establishes no accrual timestamp between either input and close. No impact or additional slippage surcharge, already poor after stated fees.",
+    "drawdown": "Realized equity from configured 400 USDT. No full intraposition or portfolio marked drawdown claimed."
+  },
+  "issuer_source_receipts": {
+    "input_callback_report_sha256": "d4f8967db46ab59a9594992ba25afac3df0c791d681ad4cbac90de69b6caf220",
+    "signed_aggregate_url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2025-03-07.zip",
+    "signed_aggregate_sha256": "7837256f8dca01a9f2a9f0cf0ee8d435956294c462bdedd6a77c36dd15255a5b",
+    "funding_archive_sha256": "a3b95cfb315641fbfddc61eb32adf2a2588afb7a3973a61f464aca007ad43e3f",
+    "references": [
+      "https://www.binance.com/en-PH/support/faq/detail/360033544231",
+      "https://www.binance.com/en/support/announcement/detail/e4384cba297a4bd2a154be644d5d76f9",
+      "https://www.binance.com/en/support/announcement/detail/10999fd17dc045de801c0c78ab29e6fc"
+    ]
+  },
+  "execution_ledger": [
+    {
+      "callback_ms": 1741346871000,
+      "callback_utc": "2025-03-07T11:27:51+00:00",
+      "reconstructed_source_short_probability": 0.500113392619,
+      "native_target_pct_input": 0.00021434802894,
+      "submit_clock_ms": 1741346872000,
+      "submit_utc": "2025-03-07T11:27:52+00:00",
+      "model_entry_midpoint": "89125.05",
+      "sizing_preceding_sell": {
+        "utc": "2025-03-07T11:27:51.966000+00:00",
+        "time_ms": 1741346871966,
+        "agg_trade_id": "2616752102",
+        "price": "89125.0",
+        "recorded_size_btc": "0.002",
+        "is_buyer_maker": true
+      },
+      "sizing_preceding_buy": {
+        "utc": "2025-03-07T11:27:51.654000+00:00",
+        "time_ms": 1741346871654,
+        "agg_trade_id": "2616752100",
+        "price": "89125.1",
+        "recorded_size_btc": "0.022",
+        "is_buyer_maker": false
+      },
+      "source_unrounded_quantity": "0.002244038011759881200627657432",
+      "base_size": "0.002",
+      "market_entry": {
+        "utc": "2025-03-07T11:27:52.198000+00:00",
+        "time_ms": 1741346872198,
+        "agg_trade_id": "2616752104",
+        "price": "89125.0",
+        "recorded_size_btc": "0.017",
+        "is_buyer_maker": true
+      },
+      "executor_stop_decision_ms": 1741346873000,
+      "executor_stop_decision_utc": "2025-03-07T11:27:53+00:00",
+      "prior_ask_proxy": {
+        "utc": "2025-03-07T11:27:52.011000+00:00",
+        "time_ms": 1741346872011,
+        "agg_trade_id": "2616752103",
+        "price": "89125.1",
+        "recorded_size_btc": "0.212",
+        "is_buyer_maker": false
+      },
+      "pre_exit_net_pnl_percent_fraction": "-0.0005011220196353436185133239832",
+      "source_scaled_stop_fraction": "0.000006430440868200000060269511115",
+      "source_scaled_target_fraction": "0.000004286960578800000040179674077",
+      "close_reason": "STOP_LOSS",
+      "market_exit": {
+        "utc": "2025-03-07T11:27:53.581000+00:00",
+        "time_ms": 1741346873581,
+        "agg_trade_id": "2616752109",
+        "price": "89125.1",
+        "recorded_size_btc": "0.011",
+        "is_buyer_maker": false
+      },
+      "observed_open_duration_ms": 1383,
+      "model_gross": "-0.0002",
+      "model_open_fee": "0.08912500",
+      "model_close_fee": "0.08912510",
+      "model_net": "-0.17845010",
+      "actual_funding_boundary_between_modelled_fills": false,
+      "model_unsettled_amount_btc": "0"
+    },
+    {
+      "callback_ms": 1741349912000,
+      "callback_utc": "2025-03-07T12:18:32+00:00",
+      "reconstructed_source_short_probability": 0.500139789883,
+      "native_target_pct_input": 0.000271830556609,
+      "submit_clock_ms": 1741349913000,
+      "submit_utc": "2025-03-07T12:18:33+00:00",
+      "model_entry_midpoint": "89108.1",
+      "sizing_preceding_sell": {
+        "utc": "2025-03-07T12:18:32.979000+00:00",
+        "time_ms": 1741349912979,
+        "agg_trade_id": "2616795364",
+        "price": "89102.8",
+        "recorded_size_btc": "0.003",
+        "is_buyer_maker": true
+      },
+      "sizing_preceding_buy": {
+        "utc": "2025-03-07T12:18:31.872000+00:00",
+        "time_ms": 1741349911872,
+        "agg_trade_id": "2616795315",
+        "price": "89113.4",
+        "recorded_size_btc": "0.093",
+        "is_buyer_maker": false
+      },
+      "source_unrounded_quantity": "0.002244464869074753024696969187",
+      "base_size": "0.002",
+      "market_entry": {
+        "utc": "2025-03-07T12:18:33.072000+00:00",
+        "time_ms": 1741349913072,
+        "agg_trade_id": "2616795365",
+        "price": "89102.5",
+        "recorded_size_btc": "0.002",
+        "is_buyer_maker": true
+      },
+      "executor_stop_decision_ms": 1741349914000,
+      "executor_stop_decision_utc": "2025-03-07T12:18:34+00:00",
+      "prior_ask_proxy": {
+        "utc": "2025-03-07T12:18:33.883000+00:00",
+        "time_ms": 1741349913883,
+        "agg_trade_id": "2616795370",
+        "price": "89102.4",
+        "recorded_size_btc": "0.112",
+        "is_buyer_maker": false
+      },
+      "pre_exit_net_pnl_percent_fraction": "-0.0004988776970343144131758368171",
+      "source_scaled_stop_fraction": "0.000008154916698270000749437791399",
+      "source_scaled_target_fraction": "0.000005436611132180000499625194266",
+      "close_reason": "STOP_LOSS",
+      "market_exit": {
+        "utc": "2025-03-07T12:18:34.106000+00:00",
+        "time_ms": 1741349914106,
+        "agg_trade_id": "2616795375",
+        "price": "89100.1",
+        "recorded_size_btc": "0.002",
+        "is_buyer_maker": false
+      },
+      "observed_open_duration_ms": 1034,
+      "model_gross": "0.0048",
+      "model_open_fee": "0.08910250",
+      "model_close_fee": "0.08910010",
+      "model_net": "-0.17340260",
+      "actual_funding_boundary_between_modelled_fills": false,
+      "model_unsettled_amount_btc": "0"
+    }
+  ],
+  "gross_closed_equity": [
+    "400",
+    "399.9998",
+    "400.0046"
+  ],
+  "net_closed_equity": [
+    "400",
+    "399.82154990",
+    "399.64814730"
+  ],
+  "independent_sensitivities": {
+    "native_fee_fallback_4bp": {
+      "summed_model_gross": "0.0046",
+      "model_fee_sum": "0.28516216",
+      "summed_model_net": "-0.28056216",
+      "closed_positions": 2,
+      "model_entry_exit_aggregate_ids": [
+        [
+          "2616752104",
+          "2616752109"
+        ],
+        [
+          "2616795365",
+          "2616795375"
+        ]
+      ]
+    },
+    "zero_second_submit_control": {
+      "summed_model_gross": "0.0216",
+      "model_fee_sum": "0.35646580",
+      "summed_model_net": "-0.33486580",
+      "closed_positions": 2,
+      "model_entry_exit_aggregate_ids": [
+        [
+          "2616752096",
+          "2616752103"
+        ],
+        [
+          "2616795317",
+          "2616795366"
+        ]
+      ]
+    },
+    "two_second_submit_control": {
+      "summed_model_gross": "0.0042",
+      "model_fee_sum": "0.35645250",
+      "summed_model_net": "-0.35225250",
+      "closed_positions": 2,
+      "model_entry_exit_aggregate_ids": [
+        [
+          "2616752108",
+          "2616752111"
+        ],
+        [
+          "2616795371",
+          "2616795379"
+        ]
+      ]
+    }
+  }
+}

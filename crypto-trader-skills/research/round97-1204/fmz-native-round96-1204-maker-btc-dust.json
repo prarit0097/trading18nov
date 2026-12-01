@@ -1,0 +1,634 @@
+{
+  "id": 1204,
+  "title": "Triangular arbitrage from small-asset order-book spreads",
+  "coverage": "Pending · Exact July 2022 Binance BTC/ETH maker and hedge replay. Primary stops with ETH retained. Sensitivities leave sub-lot BTC and use modeled fee funding.",
+  "results": [],
+  "metrics": null,
+  "sources": {
+    "author": "https://www.fmz.com/strategy/365407",
+    "author_capture": "https://web.archive.org/web/20220704055327id_/https://www.fmz.com/strategy/365407",
+    "fmz_precision": "https://www.fmz.com/bbs-topic/5447",
+    "binance_2021_step_change": "https://www.binance.com/zh-CN/support/announcement/detail/6925d618ab6b47e2936cc4614eaad64b",
+    "binance_spot_rules": "https://developers.binance.com/en/docs/products/spot/filters",
+    "binance_2022_fee_discount": "https://www.binance.com/en/support/announcement/detail/844f0bae047d4be4903303cb743734e1",
+    "binance_fee_currency": "https://www.binance.com/en-NZ/support/faq/detail/115000583311/",
+    "binance_public_trade_archive": "https://github.com/binance/binance-public-data",
+    "tardis_archived_book_docs": "https://docs.tardis.dev/historical-data-details/binance"
+  },
+  "source_proofs": {
+    "markdown_sha256": "3643778b0d91207ff548bb25b594067a545fa298245f0fd3027f1acdfe59fb36",
+    "normalized_javascript_sha256": "63a3109b8be1f6c7d04adeaed86a0592c1143d856462fbd3e8a689506dfe3aba",
+    "published_defaults": {
+      "amountPrecisions": "1,1,1",
+      "buyMaxTakerAmount": 1000,
+      "cancelPriceRatio": 0.2,
+      "maxElapse": 60,
+      "maxTakerAmount": 1,
+      "minTakerAmount": 1,
+      "placePriceRatio": 0.8,
+      "pricePrecisions": "1,1,1",
+      "restoreData": false,
+      "runMode": 0,
+      "sellMaxTakerAmount": 1000
+    }
+  },
+  "market_screen": {
+    "routes": [
+      [
+        "2022-06-01",
+        [
+          "ETHAUD",
+          "ETHBTC",
+          "BTCAUD"
+        ]
+      ],
+      [
+        "2022-06-01",
+        [
+          "ETHTRY",
+          "ETHBTC",
+          "BTCTRY"
+        ]
+      ],
+      [
+        "2022-07-01",
+        [
+          "ETHDAI",
+          "ETHBTC",
+          "BTCDAI"
+        ]
+      ],
+      [
+        "2022-07-01",
+        [
+          "ETHUSDP",
+          "ETHBTC",
+          "BTCUSDP"
+        ]
+      ],
+      [
+        "2022-07-01",
+        [
+          "ETHTUSD",
+          "ETHBTC",
+          "BTCTUSD"
+        ]
+      ],
+      [
+        "2022-07-01",
+        [
+          "ETHBIDR",
+          "ETHBTC",
+          "BTCBIDR"
+        ]
+      ],
+      [
+        "2022-07-01",
+        [
+          "ETHAUD",
+          "ETHBTC",
+          "BTCAUD"
+        ]
+      ],
+      [
+        "2022-07-01",
+        [
+          "ETHBRL",
+          "ETHBTC",
+          "BTCBRL"
+        ]
+      ]
+    ],
+    "freshness_summaries": {
+      "500000": {
+        "usable_polls": 569519,
+        "candidate_polls": 212
+      },
+      "5000000": {
+        "usable_polls": 1286251,
+        "candidate_polls": 266
+      }
+    },
+    "selected_anchor": "Sole fresh candidate with at least 1 ETH strict lower signed sell volume in first 500ms. 2022-07-01T00:29:28Z, ETHDAI/ETHBTC/BTCDAI."
+  },
+  "execution_replay": {
+    "settings": "20ms is primary as in R70. 10ms and 40ms are latency sensitivities. Published Buy-only, R70 two-ETH maker cap, one-ETH hedge size, unchanged price thresholds. Published Test also ran and made zero submissions.",
+    "maker_model": "The hypothetical bid was below the available ask. Binance ETHDAI prints 10350946 and 10350947 were signed sells strictly below the 1093.78 DAI bid, with 3.0518 ETH combined volume. Original pending maker state receives at most two ETH.",
+    "taker_model": "Causal max(exchange time, local capture receipt) and separately imposed 500ms taker quote age. Walk visible bids at modeled arrival and deduct all previously consumed displayed quantity by price. No forced liquidation of residue.",
+    "sizing": "Apply published BTCDAI 0.00001 BTC and ETHDAI/ETHBTC 0.0001 ETH quantity steps through FMZ decimal truncation. The unrounded controls permit off-grid BTC orders and remain diagnostic.",
+    "fees": "Source 0.075% per leg in a separately funded modeled fee asset. Binance documented the availability of BNB discount. Fees reported in quote-equivalent DAI, converting ETHBTC proceeds with the causal BTCDAI bid. No actual author account or fee-asset ledger.",
+    "clock": "Full source run bounded by 45 seconds of archive tape. Actual modeled stops stem from the source spread guard. Terminal retained assets are marked at the causal bid. The quote mark of sub-lot BTC is separate from cash.",
+    "independent_results": {
+      "verified_repeat_sha256": "81416952bb1437552d4626b9d376257b2b2e6d6acf22e11e6a002da8f5fe1d54",
+      "independent_decimal_venue_replay": [
+        {
+          "case": "published Test",
+          "simulated_submissions": 0
+        },
+        {
+          "case": "venue_precision_and_book_depletion",
+          "latency_us": 10000,
+          "maker_fill": {
+            "eth": "2",
+            "limit_dai": "1093.78",
+            "gross_debit_dai": "2187.560000",
+            "strict_lower_signed_trade_ids": [
+              "10350946",
+              "10350947"
+            ]
+          },
+          "executions": [
+            {
+              "leg": 1,
+              "source_requested": "1",
+              "executed_quantity": "1",
+              "notional_received": "0.0534445266",
+              "arrival_us": 1656635369050000,
+              "age_us": 59319,
+              "levels": 2
+            },
+            {
+              "leg": 2,
+              "source_requested": "0.05344452659999999",
+              "executed_quantity": "0.05344",
+              "notional_received": "1098.8943472",
+              "arrival_us": 1656635369070000,
+              "age_us": 276145,
+              "levels": 2
+            },
+            {
+              "leg": 1,
+              "source_requested": "1",
+              "executed_quantity": "1",
+              "notional_received": "0.053443",
+              "arrival_us": 1656635369150000,
+              "age_us": 57804,
+              "levels": 1
+            },
+            {
+              "leg": 2,
+              "source_requested": "0.053443",
+              "executed_quantity": "0.05344",
+              "notional_received": "1098.8001472",
+              "arrival_us": 1656635369170000,
+              "age_us": 376145,
+              "levels": 1
+            }
+          ],
+          "balances": {
+            "ETH": "0.0000",
+            "BTC": "0.0000075266"
+          },
+          "cash_change_dai_before_fees": "10.1344944",
+          "quote_equivalent_modeled_fees_dai": "4.93750887968717400",
+          "cash_change_dai_after_fees_without_mark": "5.19698552031282600",
+          "retained_inventory_mark_dai": "0.154780916232",
+          "net_after_fees_with_retained_assets_at_bid_dai": "5.35176643654482600",
+          "fully_flat": false
+        },
+        {
+          "case": "venue_precision_and_book_depletion",
+          "latency_us": 20000,
+          "maker_fill": {
+            "eth": "2",
+            "limit_dai": "1093.78",
+            "gross_debit_dai": "2187.560000",
+            "strict_lower_signed_trade_ids": [
+              "10350946",
+              "10350947"
+            ]
+          },
+          "executions": [
+            {
+              "leg": 1,
+              "source_requested": "1",
+              "executed_quantity": "1",
+              "notional_received": "0.053443",
+              "arrival_us": 1656635369100000,
+              "age_us": 7804,
+              "levels": 1
+            },
+            {
+              "leg": 2,
+              "source_requested": "0.053443",
+              "executed_quantity": "0.05344",
+              "notional_received": "1098.8943472",
+              "arrival_us": 1656635369140000,
+              "age_us": 346145,
+              "levels": 2
+            }
+          ],
+          "balances": {
+            "ETH": "1.0000",
+            "BTC": "0.000003"
+          },
+          "cash_change_dai_before_fees": "-1088.6656528",
+          "quote_equivalent_modeled_fees_dai": "3.2891129921700",
+          "cash_change_dai_after_fees_without_mark": "-1091.9547657921700",
+          "retained_inventory_mark_dai": "1094.66169356",
+          "net_after_fees_with_retained_assets_at_bid_dai": "2.7069277678300",
+          "fully_flat": false
+        },
+        {
+          "case": "venue_precision_and_book_depletion",
+          "latency_us": 40000,
+          "maker_fill": {
+            "eth": "2",
+            "limit_dai": "1093.78",
+            "gross_debit_dai": "2187.560000",
+            "strict_lower_signed_trade_ids": [
+              "10350946",
+              "10350947"
+            ]
+          },
+          "executions": [
+            {
+              "leg": 1,
+              "source_requested": "1",
+              "executed_quantity": "1",
+              "notional_received": "0.053425",
+              "arrival_us": 1656635369200000,
+              "age_us": 9216,
+              "levels": 1
+            },
+            {
+              "leg": 2,
+              "source_requested": "0.053425",
+              "executed_quantity": "0.05342",
+              "notional_received": "1098.4831196",
+              "arrival_us": 1656635369280000,
+              "age_us": 486145,
+              "levels": 2
+            },
+            {
+              "leg": 1,
+              "source_requested": "1",
+              "executed_quantity": "1",
+              "notional_received": "0.0534",
+              "arrival_us": 1656635369450000,
+              "age_us": 59100,
+              "levels": 1
+            },
+            {
+              "leg": 2,
+              "source_requested": "0.0534",
+              "executed_quantity": "0.0534",
+              "notional_received": "1097.977692",
+              "arrival_us": 1656635369530000,
+              "age_us": 35538,
+              "levels": 1
+            }
+          ],
+          "balances": {
+            "ETH": "0.0000",
+            "BTC": "0.000005"
+          },
+          "cash_change_dai_before_fees": "8.9008116",
+          "quote_equivalent_modeled_fees_dai": "4.9356192454500",
+          "cash_change_dai_after_fees_without_mark": "3.9651923545500",
+          "retained_inventory_mark_dai": "0.10293015",
+          "net_after_fees_with_retained_assets_at_bid_dai": "4.0681225045500",
+          "fully_flat": false
+        }
+      ],
+      "official_maker_prints_signed_crosschecked": 19273,
+      "official_trade_row_counts": {
+        "ETHDAI": 19273,
+        "ETHBTC": 267275,
+        "BTCDAI": 3560
+      },
+      "public_execution_limits": "Original JavaScript in a no-network VM with explicitly modeled latency, maker queue, separate fee funding and taker consumption of historical available depth. No actual account or fill ownership is asserted."
+    },
+    "official_trade_zip_proofs": {
+      "ETHDAI-trades-2022-07-01.zip.CHECKSUM": {
+        "url": "https://data.binance.vision/data/spot/daily/trades/ETHDAI/ETHDAI-trades-2022-07-01.zip.CHECKSUM",
+        "http": 200,
+        "bytes": 94,
+        "sha256": "7716729e82ff3379d5f984e2017d7f92f67c1b91b1218a70914055fcd342e031"
+      },
+      "ETHDAI-trades-2022-07-01.zip": {
+        "url": "https://data.binance.vision/data/spot/daily/trades/ETHDAI/ETHDAI-trades-2022-07-01.zip",
+        "http": 200,
+        "bytes": 324676,
+        "sha256": "87fa1325619cdba1e7f9f504013229133e8d5c04d3d653252c8ea55d5079c418",
+        "official_checksum_verified": true
+      },
+      "ETHBTC-trades-2022-07-01.zip.CHECKSUM": {
+        "url": "https://data.binance.vision/data/spot/daily/trades/ETHBTC/ETHBTC-trades-2022-07-01.zip.CHECKSUM",
+        "http": 200,
+        "bytes": 94,
+        "sha256": "3b76c5360497640929afad53fe3e9a3dc31447c629aef002ac6c8f03b9c2a2ec"
+      },
+      "ETHBTC-trades-2022-07-01.zip": {
+        "url": "https://data.binance.vision/data/spot/daily/trades/ETHBTC/ETHBTC-trades-2022-07-01.zip",
+        "http": 200,
+        "bytes": 3787938,
+        "sha256": "d1ac3297d53ac46ef44f5d632e058659112c0db9ae8d69db764447078fec8869",
+        "official_checksum_verified": true
+      },
+      "BTCDAI-trades-2022-07-01.zip.CHECKSUM": {
+        "url": "https://data.binance.vision/data/spot/daily/trades/BTCDAI/BTCDAI-trades-2022-07-01.zip.CHECKSUM",
+        "http": 200,
+        "bytes": 94,
+        "sha256": "30632531348fb731b4c904db4761639ea33cb858cb1f48fc89a66fb5db1db763"
+      },
+      "BTCDAI-trades-2022-07-01.zip": {
+        "url": "https://data.binance.vision/data/spot/daily/trades/BTCDAI/BTCDAI-trades-2022-07-01.zip",
+        "http": 200,
+        "bytes": 65504,
+        "sha256": "5dee9befa304188486d0fed9605561e29e87a00adc308664cdf840d591ffb938",
+        "official_checksum_verified": true
+      },
+      "BNBUSDT-trades-2022-07-01.zip.CHECKSUM": {
+        "url": "https://data.binance.vision/data/spot/daily/trades/BNBUSDT/BNBUSDT-trades-2022-07-01.zip.CHECKSUM",
+        "http": 200,
+        "bytes": 95,
+        "sha256": "9cdcab8b9bb9f01bb5fc627608c3d7764bb9694128b5355bdf2119b326d74038"
+      },
+      "BNBUSDT-trades-2022-07-01.zip": {
+        "url": "https://data.binance.vision/data/spot/daily/trades/BNBUSDT/BNBUSDT-trades-2022-07-01.zip",
+        "http": 200,
+        "bytes": 3768382,
+        "sha256": "129a8153d9538118c111f882722fae13b8e081323f5d31efb669a98ebc0bb710",
+        "official_checksum_verified": true
+      },
+      "DAIUSDT-trades-2022-07-01.zip.CHECKSUM": {
+        "url": "https://data.binance.vision/data/spot/daily/trades/DAIUSDT/DAIUSDT-trades-2022-07-01.zip.CHECKSUM",
+        "http": 404
+      },
+      "DAIUSDT-trades-2022-07-01.zip": {
+        "url": "https://data.binance.vision/data/spot/daily/trades/DAIUSDT/DAIUSDT-trades-2022-07-01.zip",
+        "http": 404
+      }
+    }
+  },
+  "source_fixtures": {
+    "source_pin": "3643778b0d91207ff548bb25b594067a545fa298245f0fd3027f1acdfe59fb36",
+    "normalized_js_pin": "63a3109b8be1f6c7d04adeaed86a0592c1143d856462fbd3e8a689506dfe3aba",
+    "method": "Pinned original post-maker handler x6. Explicit hypothetical spot sell inputs, separate fee asset control, public exchange fee convention, and visible account cashflow. No network/accounts/orders and no historical score.",
+    "controls": [
+      {
+        "scope": {
+          "case": "received_asset_fee_no_ETH_prefunding",
+          "initialETH": 0.999,
+          "initialBTC": 0,
+          "rates": [
+            0.001,
+            0.001
+          ]
+        },
+        "wasTransaction": false,
+        "events": [
+          {
+            "leg": 1,
+            "requested_gross": 1,
+            "asset_available": 0.999,
+            "submitted": false
+          },
+          {
+            "leg": 1,
+            "requested_gross": 1,
+            "asset_available": 0.999,
+            "submitted": false
+          }
+        ],
+        "transferred": {
+          "ETH": 0.999,
+          "BTC": 0,
+          "quote": 0
+        },
+        "source_tracked_open_amount": 1,
+        "source_profit": 0,
+        "source_fee_total": 0,
+        "source_changed": false
+      },
+      {
+        "scope": {
+          "case": "received_asset_fee_ETH_prefunded_BTC_unfunded",
+          "initialETH": 1,
+          "initialBTC": 0,
+          "rates": [
+            0.001,
+            0.001
+          ]
+        },
+        "wasTransaction": true,
+        "events": [
+          {
+            "leg": 1,
+            "requested_gross": 1,
+            "asset_available": 1,
+            "submitted": true,
+            "filled": 1,
+            "gross_credit": 0.061,
+            "net_credit": 0.060939
+          },
+          {
+            "leg": 2,
+            "requested_gross": 0.061,
+            "asset_available": 0.060939,
+            "submitted": false
+          },
+          {
+            "leg": 2,
+            "requested_gross": 0.061,
+            "asset_available": 0.060939,
+            "submitted": false
+          }
+        ],
+        "transferred": {
+          "ETH": 0,
+          "BTC": 0.060939,
+          "quote": 0
+        },
+        "source_tracked_open_amount": 0,
+        "source_profit": 0,
+        "source_fee_total": 0,
+        "source_changed": false
+      },
+      {
+        "scope": {
+          "case": "received_asset_fee_ETH_and_BTC_prefunded",
+          "initialETH": 1,
+          "initialBTC": 6.1e-05,
+          "rates": [
+            0.001,
+            0.001
+          ]
+        },
+        "wasTransaction": true,
+        "events": [
+          {
+            "leg": 1,
+            "requested_gross": 1,
+            "asset_available": 1,
+            "submitted": true,
+            "filled": 1,
+            "gross_credit": 0.061,
+            "net_credit": 0.060939
+          },
+          {
+            "leg": 2,
+            "requested_gross": 0.061,
+            "asset_available": 0.061,
+            "submitted": true,
+            "filled": 0.061,
+            "gross_credit": 1830,
+            "net_credit": 1828.17
+          }
+        ],
+        "transferred": {
+          "ETH": 0,
+          "BTC": 0,
+          "quote": 1828.17
+        },
+        "source_tracked_open_amount": 0,
+        "source_profit": 25.905,
+        "source_fee_total": 4.095000000000001,
+        "source_changed": true
+      },
+      {
+        "scope": {
+          "case": "separate_fee_asset_full_execution",
+          "initialETH": 1,
+          "initialBTC": 0,
+          "rates": [
+            0,
+            0
+          ]
+        },
+        "wasTransaction": true,
+        "events": [
+          {
+            "leg": 1,
+            "requested_gross": 1,
+            "asset_available": 1,
+            "submitted": true,
+            "filled": 1,
+            "gross_credit": 0.061,
+            "net_credit": 0.061
+          },
+          {
+            "leg": 2,
+            "requested_gross": 0.061,
+            "asset_available": 0.061,
+            "submitted": true,
+            "filled": 0.061,
+            "gross_credit": 1830,
+            "net_credit": 1830
+          }
+        ],
+        "transferred": {
+          "ETH": 0,
+          "BTC": 0,
+          "quote": 1830
+        },
+        "source_tracked_open_amount": 0,
+        "source_profit": 25.905,
+        "source_fee_total": 4.095000000000001,
+        "source_changed": true
+      },
+      {
+        "scope": {
+          "case": "separate_fee_asset_partial_first_hedge",
+          "initialETH": 1,
+          "initialBTC": 0,
+          "rates": [
+            0,
+            0
+          ],
+          "share1": 0.41
+        },
+        "wasTransaction": true,
+        "events": [
+          {
+            "leg": 1,
+            "requested_gross": 1,
+            "asset_available": 1,
+            "submitted": true,
+            "filled": 0.41,
+            "gross_credit": 0.025009999999999998,
+            "net_credit": 0.025009999999999998
+          },
+          {
+            "leg": 2,
+            "requested_gross": 0.025009999999999998,
+            "asset_available": 0.025009999999999998,
+            "submitted": true,
+            "filled": 0.025009999999999998,
+            "gross_credit": 750.3,
+            "net_credit": 750.3
+          }
+        ],
+        "transferred": {
+          "ETH": 0.5900000000000001,
+          "BTC": 0,
+          "quote": 750.3
+        },
+        "source_tracked_open_amount": 0,
+        "source_profit": -1052.17545,
+        "source_fee_total": 2.47545,
+        "source_changed": true
+      },
+      {
+        "scope": {
+          "case": "separate_fee_asset_partial_final_hedge",
+          "initialETH": 1,
+          "initialBTC": 0,
+          "rates": [
+            0,
+            0
+          ],
+          "share2": 0.65
+        },
+        "wasTransaction": true,
+        "events": [
+          {
+            "leg": 1,
+            "requested_gross": 1,
+            "asset_available": 1,
+            "submitted": true,
+            "filled": 1,
+            "gross_credit": 0.061,
+            "net_credit": 0.061
+          },
+          {
+            "leg": 2,
+            "requested_gross": 0.061,
+            "asset_available": 0.061,
+            "submitted": true,
+            "filled": 0.03965,
+            "gross_credit": 1189.5,
+            "net_credit": 1189.5
+          }
+        ],
+        "transferred": {
+          "ETH": 0,
+          "BTC": 0.02135,
+          "quote": 1189.5
+        },
+        "source_tracked_open_amount": 0,
+        "source_profit": -614.114625,
+        "source_fee_total": 3.614625,
+        "source_changed": true
+      }
+    ]
+  },
+  "remaining_evidence": "A source-supported historical path where the original state machine completes both ETH hedges and returns BTC inventory to its initial level at admissible lot sizes, plus actual fee funding if claiming author-account performance.",
+  "file_proofs": {
+    "README.md": "525f37c22e8ae5a8d5e721eaf4ec6a18388331f1eb29d829664fc56ef00e995a",
+    "fetch_1204_venues.py": "d9eed3eae60dc5916ae69a96f61ae91b130b88ab3477afbf49fc0cc9f25fec81",
+    "fetch_1204_official.py": "360c0a7f134fb61cb1126b220076060bce38f412ce3069f9a96a3d6115fdd354",
+    "screen_1204_venues.py": "ce89cd4772076a6dcc28d5b746f7eb5c4828a58a08477ed155d2b6e0d118ba3e",
+    "stage_1204_dai.py": "4e65c50477d720b982dc7fe99321f878aa4b09301543fa27552ff53b2272f16a",
+    "replay_1204_dai.cjs": "1c8e234a01501420de3a1dc93074222de0acc0638448c6f36e00b3aa1f737b55",
+    "independent_1204_dai.py": "bdcacaddcd4a17bb8e392cf807694ae842315ddce069bf365bd8a69b5e2f958c",
+    "verify_1204_fee_inventory.cjs": "dd65c73e8f7b7803031c9eced759df0ceaefc62e1591381a7528be4834b6da50",
+    "build_1204_report.py": "e9e8b8174bf43c45e61a023fcf0c765120dd8fc431a221ef9b460c0d2a539fda",
+    "market-inputs1204.json": "92cbda67e5186beadd9cdbb2b69d8ea328bf63d452e5b12a2068ed99dacb96de",
+    "market-screen1204.json": "496ffed199d2d49da396c882b444d1d9233ccdad651b6d7416e469519bd74f82",
+    "official-trades1204.json": "f1ccaa6d9c395d07e7a9c62caa01e825b9a542e6d4efa393c5da12218cf1b705",
+    "independent1204.json": "d77e6cf379299aea1ce0a93a1cc9bbedf6ac606e9a3b4c9098b6dbb7b65fb57c",
+    "fee-inventory1204.json": "9fe49cf5547e64c19443a05cda0eaeb376b76c11b158a941e0b008020be35686"
+  }
+}

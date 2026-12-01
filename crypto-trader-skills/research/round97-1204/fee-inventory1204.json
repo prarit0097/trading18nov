@@ -1,0 +1,252 @@
+{
+  "source_pin": "3643778b0d91207ff548bb25b594067a545fa298245f0fd3027f1acdfe59fb36",
+  "normalized_js_pin": "63a3109b8be1f6c7d04adeaed86a0592c1143d856462fbd3e8a689506dfe3aba",
+  "method": "Pinned original post-maker handler x6. Explicit hypothetical spot sell inputs, separate fee asset control, public exchange fee convention, and visible account cashflow. No network/accounts/orders and no historical score.",
+  "controls": [
+    {
+      "scope": {
+        "case": "received_asset_fee_no_ETH_prefunding",
+        "initialETH": 0.999,
+        "initialBTC": 0,
+        "rates": [
+          0.001,
+          0.001
+        ]
+      },
+      "wasTransaction": false,
+      "events": [
+        {
+          "leg": 1,
+          "requested_gross": 1,
+          "asset_available": 0.999,
+          "submitted": false
+        },
+        {
+          "leg": 1,
+          "requested_gross": 1,
+          "asset_available": 0.999,
+          "submitted": false
+        }
+      ],
+      "transferred": {
+        "ETH": 0.999,
+        "BTC": 0,
+        "quote": 0
+      },
+      "source_tracked_open_amount": 1,
+      "source_profit": 0,
+      "source_fee_total": 0,
+      "source_changed": false
+    },
+    {
+      "scope": {
+        "case": "received_asset_fee_ETH_prefunded_BTC_unfunded",
+        "initialETH": 1,
+        "initialBTC": 0,
+        "rates": [
+          0.001,
+          0.001
+        ]
+      },
+      "wasTransaction": true,
+      "events": [
+        {
+          "leg": 1,
+          "requested_gross": 1,
+          "asset_available": 1,
+          "submitted": true,
+          "filled": 1,
+          "gross_credit": 0.061,
+          "net_credit": 0.060939
+        },
+        {
+          "leg": 2,
+          "requested_gross": 0.061,
+          "asset_available": 0.060939,
+          "submitted": false
+        },
+        {
+          "leg": 2,
+          "requested_gross": 0.061,
+          "asset_available": 0.060939,
+          "submitted": false
+        }
+      ],
+      "transferred": {
+        "ETH": 0,
+        "BTC": 0.060939,
+        "quote": 0
+      },
+      "source_tracked_open_amount": 0,
+      "source_profit": 0,
+      "source_fee_total": 0,
+      "source_changed": false
+    },
+    {
+      "scope": {
+        "case": "received_asset_fee_ETH_and_BTC_prefunded",
+        "initialETH": 1,
+        "initialBTC": 0.000061,
+        "rates": [
+          0.001,
+          0.001
+        ]
+      },
+      "wasTransaction": true,
+      "events": [
+        {
+          "leg": 1,
+          "requested_gross": 1,
+          "asset_available": 1,
+          "submitted": true,
+          "filled": 1,
+          "gross_credit": 0.061,
+          "net_credit": 0.060939
+        },
+        {
+          "leg": 2,
+          "requested_gross": 0.061,
+          "asset_available": 0.061,
+          "submitted": true,
+          "filled": 0.061,
+          "gross_credit": 1830,
+          "net_credit": 1828.17
+        }
+      ],
+      "transferred": {
+        "ETH": 0,
+        "BTC": 0,
+        "quote": 1828.17
+      },
+      "source_tracked_open_amount": 0,
+      "source_profit": 25.905,
+      "source_fee_total": 4.095000000000001,
+      "source_changed": true
+    },
+    {
+      "scope": {
+        "case": "separate_fee_asset_full_execution",
+        "initialETH": 1,
+        "initialBTC": 0,
+        "rates": [
+          0,
+          0
+        ]
+      },
+      "wasTransaction": true,
+      "events": [
+        {
+          "leg": 1,
+          "requested_gross": 1,
+          "asset_available": 1,
+          "submitted": true,
+          "filled": 1,
+          "gross_credit": 0.061,
+          "net_credit": 0.061
+        },
+        {
+          "leg": 2,
+          "requested_gross": 0.061,
+          "asset_available": 0.061,
+          "submitted": true,
+          "filled": 0.061,
+          "gross_credit": 1830,
+          "net_credit": 1830
+        }
+      ],
+      "transferred": {
+        "ETH": 0,
+        "BTC": 0,
+        "quote": 1830
+      },
+      "source_tracked_open_amount": 0,
+      "source_profit": 25.905,
+      "source_fee_total": 4.095000000000001,
+      "source_changed": true
+    },
+    {
+      "scope": {
+        "case": "separate_fee_asset_partial_first_hedge",
+        "initialETH": 1,
+        "initialBTC": 0,
+        "rates": [
+          0,
+          0
+        ],
+        "share1": 0.41
+      },
+      "wasTransaction": true,
+      "events": [
+        {
+          "leg": 1,
+          "requested_gross": 1,
+          "asset_available": 1,
+          "submitted": true,
+          "filled": 0.41,
+          "gross_credit": 0.025009999999999998,
+          "net_credit": 0.025009999999999998
+        },
+        {
+          "leg": 2,
+          "requested_gross": 0.025009999999999998,
+          "asset_available": 0.025009999999999998,
+          "submitted": true,
+          "filled": 0.025009999999999998,
+          "gross_credit": 750.3,
+          "net_credit": 750.3
+        }
+      ],
+      "transferred": {
+        "ETH": 0.5900000000000001,
+        "BTC": 0,
+        "quote": 750.3
+      },
+      "source_tracked_open_amount": 0,
+      "source_profit": -1052.17545,
+      "source_fee_total": 2.47545,
+      "source_changed": true
+    },
+    {
+      "scope": {
+        "case": "separate_fee_asset_partial_final_hedge",
+        "initialETH": 1,
+        "initialBTC": 0,
+        "rates": [
+          0,
+          0
+        ],
+        "share2": 0.65
+      },
+      "wasTransaction": true,
+      "events": [
+        {
+          "leg": 1,
+          "requested_gross": 1,
+          "asset_available": 1,
+          "submitted": true,
+          "filled": 1,
+          "gross_credit": 0.061,
+          "net_credit": 0.061
+        },
+        {
+          "leg": 2,
+          "requested_gross": 0.061,
+          "asset_available": 0.061,
+          "submitted": true,
+          "filled": 0.03965,
+          "gross_credit": 1189.5,
+          "net_credit": 1189.5
+        }
+      ],
+      "transferred": {
+        "ETH": 0,
+        "BTC": 0.02135,
+        "quote": 1189.5
+      },
+      "source_tracked_open_amount": 0,
+      "source_profit": -614.114625,
+      "source_fee_total": 3.614625,
+      "source_changed": true
+    }
+  ]
+}
