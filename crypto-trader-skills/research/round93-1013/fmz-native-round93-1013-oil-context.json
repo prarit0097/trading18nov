@@ -1,0 +1,2037 @@
+{
+  "id": 1013,
+  "source_sha256": "368304b010df2a54a5dc8af6a7c238af568fd3221d459cd78cb143cffaf42219",
+  "sources": {
+    "pinned_source": "https://raw.githubusercontent.com/fmzquant/strategies/7853bb2bf262c4567ac238d3552d97f0e50cb801/Trading-Strategy-Following-Dual-Timeframe-Trends.md",
+    "publisher": "https://www.fmz.com/strategy/426474",
+    "newly_verified_declaration_is_optional_in_fmz": "https://www.fmz.com/digest-topic/9637",
+    "fmz_position_and_clock_docs": "https://www.fmz.com/doc/9293",
+    "tradingview_reversal_rules": "https://www.tradingview.com/pine-script-docs/v3/essential/strategies/",
+    "tradingview_historical_v2_merge": "https://www.tradingview.com/pine-script-docs/concepts/other-timeframes-and-data/",
+    "related_TV_DWTI_script_listing": "https://es.tradingview.com/scripts/stochastic/page-4/?script_type=strategies&sort=recent",
+    "current_TVC_mapping": "https://www.tradingview.com/symbols/USOIL/",
+    "FXCM_futures_USOil_contract": "https://www.fxcm.com/eu/help/commodities-usoil/",
+    "NYMEX_CL_proxy": "https://trading-commodity.com/download/cl/",
+    "eia_settlement": "https://www.eia.gov/dnav/pet/hist/RCLC1D.htm"
+  },
+  "archived_source_behavior": {
+    "named_signal_market": "USOIL",
+    "provider_prefix": null,
+    "native_strategy_declaration_in_comment": true,
+    "fmz_declaration_requirement": "Optional per publisher tutorial and reference. The comment does not establish the original interface's cash, fees, quantity or stacking.",
+    "unused_config_value_trade_size": 10000,
+    "qty_passed_to_strategy_entry": false,
+    "calculation": "MACD(12,26) versus a 9-point SMA. Stoch RSI(14,14) uses 14-point SMA for K and then 14-point SMA for D.",
+    "rules": {
+      "both_true": "sell/open short",
+      "both_false": "buy/open long",
+      "mixed": "hold previous position"
+    },
+    "native_exit_calls": 0,
+    "reversal_is_only_scoped_close_path": true,
+    "legacy_lookahead_omitted": true,
+    "configuration": {
+      "start": "2023-08-12 00:00:00",
+      "end": "2023-09-11 00:00:00",
+      "timezone": null,
+      "venue": "Futures_Binance",
+      "quote": "BTC_USDT",
+      "period": "1h",
+      "base": "15m"
+    },
+    "notice": "The source executable direction is inverse to the FMZ prose. All diagnostics obey the active archived statements."
+  },
+  "native_evidence": {
+    "publisher_has_no_attributable_position_or_fill_image": true,
+    "native_terminal_state": "No public output, order log, attested dates' timezone, or host symbol-resolution evidence.",
+    "original_market_execution_proven": false,
+    "status": "Unmeasured. The declaration requirement is resolved. The original oil feed and runtime inputs remain unverified.",
+    "current_fmz_public_connector_test": {
+      "as_documented_pair_objects": {
+        "BTC_USDT.swap": "https://q.fmz.com/data/history?detail=true&round=true&event=feed&eid=Futures_Binance&period=14400000&from=1691769600&to=1694390400&feeder=local&depth=5&trades=0&custom=0&symbol=BTC_USDT.swap",
+        "USOIL": "https://q.fmz.com/data/history?detail=true&round=true&event=feed&eid=Futures_Binance&period=14400000&from=1691769600&to=1694390400&feeder=local&depth=5&trades=0&custom=0&symbol=USOIL"
+      },
+      "btc_control_http_status": 200,
+      "btc_control_bar_count": 183,
+      "btc_control_response_sha256": "df85fc6faf0ece3321c67a911d60280ad869d2a564c0349acd9f7dcc021b817d",
+      "usoil_requested_on_saved_binance_host_http_status": 500,
+      "usoil_error": "Futures_Binance.USOIL not invalid",
+      "usoil_response_sha256": "c287af1879ff2f75e87abec2c891abd35cf13f9cd23bb636ae50d7263c0b6437",
+      "scope": "Present first-party public market-data response on the saved exchange ID. This neither tests the private Pine host nor determines which provider an older unqualified symbol resolved to."
+    }
+  },
+  "public_input_receipts": {
+    "downloaded_hourly_wti_sha256": "6ff789436dd8e167a984a14f57ffb38a4fff7d582d7c051d81c37ff20cf740ca",
+    "downloaded_daily_wti_sha256": "247ec597f66db2e751df4351c60f2c094d41a282a76ae8f5bf89bce78d53a801",
+    "eia_capture_sha256": "ebfd9e772d3b75fc4ebef69bac6be4f395de28840efdfb6ae46ced9d921b0b80",
+    "matched_calendar_days_in_study": 20,
+    "different_CL_daily_values": [
+      [
+        "2023-08-18",
+        "80.66",
+        "81.25"
+      ],
+      [
+        "2023-08-21",
+        "80.12",
+        "80.72"
+      ],
+      [
+        "2023-08-22",
+        "79.64",
+        "80.35"
+      ]
+    ],
+    "crypto": {
+      "BTCUSDT": {
+        "BTCUSDT-15m-2023-08.zip": {
+          "sha256": "8ba91ecc5bf5573c3840a2f22f4b0b6d307fc659a9e11df3c3a6e7bcf332150f",
+          "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/15m/BTCUSDT-15m-2023-08.zip"
+        },
+        "BTCUSDT-15m-2023-09.zip": {
+          "sha256": "f1f628bb4b1976ba632150bf999fde302ddcfc8899ff369a5119bdd5dba1e0d5",
+          "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/15m/BTCUSDT-15m-2023-09.zip"
+        },
+        "BTCUSDT-fundingRate-2023-08.zip": {
+          "sha256": "516a8f50631c6ede6a9642f6d1590b6a22c33ba09935501d2ace8dc1396501fd",
+          "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2023-08.zip"
+        },
+        "BTCUSDT-fundingRate-2023-09.zip": {
+          "sha256": "3fd9df6fd1eef33cf5fe625c27012359bc6d64a68c109305d7b44a0354f533c2",
+          "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2023-09.zip"
+        },
+        "mark-BTCUSDT-1m-2023-08.zip": {
+          "sha256": "f1724cafea417a0c5915d060428bf51ee1f5dd7c7db1b22dedbaf1649775f69d",
+          "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1m/BTCUSDT-1m-2023-08.zip"
+        },
+        "mark-BTCUSDT-1m-2023-09.zip": {
+          "sha256": "230cfd0e4356a816a4190428509ae938c47598985a39a55bc8f6149280304bc9",
+          "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1m/BTCUSDT-1m-2023-09.zip"
+        }
+      },
+      "ETHUSDT": {
+        "ETHUSDT-15m-2023-08.zip": {
+          "sha256": "b8e1882d9bf4ca6755794b20e8631fe2f030a05e252d0c94d14d4f0638aa33bf",
+          "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/15m/ETHUSDT-15m-2023-08.zip"
+        },
+        "ETHUSDT-15m-2023-09.zip": {
+          "sha256": "a4f6804bd2edb66ff385d70a029a52447e68f31d94cccc803aafe34bb537d8ce",
+          "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/15m/ETHUSDT-15m-2023-09.zip"
+        },
+        "ETHUSDT-fundingRate-2023-08.zip": {
+          "sha256": "cf749429c366cef3302a804b3e702937e5f1a77aeddc5b628dca7da547a8935a",
+          "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2023-08.zip"
+        },
+        "ETHUSDT-fundingRate-2023-09.zip": {
+          "sha256": "41ac7eb67a46d14d97daec4c37e8229df5ac6b165639ad4b2c54bc7374930341",
+          "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2023-09.zip"
+        },
+        "mark-ETHUSDT-1m-2023-08.zip": {
+          "sha256": "6e40e16c6e64df7693ca2af617c79ea9846154aa583e91d242b8b9691d90f43d",
+          "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1m/ETHUSDT-1m-2023-08.zip"
+        },
+        "mark-ETHUSDT-1m-2023-09.zip": {
+          "sha256": "470904442b68160d756e375d63848a00e08fa02e69768906de043b4da9e954ee",
+          "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1m/ETHUSDT-1m-2023-09.zip"
+        }
+      }
+    }
+  },
+  "proxy_backtest": {
+    "model": "Public NYMEX CL continuous front-month oil gate. Current documented FMZ/Pine reversal semantics, meaning both gates true SHORT and both false LONG. Uses USDT one fixed crypto unit and no stacking as a disclosed fixture. Engineering diagnostics only.",
+    "calendar": "NY session starts 18:00 and ends 17:00; never merge adjacent sessions into a single 4h candle. Model both saved display clocks because the publication omits UTC offset. For each, test four NY H4 alignments and both causal and v2 historical timing. Historical early timing intentionally exposes future oil chart values and is diagnostic.",
+    "settlement_sensitivity": "Compare separate EIA near-month settlement prices under a timing assumption of 14:30 New York. Nothing is inferred about exact FMZ or FXCM price-session mapping.",
+    "executions": "Next hour open, witnessed first 15m price. 2 bps per leg slippage each direction included in gross; 5 bps simulated taker fee each leg. One-minute exchange mark and official signed funding booked to prior open position at exact boundary. Closed drawdown uses the 50000 USDT reference capital.",
+    "native_scope_limit": "No authorized public historical evidence of the named USOIL ticker's 2023 broker or runtime binding. Changing feeds or merge clocks changes yields, and these proxy results are not native performance.",
+    "clock_comparisons": [
+      {
+        "ny_h4_start_modulo4": 0,
+        "assumed_publisher_display_utc_offset": 0,
+        "timing": "confirmed",
+        "downloaded_daily_close_confirm_NY": "17:00",
+        "settlement_proxy_visibility_assumption_NY": "14:30",
+        "exposure_path": [
+          [
+            "2023-08-12T01:00:00+00:00",
+            1,
+            "2023-08-11T21:00:00+00:00",
+            "2023-08-11T21:00:00+00:00"
+          ]
+        ],
+        "regulator_settlement_sensitivity_path": [
+          [
+            "2023-08-12T01:00:00+00:00",
+            1,
+            "2023-08-11T18:30:00+00:00",
+            "2023-08-11T21:00:00+00:00"
+          ]
+        ],
+        "input_pair_gate_counts": {
+          "False False": 264,
+          "False True": 332,
+          "True False": 124
+        },
+        "proxy_crypto_ledgers": {
+          "BTCUSDT": {
+            "closed": 0,
+            "unsettled": 1,
+            "fees": "0",
+            "funding": "0",
+            "ledger": [],
+            "metrics": {
+              "gross": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              },
+              "after_fees": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              },
+              "net": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              }
+            },
+            "open_terminal": {
+              "entry_time": "2023-08-12T01:00:00+00:00",
+              "direction": 1,
+              "entry": "29450.889000",
+              "base_units": 1,
+              "terminal_mark": "25828.99938828",
+              "fee_paid": "14.7254445000",
+              "funding": "-78.1816140606423457",
+              "marked_net_open": "-3714.7966702806423457"
+            },
+            "scope": "Source gates on an explicit CL proxy; one unit under a declared fixture; no native or campaign performance score."
+          },
+          "ETHUSDT": {
+            "closed": 0,
+            "unsettled": 1,
+            "fees": "0",
+            "funding": "0",
+            "ledger": [],
+            "metrics": {
+              "gross": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              },
+              "after_fees": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              },
+              "net": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              }
+            },
+            "open_terminal": {
+              "entry_time": "2023-08-12T01:00:00+00:00",
+              "direction": 1,
+              "entry": "1852.670460",
+              "base_units": 1,
+              "terminal_mark": "1616.63985490",
+              "fee_paid": "0.9263352300",
+              "funding": "-2.6295272312257294",
+              "marked_net_open": "-239.5864675612257294"
+            },
+            "scope": "Source gates on an explicit CL proxy; one unit under a declared fixture; no native or campaign performance score."
+          }
+        }
+      },
+      {
+        "ny_h4_start_modulo4": 0,
+        "assumed_publisher_display_utc_offset": 0,
+        "timing": "legacy lookahead",
+        "downloaded_daily_close_confirm_NY": "17:00",
+        "settlement_proxy_visibility_assumption_NY": "14:30",
+        "exposure_path": [
+          [
+            "2023-08-12T01:00:00+00:00",
+            1,
+            "2023-08-11T21:00:00+00:00",
+            "2023-08-11T21:00:00+00:00"
+          ]
+        ],
+        "regulator_settlement_sensitivity_path": [
+          [
+            "2023-08-12T01:00:00+00:00",
+            1,
+            "2023-08-11T18:30:00+00:00",
+            "2023-08-11T21:00:00+00:00"
+          ]
+        ],
+        "input_pair_gate_counts": {
+          "False False": 241,
+          "False True": 332,
+          "True False": 147
+        },
+        "proxy_crypto_ledgers": {
+          "BTCUSDT": {
+            "closed": 0,
+            "unsettled": 1,
+            "fees": "0",
+            "funding": "0",
+            "ledger": [],
+            "metrics": {
+              "gross": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              },
+              "after_fees": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              },
+              "net": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              }
+            },
+            "open_terminal": {
+              "entry_time": "2023-08-12T01:00:00+00:00",
+              "direction": 1,
+              "entry": "29450.889000",
+              "base_units": 1,
+              "terminal_mark": "25828.99938828",
+              "fee_paid": "14.7254445000",
+              "funding": "-78.1816140606423457",
+              "marked_net_open": "-3714.7966702806423457"
+            },
+            "scope": "Source gates on an explicit CL proxy; one unit under a declared fixture; no native or campaign performance score."
+          },
+          "ETHUSDT": {
+            "closed": 0,
+            "unsettled": 1,
+            "fees": "0",
+            "funding": "0",
+            "ledger": [],
+            "metrics": {
+              "gross": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              },
+              "after_fees": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              },
+              "net": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              }
+            },
+            "open_terminal": {
+              "entry_time": "2023-08-12T01:00:00+00:00",
+              "direction": 1,
+              "entry": "1852.670460",
+              "base_units": 1,
+              "terminal_mark": "1616.63985490",
+              "fee_paid": "0.9263352300",
+              "funding": "-2.6295272312257294",
+              "marked_net_open": "-239.5864675612257294"
+            },
+            "scope": "Source gates on an explicit CL proxy; one unit under a declared fixture; no native or campaign performance score."
+          }
+        }
+      },
+      {
+        "ny_h4_start_modulo4": 0,
+        "assumed_publisher_display_utc_offset": 8,
+        "timing": "confirmed",
+        "downloaded_daily_close_confirm_NY": "17:00",
+        "settlement_proxy_visibility_assumption_NY": "14:30",
+        "exposure_path": [
+          [
+            "2023-08-11T17:00:00+00:00",
+            1,
+            "2023-08-10T21:00:00+00:00",
+            "2023-08-11T16:00:00+00:00"
+          ]
+        ],
+        "regulator_settlement_sensitivity_path": [
+          [
+            "2023-08-11T17:00:00+00:00",
+            1,
+            "2023-08-10T18:30:00+00:00",
+            "2023-08-11T16:00:00+00:00"
+          ]
+        ],
+        "input_pair_gate_counts": {
+          "False False": 272,
+          "False True": 332,
+          "True False": 116
+        },
+        "proxy_crypto_ledgers": {
+          "BTCUSDT": {
+            "closed": 0,
+            "unsettled": 1,
+            "fees": "0",
+            "funding": "0",
+            "ledger": [],
+            "metrics": {
+              "gross": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              },
+              "after_fees": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              },
+              "net": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              }
+            },
+            "open_terminal": {
+              "entry_time": "2023-08-11T17:00:00+00:00",
+              "direction": 1,
+              "entry": "29353.669560",
+              "base_units": 1,
+              "terminal_mark": "25764",
+              "fee_paid": "14.6768347800",
+              "funding": "-80.4509976445963457",
+              "marked_net_open": "-3684.7973924245963457"
+            },
+            "scope": "Source gates on an explicit CL proxy; one unit under a declared fixture; no native or campaign performance score."
+          },
+          "ETHUSDT": {
+            "closed": 0,
+            "unsettled": 1,
+            "fees": "0",
+            "funding": "0",
+            "ledger": [],
+            "metrics": {
+              "gross": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              },
+              "after_fees": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              },
+              "net": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              }
+            },
+            "open_terminal": {
+              "entry_time": "2023-08-11T17:00:00+00:00",
+              "direction": 1,
+              "entry": "1843.658658",
+              "base_units": 1,
+              "terminal_mark": "1619.04154923",
+              "fee_paid": "0.9218293290",
+              "funding": "-2.7325390294135351",
+              "marked_net_open": "-228.2714771284135351"
+            },
+            "scope": "Source gates on an explicit CL proxy; one unit under a declared fixture; no native or campaign performance score."
+          }
+        }
+      },
+      {
+        "ny_h4_start_modulo4": 0,
+        "assumed_publisher_display_utc_offset": 8,
+        "timing": "legacy lookahead",
+        "downloaded_daily_close_confirm_NY": "17:00",
+        "settlement_proxy_visibility_assumption_NY": "14:30",
+        "exposure_path": [
+          [
+            "2023-08-11T17:00:00+00:00",
+            1,
+            "2023-08-11T21:00:00+00:00",
+            "2023-08-11T20:00:00+00:00"
+          ]
+        ],
+        "regulator_settlement_sensitivity_path": [
+          [
+            "2023-08-11T17:00:00+00:00",
+            1,
+            "2023-08-11T18:30:00+00:00",
+            "2023-08-11T20:00:00+00:00"
+          ]
+        ],
+        "input_pair_gate_counts": {
+          "False False": 249,
+          "False True": 332,
+          "True False": 139
+        },
+        "proxy_crypto_ledgers": {
+          "BTCUSDT": {
+            "closed": 0,
+            "unsettled": 1,
+            "fees": "0",
+            "funding": "0",
+            "ledger": [],
+            "metrics": {
+              "gross": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              },
+              "after_fees": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              },
+              "net": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              }
+            },
+            "open_terminal": {
+              "entry_time": "2023-08-11T17:00:00+00:00",
+              "direction": 1,
+              "entry": "29353.669560",
+              "base_units": 1,
+              "terminal_mark": "25764",
+              "fee_paid": "14.6768347800",
+              "funding": "-80.4509976445963457",
+              "marked_net_open": "-3684.7973924245963457"
+            },
+            "scope": "Source gates on an explicit CL proxy; one unit under a declared fixture; no native or campaign performance score."
+          },
+          "ETHUSDT": {
+            "closed": 0,
+            "unsettled": 1,
+            "fees": "0",
+            "funding": "0",
+            "ledger": [],
+            "metrics": {
+              "gross": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              },
+              "after_fees": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              },
+              "net": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              }
+            },
+            "open_terminal": {
+              "entry_time": "2023-08-11T17:00:00+00:00",
+              "direction": 1,
+              "entry": "1843.658658",
+              "base_units": 1,
+              "terminal_mark": "1619.04154923",
+              "fee_paid": "0.9218293290",
+              "funding": "-2.7325390294135351",
+              "marked_net_open": "-228.2714771284135351"
+            },
+            "scope": "Source gates on an explicit CL proxy; one unit under a declared fixture; no native or campaign performance score."
+          }
+        }
+      },
+      {
+        "ny_h4_start_modulo4": 1,
+        "assumed_publisher_display_utc_offset": 0,
+        "timing": "confirmed",
+        "downloaded_daily_close_confirm_NY": "17:00",
+        "settlement_proxy_visibility_assumption_NY": "14:30",
+        "exposure_path": [
+          [
+            "2023-08-12T01:00:00+00:00",
+            1,
+            "2023-08-11T21:00:00+00:00",
+            "2023-08-11T21:00:00+00:00"
+          ]
+        ],
+        "regulator_settlement_sensitivity_path": [
+          [
+            "2023-08-12T01:00:00+00:00",
+            1,
+            "2023-08-11T18:30:00+00:00",
+            "2023-08-11T21:00:00+00:00"
+          ]
+        ],
+        "input_pair_gate_counts": {
+          "False False": 244,
+          "False True": 352,
+          "True False": 124
+        },
+        "proxy_crypto_ledgers": {
+          "BTCUSDT": {
+            "closed": 0,
+            "unsettled": 1,
+            "fees": "0",
+            "funding": "0",
+            "ledger": [],
+            "metrics": {
+              "gross": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              },
+              "after_fees": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              },
+              "net": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              }
+            },
+            "open_terminal": {
+              "entry_time": "2023-08-12T01:00:00+00:00",
+              "direction": 1,
+              "entry": "29450.889000",
+              "base_units": 1,
+              "terminal_mark": "25828.99938828",
+              "fee_paid": "14.7254445000",
+              "funding": "-78.1816140606423457",
+              "marked_net_open": "-3714.7966702806423457"
+            },
+            "scope": "Source gates on an explicit CL proxy; one unit under a declared fixture; no native or campaign performance score."
+          },
+          "ETHUSDT": {
+            "closed": 0,
+            "unsettled": 1,
+            "fees": "0",
+            "funding": "0",
+            "ledger": [],
+            "metrics": {
+              "gross": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              },
+              "after_fees": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              },
+              "net": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              }
+            },
+            "open_terminal": {
+              "entry_time": "2023-08-12T01:00:00+00:00",
+              "direction": 1,
+              "entry": "1852.670460",
+              "base_units": 1,
+              "terminal_mark": "1616.63985490",
+              "fee_paid": "0.9263352300",
+              "funding": "-2.6295272312257294",
+              "marked_net_open": "-239.5864675612257294"
+            },
+            "scope": "Source gates on an explicit CL proxy; one unit under a declared fixture; no native or campaign performance score."
+          }
+        }
+      },
+      {
+        "ny_h4_start_modulo4": 1,
+        "assumed_publisher_display_utc_offset": 0,
+        "timing": "legacy lookahead",
+        "downloaded_daily_close_confirm_NY": "17:00",
+        "settlement_proxy_visibility_assumption_NY": "14:30",
+        "exposure_path": [
+          [
+            "2023-08-12T01:00:00+00:00",
+            1,
+            "2023-08-11T21:00:00+00:00",
+            "2023-08-11T21:00:00+00:00"
+          ]
+        ],
+        "regulator_settlement_sensitivity_path": [
+          [
+            "2023-08-12T01:00:00+00:00",
+            1,
+            "2023-08-11T18:30:00+00:00",
+            "2023-08-11T21:00:00+00:00"
+          ]
+        ],
+        "input_pair_gate_counts": {
+          "False False": 222,
+          "False True": 351,
+          "True False": 147
+        },
+        "proxy_crypto_ledgers": {
+          "BTCUSDT": {
+            "closed": 0,
+            "unsettled": 1,
+            "fees": "0",
+            "funding": "0",
+            "ledger": [],
+            "metrics": {
+              "gross": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              },
+              "after_fees": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              },
+              "net": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              }
+            },
+            "open_terminal": {
+              "entry_time": "2023-08-12T01:00:00+00:00",
+              "direction": 1,
+              "entry": "29450.889000",
+              "base_units": 1,
+              "terminal_mark": "25828.99938828",
+              "fee_paid": "14.7254445000",
+              "funding": "-78.1816140606423457",
+              "marked_net_open": "-3714.7966702806423457"
+            },
+            "scope": "Source gates on an explicit CL proxy; one unit under a declared fixture; no native or campaign performance score."
+          },
+          "ETHUSDT": {
+            "closed": 0,
+            "unsettled": 1,
+            "fees": "0",
+            "funding": "0",
+            "ledger": [],
+            "metrics": {
+              "gross": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              },
+              "after_fees": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              },
+              "net": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              }
+            },
+            "open_terminal": {
+              "entry_time": "2023-08-12T01:00:00+00:00",
+              "direction": 1,
+              "entry": "1852.670460",
+              "base_units": 1,
+              "terminal_mark": "1616.63985490",
+              "fee_paid": "0.9263352300",
+              "funding": "-2.6295272312257294",
+              "marked_net_open": "-239.5864675612257294"
+            },
+            "scope": "Source gates on an explicit CL proxy; one unit under a declared fixture; no native or campaign performance score."
+          }
+        }
+      },
+      {
+        "ny_h4_start_modulo4": 1,
+        "assumed_publisher_display_utc_offset": 8,
+        "timing": "confirmed",
+        "downloaded_daily_close_confirm_NY": "17:00",
+        "settlement_proxy_visibility_assumption_NY": "14:30",
+        "exposure_path": [
+          [
+            "2023-08-11T17:00:00+00:00",
+            1,
+            "2023-08-10T21:00:00+00:00",
+            "2023-08-11T17:00:00+00:00"
+          ]
+        ],
+        "regulator_settlement_sensitivity_path": [
+          [
+            "2023-08-11T17:00:00+00:00",
+            1,
+            "2023-08-10T18:30:00+00:00",
+            "2023-08-11T17:00:00+00:00"
+          ]
+        ],
+        "input_pair_gate_counts": {
+          "False False": 252,
+          "False True": 352,
+          "True False": 116
+        },
+        "proxy_crypto_ledgers": {
+          "BTCUSDT": {
+            "closed": 0,
+            "unsettled": 1,
+            "fees": "0",
+            "funding": "0",
+            "ledger": [],
+            "metrics": {
+              "gross": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              },
+              "after_fees": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              },
+              "net": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              }
+            },
+            "open_terminal": {
+              "entry_time": "2023-08-11T17:00:00+00:00",
+              "direction": 1,
+              "entry": "29353.669560",
+              "base_units": 1,
+              "terminal_mark": "25764",
+              "fee_paid": "14.6768347800",
+              "funding": "-80.4509976445963457",
+              "marked_net_open": "-3684.7973924245963457"
+            },
+            "scope": "Source gates on an explicit CL proxy; one unit under a declared fixture; no native or campaign performance score."
+          },
+          "ETHUSDT": {
+            "closed": 0,
+            "unsettled": 1,
+            "fees": "0",
+            "funding": "0",
+            "ledger": [],
+            "metrics": {
+              "gross": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              },
+              "after_fees": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              },
+              "net": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              }
+            },
+            "open_terminal": {
+              "entry_time": "2023-08-11T17:00:00+00:00",
+              "direction": 1,
+              "entry": "1843.658658",
+              "base_units": 1,
+              "terminal_mark": "1619.04154923",
+              "fee_paid": "0.9218293290",
+              "funding": "-2.7325390294135351",
+              "marked_net_open": "-228.2714771284135351"
+            },
+            "scope": "Source gates on an explicit CL proxy; one unit under a declared fixture; no native or campaign performance score."
+          }
+        }
+      },
+      {
+        "ny_h4_start_modulo4": 1,
+        "assumed_publisher_display_utc_offset": 8,
+        "timing": "legacy lookahead",
+        "downloaded_daily_close_confirm_NY": "17:00",
+        "settlement_proxy_visibility_assumption_NY": "14:30",
+        "exposure_path": [
+          [
+            "2023-08-11T17:00:00+00:00",
+            1,
+            "2023-08-11T21:00:00+00:00",
+            "2023-08-11T21:00:00+00:00"
+          ]
+        ],
+        "regulator_settlement_sensitivity_path": [
+          [
+            "2023-08-11T17:00:00+00:00",
+            1,
+            "2023-08-11T18:30:00+00:00",
+            "2023-08-11T21:00:00+00:00"
+          ]
+        ],
+        "input_pair_gate_counts": {
+          "False False": 230,
+          "False True": 351,
+          "True False": 139
+        },
+        "proxy_crypto_ledgers": {
+          "BTCUSDT": {
+            "closed": 0,
+            "unsettled": 1,
+            "fees": "0",
+            "funding": "0",
+            "ledger": [],
+            "metrics": {
+              "gross": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              },
+              "after_fees": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              },
+              "net": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              }
+            },
+            "open_terminal": {
+              "entry_time": "2023-08-11T17:00:00+00:00",
+              "direction": 1,
+              "entry": "29353.669560",
+              "base_units": 1,
+              "terminal_mark": "25764",
+              "fee_paid": "14.6768347800",
+              "funding": "-80.4509976445963457",
+              "marked_net_open": "-3684.7973924245963457"
+            },
+            "scope": "Source gates on an explicit CL proxy; one unit under a declared fixture; no native or campaign performance score."
+          },
+          "ETHUSDT": {
+            "closed": 0,
+            "unsettled": 1,
+            "fees": "0",
+            "funding": "0",
+            "ledger": [],
+            "metrics": {
+              "gross": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              },
+              "after_fees": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              },
+              "net": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              }
+            },
+            "open_terminal": {
+              "entry_time": "2023-08-11T17:00:00+00:00",
+              "direction": 1,
+              "entry": "1843.658658",
+              "base_units": 1,
+              "terminal_mark": "1619.04154923",
+              "fee_paid": "0.9218293290",
+              "funding": "-2.7325390294135351",
+              "marked_net_open": "-228.2714771284135351"
+            },
+            "scope": "Source gates on an explicit CL proxy; one unit under a declared fixture; no native or campaign performance score."
+          }
+        }
+      },
+      {
+        "ny_h4_start_modulo4": 2,
+        "assumed_publisher_display_utc_offset": 0,
+        "timing": "confirmed",
+        "downloaded_daily_close_confirm_NY": "17:00",
+        "settlement_proxy_visibility_assumption_NY": "14:30",
+        "exposure_path": [
+          [
+            "2023-08-12T01:00:00+00:00",
+            1,
+            "2023-08-11T21:00:00+00:00",
+            "2023-08-11T21:00:00+00:00"
+          ]
+        ],
+        "regulator_settlement_sensitivity_path": [
+          [
+            "2023-08-12T01:00:00+00:00",
+            1,
+            "2023-08-11T18:30:00+00:00",
+            "2023-08-11T21:00:00+00:00"
+          ]
+        ],
+        "input_pair_gate_counts": {
+          "False False": 267,
+          "False True": 329,
+          "True False": 124
+        },
+        "proxy_crypto_ledgers": {
+          "BTCUSDT": {
+            "closed": 0,
+            "unsettled": 1,
+            "fees": "0",
+            "funding": "0",
+            "ledger": [],
+            "metrics": {
+              "gross": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              },
+              "after_fees": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              },
+              "net": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              }
+            },
+            "open_terminal": {
+              "entry_time": "2023-08-12T01:00:00+00:00",
+              "direction": 1,
+              "entry": "29450.889000",
+              "base_units": 1,
+              "terminal_mark": "25828.99938828",
+              "fee_paid": "14.7254445000",
+              "funding": "-78.1816140606423457",
+              "marked_net_open": "-3714.7966702806423457"
+            },
+            "scope": "Source gates on an explicit CL proxy; one unit under a declared fixture; no native or campaign performance score."
+          },
+          "ETHUSDT": {
+            "closed": 0,
+            "unsettled": 1,
+            "fees": "0",
+            "funding": "0",
+            "ledger": [],
+            "metrics": {
+              "gross": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              },
+              "after_fees": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              },
+              "net": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              }
+            },
+            "open_terminal": {
+              "entry_time": "2023-08-12T01:00:00+00:00",
+              "direction": 1,
+              "entry": "1852.670460",
+              "base_units": 1,
+              "terminal_mark": "1616.63985490",
+              "fee_paid": "0.9263352300",
+              "funding": "-2.6295272312257294",
+              "marked_net_open": "-239.5864675612257294"
+            },
+            "scope": "Source gates on an explicit CL proxy; one unit under a declared fixture; no native or campaign performance score."
+          }
+        }
+      },
+      {
+        "ny_h4_start_modulo4": 2,
+        "assumed_publisher_display_utc_offset": 0,
+        "timing": "legacy lookahead",
+        "downloaded_daily_close_confirm_NY": "17:00",
+        "settlement_proxy_visibility_assumption_NY": "14:30",
+        "exposure_path": [
+          [
+            "2023-08-12T01:00:00+00:00",
+            1,
+            "2023-08-11T21:00:00+00:00",
+            "2023-08-11T21:00:00+00:00"
+          ]
+        ],
+        "regulator_settlement_sensitivity_path": [
+          [
+            "2023-08-12T01:00:00+00:00",
+            1,
+            "2023-08-11T18:30:00+00:00",
+            "2023-08-11T21:00:00+00:00"
+          ]
+        ],
+        "input_pair_gate_counts": {
+          "False False": 245,
+          "False True": 328,
+          "True False": 147
+        },
+        "proxy_crypto_ledgers": {
+          "BTCUSDT": {
+            "closed": 0,
+            "unsettled": 1,
+            "fees": "0",
+            "funding": "0",
+            "ledger": [],
+            "metrics": {
+              "gross": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              },
+              "after_fees": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              },
+              "net": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              }
+            },
+            "open_terminal": {
+              "entry_time": "2023-08-12T01:00:00+00:00",
+              "direction": 1,
+              "entry": "29450.889000",
+              "base_units": 1,
+              "terminal_mark": "25828.99938828",
+              "fee_paid": "14.7254445000",
+              "funding": "-78.1816140606423457",
+              "marked_net_open": "-3714.7966702806423457"
+            },
+            "scope": "Source gates on an explicit CL proxy; one unit under a declared fixture; no native or campaign performance score."
+          },
+          "ETHUSDT": {
+            "closed": 0,
+            "unsettled": 1,
+            "fees": "0",
+            "funding": "0",
+            "ledger": [],
+            "metrics": {
+              "gross": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              },
+              "after_fees": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              },
+              "net": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              }
+            },
+            "open_terminal": {
+              "entry_time": "2023-08-12T01:00:00+00:00",
+              "direction": 1,
+              "entry": "1852.670460",
+              "base_units": 1,
+              "terminal_mark": "1616.63985490",
+              "fee_paid": "0.9263352300",
+              "funding": "-2.6295272312257294",
+              "marked_net_open": "-239.5864675612257294"
+            },
+            "scope": "Source gates on an explicit CL proxy; one unit under a declared fixture; no native or campaign performance score."
+          }
+        }
+      },
+      {
+        "ny_h4_start_modulo4": 2,
+        "assumed_publisher_display_utc_offset": 8,
+        "timing": "confirmed",
+        "downloaded_daily_close_confirm_NY": "17:00",
+        "settlement_proxy_visibility_assumption_NY": "14:30",
+        "exposure_path": [
+          [
+            "2023-08-11T17:00:00+00:00",
+            1,
+            "2023-08-10T21:00:00+00:00",
+            "2023-08-11T14:00:00+00:00"
+          ]
+        ],
+        "regulator_settlement_sensitivity_path": [
+          [
+            "2023-08-11T17:00:00+00:00",
+            1,
+            "2023-08-10T18:30:00+00:00",
+            "2023-08-11T14:00:00+00:00"
+          ]
+        ],
+        "input_pair_gate_counts": {
+          "False False": 275,
+          "False True": 329,
+          "True False": 116
+        },
+        "proxy_crypto_ledgers": {
+          "BTCUSDT": {
+            "closed": 0,
+            "unsettled": 1,
+            "fees": "0",
+            "funding": "0",
+            "ledger": [],
+            "metrics": {
+              "gross": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              },
+              "after_fees": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              },
+              "net": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              }
+            },
+            "open_terminal": {
+              "entry_time": "2023-08-11T17:00:00+00:00",
+              "direction": 1,
+              "entry": "29353.669560",
+              "base_units": 1,
+              "terminal_mark": "25764",
+              "fee_paid": "14.6768347800",
+              "funding": "-80.4509976445963457",
+              "marked_net_open": "-3684.7973924245963457"
+            },
+            "scope": "Source gates on an explicit CL proxy; one unit under a declared fixture; no native or campaign performance score."
+          },
+          "ETHUSDT": {
+            "closed": 0,
+            "unsettled": 1,
+            "fees": "0",
+            "funding": "0",
+            "ledger": [],
+            "metrics": {
+              "gross": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              },
+              "after_fees": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              },
+              "net": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              }
+            },
+            "open_terminal": {
+              "entry_time": "2023-08-11T17:00:00+00:00",
+              "direction": 1,
+              "entry": "1843.658658",
+              "base_units": 1,
+              "terminal_mark": "1619.04154923",
+              "fee_paid": "0.9218293290",
+              "funding": "-2.7325390294135351",
+              "marked_net_open": "-228.2714771284135351"
+            },
+            "scope": "Source gates on an explicit CL proxy; one unit under a declared fixture; no native or campaign performance score."
+          }
+        }
+      },
+      {
+        "ny_h4_start_modulo4": 2,
+        "assumed_publisher_display_utc_offset": 8,
+        "timing": "legacy lookahead",
+        "downloaded_daily_close_confirm_NY": "17:00",
+        "settlement_proxy_visibility_assumption_NY": "14:30",
+        "exposure_path": [
+          [
+            "2023-08-11T17:00:00+00:00",
+            1,
+            "2023-08-11T21:00:00+00:00",
+            "2023-08-11T18:00:00+00:00"
+          ]
+        ],
+        "regulator_settlement_sensitivity_path": [
+          [
+            "2023-08-11T17:00:00+00:00",
+            1,
+            "2023-08-11T18:30:00+00:00",
+            "2023-08-11T18:00:00+00:00"
+          ]
+        ],
+        "input_pair_gate_counts": {
+          "False False": 253,
+          "False True": 328,
+          "True False": 139
+        },
+        "proxy_crypto_ledgers": {
+          "BTCUSDT": {
+            "closed": 0,
+            "unsettled": 1,
+            "fees": "0",
+            "funding": "0",
+            "ledger": [],
+            "metrics": {
+              "gross": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              },
+              "after_fees": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              },
+              "net": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              }
+            },
+            "open_terminal": {
+              "entry_time": "2023-08-11T17:00:00+00:00",
+              "direction": 1,
+              "entry": "29353.669560",
+              "base_units": 1,
+              "terminal_mark": "25764",
+              "fee_paid": "14.6768347800",
+              "funding": "-80.4509976445963457",
+              "marked_net_open": "-3684.7973924245963457"
+            },
+            "scope": "Source gates on an explicit CL proxy; one unit under a declared fixture; no native or campaign performance score."
+          },
+          "ETHUSDT": {
+            "closed": 0,
+            "unsettled": 1,
+            "fees": "0",
+            "funding": "0",
+            "ledger": [],
+            "metrics": {
+              "gross": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              },
+              "after_fees": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              },
+              "net": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              }
+            },
+            "open_terminal": {
+              "entry_time": "2023-08-11T17:00:00+00:00",
+              "direction": 1,
+              "entry": "1843.658658",
+              "base_units": 1,
+              "terminal_mark": "1619.04154923",
+              "fee_paid": "0.9218293290",
+              "funding": "-2.7325390294135351",
+              "marked_net_open": "-228.2714771284135351"
+            },
+            "scope": "Source gates on an explicit CL proxy; one unit under a declared fixture; no native or campaign performance score."
+          }
+        }
+      },
+      {
+        "ny_h4_start_modulo4": 3,
+        "assumed_publisher_display_utc_offset": 0,
+        "timing": "confirmed",
+        "downloaded_daily_close_confirm_NY": "17:00",
+        "settlement_proxy_visibility_assumption_NY": "14:30",
+        "exposure_path": [
+          [
+            "2023-08-12T01:00:00+00:00",
+            1,
+            "2023-08-11T21:00:00+00:00",
+            "2023-08-11T21:00:00+00:00"
+          ]
+        ],
+        "regulator_settlement_sensitivity_path": [
+          [
+            "2023-08-12T01:00:00+00:00",
+            1,
+            "2023-08-11T18:30:00+00:00",
+            "2023-08-11T21:00:00+00:00"
+          ]
+        ],
+        "input_pair_gate_counts": {
+          "False False": 278,
+          "False True": 318,
+          "True False": 124
+        },
+        "proxy_crypto_ledgers": {
+          "BTCUSDT": {
+            "closed": 0,
+            "unsettled": 1,
+            "fees": "0",
+            "funding": "0",
+            "ledger": [],
+            "metrics": {
+              "gross": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              },
+              "after_fees": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              },
+              "net": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              }
+            },
+            "open_terminal": {
+              "entry_time": "2023-08-12T01:00:00+00:00",
+              "direction": 1,
+              "entry": "29450.889000",
+              "base_units": 1,
+              "terminal_mark": "25828.99938828",
+              "fee_paid": "14.7254445000",
+              "funding": "-78.1816140606423457",
+              "marked_net_open": "-3714.7966702806423457"
+            },
+            "scope": "Source gates on an explicit CL proxy; one unit under a declared fixture; no native or campaign performance score."
+          },
+          "ETHUSDT": {
+            "closed": 0,
+            "unsettled": 1,
+            "fees": "0",
+            "funding": "0",
+            "ledger": [],
+            "metrics": {
+              "gross": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              },
+              "after_fees": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              },
+              "net": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              }
+            },
+            "open_terminal": {
+              "entry_time": "2023-08-12T01:00:00+00:00",
+              "direction": 1,
+              "entry": "1852.670460",
+              "base_units": 1,
+              "terminal_mark": "1616.63985490",
+              "fee_paid": "0.9263352300",
+              "funding": "-2.6295272312257294",
+              "marked_net_open": "-239.5864675612257294"
+            },
+            "scope": "Source gates on an explicit CL proxy; one unit under a declared fixture; no native or campaign performance score."
+          }
+        }
+      },
+      {
+        "ny_h4_start_modulo4": 3,
+        "assumed_publisher_display_utc_offset": 0,
+        "timing": "legacy lookahead",
+        "downloaded_daily_close_confirm_NY": "17:00",
+        "settlement_proxy_visibility_assumption_NY": "14:30",
+        "exposure_path": [
+          [
+            "2023-08-12T01:00:00+00:00",
+            1,
+            "2023-08-11T21:00:00+00:00",
+            "2023-08-11T21:00:00+00:00"
+          ]
+        ],
+        "regulator_settlement_sensitivity_path": [
+          [
+            "2023-08-12T01:00:00+00:00",
+            1,
+            "2023-08-11T18:30:00+00:00",
+            "2023-08-11T21:00:00+00:00"
+          ]
+        ],
+        "input_pair_gate_counts": {
+          "False False": 257,
+          "False True": 316,
+          "True False": 147
+        },
+        "proxy_crypto_ledgers": {
+          "BTCUSDT": {
+            "closed": 0,
+            "unsettled": 1,
+            "fees": "0",
+            "funding": "0",
+            "ledger": [],
+            "metrics": {
+              "gross": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              },
+              "after_fees": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              },
+              "net": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              }
+            },
+            "open_terminal": {
+              "entry_time": "2023-08-12T01:00:00+00:00",
+              "direction": 1,
+              "entry": "29450.889000",
+              "base_units": 1,
+              "terminal_mark": "25828.99938828",
+              "fee_paid": "14.7254445000",
+              "funding": "-78.1816140606423457",
+              "marked_net_open": "-3714.7966702806423457"
+            },
+            "scope": "Source gates on an explicit CL proxy; one unit under a declared fixture; no native or campaign performance score."
+          },
+          "ETHUSDT": {
+            "closed": 0,
+            "unsettled": 1,
+            "fees": "0",
+            "funding": "0",
+            "ledger": [],
+            "metrics": {
+              "gross": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              },
+              "after_fees": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              },
+              "net": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              }
+            },
+            "open_terminal": {
+              "entry_time": "2023-08-12T01:00:00+00:00",
+              "direction": 1,
+              "entry": "1852.670460",
+              "base_units": 1,
+              "terminal_mark": "1616.63985490",
+              "fee_paid": "0.9263352300",
+              "funding": "-2.6295272312257294",
+              "marked_net_open": "-239.5864675612257294"
+            },
+            "scope": "Source gates on an explicit CL proxy; one unit under a declared fixture; no native or campaign performance score."
+          }
+        }
+      },
+      {
+        "ny_h4_start_modulo4": 3,
+        "assumed_publisher_display_utc_offset": 8,
+        "timing": "confirmed",
+        "downloaded_daily_close_confirm_NY": "17:00",
+        "settlement_proxy_visibility_assumption_NY": "14:30",
+        "exposure_path": [
+          [
+            "2023-08-11T17:00:00+00:00",
+            1,
+            "2023-08-10T21:00:00+00:00",
+            "2023-08-11T15:00:00+00:00"
+          ]
+        ],
+        "regulator_settlement_sensitivity_path": [
+          [
+            "2023-08-11T17:00:00+00:00",
+            1,
+            "2023-08-10T18:30:00+00:00",
+            "2023-08-11T15:00:00+00:00"
+          ]
+        ],
+        "input_pair_gate_counts": {
+          "False False": 286,
+          "False True": 318,
+          "True False": 116
+        },
+        "proxy_crypto_ledgers": {
+          "BTCUSDT": {
+            "closed": 0,
+            "unsettled": 1,
+            "fees": "0",
+            "funding": "0",
+            "ledger": [],
+            "metrics": {
+              "gross": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              },
+              "after_fees": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              },
+              "net": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              }
+            },
+            "open_terminal": {
+              "entry_time": "2023-08-11T17:00:00+00:00",
+              "direction": 1,
+              "entry": "29353.669560",
+              "base_units": 1,
+              "terminal_mark": "25764",
+              "fee_paid": "14.6768347800",
+              "funding": "-80.4509976445963457",
+              "marked_net_open": "-3684.7973924245963457"
+            },
+            "scope": "Source gates on an explicit CL proxy; one unit under a declared fixture; no native or campaign performance score."
+          },
+          "ETHUSDT": {
+            "closed": 0,
+            "unsettled": 1,
+            "fees": "0",
+            "funding": "0",
+            "ledger": [],
+            "metrics": {
+              "gross": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              },
+              "after_fees": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              },
+              "net": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              }
+            },
+            "open_terminal": {
+              "entry_time": "2023-08-11T17:00:00+00:00",
+              "direction": 1,
+              "entry": "1843.658658",
+              "base_units": 1,
+              "terminal_mark": "1619.04154923",
+              "fee_paid": "0.9218293290",
+              "funding": "-2.7325390294135351",
+              "marked_net_open": "-228.2714771284135351"
+            },
+            "scope": "Source gates on an explicit CL proxy; one unit under a declared fixture; no native or campaign performance score."
+          }
+        }
+      },
+      {
+        "ny_h4_start_modulo4": 3,
+        "assumed_publisher_display_utc_offset": 8,
+        "timing": "legacy lookahead",
+        "downloaded_daily_close_confirm_NY": "17:00",
+        "settlement_proxy_visibility_assumption_NY": "14:30",
+        "exposure_path": [
+          [
+            "2023-08-11T17:00:00+00:00",
+            1,
+            "2023-08-11T21:00:00+00:00",
+            "2023-08-11T19:00:00+00:00"
+          ]
+        ],
+        "regulator_settlement_sensitivity_path": [
+          [
+            "2023-08-11T17:00:00+00:00",
+            1,
+            "2023-08-11T18:30:00+00:00",
+            "2023-08-11T19:00:00+00:00"
+          ]
+        ],
+        "input_pair_gate_counts": {
+          "False False": 265,
+          "False True": 316,
+          "True False": 139
+        },
+        "proxy_crypto_ledgers": {
+          "BTCUSDT": {
+            "closed": 0,
+            "unsettled": 1,
+            "fees": "0",
+            "funding": "0",
+            "ledger": [],
+            "metrics": {
+              "gross": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              },
+              "after_fees": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              },
+              "net": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              }
+            },
+            "open_terminal": {
+              "entry_time": "2023-08-11T17:00:00+00:00",
+              "direction": 1,
+              "entry": "29353.669560",
+              "base_units": 1,
+              "terminal_mark": "25764",
+              "fee_paid": "14.6768347800",
+              "funding": "-80.4509976445963457",
+              "marked_net_open": "-3684.7973924245963457"
+            },
+            "scope": "Source gates on an explicit CL proxy; one unit under a declared fixture; no native or campaign performance score."
+          },
+          "ETHUSDT": {
+            "closed": 0,
+            "unsettled": 1,
+            "fees": "0",
+            "funding": "0",
+            "ledger": [],
+            "metrics": {
+              "gross": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              },
+              "after_fees": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              },
+              "net": {
+                "pnl": "0",
+                "wins": 0,
+                "drawdown_usdt": "0"
+              }
+            },
+            "open_terminal": {
+              "entry_time": "2023-08-11T17:00:00+00:00",
+              "direction": 1,
+              "entry": "1843.658658",
+              "base_units": 1,
+              "terminal_mark": "1619.04154923",
+              "fee_paid": "0.9218293290",
+              "funding": "-2.7325390294135351",
+              "marked_net_open": "-228.2714771284135351"
+            },
+            "scope": "Source gates on an explicit CL proxy; one unit under a declared fixture; no native or campaign performance score."
+          }
+        }
+      }
+    ],
+    "summary": [
+      [
+        0,
+        0,
+        "confirmed",
+        [
+          [
+            "BTCUSDT",
+            0,
+            "0"
+          ],
+          [
+            "ETHUSDT",
+            0,
+            "0"
+          ]
+        ]
+      ],
+      [
+        0,
+        0,
+        "legacy lookahead",
+        [
+          [
+            "BTCUSDT",
+            0,
+            "0"
+          ],
+          [
+            "ETHUSDT",
+            0,
+            "0"
+          ]
+        ]
+      ],
+      [
+        0,
+        8,
+        "confirmed",
+        [
+          [
+            "BTCUSDT",
+            0,
+            "0"
+          ],
+          [
+            "ETHUSDT",
+            0,
+            "0"
+          ]
+        ]
+      ],
+      [
+        0,
+        8,
+        "legacy lookahead",
+        [
+          [
+            "BTCUSDT",
+            0,
+            "0"
+          ],
+          [
+            "ETHUSDT",
+            0,
+            "0"
+          ]
+        ]
+      ],
+      [
+        1,
+        0,
+        "confirmed",
+        [
+          [
+            "BTCUSDT",
+            0,
+            "0"
+          ],
+          [
+            "ETHUSDT",
+            0,
+            "0"
+          ]
+        ]
+      ],
+      [
+        1,
+        0,
+        "legacy lookahead",
+        [
+          [
+            "BTCUSDT",
+            0,
+            "0"
+          ],
+          [
+            "ETHUSDT",
+            0,
+            "0"
+          ]
+        ]
+      ],
+      [
+        1,
+        8,
+        "confirmed",
+        [
+          [
+            "BTCUSDT",
+            0,
+            "0"
+          ],
+          [
+            "ETHUSDT",
+            0,
+            "0"
+          ]
+        ]
+      ],
+      [
+        1,
+        8,
+        "legacy lookahead",
+        [
+          [
+            "BTCUSDT",
+            0,
+            "0"
+          ],
+          [
+            "ETHUSDT",
+            0,
+            "0"
+          ]
+        ]
+      ],
+      [
+        2,
+        0,
+        "confirmed",
+        [
+          [
+            "BTCUSDT",
+            0,
+            "0"
+          ],
+          [
+            "ETHUSDT",
+            0,
+            "0"
+          ]
+        ]
+      ],
+      [
+        2,
+        0,
+        "legacy lookahead",
+        [
+          [
+            "BTCUSDT",
+            0,
+            "0"
+          ],
+          [
+            "ETHUSDT",
+            0,
+            "0"
+          ]
+        ]
+      ],
+      [
+        2,
+        8,
+        "confirmed",
+        [
+          [
+            "BTCUSDT",
+            0,
+            "0"
+          ],
+          [
+            "ETHUSDT",
+            0,
+            "0"
+          ]
+        ]
+      ],
+      [
+        2,
+        8,
+        "legacy lookahead",
+        [
+          [
+            "BTCUSDT",
+            0,
+            "0"
+          ],
+          [
+            "ETHUSDT",
+            0,
+            "0"
+          ]
+        ]
+      ],
+      [
+        3,
+        0,
+        "confirmed",
+        [
+          [
+            "BTCUSDT",
+            0,
+            "0"
+          ],
+          [
+            "ETHUSDT",
+            0,
+            "0"
+          ]
+        ]
+      ],
+      [
+        3,
+        0,
+        "legacy lookahead",
+        [
+          [
+            "BTCUSDT",
+            0,
+            "0"
+          ],
+          [
+            "ETHUSDT",
+            0,
+            "0"
+          ]
+        ]
+      ],
+      [
+        3,
+        8,
+        "confirmed",
+        [
+          [
+            "BTCUSDT",
+            0,
+            "0"
+          ],
+          [
+            "ETHUSDT",
+            0,
+            "0"
+          ]
+        ]
+      ],
+      [
+        3,
+        8,
+        "legacy lookahead",
+        [
+          [
+            "BTCUSDT",
+            0,
+            "0"
+          ],
+          [
+            "ETHUSDT",
+            0,
+            "0"
+          ]
+        ]
+      ]
+    ],
+    "measured_scope": "Every scenario produces a single open long on both markets and zero closed trades. Realized values of zero are cohort sums for an empty cohort, and win rate or closed drawdown cannot be inferred from them."
+  },
+  "artifacts_sha256": {
+    "fetch1013.py": "416fd4d5f28eb9f2cc0515fa2e2e21a72f5ed8d402a3375fa0cf43646df97c5d",
+    "verify1013.py": "033cb9eaf74c6ef51f40c9767cd071ab3b1e5b43da1f63a04ad6b6675e86f187",
+    "reproduce1013.md": "8247dafb18bb93bebb64b92222c1077d041cc93540faa67a53f765734ba67f14"
+  },
+  "coverage": [
+    [
+      1013,
+      "Pending · FMZ declaration valid, USOIL provider and native fill record unresolved",
+      "Publisher documentation resolves the earlier missing-header concern. Exact code reverses the supplied prose and uses 14/14 smoothing. Sixteen CL-proxy clock and calendar variants produce one open long and zero closes on each crypto market. FMZ's currently public feed has no matching USOIL response on the saved Binance host. Original oil provider, interface settings and native orders are unverified."
+    ]
+  ],
+  "results": []
+}

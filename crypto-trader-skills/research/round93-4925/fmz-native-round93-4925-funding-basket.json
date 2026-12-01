@@ -1,0 +1,590 @@
+{
+  "coverage": [
+    {
+      "ids": [
+        4925
+      ],
+      "status": "Pending · exact default basket requires unavailable historical live wallet and crashes on actionable BCH",
+      "source": "https://www.fmz.com/strategy/329093",
+      "scope": "Unchanged GCC source offline against four Binance Spot top-of-book archives, January 1 2022 UTC. No real orders. No completed authored portfolio liquidation or verified historical operator account."
+    }
+  ],
+  "results": [],
+  "source": {
+    "url": "https://www.fmz.com/strategy/329093",
+    "sha256": "57d89c3870303002ea4a70f4af9ca251aaf28e15f0b88bf953da9da7b17b93ad",
+    "original_arguments": {
+      "symbols": "BTC,ETH,BCH,LTC",
+      "percent": "0.2,0.2,0.2,0.2",
+      "delta": 0.01,
+      "slip": 0.03,
+      "Interval": 2,
+      "LogInterval": 600,
+      "init_fund": -1
+    },
+    "host": "offline FMZ host; virtual backtest still exits"
+  },
+  "model": {
+    "window": "2022-01-01T00:01:00Z through 2022-01-01T23:59:58Z or first unresolved state",
+    "basis": "10k hypothetical seed wallet from prior Round 63 funding fixture. 2k opening mark per coin plus 2k USDT, or 10k USDT cash-only. A separately disclosed directional branch witness starts ETH 1.5 points below target and LTC 1.5 points above (ETH 1850 USDT, LTC 2150 USDT; remaining opening capital unchanged). Book synchronized by receiver time and latest quote within 15 seconds. Initialization is a position fixture, not a historical fill.",
+    "clock": "Fixed 2-second poll grid proxies unknown synchronous network response durations. Use 100 ms main order arrival, with 0/250 ms sensitivity. Sequential calls within one poll share that poll's latency time coordinate. Multiple same-poll fills are a local capacity calculation and do not prove operator round-trip timing.",
+    "fill": "Fill only fully marketable quantities supported by contemporaneous displayed top-level quantity. Halt rather than fabricate deeper, partial, or resting fills. Reject violated archived price, quantity, and min notional filters and insufficient balance. Five-minute PERCENT_PRICE and actual gateway order lifecycle remain unobserved.",
+    "fees": "Declared regular-user 10 bps taker model, charged in received asset. No fee discount or commission evidence for original account. Fees from modeled fills only.",
+    "terminal": "No terminal liquidation in the strategy. Equity is sampled gross-bid/ask-mid mark before any terminal disposal and includes modeled inflow/outflow fees. Published Funding reports initial cash, artificially crediting 8k in the funded fixture."
+  },
+  "metadata": {
+    "evidence_sha256": "b5bae911189fe85495d3b73d86e5f19f5432cc13357d0217aa898f6af3428784",
+    "legacy_v1_capture": "https://web.archive.org/web/20220124072845id_/https://api.binance.com/api/v1/exchangeInfo",
+    "november_v3_capture": "https://web.archive.org/web/20211121030201id_/https://api.binance.com/api/v3/exchangeInfo",
+    "limits": {
+      "BTC": {
+        "PRICE_FILTER": {
+          "filterType": "PRICE_FILTER",
+          "minPrice": "0.01000000",
+          "maxPrice": "1000000.00000000",
+          "tickSize": "0.01000000"
+        },
+        "LOT_SIZE": {
+          "filterType": "LOT_SIZE",
+          "minQty": "0.00001000",
+          "maxQty": "9000.00000000",
+          "stepSize": "0.00001000"
+        },
+        "MIN_NOTIONAL": {
+          "filterType": "MIN_NOTIONAL",
+          "minNotional": "10.00000000",
+          "applyToMarket": true,
+          "avgPriceMins": 5
+        }
+      },
+      "ETH": {
+        "PRICE_FILTER": {
+          "filterType": "PRICE_FILTER",
+          "minPrice": "0.01000000",
+          "maxPrice": "1000000.00000000",
+          "tickSize": "0.01000000"
+        },
+        "LOT_SIZE": {
+          "filterType": "LOT_SIZE",
+          "minQty": "0.00010000",
+          "maxQty": "9000.00000000",
+          "stepSize": "0.00010000"
+        },
+        "MIN_NOTIONAL": {
+          "filterType": "MIN_NOTIONAL",
+          "minNotional": "10.00000000",
+          "applyToMarket": true,
+          "avgPriceMins": 5
+        }
+      },
+      "BCH": {
+        "PRICE_FILTER": {
+          "filterType": "PRICE_FILTER",
+          "minPrice": "0.10000000",
+          "maxPrice": "100000.00000000",
+          "tickSize": "0.10000000"
+        },
+        "LOT_SIZE": {
+          "filterType": "LOT_SIZE",
+          "minQty": "0.00100000",
+          "maxQty": "90000.00000000",
+          "stepSize": "0.00100000"
+        },
+        "MIN_NOTIONAL": {
+          "filterType": "MIN_NOTIONAL",
+          "minNotional": "10.00000000",
+          "applyToMarket": true,
+          "avgPriceMins": 5
+        }
+      },
+      "LTC": {
+        "PRICE_FILTER": {
+          "filterType": "PRICE_FILTER",
+          "minPrice": "0.10000000",
+          "maxPrice": "100000.00000000",
+          "tickSize": "0.10000000"
+        },
+        "LOT_SIZE": {
+          "filterType": "LOT_SIZE",
+          "minQty": "0.00100000",
+          "maxQty": "90000.00000000",
+          "stepSize": "0.00100000"
+        },
+        "MIN_NOTIONAL": {
+          "filterType": "MIN_NOTIONAL",
+          "minNotional": "10.00000000",
+          "applyToMarket": true,
+          "avgPriceMins": 5
+        }
+      }
+    }
+  },
+  "book_archives": {
+    "BTC": {
+      "url": "https://datasets.tardis.dev/v1/binance/quotes/2022/01/01/BTCUSDT.csv.gz",
+      "sha256": "a8843d5bb9d64d5c71a50cef0388d37bece0e2c685d19ade4352f39336766658",
+      "bytes": 8047325,
+      "rows": 547624,
+      "first_receive_us": 1640995202253298,
+      "last_receive_us": 1641081599983365,
+      "equal_event_receive_rows": 1
+    },
+    "ETH": {
+      "url": "https://datasets.tardis.dev/v1/binance/quotes/2022/01/01/ETHUSDT.csv.gz",
+      "sha256": "8fa6e264d026df5f642fd1e8da047b64d983a642f66a43d2c188c18dd22eeb77",
+      "bytes": 6826153,
+      "rows": 469466,
+      "first_receive_us": 1640995202355744,
+      "last_receive_us": 1641081599985481,
+      "equal_event_receive_rows": 1
+    },
+    "BCH": {
+      "url": "https://datasets.tardis.dev/v1/binance/quotes/2022/01/01/BCHUSDT.csv.gz",
+      "sha256": "18297b94dc2216db18ba7558250e173998470af8b0d5976e1d3f23f357a1dcd8",
+      "bytes": 2139192,
+      "rows": 166531,
+      "first_receive_us": 1640995202254489,
+      "last_receive_us": 1641081599984116,
+      "equal_event_receive_rows": 1
+    },
+    "LTC": {
+      "url": "https://datasets.tardis.dev/v1/binance/quotes/2022/01/01/LTCUSDT.csv.gz",
+      "sha256": "346c47a57af4d590039a42a280c43fd68cc50a7480c55db8056b063867ca5808",
+      "bytes": 3379844,
+      "rows": 242080,
+      "first_receive_us": 1640995201955127,
+      "last_receive_us": 1641081599884701,
+      "equal_event_receive_rows": 1
+    }
+  },
+  "cases": {
+    "funded_100ms": {
+      "latency_us": 100000,
+      "starting_cash": "2000",
+      "opening_holdings": {
+        "BTC": "0.04324323856829853315691533439",
+        "ETH": "0.5427636711991956242392827921",
+        "BCH": "4.644681839294008360427310729",
+        "LTC": "13.67521367521367521367521368"
+      },
+      "opening_bid_ask_mids": {
+        "BTC": "46250.005",
+        "ETH": "3684.845",
+        "BCH": "430.6",
+        "LTC": "146.25"
+      },
+      "opening_mark_usdt": "10000.00000000000000000000000",
+      "elapsed_polls": 8201,
+      "stop": {
+        "reason": "InvalidBook",
+        "arguments": [
+          "BCH",
+          1641011662000000,
+          1641011646113879
+        ],
+        "timestamp_us": 1641011662000000
+      },
+      "final_bch_gate": {
+        "weight": 0.20022131420197584,
+        "amount": "0.005",
+        "size_times_existing_value": "10.0731537389688810",
+        "side": "SELL"
+      },
+      "source_first_profit_number": 8000.0,
+      "original_order_calls": [],
+      "retained_cash_usdt": "2000",
+      "retained_holdings": {
+        "BTC": "0.04324323856829853315691533439",
+        "ETH": "0.5427636711991956242392827921",
+        "BCH": "4.644681839294008360427310729",
+        "LTC": "13.67521367521367521367521368"
+      },
+      "terminal_unrealized_mark_usdt": null,
+      "sampled_mid_mark_max_dd_pct": "0.008636494825947814472340608408",
+      "sampled_mid_mark_max_dd_usdt": "87.58699293889373477045509"
+    },
+    "funded_0ms": {
+      "latency_us": 0,
+      "starting_cash": "2000",
+      "opening_holdings": {
+        "BTC": "0.04324323856829853315691533439",
+        "ETH": "0.5427636711991956242392827921",
+        "BCH": "4.644681839294008360427310729",
+        "LTC": "13.67521367521367521367521368"
+      },
+      "opening_bid_ask_mids": {
+        "BTC": "46250.005",
+        "ETH": "3684.845",
+        "BCH": "430.6",
+        "LTC": "146.25"
+      },
+      "opening_mark_usdt": "10000.00000000000000000000000",
+      "elapsed_polls": 8201,
+      "stop": {
+        "reason": "InvalidBook",
+        "arguments": [
+          "BCH",
+          1641011662000000,
+          1641011646113879
+        ],
+        "timestamp_us": 1641011662000000
+      },
+      "final_bch_gate": {
+        "weight": 0.20022131420197584,
+        "amount": "0.005",
+        "size_times_existing_value": "10.0731537389688810",
+        "side": "SELL"
+      },
+      "source_first_profit_number": 8000.0,
+      "original_order_calls": [],
+      "retained_cash_usdt": "2000",
+      "retained_holdings": {
+        "BTC": "0.04324323856829853315691533439",
+        "ETH": "0.5427636711991956242392827921",
+        "BCH": "4.644681839294008360427310729",
+        "LTC": "13.67521367521367521367521368"
+      },
+      "terminal_unrealized_mark_usdt": null,
+      "sampled_mid_mark_max_dd_pct": "0.008636494825947814472340608408",
+      "sampled_mid_mark_max_dd_usdt": "87.58699293889373477045509"
+    },
+    "funded_250ms": {
+      "latency_us": 250000,
+      "starting_cash": "2000",
+      "opening_holdings": {
+        "BTC": "0.04324323856829853315691533439",
+        "ETH": "0.5427636711991956242392827921",
+        "BCH": "4.644681839294008360427310729",
+        "LTC": "13.67521367521367521367521368"
+      },
+      "opening_bid_ask_mids": {
+        "BTC": "46250.005",
+        "ETH": "3684.845",
+        "BCH": "430.6",
+        "LTC": "146.25"
+      },
+      "opening_mark_usdt": "10000.00000000000000000000000",
+      "elapsed_polls": 8201,
+      "stop": {
+        "reason": "InvalidBook",
+        "arguments": [
+          "BCH",
+          1641011662000000,
+          1641011646113879
+        ],
+        "timestamp_us": 1641011662000000
+      },
+      "final_bch_gate": {
+        "weight": 0.20022131420197584,
+        "amount": "0.005",
+        "size_times_existing_value": "10.0731537389688810",
+        "side": "SELL"
+      },
+      "source_first_profit_number": 8000.0,
+      "original_order_calls": [],
+      "retained_cash_usdt": "2000",
+      "retained_holdings": {
+        "BTC": "0.04324323856829853315691533439",
+        "ETH": "0.5427636711991956242392827921",
+        "BCH": "4.644681839294008360427310729",
+        "LTC": "13.67521367521367521367521368"
+      },
+      "terminal_unrealized_mark_usdt": null,
+      "sampled_mid_mark_max_dd_pct": "0.008636494825947814472340608408",
+      "sampled_mid_mark_max_dd_usdt": "87.58699293889373477045509"
+    },
+    "funded_initial_eth_ltc_drift_100ms": {
+      "latency_us": 100000,
+      "starting_cash": "2000",
+      "opening_holdings": {
+        "BTC": "0.04324323856829853315691533439",
+        "ETH": "0.5020563958592559524213365827",
+        "BCH": "4.644681839294008360427310729",
+        "LTC": "14.70085470085470085470085470"
+      },
+      "opening_bid_ask_mids": {
+        "BTC": "46250.005",
+        "ETH": "3684.845",
+        "BCH": "430.6",
+        "LTC": "146.25"
+      },
+      "opening_mark_usdt": "10000.00000000000000000000000",
+      "elapsed_polls": 8201,
+      "stop": {
+        "reason": "InvalidBook",
+        "arguments": [
+          "BCH",
+          1641011662000000,
+          1641011646113879
+        ],
+        "timestamp_us": 1641011662000000
+      },
+      "final_bch_gate": {
+        "weight": 0.20022831169238103,
+        "amount": "0.005",
+        "size_times_existing_value": "10.0731537389688810",
+        "side": "SELL"
+      },
+      "source_first_profit_number": 8000.0,
+      "original_order_calls": [
+        {
+          "side": "BUY",
+          "asset": "ETH",
+          "decision_us": 1640995260000000,
+          "seek_us": 1640995260100000,
+          "limit": "3795.38",
+          "amount": "0.0407",
+          "book_receive_us": 1640995260083043,
+          "book_event_us": 1640995260077000,
+          "displayed_price": "3684.84",
+          "displayed_qty": "11.55",
+          "state": "modeled_immediate_displayed_fill",
+          "value_usdt": "149.972988",
+          "fee_asset": "ETH",
+          "fee": "0.0000407",
+          "fee_usdt": "0.149972988"
+        },
+        {
+          "side": "SELL",
+          "asset": "LTC",
+          "decision_us": 1640995260000000,
+          "seek_us": 1640995260100000,
+          "limit": "141.8",
+          "amount": "1.025",
+          "book_receive_us": 1640995259782698,
+          "book_event_us": 1640995259777000,
+          "displayed_price": "146.2",
+          "displayed_qty": "68.667",
+          "state": "modeled_immediate_displayed_fill",
+          "value_usdt": "149.8550",
+          "fee_asset": "USDT",
+          "fee": "0.1498550",
+          "fee_usdt": "0.1498550"
+        }
+      ],
+      "retained_cash_usdt": "1999.7321570",
+      "retained_holdings": {
+        "BTC": "0.04324323856829853315691533439",
+        "ETH": "0.5427156958592559524213365827",
+        "BCH": "4.644681839294008360427310729",
+        "LTC": "13.67585470085470085470085470"
+      },
+      "terminal_unrealized_mark_usdt": null,
+      "sampled_mid_mark_max_dd_pct": "0.008636796086143986926045924834",
+      "sampled_mid_mark_max_dd_usdt": "87.58701050873525832060546"
+    },
+    "funded_initial_eth_ltc_drift_0ms": {
+      "latency_us": 0,
+      "starting_cash": "2000",
+      "opening_holdings": {
+        "BTC": "0.04324323856829853315691533439",
+        "ETH": "0.5020563958592559524213365827",
+        "BCH": "4.644681839294008360427310729",
+        "LTC": "14.70085470085470085470085470"
+      },
+      "opening_bid_ask_mids": {
+        "BTC": "46250.005",
+        "ETH": "3684.845",
+        "BCH": "430.6",
+        "LTC": "146.25"
+      },
+      "opening_mark_usdt": "10000.00000000000000000000000",
+      "elapsed_polls": 8201,
+      "stop": {
+        "reason": "InvalidBook",
+        "arguments": [
+          "BCH",
+          1641011662000000,
+          1641011646113879
+        ],
+        "timestamp_us": 1641011662000000
+      },
+      "final_bch_gate": {
+        "weight": 0.20022831979172678,
+        "amount": "0.005",
+        "size_times_existing_value": "10.0731537389688810",
+        "side": "SELL"
+      },
+      "source_first_profit_number": 8000.0,
+      "original_order_calls": [
+        {
+          "side": "BUY",
+          "asset": "ETH",
+          "decision_us": 1640995260000000,
+          "seek_us": 1640995260000000,
+          "limit": "3795.38",
+          "amount": "0.0407",
+          "book_receive_us": 1640995259982776,
+          "book_event_us": 1640995259977000,
+          "displayed_price": "3684.85",
+          "displayed_qty": "6.7335",
+          "state": "modeled_immediate_displayed_fill",
+          "value_usdt": "149.973395",
+          "fee_asset": "ETH",
+          "fee": "0.0000407",
+          "fee_usdt": "0.149973395"
+        },
+        {
+          "side": "SELL",
+          "asset": "LTC",
+          "decision_us": 1640995260000000,
+          "seek_us": 1640995260000000,
+          "limit": "141.8",
+          "amount": "1.025",
+          "book_receive_us": 1640995259782698,
+          "book_event_us": 1640995259777000,
+          "displayed_price": "146.2",
+          "displayed_qty": "68.667",
+          "state": "modeled_immediate_displayed_fill",
+          "value_usdt": "149.8550",
+          "fee_asset": "USDT",
+          "fee": "0.1498550",
+          "fee_usdt": "0.1498550"
+        }
+      ],
+      "retained_cash_usdt": "1999.7317500",
+      "retained_holdings": {
+        "BTC": "0.04324323856829853315691533439",
+        "ETH": "0.5427156958592559524213365827",
+        "BCH": "4.644681839294008360427310729",
+        "LTC": "13.67585470085470085470085470"
+      },
+      "terminal_unrealized_mark_usdt": null,
+      "sampled_mid_mark_max_dd_pct": "0.008636796432769124854560668923",
+      "sampled_mid_mark_max_dd_usdt": "87.58701050873525832060546"
+    },
+    "funded_initial_eth_ltc_drift_250ms": {
+      "latency_us": 250000,
+      "starting_cash": "2000",
+      "opening_holdings": {
+        "BTC": "0.04324323856829853315691533439",
+        "ETH": "0.5020563958592559524213365827",
+        "BCH": "4.644681839294008360427310729",
+        "LTC": "14.70085470085470085470085470"
+      },
+      "opening_bid_ask_mids": {
+        "BTC": "46250.005",
+        "ETH": "3684.845",
+        "BCH": "430.6",
+        "LTC": "146.25"
+      },
+      "opening_mark_usdt": "10000.00000000000000000000000",
+      "elapsed_polls": 8201,
+      "stop": {
+        "reason": "InvalidBook",
+        "arguments": [
+          "BCH",
+          1641011662000000,
+          1641011646113879
+        ],
+        "timestamp_us": 1641011662000000
+      },
+      "final_bch_gate": {
+        "weight": 0.20022831169238103,
+        "amount": "0.005",
+        "size_times_existing_value": "10.0731537389688810",
+        "side": "SELL"
+      },
+      "source_first_profit_number": 8000.0,
+      "original_order_calls": [
+        {
+          "side": "BUY",
+          "asset": "ETH",
+          "decision_us": 1640995260000000,
+          "seek_us": 1640995260250000,
+          "limit": "3795.38",
+          "amount": "0.0407",
+          "book_receive_us": 1640995260183523,
+          "book_event_us": 1640995260177000,
+          "displayed_price": "3684.84",
+          "displayed_qty": "11.55",
+          "state": "modeled_immediate_displayed_fill",
+          "value_usdt": "149.972988",
+          "fee_asset": "ETH",
+          "fee": "0.0000407",
+          "fee_usdt": "0.149972988"
+        },
+        {
+          "side": "SELL",
+          "asset": "LTC",
+          "decision_us": 1640995260000000,
+          "seek_us": 1640995260250000,
+          "limit": "141.8",
+          "amount": "1.025",
+          "book_receive_us": 1640995260183390,
+          "book_event_us": 1640995260177000,
+          "displayed_price": "146.2",
+          "displayed_qty": "68.667",
+          "state": "modeled_immediate_displayed_fill",
+          "value_usdt": "149.8550",
+          "fee_asset": "USDT",
+          "fee": "0.1498550",
+          "fee_usdt": "0.1498550"
+        }
+      ],
+      "retained_cash_usdt": "1999.7321570",
+      "retained_holdings": {
+        "BTC": "0.04324323856829853315691533439",
+        "ETH": "0.5427156958592559524213365827",
+        "BCH": "4.644681839294008360427310729",
+        "LTC": "13.67585470085470085470085470"
+      },
+      "terminal_unrealized_mark_usdt": null,
+      "sampled_mid_mark_max_dd_pct": "0.008636796086143986926045924834",
+      "sampled_mid_mark_max_dd_usdt": "87.58701050873525832060546"
+    },
+    "cash_only": {
+      "latency_us": 100000,
+      "starting_cash": "10000",
+      "opening_holdings": {
+        "BTC": "0E+3",
+        "ETH": "0E+3",
+        "BCH": "0E+1",
+        "LTC": "0E+2"
+      },
+      "opening_bid_ask_mids": {
+        "BTC": "46250.005",
+        "ETH": "3684.845",
+        "BCH": "430.6",
+        "LTC": "146.25"
+      },
+      "opening_mark_usdt": "10000",
+      "elapsed_polls": 8201,
+      "stop": {
+        "reason": "InvalidBook",
+        "arguments": [
+          "BCH",
+          1641011662000000,
+          1641011646113879
+        ],
+        "timestamp_us": 1641011662000000
+      },
+      "final_bch_gate": {
+        "weight": 0.0,
+        "amount": "4.610",
+        "size_times_existing_value": "0.0000",
+        "side": "BUY"
+      },
+      "source_first_profit_number": 0.0,
+      "original_order_calls": [],
+      "retained_cash_usdt": "10000",
+      "retained_holdings": {
+        "BTC": "0E+3",
+        "ETH": "0E+3",
+        "BCH": "0E+1",
+        "LTC": "0E+2"
+      },
+      "terminal_unrealized_mark_usdt": null,
+      "sampled_mid_mark_max_dd_pct": "0",
+      "sampled_mid_mark_max_dd_usdt": "0"
+    }
+  },
+  "source_links": {
+    "publisher_comment_and_code": "https://www.fmz.com/strategy/329093",
+    "distinct_upstream": "https://www.fmz.com/strategy/322357",
+    "quote_archive_docs": "https://docs.tardis.dev/downloadable-csv-files/data-types#quotes",
+    "binance_rest_quotes": "https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/market#symbol-order-book-ticker",
+    "binance_fees": "https://www.binance.com/en-GB/support/faq/how-to-calculate-binance-spot-trading-fees-e85d6e703b874674840122196b89780a",
+    "fmz_precision": "https://www.fmz.com/syntax-guide/fun/exchange/exchange.setprecision"
+  }
+}

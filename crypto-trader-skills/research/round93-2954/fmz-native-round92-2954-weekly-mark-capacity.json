@@ -1,0 +1,732 @@
+{
+  "id": 2954,
+  "title": "ZigZag Based Trend Following Strategy",
+  "coverage": [
+    [
+      2954,
+      "Pending · native Thursday chart phase, earlier mark and branch sizing corroborated",
+      "A new 879-pixel raster analysis locks the ZigZag plot's chart gate to Thursday. Independent Binance archives reproduce the precise 29,948 valuation at Apr12 16:00 UTC. Repeated red bands corroborate the one-BTC short, and the older FMZ template documents 1 default/minimum unit and 10x. Decoupled search across 11,444 numerical context variants did not recover the weekly levels. Exact earlier orders, zero handling and executable market capacity remain unverified."
+    ]
+  ],
+  "results": [],
+  "metrics": [],
+  "source": "https://raw.githubusercontent.com/fmzquant/strategies/7853bb2bf262c4567ac238d3552d97f0e50cb801/%E5%9F%BA%E4%BA%8EZigZag%E7%9A%84%E8%B6%8B%E5%8A%BF%E8%BF%BD%E8%B8%AA%E7%AD%96%E7%95%A5ZigZag-Based-Trend-Following-Strategy.md",
+  "source_sha256": "dcff70ee9a791c692b4a102b90ef28f0f5b7ee8336442bc0db7b8b61925ab070",
+  "publisher_chart": "https://www.fmz.com/upload/asset/195b667574c43be95b7.png",
+  "publisher_chart_sha256": "ed099604f8541a3a733814fcbcc6391c4d82f3d147bd61ff65ed85ba15c3ba36",
+  "legacy_source_and_settings": {
+    "cited_author_original_locator": "https://www.tradingview.com/script/6VfA6sTZ-noro-s-zz-strategy-v1-0/",
+    "observed_author_locator_http_status": 404,
+    "wayback_exact_available": false,
+    "native_logic": "The pinned source requests weekly ZigZag pivots at a change of the weekly time gate, carries upper and lower pivots as stop levels and enters with a ternary qty. The explicit default qty for Short is zero. Screenshot shows native short exposure and a label of 1. The historical FMZ template displays Default Open Lot 1, minimum futures volume 1 and leverage size 10, without proving how the exact saved planner handled explicit zero.",
+    "documented_version_boundary": "The source declares Pine v2 and calls request.security. Pine v2 documentation uses security and legacy lookahead shifting, which can project unfinished HTF data historically. FMZ also documents defaults that vary by Pine version. No lookahead candidate is used as performance evidence.",
+    "documented_template_url": "https://www.fmz.com/upload/asset/28e144a607cf6db6c50f6.png",
+    "documented_template_sha256": "e28f04926c27fae5690df7eba0590c2af21167045e0170b576f5ed0273cb8ed5",
+    "backtest_clock_notes": "https://web.archive.org/web/20230726054557id_/https://www.fmz.com/bbs-topic/9293"
+  },
+  "new_gate_evidence": {
+    "market_gate_method": "Hold observed calendar orientation fixed, fit independent continuous splines with weekly spacing 42 pixels and offsets 0 through 41. Orange source-color pixels only. All material bends in the best fit lie on Thursday date columns measured using the 6-pixel daily scale. This measures the plot gate, not the context aggregation for each numeric value.",
+    "observed_raster_pixels": 879,
+    "best_spline": {
+      "grid_phase_px": 13,
+      "mean_abs_error_px": 0.19776,
+      "max_abs_error_px": 0.92905,
+      "significant_turns": [
+        {
+          "x": 349,
+          "date": "2022-09-15",
+          "approx_y": 699.8795,
+          "approx_price": 22912.61,
+          "slope_change_px": -68.4581
+        },
+        {
+          "x": 391,
+          "date": "2022-09-22",
+          "approx_y": 775.0382,
+          "approx_price": 18151.42,
+          "slope_change_px": 73.7843
+        },
+        {
+          "x": 559,
+          "date": "2022-10-20",
+          "approx_y": 778.9374,
+          "approx_price": 17904.42,
+          "slope_change_px": 50.5927
+        },
+        {
+          "x": 601,
+          "date": "2022-10-27",
+          "approx_y": 729.6433,
+          "approx_price": 21027.12,
+          "slope_change_px": -65.9718
+        },
+        {
+          "x": 769,
+          "date": "2022-11-24",
+          "approx_y": 792.4887,
+          "approx_price": 17045.96,
+          "slope_change_px": 22.7369
+        },
+        {
+          "x": 895,
+          "date": "2022-12-15",
+          "approx_y": 770.6477,
+          "approx_price": 18429.56,
+          "slope_change_px": -14.2006
+        },
+        {
+          "x": 1063,
+          "date": "2023-01-12",
+          "approx_y": 797.6471,
+          "approx_price": 16719.19,
+          "slope_change_px": 10.4599
+        }
+      ]
+    },
+    "runner_up": {
+      "grid_phase_px": 14,
+      "mean_abs_error_px": 0.204137,
+      "max_abs_error_px": 0.944658,
+      "significant_turns": [
+        {
+          "x": 350,
+          "date": "2022-09-15",
+          "approx_y": 701.0359,
+          "approx_price": 22839.35,
+          "slope_change_px": -66.8951
+        },
+        {
+          "x": 392,
+          "date": "2022-09-22",
+          "approx_y": 775.8731,
+          "approx_price": 18098.54,
+          "slope_change_px": 74.4926
+        },
+        {
+          "x": 560,
+          "date": "2022-10-20",
+          "approx_y": 778.4241,
+          "approx_price": 17936.93,
+          "slope_change_px": 49.9953
+        },
+        {
+          "x": 602,
+          "date": "2022-10-27",
+          "approx_y": 729.0691,
+          "approx_price": 21063.5,
+          "slope_change_px": -67.1517
+        },
+        {
+          "x": 770,
+          "date": "2022-11-24",
+          "approx_y": 792.6111,
+          "approx_price": 17038.21,
+          "slope_change_px": 22.7984
+        },
+        {
+          "x": 896,
+          "date": "2022-12-15",
+          "approx_y": 770.6399,
+          "approx_price": 18430.05,
+          "slope_change_px": -14.2469
+        },
+        {
+          "x": 1064,
+          "date": "2023-01-12",
+          "approx_y": 797.6693,
+          "approx_price": 16717.78,
+          "slope_change_px": 10.4748
+        }
+      ]
+    },
+    "candidate_count": 11444,
+    "numerical_candidate_method": "Separate fixed Thursday gates from independently phased 24h and 168h context bars. Compare previous fully closed context, causal developing context, and noncausal current complete-history context. Check a set of hour alignment and raster phases independently. Preserve late and conflicting branches with no numeric native equivalence.",
+    "best_overall": {
+      "pixels": 879,
+      "mean_abs_error": 35.424907,
+      "median_abs_error": 23.122449,
+      "within3": 206,
+      "maximum_error": 85.672352,
+      "gate_day": "Thursday",
+      "gate_hour_after_00utc": 16,
+      "context_hour_bins": 24,
+      "context_phase_from_epoch_hours": 11,
+      "mode": "previous_confirmed",
+      "x_phase": 2
+    },
+    "best_by_execution_mode": {
+      "previous_confirmed": {
+        "pixels": 879,
+        "mean_abs_error": 35.424907,
+        "median_abs_error": 23.122449,
+        "within3": 206,
+        "maximum_error": 85.672352,
+        "gate_day": "Thursday",
+        "gate_hour_after_00utc": 16,
+        "context_hour_bins": 24,
+        "context_phase_from_epoch_hours": 11,
+        "mode": "previous_confirmed",
+        "x_phase": 2
+      },
+      "current_historical_lookahead": {
+        "pixels": 879,
+        "mean_abs_error": 35.424907,
+        "median_abs_error": 23.122449,
+        "within3": 206,
+        "maximum_error": 85.672352,
+        "gate_day": "Thursday",
+        "gate_hour_after_00utc": -8,
+        "context_hour_bins": 24,
+        "context_phase_from_epoch_hours": 11,
+        "mode": "current_historical_lookahead",
+        "x_phase": 2
+      },
+      "current_developing": {
+        "pixels": 879,
+        "mean_abs_error": 28.025721,
+        "median_abs_error": 24.953297,
+        "within3": 195,
+        "maximum_error": 106.058543,
+        "gate_day": "Thursday",
+        "gate_hour_after_00utc": 24,
+        "context_hour_bins": 168,
+        "context_phase_from_epoch_hours": 113,
+        "mode": "current_developing",
+        "x_phase": 2
+      }
+    },
+    "diagnostic_sha256": "998152e74921287faa3c59a47a97b5b35307daf3375eca10f688219c119e970c"
+  },
+  "native_raster": {
+    "same_solid_height_short_paths": [
+      {
+        "x": [
+          53,
+          186
+        ],
+        "rows": [
+          1709,
+          1719
+        ],
+        "solid_rows": 11
+      },
+      {
+        "x": [
+          197,
+          833
+        ],
+        "rows": [
+          1709,
+          1719
+        ],
+        "solid_rows": 11
+      }
+    ],
+    "long_paths": [
+      {
+        "x": [
+          190,
+          194
+        ],
+        "rows": [
+          1697,
+          1706
+        ],
+        "solid_rows": 10
+      },
+      {
+        "x": [
+          837,
+          1692
+        ],
+        "rows": [
+          1681,
+          1706
+        ],
+        "solid_rows": 26
+      }
+    ],
+    "orange_activity_cohorts": [
+      [
+        50,
+        54
+      ],
+      [
+        166,
+        170
+      ],
+      [
+        185,
+        189
+      ],
+      [
+        195,
+        199
+      ],
+      [
+        832,
+        836
+      ]
+    ],
+    "geometry_boundary": "The two red paths have identical position-height color and the ending blue path is about 26/11 as tall, agreeing with the picture's separately labeled one-BTC short and 2.336-BTC final long at raster resolution. Orange bands aggregate activity and cannot isolate every one of the publisher's 11 events."
+  },
+  "terminal_market_evidence": {
+    "source_identified_ending_size_btc": "2.336",
+    "conditioned_historic_template_leverage": 10,
+    "native_margin_usdt": "4400.5803936",
+    "reported_unrealized_pnl_usdt": "25952.724064",
+    "inferred_entry_price": "18838.1010",
+    "entry_source_minute_archive_boundary": "2023-01-13T00:00:00+00:00",
+    "public_opening_minute": [
+      "18838.10",
+      "18855.40",
+      "18838.00",
+      "18853.00"
+    ],
+    "inferred_valuation_price": "29948.0000",
+    "exact_older_hour_boundary_utc": "2023-04-12T16:00:00+00:00",
+    "exact_older_hour_boundary_prev_1m_close": "29948.00",
+    "exact_older_hour_boundary_1m_open": "29948.00",
+    "exact_older_hour_boundary_1h_open": "29948.00",
+    "valuation_clock_inference": "The value is exactly observed across a UTC+8 midnight trade boundary before the Apr13 00:00 UTC account update. This is a stronger clock witness than a later coincidental signed print. It does not expose the host valuation call or mean the chart terminal candle and account were sampled simultaneously.",
+    "order_capacity_first_5s": {
+      "first_12_aggregate_rows": [
+        {
+          "aggregate_id": 1564369580,
+          "utc": "2023-01-13T00:00:03.551000+00:00",
+          "price_usdt": "18838.10",
+          "base_quantity": "0.041",
+          "is_buyer_maker": false
+        },
+        {
+          "aggregate_id": 1564369581,
+          "utc": "2023-01-13T00:00:03.568000+00:00",
+          "price_usdt": "18838.00",
+          "base_quantity": "0.001",
+          "is_buyer_maker": true
+        },
+        {
+          "aggregate_id": 1564369582,
+          "utc": "2023-01-13T00:00:03.571000+00:00",
+          "price_usdt": "18838.10",
+          "base_quantity": "0.011",
+          "is_buyer_maker": false
+        },
+        {
+          "aggregate_id": 1564369583,
+          "utc": "2023-01-13T00:00:03.580000+00:00",
+          "price_usdt": "18838.00",
+          "base_quantity": "0.040",
+          "is_buyer_maker": true
+        },
+        {
+          "aggregate_id": 1564369584,
+          "utc": "2023-01-13T00:00:03.581000+00:00",
+          "price_usdt": "18838.10",
+          "base_quantity": "0.022",
+          "is_buyer_maker": false
+        },
+        {
+          "aggregate_id": 1564369585,
+          "utc": "2023-01-13T00:00:03.586000+00:00",
+          "price_usdt": "18838.00",
+          "base_quantity": "0.309",
+          "is_buyer_maker": true
+        },
+        {
+          "aggregate_id": 1564369586,
+          "utc": "2023-01-13T00:00:03.590000+00:00",
+          "price_usdt": "18838.10",
+          "base_quantity": "0.038",
+          "is_buyer_maker": false
+        },
+        {
+          "aggregate_id": 1564369587,
+          "utc": "2023-01-13T00:00:03.595000+00:00",
+          "price_usdt": "18838.00",
+          "base_quantity": "0.316",
+          "is_buyer_maker": true
+        },
+        {
+          "aggregate_id": 1564369588,
+          "utc": "2023-01-13T00:00:03.619000+00:00",
+          "price_usdt": "18838.10",
+          "base_quantity": "0.108",
+          "is_buyer_maker": false
+        },
+        {
+          "aggregate_id": 1564369589,
+          "utc": "2023-01-13T00:00:03.631000+00:00",
+          "price_usdt": "18838.00",
+          "base_quantity": "0.005",
+          "is_buyer_maker": true
+        },
+        {
+          "aggregate_id": 1564369590,
+          "utc": "2023-01-13T00:00:03.641000+00:00",
+          "price_usdt": "18838.10",
+          "base_quantity": "1.160",
+          "is_buyer_maker": false
+        },
+        {
+          "aggregate_id": 1564369591,
+          "utc": "2023-01-13T00:00:03.642000+00:00",
+          "price_usdt": "18838.00",
+          "base_quantity": "0.001",
+          "is_buyer_maker": true
+        }
+      ],
+      "aggregate_rows": 57,
+      "public_same_reference_price_aggressive_buy_base": "13.162",
+      "public_same_reference_price_aggressive_sell_base": 0,
+      "conditional_full_reversal_quantity_from_one_short_to_terminal_long_btc": "3.336",
+      "daily_depth_columns": [
+        "timestamp",
+        "percentage",
+        "depth",
+        "notional"
+      ],
+      "first_daily_depth_row": [
+        "2023-01-13 00:01:31",
+        "-5",
+        "11836.73300000",
+        "219109290.80108000"
+      ],
+      "boundary": "The official daily bookTicker archive returns 404 for January 13. The available percent-distance bookDepth is aggregated band liquidity, while signed trades show realized prints rather than displayed size or entitlement. Neither proves the full historical marketable reversal at the synthetic ask increment or its exact fee."
+    },
+    "native_account_difference_usdt": "-1019.575947182"
+  },
+  "native_metrics_unscored": {
+    "event_count_field": 11,
+    "closed_gross": "-1817.107444",
+    "fees": "24.740128461",
+    "ending_open_pnl": "25952.724064",
+    "estimated_return": "23091.300544357"
+  },
+  "archive_manifest": {
+    "BTCUSDT-1h-2022-05.zip": {
+      "bytes": 39107,
+      "sha256": "b1512041ade711819be114fee30668fbdd2783b73fa55607991ae14d1d43653f",
+      "status": 200,
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2022-05.zip"
+    },
+    "BTCUSDT-1h-2022-06.zip": {
+      "bytes": 37922,
+      "sha256": "1006ae5b8b4704da69f8f14fb4711d075d689fcf44cd0a98317df97953f1332d",
+      "status": 200,
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2022-06.zip"
+    },
+    "BTCUSDT-1h-2022-07.zip": {
+      "bytes": 38784,
+      "sha256": "72060f8608459b04817f652cbb945be28afef0ae54ccf38113911c194630c184",
+      "status": 200,
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2022-07.zip"
+    },
+    "BTCUSDT-1h-2022-08.zip": {
+      "bytes": 38388,
+      "sha256": "a1ad9eafd3dfecccfbc60c07de33ec2f7c33eab96f8ec04f88360b73b55dad76",
+      "status": 200,
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2022-08.zip"
+    },
+    "BTCUSDT-1h-2022-09.zip": {
+      "bytes": 37283,
+      "sha256": "92753ae32ed042ab7f10b90e3b9a49ddafc695c8e60eb563713855c73e2e6e82",
+      "status": 200,
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2022-09.zip"
+    },
+    "BTCUSDT-1h-2022-10.zip": {
+      "bytes": 37838,
+      "sha256": "d85a5f4bdbe93df2babdecf3b37f866655fa23c3fb31eeca96c3e3f6a1e9b872",
+      "status": 200,
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2022-10.zip"
+    },
+    "BTCUSDT-1h-2022-11.zip": {
+      "bytes": 36889,
+      "sha256": "e9b3f3b1929e3f6f255269c2d2eb564d9d9bcacbfc16651888e95765df383888",
+      "status": 200,
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2022-11.zip"
+    },
+    "BTCUSDT-1h-2022-12.zip": {
+      "bytes": 36820,
+      "sha256": "d313c2cb509cba13eff6538829245aedc993f18eff4a7bd48fe0eb6c3a9fa158",
+      "status": 200,
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2022-12.zip"
+    },
+    "BTCUSDT-1h-2023-01.zip": {
+      "bytes": 37766,
+      "sha256": "b9ac60cc3ffc1e16db96ca2314120ff7531988108ebef1733ee54234f4fedf7f",
+      "status": 200,
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-01.zip"
+    },
+    "BTCUSDT-1h-2023-02.zip": {
+      "bytes": 34682,
+      "sha256": "1ace9802f4da961db025a7b76a6171ef2c516c5307e5dee24267182f059110e0",
+      "status": 200,
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-02.zip"
+    },
+    "BTCUSDT-1h-2023-03.zip": {
+      "bytes": 38700,
+      "sha256": "35f0068cc41887ea11960c4bb10e251a404fef5ad4cb4c88699cc2419b6bc38b",
+      "status": 200,
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-03.zip"
+    },
+    "BTCUSDT-1h-2023-04.zip": {
+      "bytes": 37139,
+      "sha256": "ed6f0a84d1b2ed8f73fbdd4df10703e2ab49864fc4d657b0d8a9464a49dd4a29",
+      "status": 200,
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-04.zip"
+    },
+    "BTCUSDT-1m-2023-01-12.zip": {
+      "bytes": 61831,
+      "sha256": "fee07504b3429a0df0ecd51369c3320e625761b73d06f7ebf979d37d1a65b14b",
+      "status": 200,
+      "url": "https://data.binance.vision/data/futures/um/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2023-01-12.zip"
+    },
+    "BTCUSDT-1m-2023-01-13.zip": {
+      "bytes": 61818,
+      "sha256": "8c8b31dbda27b8404d934cf736dcf84f0e98aa396d1a071a867cd4e7153366b4",
+      "status": 200,
+      "url": "https://data.binance.vision/data/futures/um/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2023-01-13.zip"
+    },
+    "BTCUSDT-1m-2023-04-12.zip": {
+      "bytes": 61709,
+      "sha256": "d59a1a8fd0c25680fe13863cba9a68a51459348bf6595257bc7c6c79007e104e",
+      "status": 200,
+      "url": "https://data.binance.vision/data/futures/um/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2023-04-12.zip"
+    },
+    "BTCUSDT-1m-2023-04-13.zip": {
+      "bytes": 61196,
+      "sha256": "3445557b7d34d83da9e8b17ba34d277c2534bcc322a5ce165134447d4295329a",
+      "status": 200,
+      "url": "https://data.binance.vision/data/futures/um/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2023-04-13.zip"
+    },
+    "BTCUSDT-aggTrades-2023-01-13.zip": {
+      "bytes": 17796705,
+      "sha256": "d70f3547dfb0cd16a216a96cea435869f10738d9ac4369bfcbed8a1ca36a53e3",
+      "status": 200,
+      "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2023-01-13.zip"
+    },
+    "BTCUSDT-bookDepth-2023-01-13.zip": {
+      "bytes": 476113,
+      "sha256": "0d52122ea682baa7be280a89dc89d3599269c1b10a249afe749cbcd76829fa5e",
+      "status": 200,
+      "url": "https://data.binance.vision/data/futures/um/daily/bookDepth/BTCUSDT/BTCUSDT-bookDepth-2023-01-13.zip"
+    },
+    "BTCUSDT-fundingRate-2022-05.zip": {
+      "bytes": 915,
+      "sha256": "bced8a5013d09742b96682e6fd01ad4456213515a03d7586ec2b1f2689af5255",
+      "status": 200,
+      "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2022-05.zip"
+    },
+    "BTCUSDT-fundingRate-2022-06.zip": {
+      "bytes": 966,
+      "sha256": "0cd0708f8903829eb46f98cf60f4b2516c986e1ccddf6620a5912b48e16baf93",
+      "status": 200,
+      "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2022-06.zip"
+    },
+    "BTCUSDT-fundingRate-2022-07.zip": {
+      "bytes": 917,
+      "sha256": "29d58cce0cd45f74c6a112039835c6d9ee5a7e60e7c38c2503beb7930453a4fe",
+      "status": 200,
+      "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2022-07.zip"
+    },
+    "BTCUSDT-fundingRate-2022-08.zip": {
+      "bytes": 997,
+      "sha256": "6f4f0c6c84c05694b4b4a5c085776730fd4059723eecd98ee6ffeb3fde4da811",
+      "status": 200,
+      "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2022-08.zip"
+    },
+    "BTCUSDT-fundingRate-2022-09.zip": {
+      "bytes": 960,
+      "sha256": "d62cd4e13009de37add446dc4f63ead4c56dcc4955a1e60f6726bcadc5a68fa9",
+      "status": 200,
+      "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2022-09.zip"
+    },
+    "BTCUSDT-fundingRate-2022-10.zip": {
+      "bytes": 950,
+      "sha256": "ad9efed10d4ca1567b865d7a158790977cec1b925395634217069df6696c8bc9",
+      "status": 200,
+      "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2022-10.zip"
+    },
+    "BTCUSDT-fundingRate-2022-11.zip": {
+      "bytes": 1000,
+      "sha256": "8febe5bec1a029e993bbf27490761f8c47c32849bf7dd13441b2b2f6ec1ffb51",
+      "status": 200,
+      "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2022-11.zip"
+    },
+    "BTCUSDT-fundingRate-2022-12.zip": {
+      "bytes": 982,
+      "sha256": "4218c78331bcc4dbeb5768fa112242a880971c1f2cfd1d3f32aaa26ca34069af",
+      "status": 200,
+      "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2022-12.zip"
+    },
+    "BTCUSDT-fundingRate-2023-01.zip": {
+      "bytes": 863,
+      "sha256": "05e3df32f28d0d50f4c5a280adee9368b4a66fc68c6ddca1b3277087ac0d19f5",
+      "status": 200,
+      "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2023-01.zip"
+    },
+    "BTCUSDT-fundingRate-2023-02.zip": {
+      "bytes": 808,
+      "sha256": "5227accd9aaa59f71f5e682abffb58be5f99573ed208ab968b1704c81ac11345",
+      "status": 200,
+      "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2023-02.zip"
+    },
+    "BTCUSDT-fundingRate-2023-03.zip": {
+      "bytes": 956,
+      "sha256": "ab022adff9b853d2f33cf80154e77c770f57c3392f0bbc36564b2e2cdbd0e872",
+      "status": 200,
+      "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2023-03.zip"
+    },
+    "BTCUSDT-fundingRate-2023-04.zip": {
+      "bytes": 952,
+      "sha256": "2931039d26818edc65d4faefba84945fd1ba52989dd58fb127dc3cd7a12c7fbf",
+      "status": 200,
+      "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2023-04.zip"
+    },
+    "ETHUSDT-1h-2022-05.zip": {
+      "bytes": 39016,
+      "sha256": "7adea64d8d82d2017c1b7c3fcc6848f685370b524e0a1512bb443980a487f4b8",
+      "status": 200,
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2022-05.zip"
+    },
+    "ETHUSDT-1h-2022-06.zip": {
+      "bytes": 38115,
+      "sha256": "582aa0b2c72641cb5e93318a92beee0bbc93e968ccd10b0d89ea755a60f9fb62",
+      "status": 200,
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2022-06.zip"
+    },
+    "ETHUSDT-1h-2022-07.zip": {
+      "bytes": 39382,
+      "sha256": "07781d1411a4b793ca5c4daaee70c9e2c1a3200fe12c954c39b3ad6c37badd42",
+      "status": 200,
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2022-07.zip"
+    },
+    "ETHUSDT-1h-2022-08.zip": {
+      "bytes": 39567,
+      "sha256": "4182681e2b2fc23bbb348411ca8bdb41894609be1f94a0d9939616bf91cc9f25",
+      "status": 200,
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2022-08.zip"
+    },
+    "ETHUSDT-1h-2022-09.zip": {
+      "bytes": 38290,
+      "sha256": "75aa0182242ac65110a1dd1737a2062ee9815032d746a57d3191c44c15eacff2",
+      "status": 200,
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2022-09.zip"
+    },
+    "ETHUSDT-1h-2022-10.zip": {
+      "bytes": 38837,
+      "sha256": "04246418d55fc96753ee5b4be0718796aeb9421af40042b4e145db02e1cfaf3a",
+      "status": 200,
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2022-10.zip"
+    },
+    "ETHUSDT-1h-2022-11.zip": {
+      "bytes": 37911,
+      "sha256": "e2e15ddc21d24ac6c3ca56ab77f065eda88252a37f2f778505a332e31fcc5b3c",
+      "status": 200,
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2022-11.zip"
+    },
+    "ETHUSDT-1h-2022-12.zip": {
+      "bytes": 38206,
+      "sha256": "1ba6559930f09fb8bd68a6592c4059526901939317eea4db8fc2d59cf5688957",
+      "status": 200,
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2022-12.zip"
+    },
+    "ETHUSDT-1h-2023-01.zip": {
+      "bytes": 38614,
+      "sha256": "247b85e0a8806e139f263831445e1d7bb91f9f56e6ab32e1f285038cdd1ceff4",
+      "status": 200,
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2023-01.zip"
+    },
+    "ETHUSDT-1h-2023-02.zip": {
+      "bytes": 35138,
+      "sha256": "f01571f2420b9eb6486e69b884fe1572abfa59bc226c4003c9d78735c559acc5",
+      "status": 200,
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2023-02.zip"
+    },
+    "ETHUSDT-1h-2023-03.zip": {
+      "bytes": 38991,
+      "sha256": "4d5266f12a8a3394ee23516de99fc380e928dbdb79cbf083fd3ddc3242073790",
+      "status": 200,
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2023-03.zip"
+    },
+    "ETHUSDT-1h-2023-04.zip": {
+      "bytes": 37617,
+      "sha256": "4ac96035c3867e0bfeff4f2f526812ee4b73a0b87b3962bb40934e2614917395",
+      "status": 200,
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2023-04.zip"
+    },
+    "mark-BTCUSDT-1h-2022-05.zip": {
+      "bytes": 23282,
+      "sha256": "23e180c67ba5f89cfd02416561efb35a14481a5dc984ebf061f1534b31d5baa8",
+      "status": 200,
+      "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2022-05.zip"
+    },
+    "mark-BTCUSDT-1h-2022-06.zip": {
+      "bytes": 22344,
+      "sha256": "10ea39d94c31e514023010078383f22a0eb98628897a9f2a6a7a1b1941da435a",
+      "status": 200,
+      "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2022-06.zip"
+    },
+    "mark-BTCUSDT-1h-2022-07.zip": {
+      "bytes": 22560,
+      "sha256": "baafc36bfebd44d4356b8c5cae3a92dba09e03a841e7ef13a358ebe6960e4903",
+      "status": 200,
+      "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2022-07.zip"
+    },
+    "mark-BTCUSDT-1h-2022-08.zip": {
+      "bytes": 22359,
+      "sha256": "1925c38ceee17ea2142ce019f360db7c8549bc39998bb1bd63fc2027df5712bb",
+      "status": 200,
+      "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2022-08.zip"
+    },
+    "mark-BTCUSDT-1h-2022-09.zip": {
+      "bytes": 21449,
+      "sha256": "9483f95974442901ee8a277d1eae52af4dd70010c6fb4409d616990685a96158",
+      "status": 200,
+      "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2022-09.zip"
+    },
+    "mark-BTCUSDT-1h-2022-10.zip": {
+      "bytes": 21128,
+      "sha256": "9804dbd86adbd447d60edf955fd668de3e426fa3c6596a13d69ae539a2549864",
+      "status": 200,
+      "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2022-10.zip"
+    },
+    "mark-BTCUSDT-1h-2022-11.zip": {
+      "bytes": 21496,
+      "sha256": "9ff271bbd7bf9a1cb1fc271776a086f66ae38d489a5210ecd3a15d453732273b",
+      "status": 200,
+      "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2022-11.zip"
+    },
+    "mark-BTCUSDT-1h-2022-12.zip": {
+      "bytes": 21341,
+      "sha256": "321ea021c1d07ec31f5f029aa3e55c94f56d4595360b20027a004b7dc3083630",
+      "status": 200,
+      "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2022-12.zip"
+    },
+    "mark-BTCUSDT-1h-2023-01.zip": {
+      "bytes": 22590,
+      "sha256": "74e6f880fbc39d87fd27a248c79f761572f2ecb67560e2346d28460d8aac8228",
+      "status": 200,
+      "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2023-01.zip"
+    },
+    "mark-BTCUSDT-1h-2023-02.zip": {
+      "bytes": 20177,
+      "sha256": "f15d23370f252082d8741819800b82f62ac8bbc9001b53ab6abb5d65ccb3ed3d",
+      "status": 200,
+      "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2023-02.zip"
+    },
+    "mark-BTCUSDT-1h-2023-03.zip": {
+      "bytes": 22725,
+      "sha256": "6c7ccf6e60ccf5b06905b3c7b82d6d53009105208f93621154de621f2642f251",
+      "status": 200,
+      "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2023-03.zip"
+    },
+    "mark-BTCUSDT-1h-2023-04.zip": {
+      "bytes": 20385,
+      "sha256": "c12b3fc18d15bb91005493e6afedb49a6c776ff821e7fe607c87f41f7747d70e",
+      "status": 200,
+      "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2023-04.zip"
+    }
+  }
+}
