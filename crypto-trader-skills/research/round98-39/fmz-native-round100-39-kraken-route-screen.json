@@ -1,0 +1,754 @@
+{
+  "coverage": [
+    [
+      39,
+      "Pending · additional Kraken direct-lane route did not reach the source threshold",
+      "For the earliest public Kraken monthly sample on July 1, 2019, the distinct Kraken–Binance and Kraken–OKEx routes supplied 644,326 valid BBO event polls and 345,587 fixed 500 ms polls. No clock reached the strict 0.0007 BTC/ETH gap. Raw maxima were 0.00022733 and 0.00022726 BTC/ETH. Original venue identity, funded execution and economic closure remain unresolved."
+    ]
+  ],
+  "limits": [
+    "This is a separately supported venue configuration. It establishes no author venue identity. B and C are two pair views of one spot venue; no market order was triggered.",
+    "No fees, private balances, or fills were inferred from quotes. Ordering is at common receive cut offs, with separate five-second exchange event and collector receipt sensitivity.",
+    "The Kraken stream was an added market lane. Binance and OKEx July input archives were reused from Round 81."
+  ],
+  "reproduction": {
+    "engine": "verify_39_kraken.py",
+    "sha256": "b6f2e89151171dc1eb0730a1e0221fd6e768779b86e21af2d5500138341ee14a",
+    "steps": [
+      "Download each matching CSV from the URL in screen.feed_manifest using its listed basename. Reuse available prior Round 81 market archives.",
+      "In the quote directory create triangle39-market-manifest.json containing exactly the screen.feed_manifest array. Preserve each quote file SHA-256.",
+      "Run python verify_39_kraken.py QUOTE_DIRECTORY with numpy. The engine writes screen39-kraken.json. The report embeds its contents with portable quote basenames."
+    ]
+  },
+  "results": [],
+  "screen": {
+    "counts": {
+      "event_threshold_polls_causal_5s": 0,
+      "raw_500ms_threshold_polls": 0,
+      "raw_all_event_threshold_polls": 0,
+      "recorded_bbo_messages": 552169,
+      "route_days": 2,
+      "usable_500ms_polls": 345587,
+      "usable_event_polls": 644326
+    },
+    "feed_manifest": [
+      {
+        "bytes": 1488043,
+        "day": "2019-07-01",
+        "exchange_ahead_of_receive_rows": 0,
+        "file": "2019-07-01-binance-ETHUSDT-quotes.csv.gz",
+        "has_quote_rows": true,
+        "http": 200,
+        "message_count": 82886,
+        "sha256": "1a494406cbbe1f7fc5703872f2cc1aacd2b27963b86640147fdfc1557b18e4cb",
+        "symbol": "ETHUSDT",
+        "url": "https://datasets.tardis.dev/v1/binance/quotes/2019/07/01/ETHUSDT.csv.gz",
+        "venue": "binance"
+      },
+      {
+        "bytes": 1787788,
+        "day": "2019-07-01",
+        "exchange_ahead_of_receive_rows": 0,
+        "file": "2019-07-01-binance-BTCUSDT-quotes.csv.gz",
+        "has_quote_rows": true,
+        "http": 200,
+        "message_count": 85930,
+        "sha256": "89303209acbd20be9a46728c53b4565d97361c5e931978c39b25ce4a8f34cbee",
+        "symbol": "BTCUSDT",
+        "url": "https://datasets.tardis.dev/v1/binance/quotes/2019/07/01/BTCUSDT.csv.gz",
+        "venue": "binance"
+      },
+      {
+        "bytes": 2635077,
+        "day": "2019-07-01",
+        "exchange_ahead_of_receive_rows": 0,
+        "file": "2019-07-01-okex-ETH-USDT-quotes.csv.gz",
+        "has_quote_rows": true,
+        "http": 200,
+        "message_count": 140234,
+        "sha256": "b844404f3340834c5d6a31658fb8e5b15658db9c8ded71ef195ca0979529b0b6",
+        "symbol": "ETH-USDT",
+        "url": "https://datasets.tardis.dev/v1/okex/quotes/2019/07/01/ETH-USDT.csv.gz",
+        "venue": "okex"
+      },
+      {
+        "bytes": 2962375,
+        "day": "2019-07-01",
+        "exchange_ahead_of_receive_rows": 0,
+        "file": "2019-07-01-okex-BTC-USDT-quotes.csv.gz",
+        "has_quote_rows": true,
+        "http": 200,
+        "message_count": 150955,
+        "sha256": "5f8f7c17e8b884191e8124f9bec1505f3e97764eb9d2421e79edacb4e0d83474",
+        "symbol": "BTC-USDT",
+        "url": "https://datasets.tardis.dev/v1/okex/quotes/2019/07/01/BTC-USDT.csv.gz",
+        "venue": "okex"
+      },
+      {
+        "day": "2019-07-01",
+        "exchange_ahead_of_receive_rows": 0,
+        "file": "2019-07-01-kraken-ETH-XBT-quotes.csv.gz",
+        "has_quote_rows": true,
+        "message_count": 92164,
+        "sha256": "6476071de4b9e216929cb40d605434b9e10ba66f9a29c2c37dc1e6fc9bc708d4",
+        "symbol": "ETH/XBT",
+        "url": "https://datasets.tardis.dev/v1/kraken/quotes/2019/07/01/ETH-XBT.csv.gz",
+        "venue": "kraken"
+      }
+    ],
+    "numpy_version": "2.2.2",
+    "routes": [
+      {
+        "day": "2019-07-01",
+        "market_change_clock": {
+          "both": [
+            {
+              "direction": "direct sell",
+              "earliest_strict_witnesses": [],
+              "max_both_clocks_recent_gap": {
+                "all_exchange_clock_le_cut": true,
+                "asof_utc": "2019-07-01T01:46:49.471534+00:00",
+                "direction": "direct sell",
+                "gap_btc_per_eth": 0.0002273267326732692,
+                "lanes": [
+                  {
+                    "ask": 0.02699,
+                    "ask_size": 77.73583165,
+                    "bid": 0.02696,
+                    "bid_size": 19.27655751,
+                    "exch": 1561945608221747,
+                    "recv": 1561945608440885
+                  },
+                  {
+                    "ask": 297.0,
+                    "ask_size": 101.4331,
+                    "bid": 296.6,
+                    "bid_size": 7.99675,
+                    "exch": 1561945609341000,
+                    "recv": 1561945609461329
+                  },
+                  {
+                    "ask": 11110.01,
+                    "ask_size": 0.189237,
+                    "bid": 11110.0,
+                    "bid_size": 19.296189,
+                    "exch": 1561945609341000,
+                    "recv": 1561945609471534
+                  }
+                ],
+                "oldest_latest_update_age_us": 1030649
+              },
+              "max_gap": {
+                "all_exchange_clock_le_cut": true,
+                "asof_utc": "2019-07-01T01:46:49.471534+00:00",
+                "direction": "direct sell",
+                "gap_btc_per_eth": 0.0002273267326732692,
+                "lanes": [
+                  {
+                    "ask": 0.02699,
+                    "ask_size": 77.73583165,
+                    "bid": 0.02696,
+                    "bid_size": 19.27655751,
+                    "exch": 1561945608221747,
+                    "recv": 1561945608440885
+                  },
+                  {
+                    "ask": 297.0,
+                    "ask_size": 101.4331,
+                    "bid": 296.6,
+                    "bid_size": 7.99675,
+                    "exch": 1561945609341000,
+                    "recv": 1561945609461329
+                  },
+                  {
+                    "ask": 11110.01,
+                    "ask_size": 0.189237,
+                    "bid": 11110.0,
+                    "bid_size": 19.296189,
+                    "exch": 1561945609341000,
+                    "recv": 1561945609471534
+                  }
+                ],
+                "oldest_latest_update_age_us": 1030649
+              },
+              "raw_trigger_polls": 0,
+              "trigger_polls_exchange_causal_and_5s_last_update": 0
+            },
+            {
+              "direction": "direct buy",
+              "earliest_strict_witnesses": [],
+              "max_both_clocks_recent_gap": {
+                "all_exchange_clock_le_cut": true,
+                "asof_utc": "2019-07-01T15:14:11.939736+00:00",
+                "direction": "direct buy",
+                "gap_btc_per_eth": 0.00010706816781274123,
+                "lanes": [
+                  {
+                    "ask": 0.0277,
+                    "ask_size": 373.72977697,
+                    "bid": 0.02768,
+                    "bid_size": 108.12931031,
+                    "exch": 1561994051524045,
+                    "recv": 1561994051881261
+                  },
+                  {
+                    "ask": 284.29,
+                    "ask_size": 1.37812,
+                    "bid": 284.28,
+                    "bid_size": 0.31178,
+                    "exch": 1561994050822000,
+                    "recv": 1561994050947997
+                  },
+                  {
+                    "ask": 10223.3,
+                    "ask_size": 0.002054,
+                    "bid": 10221.71,
+                    "bid_size": 0.529901,
+                    "exch": 1561994051822000,
+                    "recv": 1561994051939736
+                  }
+                ],
+                "oldest_latest_update_age_us": 991739
+              },
+              "max_gap": {
+                "all_exchange_clock_le_cut": true,
+                "asof_utc": "2019-07-01T15:14:11.939736+00:00",
+                "direction": "direct buy",
+                "gap_btc_per_eth": 0.00010706816781274123,
+                "lanes": [
+                  {
+                    "ask": 0.0277,
+                    "ask_size": 373.72977697,
+                    "bid": 0.02768,
+                    "bid_size": 108.12931031,
+                    "exch": 1561994051524045,
+                    "recv": 1561994051881261
+                  },
+                  {
+                    "ask": 284.29,
+                    "ask_size": 1.37812,
+                    "bid": 284.28,
+                    "bid_size": 0.31178,
+                    "exch": 1561994050822000,
+                    "recv": 1561994050947997
+                  },
+                  {
+                    "ask": 10223.3,
+                    "ask_size": 0.002054,
+                    "bid": 10221.71,
+                    "bid_size": 0.529901,
+                    "exch": 1561994051822000,
+                    "recv": 1561994051939736
+                  }
+                ],
+                "oldest_latest_update_age_us": 991739
+              },
+              "raw_trigger_polls": 0,
+              "trigger_polls_exchange_causal_and_5s_last_update": 0
+            }
+          ],
+          "valid": 260976,
+          "valid_both_clocks_within_5s": 249474
+        },
+        "route": [
+          [
+            "kraken",
+            "ETH/XBT"
+          ],
+          [
+            "binance",
+            "ETHUSDT"
+          ],
+          [
+            "binance",
+            "BTCUSDT"
+          ]
+        ],
+        "utc_500ms": {
+          "both": [
+            {
+              "direction": "direct sell",
+              "earliest_strict_witnesses": [],
+              "max_both_clocks_recent_gap": {
+                "all_exchange_clock_le_cut": true,
+                "asof_utc": "2019-07-01T01:46:49.500000+00:00",
+                "direction": "direct sell",
+                "gap_btc_per_eth": 0.0002273267326732692,
+                "lanes": [
+                  {
+                    "ask": 0.02699,
+                    "ask_size": 77.73583165,
+                    "bid": 0.02696,
+                    "bid_size": 19.27655751,
+                    "exch": 1561945608221747,
+                    "recv": 1561945608440885
+                  },
+                  {
+                    "ask": 297.0,
+                    "ask_size": 101.4331,
+                    "bid": 296.6,
+                    "bid_size": 7.99675,
+                    "exch": 1561945609341000,
+                    "recv": 1561945609461329
+                  },
+                  {
+                    "ask": 11110.01,
+                    "ask_size": 0.189237,
+                    "bid": 11110.0,
+                    "bid_size": 19.296189,
+                    "exch": 1561945609341000,
+                    "recv": 1561945609471534
+                  }
+                ],
+                "oldest_latest_update_age_us": 1059115
+              },
+              "max_gap": {
+                "all_exchange_clock_le_cut": true,
+                "asof_utc": "2019-07-01T01:46:49.500000+00:00",
+                "direction": "direct sell",
+                "gap_btc_per_eth": 0.0002273267326732692,
+                "lanes": [
+                  {
+                    "ask": 0.02699,
+                    "ask_size": 77.73583165,
+                    "bid": 0.02696,
+                    "bid_size": 19.27655751,
+                    "exch": 1561945608221747,
+                    "recv": 1561945608440885
+                  },
+                  {
+                    "ask": 297.0,
+                    "ask_size": 101.4331,
+                    "bid": 296.6,
+                    "bid_size": 7.99675,
+                    "exch": 1561945609341000,
+                    "recv": 1561945609461329
+                  },
+                  {
+                    "ask": 11110.01,
+                    "ask_size": 0.189237,
+                    "bid": 11110.0,
+                    "bid_size": 19.296189,
+                    "exch": 1561945609341000,
+                    "recv": 1561945609471534
+                  }
+                ],
+                "oldest_latest_update_age_us": 1059115
+              },
+              "raw_trigger_polls": 0,
+              "trigger_polls_exchange_causal_and_5s_last_update": 0
+            },
+            {
+              "direction": "direct buy",
+              "earliest_strict_witnesses": [],
+              "max_both_clocks_recent_gap": {
+                "all_exchange_clock_le_cut": true,
+                "asof_utc": "2019-07-01T15:14:11.000000+00:00",
+                "direction": "direct buy",
+                "gap_btc_per_eth": 0.00010086801922238112,
+                "lanes": [
+                  {
+                    "ask": 0.0277,
+                    "ask_size": 494.0,
+                    "bid": 0.02768,
+                    "bid_size": 93.9118391,
+                    "exch": 1561994050569282,
+                    "recv": 1561994050821051
+                  },
+                  {
+                    "ask": 284.29,
+                    "ask_size": 1.37812,
+                    "bid": 284.28,
+                    "bid_size": 0.31178,
+                    "exch": 1561994050822000,
+                    "recv": 1561994050947997
+                  },
+                  {
+                    "ask": 10225.58,
+                    "ask_size": 0.012569,
+                    "bid": 10221.71,
+                    "bid_size": 0.001948,
+                    "exch": 1561994050822000,
+                    "recv": 1561994050951306
+                  }
+                ],
+                "oldest_latest_update_age_us": 178949
+              },
+              "max_gap": {
+                "all_exchange_clock_le_cut": true,
+                "asof_utc": "2019-07-01T15:14:11.000000+00:00",
+                "direction": "direct buy",
+                "gap_btc_per_eth": 0.00010086801922238112,
+                "lanes": [
+                  {
+                    "ask": 0.0277,
+                    "ask_size": 494.0,
+                    "bid": 0.02768,
+                    "bid_size": 93.9118391,
+                    "exch": 1561994050569282,
+                    "recv": 1561994050821051
+                  },
+                  {
+                    "ask": 284.29,
+                    "ask_size": 1.37812,
+                    "bid": 284.28,
+                    "bid_size": 0.31178,
+                    "exch": 1561994050822000,
+                    "recv": 1561994050947997
+                  },
+                  {
+                    "ask": 10225.58,
+                    "ask_size": 0.012569,
+                    "bid": 10221.71,
+                    "bid_size": 0.001948,
+                    "exch": 1561994050822000,
+                    "recv": 1561994050951306
+                  }
+                ],
+                "oldest_latest_update_age_us": 178949
+              },
+              "raw_trigger_polls": 0,
+              "trigger_polls_exchange_causal_and_5s_last_update": 0
+            }
+          ],
+          "valid": 172793,
+          "valid_both_clocks_within_5s": 160924
+        }
+      },
+      {
+        "day": "2019-07-01",
+        "market_change_clock": {
+          "both": [
+            {
+              "direction": "direct sell",
+              "earliest_strict_witnesses": [],
+              "max_both_clocks_recent_gap": {
+                "all_exchange_clock_le_cut": true,
+                "asof_utc": "2019-07-01T10:01:15.839024+00:00",
+                "direction": "direct sell",
+                "gap_btc_per_eth": 0.0002272599902753518,
+                "lanes": [
+                  {
+                    "ask": 0.0269,
+                    "ask_size": 71.46004011,
+                    "bid": 0.02688,
+                    "bid_size": 5.0,
+                    "exch": 1561975275014813,
+                    "recv": 1561975275326869
+                  },
+                  {
+                    "ask": 296.0,
+                    "ask_size": 414.038423,
+                    "bid": 295.89,
+                    "bid_size": 0.96134,
+                    "exch": 1561975275612000,
+                    "recv": 1561975275839024
+                  },
+                  {
+                    "ask": 11112.3,
+                    "ask_size": 0.0538023,
+                    "bid": 11105.8,
+                    "bid_size": 0.0135067,
+                    "exch": 1561975275555000,
+                    "recv": 1561975275828251
+                  }
+                ],
+                "oldest_latest_update_age_us": 512155
+              },
+              "max_gap": {
+                "all_exchange_clock_le_cut": true,
+                "asof_utc": "2019-07-01T10:01:15.839024+00:00",
+                "direction": "direct sell",
+                "gap_btc_per_eth": 0.0002272599902753518,
+                "lanes": [
+                  {
+                    "ask": 0.0269,
+                    "ask_size": 71.46004011,
+                    "bid": 0.02688,
+                    "bid_size": 5.0,
+                    "exch": 1561975275014813,
+                    "recv": 1561975275326869
+                  },
+                  {
+                    "ask": 296.0,
+                    "ask_size": 414.038423,
+                    "bid": 295.89,
+                    "bid_size": 0.96134,
+                    "exch": 1561975275612000,
+                    "recv": 1561975275839024
+                  },
+                  {
+                    "ask": 11112.3,
+                    "ask_size": 0.0538023,
+                    "bid": 11105.8,
+                    "bid_size": 0.0135067,
+                    "exch": 1561975275555000,
+                    "recv": 1561975275828251
+                  }
+                ],
+                "oldest_latest_update_age_us": 512155
+              },
+              "raw_trigger_polls": 0,
+              "trigger_polls_exchange_causal_and_5s_last_update": 0
+            },
+            {
+              "direction": "direct buy",
+              "earliest_strict_witnesses": [],
+              "max_both_clocks_recent_gap": {
+                "all_exchange_clock_le_cut": true,
+                "asof_utc": "2019-07-01T12:30:40.475814+00:00",
+                "direction": "direct buy",
+                "gap_btc_per_eth": 0.00011587568920419164,
+                "lanes": [
+                  {
+                    "ask": 0.02725,
+                    "ask_size": 29.83957324,
+                    "bid": 0.02722,
+                    "bid_size": 94.88600001,
+                    "exch": 1561984239671374,
+                    "recv": 1561984239842601
+                  },
+                  {
+                    "ask": 290.95,
+                    "ask_size": 3.758472,
+                    "bid": 290.85,
+                    "bid_size": 2.0,
+                    "exch": 1561984239724000,
+                    "recv": 1561984240026589
+                  },
+                  {
+                    "ask": 10628.2,
+                    "ask_size": 0.30033751,
+                    "bid": 10628.0,
+                    "bid_size": 0.01243465,
+                    "exch": 1561984240096000,
+                    "recv": 1561984240475814
+                  }
+                ],
+                "oldest_latest_update_age_us": 633213
+              },
+              "max_gap": {
+                "all_exchange_clock_le_cut": true,
+                "asof_utc": "2019-07-01T12:30:40.475814+00:00",
+                "direction": "direct buy",
+                "gap_btc_per_eth": 0.00011587568920419164,
+                "lanes": [
+                  {
+                    "ask": 0.02725,
+                    "ask_size": 29.83957324,
+                    "bid": 0.02722,
+                    "bid_size": 94.88600001,
+                    "exch": 1561984239671374,
+                    "recv": 1561984239842601
+                  },
+                  {
+                    "ask": 290.95,
+                    "ask_size": 3.758472,
+                    "bid": 290.85,
+                    "bid_size": 2.0,
+                    "exch": 1561984239724000,
+                    "recv": 1561984240026589
+                  },
+                  {
+                    "ask": 10628.2,
+                    "ask_size": 0.30033751,
+                    "bid": 10628.0,
+                    "bid_size": 0.01243465,
+                    "exch": 1561984240096000,
+                    "recv": 1561984240475814
+                  }
+                ],
+                "oldest_latest_update_age_us": 633213
+              },
+              "raw_trigger_polls": 0,
+              "trigger_polls_exchange_causal_and_5s_last_update": 0
+            }
+          ],
+          "valid": 383350,
+          "valid_both_clocks_within_5s": 362718
+        },
+        "route": [
+          [
+            "kraken",
+            "ETH/XBT"
+          ],
+          [
+            "okex",
+            "ETH-USDT"
+          ],
+          [
+            "okex",
+            "BTC-USDT"
+          ]
+        ],
+        "utc_500ms": {
+          "both": [
+            {
+              "direction": "direct sell",
+              "earliest_strict_witnesses": [],
+              "max_both_clocks_recent_gap": {
+                "all_exchange_clock_le_cut": true,
+                "asof_utc": "2019-07-01T10:01:16.000000+00:00",
+                "direction": "direct sell",
+                "gap_btc_per_eth": 0.0002272599902753518,
+                "lanes": [
+                  {
+                    "ask": 0.0269,
+                    "ask_size": 71.46004011,
+                    "bid": 0.02688,
+                    "bid_size": 5.0,
+                    "exch": 1561975275014813,
+                    "recv": 1561975275326869
+                  },
+                  {
+                    "ask": 296.0,
+                    "ask_size": 414.038423,
+                    "bid": 295.89,
+                    "bid_size": 0.96134,
+                    "exch": 1561975275612000,
+                    "recv": 1561975275839024
+                  },
+                  {
+                    "ask": 11112.3,
+                    "ask_size": 0.0538023,
+                    "bid": 11105.8,
+                    "bid_size": 0.0135067,
+                    "exch": 1561975275555000,
+                    "recv": 1561975275828251
+                  }
+                ],
+                "oldest_latest_update_age_us": 673131
+              },
+              "max_gap": {
+                "all_exchange_clock_le_cut": true,
+                "asof_utc": "2019-07-01T10:01:16.000000+00:00",
+                "direction": "direct sell",
+                "gap_btc_per_eth": 0.0002272599902753518,
+                "lanes": [
+                  {
+                    "ask": 0.0269,
+                    "ask_size": 71.46004011,
+                    "bid": 0.02688,
+                    "bid_size": 5.0,
+                    "exch": 1561975275014813,
+                    "recv": 1561975275326869
+                  },
+                  {
+                    "ask": 296.0,
+                    "ask_size": 414.038423,
+                    "bid": 295.89,
+                    "bid_size": 0.96134,
+                    "exch": 1561975275612000,
+                    "recv": 1561975275839024
+                  },
+                  {
+                    "ask": 11112.3,
+                    "ask_size": 0.0538023,
+                    "bid": 11105.8,
+                    "bid_size": 0.0135067,
+                    "exch": 1561975275555000,
+                    "recv": 1561975275828251
+                  }
+                ],
+                "oldest_latest_update_age_us": 673131
+              },
+              "raw_trigger_polls": 0,
+              "trigger_polls_exchange_causal_and_5s_last_update": 0
+            },
+            {
+              "direction": "direct buy",
+              "earliest_strict_witnesses": [],
+              "max_both_clocks_recent_gap": {
+                "all_exchange_clock_le_cut": true,
+                "asof_utc": "2019-07-01T12:30:40.500000+00:00",
+                "direction": "direct buy",
+                "gap_btc_per_eth": 0.00011587568920419164,
+                "lanes": [
+                  {
+                    "ask": 0.02725,
+                    "ask_size": 29.83957324,
+                    "bid": 0.02722,
+                    "bid_size": 94.88600001,
+                    "exch": 1561984239671374,
+                    "recv": 1561984239842601
+                  },
+                  {
+                    "ask": 290.95,
+                    "ask_size": 3.758472,
+                    "bid": 290.85,
+                    "bid_size": 2.0,
+                    "exch": 1561984239724000,
+                    "recv": 1561984240026589
+                  },
+                  {
+                    "ask": 10628.2,
+                    "ask_size": 0.30033751,
+                    "bid": 10628.0,
+                    "bid_size": 0.01243465,
+                    "exch": 1561984240096000,
+                    "recv": 1561984240475814
+                  }
+                ],
+                "oldest_latest_update_age_us": 657399
+              },
+              "max_gap": {
+                "all_exchange_clock_le_cut": true,
+                "asof_utc": "2019-07-01T12:30:40.500000+00:00",
+                "direction": "direct buy",
+                "gap_btc_per_eth": 0.00011587568920419164,
+                "lanes": [
+                  {
+                    "ask": 0.02725,
+                    "ask_size": 29.83957324,
+                    "bid": 0.02722,
+                    "bid_size": 94.88600001,
+                    "exch": 1561984239671374,
+                    "recv": 1561984239842601
+                  },
+                  {
+                    "ask": 290.95,
+                    "ask_size": 3.758472,
+                    "bid": 290.85,
+                    "bid_size": 2.0,
+                    "exch": 1561984239724000,
+                    "recv": 1561984240026589
+                  },
+                  {
+                    "ask": 10628.2,
+                    "ask_size": 0.30033751,
+                    "bid": 10628.0,
+                    "bid_size": 0.01243465,
+                    "exch": 1561984240096000,
+                    "recv": 1561984240475814
+                  }
+                ],
+                "oldest_latest_update_age_us": 657399
+              },
+              "raw_trigger_polls": 0,
+              "trigger_polls_exchange_causal_and_5s_last_update": 0
+            }
+          ],
+          "valid": 172794,
+          "valid_both_clocks_within_5s": 157872
+        }
+      }
+    ],
+    "scope": "The date and venue matrix was fixed before screening. A differs from B/C, which share one exchange. One screen uses receive-time 500ms UTC ticks. One screens every unique received BBO change time, using same-lane row order for exact-time ties. The strict sensitivity requires both exchange-event and local-receipt ages at most five seconds. This is a diagnostic restriction rather than a source gate, and an old quote timestamp does not prove a market outage. These are signals and capacities only.",
+    "threshold_strict_btc_per_eth": 0.0007
+  },
+  "selection": {
+    "native_source_pair_labels": [
+      "ETH_BTC",
+      "ETH_USDT",
+      "BTC_USDT"
+    ],
+    "preregistration_sha256": "2a4856d1cb1e53e3bdce89895cab44610df32010bcdfd41ebc1228798348c7d0",
+    "public_coverage": "https://docs.tardis.dev/historical-data-details/kraken",
+    "threshold_operator": ">",
+    "trade_amount_eth": "0.1"
+  },
+  "strategy_source": {
+    "sha256": "256e03f1cbd2f4338bda518c9ce5a1c43dab2a5f60d4852b5dca21261d277c3f",
+    "url": "https://github.com/fmzquant/strategies/blob/7853bb2bf262c4567ac238d3552d97f0e50cb801/60%E8%A1%8C%E4%B8%89%E8%A7%92%E5%AF%B9%E5%86%B2%E7%AD%96%E7%95%A5%E6%95%99%E5%AD%A6.md"
+  }
+}

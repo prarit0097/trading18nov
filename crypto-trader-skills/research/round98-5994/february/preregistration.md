@@ -1,0 +1,3 @@
+# Hedge #5994 volatility follow-up preregistration
+
+Replay BTC-USDT on the 2026-02-01 UTC monthly sample after the four January 2026 weekly closes. The date is a single volatility-regime check requested after the June–August sample and declared before acquiring or inspecting the trio of February order books. Freeze the same 1 BTC KuCoin, 0.5 BTC Binance, −1 BTC pre-existing Binance futures position, publisher configuration, one-way value mode, 60-second decision clock, 100 ms receipt lag, maximum 5 seconds receipt age, quantity and price filters, regular fee and first-fill anchor definitions from the main packet. Score only an adjustment that returns to the resulting signed exposure. No changes to spot inventory and no further date selection in this follow-up.

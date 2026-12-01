@@ -1,0 +1,97 @@
+{
+  "coverage": [
+    [
+      5994,
+      "Pending · February BTC hedge initiation exceeds visible arrival capacity",
+      "The four previously verified June–August sells remained without a close. The February 1 volatility follow-up halted at its first 0.500 BTC initiation intent. Only 0.061 BTC was visible at the 100 ms arrival cut, leaving 0.439 BTC unsupported at the best bid. Independent reconstruction agreed. Zero supported fills or closed adjustments in this follow-up."
+    ]
+  ],
+  "dated_notional_source": "https://www.binance.com/en/support/announcement/detail/10999fd17dc045de801c0c78ab29e6fc",
+  "independent_replay": {
+    "date": "2026-02-01",
+    "maximum_buy_gap_btc": "0",
+    "maximum_target_btc": "-1.500696476580573672161725225",
+    "minimum_target_btc": "-1.500696476580573672161725225",
+    "rejected_notional": 0,
+    "usable_ticks": 1,
+    "verified_closed_adjustments": 0,
+    "verified_fills": 0,
+    "verified_funding_events": 1
+  },
+  "limitations": [
+    "The source emits a marketable GTC order. Top of book alone cannot determine whether it sweeps deeper levels, partially fills, or has a later residual fill. The replay censors at this first unresolved order.",
+    "The April 14 Binance change from 100 USDT to 50 USDT corroborates the historical February minimum of 100 USDT and the June–August floor of 50 USDT. Neither floor would reject the February initiation.",
+    "The 0.10 price tick and 0.001 lot are applied from the separately dated October witness. No funding occurred after a modeled fill and no realized return or drawdown can be scored."
+  ],
+  "preregistration_sha256": "6046859b7f6615b8c8a7c028af74e17dc23e5ae106ce2f5bd7c8dbe580818502",
+  "raw_replay": {
+    "pinned_commit": "3351adad0a09f6a57a202219d3e52fe794672421",
+    "replays": [
+      {
+        "censored": {
+          "capacity": "0.061",
+          "decision_us": 1769904060000000,
+          "limit": "77076.40",
+          "quote_price": "78643.2",
+          "reason": "full arrival liquidity unverified",
+          "size": "0.500"
+        },
+        "closed_adjustments": [],
+        "date": "2026-02-01",
+        "eligible_tick_count": 1439,
+        "funding": [
+          {
+            "full_cash_usdt": "-2.5711811403728967",
+            "mark": "78701.59597101",
+            "overlay_cash_usdt": "0",
+            "position": "-1",
+            "rate": "-0.00003267",
+            "time_ms": 1769904000001
+          }
+        ],
+        "funding_input": {
+          "filename": "2026-02-01-funding.json",
+          "sha256": "a8941d85aac8448b1d9a0b5ddceae266ad56854b033ddd590f60bf6c09d41f6e",
+          "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&startTime=1769904000000&endTime=1769990400000&limit=10"
+        },
+        "initialization_anchor": null,
+        "inputs": {
+          "binance": {
+            "name": "2026-02-01-binance.csv.gz",
+            "sha256": "23f324efe314c6c75c84c2c3ecf82e552783649749b14ee9cd4b24812567779b",
+            "url": "https://datasets.tardis.dev/v1/binance/quotes/2026/02/01/BTCUSDT.csv.gz"
+          },
+          "binance-futures": {
+            "name": "2026-02-01-binance-futures.csv.gz",
+            "sha256": "d8e10873138fbe3ab810e45d909b3da051384bbe32f2f7dafbb09b86ff9b4d93",
+            "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2026/02/01/BTCUSDT.csv.gz"
+          },
+          "kucoin": {
+            "name": "2026-02-01-kucoin.csv.gz",
+            "sha256": "221f65f07026bfc23da5aa65a2d636e1572c8d626d438548e429d8b1cff6bc7b",
+            "url": "https://datasets.tardis.dev/v1/kucoin/quotes/2026/02/01/BTC-USDT.csv.gz"
+          }
+        },
+        "minimum_margin_excess_usdt": "18296.9488188596271033",
+        "modeled_fills": [],
+        "terminal_open_adjustment_fill_indexes": [],
+        "terminal_position": "-1",
+        "usable_tick_count": 1
+      }
+    ],
+    "rules_witness": {
+      "captured_at": "2026-10-31T01:49:45+00:00",
+      "lot_step": "0.001",
+      "min_notional": "100",
+      "min_notional_dated_witness": "https://www.binance.com/en/support/announcement/detail/10999fd17dc045de801c0c78ab29e6fc",
+      "min_qty": "0.001",
+      "price_tick": "0.10",
+      "server_time": "2026-10-30T09:29:36.477000+00:00",
+      "sha256": "eb5f3908625ff68bc938190e627eecef60dd7f6f07ae31b9550db62a10c94eb1",
+      "symbol": "BTCUSDT",
+      "url": "https://web.archive.org/web/20261031014945id_/https://fapi.binance.com/fapi/v1/exchangeInfo"
+    }
+  },
+  "replay_script_sha256": "6b1d42ff18d1dd039cc6e5a0a3ee427446a40437f5cc586893067e9d6aec9edd",
+  "results": []
+}

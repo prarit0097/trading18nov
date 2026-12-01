@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "title": "Bybit Dual Asset acceptance and wallet-credit evidence",
+  "coverage": [
+    [
+      6162,
+      "Pending · BTC Buy Low checkout, maturity branch and wallet-record boundary verified",
+      "July guide figures show two held BTC subscriptions and an estimated same-coin payout. A new September illustration is an empty 20-USDT-minimum checkout with 19.1554 USDT in its selected Funding Account, although its later public spot and index ranges are entirely above strike. The documented Funding ledger has no structured Dual Asset order key. No dated settled BTC ticket and matched credit were recovered."
+    ],
+    [
+      6163,
+      "Pending · documented order and wallet fields distinguish a finished ETH Sell High",
+      "The dated public ETH Sell High quote remains unmatched to an order. A separate linked ETH Buy Low documentation fixture demonstrates distinct indicative, selected and confirmed APRs and a USDT estimate that differs from the modeled ETH maturity branch. The documented Funding ledger has no structured Dual Asset order key, and its BTC sample is Easy Earn interest. No exact ETH Sell High accepted order or attributable credit was recovered."
+    ]
+  ],
+  "results": [],
+  "metrics": {
+    "qualifying_credited_btc_buy_low": 0,
+    "qualifying_credited_eth_sell_high": 0,
+    "comparison_issuer_domains": 2,
+    "complete_fixing_windows_per_case_and_series": 2
+  },
+  "btc_new_public_checkout": {
+    "duration_hours": 8,
+    "strike": "76726",
+    "estimated_apr_percent": "294.10",
+    "underlying_display": "76767.51",
+    "investment_amount": null,
+    "minimum_usdt": "20",
+    "selected_funding_balance_usdt": "19.1554",
+    "displayed_order_utc": "2026-09-13 11:58",
+    "displayed_settlement_utc": "2026-09-14 07:59",
+    "displayed_final_proceeds_utc": "2026-09-14 08:29",
+    "maturity_benchmark": {
+      "07:30–08:00 UTC": {
+        "spot": {
+          "minutes_per_host": 30,
+          "low": "77679.4",
+          "high": "77892"
+        },
+        "index": {
+          "minutes_per_host": 30,
+          "low": "77686.69",
+          "high": "77890.07"
+        }
+      },
+      "07:29–07:59 UTC": {
+        "spot": {
+          "minutes_per_host": 30,
+          "low": "77679.4",
+          "high": "77887.6"
+        },
+        "index": {
+          "minutes_per_host": 30,
+          "low": "77686.69",
+          "high": "77883.86"
+        }
+      }
+    },
+    "conditional_payout_coin": "USDT",
+    "scope": "Dated checkout illustration. No amount was entered and the selected wallet was below the displayed minimum. Neither an accepted order nor a credited transaction is shown."
+  },
+  "different_direction_eth_control": {
+    "amount_usdt": "20",
+    "strike_usdt_per_eth": "2325",
+    "direction": "BuyLow",
+    "days": 3,
+    "fixture_host": "api-testnet.bybit.com",
+    "order_status": "Success",
+    "position_status": "Active",
+    "settlement_time_utc": "2026-03-21T07:59:59+00:00",
+    "annualized_rates_decimal": {
+      "order_estimate": "7.718085",
+      "order_selected": "8.57565",
+      "confirmed_position": "9.027"
+    },
+    "order_coin_field": "ETH",
+    "order_settlement_price": "",
+    "order_settlement_amount": "0",
+    "order_receiving_account": "",
+    "position_expected_return_coin": "USDT",
+    "position_expected_return_amount": "21.4838",
+    "position_destination": "FUND",
+    "maturity_benchmark": {
+      "07:30–08:00 UTC": {
+        "spot": {
+          "minutes_per_host": 30,
+          "low": "2153.69",
+          "high": "2160.03"
+        },
+        "index": {
+          "minutes_per_host": 30,
+          "low": "2153.71",
+          "high": "2160.03"
+        }
+      },
+      "07:29–07:59 UTC": {
+        "spot": {
+          "minutes_per_host": 30,
+          "low": "2153.69",
+          "high": "2161.09"
+        },
+        "index": {
+          "minutes_per_host": 30,
+          "low": "2153.71",
+          "high": "2161.04"
+        }
+      }
+    },
+    "payout_under_standard_branch_eth": "0.009240382972455442627780232731",
+    "scope": "Public documentation example and production market benchmark. The venue fixing and a credited balance are unobserved. The modeled payout is conditional on the standard rule and the position terms."
+  },
+  "credit_boundary": {
+    "funding_wallet_fields": [
+      "nextPageCursor",
+      "list",
+      "memberId",
+      "currency",
+      "ioDirection",
+      "txnAmt",
+      "afterAmt",
+      "createTime",
+      "showBusiType",
+      "showBusiTypeEn",
+      "description",
+      "descriptionEn",
+      "currcCursor"
+    ],
+    "wallet_example": {
+      "type": "Easy Earn | Flexible Interest Distribution",
+      "currency": "BTC",
+      "is_dual_asset": false
+    },
+    "schema_ambiguity_control": "Two distinct synthetic orders can share all amount, currency, destination and timestamp comparison values. A wallet row dedupe cursor identifies a wallet entry, not its Earn order.",
+    "export_path": "Bybit lists Dual Asset order records and Funding Account change details as separate authenticated CSV export categories. Public documentation contains no linked order-credit pair.",
+    "timing": "Bybit introductory help displays five minutes and the FAQ displays thirty minutes. The July 22 terms leave the exact account-credit time unguaranteed. These time indications do not evidence a credit."
+  },
+  "source_receipts": {
+    "20260321-index-api.bybit.com.json": {
+      "url": "https://api.bybit.com/v5/market/index-price-kline?category=linear&symbol=ETHUSDT&interval=1&start=1774078139000&end=1774080119000",
+      "sha256": "c3dc88b542cbfc895e063b9fc85c04207857d4b01306a07b868fe3d1a5daea6d"
+    },
+    "20260321-index-api.bybitglobal.com.json": {
+      "url": "https://api.bybitglobal.com/v5/market/index-price-kline?category=linear&symbol=ETHUSDT&interval=1&start=1774078139000&end=1774080119000",
+      "sha256": "027566a4ccf6eec074394776050831d7c644b55af6ab8af51826e2a39db68715"
+    },
+    "20260321-spot-api.bybit.com.json": {
+      "url": "https://api.bybit.com/v5/market/kline?category=spot&symbol=ETHUSDT&interval=1&start=1774078139000&end=1774080119000",
+      "sha256": "ed6c4cb02d265731faef16a6747e981b919e89dcb44e66e4c21d351e29ad41f1"
+    },
+    "20260321-spot-api.bybitglobal.com.json": {
+      "url": "https://api.bybitglobal.com/v5/market/kline?category=spot&symbol=ETHUSDT&interval=1&start=1774078139000&end=1774080119000",
+      "sha256": "53c599e7360892239e624759b14da84bf72849c59ead6b4930e93b3257808314"
+    },
+    "20260914-index-api.bybit.com.json": {
+      "url": "https://api.bybit.com/v5/market/index-price-kline?category=linear&symbol=BTCUSDT&interval=1&start=1789370939000&end=1789372919000",
+      "sha256": "6cd43c9e89c4aefa737a9c36da3a511612967617ecd7800b338eb0cc03c261bc"
+    },
+    "20260914-index-api.bybitglobal.com.json": {
+      "url": "https://api.bybitglobal.com/v5/market/index-price-kline?category=linear&symbol=BTCUSDT&interval=1&start=1789370939000&end=1789372919000",
+      "sha256": "7c0bf8f0f71614b9c82c204b2b32a2d289ab37024047a2e8bf42ab53d0758204"
+    },
+    "20260914-spot-api.bybit.com.json": {
+      "url": "https://api.bybit.com/v5/market/kline?category=spot&symbol=BTCUSDT&interval=1&start=1789370939000&end=1789372919000",
+      "sha256": "17e96df7763189e8cb81925db048ffa1611f9929a014e5db66fa593bec005518"
+    },
+    "20260914-spot-api.bybitglobal.com.json": {
+      "url": "https://api.bybitglobal.com/v5/market/kline?category=spot&symbol=BTCUSDT&interval=1&start=1789370939000&end=1789372919000",
+      "sha256": "8848809540366c8e50c86abebb6e120a065cc6a0d872398a1a160aad9f0c83a2"
+    },
+    "export.html": {
+      "url": "https://www.bybit.com/en/help-center/article/How-to-Self-Export-Account-Data",
+      "sha256": "4922f88e92a7c69b3e68831f4717324788b049eef4c42ed7ffbd32dda855c62b"
+    },
+    "faq.html": {
+      "url": "https://www.bybit.com/en/help-center/article/FAQ-Dual-Asset",
+      "sha256": "e5701c7f2a1fe26b6dcaa0bfced8ee4f0e6c597a5ee1ce791ba5c0211b5edd72"
+    },
+    "fund-history.html": {
+      "url": "https://bybit-exchange.github.io/docs/v5/asset/fund-history",
+      "sha256": "60bf6aaeda36de5cf646d2f088c88b4f418ce5df942f7f9ffe8b78f00000c039"
+    },
+    "intro.html": {
+      "url": "https://www.bybit.com/en/help-center/article/Introduction-to-Dual-Asset",
+      "sha256": "a16d02bd42e6148e59ea914bec8620edbd2d69acbd397412769aa766ae1f2c94"
+    },
+    "old-academy-4.image": {
+      "url": "https://www.bybitgum.com/common-static/fht-static/cms/c70b3873-b5ad-4017-8c7c-ccc09f246343",
+      "sha256": "1b7bde6b67a60f72777119eda3d66a0f91bbb73091a8828ece66c07c7d7b1527"
+    },
+    "old-academy.html": {
+      "url": "https://www.bybitgum.com/en/learn/bybit-earn/what-is-bybit-dual-asset-mining",
+      "sha256": "abee28c81cde1f03ba367c5c76d79acfa9c399434e93dcfb009cce66cf2f07a6"
+    },
+    "order.html": {
+      "url": "https://bybit-exchange.github.io/docs/v5/finance/advanced-earn/dual-asset/order",
+      "sha256": "901715f6460b7a34d83b5355280c33ed1c8bea0d32e83ddda4ae91f566e06975"
+    },
+    "position.html": {
+      "url": "https://bybit-exchange.github.io/docs/v5/finance/advanced-earn/dual-asset/position",
+      "sha256": "103e0ac4b98cd186d5388ba8d0035f21d5b5378d13517c31270d32627174f47f"
+    },
+    "terms.pdf": {
+      "url": "https://www.bybit.com/common-static/compliance/legal/BYBIT/bf25b3dc46f6202a02c4f14b54682151.pdf",
+      "sha256": "2fc8cb63eb8277a4b6b3d3a07c0bf3fdb7fd7859d799bb64d9429792cf690ecf"
+    }
+  }
+}

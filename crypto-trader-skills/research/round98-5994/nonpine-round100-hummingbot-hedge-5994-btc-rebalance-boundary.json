@@ -1,0 +1,370 @@
+{
+  "coverage": [
+    [
+      5994,
+      "Pending · four additional BTC hedge fills and sub-lot unwind boundary verified",
+      "Unchanged pinned startup and value-mode Hedge with the publisher BTC inventory admitted four modeled sells on three preregistered BTC sessions. The sole additional 0.001 BTC sale left July at −1.501 BTC. The largest source buy gap was 0.00079519 BTC, below one lot. An independent public quote and funding replay matched all four fills and nine funding rows. No return-to-anchor adjustment closed. Published Bybit testnet inventory and original closing behavior remain unavailable."
+    ]
+  ],
+  "fixed_configuration": {
+    "external_filter_min_notional_usdt": "50",
+    "hedge": {
+      "connector": "binance_perpetual",
+      "fixture_collateral_usdt": "100000",
+      "fixture_entry_usdt": "95",
+      "initial_position_btc": "-1",
+      "leverage": 25,
+      "mode": "ONEWAY",
+      "pair": "BTC-USDT"
+    },
+    "hedge_interval_seconds": 60,
+    "hedge_ratio": "1",
+    "maximum_receipt_age_us": 5000000,
+    "monitored_spot_balances_btc": {
+      "binance": ".5",
+      "kucoin": "1"
+    },
+    "offsets": "0",
+    "receipt_latency_us": 100000,
+    "regular_usdt_futures_taker_fee_fraction": ".0005",
+    "slippage_fraction": ".02",
+    "source_min_trade_size": "0",
+    "value_mode": true
+  },
+  "independent_replay": [
+    {
+      "date": "2026-06-01",
+      "maximum_buy_gap_btc": "0",
+      "maximum_target_btc": "-1.500053905887397053283576187",
+      "minimum_target_btc": "-1.500994339058989042479958382",
+      "rejected_notional": 0,
+      "usable_ticks": 1427,
+      "verified_closed_adjustments": 0,
+      "verified_fills": 1,
+      "verified_funding_events": 3
+    },
+    {
+      "date": "2026-07-01",
+      "maximum_buy_gap_btc": "0.000795185944517225186906703",
+      "maximum_target_btc": "-1.500204814055482774813093297",
+      "minimum_target_btc": "-1.501237564275019278183320827",
+      "rejected_notional": 0,
+      "usable_ticks": 1439,
+      "verified_closed_adjustments": 0,
+      "verified_fills": 2,
+      "verified_funding_events": 3
+    },
+    {
+      "date": "2026-08-01",
+      "maximum_buy_gap_btc": "0",
+      "maximum_target_btc": "-1.500429076986015180341021476",
+      "minimum_target_btc": "-1.500972170058893170472582557",
+      "rejected_notional": 0,
+      "usable_ticks": 1355,
+      "verified_closed_adjustments": 0,
+      "verified_fills": 1,
+      "verified_funding_events": 3
+    }
+  ],
+  "limitations": [
+    "Historical exchange-stream quotes support modeled liquidity at the collector-receipt cut. Recorded quotes are not actual order receipts or guarantees of fill under live latency, queue, impact or market interruption.",
+    "The October 2026 precision snapshot postdates the three replay sessions. The named regular-user fee is a model, not an account-specific dated charge. The replay assumes no change in the quoted BTC-USDT precision.",
+    "Three June, July and August sessions are day-level independent runs with the identical fixture. A first admitted fill establishes an anchor and no cross-session continuity is inferred. One additional July sell accrued 0.0053408701603020159 USDT in modeled funding and incurred a 0.02892330 USDT fee, with its offsetting buy still open at the day boundary.",
+    "The seeded 95 USDT entry and 100,000 USDT collateral are from the publisher tests. This replay declares a modeled margin constraint and does not report historical account margin, whole-portfolio P&L or drawdown. No closed adjustment is available for net-return or closed drawdown scoring.",
+    "The published Bybit testnet YAML has different connectors and no portfolio balances. No actual deployment fill, spot inventory history, or Bybit testnet P&L was verified."
+  ],
+  "pinned_commit": "3351adad0a09f6a57a202219d3e52fe794672421",
+  "public_sources": {
+    "fee": "https://www.binance.com/en/vip-institutional-services",
+    "fixture": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/test/hummingbot/strategy/hedge/test_hedge.py",
+    "funding": "https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Get-Funding-Rate-History",
+    "quotes": "https://docs.tardis.dev/downloadable-csv-files",
+    "startup": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy/hedge/start.py",
+    "strategy": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy/hedge/hedge.py"
+  },
+  "reproduction_file_sha256": {
+    "independent-replay.json": "39a1b44077741bf64e938a74f8b8d8bf094953152fb5e5306398c5df4bc64366",
+    "preregistration.md": "4fa475eec0b1ae3826e777e97d67861315382e833b8e3970a3e5e726276d0f5c",
+    "replay_hedge5994.py": "08841c909977f12d072d77db6500764cc8d2d71f0bf642143f707b0e8c2ad06e",
+    "source-replay.json": "d5cb09a14ac9564f00c9d99a50ceb5026505987be8ba40b969bb2de0553cfc10",
+    "verify_round100_hedge5994.py": "901c0297bc23cba619e8ace8f133cfe05fca9e143c7a247b6d380e3c91c681f0"
+  },
+  "results": [],
+  "source_replay": {
+    "pinned_commit": "3351adad0a09f6a57a202219d3e52fe794672421",
+    "replays": [
+      {
+        "censored": null,
+        "closed_adjustments": [],
+        "date": "2026-06-01",
+        "eligible_tick_count": 1439,
+        "funding": [
+          {
+            "full_cash_usdt": "4.2004629049334229",
+            "mark": "73653.56663043",
+            "overlay_cash_usdt": "0",
+            "position": "-1",
+            "rate": "0.00005703",
+            "time_ms": 1780272000001
+          },
+          {
+            "full_cash_usdt": "4.8448984057829901000",
+            "mark": "72779.00564493",
+            "overlay_cash_usdt": "0E-19",
+            "position": "-1.500",
+            "rate": "0.00004438",
+            "time_ms": 1780300800001
+          },
+          {
+            "full_cash_usdt": "10.6655231423910000000",
+            "mark": "71103.48761594",
+            "overlay_cash_usdt": "0E-19",
+            "position": "-1.500",
+            "rate": "0.00010000",
+            "time_ms": 1780329600000
+          }
+        ],
+        "funding_input": {
+          "filename": "2026-06-01-funding.json",
+          "sha256": "78ba458018c62f709dc64053ee47d39d5681b23f5ce3e6ffcf7f577ae5014671",
+          "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&startTime=1780272000000&endTime=1780358400000&limit=10"
+        },
+        "initialization_anchor": "-1.500",
+        "inputs": {
+          "binance": {
+            "name": "2026-06-01-binance.csv.gz",
+            "sha256": "8bb676d2a6bce45608d8b5d6e6c2527efaea9df8fc00647e5321c96a295419f7",
+            "url": "https://datasets.tardis.dev/v1/binance/quotes/2026/06/01/BTCUSDT.csv.gz"
+          },
+          "binance-futures": {
+            "name": "2026-06-01-binance-futures.csv.gz",
+            "sha256": "9e54a9d422d0861b383d525fe97c84267f1eec5fc8ad1320e95761582ae16891",
+            "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2026/06/01/BTCUSDT.csv.gz"
+          },
+          "kucoin": {
+            "name": "2026-06-01-kucoin.csv.gz",
+            "sha256": "70b6b83f25afb79948ae4fb4e3ea0defddb2446e7fb3d431066ee036ffa8cd83",
+            "url": "https://datasets.tardis.dev/v1/kucoin/quotes/2026/06/01/BTC-USDT.csv.gz"
+          }
+        },
+        "minimum_margin_excess_usdt": "21509.2235879049334229",
+        "modeled_fills": [
+          {
+            "arrival_us": 1780272060100000,
+            "decision_mids": {
+              "binance": "73684.425",
+              "binance-futures": "73659.55",
+              "kucoin": "73689.35"
+            },
+            "decision_us": 1780272060000000,
+            "fee_usdt": "18.41487500",
+            "limit": "72186.30",
+            "post_position": "-1.500",
+            "pre_position": "-1",
+            "price": "73659.5",
+            "quantity": "0.500",
+            "quote_origin_us": 1780272060060000,
+            "quote_receipt_us": 1780272060062001,
+            "side": "SELL",
+            "visible_capacity": "1.527"
+          }
+        ],
+        "terminal_open_adjustment_fill_indexes": [],
+        "terminal_position": "-1.500",
+        "usable_tick_count": 1427
+      },
+      {
+        "censored": null,
+        "closed_adjustments": [],
+        "date": "2026-07-01",
+        "eligible_tick_count": 1439,
+        "funding": [
+          {
+            "full_cash_usdt": "3.2420562600000000",
+            "mark": "58605.50000000",
+            "overlay_cash_usdt": "0",
+            "position": "-1",
+            "rate": "0.00005532",
+            "time_ms": 1782864000000
+          },
+          {
+            "full_cash_usdt": "1.6338891317320000000",
+            "mark": "58744.40000000",
+            "overlay_cash_usdt": "0.0010885337320000000",
+            "position": "-1.501",
+            "rate": "0.00001853",
+            "time_ms": 1782892800000
+          },
+          {
+            "full_cash_usdt": "6.3827569788813258659",
+            "mark": "60120.69034783",
+            "overlay_cash_usdt": "0.0042523364283020159",
+            "position": "-1.501",
+            "rate": "0.00007073",
+            "time_ms": 1782921600000
+          }
+        ],
+        "funding_input": {
+          "filename": "2026-07-01-funding.json",
+          "sha256": "bae6cbdc58430429d4d347a0225ff7276f46b19ba38fd128d63f05292c593b0e",
+          "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&startTime=1782864000000&endTime=1782950400000&limit=10"
+        },
+        "initialization_anchor": "-1.500",
+        "inputs": {
+          "binance": {
+            "name": "2026-07-01-binance.csv.gz",
+            "sha256": "2b9068bf62b2fc15ecc6f2a5e26e74f470c5231acd6dce51f115a2ba981b4bb8",
+            "url": "https://datasets.tardis.dev/v1/binance/quotes/2026/07/01/BTCUSDT.csv.gz"
+          },
+          "binance-futures": {
+            "name": "2026-07-01-binance-futures.csv.gz",
+            "sha256": "ff66c4ced54ac9c0a3bfcf79ca941717323bcc0f7c50a452bf9c3b45e8e36ed2",
+            "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2026/07/01/BTCUSDT.csv.gz"
+          },
+          "kucoin": {
+            "name": "2026-07-01-kucoin.csv.gz",
+            "sha256": "75f0e4672c07de6d4e61df7ca295d7f181abcbe1b29eb54f07a19fb9698c4621",
+            "url": "https://datasets.tardis.dev/v1/kucoin/quotes/2026/07/01/BTC-USDT.csv.gz"
+          }
+        },
+        "minimum_margin_excess_usdt": "34029.24311707061332586590001",
+        "modeled_fills": [
+          {
+            "arrival_us": 1782864060100000,
+            "decision_mids": {
+              "binance": "58706.005",
+              "binance-futures": "58675.85",
+              "kucoin": "58703.25"
+            },
+            "decision_us": 1782864060000000,
+            "fee_usdt": "14.66895000",
+            "limit": "57502.30",
+            "post_position": "-1.500",
+            "pre_position": "-1",
+            "price": "58675.8",
+            "quantity": "0.500",
+            "quote_origin_us": 1782864060082000,
+            "quote_receipt_us": 1782864060083846,
+            "side": "SELL",
+            "visible_capacity": "4.97"
+          },
+          {
+            "arrival_us": 1782868380100000,
+            "decision_mids": {
+              "binance": "57873.755",
+              "binance-futures": "57837.4",
+              "kucoin": "57890.8"
+            },
+            "decision_us": 1782868380000000,
+            "fee_usdt": "0.02892330",
+            "limit": "56680.60",
+            "post_position": "-1.501",
+            "pre_position": "-1.500",
+            "price": "57846.6",
+            "quantity": "0.001",
+            "quote_origin_us": 1782868380034000,
+            "quote_receipt_us": 1782868380045279,
+            "side": "SELL",
+            "visible_capacity": "7.872"
+          }
+        ],
+        "terminal_open_adjustment_fill_indexes": [
+          1
+        ],
+        "terminal_position": "-1.501",
+        "usable_tick_count": 1439
+      },
+      {
+        "censored": null,
+        "closed_adjustments": [],
+        "date": "2026-08-01",
+        "eligible_tick_count": 1439,
+        "funding": [
+          {
+            "full_cash_usdt": "2.5917136770000000",
+            "mark": "62859.90000000",
+            "overlay_cash_usdt": "0",
+            "position": "-1",
+            "rate": "0.00004123",
+            "time_ms": 1785542400001
+          },
+          {
+            "full_cash_usdt": "2.9899649220000000000",
+            "mark": "63019.60000000",
+            "overlay_cash_usdt": "0E-19",
+            "position": "-1.500",
+            "rate": "0.00003163",
+            "time_ms": 1785571200000
+          },
+          {
+            "full_cash_usdt": "3.3487700700000000000",
+            "mark": "62976.40000000",
+            "overlay_cash_usdt": "0E-19",
+            "position": "-1.500",
+            "rate": "0.00003545",
+            "time_ms": 1785600000000
+          }
+        ],
+        "funding_input": {
+          "filename": "2026-08-01-funding.json",
+          "sha256": "6fac3a7d378d40c47fbb222e1ad55ece24bef51140c5565d8ec2c58eedddee4e",
+          "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&startTime=1785542400000&endTime=1785628800000&limit=10"
+        },
+        "initialization_anchor": "-1.500",
+        "inputs": {
+          "binance": {
+            "name": "2026-08-01-binance.csv.gz",
+            "sha256": "6b0d63e81be7ea614a68dbb9495f92203c949688c63a6cf1be9d478340e6fcf3",
+            "url": "https://datasets.tardis.dev/v1/binance/quotes/2026/08/01/BTCUSDT.csv.gz"
+          },
+          "binance-futures": {
+            "name": "2026-08-01-binance-futures.csv.gz",
+            "sha256": "8cf82a51568270dfaf303d8df725596b1748a8dfc79fbc1bc2a0f687dcd2e3b1",
+            "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2026/08/01/BTCUSDT.csv.gz"
+          },
+          "kucoin": {
+            "name": "2026-08-01-kucoin.csv.gz",
+            "sha256": "d991601f8a01edd08c49bdc914761b95aaa3c3c9aa549d373be23dd98bc64328",
+            "url": "https://datasets.tardis.dev/v1/kucoin/quotes/2026/08/01/BTC-USDT.csv.gz"
+          }
+        },
+        "minimum_margin_excess_usdt": "33039.26972859900000000000000",
+        "modeled_fills": [
+          {
+            "arrival_us": 1785542460100000,
+            "decision_mids": {
+              "binance": "62893.055",
+              "binance-futures": "62863.85",
+              "kucoin": "62892.35"
+            },
+            "decision_us": 1785542460000000,
+            "fee_usdt": "15.71595000",
+            "limit": "61606.50",
+            "post_position": "-1.500",
+            "pre_position": "-1",
+            "price": "62863.8",
+            "quantity": "0.500",
+            "quote_origin_us": 1785542460029000,
+            "quote_receipt_us": 1785542460032178,
+            "side": "SELL",
+            "visible_capacity": "7.934"
+          }
+        ],
+        "terminal_open_adjustment_fill_indexes": [],
+        "terminal_position": "-1.500",
+        "usable_tick_count": 1355
+      }
+    ],
+    "rules_witness": {
+      "captured_at": "2026-10-31T01:49:45+00:00",
+      "lot_step": "0.001",
+      "min_notional": "50",
+      "min_qty": "0.001",
+      "price_tick": "0.10",
+      "server_time": "2026-10-30T09:29:36.477000+00:00",
+      "sha256": "eb5f3908625ff68bc938190e627eecef60dd7f6f07ae31b9550db62a10c94eb1",
+      "symbol": "BTCUSDT",
+      "url": "https://web.archive.org/web/20261031014945id_/https://fapi.binance.com/fapi/v1/exchangeInfo"
+    }
+  }
+}

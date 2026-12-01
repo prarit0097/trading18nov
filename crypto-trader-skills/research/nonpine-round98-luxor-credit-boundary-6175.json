@@ -1,0 +1,64 @@
+{
+  "strategy_id": 6175,
+  "coverage": [
+    [
+      6175,
+      "Pending · Luxor balance and payment records cannot attribute contract costs",
+      "The public billing screen illustrates a zero-BTC payable. The payment response contains only date, type and amount for a currency and the balances response aggregates contracts and transactions. The verified gross fixing calculation has no linked remittance or charges."
+    ]
+  ],
+  "results": [],
+  "verified": {
+    "payment_row_fields": [
+      "date_time",
+      "type",
+      "amount"
+    ],
+    "public_ui_headers": [
+      "Timestamp",
+      "Type",
+      "Amount",
+      "Currency"
+    ],
+    "public_ui_example": {
+      "type": "Payable",
+      "amount_btc": "0.00000000"
+    },
+    "agreement_requirements": "The policy and NDF spec show different public BTC initial-margin rates, 17.5% and 18%. Both specify collateral, rather than a contract fee.",
+    "linkage_required": [
+      "Executed contract terms",
+      "Settlement-to-payment mapping",
+      "Attributable fees or a contemporaneous explicit zero-charge schedule"
+    ]
+  },
+  "sources": {
+    "balance-ui.md": {
+      "url": "https://docs.luxor.tech/platform/derivatives/getting-started/balances-and-payments",
+      "sha256": "861457d9449f1d7a48b2578bf00284763a509c5f3b6e139a402abb44643218c8"
+    },
+    "balances-api.md": {
+      "url": "https://docs.luxor.tech/platform/api/derivatives/get-balances",
+      "sha256": "8d5e305b473fd92556bcfd4f296f1f7d83e45de738eec3535b0eabf10d7aedbf"
+    },
+    "payments.md": {
+      "url": "https://docs.luxor.tech/platform/api/derivatives/get-payments",
+      "sha256": "9f095f80b79887516030c726e52966857cba5fef1d3f1ef716188806ec84825a"
+    },
+    "workspaces.md": {
+      "url": "https://docs.luxor.tech/platform/workspaces",
+      "sha256": "ab3f640a400cd3dd826169f779d755f328ab897b897a489f61b93efae991ac02"
+    },
+    "margin.md": {
+      "url": "https://docs.luxor.tech/platform/derivatives/luxor-contract-and-market-details/margin-requirements-policies-and-procedures",
+      "sha256": "2865df234e61f7507627b1bd37a42b28fdc4c146c04ba837c1aaac382882ff39"
+    },
+    "ndf.md": {
+      "url": "https://docs.luxor.tech/platform/derivatives/luxor-contract-and-market-details/luxors-nondeliverable-bitcoin-hashrate-forward",
+      "sha256": "64540f546c963fec50dd1513576c98063b0e60178a0c27440fc268cb89cf0716"
+    },
+    "balances-and-payments.png": {
+      "url": "https://docs.luxor.tech/images/balances-and-payments.png",
+      "sha256": "b60b5937819fdc21686c887c3a5502ac7aa37290a2bc9fbd2bf5e163d6342001"
+    }
+  }
+}
