@@ -1,0 +1,863 @@
+{
+  "schema_version": 1,
+  "strategy_id": 5211,
+  "title": "FMZ #5211 publisher chronology, effective fee and funding constraints",
+  "coverage": [
+    [
+      5211,
+      "Pending - FMZ hosted fee settings, fill dates and exact cash adjustment",
+      "The official Pine guide excludes the source commission arguments from supported in-code settings. The publisher chart implies a first BTC equity step of roughly 1,661–1,811 USDT and a hypothetical common fee near 0.01%. Ordinary exchange funding for the visible marker-date cohorts cannot explain the positive 3.032872036 USDT balance residual. The original native fill log, effective maker/taker settings and order amendment policy are still missing."
+    ]
+  ],
+  "results": [],
+  "metrics": {
+    "win_rate": null,
+    "gross_pnl": null,
+    "net_pnl": null,
+    "drawdown": null
+  },
+  "publisher": "https://www.fmz.com/lang/en/strategy/436221",
+  "publisher_image": "https://www.fmz.com/upload/asset/1efde492e2934cff8e9.png",
+  "source": {
+    "public_loader": {
+      "html_sha256": "52c9836a28f1e91c15fe8a5082790303073f08423e94e769ce505d86154ca2ea",
+      "pine_source_sha256": "11ce7384dc8200d56c6ab45ce507e7c8a53c9775665e4096c5e50ccbe512d93e",
+      "username": "ChaoZhang",
+      "id": 436221,
+      "last_modified": "2023-12-22 12:47:21",
+      "date": "2023-12-22 12:47:21",
+      "args": "[[\"v_input_3\",\"Period\",\"\",39],[\"v_input_9\",\"Fast Length\",\"\",7],[\"v_input_10\",\"Slow Length\",\"\",23],[\"v_input_11_close\",\"Source\",\"\",\"$$$__list__$$$close|high|low|open|hl2|hlc3|hlcc4|ohlc4\"],[\"v_input_12\",\"Signal Smoothing\",\"\",10],[\"v_input_13\",\"Simple MA(Oscillator)\",\"\",false],[\"v_input_14\",\"Simple MA(Signal Line)\",\"\",false],[\"v_input_15\",\"length\",\"\",15],[\"v_input_16\",\"lower\",\"\",12],[\"v_input_17\",\"upper\",\"\",80],[\"v_input_18\",\"Highlight Oversold/Overbought?\",\"\",true],[\"v_input_19\",\"Long Take Profit 1 %\",\"\",1],[\"v_input_20\",\"Long Take Profit 1 Qty\",\"\",20],[\"v_input_21\",\"Trailing Stop Long\",\"\",1.3],[\"v_input_22\",\"SL Mutiplier\",\"\",2],[\"v_input_23\",\"ATR period\",\"\",40],[\"v_input_24\",\"Backtest Start Year\",\"\",2018],[\"v_input_25\",\"Backtest Start Month\",\"\",1],[\"v_input_26\",\"Backtest Start Day\",\"\",1],[\"v_input_27\",\"Backtest Stop Year\",\"\",9999],[\"v_input_28\",\"Backtest Stop Month\",\"\",12],[\"v_input_29\",\"Backtest Stop Day\",\"\",31],[\"v_input_1\",\"(?Strategy)Resolution\",\"\",\"5\"],[\"v_input_2\",\"Open Long Comment\",\"\",\"\"],[\"v_input_4\",\"(?Filters)Use Trend\",\"\",true],[\"v_input_5\",\"Trend MA\",\"\",3],[\"v_input_6\",\"Use RSI\",\"\",true],[\"v_input_7\",\"RSI Length\",\"\",34],[\"v_input_8\",\"Buy Below RSI Filter\",\"\",50]]",
+      "meta": null,
+      "manual_text_length": 0,
+      "fields": [
+        "args",
+        "category",
+        "date",
+        "description",
+        "forked",
+        "hits",
+        "id",
+        "is_buy",
+        "is_deleted",
+        "is_owner",
+        "language",
+        "last_modified",
+        "manual",
+        "meta",
+        "name",
+        "premium_meta",
+        "priority",
+        "profile",
+        "public",
+        "source",
+        "uid",
+        "username"
+      ]
+    },
+    "pine_header_exchange": {
+      "eid": "Futures_Binance",
+      "currency": "BTC_USDT"
+    },
+    "fee_override": null,
+    "base_period": "1h",
+    "chart_period": "1d",
+    "script_currency": "USD",
+    "script_commission_pct": "0.07"
+  },
+  "official_host_scope": {
+    "pine_doc": {
+      "url": "https://www.fmz.com/doc/9293",
+      "sha256": "88faa1b9d74596173295f2fe2dabba44399522ae0150c91c453febeb9254958c",
+      "struck_strategy_parameters": [
+        "currency",
+        "commission_type",
+        "commission_value",
+        "process_orders_on_close"
+      ],
+      "scope": "The current public FMZ guide documents the listed strategy declarations as unsupported inline. This checks documented current semantics. The original 2023 deployment form and host version remain unverified."
+    },
+    "account_faq": {
+      "url": "https://www.fmz.com/bbs-topic/10145",
+      "sha256": "f12032fed22b0246bff37d7ed38f41d1974823be7c410f748a9ff9aa91ec0391",
+      "scope": "Platform FAQ says Binance futures funding is reflected in the P&L curve. It does not identify the 436221 account cash components or row-specific processing."
+    }
+  },
+  "publisher_image_receipt": {
+    "pnl_line_y_positions": [
+      1567,
+      1499,
+      1421
+    ],
+    "first_closed_equity_step_bounded_usdt": [
+      "1661.451152124647578378378378",
+      "1811.093638048332166666666667"
+    ],
+    "sha256": "240e9b42928c0d6d0ff6625f373a4184b1f3c35ec3d0d45db9b953b7408875ed",
+    "rightmost_candle_known_from_R53": "2023-12-20 00:00 UTC to 16:00 UTC",
+    "terminal_body_x": "1608.5",
+    "pixels_per_calendar_day": 6,
+    "marker_days": [
+      {
+        "x": "498.5",
+        "day_utc_inferred": "2023-06-18",
+        "exact_pixel_histogram": {
+          "497": 10,
+          "498": 8,
+          "499": 6,
+          "500": 4,
+          "501": 2
+        }
+      },
+      {
+        "x": "510.5",
+        "day_utc_inferred": "2023-06-20",
+        "exact_pixel_histogram": {
+          "505": 2,
+          "506": 2,
+          "507": 3,
+          "508": 4,
+          "509": 5,
+          "510": 16,
+          "511": 16,
+          "512": 5,
+          "513": 4,
+          "514": 3,
+          "515": 2,
+          "516": 2
+        }
+      },
+      {
+        "x": "1116.5",
+        "day_utc_inferred": "2023-09-29",
+        "exact_pixel_histogram": {
+          "1115": 10,
+          "1116": 8,
+          "1117": 6,
+          "1118": 4,
+          "1119": 2
+        }
+      },
+      {
+        "x": "1128.5",
+        "day_utc_inferred": "2023-10-01",
+        "exact_pixel_histogram": {
+          "1123": 2,
+          "1124": 2,
+          "1125": 3,
+          "1126": 4,
+          "1127": 5,
+          "1128": 16,
+          "1129": 16,
+          "1130": 5,
+          "1131": 4,
+          "1132": 3,
+          "1133": 2,
+          "1134": 2
+        }
+      }
+    ],
+    "qualification": "Marker columns locate daily chart buckets; manual positioning and synthetic marker semantics do not prove order timestamps, queue priority, sizes, executed quote prices or liquidation."
+  },
+  "official_exchange_comparison": {
+    "chart": {
+      "pnl_line_y_positions": [
+        1567,
+        1499,
+        1421
+      ],
+      "first_closed_equity_step_bounded_usdt": [
+        "1661.451152124647578378378378",
+        "1811.093638048332166666666667"
+      ],
+      "sha256": "240e9b42928c0d6d0ff6625f373a4184b1f3c35ec3d0d45db9b953b7408875ed",
+      "rightmost_candle_known_from_R53": "2023-12-20 00:00 UTC to 16:00 UTC",
+      "terminal_body_x": "1608.5",
+      "pixels_per_calendar_day": 6,
+      "marker_days": [
+        {
+          "x": "498.5",
+          "day_utc_inferred": "2023-06-18",
+          "exact_pixel_histogram": {
+            "497": 10,
+            "498": 8,
+            "499": 6,
+            "500": 4,
+            "501": 2
+          }
+        },
+        {
+          "x": "510.5",
+          "day_utc_inferred": "2023-06-20",
+          "exact_pixel_histogram": {
+            "505": 2,
+            "506": 2,
+            "507": 3,
+            "508": 4,
+            "509": 5,
+            "510": 16,
+            "511": 16,
+            "512": 5,
+            "513": 4,
+            "514": 3,
+            "515": 2,
+            "516": 2
+          }
+        },
+        {
+          "x": "1116.5",
+          "day_utc_inferred": "2023-09-29",
+          "exact_pixel_histogram": {
+            "1115": 10,
+            "1116": 8,
+            "1117": 6,
+            "1118": 4,
+            "1119": 2
+          }
+        },
+        {
+          "x": "1128.5",
+          "day_utc_inferred": "2023-10-01",
+          "exact_pixel_histogram": {
+            "1123": 2,
+            "1124": 2,
+            "1125": 3,
+            "1126": 4,
+            "1127": 5,
+            "1128": 16,
+            "1129": 16,
+            "1130": 5,
+            "1131": 4,
+            "1132": 3,
+            "1133": 2,
+            "1134": 2
+          }
+        }
+      ],
+      "qualification": "Marker columns locate daily chart buckets; manual positioning and synthetic marker semantics do not prove order timestamps, queue priority, sizes, executed quote prices or liquidation."
+    },
+    "binance_market_receipts": {
+      "markPriceKlines-BTCUSDT-1m-2023-06.zip": {
+        "source": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1m/BTCUSDT-1m-2023-06.zip",
+        "sha256": "9e888715d55dc099083916b35e386f5d1002a1daedc62c5ac489b789f709cc28"
+      },
+      "klines-BTCUSDT-5m-2023-06.zip": {
+        "source": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2023-06.zip",
+        "sha256": "daa3032bf548140b54baeb8515c1801e46af1cf3d8a9546d66e0e9c4e3adcbe7"
+      },
+      "BTCUSDT-fundingRate-2023-06.zip": {
+        "source": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2023-06.zip",
+        "sha256": "3ffdde6f1dc9c3c065d77ae43f3ba64d19d4cb76512d4bc1d541933d4fb2e6f7"
+      },
+      "markPriceKlines-BTCUSDT-1m-2023-09.zip": {
+        "source": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1m/BTCUSDT-1m-2023-09.zip",
+        "sha256": "230cfd0e4356a816a4190428509ae938c47598985a39a55bc8f6149280304bc9"
+      },
+      "klines-BTCUSDT-5m-2023-09.zip": {
+        "source": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2023-09.zip",
+        "sha256": "7f44a35a1dc7f23c82a35c9afcaa8c64bf533734c913ab7c5f85eb0e5fbc76e1"
+      },
+      "BTCUSDT-fundingRate-2023-09.zip": {
+        "source": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2023-09.zip",
+        "sha256": "3fd9df6fd1eef33cf5fe625c27012359bc6d64a68c109305d7b44a0354f533c2"
+      },
+      "markPriceKlines-BTCUSDT-1m-2023-10.zip": {
+        "source": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1m/BTCUSDT-1m-2023-10.zip",
+        "sha256": "515848caafbd72c51e60fada274af8fff339f74fb80fa9ca22e28e2837e2aaee"
+      },
+      "klines-BTCUSDT-5m-2023-10.zip": {
+        "source": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2023-10.zip",
+        "sha256": "41fd943f5349a7417b17684c3d0fd1c13df779fea921a00742f3f4af3986f8ba"
+      },
+      "BTCUSDT-fundingRate-2023-10.zip": {
+        "source": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2023-10.zip",
+        "sha256": "03105cc140150bffca834bcccbddc6cfee245e079d2df1759653243bd6e92448"
+      },
+      "funding-0.json": {
+        "source": "https://fapi.binance.com/fapi/v1/fundingRate",
+        "sha256": "b27d349e0fd2cfbcbcbedcc02e383e8c1e211b1215d1d436eb51def86e3ec7d7"
+      },
+      "funding-1.json": {
+        "source": "https://fapi.binance.com/fapi/v1/fundingRate",
+        "sha256": "a7016ccc5872f5aa4f144bc28a2f8a130b815d92c18ecb1731c4b90de082234a"
+      }
+    },
+    "marker_day_raw_5m_range_low_high_open_close": {
+      "2023-06-18": [
+        "26230.90",
+        "26709.40",
+        "26508.80",
+        "26329.70"
+      ],
+      "2023-06-20": [
+        "26633.90",
+        "28397.80",
+        "26828.60",
+        "28290.60"
+      ],
+      "2023-09-29": [
+        "26625",
+        "27231.50",
+        "27011.70",
+        "26890.90"
+      ],
+      "2023-10-01": [
+        "26939",
+        "28365.20",
+        "26951",
+        "27981.40"
+      ]
+    },
+    "ledger": {
+      "gross_usdt": "3743.359936",
+      "commission_usdt": "20.714466908",
+      "estimated_return_usdt": "3725.6783411279976",
+      "gross_minus_commission_usdt": "3722.645469092",
+      "observed_additional_cash_adjustment_usdt": "3.0328720359976",
+      "entry_btc_label_sizes": [
+        "1.883",
+        "1.919"
+      ],
+      "entry_notional_range_usdt": [
+        "100486.15970",
+        "102551.04870"
+      ],
+      "four_leg_turnover_range_if_closeout_is_pure_trade_pnl_usdt": [
+        "204715.679336",
+        "208845.457336"
+      ],
+      "implied_flat_fee_pct_if_all_four_share_a_rate": [
+        "0.009918562353345148653513827942",
+        "0.01011865186642657191333484446"
+      ],
+      "commission_at_source_rate_floor_from_entry_notional_only": "70.340311790",
+      "four_leg_fee_at_source_rate_floor": "140.680623580",
+      "gross_remainder_mod_exact_binance_price_qty_grid_usdt": "0.000036"
+    },
+    "funding_sensitivity_under_full_sizes_and_marker_days": [
+      {
+        "shift_days_both_cohorts": -1,
+        "min_usdt": "-30.4649157378845587785",
+        "max_usdt": "-2.9437187109533030536",
+        "observed_residual_inside": false,
+        "first": {
+          "settlement_events_checked": 9,
+          "event_subsets_tested": 16,
+          "min_funding_credit_usdt": "-31.4902088445602132860",
+          "max_funding_credit_usdt": "-9.3207899010803872400",
+          "min_scenario_utc": [
+            "2023-06-17T00:00:00.000+00:00",
+            "2023-06-17T08:00:00.000+00:00",
+            "2023-06-17T16:00:00.000+00:00",
+            "2023-06-18T00:00:00.000+00:00",
+            "2023-06-18T08:00:00.000+00:00",
+            "2023-06-18T16:00:00.000+00:00",
+            "2023-06-19T00:00:00.000+00:00",
+            "2023-06-19T08:00:00.000+00:00",
+            "2023-06-19T16:00:00.000+00:00"
+          ],
+          "max_scenario_utc": [
+            "2023-06-18T00:00:00.000+00:00",
+            "2023-06-18T08:00:00.000+00:00",
+            "2023-06-18T16:00:00.000+00:00"
+          ],
+          "mandatory_intermediate_funding_events_utc": [
+            "2023-06-18T00:00:00.000+00:00",
+            "2023-06-18T08:00:00.000+00:00",
+            "2023-06-18T16:00:00.000+00:00"
+          ],
+          "event_rates_and_bounds": [
+            [
+              "2023-06-17T00:00:00.000+00:00",
+              "0.00009868",
+              "26335.90000000",
+              "26358.30847802"
+            ],
+            [
+              "2023-06-17T08:00:00.000+00:00",
+              "0.00010000",
+              "26581.70000000",
+              "26602.50000000"
+            ],
+            [
+              "2023-06-17T16:00:00.000+00:00",
+              "0.00007543",
+              "26395.53394322",
+              "26407.68218498"
+            ],
+            [
+              "2023-06-18T00:00:00.000+00:00",
+              "0.00003706",
+              "26504.50395055",
+              "26513.90000000"
+            ],
+            [
+              "2023-06-18T08:00:00.000+00:00",
+              "0.00008233",
+              "26571.90000000",
+              "26582.10000000"
+            ],
+            [
+              "2023-06-18T16:00:00.000+00:00",
+              "0.00006705",
+              "26548.04832234",
+              "26548.98240110"
+            ],
+            [
+              "2023-06-19T00:00:00.000+00:00",
+              "0.00007040",
+              "26310.64776923",
+              "26332.17877258"
+            ],
+            [
+              "2023-06-19T08:00:00.000+00:00",
+              "0.00006397",
+              "26412.99402564",
+              "26415.30000000"
+            ],
+            [
+              "2023-06-19T16:00:00.000+00:00",
+              "0.00003690",
+              "26431",
+              "26434"
+            ]
+          ]
+        },
+        "second": {
+          "settlement_events_checked": 9,
+          "event_subsets_tested": 16,
+          "min_funding_credit_usdt": "1.0252931066756545075",
+          "max_funding_credit_usdt": "6.3770711901270841864",
+          "min_scenario_utc": [
+            "2023-09-29T00:00:00.000+00:00",
+            "2023-09-29T08:00:00.000+00:00",
+            "2023-09-29T16:00:00.000+00:00",
+            "2023-09-30T00:00:00.000+00:00",
+            "2023-09-30T08:00:00.000+00:00",
+            "2023-09-30T16:00:00.000+00:00"
+          ],
+          "max_scenario_utc": [
+            "2023-09-28T08:00:00.000+00:00",
+            "2023-09-28T16:00:00.000+00:00",
+            "2023-09-29T00:00:00.000+00:00",
+            "2023-09-29T08:00:00.000+00:00",
+            "2023-09-29T16:00:00.000+00:00"
+          ],
+          "mandatory_intermediate_funding_events_utc": [
+            "2023-09-29T00:00:00.000+00:00",
+            "2023-09-29T08:00:00.000+00:00",
+            "2023-09-29T16:00:00.000+00:00"
+          ],
+          "event_rates_and_bounds": [
+            [
+              "2023-09-28T00:00:00.000+00:00",
+              "0.00000674",
+              "26354.77407509",
+              "26359.70000000"
+            ],
+            [
+              "2023-09-28T08:00:00.000+00:00",
+              "-0.00001581",
+              "26437.06403169",
+              "26445.90000000"
+            ],
+            [
+              "2023-09-28T16:00:00.000+00:00",
+              "-0.00004732",
+              "26968.64485531",
+              "27119.45011633"
+            ],
+            [
+              "2023-09-29T00:00:00.000+00:00",
+              "-0.00003894",
+              "27009.80000000",
+              "27021.20000000"
+            ],
+            [
+              "2023-09-29T08:00:00.000+00:00",
+              "-0.00002567",
+              "27146.46875275",
+              "27169.10000000"
+            ],
+            [
+              "2023-09-29T16:00:00.000+00:00",
+              "0.00000476",
+              "26873.18191575",
+              "26890"
+            ],
+            [
+              "2023-09-30T00:00:00.000+00:00",
+              "0.00000643",
+              "26890.21523260",
+              "26895"
+            ],
+            [
+              "2023-09-30T08:00:00.000+00:00",
+              "0.00001864",
+              "26917.19501544",
+              "26923.50000000"
+            ],
+            [
+              "2023-09-30T16:00:00.000+00:00",
+              "0.00001525",
+              "26977.12248901",
+              "26986.30000000"
+            ]
+          ]
+        }
+      },
+      {
+        "shift_days_both_cohorts": 0,
+        "min_usdt": "-22.5139401318425177210",
+        "max_usdt": "-6.1299948714605606999",
+        "observed_residual_inside": false,
+        "first": {
+          "settlement_events_checked": 9,
+          "event_subsets_tested": 16,
+          "min_funding_credit_usdt": "-20.0310712178075177210",
+          "max_funding_credit_usdt": "-8.5059115720474096124",
+          "min_scenario_utc": [
+            "2023-06-18T00:00:00.000+00:00",
+            "2023-06-18T08:00:00.000+00:00",
+            "2023-06-18T16:00:00.000+00:00",
+            "2023-06-19T00:00:00.000+00:00",
+            "2023-06-19T08:00:00.000+00:00",
+            "2023-06-19T16:00:00.000+00:00",
+            "2023-06-20T00:00:00.001+00:00"
+          ],
+          "max_scenario_utc": [
+            "2023-06-19T00:00:00.000+00:00",
+            "2023-06-19T08:00:00.000+00:00",
+            "2023-06-19T16:00:00.000+00:00"
+          ],
+          "mandatory_intermediate_funding_events_utc": [
+            "2023-06-19T00:00:00.000+00:00",
+            "2023-06-19T08:00:00.000+00:00",
+            "2023-06-19T16:00:00.000+00:00"
+          ],
+          "event_rates_and_bounds": [
+            [
+              "2023-06-18T00:00:00.000+00:00",
+              "0.00003706",
+              "26504.50395055",
+              "26513.90000000"
+            ],
+            [
+              "2023-06-18T08:00:00.000+00:00",
+              "0.00008233",
+              "26571.90000000",
+              "26582.10000000"
+            ],
+            [
+              "2023-06-18T16:00:00.000+00:00",
+              "0.00006705",
+              "26548.04832234",
+              "26548.98240110"
+            ],
+            [
+              "2023-06-19T00:00:00.000+00:00",
+              "0.00007040",
+              "26310.64776923",
+              "26332.17877258"
+            ],
+            [
+              "2023-06-19T08:00:00.000+00:00",
+              "0.00006397",
+              "26412.99402564",
+              "26415.30000000"
+            ],
+            [
+              "2023-06-19T16:00:00.000+00:00",
+              "0.00003690",
+              "26431",
+              "26434"
+            ],
+            [
+              "2023-06-20T00:00:00.001+00:00",
+              "0.00004350",
+              "26818.01518315",
+              "26842.40000000"
+            ],
+            [
+              "2023-06-20T08:00:00.000+00:00",
+              "-0.00000448",
+              "26818.18541392",
+              "26825.60000000"
+            ],
+            [
+              "2023-06-20T16:00:00.000+00:00",
+              "-0.00002597",
+              "27051.67420147",
+              "27077.46252930"
+            ]
+          ]
+        },
+        "second": {
+          "settlement_events_checked": 9,
+          "event_subsets_tested": 16,
+          "min_funding_credit_usdt": "-2.4828689140350000000",
+          "max_funding_credit_usdt": "2.3759167005868489125",
+          "min_scenario_utc": [
+            "2023-09-29T16:00:00.000+00:00",
+            "2023-09-30T00:00:00.000+00:00",
+            "2023-09-30T08:00:00.000+00:00",
+            "2023-09-30T16:00:00.000+00:00",
+            "2023-10-01T00:00:00.000+00:00"
+          ],
+          "max_scenario_utc": [
+            "2023-09-29T00:00:00.000+00:00",
+            "2023-09-29T08:00:00.000+00:00",
+            "2023-09-29T16:00:00.000+00:00",
+            "2023-09-30T00:00:00.000+00:00",
+            "2023-09-30T08:00:00.000+00:00",
+            "2023-09-30T16:00:00.000+00:00",
+            "2023-10-01T00:00:00.000+00:00",
+            "2023-10-01T08:00:00.000+00:00",
+            "2023-10-01T16:00:00.000+00:00"
+          ],
+          "mandatory_intermediate_funding_events_utc": [
+            "2023-09-30T00:00:00.000+00:00",
+            "2023-09-30T08:00:00.000+00:00",
+            "2023-09-30T16:00:00.000+00:00"
+          ],
+          "event_rates_and_bounds": [
+            [
+              "2023-09-29T00:00:00.000+00:00",
+              "-0.00003894",
+              "27009.80000000",
+              "27021.20000000"
+            ],
+            [
+              "2023-09-29T08:00:00.000+00:00",
+              "-0.00002567",
+              "27146.46875275",
+              "27169.10000000"
+            ],
+            [
+              "2023-09-29T16:00:00.000+00:00",
+              "0.00000476",
+              "26873.18191575",
+              "26890"
+            ],
+            [
+              "2023-09-30T00:00:00.000+00:00",
+              "0.00000643",
+              "26890.21523260",
+              "26895"
+            ],
+            [
+              "2023-09-30T08:00:00.000+00:00",
+              "0.00001864",
+              "26917.19501544",
+              "26923.50000000"
+            ],
+            [
+              "2023-09-30T16:00:00.000+00:00",
+              "0.00001525",
+              "26977.12248901",
+              "26986.30000000"
+            ],
+            [
+              "2023-10-01T00:00:00.000+00:00",
+              "0.00000295",
+              "26947.88644322",
+              "26952"
+            ],
+            [
+              "2023-10-01T08:00:00.000+00:00",
+              "-0.00000619",
+              "27093.07729615",
+              "27103.20000000"
+            ],
+            [
+              "2023-10-01T16:00:00.000+00:00",
+              "-0.00002263",
+              "27132.91617582",
+              "27138.78278022"
+            ]
+          ]
+        }
+      },
+      {
+        "shift_days_both_cohorts": 1,
+        "min_usdt": "-23.6499772098525167266",
+        "max_usdt": "0.7016983571315211204",
+        "observed_residual_inside": false,
+        "first": {
+          "settlement_events_checked": 9,
+          "event_subsets_tested": 16,
+          "min_funding_credit_usdt": "-19.3850549358361869435",
+          "max_funding_credit_usdt": "-0.6462517585042188320",
+          "min_scenario_utc": [
+            "2023-06-19T00:00:00.000+00:00",
+            "2023-06-19T08:00:00.000+00:00",
+            "2023-06-19T16:00:00.000+00:00",
+            "2023-06-20T00:00:00.001+00:00",
+            "2023-06-20T08:00:00.000+00:00",
+            "2023-06-20T16:00:00.000+00:00",
+            "2023-06-21T00:00:00.000+00:00",
+            "2023-06-21T08:00:00.000+00:00",
+            "2023-06-21T16:00:00.000+00:00"
+          ],
+          "max_scenario_utc": [
+            "2023-06-20T00:00:00.001+00:00",
+            "2023-06-20T08:00:00.000+00:00",
+            "2023-06-20T16:00:00.000+00:00"
+          ],
+          "mandatory_intermediate_funding_events_utc": [
+            "2023-06-20T00:00:00.001+00:00",
+            "2023-06-20T08:00:00.000+00:00",
+            "2023-06-20T16:00:00.000+00:00"
+          ],
+          "event_rates_and_bounds": [
+            [
+              "2023-06-19T00:00:00.000+00:00",
+              "0.00007040",
+              "26310.64776923",
+              "26332.17877258"
+            ],
+            [
+              "2023-06-19T08:00:00.000+00:00",
+              "0.00006397",
+              "26412.99402564",
+              "26415.30000000"
+            ],
+            [
+              "2023-06-19T16:00:00.000+00:00",
+              "0.00003690",
+              "26431",
+              "26434"
+            ],
+            [
+              "2023-06-20T00:00:00.001+00:00",
+              "0.00004350",
+              "26818.01518315",
+              "26842.40000000"
+            ],
+            [
+              "2023-06-20T08:00:00.000+00:00",
+              "-0.00000448",
+              "26818.18541392",
+              "26825.60000000"
+            ],
+            [
+              "2023-06-20T16:00:00.000+00:00",
+              "-0.00002597",
+              "27051.67420147",
+              "27077.46252930"
+            ],
+            [
+              "2023-06-21T00:00:00.000+00:00",
+              "0.00006295",
+              "28281.07312454",
+              "28299.20000000"
+            ],
+            [
+              "2023-06-21T08:00:00.000+00:00",
+              "0.00010000",
+              "28856.88665385",
+              "28871.70000000"
+            ],
+            [
+              "2023-06-21T16:00:00.000+00:00",
+              "0.00002551",
+              "29808.06154964",
+              "29879"
+            ]
+          ]
+        },
+        "second": {
+          "settlement_events_checked": 9,
+          "event_subsets_tested": 16,
+          "min_funding_credit_usdt": "-4.2649222740163297831",
+          "max_funding_credit_usdt": "1.3479501156357399524",
+          "min_scenario_utc": [
+            "2023-09-30T00:00:00.000+00:00",
+            "2023-09-30T08:00:00.000+00:00",
+            "2023-09-30T16:00:00.000+00:00",
+            "2023-10-01T00:00:00.000+00:00",
+            "2023-10-01T08:00:00.000+00:00",
+            "2023-10-01T16:00:00.000+00:00",
+            "2023-10-02T00:00:00.000+00:00",
+            "2023-10-02T08:00:00.000+00:00"
+          ],
+          "max_scenario_utc": [
+            "2023-10-01T00:00:00.000+00:00",
+            "2023-10-01T08:00:00.000+00:00",
+            "2023-10-01T16:00:00.000+00:00"
+          ],
+          "mandatory_intermediate_funding_events_utc": [
+            "2023-10-01T00:00:00.000+00:00",
+            "2023-10-01T08:00:00.000+00:00",
+            "2023-10-01T16:00:00.000+00:00"
+          ],
+          "event_rates_and_bounds": [
+            [
+              "2023-09-30T00:00:00.000+00:00",
+              "0.00000643",
+              "26890.21523260",
+              "26895"
+            ],
+            [
+              "2023-09-30T08:00:00.000+00:00",
+              "0.00001864",
+              "26917.19501544",
+              "26923.50000000"
+            ],
+            [
+              "2023-09-30T16:00:00.000+00:00",
+              "0.00001525",
+              "26977.12248901",
+              "26986.30000000"
+            ],
+            [
+              "2023-10-01T00:00:00.000+00:00",
+              "0.00000295",
+              "26947.88644322",
+              "26952"
+            ],
+            [
+              "2023-10-01T08:00:00.000+00:00",
+              "-0.00000619",
+              "27093.07729615",
+              "27103.20000000"
+            ],
+            [
+              "2023-10-01T16:00:00.000+00:00",
+              "-0.00002263",
+              "27132.91617582",
+              "27138.78278022"
+            ],
+            [
+              "2023-10-02T00:00:00.000+00:00",
+              "0.00005831",
+              "27949.16991575",
+              "27991.80000000"
+            ],
+            [
+              "2023-10-02T08:00:00.000+00:00",
+              "0.00000728",
+              "28273.90000000",
+              "28318"
+            ],
+            [
+              "2023-10-02T16:00:00.000+00:00",
+              "-0.00001477",
+              "27992.67142941",
+              "28044.90000000"
+            ]
+          ]
+        }
+      }
+    ],
+    "r46_normalized_first_split_gross_usdt": "436.51706",
+    "scope": "Model holds both printed sizes continuously from some time on each buy marker day until some time on its corresponding close marker day. It enumerates possible contiguous assessments and bounds each mark with adjacent official 1m mark-price ranges. Published marker prices, real fees, balance/PnL component definitions and fill ledger remain uncertain."
+  },
+  "findings": [
+    "Native chart start and terminal capital correspond to the existing publisher receipt. Blue fill-triangle and magenta close-marker geometry place the two entry/exit buckets at June 18–20 and September 29–October 1, 2023. This establishes source chart timing at daily granularity only.",
+    "On a linear chart with terminal net equity as the scale, the first equity step is 1,661–1,811 USDT. The four Round 46 split-reservation cases share first BTC timing and prices, yielding only 436.51706 USDT gross at the publisher-shown 1.883 BTC size. This adds an independent rejection of those offline intermediates as original native executions.",
+    "Literal 0.07% on the two entry marker-day amounts alone implies at least 70.340311790 USDT commission, versus 20.714466908 USDT reported for everything. A common 0.01% rate is consistent under the displayed-quantity, clean-gross and four-full-fill assumptions. It remains an inferred range, with mixed maker/taker fees also possible.",
+    "Exact estimate minus gross plus commissions is +3.0328720359976 USDT. Under both displayed quantities held through their marker-day cohorts, all nominal public funding scenarios are negative, even with the official mark bounds, so this residual cannot be identified as ordinary Binance funding under that model. Global date-shift sensitivity does not restore it.",
+    "The native tally and publisher image offer no exported order ledger. No competing partial, trail replacement or amendment policy is scored, and no ETH host confirmation was available."
+  ],
+  "required_next_evidence": "The original FMZ 436221 saved simulation configuration, per-fill log and funding/cash ledger, or an attributable native fixture disclosing simultaneous distinct-ID partial and trailing exit amendments. The live host may differ from both offline compatibility broker and current docs."
+}

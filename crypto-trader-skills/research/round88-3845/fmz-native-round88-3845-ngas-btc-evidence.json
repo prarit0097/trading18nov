@@ -1,0 +1,678 @@
+{
+  "schema_version": 1,
+  "strategy_id": 3845,
+  "title": "FMZ #3845 source lineage, native BTC short and independent gas-input gate",
+  "coverage": [
+    [
+      3845,
+      "Pending - native BTC short observed, NGAS provider and four-hour history unverified",
+      "The publisher chart reports one BTC short with no close and pins to a unique Binance minute archive window. The screenshot account residual is consistent with public short funding after opening. The independent EIA/NYMEX daily proxy would block that first short. Neither the 2015 Pine v2 author publication nor the 2024 FMZ Pine v4 listing identifies the actual NGAS provider, historical four-hour prices, or merge clock."
+    ]
+  ],
+  "results": [],
+  "metrics": {
+    "win_rate": null,
+    "gross_pnl": null,
+    "net_pnl": null,
+    "drawdown": null
+  },
+  "catalogue_source": {
+    "archive_sha256": "d2cb6ab96f7af90578cb38787eba29d3410872d191963e7bc992ca4136efb090",
+    "publisher": "https://www.fmz.com/strategy/439065",
+    "publisher_html_sha256": "dfd031f903b62429bdd89b4fdf06c80a073583d33d7c2877c71a799d07fbea9a",
+    "publisher_image": "https://www.fmz.com/upload/asset/1a2d435d9c8a513d0a6.png",
+    "publisher_image_sha256": "5e83997bca364e98493f248397835b061b556d3adf715b2e7d0299c855ea1e80",
+    "pine_version": 4,
+    "gate_symbol": "NGAS",
+    "gate_intervals": [
+      "D",
+      "240"
+    ],
+    "backtest_execution_market": "Futures_Binance:BTC_USDT swap",
+    "execution_chart_period": "1m",
+    "chart_base_period": "1m",
+    "source_initial_capital": 100000,
+    "observed_publisher_initial_capital": 50000,
+    "fee_and_capital_limitation": "Current FMZ documentation excludes initial_capital and currency inline. Original native settings and exact original local defaults are unexported."
+  },
+  "tradingview_original": {
+    "publisher": "RicardoSantos",
+    "published_date": "2015-12-12",
+    "pine_version": 2,
+    "source_publish_url": "https://www.tradingview.com/script/xSCahcKw-RS-Khizon-UGAZ-Strategy-V0/",
+    "public_page_sha256": "09c471f396e35bf764fbdf23af008b5f78ccf521ae0720049eb7920dbb776995",
+    "pine_source_sha256": "dd884117cb1339f5df761f3ca18562ec621ae4c966aed38b93c25b3fbc3294e2",
+    "saved_traded_chart": "AMEX:UGAZ",
+    "saved_traded_chart_minutes": 240,
+    "same_unqualified_ngas_indicator_expressions": true,
+    "scope": "The open-source 2015 UGAZ chart predates FMZ. Both NGAS expression texts match. The move from Pine v2 to v4 changes standard historical lookahead behavior and the original ETF execution results cannot authenticate FMZ BTC gates."
+  },
+  "possible_reference_provider": {
+    "tradingview_symbol_url": "https://www.tradingview.com/symbols/NGAS/",
+    "public_symbol_page_sha256": "f7f8ed25a2b7f5bc11b4396ed24b3c422b1879d76a3040e8fd8865fb53e1fd90",
+    "current_symbol_code": "FX:NGAS",
+    "provider": "FXCM",
+    "timezone": "America/New_York",
+    "reference_contract_model": "FXCM Henry Hub natural-gas CFD references NYMEX natural gas futures, and broker expiry/reference months have their own rules. The current TradingView symbol listing is positive origin evidence but has no proof of the broker or series used by the independent FMZ backtest.",
+    "provider_historical_export": "FXCM free public historical download docs cover 17 currency pairs. The earlier R59 sampled public NGAS archive requests returned 404. No exact 2024 FXCM historical daily or 4h file was recovered in this case.",
+    "candidate_public_session": "CME NYMEX rule ends natural gas futures trading in the third business day before delivery month. FXCM public product docs describe a distinct broker expiry at 17:00 NY. Current public FXCM GMT hours put ordinary NGAS daily maintenance at 22:00–23:00 UTC. January 2024 exact rollover mapping and bucket anchoring remain unverified."
+  },
+  "native_publisher_account_diagnostic": {
+    "reference_market": "Binance USD-M BTCUSDT",
+    "input_receipts": {
+      "klines-BTCUSDT-1m-2024-01.zip": {
+        "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1m/BTCUSDT-1m-2024-01.zip",
+        "sha256": "21eeac04a76a7a35b10467e5e752fb2f8cff77cdeb57df6b50a23ce8d69bb190"
+      },
+      "markPriceKlines-BTCUSDT-1m-2024-01.zip": {
+        "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1m/BTCUSDT-1m-2024-01.zip",
+        "sha256": "1607b1522928d2a698592019fef7c3fcc9bee2cd01674c72a27e7fc028fd66ca"
+      },
+      "BTCUSDT-fundingRate-2024-01.zip": {
+        "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2024-01.zip",
+        "sha256": "3e0d30870672aa8f0f937881056e3cfd55913ae5c780cd50b33f2763aa0ba58e"
+      }
+    },
+    "public_funding_api_sha256": "3c4e4d17a8ca8ac502493568199582683653a339d503e647ad753262f760cfcb",
+    "public_funding_api_attested_row_count": 28,
+    "native_publisher_chart": {
+      "start_wall_time": "2024-01-09 00:00:00",
+      "last_wall_time": "2024-01-15 23:59:00",
+      "inferred_wall_time_offset": "+08:00",
+      "first_minute_utc": "2024-01-08T16:00:00.000+00:00",
+      "last_minute_utc": "2024-01-15T15:59:00.000+00:00",
+      "exclusive_end_utc": "2024-01-15T16:00:00.000+00:00",
+      "first_bar": [
+        "44969.70",
+        "45050.00",
+        "44969.70",
+        "45045.80",
+        "314.780"
+      ],
+      "last_bar": [
+        "42294.90",
+        "42295.40",
+        "42278.60",
+        "42278.70",
+        "98.046"
+      ],
+      "initial_capital_usdt": "50000",
+      "open_trades": 1,
+      "direction": "short",
+      "closed_trades": 0,
+      "closeout_profit_usdt": "0",
+      "open_position_pnl_usdt": "2841.599",
+      "current_margin_usdt": "4504.5799",
+      "commission_usdt": "4.5045799",
+      "estimated_returns_usdt": "2926.7692466860026",
+      "publisher_reported_marked_max_drawdown_pct": "7.709"
+    },
+    "position_reconciliation": {
+      "source_default_base_qty": 1,
+      "notional_implied_by_reported_margin_at_10x": "45045.799",
+      "first_bar_close_minus_implied_sim_entry": "0.001",
+      "entry_fee_model_frac": "0.0001",
+      "implied_mark_calc_1_BTC_short_usdt": "42204.200",
+      "official_terminal_mark_range_usdt": [
+        "42278.82418935",
+        "42293.85000709"
+      ],
+      "limitation": "The displayed open position P&L does not use the uniquely anchored terminal minute mark under this ledger model. The simulated mark underlying that row is not published."
+    },
+    "funding_reconciliation": {
+      "screenshot_estimated_return_minus_open_pnl_plus_commission": "89.6748265860026",
+      "open_timestamp_event_excluded": "2024-01-08T16:00:00.000+00:00",
+      "including_opening_boundary_bounds": [
+        "94.1030852268670000",
+        "94.2425043668550000"
+      ],
+      "post_open_funding_event_count": 20,
+      "post_open_event_bounds_usdt": [
+        "89.6066586974340000",
+        "89.7383977404820000"
+      ],
+      "post_open_previous_mark_minute_estimate_usdt": "89.6778879593790000",
+      "post_open_estimate_minus_printed_residual": "0.0030613733764000",
+      "events": [
+        {
+          "time": "2024-01-08T16:00:00.000+00:00",
+          "short_signed_rate": "0.00010000",
+          "short_funding_range": [
+            "4.4964265294330000",
+            "4.5041066263730000"
+          ],
+          "prior_minute_close_credit": "4.4967698666780000"
+        },
+        {
+          "time": "2024-01-09T00:00:00.001+00:00",
+          "short_signed_rate": "0.00010000",
+          "short_funding_range": [
+            "4.69600000",
+            "4.6989586939390000"
+          ],
+          "prior_minute_close_credit": "4.6972571348230000"
+        },
+        {
+          "time": "2024-01-09T08:00:00.000+00:00",
+          "short_signed_rate": "0.00010000",
+          "short_funding_range": [
+            "4.6802300000000000",
+            "4.68420000"
+          ],
+          "prior_minute_close_credit": "4.6838750124110000"
+        },
+        {
+          "time": "2024-01-09T16:00:00.000+00:00",
+          "short_signed_rate": "0.00010000",
+          "short_funding_range": [
+            "4.6850786582880000",
+            "4.6917402617020000"
+          ],
+          "prior_minute_close_credit": "4.6872500000000000"
+        },
+        {
+          "time": "2024-01-10T00:00:00.000+00:00",
+          "short_signed_rate": "0.00010000",
+          "short_funding_range": [
+            "4.6085238368180000",
+            "4.6147422177300000"
+          ],
+          "prior_minute_close_credit": "4.6117900000000000"
+        },
+        {
+          "time": "2024-01-10T08:00:00.000+00:00",
+          "short_signed_rate": "0.00010000",
+          "short_funding_range": [
+            "4.5766300000000000",
+            "4.5784198521280000"
+          ],
+          "prior_minute_close_credit": "4.5766300000000000"
+        },
+        {
+          "time": "2024-01-10T16:00:00.000+00:00",
+          "short_signed_rate": "0.00010000",
+          "short_funding_range": [
+            "4.54250000",
+            "4.5687624007090000"
+          ],
+          "prior_minute_close_credit": "4.5546674127660000"
+        },
+        {
+          "time": "2024-01-11T00:00:00.000+00:00",
+          "short_signed_rate": "0.00010000",
+          "short_funding_range": [
+            "4.6578730122300000",
+            "4.6683193414890000"
+          ],
+          "prior_minute_close_credit": "4.6653900000000000"
+        },
+        {
+          "time": "2024-01-11T08:00:00.000+00:00",
+          "short_signed_rate": "0.00010000",
+          "short_funding_range": [
+            "4.6072742773050000",
+            "4.6102200000000000"
+          ],
+          "prior_minute_close_credit": "4.6098821436660000"
+        },
+        {
+          "time": "2024-01-11T16:00:00.000+00:00",
+          "short_signed_rate": "0.00010000",
+          "short_funding_range": [
+            "4.6658800000000000",
+            "4.6800182014180000"
+          ],
+          "prior_minute_close_credit": "4.6789228195040000"
+        },
+        {
+          "time": "2024-01-12T00:00:00.001+00:00",
+          "short_signed_rate": "0.00010000",
+          "short_funding_range": [
+            "4.6304888762410000",
+            "4.6360714904260000"
+          ],
+          "prior_minute_close_credit": "4.6341697394950000"
+        },
+        {
+          "time": "2024-01-12T08:00:00.000+00:00",
+          "short_signed_rate": "0.00010000",
+          "short_funding_range": [
+            "4.5970015843970000",
+            "4.6018600000000000"
+          ],
+          "prior_minute_close_credit": "4.6008319358160000"
+        },
+        {
+          "time": "2024-01-12T16:00:00.000+00:00",
+          "short_signed_rate": "0.00010000",
+          "short_funding_range": [
+            "4.4382700000000000",
+            "4.4493800453900000"
+          ],
+          "prior_minute_close_credit": "4.4492360453900000"
+        },
+        {
+          "time": "2024-01-13T00:00:00.000+00:00",
+          "short_signed_rate": "0.00010000",
+          "short_funding_range": [
+            "4.2775575138300000",
+            "4.2859500000000000"
+          ],
+          "prior_minute_close_credit": "4.2787574191120000"
+        },
+        {
+          "time": "2024-01-13T08:00:00.000+00:00",
+          "short_signed_rate": "0.00010000",
+          "short_funding_range": [
+            "4.3093200000000000",
+            "4.3116293880050000"
+          ],
+          "prior_minute_close_credit": "4.3102208159570000"
+        },
+        {
+          "time": "2024-01-13T16:00:00.001+00:00",
+          "short_signed_rate": "0.00010000",
+          "short_funding_range": [
+            "4.3157195198490000",
+            "4.3203749523980000"
+          ],
+          "prior_minute_close_credit": "4.3163300000000000"
+        },
+        {
+          "time": "2024-01-14T00:00:00.000+00:00",
+          "short_signed_rate": "0.00010000",
+          "short_funding_range": [
+            "4.2827923999190000",
+            "4.2853463431590000"
+          ],
+          "prior_minute_close_credit": "4.2846980999840000"
+        },
+        {
+          "time": "2024-01-14T08:00:00.000+00:00",
+          "short_signed_rate": "0.00010000",
+          "short_funding_range": [
+            "4.2999900000000000",
+            "4.3026891417440000"
+          ],
+          "prior_minute_close_credit": "4.3011445851060000"
+        },
+        {
+          "time": "2024-01-14T16:00:00.001+00:00",
+          "short_signed_rate": "0.00010000",
+          "short_funding_range": [
+            "4.2906509936210000",
+            "4.2931849943260000"
+          ],
+          "prior_minute_close_credit": "4.2906509936210000"
+        },
+        {
+          "time": "2024-01-15T00:00:00.000+00:00",
+          "short_signed_rate": "0.00010000",
+          "short_funding_range": [
+            "4.1735529178050000",
+            "4.1818253392990000"
+          ],
+          "prior_minute_close_credit": "4.1743938017280000"
+        },
+        {
+          "time": "2024-01-15T08:00:00.000+00:00",
+          "short_signed_rate": "0.00010000",
+          "short_funding_range": [
+            "4.2713251071310000",
+            "4.2747050766200000"
+          ],
+          "prior_minute_close_credit": "4.2717900000000000"
+        }
+      ],
+      "limitation": "The public rate API and archived rate file agree. For absent rate-specific marks the calculation bounds the exchange mark by preceding and associated one-minute candles. This demonstrates compatibility with ordinary short funding, not exact native receipt."
+    }
+  },
+  "independent_daily_settlement_proxy": {
+    "eia_front_month_reference_url": "https://www.eia.gov/dnav/ng/hist/rngc1d.htm",
+    "source_sha256": "4ba68a5e7b9de70cbc4f25df9a3846a064a7b93447efa3d4e30288bcd419c5c4",
+    "warmup_samples_and_recent_states": {
+      "2020-01-01": [
+        1013,
+        [
+          {
+            "date": "2024-01-04",
+            "settlement": "2.821",
+            "macd_positive": true,
+            "stoch_rsi_positive": true,
+            "daily_gate": true
+          },
+          {
+            "date": "2024-01-05",
+            "settlement": "2.893",
+            "macd_positive": true,
+            "stoch_rsi_positive": true,
+            "daily_gate": true
+          },
+          {
+            "date": "2024-01-08",
+            "settlement": "2.980",
+            "macd_positive": true,
+            "stoch_rsi_positive": true,
+            "daily_gate": true
+          },
+          {
+            "date": "2024-01-09",
+            "settlement": "3.190",
+            "macd_positive": true,
+            "stoch_rsi_positive": true,
+            "daily_gate": true
+          },
+          {
+            "date": "2024-01-10",
+            "settlement": "3.039",
+            "macd_positive": true,
+            "stoch_rsi_positive": false,
+            "daily_gate": false
+          },
+          {
+            "date": "2024-01-11",
+            "settlement": "3.097",
+            "macd_positive": true,
+            "stoch_rsi_positive": false,
+            "daily_gate": false
+          },
+          {
+            "date": "2024-01-12",
+            "settlement": "3.313",
+            "macd_positive": true,
+            "stoch_rsi_positive": false,
+            "daily_gate": false
+          },
+          {
+            "date": "2024-01-16",
+            "settlement": "2.900",
+            "macd_positive": true,
+            "stoch_rsi_positive": false,
+            "daily_gate": false
+          }
+        ]
+      ],
+      "2021-01-01": [
+        761,
+        [
+          {
+            "date": "2024-01-04",
+            "settlement": "2.821",
+            "macd_positive": true,
+            "stoch_rsi_positive": true,
+            "daily_gate": true
+          },
+          {
+            "date": "2024-01-05",
+            "settlement": "2.893",
+            "macd_positive": true,
+            "stoch_rsi_positive": true,
+            "daily_gate": true
+          },
+          {
+            "date": "2024-01-08",
+            "settlement": "2.980",
+            "macd_positive": true,
+            "stoch_rsi_positive": true,
+            "daily_gate": true
+          },
+          {
+            "date": "2024-01-09",
+            "settlement": "3.190",
+            "macd_positive": true,
+            "stoch_rsi_positive": true,
+            "daily_gate": true
+          },
+          {
+            "date": "2024-01-10",
+            "settlement": "3.039",
+            "macd_positive": true,
+            "stoch_rsi_positive": false,
+            "daily_gate": false
+          },
+          {
+            "date": "2024-01-11",
+            "settlement": "3.097",
+            "macd_positive": true,
+            "stoch_rsi_positive": false,
+            "daily_gate": false
+          },
+          {
+            "date": "2024-01-12",
+            "settlement": "3.313",
+            "macd_positive": true,
+            "stoch_rsi_positive": false,
+            "daily_gate": false
+          },
+          {
+            "date": "2024-01-16",
+            "settlement": "2.900",
+            "macd_positive": true,
+            "stoch_rsi_positive": false,
+            "daily_gate": false
+          }
+        ]
+      ],
+      "2022-01-01": [
+        511,
+        [
+          {
+            "date": "2024-01-04",
+            "settlement": "2.821",
+            "macd_positive": true,
+            "stoch_rsi_positive": true,
+            "daily_gate": true
+          },
+          {
+            "date": "2024-01-05",
+            "settlement": "2.893",
+            "macd_positive": true,
+            "stoch_rsi_positive": true,
+            "daily_gate": true
+          },
+          {
+            "date": "2024-01-08",
+            "settlement": "2.980",
+            "macd_positive": true,
+            "stoch_rsi_positive": true,
+            "daily_gate": true
+          },
+          {
+            "date": "2024-01-09",
+            "settlement": "3.190",
+            "macd_positive": true,
+            "stoch_rsi_positive": true,
+            "daily_gate": true
+          },
+          {
+            "date": "2024-01-10",
+            "settlement": "3.039",
+            "macd_positive": true,
+            "stoch_rsi_positive": false,
+            "daily_gate": false
+          },
+          {
+            "date": "2024-01-11",
+            "settlement": "3.097",
+            "macd_positive": true,
+            "stoch_rsi_positive": false,
+            "daily_gate": false
+          },
+          {
+            "date": "2024-01-12",
+            "settlement": "3.313",
+            "macd_positive": true,
+            "stoch_rsi_positive": false,
+            "daily_gate": false
+          },
+          {
+            "date": "2024-01-16",
+            "settlement": "2.900",
+            "macd_positive": true,
+            "stoch_rsi_positive": false,
+            "daily_gate": false
+          }
+        ]
+      ],
+      "2023-01-01": [
+        260,
+        [
+          {
+            "date": "2024-01-04",
+            "settlement": "2.821",
+            "macd_positive": true,
+            "stoch_rsi_positive": true,
+            "daily_gate": true
+          },
+          {
+            "date": "2024-01-05",
+            "settlement": "2.893",
+            "macd_positive": true,
+            "stoch_rsi_positive": true,
+            "daily_gate": true
+          },
+          {
+            "date": "2024-01-08",
+            "settlement": "2.980",
+            "macd_positive": true,
+            "stoch_rsi_positive": true,
+            "daily_gate": true
+          },
+          {
+            "date": "2024-01-09",
+            "settlement": "3.190",
+            "macd_positive": true,
+            "stoch_rsi_positive": true,
+            "daily_gate": true
+          },
+          {
+            "date": "2024-01-10",
+            "settlement": "3.039",
+            "macd_positive": true,
+            "stoch_rsi_positive": false,
+            "daily_gate": false
+          },
+          {
+            "date": "2024-01-11",
+            "settlement": "3.097",
+            "macd_positive": true,
+            "stoch_rsi_positive": false,
+            "daily_gate": false
+          },
+          {
+            "date": "2024-01-12",
+            "settlement": "3.313",
+            "macd_positive": true,
+            "stoch_rsi_positive": false,
+            "daily_gate": false
+          },
+          {
+            "date": "2024-01-16",
+            "settlement": "2.900",
+            "macd_positive": true,
+            "stoch_rsi_positive": false,
+            "daily_gate": false
+          }
+        ]
+      ]
+    },
+    "timing_sensitivity": {
+      "US governmental settlement timestamp proxy": {
+        "at_start_source_bar_time_utc": "2024-01-05T19:30:00+00:00",
+        "raw_confirmation_times": [
+          [
+            "2024-01-04T19:30:00+00:00",
+            true
+          ],
+          [
+            "2024-01-05T19:30:00+00:00",
+            true
+          ],
+          [
+            "2024-01-08T19:30:00+00:00",
+            true
+          ],
+          [
+            "2024-01-09T19:30:00+00:00",
+            true
+          ],
+          [
+            "2024-01-10T19:30:00+00:00",
+            false
+          ],
+          [
+            "2024-01-11T19:30:00+00:00",
+            false
+          ],
+          [
+            "2024-01-12T19:30:00+00:00",
+            false
+          ],
+          [
+            "2024-01-16T19:30:00+00:00",
+            false
+          ]
+        ],
+        "timed_gate_minutes": {
+          "daily_true": 3090,
+          "daily_false": 6990
+        },
+        "note": "Synthetic confirmation clock over daily NYMEX settlement, with carry-forward. Not charted NGAS daily OHLC or native order evaluation."
+      },
+      "NY session-close proxy": {
+        "at_start_source_bar_time_utc": "2024-01-05T22:00:00+00:00",
+        "raw_confirmation_times": [
+          [
+            "2024-01-04T22:00:00+00:00",
+            true
+          ],
+          [
+            "2024-01-05T22:00:00+00:00",
+            true
+          ],
+          [
+            "2024-01-08T22:00:00+00:00",
+            true
+          ],
+          [
+            "2024-01-09T22:00:00+00:00",
+            true
+          ],
+          [
+            "2024-01-10T22:00:00+00:00",
+            false
+          ],
+          [
+            "2024-01-11T22:00:00+00:00",
+            false
+          ],
+          [
+            "2024-01-12T22:00:00+00:00",
+            false
+          ],
+          [
+            "2024-01-16T22:00:00+00:00",
+            false
+          ]
+        ],
+        "timed_gate_minutes": {
+          "daily_true": 3240,
+          "daily_false": 6840
+        },
+        "note": "Synthetic confirmation clock over daily NYMEX settlement, with carry-forward. Not charted NGAS daily OHLC or native order evaluation."
+      }
+    },
+    "qualification": "NYMEX continuous first-nearby settlement proxy. Lists official settlement marks at 14:30 New York according to EIA metainfo, with no 4h OHLC. Gate is derived for close-based indicator mathematics only. Observed proxy dates and no-score conclusions do not identify FMZ provider, historical FXCM quote roll, calendar carry, or traded outcome."
+  },
+  "diagnostic_provider_result": "The warmed daily near-month NYMEX EIA settlement proxy is bullish at the published opening wall clock in all four warmups and both confirmation timings. Source short requires both daily and H4 false. Under this proxy, the first short cannot occur for any H4 state. This does not rule out genuine FXCM or alternate FMZ supplier results.",
+  "recovery_requirement": "Retrieve original FMZ 439065 confirmed NGAS symbol identity, the exact daily and four-hour historical quote series with sufficient warmup, calendar/roll and bar merge configuration, plus per-fill/account history. Publisher data establish no closed trades in that native displayed week, without independently scoring the strategy.",
+  "references": [
+    "https://www.fxcm.com/markets/help/commodities-NGAS/",
+    "https://www.fxcm.com/pro/market-data/fx-price-feed/",
+    "https://www.eia.gov/dnav/ng/ng_pri_fut_s1_a.htm",
+    "https://www.cmegroup.com/rulebook/NYMEX/2/220.pdf",
+    "https://www.tradingview.com/pine-script-docs/v4/essential/context-switching-the-security-function/",
+    "https://www.fmz.com/doc/9293",
+    "https://www.fmz.com/bbs-topic/10145"
+  ]
+}
