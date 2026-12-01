@@ -1,0 +1,301 @@
+{
+  "archive_strategy_id": 5661,
+  "publisher_strategy_id": 207155,
+  "source_markdown_sha256": "e307a45a73eb6d86b29c69c00161a9961068133405bb0dfacf40942184dc1559",
+  "python_from_pinned_markdown_sha256": "d08a1886a3f7ef568d1e8a1ad575cb9bfcf8079e0846139602102fb1b484cb06",
+  "publisher": "https://www.fmz.com/strategy/207155",
+  "coverage": [
+    [
+      5661,
+      "Pending · first-party signed futures archive begins in 2023",
+      "Both public 2023 BTC market aliases and signed event aggregates verified. Exact April 2020 tape, config, legacy UDF timing and venue fill ledger remain absent; classic SDK forwards invalid signed short-close size without normalizing it."
+    ]
+  ],
+  "results": [],
+  "market_census": [
+    {
+      "public_archive_symbol": "BTCUSDM",
+      "classic_api_symbol": "XBTUSDM",
+      "public_contract_fields": {
+        "firstOpenDate": 1552638575000,
+        "multiplier": "-1.0",
+        "isInverse": true,
+        "settleCurrency": "XBT",
+        "lotSize": 1,
+        "tickSize": "0.1"
+      },
+      "public_archive_listing": {
+        "url": "https://historical-data.kucoin.com/?prefix=data/futures/daily/trades/BTCUSDM/&delimiter=/",
+        "sha256": "ab11886e3503d815297ee518d72d79f780c7926345f843c2307a4d7b19e136b7",
+        "returned_objects": 1000,
+        "truncated": true,
+        "first_object": "data/futures/daily/trades/BTCUSDM/BTCUSDM-trades-2023-01-01.zip"
+      },
+      "legacy_symbol_archive_listing": {
+        "url": "https://historical-data.kucoin.com/?prefix=data/futures/daily/trades/XBTUSDM/&delimiter=/",
+        "sha256": "52bb206989137b433747a0f26fadce88255fb64bfb8a4cec66a66b894953ebf1",
+        "returned_objects": 0,
+        "truncated": false,
+        "first_object": null
+      },
+      "funding_archive_listing": {
+        "url": "https://historical-data.kucoin.com/?prefix=data/futures/daily/fundingRates/BTCUSDM/&delimiter=/",
+        "sha256": "bd748702ab2b96d8abe05817628706d22ad88c3f9583566018d8de7f3d4429d1",
+        "returned_objects": 1000,
+        "truncated": true,
+        "first_object": "data/futures/daily/fundingRates/BTCUSDM/BTCUSDM-fundingRates-2023-01-01.zip"
+      },
+      "trades": {
+        "url": "https://historical-data.kucoin.com/data/futures/daily/trades/BTCUSDM/BTCUSDM-trades-2023-01-01.zip",
+        "sha256": "aaa5f0cec8f86e12c16b568b2a9ffc2c22b012639b372c2d4918fedb7e8f0c04",
+        "published_md5": "0276a4e8cdb9e259f18d1d00c56dcce9",
+        "size": 8428,
+        "rows": 627,
+        "trade_side_counts": {
+          "buy": 299,
+          "sell": 328
+        },
+        "first_trade_ms": 1672531541463,
+        "last_trade_ms": 1672617411240,
+        "reference_classic_daily_bar": {
+          "url": "https://api-futures.kucoin.com/api/v1/kline/query?symbol=XBTUSDM&granularity=1440&from=1672531200000&to=1672617600000",
+          "verified_ohlc_and_volume_matches": [
+            "16532.00000000000000000000",
+            "16607.00000000000000000000",
+            "16497.00000000000000000000",
+            "16597.00000000000000000000",
+            1045097
+          ]
+        }
+      },
+      "funding": {
+        "url": "https://historical-data.kucoin.com/data/futures/daily/fundingRates/BTCUSDM/BTCUSDM-fundingRates-2023-01-01.zip",
+        "sha256": "5fb2aafaf7a3136d93c7ca1a98f6712cb49ad10866290c97f6f2566c5432a3f7",
+        "published_md5": "a90550b754f93091a3c50bf32d67f72f",
+        "size": 249,
+        "rows": [
+          {
+            "timestamp_ms": 1672545600000,
+            "funding_rate": "0.000100"
+          },
+          {
+            "timestamp_ms": 1672574400000,
+            "funding_rate": "0.000100"
+          },
+          {
+            "timestamp_ms": 1672603200000,
+            "funding_rate": "0.000100"
+          }
+        ]
+      },
+      "causal_clock_sensitivity": {
+        "sample_period_minutes": 5,
+        "nonempty_buckets": 164,
+        "same_day_bins": 288,
+        "bins_with_fewer_than_30_prior_bars_in_requested_35_bars": 281,
+        "completed_prefix_ready_bins": 7,
+        "ready_bins_with_first_print_in_same_timestamp_second": 0,
+        "ready_bins_with_no_first_second_trade_but_completed_bar": 4,
+        "same_second_buy_branch_bins_before_unknown_valve": 0,
+        "backdated_buy_branch_bins_before_unknown_valve": 0,
+        "hindsight_buy_but_no_causal_prefix_buy": 0,
+        "predeclared_clock_conventions": {
+          "documented_udf_exclusive_to": "The original request passes to=time_to. If the legacy endpoint obeys the documented UDF exclusive upper bound, no returned t can equal time_to and the original loop never enters its position or order branches.",
+          "inclusive_bucket_open_prefix": "Conditional latency-free reconstruction includes an opening-timestamp bar only if at least one actual trade occurred by that moment during the opening second. The earliest first-second availability is not proof that the original endpoint delivered it.",
+          "close_labeled_completed_or_right_inclusive": "The original response timing under a nonstandard close label cannot be established with a present-day trade archive."
+        },
+        "falsifying_hindsight_examples": []
+      }
+    },
+    {
+      "public_archive_symbol": "BTCUSDTM",
+      "classic_api_symbol": "XBTUSDTM",
+      "public_contract_fields": {
+        "firstOpenDate": 1585555200000,
+        "multiplier": "0.001",
+        "isInverse": false,
+        "settleCurrency": "USDT",
+        "lotSize": 1,
+        "tickSize": "0.1"
+      },
+      "public_archive_listing": {
+        "url": "https://historical-data.kucoin.com/?prefix=data/futures/daily/trades/BTCUSDTM/&delimiter=/",
+        "sha256": "7a0cd256b4c3ff5a2d327957346d3b9ae7e7f312496d349b53e3329712199d59",
+        "returned_objects": 1000,
+        "truncated": true,
+        "first_object": "data/futures/daily/trades/BTCUSDTM/BTCUSDTM-trades-2023-01-01.zip"
+      },
+      "legacy_symbol_archive_listing": {
+        "url": "https://historical-data.kucoin.com/?prefix=data/futures/daily/trades/XBTUSDTM/&delimiter=/",
+        "sha256": "77ae489f63ff271737bda0cace82723172e047dfa66612a9d525d29a28ad962b",
+        "returned_objects": 0,
+        "truncated": false,
+        "first_object": null
+      },
+      "funding_archive_listing": {
+        "url": "https://historical-data.kucoin.com/?prefix=data/futures/daily/fundingRates/BTCUSDTM/&delimiter=/",
+        "sha256": "60662243550f4ded69a4ab2b01cdc7c28343b86067d06e1c820359e5b3e28278",
+        "returned_objects": 1000,
+        "truncated": true,
+        "first_object": "data/futures/daily/fundingRates/BTCUSDTM/BTCUSDTM-fundingRates-2023-01-01.zip"
+      },
+      "trades": {
+        "url": "https://historical-data.kucoin.com/data/futures/daily/trades/BTCUSDTM/BTCUSDTM-trades-2023-01-01.zip",
+        "sha256": "bbbd75bef9b99f7fca7694f121567abf7daf940abaefc6620ee1232d4febcb69",
+        "published_md5": "0633a0b70b3bceda56f59e78339a1c53",
+        "size": 366255,
+        "rows": 32455,
+        "trade_side_counts": {
+          "buy": 16616,
+          "sell": 15839
+        },
+        "first_trade_ms": 1672531220063,
+        "last_trade_ms": 1672617588132,
+        "reference_classic_daily_bar": {
+          "url": "https://api-futures.kucoin.com/api/v1/kline/query?symbol=XBTUSDTM&granularity=1440&from=1672531200000&to=1672617600000",
+          "verified_ohlc_and_volume_matches": [
+            "16550.00000000000000000000",
+            "16627.00000000000000000000",
+            "16511.00000000000000000000",
+            "16614.00000000000000000000",
+            7147211
+          ]
+        }
+      },
+      "funding": {
+        "url": "https://historical-data.kucoin.com/data/futures/daily/fundingRates/BTCUSDTM/BTCUSDTM-fundingRates-2023-01-01.zip",
+        "sha256": "b8eb1c70d6837c724fcb96c81d40a65245e513df6e76c53dfbd2e3fe3b1bd6cd",
+        "published_md5": "ff42efdbf4d5d1e4254993754bff4257",
+        "size": 255,
+        "rows": [
+          {
+            "timestamp_ms": 1672545600000,
+            "funding_rate": "0.000100"
+          },
+          {
+            "timestamp_ms": 1672574400000,
+            "funding_rate": "0.000160"
+          },
+          {
+            "timestamp_ms": 1672603200000,
+            "funding_rate": "0.000100"
+          }
+        ]
+      },
+      "causal_clock_sensitivity": {
+        "sample_period_minutes": 5,
+        "nonempty_buckets": 288,
+        "same_day_bins": 288,
+        "bins_with_fewer_than_30_prior_bars_in_requested_35_bars": 30,
+        "completed_prefix_ready_bins": 258,
+        "ready_bins_with_first_print_in_same_timestamp_second": 82,
+        "ready_bins_with_no_first_second_trade_but_completed_bar": 176,
+        "same_second_buy_branch_bins_before_unknown_valve": 1,
+        "backdated_buy_branch_bins_before_unknown_valve": 20,
+        "hindsight_buy_but_no_causal_prefix_buy": 20,
+        "predeclared_clock_conventions": {
+          "documented_udf_exclusive_to": "The original request passes to=time_to. If the legacy endpoint obeys the documented UDF exclusive upper bound, no returned t can equal time_to and the original loop never enters its position or order branches.",
+          "inclusive_bucket_open_prefix": "Conditional latency-free reconstruction includes an opening-timestamp bar only if at least one actual trade occurred by that moment during the opening second. The earliest first-second availability is not proof that the original endpoint delivered it.",
+          "close_labeled_completed_or_right_inclusive": "The original response timing under a nonstandard close label cannot be established with a present-day trade archive."
+        },
+        "falsifying_hindsight_examples": [
+          {
+            "time_ms": 1672540200000,
+            "window_high": "16568.00000000000000000000",
+            "window_low": "16525.00000000000000000000",
+            "strict_valve_lower_bound": "0.001299368446499259662164203910",
+            "first_print_delay_ms": 589,
+            "same_second_snapshots": [
+              {
+                "truncated_price": 16566,
+                "flat_branch": "sell"
+              }
+            ],
+            "completed_bar_close_in_int_at_open_hindsight": 16570,
+            "completed_bar_branch_if_backdated": "buy"
+          },
+          {
+            "time_ms": 1672552800000,
+            "window_high": "16544.00000000000000000000",
+            "window_low": "16524.00000000000000000000",
+            "strict_valve_lower_bound": "0.0006048143220031450344744163542",
+            "first_print_delay_ms": 2883,
+            "same_second_snapshots": [],
+            "completed_bar_close_in_int_at_open_hindsight": 16552,
+            "completed_bar_branch_if_backdated": "buy"
+          },
+          {
+            "time_ms": 1672553700000,
+            "window_high": "16552.00000000000000000000",
+            "window_low": "16524.00000000000000000000",
+            "strict_valve_lower_bound": "0.0008465352521465715322288063853",
+            "first_print_delay_ms": 4712,
+            "same_second_snapshots": [],
+            "completed_bar_close_in_int_at_open_hindsight": 16557,
+            "completed_bar_branch_if_backdated": "buy"
+          },
+          {
+            "time_ms": 1672566600000,
+            "window_high": "16539.00000000000000000000",
+            "window_low": "16511.00000000000000000000",
+            "strict_valve_lower_bound": "0.0008472012102874432677760968230",
+            "first_print_delay_ms": 8796,
+            "same_second_snapshots": [],
+            "completed_bar_close_in_int_at_open_hindsight": 16543,
+            "completed_bar_branch_if_backdated": "buy"
+          }
+        ]
+      }
+    }
+  ],
+  "classic_sdk_independent_packages": [
+    {
+      "public_distribution": "https://pypi.org/project/kumex-python/2.0.0/",
+      "distribution_sha256": "fb5f80335d60ec6bc33ced4db22b09afda7c4db26ac90278b06c66abebec48b7",
+      "published_at": "2020-07-07T03:36:38.546977Z",
+      "sdk_trade_source_sha256": "4249716b6856d34dde1e35d4240e19ed1926efec9a5bcd163aff2c3a892ba8f7",
+      "offline_negative_unchanged": -3,
+      "offline_positive_unchanged": 3,
+      "explicit_limit_type_present": false,
+      "reduce_close_or_tif_override_present": false,
+      "server_acceptance_verified": false
+    },
+    {
+      "public_distribution": "https://pypi.org/project/kumex-python/2.0.3/",
+      "distribution_sha256": "21b50fa08041045c6f13fca11a9e8c68010aafe6fc4aeef6c43b796de8cdab3f",
+      "published_at": "2020-07-22T05:00:32.320411Z",
+      "sdk_trade_source_sha256": "259c4992175b1a27c34fb1badb876d9cd4dc5292e1c9ce1239d47d10038819a0",
+      "offline_negative_unchanged": -3,
+      "offline_positive_unchanged": 3,
+      "explicit_limit_type_present": true,
+      "reduce_close_or_tif_override_present": false,
+      "server_acceptance_verified": false
+    },
+    {
+      "public_distribution": "https://pypi.org/project/kumex-python/2.0.5/",
+      "distribution_sha256": "bdf159c7c40c7e5ba417c3222acac6e76614dded96da08ade5903aaf9460ab1a",
+      "published_at": "2020-08-31T01:58:36.518238Z",
+      "sdk_trade_source_sha256": "259c4992175b1a27c34fb1badb876d9cd4dc5292e1c9ce1239d47d10038819a0",
+      "offline_negative_unchanged": -3,
+      "offline_positive_unchanged": 3,
+      "explicit_limit_type_present": true,
+      "reduce_close_or_tif_override_present": false,
+      "server_acceptance_verified": false
+    }
+  ],
+  "scope": [
+    "The match of first-party signed archive OHLC and lot volume to both classic perpetuals verifies file-to-market lineage for this one date. These are public taker-side prints, without the trading account's venue order identifiers or match priority.",
+    "The venue’s archive first objects begin on 2023-01-01. The original publisher's April 2020 5-minute candidate window remains outside this recovered archive.",
+    "This is a symbolic flat-state gate diagnostic. The original valve is unavailable; each example retains the strict lower bound rather than selecting a new capital/threshold profile. Neither inferred historical limit fills nor profit statistics are reported.",
+    "The contemporary public SDK docs require a positive order quantity. The July/August released methods transmit the exact signed short position quantity. No venue order or server validation request was made.",
+    "SDK release 2.0.0 omits explicit type in the captured method; v2.0.3 and v2.0.5 add it. The actual original dependency version is unknown."
+  ],
+  "sources": [
+    "https://www.kucoin.com/markets/historydata",
+    "https://www.kucoin.com/docs-new/rest/futures-trading/market-data/get-symbol",
+    "https://www.kucoin.com/docs-new/rest/futures-trading/market-data/get-trade-history",
+    "https://www.kucoin.com/docs-new/v2/rest/ua/get-klines",
+    "https://www.tradingview.com/charting-library-docs/latest/connecting_data/UDF/",
+    "https://www.tradingview.com/charting-library-docs/latest/connecting_data/Datafeed-Issues/"
+  ]
+}

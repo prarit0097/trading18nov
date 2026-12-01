@@ -1,0 +1,3909 @@
+{
+  "tested_pair": "Binance BTCUSDT spot inputs",
+  "model": {
+    "input_training_sessions": [
+      "2025-02-26",
+      "2025-02-27",
+      "2025-02-28"
+    ],
+    "feature_rows": 252881,
+    "fit_rows": 126244,
+    "training_split_seed": 42,
+    "trained_depth": 3,
+    "trees": 500
+  },
+  "class_order": [
+    "short",
+    "neutral",
+    "long"
+  ],
+  "training_data_end_inclusive": "2025-02-28T23:59:59+00:00",
+  "controller_thresholds": {
+    "short": 0.5,
+    "long": 0.5,
+    "predicate": "strict greater-than"
+  },
+  "training_reconstruction_probability_bound": {
+    "bound_description": "Every tree contributes one normalized leaf class probability. Sum independent per-tree leaf minima/maxima, divided by 500, with outward arithmetic padding. Independent leaf maxima can be jointly unattainable.",
+    "lower": [
+      0.12794029983853558,
+      0.1888796526331928,
+      0.07425292388393788
+    ],
+    "upper": [
+      0.5555163324994356,
+      0.6782731352761332,
+      0.5236822236874219
+    ],
+    "strict_direction_structurally_impossible": [
+      false,
+      false
+    ]
+  },
+  "dependencies": {
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "pandas-ta": "0.4.71b0",
+    "scikit-learn": "1.7.0"
+  },
+  "sessions": [
+    {
+      "session": "2025-03-04",
+      "prior_context_session": "2025-03-03",
+      "daily_sha256": "286b8b8ca5fbcc6ff3ea0a06457c2b26d07a5c9304e453e5b4e985219517c882",
+      "context_sha256": "046ff50ff1fb99feb33480fa1061edcb6c665fe6313c7786cf43122ec565b08c",
+      "source_clock": "close of one-second BTCUSDT candle; full published 1,000-bar producer then pinned controller handler",
+      "exact_grid_seconds": 900,
+      "exact_grid_count": 96,
+      "exact_signal_counts": {
+        "0": 96
+      },
+      "exact_grid_max_probabilities": [
+        0.370291502571,
+        0.500078271124,
+        0.469064404832
+      ],
+      "exact_grid": [
+        {
+          "observed_epoch": 1741046401,
+          "last_feature_candle_open_epoch": 1741046400,
+          "last_raw_candle_volume_quote": 12686.9068053,
+          "probabilities": [
+            0.346488253295,
+            0.360830667977,
+            0.292681078728
+          ],
+          "target_pct": 0.000544650980462,
+          "signal": 0,
+          "direct_all_rows_prediction_check": true
+        },
+        {
+          "observed_epoch": 1741047301,
+          "last_feature_candle_open_epoch": 1741047300,
+          "last_raw_candle_volume_quote": 1321.0718841,
+          "probabilities": [
+            0.34968788837,
+            0.363877937562,
+            0.286434174068
+          ],
+          "target_pct": 0.000805129270047,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741048201,
+          "last_feature_candle_open_epoch": 1741048200,
+          "last_raw_candle_volume_quote": 19382.1224949,
+          "probabilities": [
+            0.347978762806,
+            0.36424861398,
+            0.287772623214
+          ],
+          "target_pct": 0.000568101590356,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741049101,
+          "last_feature_candle_open_epoch": 1741049100,
+          "last_raw_candle_volume_quote": 842.1667364,
+          "probabilities": [
+            0.348043361235,
+            0.362731753061,
+            0.289224885703
+          ],
+          "target_pct": 0.00066989739026,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741050001,
+          "last_feature_candle_open_epoch": 1741050000,
+          "last_raw_candle_volume_quote": 67940.6185711,
+          "probabilities": [
+            0.323503547704,
+            0.419649112399,
+            0.256847339897
+          ],
+          "target_pct": 0.000728636801949,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741050901,
+          "last_feature_candle_open_epoch": 1741050900,
+          "last_raw_candle_volume_quote": 60378.9143244,
+          "probabilities": [
+            0.349707169958,
+            0.361804061476,
+            0.288488768566
+          ],
+          "target_pct": 0.000805789791409,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741051801,
+          "last_feature_candle_open_epoch": 1741051800,
+          "last_raw_candle_volume_quote": 24857.9353826,
+          "probabilities": [
+            0.319094321485,
+            0.414542646392,
+            0.266363032124
+          ],
+          "target_pct": 0.000996272960035,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741052701,
+          "last_feature_candle_open_epoch": 1741052700,
+          "last_raw_candle_volume_quote": 163258.7673535,
+          "probabilities": [
+            0.233797993294,
+            0.428559608402,
+            0.337642398304
+          ],
+          "target_pct": 0.002666219322661,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741053601,
+          "last_feature_candle_open_epoch": 1741053600,
+          "last_raw_candle_volume_quote": 131329.6741361,
+          "probabilities": [
+            0.234847255403,
+            0.404279935492,
+            0.360872809105
+          ],
+          "target_pct": 0.002138839120569,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741054501,
+          "last_feature_candle_open_epoch": 1741054500,
+          "last_raw_candle_volume_quote": 48027.1059908,
+          "probabilities": [
+            0.230024348224,
+            0.408222979528,
+            0.361752672248
+          ],
+          "target_pct": 0.002920119852613,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741055401,
+          "last_feature_candle_open_epoch": 1741055400,
+          "last_raw_candle_volume_quote": 31558.872289,
+          "probabilities": [
+            0.26386259752,
+            0.32123269419,
+            0.41490470829
+          ],
+          "target_pct": 0.001183898258112,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741056301,
+          "last_feature_candle_open_epoch": 1741056300,
+          "last_raw_candle_volume_quote": 14035.0243024,
+          "probabilities": [
+            0.271550131223,
+            0.309178649991,
+            0.419271218786
+          ],
+          "target_pct": 0.000780210327419,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741057201,
+          "last_feature_candle_open_epoch": 1741057200,
+          "last_raw_candle_volume_quote": 15977.0958074,
+          "probabilities": [
+            0.257563046822,
+            0.319947054924,
+            0.422489898254
+          ],
+          "target_pct": 0.000984014545285,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741058101,
+          "last_feature_candle_open_epoch": 1741058100,
+          "last_raw_candle_volume_quote": 174086.9073092,
+          "probabilities": [
+            0.262256278027,
+            0.277410977945,
+            0.460332744028
+          ],
+          "target_pct": 0.000710889273974,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741059001,
+          "last_feature_candle_open_epoch": 1741059000,
+          "last_raw_candle_volume_quote": 800.7367564,
+          "probabilities": [
+            0.264499427565,
+            0.275059809675,
+            0.46044076276
+          ],
+          "target_pct": 0.00050437634392,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741059901,
+          "last_feature_candle_open_epoch": 1741059900,
+          "last_raw_candle_volume_quote": 3950.6967672,
+          "probabilities": [
+            0.233114221171,
+            0.402296207731,
+            0.364589571098
+          ],
+          "target_pct": 0.001136120223134,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741060801,
+          "last_feature_candle_open_epoch": 1741060800,
+          "last_raw_candle_volume_quote": 7730.7028671,
+          "probabilities": [
+            0.233896813476,
+            0.40368984992,
+            0.362413336604
+          ],
+          "target_pct": 0.000747439036256,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741061701,
+          "last_feature_candle_open_epoch": 1741061700,
+          "last_raw_candle_volume_quote": 13141.2249738,
+          "probabilities": [
+            0.261665585625,
+            0.278846781555,
+            0.45948763282
+          ],
+          "target_pct": 0.0005899668436,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741062601,
+          "last_feature_candle_open_epoch": 1741062600,
+          "last_raw_candle_volume_quote": 7431.5070046,
+          "probabilities": [
+            0.262458761361,
+            0.276641190453,
+            0.460900048186
+          ],
+          "target_pct": 0.000442733774673,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741063501,
+          "last_feature_candle_open_epoch": 1741063500,
+          "last_raw_candle_volume_quote": 16629.3043877,
+          "probabilities": [
+            0.26115144645,
+            0.280187247701,
+            0.458661305849
+          ],
+          "target_pct": 0.000587629780788,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741064401,
+          "last_feature_candle_open_epoch": 1741064400,
+          "last_raw_candle_volume_quote": 1052.7219035,
+          "probabilities": [
+            0.239871952779,
+            0.397963529567,
+            0.362164517653
+          ],
+          "target_pct": 0.000775597808629,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741065301,
+          "last_feature_candle_open_epoch": 1741065300,
+          "last_raw_candle_volume_quote": 51829.3316099,
+          "probabilities": [
+            0.260648713929,
+            0.309639836484,
+            0.429711449587
+          ],
+          "target_pct": 0.000637319285491,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741066201,
+          "last_feature_candle_open_epoch": 1741066200,
+          "last_raw_candle_volume_quote": 36404.7030072,
+          "probabilities": [
+            0.369260552256,
+            0.288800001656,
+            0.341939446088
+          ],
+          "target_pct": 0.000565271159307,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741067101,
+          "last_feature_candle_open_epoch": 1741067100,
+          "last_raw_candle_volume_quote": 17223.1729835,
+          "probabilities": [
+            0.367201132869,
+            0.30523219755,
+            0.327566669582
+          ],
+          "target_pct": 0.000396082989251,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741068001,
+          "last_feature_candle_open_epoch": 1741068000,
+          "last_raw_candle_volume_quote": 200799.9214899,
+          "probabilities": [
+            0.366623118073,
+            0.299876028111,
+            0.333500853816
+          ],
+          "target_pct": 0.000227567442037,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741068901,
+          "last_feature_candle_open_epoch": 1741068900,
+          "last_raw_candle_volume_quote": 636.3342041,
+          "probabilities": [
+            0.269945299896,
+            0.295913129178,
+            0.434141570926
+          ],
+          "target_pct": 0.000740274653411,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741069801,
+          "last_feature_candle_open_epoch": 1741069800,
+          "last_raw_candle_volume_quote": 39533.1452902,
+          "probabilities": [
+            0.346205773001,
+            0.37051314784,
+            0.283281079159
+          ],
+          "target_pct": 0.000814165816252,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741070701,
+          "last_feature_candle_open_epoch": 1741070700,
+          "last_raw_candle_volume_quote": 40366.3361059,
+          "probabilities": [
+            0.261340802726,
+            0.280724971065,
+            0.457934226209
+          ],
+          "target_pct": 0.000844443716617,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741071601,
+          "last_feature_candle_open_epoch": 1741071600,
+          "last_raw_candle_volume_quote": 32190.9148441,
+          "probabilities": [
+            0.261479066985,
+            0.280402361631,
+            0.458118571383
+          ],
+          "target_pct": 0.000796981735071,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741072501,
+          "last_feature_candle_open_epoch": 1741072500,
+          "last_raw_candle_volume_quote": 2074.859105,
+          "probabilities": [
+            0.284628891134,
+            0.267680188075,
+            0.447690920791
+          ],
+          "target_pct": 0.000433560535273,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741073401,
+          "last_feature_candle_open_epoch": 1741073400,
+          "last_raw_candle_volume_quote": 33905.3597431,
+          "probabilities": [
+            0.282095282863,
+            0.276836669564,
+            0.441068047573
+          ],
+          "target_pct": 0.000569863413388,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741074301,
+          "last_feature_candle_open_epoch": 1741074300,
+          "last_raw_candle_volume_quote": 113392.3962163,
+          "probabilities": [
+            0.282977198392,
+            0.277733270247,
+            0.439289531361
+          ],
+          "target_pct": 0.000395045536913,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741075201,
+          "last_feature_candle_open_epoch": 1741075200,
+          "last_raw_candle_volume_quote": 127283.9035813,
+          "probabilities": [
+            0.28305214137,
+            0.266311800342,
+            0.450636058288
+          ],
+          "target_pct": 0.000498071355437,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741076101,
+          "last_feature_candle_open_epoch": 1741076100,
+          "last_raw_candle_volume_quote": 55375.9624269,
+          "probabilities": [
+            0.285317762914,
+            0.268090181907,
+            0.446592055179
+          ],
+          "target_pct": 0.00046178527185,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741077001,
+          "last_feature_candle_open_epoch": 1741077000,
+          "last_raw_candle_volume_quote": 17056.0125989,
+          "probabilities": [
+            0.257779464897,
+            0.289258429444,
+            0.452962105659
+          ],
+          "target_pct": 0.000944164394758,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741077901,
+          "last_feature_candle_open_epoch": 1741077900,
+          "last_raw_candle_volume_quote": 3549.9180319,
+          "probabilities": [
+            0.265025148656,
+            0.275245673535,
+            0.459729177809
+          ],
+          "target_pct": 0.000250055036097,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741078801,
+          "last_feature_candle_open_epoch": 1741078800,
+          "last_raw_candle_volume_quote": 18860.8444938,
+          "probabilities": [
+            0.260091588836,
+            0.290367972239,
+            0.449540438925
+          ],
+          "target_pct": 0.001034456439123,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741079701,
+          "last_feature_candle_open_epoch": 1741079700,
+          "last_raw_candle_volume_quote": 26050.3732573,
+          "probabilities": [
+            0.269520134215,
+            0.291912674174,
+            0.438567191611
+          ],
+          "target_pct": 0.000574055118596,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741080601,
+          "last_feature_candle_open_epoch": 1741080600,
+          "last_raw_candle_volume_quote": 4340.4877939,
+          "probabilities": [
+            0.263282137059,
+            0.274301982047,
+            0.462415880894
+          ],
+          "target_pct": 0.00048019875847,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741081501,
+          "last_feature_candle_open_epoch": 1741081500,
+          "last_raw_candle_volume_quote": 439575.2758027,
+          "probabilities": [
+            0.336007178788,
+            0.353906296612,
+            0.3100865246
+          ],
+          "target_pct": 0.000346936414547,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741082401,
+          "last_feature_candle_open_epoch": 1741082400,
+          "last_raw_candle_volume_quote": 474.8511368,
+          "probabilities": [
+            0.264027517276,
+            0.274174805914,
+            0.46179767681
+          ],
+          "target_pct": 0.00033732591566,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741083301,
+          "last_feature_candle_open_epoch": 1741083300,
+          "last_raw_candle_volume_quote": 81037.0546338,
+          "probabilities": [
+            0.260454073601,
+            0.273042229222,
+            0.466503697177
+          ],
+          "target_pct": 0.000211697927778,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741084201,
+          "last_feature_candle_open_epoch": 1741084200,
+          "last_raw_candle_volume_quote": 6576.6040968,
+          "probabilities": [
+            0.265272474735,
+            0.273666913506,
+            0.461060611759
+          ],
+          "target_pct": 0.000379339638312,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741085101,
+          "last_feature_candle_open_epoch": 1741085100,
+          "last_raw_candle_volume_quote": 446.9737407,
+          "probabilities": [
+            0.261588728775,
+            0.281122737274,
+            0.457288533951
+          ],
+          "target_pct": 0.000594284628268,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741086001,
+          "last_feature_candle_open_epoch": 1741086000,
+          "last_raw_candle_volume_quote": 6271.0237304,
+          "probabilities": [
+            0.262839749232,
+            0.272360405416,
+            0.464799845353
+          ],
+          "target_pct": 0.0003676726472,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741086901,
+          "last_feature_candle_open_epoch": 1741086900,
+          "last_raw_candle_volume_quote": 40485.3184814,
+          "probabilities": [
+            0.2342278992,
+            0.401941043954,
+            0.363831056845
+          ],
+          "target_pct": 0.000897315477279,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741087801,
+          "last_feature_candle_open_epoch": 1741087800,
+          "last_raw_candle_volume_quote": 10736.2696616,
+          "probabilities": [
+            0.262969106606,
+            0.283342014206,
+            0.453688879189
+          ],
+          "target_pct": 0.000737231859763,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741088701,
+          "last_feature_candle_open_epoch": 1741088700,
+          "last_raw_candle_volume_quote": 80015.7215733,
+          "probabilities": [
+            0.261744579943,
+            0.277707968562,
+            0.460547451495
+          ],
+          "target_pct": 0.000523994894657,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741089601,
+          "last_feature_candle_open_epoch": 1741089600,
+          "last_raw_candle_volume_quote": 183966.213343,
+          "probabilities": [
+            0.265337956307,
+            0.275028605064,
+            0.459633438629
+          ],
+          "target_pct": 0.000433768600298,
+          "signal": 0,
+          "direct_all_rows_prediction_check": true
+        },
+        {
+          "observed_epoch": 1741090501,
+          "last_feature_candle_open_epoch": 1741090500,
+          "last_raw_candle_volume_quote": 1375.2153584,
+          "probabilities": [
+            0.260395406897,
+            0.271629494761,
+            0.467975098342
+          ],
+          "target_pct": 0.000450676426187,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741091401,
+          "last_feature_candle_open_epoch": 1741091400,
+          "last_raw_candle_volume_quote": 14132.2606352,
+          "probabilities": [
+            0.285752216233,
+            0.268155438568,
+            0.4460923452
+          ],
+          "target_pct": 0.00064925476029,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741092301,
+          "last_feature_candle_open_epoch": 1741092300,
+          "last_raw_candle_volume_quote": 126.6044702,
+          "probabilities": [
+            0.261860168243,
+            0.281117835377,
+            0.45702199638
+          ],
+          "target_pct": 0.000519524129109,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741093201,
+          "last_feature_candle_open_epoch": 1741093200,
+          "last_raw_candle_volume_quote": 1812.6472495,
+          "probabilities": [
+            0.263605383926,
+            0.274550517359,
+            0.461844098716
+          ],
+          "target_pct": 0.000737021040295,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741094101,
+          "last_feature_candle_open_epoch": 1741094100,
+          "last_raw_candle_volume_quote": 8106.4912545,
+          "probabilities": [
+            0.239843801861,
+            0.399670964796,
+            0.360485233343
+          ],
+          "target_pct": 0.000973626924284,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741095001,
+          "last_feature_candle_open_epoch": 1741095000,
+          "last_raw_candle_volume_quote": 2931.9903221,
+          "probabilities": [
+            0.279580012047,
+            0.407464717591,
+            0.312955270362
+          ],
+          "target_pct": 0.001195703144013,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741095901,
+          "last_feature_candle_open_epoch": 1741095900,
+          "last_raw_candle_volume_quote": 8728.0934849,
+          "probabilities": [
+            0.261832246408,
+            0.331548612695,
+            0.406619140897
+          ],
+          "target_pct": 0.001591070830919,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741096801,
+          "last_feature_candle_open_epoch": 1741096800,
+          "last_raw_candle_volume_quote": 44645.3206228,
+          "probabilities": [
+            0.321626072767,
+            0.26965656194,
+            0.408717365293
+          ],
+          "target_pct": 0.000612535859079,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741097701,
+          "last_feature_candle_open_epoch": 1741097700,
+          "last_raw_candle_volume_quote": 10371.9147998,
+          "probabilities": [
+            0.281572665387,
+            0.279228811226,
+            0.439198523387
+          ],
+          "target_pct": 0.000791922976322,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741098601,
+          "last_feature_candle_open_epoch": 1741098600,
+          "last_raw_candle_volume_quote": 379337.3051779,
+          "probabilities": [
+            0.269306128328,
+            0.327024862183,
+            0.403669009489
+          ],
+          "target_pct": 0.000883529616264,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741099501,
+          "last_feature_candle_open_epoch": 1741099500,
+          "last_raw_candle_volume_quote": 195390.7600138,
+          "probabilities": [
+            0.246406541205,
+            0.500078271124,
+            0.253515187671
+          ],
+          "target_pct": 0.003750945912022,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741100401,
+          "last_feature_candle_open_epoch": 1741100400,
+          "last_raw_candle_volume_quote": 237577.1967111,
+          "probabilities": [
+            0.265845721101,
+            0.434555272704,
+            0.299599006195
+          ],
+          "target_pct": 0.001671192936079,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741101301,
+          "last_feature_candle_open_epoch": 1741101300,
+          "last_raw_candle_volume_quote": 328281.5915302,
+          "probabilities": [
+            0.276789872081,
+            0.399733411246,
+            0.323476716674
+          ],
+          "target_pct": 0.001175561187822,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741102201,
+          "last_feature_candle_open_epoch": 1741102200,
+          "last_raw_candle_volume_quote": 312577.7361596,
+          "probabilities": [
+            0.283044549278,
+            0.397459439598,
+            0.319496011124
+          ],
+          "target_pct": 0.00196451271527,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741103101,
+          "last_feature_candle_open_epoch": 1741103100,
+          "last_raw_candle_volume_quote": 18162.8977807,
+          "probabilities": [
+            0.240421410283,
+            0.408222209109,
+            0.351356380608
+          ],
+          "target_pct": 0.002059528145858,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741104001,
+          "last_feature_candle_open_epoch": 1741104000,
+          "last_raw_candle_volume_quote": 184757.3440757,
+          "probabilities": [
+            0.258566909235,
+            0.272368685933,
+            0.469064404832
+          ],
+          "target_pct": 0.000650911387737,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741104901,
+          "last_feature_candle_open_epoch": 1741104900,
+          "last_raw_candle_volume_quote": 29203.2468234,
+          "probabilities": [
+            0.214522117847,
+            0.391717297436,
+            0.393760584717
+          ],
+          "target_pct": 0.001471912294499,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741105801,
+          "last_feature_candle_open_epoch": 1741105800,
+          "last_raw_candle_volume_quote": 121488.9043102,
+          "probabilities": [
+            0.275388388807,
+            0.416063610837,
+            0.308548000356
+          ],
+          "target_pct": 0.001497515699824,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741106701,
+          "last_feature_candle_open_epoch": 1741106700,
+          "last_raw_candle_volume_quote": 21542.559652,
+          "probabilities": [
+            0.210007377005,
+            0.403896333466,
+            0.386096289529
+          ],
+          "target_pct": 0.001134757363085,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741107601,
+          "last_feature_candle_open_epoch": 1741107600,
+          "last_raw_candle_volume_quote": 154519.5780149,
+          "probabilities": [
+            0.268741984893,
+            0.312569143179,
+            0.418688871928
+          ],
+          "target_pct": 0.000911132528154,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741108501,
+          "last_feature_candle_open_epoch": 1741108500,
+          "last_raw_candle_volume_quote": 64061.6168477,
+          "probabilities": [
+            0.264118981774,
+            0.276963383578,
+            0.458917634648
+          ],
+          "target_pct": 0.000448429690752,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741109401,
+          "last_feature_candle_open_epoch": 1741109400,
+          "last_raw_candle_volume_quote": 627050.1022462,
+          "probabilities": [
+            0.350297282887,
+            0.356586813946,
+            0.293115903166
+          ],
+          "target_pct": 0.000890751879981,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741110301,
+          "last_feature_candle_open_epoch": 1741110300,
+          "last_raw_candle_volume_quote": 208931.3596073,
+          "probabilities": [
+            0.307669330349,
+            0.442320677068,
+            0.250009992583
+          ],
+          "target_pct": 0.001549957109318,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741111201,
+          "last_feature_candle_open_epoch": 1741111200,
+          "last_raw_candle_volume_quote": 156412.3446302,
+          "probabilities": [
+            0.350529573648,
+            0.362462328336,
+            0.287008098015
+          ],
+          "target_pct": 0.000557098250691,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741112101,
+          "last_feature_candle_open_epoch": 1741112100,
+          "last_raw_candle_volume_quote": 665895.5432567,
+          "probabilities": [
+            0.349534314756,
+            0.360968212562,
+            0.289497472682
+          ],
+          "target_pct": 0.000796564823562,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741113001,
+          "last_feature_candle_open_epoch": 1741113000,
+          "last_raw_candle_volume_quote": 109627.963737,
+          "probabilities": [
+            0.350434488127,
+            0.361348553522,
+            0.28821695835
+          ],
+          "target_pct": 0.000674036999013,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741113901,
+          "last_feature_candle_open_epoch": 1741113900,
+          "last_raw_candle_volume_quote": 167035.7233719,
+          "probabilities": [
+            0.349470060607,
+            0.36198757086,
+            0.288542368533
+          ],
+          "target_pct": 0.000557171857007,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741114801,
+          "last_feature_candle_open_epoch": 1741114800,
+          "last_raw_candle_volume_quote": 14483.305342,
+          "probabilities": [
+            0.352140878511,
+            0.361849313561,
+            0.286009807927
+          ],
+          "target_pct": 0.001343626136173,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741115701,
+          "last_feature_candle_open_epoch": 1741115700,
+          "last_raw_candle_volume_quote": 1125665.9261084,
+          "probabilities": [
+            0.311633589163,
+            0.434694146087,
+            0.25367226475
+          ],
+          "target_pct": 0.001531272268285,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741116601,
+          "last_feature_candle_open_epoch": 1741116600,
+          "last_raw_candle_volume_quote": 590153.214931,
+          "probabilities": [
+            0.320368818989,
+            0.420810324946,
+            0.258820856064
+          ],
+          "target_pct": 0.001761782001425,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741117501,
+          "last_feature_candle_open_epoch": 1741117500,
+          "last_raw_candle_volume_quote": 94666.6714779,
+          "probabilities": [
+            0.348028708109,
+            0.367334937954,
+            0.284636353937
+          ],
+          "target_pct": 0.000494743699181,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741118401,
+          "last_feature_candle_open_epoch": 1741118400,
+          "last_raw_candle_volume_quote": 2788.1281654,
+          "probabilities": [
+            0.335971167779,
+            0.377823283443,
+            0.286205548778
+          ],
+          "target_pct": 0.000632788915944,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741119301,
+          "last_feature_candle_open_epoch": 1741119300,
+          "last_raw_candle_volume_quote": 2061.7183234,
+          "probabilities": [
+            0.365625522088,
+            0.296164165136,
+            0.338210312776
+          ],
+          "target_pct": 0.000393239274515,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741120201,
+          "last_feature_candle_open_epoch": 1741120200,
+          "last_raw_candle_volume_quote": 230430.8914827,
+          "probabilities": [
+            0.303430769015,
+            0.454962126904,
+            0.241607104081
+          ],
+          "target_pct": 0.001099695779128,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741121101,
+          "last_feature_candle_open_epoch": 1741121100,
+          "last_raw_candle_volume_quote": 231193.7448765,
+          "probabilities": [
+            0.347972392904,
+            0.368704197125,
+            0.283323409971
+          ],
+          "target_pct": 0.000608085990918,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741122001,
+          "last_feature_candle_open_epoch": 1741122000,
+          "last_raw_candle_volume_quote": 187711.2406537,
+          "probabilities": [
+            0.316421411492,
+            0.429821825709,
+            0.253756762798
+          ],
+          "target_pct": 0.002903965445182,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741122901,
+          "last_feature_candle_open_epoch": 1741122900,
+          "last_raw_candle_volume_quote": 23795.1001193,
+          "probabilities": [
+            0.348255723506,
+            0.365666267608,
+            0.286078008885
+          ],
+          "target_pct": 0.000852555276814,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741123801,
+          "last_feature_candle_open_epoch": 1741123800,
+          "last_raw_candle_volume_quote": 41391.6520859,
+          "probabilities": [
+            0.299825359528,
+            0.460723388925,
+            0.239451251547
+          ],
+          "target_pct": 0.002279855823361,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741124701,
+          "last_feature_candle_open_epoch": 1741124700,
+          "last_raw_candle_volume_quote": 2585.8163026,
+          "probabilities": [
+            0.320374614122,
+            0.411559837722,
+            0.268065548156
+          ],
+          "target_pct": 0.000946431340844,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741125601,
+          "last_feature_candle_open_epoch": 1741125600,
+          "last_raw_candle_volume_quote": 8406.2863883,
+          "probabilities": [
+            0.342668379566,
+            0.360587342865,
+            0.296744277568
+          ],
+          "target_pct": 0.000982753686408,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741126501,
+          "last_feature_candle_open_epoch": 1741126500,
+          "last_raw_candle_volume_quote": 19336.0137255,
+          "probabilities": [
+            0.370291502571,
+            0.27438916907,
+            0.355319328359
+          ],
+          "target_pct": 0.000245889273014,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741127401,
+          "last_feature_candle_open_epoch": 1741127400,
+          "last_raw_candle_volume_quote": 1746.6917919,
+          "probabilities": [
+            0.345853077316,
+            0.360817337802,
+            0.293329584882
+          ],
+          "target_pct": 0.000603477252815,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741128301,
+          "last_feature_candle_open_epoch": 1741128300,
+          "last_raw_candle_volume_quote": 101.0540305,
+          "probabilities": [
+            0.353546361834,
+            0.267714242965,
+            0.3787393952
+          ],
+          "target_pct": 0.000330737969039,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741129201,
+          "last_feature_candle_open_epoch": 1741129200,
+          "last_raw_candle_volume_quote": 225267.2313473,
+          "probabilities": [
+            0.349777916834,
+            0.362234832273,
+            0.287987250893
+          ],
+          "target_pct": 0.000611326692507,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741130101,
+          "last_feature_candle_open_epoch": 1741130100,
+          "last_raw_candle_volume_quote": 567.9681842,
+          "probabilities": [
+            0.352265616869,
+            0.289136208848,
+            0.358598174283
+          ],
+          "target_pct": 0.000368074010785,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741131001,
+          "last_feature_candle_open_epoch": 1741131000,
+          "last_raw_candle_volume_quote": 3719.3978197,
+          "probabilities": [
+            0.356793275166,
+            0.277657589262,
+            0.365549135572
+          ],
+          "target_pct": 0.000235984172058,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741131901,
+          "last_feature_candle_open_epoch": 1741131900,
+          "last_raw_candle_volume_quote": 4534.72704,
+          "probabilities": [
+            0.356369769509,
+            0.276408948769,
+            0.367221281722
+          ],
+          "target_pct": 0.000382038915261,
+          "signal": 0,
+          "direct_all_rows_prediction_check": true
+        }
+      ],
+      "expanding_window_is_diagnostic": true,
+      "expanding_non_null_rows": 85926,
+      "expanding_max_probabilities": [
+        0.372079461054,
+        0.538769676413,
+        0.475494786079
+      ],
+      "expanding_threshold_candidates": 0,
+      "expanding_threshold_candidate_runs": 0,
+      "first_exact_checks_from_expanding": []
+    },
+    {
+      "session": "2025-03-06",
+      "prior_context_session": "2025-03-05",
+      "daily_sha256": "b124bdf41d138f3f357802dfd8f5d524ad41261b8ba56d8f32538c3193c441c7",
+      "context_sha256": "991848c0c30c9dc9c81b21761fd7c009ab55042a1162e26cd741006e0f76ddb9",
+      "source_clock": "close of one-second BTCUSDT candle; full published 1,000-bar producer then pinned controller handler",
+      "exact_grid_seconds": 900,
+      "exact_grid_count": 96,
+      "exact_signal_counts": {
+        "0": 96
+      },
+      "exact_grid_max_probabilities": [
+        0.486704641864,
+        0.478129234787,
+        0.33937750109
+      ],
+      "exact_grid": [
+        {
+          "observed_epoch": 1741219201,
+          "last_feature_candle_open_epoch": 1741219200,
+          "last_raw_candle_volume_quote": 501458.1052043,
+          "probabilities": [
+            0.471716302887,
+            0.32925647719,
+            0.199027219924
+          ],
+          "target_pct": 0.000316893229447,
+          "signal": 0,
+          "direct_all_rows_prediction_check": true
+        },
+        {
+          "observed_epoch": 1741220101,
+          "last_feature_candle_open_epoch": 1741220100,
+          "last_raw_candle_volume_quote": 3047.4157299,
+          "probabilities": [
+            0.454761732964,
+            0.339939280982,
+            0.205298986054
+          ],
+          "target_pct": 0.000312212588066,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741221001,
+          "last_feature_candle_open_epoch": 1741221000,
+          "last_raw_candle_volume_quote": 1171.1950704,
+          "probabilities": [
+            0.430847385814,
+            0.364790121412,
+            0.204362492774
+          ],
+          "target_pct": 0.000424863025668,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741221901,
+          "last_feature_candle_open_epoch": 1741221900,
+          "last_raw_candle_volume_quote": 12887.0847056,
+          "probabilities": [
+            0.479434549938,
+            0.327178458214,
+            0.193386991848
+          ],
+          "target_pct": 0.000540588023298,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741222801,
+          "last_feature_candle_open_epoch": 1741222800,
+          "last_raw_candle_volume_quote": 55220.1047768,
+          "probabilities": [
+            0.452541222982,
+            0.333322910774,
+            0.214135866244
+          ],
+          "target_pct": 0.000308238311045,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741223701,
+          "last_feature_candle_open_epoch": 1741223700,
+          "last_raw_candle_volume_quote": 187.167624,
+          "probabilities": [
+            0.417411670132,
+            0.41428003399,
+            0.168308295878
+          ],
+          "target_pct": 0.000576954002933,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741224601,
+          "last_feature_candle_open_epoch": 1741224600,
+          "last_raw_candle_volume_quote": 108562.559896,
+          "probabilities": [
+            0.470848514031,
+            0.320793645628,
+            0.208357840341
+          ],
+          "target_pct": 0.000380451592936,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741225501,
+          "last_feature_candle_open_epoch": 1741225500,
+          "last_raw_candle_volume_quote": 166.8475132,
+          "probabilities": [
+            0.366223132649,
+            0.465891066854,
+            0.167885800497
+          ],
+          "target_pct": 0.000633641348767,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741226401,
+          "last_feature_candle_open_epoch": 1741226400,
+          "last_raw_candle_volume_quote": 9055.9337493,
+          "probabilities": [
+            0.45298088932,
+            0.342038074236,
+            0.204981036445
+          ],
+          "target_pct": 0.000534405068331,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741227301,
+          "last_feature_candle_open_epoch": 1741227300,
+          "last_raw_candle_volume_quote": 33913.8556035,
+          "probabilities": [
+            0.346717313402,
+            0.474513752085,
+            0.178768934513
+          ],
+          "target_pct": 0.00102894742916,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741228201,
+          "last_feature_candle_open_epoch": 1741228200,
+          "last_raw_candle_volume_quote": 30829.5415523,
+          "probabilities": [
+            0.447905821128,
+            0.343833264532,
+            0.20826091434
+          ],
+          "target_pct": 0.000384062717924,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741229101,
+          "last_feature_candle_open_epoch": 1741229100,
+          "last_raw_candle_volume_quote": 2911.7856076,
+          "probabilities": [
+            0.485674984896,
+            0.318083461992,
+            0.196241553111
+          ],
+          "target_pct": 0.000424504644091,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741230001,
+          "last_feature_candle_open_epoch": 1741230000,
+          "last_raw_candle_volume_quote": 41082.2618666,
+          "probabilities": [
+            0.410288002966,
+            0.410395539741,
+            0.179316457293
+          ],
+          "target_pct": 0.000862611500403,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741230901,
+          "last_feature_candle_open_epoch": 1741230900,
+          "last_raw_candle_volume_quote": 2070.0049676,
+          "probabilities": [
+            0.374795158657,
+            0.454686869414,
+            0.170517971929
+          ],
+          "target_pct": 0.001226540957738,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741231801,
+          "last_feature_candle_open_epoch": 1741231800,
+          "last_raw_candle_volume_quote": 1407.6140544,
+          "probabilities": [
+            0.395277743709,
+            0.409101636674,
+            0.195620619616
+          ],
+          "target_pct": 0.000533604648263,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741232701,
+          "last_feature_candle_open_epoch": 1741232700,
+          "last_raw_candle_volume_quote": 82096.5065536,
+          "probabilities": [
+            0.420703268387,
+            0.366395981252,
+            0.212900750361
+          ],
+          "target_pct": 0.000272241651433,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741233601,
+          "last_feature_candle_open_epoch": 1741233600,
+          "last_raw_candle_volume_quote": 68795.362703,
+          "probabilities": [
+            0.474983436308,
+            0.330948647788,
+            0.194067915904
+          ],
+          "target_pct": 0.000369950571608,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741234501,
+          "last_feature_candle_open_epoch": 1741234500,
+          "last_raw_candle_volume_quote": 2657.6094309,
+          "probabilities": [
+            0.414383011484,
+            0.410873752927,
+            0.17474323559
+          ],
+          "target_pct": 0.000350053914393,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741235401,
+          "last_feature_candle_open_epoch": 1741235400,
+          "last_raw_candle_volume_quote": 4788.6113016,
+          "probabilities": [
+            0.463138970069,
+            0.326139828305,
+            0.210721201627
+          ],
+          "target_pct": 0.000175561873581,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741236301,
+          "last_feature_candle_open_epoch": 1741236300,
+          "last_raw_candle_volume_quote": 2027.699863,
+          "probabilities": [
+            0.350937109166,
+            0.469182460006,
+            0.179880430828
+          ],
+          "target_pct": 0.000857278114939,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741237201,
+          "last_feature_candle_open_epoch": 1741237200,
+          "last_raw_candle_volume_quote": 100402.5313611,
+          "probabilities": [
+            0.40951526051,
+            0.40765724261,
+            0.18282749688
+          ],
+          "target_pct": 0.000721384120325,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741238101,
+          "last_feature_candle_open_epoch": 1741238100,
+          "last_raw_candle_volume_quote": 19506.3112473,
+          "probabilities": [
+            0.394161770168,
+            0.411469891706,
+            0.194368338126
+          ],
+          "target_pct": 0.000380744249527,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741239001,
+          "last_feature_candle_open_epoch": 1741239000,
+          "last_raw_candle_volume_quote": 40057.8639912,
+          "probabilities": [
+            0.457957731098,
+            0.336424737762,
+            0.20561753114
+          ],
+          "target_pct": 0.000320801456698,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741239901,
+          "last_feature_candle_open_epoch": 1741239900,
+          "last_raw_candle_volume_quote": 30450.8313921,
+          "probabilities": [
+            0.459705229777,
+            0.333634902586,
+            0.206659867637
+          ],
+          "target_pct": 0.000342365742894,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741240801,
+          "last_feature_candle_open_epoch": 1741240800,
+          "last_raw_candle_volume_quote": 460216.5671266,
+          "probabilities": [
+            0.457375556231,
+            0.327462494336,
+            0.215161949433
+          ],
+          "target_pct": 0.000295381697567,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741241701,
+          "last_feature_candle_open_epoch": 1741241700,
+          "last_raw_candle_volume_quote": 7450.5641968,
+          "probabilities": [
+            0.467109032895,
+            0.333990226387,
+            0.198900740718
+          ],
+          "target_pct": 0.000375651868874,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741242601,
+          "last_feature_candle_open_epoch": 1741242600,
+          "last_raw_candle_volume_quote": 7451.4560973,
+          "probabilities": [
+            0.46404919172,
+            0.328535777489,
+            0.207415030791
+          ],
+          "target_pct": 0.000263449463906,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741243501,
+          "last_feature_candle_open_epoch": 1741243500,
+          "last_raw_candle_volume_quote": 39309.3542634,
+          "probabilities": [
+            0.410346772112,
+            0.424094037295,
+            0.165559190593
+          ],
+          "target_pct": 0.000491674372356,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741244401,
+          "last_feature_candle_open_epoch": 1741244400,
+          "last_raw_candle_volume_quote": 429.2477638,
+          "probabilities": [
+            0.47883523325,
+            0.320003426495,
+            0.201161340255
+          ],
+          "target_pct": 0.000424666964308,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741245301,
+          "last_feature_candle_open_epoch": 1741245300,
+          "last_raw_candle_volume_quote": 101424.084939,
+          "probabilities": [
+            0.448863680234,
+            0.353741236246,
+            0.19739508352
+          ],
+          "target_pct": 0.000446899624762,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741246201,
+          "last_feature_candle_open_epoch": 1741246200,
+          "last_raw_candle_volume_quote": 14999.8840589,
+          "probabilities": [
+            0.470782305584,
+            0.320836052899,
+            0.208381641517
+          ],
+          "target_pct": 0.000275798881807,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741247101,
+          "last_feature_candle_open_epoch": 1741247100,
+          "last_raw_candle_volume_quote": 96260.3266402,
+          "probabilities": [
+            0.475913228096,
+            0.31965647992,
+            0.204430291984
+          ],
+          "target_pct": 0.000228955889425,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741248001,
+          "last_feature_candle_open_epoch": 1741248000,
+          "last_raw_candle_volume_quote": 20341.9759203,
+          "probabilities": [
+            0.486704641864,
+            0.311150420063,
+            0.202144938074
+          ],
+          "target_pct": 0.000279854070484,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741248901,
+          "last_feature_candle_open_epoch": 1741248900,
+          "last_raw_candle_volume_quote": 8490.5860824,
+          "probabilities": [
+            0.452588778446,
+            0.343412200512,
+            0.203999021042
+          ],
+          "target_pct": 0.000278939413224,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741249801,
+          "last_feature_candle_open_epoch": 1741249800,
+          "last_raw_candle_volume_quote": 84863.6308121,
+          "probabilities": [
+            0.409519775162,
+            0.407416349328,
+            0.18306387551
+          ],
+          "target_pct": 0.000496556582211,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741250701,
+          "last_feature_candle_open_epoch": 1741250700,
+          "last_raw_candle_volume_quote": 840.0211728,
+          "probabilities": [
+            0.406580874999,
+            0.407796983261,
+            0.18562214174
+          ],
+          "target_pct": 0.000436763128878,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741251601,
+          "last_feature_candle_open_epoch": 1741251600,
+          "last_raw_candle_volume_quote": 3481.2508896,
+          "probabilities": [
+            0.388138594472,
+            0.413152902709,
+            0.198708502819
+          ],
+          "target_pct": 0.000365544889532,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741252501,
+          "last_feature_candle_open_epoch": 1741252500,
+          "last_raw_candle_volume_quote": 4592.3739624,
+          "probabilities": [
+            0.428758462502,
+            0.357019347465,
+            0.214222190033
+          ],
+          "target_pct": 0.000362870639431,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741253401,
+          "last_feature_candle_open_epoch": 1741253400,
+          "last_raw_candle_volume_quote": 52442.4293351,
+          "probabilities": [
+            0.354273334192,
+            0.471848935661,
+            0.173877730147
+          ],
+          "target_pct": 0.000826379434445,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741254301,
+          "last_feature_candle_open_epoch": 1741254300,
+          "last_raw_candle_volume_quote": 404.5241795,
+          "probabilities": [
+            0.391444993325,
+            0.431454056548,
+            0.177100950127
+          ],
+          "target_pct": 0.000394099234182,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741255201,
+          "last_feature_candle_open_epoch": 1741255200,
+          "last_raw_candle_volume_quote": 2207.9994357,
+          "probabilities": [
+            0.484397435069,
+            0.311631336502,
+            0.203971228429
+          ],
+          "target_pct": 0.000230135959984,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741256101,
+          "last_feature_candle_open_epoch": 1741256100,
+          "last_raw_candle_volume_quote": 322058.8135305,
+          "probabilities": [
+            0.472008501734,
+            0.325669568115,
+            0.202321930151
+          ],
+          "target_pct": 0.000344140214735,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741257001,
+          "last_feature_candle_open_epoch": 1741257000,
+          "last_raw_candle_volume_quote": 77619.2972427,
+          "probabilities": [
+            0.402308692375,
+            0.41857366324,
+            0.179117644385
+          ],
+          "target_pct": 0.000721376425082,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741257901,
+          "last_feature_candle_open_epoch": 1741257900,
+          "last_raw_candle_volume_quote": 239.0974272,
+          "probabilities": [
+            0.44634754698,
+            0.345328319865,
+            0.208324133155
+          ],
+          "target_pct": 0.000361081413034,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741258801,
+          "last_feature_candle_open_epoch": 1741258800,
+          "last_raw_candle_volume_quote": 85402.6264579,
+          "probabilities": [
+            0.48465900992,
+            0.31429187554,
+            0.20104911454
+          ],
+          "target_pct": 0.000240771228793,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741259701,
+          "last_feature_candle_open_epoch": 1741259700,
+          "last_raw_candle_volume_quote": 3842.6029205,
+          "probabilities": [
+            0.421566404577,
+            0.401210529436,
+            0.177223065987
+          ],
+          "target_pct": 0.000472554081484,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741260601,
+          "last_feature_candle_open_epoch": 1741260600,
+          "last_raw_candle_volume_quote": 26294.7858908,
+          "probabilities": [
+            0.45231066974,
+            0.328038593325,
+            0.219650736935
+          ],
+          "target_pct": 0.000128178747523,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741261501,
+          "last_feature_candle_open_epoch": 1741261500,
+          "last_raw_candle_volume_quote": 7403.1913434,
+          "probabilities": [
+            0.44687665161,
+            0.355512421314,
+            0.197610927076
+          ],
+          "target_pct": 0.000207159199436,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741262401,
+          "last_feature_candle_open_epoch": 1741262400,
+          "last_raw_candle_volume_quote": 42297.2902402,
+          "probabilities": [
+            0.469127369885,
+            0.337394911767,
+            0.193477718348
+          ],
+          "target_pct": 0.00026092634173,
+          "signal": 0,
+          "direct_all_rows_prediction_check": true
+        },
+        {
+          "observed_epoch": 1741263301,
+          "last_feature_candle_open_epoch": 1741263300,
+          "last_raw_candle_volume_quote": 4310.6107837,
+          "probabilities": [
+            0.483538023236,
+            0.311834418752,
+            0.204627558013
+          ],
+          "target_pct": 0.000262142251018,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741264201,
+          "last_feature_candle_open_epoch": 1741264200,
+          "last_raw_candle_volume_quote": 16839.0106909,
+          "probabilities": [
+            0.397149719407,
+            0.408968102549,
+            0.193882178045
+          ],
+          "target_pct": 0.000397156548028,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741265101,
+          "last_feature_candle_open_epoch": 1741265100,
+          "last_raw_candle_volume_quote": 476.3804379,
+          "probabilities": [
+            0.465890785707,
+            0.337803843226,
+            0.196305371066
+          ],
+          "target_pct": 0.000500729487173,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741266001,
+          "last_feature_candle_open_epoch": 1741266000,
+          "last_raw_candle_volume_quote": 30045.6953765,
+          "probabilities": [
+            0.385939855725,
+            0.417106927502,
+            0.196953216773
+          ],
+          "target_pct": 0.000849321151007,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741266901,
+          "last_feature_candle_open_epoch": 1741266900,
+          "last_raw_candle_volume_quote": 28295.0037044,
+          "probabilities": [
+            0.448178340407,
+            0.344380550994,
+            0.207441108599
+          ],
+          "target_pct": 0.00037966576412,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741267801,
+          "last_feature_candle_open_epoch": 1741267800,
+          "last_raw_candle_volume_quote": 2306.9076136,
+          "probabilities": [
+            0.393587149348,
+            0.409739551881,
+            0.196673298771
+          ],
+          "target_pct": 0.000641911230006,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741268701,
+          "last_feature_candle_open_epoch": 1741268700,
+          "last_raw_candle_volume_quote": 720.5029829,
+          "probabilities": [
+            0.411126341365,
+            0.408113488258,
+            0.180760170377
+          ],
+          "target_pct": 0.0003456477868,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741269601,
+          "last_feature_candle_open_epoch": 1741269600,
+          "last_raw_candle_volume_quote": 19702.4262278,
+          "probabilities": [
+            0.356807284268,
+            0.45946994483,
+            0.183722770902
+          ],
+          "target_pct": 0.000901199278927,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741270501,
+          "last_feature_candle_open_epoch": 1741270500,
+          "last_raw_candle_volume_quote": 2120.832136,
+          "probabilities": [
+            0.414009491024,
+            0.406824657177,
+            0.179165851798
+          ],
+          "target_pct": 0.00050180791427,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741271401,
+          "last_feature_candle_open_epoch": 1741271400,
+          "last_raw_candle_volume_quote": 335212.3790613,
+          "probabilities": [
+            0.446437511431,
+            0.335255501956,
+            0.218306986613
+          ],
+          "target_pct": 0.000369626087295,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741272301,
+          "last_feature_candle_open_epoch": 1741272300,
+          "last_raw_candle_volume_quote": 36650.9592713,
+          "probabilities": [
+            0.355105331611,
+            0.462346690494,
+            0.182547977895
+          ],
+          "target_pct": 0.001111115279926,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741273201,
+          "last_feature_candle_open_epoch": 1741273200,
+          "last_raw_candle_volume_quote": 571180.7242589,
+          "probabilities": [
+            0.394033392209,
+            0.407322012032,
+            0.198644595759
+          ],
+          "target_pct": 0.00108991949382,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741274101,
+          "last_feature_candle_open_epoch": 1741274100,
+          "last_raw_candle_volume_quote": 182622.8400083,
+          "probabilities": [
+            0.390346137779,
+            0.412734255285,
+            0.196919606936
+          ],
+          "target_pct": 0.000958562583447,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741275001,
+          "last_feature_candle_open_epoch": 1741275000,
+          "last_raw_candle_volume_quote": 34261.1294438,
+          "probabilities": [
+            0.352104401258,
+            0.468064139744,
+            0.179831458998
+          ],
+          "target_pct": 0.001295860061244,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741275901,
+          "last_feature_candle_open_epoch": 1741275900,
+          "last_raw_candle_volume_quote": 110106.5871407,
+          "probabilities": [
+            0.40150441908,
+            0.402322973267,
+            0.196172607652
+          ],
+          "target_pct": 0.000706041887535,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741276801,
+          "last_feature_candle_open_epoch": 1741276800,
+          "last_raw_candle_volume_quote": 242288.1918887,
+          "probabilities": [
+            0.396488627266,
+            0.406739458395,
+            0.196771914339
+          ],
+          "target_pct": 0.00066281623467,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741277701,
+          "last_feature_candle_open_epoch": 1741277700,
+          "last_raw_candle_volume_quote": 97747.3179942,
+          "probabilities": [
+            0.395671399463,
+            0.408902945607,
+            0.19542565493
+          ],
+          "target_pct": 0.00050390431207,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741278601,
+          "last_feature_candle_open_epoch": 1741278600,
+          "last_raw_candle_volume_quote": 65650.0989605,
+          "probabilities": [
+            0.338908260737,
+            0.478129234787,
+            0.182962504476
+          ],
+          "target_pct": 0.001001373369796,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741279501,
+          "last_feature_candle_open_epoch": 1741279500,
+          "last_raw_candle_volume_quote": 148207.7440382,
+          "probabilities": [
+            0.411297693299,
+            0.404148511232,
+            0.184553795469
+          ],
+          "target_pct": 0.000439640885264,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741280401,
+          "last_feature_candle_open_epoch": 1741280400,
+          "last_raw_candle_volume_quote": 221114.6480117,
+          "probabilities": [
+            0.353095906165,
+            0.464176841591,
+            0.182727252244
+          ],
+          "target_pct": 0.0012365513085,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741281301,
+          "last_feature_candle_open_epoch": 1741281300,
+          "last_raw_candle_volume_quote": 42237.9918835,
+          "probabilities": [
+            0.334648982809,
+            0.398442157006,
+            0.266908860185
+          ],
+          "target_pct": 0.000991182867264,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741282201,
+          "last_feature_candle_open_epoch": 1741282200,
+          "last_raw_candle_volume_quote": 55809.8148485,
+          "probabilities": [
+            0.332316651039,
+            0.397369406096,
+            0.270313942865
+          ],
+          "target_pct": 0.000865948064634,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741283101,
+          "last_feature_candle_open_epoch": 1741283100,
+          "last_raw_candle_volume_quote": 67014.8155084,
+          "probabilities": [
+            0.337408345697,
+            0.391777616366,
+            0.270814037938
+          ],
+          "target_pct": 0.000705010528982,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741284001,
+          "last_feature_candle_open_epoch": 1741284000,
+          "last_raw_candle_volume_quote": 386412.3387725,
+          "probabilities": [
+            0.306715571054,
+            0.452791539089,
+            0.240492889856
+          ],
+          "target_pct": 0.001021039073239,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741284901,
+          "last_feature_candle_open_epoch": 1741284900,
+          "last_raw_candle_volume_quote": 5307.413297,
+          "probabilities": [
+            0.357212091256,
+            0.327559516684,
+            0.31522839206
+          ],
+          "target_pct": 0.000533609452947,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741285801,
+          "last_feature_candle_open_epoch": 1741285800,
+          "last_raw_candle_volume_quote": 12399.9306411,
+          "probabilities": [
+            0.33170300227,
+            0.393898801425,
+            0.274398196305
+          ],
+          "target_pct": 0.000967886228209,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741286701,
+          "last_feature_candle_open_epoch": 1741286700,
+          "last_raw_candle_volume_quote": 59473.5564725,
+          "probabilities": [
+            0.333954242311,
+            0.391648188892,
+            0.274397568796
+          ],
+          "target_pct": 0.00063391873344,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741287601,
+          "last_feature_candle_open_epoch": 1741287600,
+          "last_raw_candle_volume_quote": 18649.6032192,
+          "probabilities": [
+            0.334781346621,
+            0.391635646124,
+            0.273583007255
+          ],
+          "target_pct": 0.000550058001262,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741288501,
+          "last_feature_candle_open_epoch": 1741288500,
+          "last_raw_candle_volume_quote": 12629.51841,
+          "probabilities": [
+            0.334237358508,
+            0.384389707883,
+            0.281372933609
+          ],
+          "target_pct": 0.000439483509953,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741289401,
+          "last_feature_candle_open_epoch": 1741289400,
+          "last_raw_candle_volume_quote": 8919.2419875,
+          "probabilities": [
+            0.340479726795,
+            0.370156692088,
+            0.289363581116
+          ],
+          "target_pct": 0.000850565029855,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741290301,
+          "last_feature_candle_open_epoch": 1741290300,
+          "last_raw_candle_volume_quote": 2747.6604673,
+          "probabilities": [
+            0.311289869556,
+            0.441228799389,
+            0.247481331055
+          ],
+          "target_pct": 0.001438314720875,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741291201,
+          "last_feature_candle_open_epoch": 1741291200,
+          "last_raw_candle_volume_quote": 907198.9094627,
+          "probabilities": [
+            0.302060150849,
+            0.459684334652,
+            0.238255514499
+          ],
+          "target_pct": 0.001414794146921,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741292101,
+          "last_feature_candle_open_epoch": 1741292100,
+          "last_raw_candle_volume_quote": 139714.9880888,
+          "probabilities": [
+            0.3706322405,
+            0.411648680157,
+            0.217719079343
+          ],
+          "target_pct": 0.000475486829746,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741293001,
+          "last_feature_candle_open_epoch": 1741293000,
+          "last_raw_candle_volume_quote": 78303.6299742,
+          "probabilities": [
+            0.366326245724,
+            0.294296253186,
+            0.33937750109
+          ],
+          "target_pct": 0.00036928830539,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741293901,
+          "last_feature_candle_open_epoch": 1741293900,
+          "last_raw_candle_volume_quote": 90300.6703821,
+          "probabilities": [
+            0.307176350449,
+            0.451337430905,
+            0.241486218645
+          ],
+          "target_pct": 0.001220533724487,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741294801,
+          "last_feature_candle_open_epoch": 1741294800,
+          "last_raw_candle_volume_quote": 117207.6466934,
+          "probabilities": [
+            0.333438340514,
+            0.404145463707,
+            0.262416195779
+          ],
+          "target_pct": 0.000493360911461,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741295701,
+          "last_feature_candle_open_epoch": 1741295700,
+          "last_raw_candle_volume_quote": 59101.7112525,
+          "probabilities": [
+            0.348979641099,
+            0.470522980847,
+            0.180497378054
+          ],
+          "target_pct": 0.000882752490409,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741296601,
+          "last_feature_candle_open_epoch": 1741296600,
+          "last_raw_candle_volume_quote": 8.934601,
+          "probabilities": [
+            0.48541799533,
+            0.312032391843,
+            0.202549612827
+          ],
+          "target_pct": 0.000495173434308,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741297501,
+          "last_feature_candle_open_epoch": 1741297500,
+          "last_raw_candle_volume_quote": 612.1903861,
+          "probabilities": [
+            0.417721074802,
+            0.408208207322,
+            0.174070717876
+          ],
+          "target_pct": 0.000615405906189,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741298401,
+          "last_feature_candle_open_epoch": 1741298400,
+          "last_raw_candle_volume_quote": 851163.5552889,
+          "probabilities": [
+            0.353637666102,
+            0.461312536301,
+            0.185049797597
+          ],
+          "target_pct": 0.000366316712588,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741299301,
+          "last_feature_candle_open_epoch": 1741299300,
+          "last_raw_candle_volume_quote": 85655.7247568,
+          "probabilities": [
+            0.430924649073,
+            0.373674764164,
+            0.195400586763
+          ],
+          "target_pct": 0.000399644076535,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741300201,
+          "last_feature_candle_open_epoch": 1741300200,
+          "last_raw_candle_volume_quote": 74.554346,
+          "probabilities": [
+            0.459038999342,
+            0.358356755139,
+            0.182604245519
+          ],
+          "target_pct": 0.000480776583122,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741301101,
+          "last_feature_candle_open_epoch": 1741301100,
+          "last_raw_candle_volume_quote": 3687.6418955,
+          "probabilities": [
+            0.396050391522,
+            0.418143531007,
+            0.185806077471
+          ],
+          "target_pct": 0.001067088230259,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741302001,
+          "last_feature_candle_open_epoch": 1741302000,
+          "last_raw_candle_volume_quote": 156120.3992922,
+          "probabilities": [
+            0.436133187458,
+            0.373062751782,
+            0.190804060759
+          ],
+          "target_pct": 0.00037213818683,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741302901,
+          "last_feature_candle_open_epoch": 1741302900,
+          "last_raw_candle_volume_quote": 109989.6997298,
+          "probabilities": [
+            0.380916420533,
+            0.436458636219,
+            0.182624943248
+          ],
+          "target_pct": 0.000304240431644,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741303801,
+          "last_feature_candle_open_epoch": 1741303800,
+          "last_raw_candle_volume_quote": 298584.3744479,
+          "probabilities": [
+            0.466148514471,
+            0.344284926839,
+            0.189566558691
+          ],
+          "target_pct": 0.000558822090648,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741304701,
+          "last_feature_candle_open_epoch": 1741304700,
+          "last_raw_candle_volume_quote": 109.2769014,
+          "probabilities": [
+            0.406591602461,
+            0.43151163108,
+            0.161896766459
+          ],
+          "target_pct": 0.000603423794133,
+          "signal": 0,
+          "direct_all_rows_prediction_check": true
+        }
+      ],
+      "expanding_window_is_diagnostic": true,
+      "expanding_non_null_rows": 84855,
+      "expanding_max_probabilities": [
+        0.490203972885,
+        0.511911701673,
+        0.359838585339
+      ],
+      "expanding_threshold_candidates": 0,
+      "expanding_threshold_candidate_runs": 0,
+      "first_exact_checks_from_expanding": []
+    },
+    {
+      "session": "2025-03-07",
+      "prior_context_session": "2025-03-06",
+      "daily_sha256": "9cd26025a1e5a8c83ccccb54529a164419e05b46f9798161db17ac026609499f",
+      "context_sha256": "b124bdf41d138f3f357802dfd8f5d524ad41261b8ba56d8f32538c3193c441c7",
+      "source_clock": "close of one-second BTCUSDT candle; full published 1,000-bar producer then pinned controller handler",
+      "exact_grid_seconds": 900,
+      "exact_grid_count": 96,
+      "exact_signal_counts": {
+        "0": 96
+      },
+      "exact_grid_max_probabilities": [
+        0.485119547838,
+        0.49347386102,
+        0.376124157906
+      ],
+      "exact_grid": [
+        {
+          "observed_epoch": 1741305601,
+          "last_feature_candle_open_epoch": 1741305600,
+          "last_raw_candle_volume_quote": 52928.0537378,
+          "probabilities": [
+            0.464735923024,
+            0.335971110469,
+            0.199292966507
+          ],
+          "target_pct": 0.000465632930567,
+          "signal": 0,
+          "direct_all_rows_prediction_check": true
+        },
+        {
+          "observed_epoch": 1741306501,
+          "last_feature_candle_open_epoch": 1741306500,
+          "last_raw_candle_volume_quote": 121666.9738465,
+          "probabilities": [
+            0.338202252339,
+            0.485875752376,
+            0.175921995285
+          ],
+          "target_pct": 0.004058131457912,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741307401,
+          "last_feature_candle_open_epoch": 1741307400,
+          "last_raw_candle_volume_quote": 58225.8467433,
+          "probabilities": [
+            0.317472385745,
+            0.4294958138,
+            0.253031800455
+          ],
+          "target_pct": 0.001933622686526,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741308301,
+          "last_feature_candle_open_epoch": 1741308300,
+          "last_raw_candle_volume_quote": 35745.1980165,
+          "probabilities": [
+            0.320663835792,
+            0.423377629088,
+            0.25595853512
+          ],
+          "target_pct": 0.001374292527365,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741309201,
+          "last_feature_candle_open_epoch": 1741309200,
+          "last_raw_candle_volume_quote": 239880.32422,
+          "probabilities": [
+            0.324341960349,
+            0.416665958538,
+            0.258992081113
+          ],
+          "target_pct": 0.001399567919688,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741310101,
+          "last_feature_candle_open_epoch": 1741310100,
+          "last_raw_candle_volume_quote": 62082.5919328,
+          "probabilities": [
+            0.319105556201,
+            0.425581709775,
+            0.255312734024
+          ],
+          "target_pct": 0.001141959221479,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741311001,
+          "last_feature_candle_open_epoch": 1741311000,
+          "last_raw_candle_volume_quote": 415519.9667193,
+          "probabilities": [
+            0.349624483732,
+            0.353124643041,
+            0.297250873227
+          ],
+          "target_pct": 0.000657822078923,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741311901,
+          "last_feature_candle_open_epoch": 1741311900,
+          "last_raw_candle_volume_quote": 180942.8729006,
+          "probabilities": [
+            0.282342783168,
+            0.49347386102,
+            0.224183355812
+          ],
+          "target_pct": 0.002000623595134,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741312801,
+          "last_feature_candle_open_epoch": 1741312800,
+          "last_raw_candle_volume_quote": 25558.6566638,
+          "probabilities": [
+            0.306014799235,
+            0.450233367267,
+            0.243751833497
+          ],
+          "target_pct": 0.001258534383577,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741313701,
+          "last_feature_candle_open_epoch": 1741313700,
+          "last_raw_candle_volume_quote": 61907.0687373,
+          "probabilities": [
+            0.317845549079,
+            0.428959641242,
+            0.253194809679
+          ],
+          "target_pct": 0.001080086241643,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741314601,
+          "last_feature_candle_open_epoch": 1741314600,
+          "last_raw_candle_volume_quote": 7.877592,
+          "probabilities": [
+            0.356337684104,
+            0.334677682917,
+            0.308984632979
+          ],
+          "target_pct": 0.00047198959734,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741315501,
+          "last_feature_candle_open_epoch": 1741315500,
+          "last_raw_candle_volume_quote": 5974.1076801,
+          "probabilities": [
+            0.32493378469,
+            0.416752590329,
+            0.25831362498
+          ],
+          "target_pct": 0.000838413685557,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741316401,
+          "last_feature_candle_open_epoch": 1741316400,
+          "last_raw_candle_volume_quote": 569769.0595776,
+          "probabilities": [
+            0.351275838293,
+            0.359195052922,
+            0.289529108785
+          ],
+          "target_pct": 0.00056372617673,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741317301,
+          "last_feature_candle_open_epoch": 1741317300,
+          "last_raw_candle_volume_quote": 167.2625391,
+          "probabilities": [
+            0.348438251529,
+            0.364725681533,
+            0.286836066938
+          ],
+          "target_pct": 0.000518374247591,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741318201,
+          "last_feature_candle_open_epoch": 1741318200,
+          "last_raw_candle_volume_quote": 183130.6036296,
+          "probabilities": [
+            0.364218631415,
+            0.305640603733,
+            0.330140764852
+          ],
+          "target_pct": 0.000322978804874,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741319101,
+          "last_feature_candle_open_epoch": 1741319100,
+          "last_raw_candle_volume_quote": 42.71232,
+          "probabilities": [
+            0.346514650346,
+            0.360660810977,
+            0.292824538677
+          ],
+          "target_pct": 0.000420287802128,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741320001,
+          "last_feature_candle_open_epoch": 1741320000,
+          "last_raw_candle_volume_quote": 3434.4146406,
+          "probabilities": [
+            0.346045402036,
+            0.354899696755,
+            0.299054901209
+          ],
+          "target_pct": 0.000375870723565,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741320901,
+          "last_feature_candle_open_epoch": 1741320900,
+          "last_raw_candle_volume_quote": 26993.3270971,
+          "probabilities": [
+            0.348606236396,
+            0.302952863542,
+            0.348440900062
+          ],
+          "target_pct": 0.000528932397304,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741321801,
+          "last_feature_candle_open_epoch": 1741321800,
+          "last_raw_candle_volume_quote": 14129.1523254,
+          "probabilities": [
+            0.345800024185,
+            0.345121508776,
+            0.309078467039
+          ],
+          "target_pct": 0.000468893044137,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741322701,
+          "last_feature_candle_open_epoch": 1741322700,
+          "last_raw_candle_volume_quote": 359.565121,
+          "probabilities": [
+            0.36565261821,
+            0.272339145739,
+            0.362008236051
+          ],
+          "target_pct": 0.000310606910358,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741323601,
+          "last_feature_candle_open_epoch": 1741323600,
+          "last_raw_candle_volume_quote": 6238.2261813,
+          "probabilities": [
+            0.346165927521,
+            0.366144362205,
+            0.287689710275
+          ],
+          "target_pct": 0.000479910464312,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741324501,
+          "last_feature_candle_open_epoch": 1741324500,
+          "last_raw_candle_volume_quote": 100.1560338,
+          "probabilities": [
+            0.370417440285,
+            0.272887160086,
+            0.356695399629
+          ],
+          "target_pct": 0.000423257187323,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741325401,
+          "last_feature_candle_open_epoch": 1741325400,
+          "last_raw_candle_volume_quote": 17669.6338193,
+          "probabilities": [
+            0.333942863466,
+            0.394882221542,
+            0.271174914992
+          ],
+          "target_pct": 0.000539769887028,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741326301,
+          "last_feature_candle_open_epoch": 1741326300,
+          "last_raw_candle_volume_quote": 702.5297736,
+          "probabilities": [
+            0.319300534361,
+            0.410860117157,
+            0.269839348482
+          ],
+          "target_pct": 0.000749941782827,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741327201,
+          "last_feature_candle_open_epoch": 1741327200,
+          "last_raw_candle_volume_quote": 100832.5674745,
+          "probabilities": [
+            0.361407357949,
+            0.2689298462,
+            0.369662795851
+          ],
+          "target_pct": 0.00027412561847,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741328101,
+          "last_feature_candle_open_epoch": 1741328100,
+          "last_raw_candle_volume_quote": 25546.3739534,
+          "probabilities": [
+            0.367044564599,
+            0.285801239565,
+            0.347154195836
+          ],
+          "target_pct": 0.000291675930167,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741329001,
+          "last_feature_candle_open_epoch": 1741329000,
+          "last_raw_candle_volume_quote": 72964.8616046,
+          "probabilities": [
+            0.362669000874,
+            0.309616897367,
+            0.327714101758
+          ],
+          "target_pct": 0.000262079195731,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741329901,
+          "last_feature_candle_open_epoch": 1741329900,
+          "last_raw_candle_volume_quote": 22108.6694087,
+          "probabilities": [
+            0.365744923994,
+            0.295557640583,
+            0.338697435423
+          ],
+          "target_pct": 0.000561196423708,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741330801,
+          "last_feature_candle_open_epoch": 1741330800,
+          "last_raw_candle_volume_quote": 152370.4540252,
+          "probabilities": [
+            0.369904032173,
+            0.274101634823,
+            0.355994333004
+          ],
+          "target_pct": 0.000211746645565,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741331701,
+          "last_feature_candle_open_epoch": 1741331700,
+          "last_raw_candle_volume_quote": 26.5623,
+          "probabilities": [
+            0.360322371562,
+            0.299770980005,
+            0.339906648433
+          ],
+          "target_pct": 0.000472175623827,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741332601,
+          "last_feature_candle_open_epoch": 1741332600,
+          "last_raw_candle_volume_quote": 25362.2419595,
+          "probabilities": [
+            0.369381407243,
+            0.276117098252,
+            0.354501494505
+          ],
+          "target_pct": 0.000306248300152,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741333501,
+          "last_feature_candle_open_epoch": 1741333500,
+          "last_raw_candle_volume_quote": 39203.2870973,
+          "probabilities": [
+            0.353968906627,
+            0.277160594569,
+            0.368870498803
+          ],
+          "target_pct": 0.000273720610247,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741334401,
+          "last_feature_candle_open_epoch": 1741334400,
+          "last_raw_candle_volume_quote": 148347.6399065,
+          "probabilities": [
+            0.363533054942,
+            0.311021432803,
+            0.325445512255
+          ],
+          "target_pct": 0.000271790352723,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741335301,
+          "last_feature_candle_open_epoch": 1741335300,
+          "last_raw_candle_volume_quote": 6151.3412888,
+          "probabilities": [
+            0.338963782601,
+            0.377470345507,
+            0.283565871892
+          ],
+          "target_pct": 0.000510154787237,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741336201,
+          "last_feature_candle_open_epoch": 1741336200,
+          "last_raw_candle_volume_quote": 19862.3298723,
+          "probabilities": [
+            0.354000940302,
+            0.270058628065,
+            0.375940431633
+          ],
+          "target_pct": 0.000255415872176,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741337101,
+          "last_feature_candle_open_epoch": 1741337100,
+          "last_raw_candle_volume_quote": 44.08747,
+          "probabilities": [
+            0.331582725169,
+            0.346429626876,
+            0.321987647955
+          ],
+          "target_pct": 0.000312413445893,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741338001,
+          "last_feature_candle_open_epoch": 1741338000,
+          "last_raw_candle_volume_quote": 25999.7656057,
+          "probabilities": [
+            0.368176902402,
+            0.293098377079,
+            0.338724720519
+          ],
+          "target_pct": 0.000621017349157,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741338901,
+          "last_feature_candle_open_epoch": 1741338900,
+          "last_raw_candle_volume_quote": 89074.6650938,
+          "probabilities": [
+            0.333307512241,
+            0.368177331054,
+            0.298515156704
+          ],
+          "target_pct": 0.000527468836054,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741339801,
+          "last_feature_candle_open_epoch": 1741339800,
+          "last_raw_candle_volume_quote": 9185.3616956,
+          "probabilities": [
+            0.330959036738,
+            0.469191641047,
+            0.199849322215
+          ],
+          "target_pct": 0.001032565436828,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741340701,
+          "last_feature_candle_open_epoch": 1741340700,
+          "last_raw_candle_volume_quote": 120.9450856,
+          "probabilities": [
+            0.334577044103,
+            0.366958240866,
+            0.29846471503
+          ],
+          "target_pct": 0.000609560510132,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741341601,
+          "last_feature_candle_open_epoch": 1741341600,
+          "last_raw_candle_volume_quote": 8439.9986815,
+          "probabilities": [
+            0.357732669783,
+            0.284790776252,
+            0.357476553965
+          ],
+          "target_pct": 0.00029047019095,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741342501,
+          "last_feature_candle_open_epoch": 1741342500,
+          "last_raw_candle_volume_quote": 22586.3569212,
+          "probabilities": [
+            0.370739370198,
+            0.27351041617,
+            0.355750213632
+          ],
+          "target_pct": 0.000295540645488,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741343401,
+          "last_feature_candle_open_epoch": 1741343400,
+          "last_raw_candle_volume_quote": 6680.9917593,
+          "probabilities": [
+            0.360916987232,
+            0.31643433413,
+            0.322648678638
+          ],
+          "target_pct": 0.000413367430229,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741344301,
+          "last_feature_candle_open_epoch": 1741344300,
+          "last_raw_candle_volume_quote": 765.5837511,
+          "probabilities": [
+            0.38952829436,
+            0.280826830844,
+            0.329644874796
+          ],
+          "target_pct": 0.000355234477779,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741345201,
+          "last_feature_candle_open_epoch": 1741345200,
+          "last_raw_candle_volume_quote": 212.4469158,
+          "probabilities": [
+            0.450901107516,
+            0.354539391422,
+            0.194559501062
+          ],
+          "target_pct": 0.000425636187108,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741346101,
+          "last_feature_candle_open_epoch": 1741346100,
+          "last_raw_candle_volume_quote": 29.4198102,
+          "probabilities": [
+            0.382997777803,
+            0.421110829224,
+            0.195891392973
+          ],
+          "target_pct": 0.000624043653152,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741347001,
+          "last_feature_candle_open_epoch": 1741347000,
+          "last_raw_candle_volume_quote": 268338.6688371,
+          "probabilities": [
+            0.366930812875,
+            0.283062587607,
+            0.350006599517
+          ],
+          "target_pct": 0.000281820446854,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741347901,
+          "last_feature_candle_open_epoch": 1741347900,
+          "last_raw_candle_volume_quote": 565.2577561,
+          "probabilities": [
+            0.368009113188,
+            0.273764254083,
+            0.35822663273
+          ],
+          "target_pct": 0.00029069671977,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741348801,
+          "last_feature_candle_open_epoch": 1741348800,
+          "last_raw_candle_volume_quote": 23391.3669305,
+          "probabilities": [
+            0.359054299375,
+            0.26482154272,
+            0.376124157906
+          ],
+          "target_pct": 0.000264136831857,
+          "signal": 0,
+          "direct_all_rows_prediction_check": true
+        },
+        {
+          "observed_epoch": 1741349701,
+          "last_feature_candle_open_epoch": 1741349700,
+          "last_raw_candle_volume_quote": 39614.6986196,
+          "probabilities": [
+            0.485119547838,
+            0.311680099457,
+            0.203200352705
+          ],
+          "target_pct": 0.000265232237634,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741350601,
+          "last_feature_candle_open_epoch": 1741350600,
+          "last_raw_candle_volume_quote": 519199.2115782,
+          "probabilities": [
+            0.481577044047,
+            0.311479675615,
+            0.206943280338
+          ],
+          "target_pct": 0.000299842719482,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741351501,
+          "last_feature_candle_open_epoch": 1741351500,
+          "last_raw_candle_volume_quote": 446528.1114673,
+          "probabilities": [
+            0.303372318592,
+            0.455234213037,
+            0.241393468371
+          ],
+          "target_pct": 0.001887332964094,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741352401,
+          "last_feature_candle_open_epoch": 1741352400,
+          "last_raw_candle_volume_quote": 237067.4298125,
+          "probabilities": [
+            0.332508607462,
+            0.394661287082,
+            0.272830105455
+          ],
+          "target_pct": 0.000724344757188,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741353301,
+          "last_feature_candle_open_epoch": 1741353300,
+          "last_raw_candle_volume_quote": 4043.078981,
+          "probabilities": [
+            0.347885356844,
+            0.471913476058,
+            0.180201167098
+          ],
+          "target_pct": 0.001175817818963,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741354201,
+          "last_feature_candle_open_epoch": 1741354200,
+          "last_raw_candle_volume_quote": 2974767.6388394,
+          "probabilities": [
+            0.388869911542,
+            0.414112319448,
+            0.19701776901
+          ],
+          "target_pct": 0.000625347440484,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741355101,
+          "last_feature_candle_open_epoch": 1741355100,
+          "last_raw_candle_volume_quote": 145875.0677997,
+          "probabilities": [
+            0.392334862977,
+            0.411811085461,
+            0.195854051562
+          ],
+          "target_pct": 0.000714568178992,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741356001,
+          "last_feature_candle_open_epoch": 1741356000,
+          "last_raw_candle_volume_quote": 14928.9804851,
+          "probabilities": [
+            0.308454739577,
+            0.458574743966,
+            0.232970516457
+          ],
+          "target_pct": 0.001026310365453,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741356901,
+          "last_feature_candle_open_epoch": 1741356900,
+          "last_raw_candle_volume_quote": 7418.7572706,
+          "probabilities": [
+            0.384459994883,
+            0.419492031169,
+            0.196047973947
+          ],
+          "target_pct": 0.000414656618988,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741357801,
+          "last_feature_candle_open_epoch": 1741357800,
+          "last_raw_candle_volume_quote": 119850.6281235,
+          "probabilities": [
+            0.311463246716,
+            0.425062542977,
+            0.263474210307
+          ],
+          "target_pct": 0.001009458083449,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741358701,
+          "last_feature_candle_open_epoch": 1741358700,
+          "last_raw_candle_volume_quote": 911650.4083667,
+          "probabilities": [
+            0.341265649436,
+            0.480624969646,
+            0.178109380918
+          ],
+          "target_pct": 0.002532604673859,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741359601,
+          "last_feature_candle_open_epoch": 1741359600,
+          "last_raw_candle_volume_quote": 342696.9072676,
+          "probabilities": [
+            0.350882644742,
+            0.46857102313,
+            0.180546332128
+          ],
+          "target_pct": 0.001938968287809,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741360501,
+          "last_feature_candle_open_epoch": 1741360500,
+          "last_raw_candle_volume_quote": 4488.4694757,
+          "probabilities": [
+            0.357999726238,
+            0.463012431433,
+            0.178987842329
+          ],
+          "target_pct": 0.001515357851446,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741361401,
+          "last_feature_candle_open_epoch": 1741361400,
+          "last_raw_candle_volume_quote": 331574.7328233,
+          "probabilities": [
+            0.334707566497,
+            0.463938867918,
+            0.201353565585
+          ],
+          "target_pct": 0.001858977064022,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741362301,
+          "last_feature_candle_open_epoch": 1741362300,
+          "last_raw_candle_volume_quote": 70879.6323624,
+          "probabilities": [
+            0.309607938086,
+            0.446316973596,
+            0.244075088319
+          ],
+          "target_pct": 0.001004489658122,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741363201,
+          "last_feature_candle_open_epoch": 1741363200,
+          "last_raw_candle_volume_quote": 505094.0444953,
+          "probabilities": [
+            0.337149556697,
+            0.390134605382,
+            0.272715837921
+          ],
+          "target_pct": 0.000891025720183,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741364101,
+          "last_feature_candle_open_epoch": 1741364100,
+          "last_raw_candle_volume_quote": 62802.9922453,
+          "probabilities": [
+            0.305910617275,
+            0.447517945666,
+            0.246571437058
+          ],
+          "target_pct": 0.001267477362741,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741365001,
+          "last_feature_candle_open_epoch": 1741365000,
+          "last_raw_candle_volume_quote": 401778.8974086,
+          "probabilities": [
+            0.329414565796,
+            0.403089687587,
+            0.267495746616
+          ],
+          "target_pct": 0.000930428101763,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741365901,
+          "last_feature_candle_open_epoch": 1741365900,
+          "last_raw_candle_volume_quote": 101243.8513168,
+          "probabilities": [
+            0.324399745364,
+            0.414420333134,
+            0.261179921503
+          ],
+          "target_pct": 0.000910140265177,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741366801,
+          "last_feature_candle_open_epoch": 1741366800,
+          "last_raw_candle_volume_quote": 262495.9311451,
+          "probabilities": [
+            0.346046483196,
+            0.367078133121,
+            0.286875383683
+          ],
+          "target_pct": 0.000697991116971,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741367701,
+          "last_feature_candle_open_epoch": 1741367700,
+          "last_raw_candle_volume_quote": 44417.9926305,
+          "probabilities": [
+            0.348804952585,
+            0.365617200323,
+            0.285577847092
+          ],
+          "target_pct": 0.000778677755261,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741368601,
+          "last_feature_candle_open_epoch": 1741368600,
+          "last_raw_candle_volume_quote": 485928.8171769,
+          "probabilities": [
+            0.35204287287,
+            0.360269289862,
+            0.287687837268
+          ],
+          "target_pct": 0.000651179437301,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741369501,
+          "last_feature_candle_open_epoch": 1741369500,
+          "last_raw_candle_volume_quote": 337237.5847558,
+          "probabilities": [
+            0.316598641203,
+            0.430309954419,
+            0.253091404378
+          ],
+          "target_pct": 0.000974897673594,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741370401,
+          "last_feature_candle_open_epoch": 1741370400,
+          "last_raw_candle_volume_quote": 73652.5631292,
+          "probabilities": [
+            0.306032096996,
+            0.445490423055,
+            0.248477479949
+          ],
+          "target_pct": 0.003409134451423,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741371301,
+          "last_feature_candle_open_epoch": 1741371300,
+          "last_raw_candle_volume_quote": 15781.2944109,
+          "probabilities": [
+            0.338401099892,
+            0.387925387037,
+            0.273673513071
+          ],
+          "target_pct": 0.000771871124179,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741372201,
+          "last_feature_candle_open_epoch": 1741372200,
+          "last_raw_candle_volume_quote": 70268.9164581,
+          "probabilities": [
+            0.344574397416,
+            0.374770553981,
+            0.280655048603
+          ],
+          "target_pct": 0.001006002444031,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741373101,
+          "last_feature_candle_open_epoch": 1741373100,
+          "last_raw_candle_volume_quote": 39252.6260548,
+          "probabilities": [
+            0.305297085062,
+            0.44340550298,
+            0.251297411958
+          ],
+          "target_pct": 0.000891008915852,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741374001,
+          "last_feature_candle_open_epoch": 1741374000,
+          "last_raw_candle_volume_quote": 62321.2106532,
+          "probabilities": [
+            0.333967751642,
+            0.380584614858,
+            0.2854476335
+          ],
+          "target_pct": 0.000988209105104,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741374901,
+          "last_feature_candle_open_epoch": 1741374900,
+          "last_raw_candle_volume_quote": 21513.0420164,
+          "probabilities": [
+            0.336725184208,
+            0.382549386367,
+            0.280725429425
+          ],
+          "target_pct": 0.00068267770264,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741375801,
+          "last_feature_candle_open_epoch": 1741375800,
+          "last_raw_candle_volume_quote": 52495.0585592,
+          "probabilities": [
+            0.364000803992,
+            0.312081103906,
+            0.323918092102
+          ],
+          "target_pct": 0.000570327948496,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741376701,
+          "last_feature_candle_open_epoch": 1741376700,
+          "last_raw_candle_volume_quote": 263496.0065356,
+          "probabilities": [
+            0.31934040869,
+            0.415431933816,
+            0.265227657494
+          ],
+          "target_pct": 0.001207551732982,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741377601,
+          "last_feature_candle_open_epoch": 1741377600,
+          "last_raw_candle_volume_quote": 218806.8358392,
+          "probabilities": [
+            0.363794970219,
+            0.310625007119,
+            0.325580022662
+          ],
+          "target_pct": 0.000516044418994,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741378501,
+          "last_feature_candle_open_epoch": 1741378500,
+          "last_raw_candle_volume_quote": 53636.7618753,
+          "probabilities": [
+            0.309080256052,
+            0.441742753888,
+            0.24917699006
+          ],
+          "target_pct": 0.001031876651138,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741379401,
+          "last_feature_candle_open_epoch": 1741379400,
+          "last_raw_candle_volume_quote": 594517.4874514,
+          "probabilities": [
+            0.352178379347,
+            0.361155317423,
+            0.28666630323
+          ],
+          "target_pct": 0.000744331656567,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741380301,
+          "last_feature_candle_open_epoch": 1741380300,
+          "last_raw_candle_volume_quote": 165691.5821409,
+          "probabilities": [
+            0.317531707556,
+            0.426559357901,
+            0.255908934543
+          ],
+          "target_pct": 0.001602274727282,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741381201,
+          "last_feature_candle_open_epoch": 1741381200,
+          "last_raw_candle_volume_quote": 172409.479697,
+          "probabilities": [
+            0.317175506467,
+            0.427305350366,
+            0.255519143167
+          ],
+          "target_pct": 0.003517832663836,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741382101,
+          "last_feature_candle_open_epoch": 1741382100,
+          "last_raw_candle_volume_quote": 29271.2680132,
+          "probabilities": [
+            0.324865070564,
+            0.414649468759,
+            0.260485460676
+          ],
+          "target_pct": 0.00187291483388,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741383001,
+          "last_feature_candle_open_epoch": 1741383000,
+          "last_raw_candle_volume_quote": 6785.3233708,
+          "probabilities": [
+            0.349129959518,
+            0.352447230412,
+            0.29842281007
+          ],
+          "target_pct": 0.000529971047333,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741383901,
+          "last_feature_candle_open_epoch": 1741383900,
+          "last_raw_candle_volume_quote": 79783.7180689,
+          "probabilities": [
+            0.321742589427,
+            0.421358863868,
+            0.256898546705
+          ],
+          "target_pct": 0.00097864713723,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741384801,
+          "last_feature_candle_open_epoch": 1741384800,
+          "last_raw_candle_volume_quote": 47367.8581888,
+          "probabilities": [
+            0.320039004416,
+            0.414226270193,
+            0.265734725391
+          ],
+          "target_pct": 0.001870955719713,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741385701,
+          "last_feature_candle_open_epoch": 1741385700,
+          "last_raw_candle_volume_quote": 21222.5470008,
+          "probabilities": [
+            0.34680385482,
+            0.362294494559,
+            0.290901650621
+          ],
+          "target_pct": 0.000855062205288,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741386601,
+          "last_feature_candle_open_epoch": 1741386600,
+          "last_raw_candle_volume_quote": 11314.2437487,
+          "probabilities": [
+            0.314399806488,
+            0.415642373741,
+            0.26995781977
+          ],
+          "target_pct": 0.001079499920734,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741387501,
+          "last_feature_candle_open_epoch": 1741387500,
+          "last_raw_candle_volume_quote": 13763.2790266,
+          "probabilities": [
+            0.332648167059,
+            0.330507199794,
+            0.336844633147
+          ],
+          "target_pct": 0.001191447298345,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741388401,
+          "last_feature_candle_open_epoch": 1741388400,
+          "last_raw_candle_volume_quote": 10527.390401,
+          "probabilities": [
+            0.371091836639,
+            0.276983880331,
+            0.35192428303
+          ],
+          "target_pct": 0.000203007889952,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741389301,
+          "last_feature_candle_open_epoch": 1741389300,
+          "last_raw_candle_volume_quote": 10192.499753,
+          "probabilities": [
+            0.317070521131,
+            0.428424443576,
+            0.254505035292
+          ],
+          "target_pct": 0.00127473741494,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741390201,
+          "last_feature_candle_open_epoch": 1741390200,
+          "last_raw_candle_volume_quote": 3844.6897295,
+          "probabilities": [
+            0.329688777755,
+            0.389617107921,
+            0.280694114323
+          ],
+          "target_pct": 0.000978738137331,
+          "signal": 0,
+          "direct_all_rows_prediction_check": false
+        },
+        {
+          "observed_epoch": 1741391101,
+          "last_feature_candle_open_epoch": 1741391100,
+          "last_raw_candle_volume_quote": 18987.3829617,
+          "probabilities": [
+            0.364472658619,
+            0.307782039925,
+            0.327745301457
+          ],
+          "target_pct": 0.000320001429945,
+          "signal": 0,
+          "direct_all_rows_prediction_check": true
+        }
+      ],
+      "expanding_window_is_diagnostic": true,
+      "expanding_non_null_rows": 84591,
+      "expanding_max_probabilities": [
+        0.501588355003,
+        0.512089531936,
+        0.388459271803
+      ],
+      "expanding_threshold_candidates": 4,
+      "expanding_threshold_candidate_runs": 2,
+      "first_exact_checks_from_expanding": [
+        {
+          "observed_epoch": 1741346871,
+          "last_feature_candle_open_epoch": 1741346870,
+          "last_raw_candle_volume_quote": 8.917126,
+          "probabilities": [
+            0.500113392619,
+            0.300562794381,
+            0.199323813
+          ],
+          "target_pct": 0.00021434802894,
+          "signal": -1,
+          "direct_all_rows_prediction_check": true
+        },
+        {
+          "observed_epoch": 1741349912,
+          "last_feature_candle_open_epoch": 1741349911,
+          "last_raw_candle_volume_quote": 2609.5004196,
+          "probabilities": [
+            0.500139789883,
+            0.299248742415,
+            0.200611467702
+          ],
+          "target_pct": 0.000271830556609,
+          "signal": -1,
+          "direct_all_rows_prediction_check": true
+        }
+      ]
+    }
+  ]
+}

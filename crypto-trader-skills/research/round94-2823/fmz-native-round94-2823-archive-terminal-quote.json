@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "strategy_id": 2823,
+  "title": "RSI and SuperTrend Based Dual Direction Trading Strategy",
+  "coverage": [
+    {
+      "id": 2823,
+      "status": "Pending - four archived Pine versions and terminal BTC quote verified; native closed ledger unresolved",
+      "reason": "Four public FMZ HTML captures reproduce the pinned executable Pine with only display-label changes, and contain the same native chart without an order ledger. The final 0.464 BTC long matches a conditional 29,981.401 USDT simulator fill and 34,290.30 USDT valuation; signed USD-M tape and the first 5.515 BTC executable ask at 29,981.50 identify the synthetic/venue distinction. Earlier 4D and repeated partial-exit clocks still need a native ledger or independently calibrated causal replay.",
+      "workbook_action": "retain_pending",
+      "selected_for_backtest": true
+    }
+  ],
+  "results": [],
+  "metrics": {
+    "public_full_source_captures": 4,
+    "qualifying_closed_trade_metrics": 0,
+    "native_terminal_open_positions": 1
+  },
+  "publisher_archive_index": "https://web.archive.org/cdx/search/cdx?url=www.fmz.com/strategy/430974&output=json",
+  "publisher_html": [
+    {
+      "time": "20231210072155",
+      "url": "https://web.archive.org/web/20231210072155id_/https://www.fmz.com/strategy/430974",
+      "document_sha256": "ba241c328a6cb32b9035ab8110aa9393b65bc15b4449fcbbe3345060adadd096",
+      "cdx_digest": "AMAGUSJZDP5MZXU2BPAHIZCLL6BS2WZG",
+      "cdx_length": 10361,
+      "normalized_source_sha256": "ae68b26890ec3cda2a060e9ef283dbbbef558f362bdc8fd1a68945ba650f244a",
+      "png": "https://www.fmz.com/upload/asset/18285e488624cd6f8d5.png",
+      "visible_ledger_or_download_links_found": [],
+      "upload_asset_references": [
+        "/upload/asset/18285e488624cd6f8d5.png"
+      ]
+    },
+    {
+      "time": "20240528165532",
+      "url": "https://web.archive.org/web/20240528165532id_/https://www.fmz.com/strategy/430974",
+      "document_sha256": "43ae53d5993742af23af35776bd582f436362672344422017111ee2596c86d64",
+      "cdx_digest": "CWBWVHPDEWA6IPSWSXKLX7SSXCLSC5JD",
+      "cdx_length": 10500,
+      "normalized_source_sha256": "ae68b26890ec3cda2a060e9ef283dbbbef558f362bdc8fd1a68945ba650f244a",
+      "png": "https://www.fmz.com/upload/asset/18285e488624cd6f8d5.png",
+      "visible_ledger_or_download_links_found": [],
+      "upload_asset_references": [
+        "/upload/asset/18285e488624cd6f8d5.png"
+      ]
+    },
+    {
+      "time": "20241212165430",
+      "url": "https://web.archive.org/web/20241212165430id_/https://www.fmz.com/strategy/430974",
+      "document_sha256": "2755ca46395938bb6c2bdddd74c09c3b304c129a070a44af21a176bc465d12c8",
+      "cdx_digest": "MXI6LILMRY2E6SI3MJN4W7Z3ZJHKZIIC",
+      "cdx_length": 10625,
+      "normalized_source_sha256": "ae68b26890ec3cda2a060e9ef283dbbbef558f362bdc8fd1a68945ba650f244a",
+      "png": "https://www.fmz.com/upload/asset/18285e488624cd6f8d5.png",
+      "visible_ledger_or_download_links_found": [],
+      "upload_asset_references": [
+        "/upload/asset/18285e488624cd6f8d5.png"
+      ]
+    },
+    {
+      "time": "20250426080626",
+      "url": "https://web.archive.org/web/20250426080626id_/https://www.fmz.com/strategy/430974",
+      "document_sha256": "4c451b4e417820a14af185d52fcc83f4f48070a68a4d7892f1b3e24dcb3b46ae",
+      "cdx_digest": "RZGOT6Y3KHTUSKF35LX4FUSQHMTRQ2BH",
+      "cdx_length": 12464,
+      "normalized_source_sha256": "ae68b26890ec3cda2a060e9ef283dbbbef558f362bdc8fd1a68945ba650f244a",
+      "png": "https://www.fmz.com/upload/asset/18285e488624cd6f8d5.png",
+      "visible_ledger_or_download_links_found": [],
+      "upload_asset_references": [
+        "/upload/asset/e81b7ac3b63209bca5.png",
+        "/upload/asset/18285e488624cd6f8d5.png"
+      ]
+    }
+  ],
+  "pinned_difference_fields_display_labels_only": [
+    "grouptime",
+    "riskPerc",
+    "riskSize",
+    "riskCntr"
+  ],
+  "terminal_open_position_diagnostic": {
+    "prior_native_report_sha256": "aee85f6526f7be4d389536580350373dab8eaf86dc80f92b57a8b2b7f4e1a453",
+    "native_snapshot_sha256": "e8604221a1763c7c169c2f0fbb1e2573fbe7e8cefd1d74e14870b4a60fa6b77e",
+    "archived_market_receipts": [
+      {
+        "archive": "BTCUSDT-aggTrades-2023-10-23.zip",
+        "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2023-10-23.zip",
+        "checksum_url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2023-10-23.zip.CHECKSUM",
+        "sha256": "5658fbec2645d773f5188b99476acda222bd253c3807ef7cd6666d99102d011b"
+      },
+      {
+        "archive": "BTCUSDT-bookTicker-2023-10-23.zip",
+        "url": "https://data.binance.vision/data/futures/um/daily/bookTicker/BTCUSDT/BTCUSDT-bookTicker-2023-10-23.zip",
+        "checksum_url": "https://data.binance.vision/data/futures/um/daily/bookTicker/BTCUSDT/BTCUSDT-bookTicker-2023-10-23.zip.CHECKSUM",
+        "sha256": "a42b8c6ff23e24fd1296e01068e671954cb1be4494b3c2b1c97ee53f27fc5d10"
+      },
+      {
+        "archive": "BTCUSDT-aggTrades-2023-10-31.zip",
+        "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2023-10-31.zip",
+        "checksum_url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2023-10-31.zip.CHECKSUM",
+        "sha256": "aec506a639298643c69e7268053a161079eda29db1a0931f88e1ed9ad58062c6"
+      },
+      {
+        "archive": "BTCUSDT-1h-2023-10.zip",
+        "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-10.zip",
+        "checksum_url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-10.zip.CHECKSUM",
+        "sha256": "bbf0ef273c80f696ed9eb129a257812162487486692f124b9631ec38a924f6ae"
+      }
+    ],
+    "conditional_10x_position_base_btc": "0.464",
+    "conditional_native_entry_usdt": "29981.4010",
+    "native_entry_offset_from_signed_open": "0.0010",
+    "observed_first_entry_window_trade": [
+      "1884189532",
+      "29981.4",
+      "1.059",
+      "4198153315",
+      "4198153321",
+      "1698019200000",
+      "true"
+    ],
+    "observed_first_aggressive_buy": [
+      "1884189533",
+      "29981.5",
+      "0.021",
+      "4198153322",
+      "4198153324",
+      "1698019200020",
+      "false"
+    ],
+    "first_strictly_causal_sufficient_ask": [
+      "3386862428165",
+      "29981.40000000",
+      "5.07100000",
+      "29981.50000000",
+      "5.51500000",
+      "1698019200002",
+      "1698019200007"
+    ],
+    "counterfactual_ask_minus_native_fill": "0.09900000",
+    "counterfactual_lot_price_difference_usdt": "0.04593600000",
+    "conditional_native_valuation_usdt": "34290.3000",
+    "observed_first_valuation_window_trade": [
+      "1900677862",
+      "34290.3",
+      "0.479",
+      "4243494655",
+      "4243494663",
+      "1698768000544",
+      "false"
+    ],
+    "entry_clock_utc": "2023-10-23T00:00:00+00:00",
+    "valuation_clock_utc": "2023-10-31T16:00:00+00:00",
+    "scope": "The 10x formula, signed market prints and executable quote bound the terminal open exposure. They do not reveal the original order log or complete that position."
+  },
+  "remaining_requirement": "Recover exchange/order/partial details or reproduce the original timeframe, same-ID order amendment and native fill model sufficiently to verify independent closed BTC/ETH executions and after-fee P&L. The terminal quote witness alone does not close the position.",
+  "references": [
+    "https://www.fmz.com/strategy/430974",
+    "https://web.archive.org/cdx/search/cdx?url=www.fmz.com/strategy/430974&output=json",
+    "https://www.fmz.com/doc/9293",
+    "https://www.fmz.com/user-guide/backtesting-system/backtest-configuration-and-saving",
+    "https://www.tradingview.com/pine-script-docs/v5/faq/other-data-and-timeframes/"
+  ]
+}

@@ -1,0 +1,392 @@
+{
+  "schema_version": 1,
+  "coverage": [
+    [
+      5962,
+      "Pending · Two exact historical short callbacks verified, inherited BTC order size below exchange minimum",
+      "Recovered the September failed publisher data-request clock and 259,200 completed archived input candles. Separate March holdout produced two strictly over-threshold native short callbacks. Their default BTC-bound controller sends only 50 USDT per side slot versus the historically applicable 100 USDT USD-M minimum. Signed tape is available, contemporaneous BBO and original trained weights or funded configuration remain unresolved."
+    ]
+  ],
+  "results": [],
+  "metrics": {
+    "new_valid_directional_callbacks": 2,
+    "qualifying_closed_trade_rows": 0,
+    "reconciled_open_positions": 0
+  },
+  "pinned_source_receipts": {
+    "controller_base.py": {
+      "sha256": "1ea9e474c8495373bba65ca8e1918e506a512548c6fd58ca5a2d3081e69b7ee2",
+      "url": "https://raw.githubusercontent.com/hummingbot/hummingbot/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/controllers/controller_base.py"
+    },
+    "position_executor.py": {
+      "sha256": "09aef3092e616822568272e2b75181267913240398779f4cf57791cddae60c09",
+      "url": "https://raw.githubusercontent.com/hummingbot/hummingbot/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/executors/position_executor/position_executor.py"
+    },
+    "exchange_py_base.py": {
+      "sha256": "f566952170cce7dd3305d7e5f218d32c512bba4adba52b7c2b82e021d59501e9",
+      "url": "https://raw.githubusercontent.com/hummingbot/hummingbot/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/connector/exchange_py_base.py"
+    },
+    "perpetual_derivative_py_base.py": {
+      "sha256": "330ce8b40deb1f6d7e08b5515a37ec737ea247650b870406ed4d4e0b98e5fa2e",
+      "url": "https://raw.githubusercontent.com/hummingbot/hummingbot/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/connector/perpetual_derivative_py_base.py"
+    },
+    "binance_perpetual_derivative.py": {
+      "sha256": "38aa4dd903f184c1cfeeb2c43114964494975d45cd77b383a7bab9b391876edd",
+      "url": "https://raw.githubusercontent.com/hummingbot/hummingbot/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/connector/derivative/binance_perpetual/binance_perpetual_derivative.py"
+    }
+  },
+  "march_inference_receipt": {
+    "file": "ai5962-march-2025-replay.json",
+    "sha256": "d4f8967db46ab59a9594992ba25afac3df0c791d681ad4cbac90de69b6caf220",
+    "model": {
+      "input_training_sessions": [
+        "2025-02-26",
+        "2025-02-27",
+        "2025-02-28"
+      ],
+      "feature_rows": 252881,
+      "fit_rows": 126244,
+      "training_split_seed": 42,
+      "trained_depth": 3,
+      "trees": 500
+    },
+    "sample_sessions": [
+      {
+        "session": "2025-03-04",
+        "prior_context_session": "2025-03-03",
+        "daily_sha256": "286b8b8ca5fbcc6ff3ea0a06457c2b26d07a5c9304e453e5b4e985219517c882",
+        "context_sha256": "046ff50ff1fb99feb33480fa1061edcb6c665fe6313c7786cf43122ec565b08c",
+        "source_clock": "close of one-second BTCUSDT candle; full published 1,000-bar producer then pinned controller handler",
+        "exact_grid_seconds": 900,
+        "exact_grid_count": 96,
+        "exact_signal_counts": {
+          "0": 96
+        },
+        "exact_grid_max_probabilities": [
+          0.370291502571,
+          0.500078271124,
+          0.469064404832
+        ],
+        "expanding_window_is_diagnostic": true,
+        "expanding_non_null_rows": 85926,
+        "expanding_max_probabilities": [
+          0.372079461054,
+          0.538769676413,
+          0.475494786079
+        ],
+        "expanding_threshold_candidates": 0,
+        "expanding_threshold_candidate_runs": 0,
+        "first_exact_checks_from_expanding": []
+      },
+      {
+        "session": "2025-03-06",
+        "prior_context_session": "2025-03-05",
+        "daily_sha256": "b124bdf41d138f3f357802dfd8f5d524ad41261b8ba56d8f32538c3193c441c7",
+        "context_sha256": "991848c0c30c9dc9c81b21761fd7c009ab55042a1162e26cd741006e0f76ddb9",
+        "source_clock": "close of one-second BTCUSDT candle; full published 1,000-bar producer then pinned controller handler",
+        "exact_grid_seconds": 900,
+        "exact_grid_count": 96,
+        "exact_signal_counts": {
+          "0": 96
+        },
+        "exact_grid_max_probabilities": [
+          0.486704641864,
+          0.478129234787,
+          0.33937750109
+        ],
+        "expanding_window_is_diagnostic": true,
+        "expanding_non_null_rows": 84855,
+        "expanding_max_probabilities": [
+          0.490203972885,
+          0.511911701673,
+          0.359838585339
+        ],
+        "expanding_threshold_candidates": 0,
+        "expanding_threshold_candidate_runs": 0,
+        "first_exact_checks_from_expanding": []
+      },
+      {
+        "session": "2025-03-07",
+        "prior_context_session": "2025-03-06",
+        "daily_sha256": "9cd26025a1e5a8c83ccccb54529a164419e05b46f9798161db17ac026609499f",
+        "context_sha256": "b124bdf41d138f3f357802dfd8f5d524ad41261b8ba56d8f32538c3193c441c7",
+        "source_clock": "close of one-second BTCUSDT candle; full published 1,000-bar producer then pinned controller handler",
+        "exact_grid_seconds": 900,
+        "exact_grid_count": 96,
+        "exact_signal_counts": {
+          "0": 96
+        },
+        "exact_grid_max_probabilities": [
+          0.485119547838,
+          0.49347386102,
+          0.376124157906
+        ],
+        "expanding_window_is_diagnostic": true,
+        "expanding_non_null_rows": 84591,
+        "expanding_max_probabilities": [
+          0.501588355003,
+          0.512089531936,
+          0.388459271803
+        ],
+        "expanding_threshold_candidates": 4,
+        "expanding_threshold_candidate_runs": 2,
+        "first_exact_checks_from_expanding": [
+          {
+            "observed_epoch": 1741346871,
+            "last_feature_candle_open_epoch": 1741346870,
+            "last_raw_candle_volume_quote": 8.917126,
+            "probabilities": [
+              0.500113392619,
+              0.300562794381,
+              0.199323813
+            ],
+            "target_pct": 0.00021434802894,
+            "signal": -1,
+            "direct_all_rows_prediction_check": true
+          },
+          {
+            "observed_epoch": 1741349912,
+            "last_feature_candle_open_epoch": 1741349911,
+            "last_raw_candle_volume_quote": 2609.5004196,
+            "probabilities": [
+              0.500139789883,
+              0.299248742415,
+              0.200611467702
+            ],
+            "target_pct": 0.000271830556609,
+            "signal": -1,
+            "direct_all_rows_prediction_check": true
+          }
+        ]
+      }
+    ],
+    "training_reconstruction_probability_bound": {
+      "bound_description": "Every tree contributes one normalized leaf class probability. Sum independent per-tree leaf minima/maxima, divided by 500, with outward arithmetic padding. Independent leaf maxima can be jointly unattainable.",
+      "lower": [
+        0.12794029983853558,
+        0.1888796526331928,
+        0.07425292388393788
+      ],
+      "upper": [
+        0.5555163324994356,
+        0.6782731352761332,
+        0.5236822236874219
+      ],
+      "strict_direction_structurally_impossible": [
+        false,
+        false
+      ]
+    }
+  },
+  "september_inference_receipt": {
+    "file": "ai5962-publisher-date-replay.json",
+    "sha256": "92a617753c20c0b2b11a47b728644114c3deaa1997226495d5616b11271357b9",
+    "captured_notebook_clock": {
+      "source_notebook_cell_started_utc": "2025-09-09T14:06:45.934286+00:00",
+      "source_network_error_reconciled_utc": "2025-09-09T14:06:45.976000+00:00",
+      "source_cell_end_utc": "2025-09-09T14:06:46.375269+00:00",
+      "source_error": "ClientConnectorError",
+      "requested_start_utc": "2025-09-06T14:06:45+00:00",
+      "requested_end_utc_inclusive_filter": "2025-09-09T14:06:45+00:00",
+      "last_completed_candle_open_utc": "2025-09-09T14:06:44+00:00",
+      "archived_counterfactual_closed_candles": 259200,
+      "candle_at_request_second_included": false,
+      "published_original_download_succeeded": false,
+      "source_clob_url": "https://raw.githubusercontent.com/hummingbot/quants-lab/3ea4e095d6cff3f006e2bbf3688eb3d220e86df1/core/data_sources/clob.py",
+      "source_clob_sha256": "ca7b4471ecaca95214fdf3a0ffca2096f90c62b4895197881288fed053d9c8e7",
+      "data_checksums": {
+        "2025-09-06": "2472e9bcabd53e47cad276ee650d169842a7ff983068ec8d907c5335b68903b2",
+        "2025-09-07": "7734a786b85e108cdde3767de10a07e39b72a6362f57d1021c6a2725c4e744bb",
+        "2025-09-08": "ed63a4d0ec733f532b072b268b4ce94d83888df76a6cf9e7dd21f1c758dcac4d",
+        "2025-09-09": "fd46c58ad76284e05dbe21c6cabb064ddf706633f5d8abda9f0e4f405ba0c1bb"
+      }
+    },
+    "model": {
+      "input_training_scope": "Counterfactual from 259200 complete official archive candles on captured publisher request interval",
+      "feature_rows": 232135,
+      "fit_rows": 109121,
+      "training_split_seed": 42,
+      "trained_depth": 3,
+      "trees": 500
+    },
+    "unseen_session": {
+      "session": "2025-09-10",
+      "prior_context_session": "2025-09-09",
+      "daily_sha256": "713dc1b623b881c575bc0f2dbf434216bc34fdea673daeb08ef84672e604ce41",
+      "context_sha256": "fd46c58ad76284e05dbe21c6cabb064ddf706633f5d8abda9f0e4f405ba0c1bb",
+      "source_clock": "close of one-second BTCUSDT candle; full published 1,000-bar producer then pinned controller handler",
+      "exact_grid_seconds": 900,
+      "exact_grid_count": 96,
+      "exact_signal_counts": {
+        "0": 96
+      },
+      "exact_grid_max_probabilities": [
+        0.431646488311,
+        0.462868660508,
+        0.408969364438
+      ],
+      "expanding_window_is_diagnostic": true,
+      "expanding_non_null_rows": 80230,
+      "expanding_max_probabilities": [
+        0.432290473371,
+        0.501602923709,
+        0.418571783115
+      ],
+      "expanding_threshold_candidates": 0,
+      "expanding_threshold_candidate_runs": 0,
+      "first_exact_checks_from_expanding": []
+    },
+    "rebuilt_probability_bound": {
+      "bound_description": "Every tree contributes one normalized leaf class probability. Sum independent per-tree leaf minima/maxima, divided by 500, with outward arithmetic padding. Independent leaf maxima can be jointly unattainable.",
+      "lower": [
+        0.06569849277933,
+        0.1070804699424655,
+        0.18804082446459772
+      ],
+      "upper": [
+        0.4730121211499457,
+        0.6145083679194391,
+        0.7328195383571984
+      ],
+      "strict_direction_structurally_impossible": [
+        true,
+        false
+      ]
+    }
+  },
+  "btc_config_admission": {
+    "explicit_override": "BTC-USDT message topic and execution pair only; inherited total amount, slot count, thresholds and connector retained.",
+    "source_model_input": "Binance BTC-USDT spot 1s. The only authored producer topic is BTC; ETH would require a separate model/producer adaptation.",
+    "source_consumer_default_pair": "WLD-USDT",
+    "quote_notional_each_usdt": "50",
+    "historical_min_notional_usdt": "100",
+    "historical_min_notional_sources": [
+      "https://www.binance.com/en/support/announcement/detail/e4384cba297a4bd2a154be644d5d76f9",
+      "https://www.binance.com/en/support/announcement/detail/10999fd17dc045de801c0c78ab29e6fc"
+    ],
+    "historical_min_notional_basis": "November 2023 applies 100 USDT; April 2026 confirms 100 USDT pre-change and lowers it to 50 USDT only then.",
+    "connector_test_method": "The exact pinned create order routine is executed locally. Network placement is a recording stub. Identity quantity rounding and zero min quantity isolate the most generous amount before the explicit 100-USDT notional gate.",
+    "admission_replays": [
+      {
+        "closed_candle_observed_utc": "2025-03-07T11:27:51+00:00",
+        "spot_ml_short_probability": 0.500113392619,
+        "spot_ml_volatility_factor": 0.00021434802894,
+        "signed_perpetual_price_used_as_control": "89125.0",
+        "raw_controller_quantity_btc": "0.000561009817671809256661991585",
+        "default_slot_notional_usdt": "50",
+        "isolated_native_admission_outcome": {
+          "local_would_reach_placement": false,
+          "local_failure_messages": [
+            "Order notional 50.00000000000000000000000001 is lower than minimum notional size 100 for the pair BTC-USDT. The order will not be created."
+          ]
+        },
+        "larger_artificial_connector_positive_control": {
+          "local_would_reach_placement": true,
+          "local_failure_messages": []
+        }
+      },
+      {
+        "closed_candle_observed_utc": "2025-03-07T12:18:32+00:00",
+        "spot_ml_short_probability": 0.500139789883,
+        "spot_ml_volatility_factor": 0.000271830556609,
+        "signed_perpetual_price_used_as_control": "89113.3",
+        "raw_controller_quantity_btc": "0.000561083474632855028373991312",
+        "default_slot_notional_usdt": "50",
+        "isolated_native_admission_outcome": {
+          "local_would_reach_placement": false,
+          "local_failure_messages": [
+            "Order notional 49.99999999999999999999999998 is lower than minimum notional size 100 for the pair BTC-USDT. The order will not be created."
+          ]
+        },
+        "larger_artificial_connector_positive_control": {
+          "local_would_reach_placement": true,
+          "local_failure_messages": []
+        }
+      }
+    ],
+    "maximum_possible_candidate_notional_using_same_day_print_extrema": "53.93481087470449172576832151"
+  },
+  "signed_perpetual_market_witnesses": {
+    "source_files": {
+      "aggTrades": {
+        "sha256": "7837256f8dca01a9f2a9f0cf0ee8d435956294c462bdedd6a77c36dd15255a5b",
+        "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2025-03-07.zip",
+        "checksum_url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2025-03-07.zip.CHECKSUM",
+        "bytes": 51257136
+      },
+      "bookDepth": {
+        "sha256": "1e09d5bb6f3ca95c15dc4615c3b0b1627c286ca85abac15ef0e27e4213496874",
+        "url": "https://data.binance.vision/data/futures/um/daily/bookDepth/BTCUSDT/BTCUSDT-bookDepth-2025-03-07.zip",
+        "checksum_url": "https://data.binance.vision/data/futures/um/daily/bookDepth/BTCUSDT/BTCUSDT-bookDepth-2025-03-07.zip.CHECKSUM",
+        "bytes": 465170
+      }
+    },
+    "daily_low": "84600.0",
+    "daily_high": "91257.7",
+    "actual_tape_activity": [
+      {
+        "closed_candle_observed_utc": "2025-03-07T11:27:51+00:00",
+        "first_following_observed_signed_sell": {
+          "agg_trade_id": "2616752096",
+          "price": "89125.0",
+          "quantity": "0.176",
+          "first_trade_id": "6067848545",
+          "last_trade_id": "6067848546",
+          "transact_time": "1741346871040",
+          "is_buyer_maker": "true"
+        },
+        "first_following_external_sell_with_0_002_btc_capacity": {
+          "agg_trade_id": "2616752096",
+          "price": "89125.0",
+          "quantity": "0.176",
+          "first_trade_id": "6067848545",
+          "last_trade_id": "6067848546",
+          "transact_time": "1741346871040",
+          "is_buyer_maker": "true"
+        },
+        "signed_capacity_witness_delay_ms": 40
+      },
+      {
+        "closed_candle_observed_utc": "2025-03-07T12:18:32+00:00",
+        "first_following_observed_signed_sell": {
+          "agg_trade_id": "2616795317",
+          "price": "89113.3",
+          "quantity": "0.02",
+          "first_trade_id": "6067941419",
+          "last_trade_id": "6067941419",
+          "transact_time": "1741349912037",
+          "is_buyer_maker": "true"
+        },
+        "first_following_external_sell_with_0_002_btc_capacity": {
+          "agg_trade_id": "2616795317",
+          "price": "89113.3",
+          "quantity": "0.02",
+          "first_trade_id": "6067941419",
+          "last_trade_id": "6067941419",
+          "transact_time": "1741349912037",
+          "is_buyer_maker": "true"
+        },
+        "signed_capacity_witness_delay_ms": 37
+      }
+    ],
+    "book_depth_csv_columns": [
+      "timestamp",
+      "percentage",
+      "depth",
+      "notional"
+    ],
+    "binance_book_ticker_availability": {
+      "url": "https://data.binance.vision/data/futures/um/daily/bookTicker/BTCUSDT/BTCUSDT-bookTicker-2025-03-07.zip",
+      "observed_http_status": 404
+    },
+    "limitation": "The dated post-signal external trades and percentage-band snapshots establish market observations. They do not establish the hypothetical strategy market fill or exact executable quote."
+  },
+  "remaining_requirement": "A public original saved model/message stream or an explicitly published BTC-sized configuration above venue minimum, plus synchronized best-quote and actual executor/fee evidence for a complete historical position.",
+  "references": [
+    "https://github.com/hummingbot/quants-lab/tree/3ea4e095d6cff3f006e2bbf3688eb3d220e86df1/research_notebooks/eda_strategies/ai_livestream",
+    "https://github.com/binance/binance-public-data",
+    "https://docs.tardis.dev/historical-data-details/binance-futures",
+    "https://www.binance.com/en/support/announcement/detail/e4384cba297a4bd2a154be644d5d76f9",
+    "https://www.binance.com/en/support/announcement/detail/10999fd17dc045de801c0c78ab29e6fc"
+  ]
+}

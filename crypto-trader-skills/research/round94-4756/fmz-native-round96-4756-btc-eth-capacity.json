@@ -1,0 +1,2545 @@
+{
+  "round": 96,
+  "strategy_id": "4756",
+  "status": "pending",
+  "results": [],
+  "coverage": [
+    4756,
+    "Pending \u00b7 Author wallet and stream incompatibility independently verified",
+    "Two instruments and both signal families cross-verified. Genuine depth and signed prints can price some alternate closed cohorts, but no source-supported original route binds COIN-M liquidation to the authored settlement and no exact native CloseAmount helper is released."
+  ],
+  "pinned_document_sha256": "d6406ab6d455aaae0debd9aafe959b8d72e65a7367bd35fb49abd8b7fd4b49f8",
+  "first_party_fmz_contract_metadata_for_authored_dates": {
+    "BTC_USD.swap": {
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&event=feed&eid=Futures_Binance&period=300000&from=1622505600&to=1622506200&feeder=local&depth=5&trades=0&custom=0&symbol=BTC_USD.swap",
+      "sha256": "9470486c1708f75aa28b8026972dad8d720fca25f27ddf6f90ecb56824a0bb96",
+      "detail": {
+        "symbol": "BTC_USD.swap",
+        "alias": "BTCUSD_PERP",
+        "baseCurrency": "BTC",
+        "basePrecision": 0,
+        "quoteCurrency": "USD",
+        "quotePrecision": 1,
+        "marginCurrency": "BTC",
+        "minQty": 1,
+        "maxQty": 1000000,
+        "minNotional": 0,
+        "maxNotional": 1.7976931348623157e+308,
+        "priceTick": 0.1,
+        "volumeTick": 1,
+        "eid": "Futures_Binance",
+        "contractType": "swap",
+        "marginLevel": 10,
+        "volumeMultiple": 100
+      }
+    },
+    "ETH_USD.swap": {
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&event=feed&eid=Futures_Binance&period=300000&from=1622505600&to=1622506200&feeder=local&depth=5&trades=0&custom=0&symbol=ETH_USD.swap",
+      "sha256": "ff36d039df9476efb8996e1b78c37dc7fc9736497ae73d040af504e88f448477",
+      "detail": {
+        "symbol": "ETH_USD.swap",
+        "alias": "ETHUSD_PERP",
+        "baseCurrency": "ETH",
+        "basePrecision": 0,
+        "quoteCurrency": "USD",
+        "quotePrecision": 2,
+        "marginCurrency": "ETH",
+        "minQty": 1,
+        "maxQty": 1000000,
+        "minNotional": 0,
+        "maxNotional": 1.7976931348623157e+308,
+        "priceTick": 0.01,
+        "volumeTick": 1,
+        "eid": "Futures_Binance",
+        "contractType": "swap",
+        "marginLevel": 10,
+        "volumeMultiple": 10
+      }
+    },
+    "BTC_USDT.swap": {
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&event=feed&eid=Futures_Binance&period=300000&from=1622505600&to=1622506200&feeder=local&depth=5&trades=0&custom=0&symbol=BTC_USDT.swap",
+      "sha256": "f3173e6de60f83e3cef0bdcf88889073f88bce7cf005b10ac1f7af17cc5e7614",
+      "detail": {
+        "symbol": "BTC_USDT.swap",
+        "alias": "BTCUSDT",
+        "baseCurrency": "BTC",
+        "basePrecision": 3,
+        "quoteCurrency": "USDT",
+        "quotePrecision": 1,
+        "marginCurrency": "USDT",
+        "minQty": 0.001,
+        "maxQty": 1000,
+        "minNotional": 0,
+        "maxNotional": 1.7976931348623157e+308,
+        "priceTick": 0.1,
+        "volumeTick": 0.001,
+        "eid": "Futures_Binance",
+        "contractType": "swap",
+        "marginLevel": 10,
+        "volumeMultiple": 1
+      }
+    },
+    "ETH_USDT.swap": {
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&event=feed&eid=Futures_Binance&period=300000&from=1622505600&to=1622506200&feeder=local&depth=5&trades=0&custom=0&symbol=ETH_USDT.swap",
+      "sha256": "eca3a055f44fba84310490625614c78ad899c9f93bb3fc9d077d360a97f072e9",
+      "detail": {
+        "symbol": "ETH_USDT.swap",
+        "alias": "ETHUSDT",
+        "baseCurrency": "ETH",
+        "basePrecision": 3,
+        "quoteCurrency": "USDT",
+        "quotePrecision": 2,
+        "marginCurrency": "USDT",
+        "minQty": 0.001,
+        "maxQty": 10000,
+        "minNotional": 0,
+        "maxNotional": 1.7976931348623157e+308,
+        "priceTick": 0.01,
+        "volumeTick": 0.001,
+        "eid": "Futures_Binance",
+        "contractType": "swap",
+        "marginLevel": 10,
+        "volumeMultiple": 1
+      }
+    }
+  },
+  "executable_configuration_matrix": [
+    {
+      "fmz_currency": "BTC_USDT",
+      "fmz_alias": "BTCUSDT",
+      "xbtApi": false,
+      "compiled_subscription": "wss://fstream.binance.com/ws/btcusdtt@forceOrder",
+      "raw_current_native_wallet_currency": "USDT",
+      "matches_wallet_asset_lookup": false,
+      "emits_admissible_USD_M_symbol": false,
+      "emits_published_coin_m_subscription": false
+    },
+    {
+      "fmz_currency": "BTC_USDT",
+      "fmz_alias": "BTCUSDT",
+      "xbtApi": true,
+      "compiled_subscription": "wss://fstream.binance.com/ws/btcusdt@forceOrder",
+      "raw_current_native_wallet_currency": "USDT",
+      "matches_wallet_asset_lookup": false,
+      "emits_admissible_USD_M_symbol": true,
+      "emits_published_coin_m_subscription": false
+    },
+    {
+      "fmz_currency": "BTC_USD",
+      "fmz_alias": "BTCUSD_PERP",
+      "xbtApi": false,
+      "compiled_subscription": "wss://fstream.binance.com/ws/btcusdt@forceOrder",
+      "raw_current_native_wallet_currency": "BTC",
+      "matches_wallet_asset_lookup": true,
+      "emits_admissible_USD_M_symbol": true,
+      "emits_published_coin_m_subscription": false
+    },
+    {
+      "fmz_currency": "BTC_USD",
+      "fmz_alias": "BTCUSD_PERP",
+      "xbtApi": true,
+      "compiled_subscription": "wss://fstream.binance.com/ws/btcusd@forceOrder",
+      "raw_current_native_wallet_currency": "BTC",
+      "matches_wallet_asset_lookup": true,
+      "emits_admissible_USD_M_symbol": false,
+      "emits_published_coin_m_subscription": false
+    },
+    {
+      "fmz_currency": "ETH_USDT",
+      "fmz_alias": "ETHUSDT",
+      "xbtApi": false,
+      "compiled_subscription": "wss://fstream.binance.com/ws/ethusdtt@forceOrder",
+      "raw_current_native_wallet_currency": "USDT",
+      "matches_wallet_asset_lookup": false,
+      "emits_admissible_USD_M_symbol": false,
+      "emits_published_coin_m_subscription": false
+    },
+    {
+      "fmz_currency": "ETH_USDT",
+      "fmz_alias": "ETHUSDT",
+      "xbtApi": true,
+      "compiled_subscription": "wss://fstream.binance.com/ws/ethusdt@forceOrder",
+      "raw_current_native_wallet_currency": "USDT",
+      "matches_wallet_asset_lookup": false,
+      "emits_admissible_USD_M_symbol": true,
+      "emits_published_coin_m_subscription": false
+    },
+    {
+      "fmz_currency": "ETH_USD",
+      "fmz_alias": "ETHUSD_PERP",
+      "xbtApi": false,
+      "compiled_subscription": "wss://fstream.binance.com/ws/ethusdt@forceOrder",
+      "raw_current_native_wallet_currency": "ETH",
+      "matches_wallet_asset_lookup": true,
+      "emits_admissible_USD_M_symbol": true,
+      "emits_published_coin_m_subscription": false
+    },
+    {
+      "fmz_currency": "ETH_USD",
+      "fmz_alias": "ETHUSD_PERP",
+      "xbtApi": true,
+      "compiled_subscription": "wss://fstream.binance.com/ws/ethusd@forceOrder",
+      "raw_current_native_wallet_currency": "ETH",
+      "matches_wallet_asset_lookup": true,
+      "emits_admissible_USD_M_symbol": false,
+      "emits_published_coin_m_subscription": false
+    }
+  ],
+  "first_party_dated_funding_by_contract": {
+    "BTCUSD_PERP": {
+      "url": "https://dapi.binance.com/dapi/v1/fundingRate?symbol=BTCUSD_PERP&startTime=1622502000000&endTime=1622538000000&limit=10",
+      "http": 200,
+      "body": [
+        {
+          "symbol": "BTCUSD_PERP",
+          "fundingTime": 1622505600018,
+          "fundingRate": "0.00010000",
+          "markPrice": "",
+          "rateType": "Regular"
+        },
+        {
+          "symbol": "BTCUSD_PERP",
+          "fundingTime": 1622534400007,
+          "fundingRate": "0.00010000",
+          "markPrice": "",
+          "rateType": "Regular"
+        }
+      ],
+      "sha256": "0f035cd57b11a8b908576805709476e2ae9d396b9becb0180099e0242f99e574"
+    },
+    "ETHUSD_PERP": {
+      "url": "https://dapi.binance.com/dapi/v1/fundingRate?symbol=ETHUSD_PERP&startTime=1622502000000&endTime=1622538000000&limit=10",
+      "http": 200,
+      "body": [
+        {
+          "symbol": "ETHUSD_PERP",
+          "fundingTime": 1622505600018,
+          "fundingRate": "0.00010000",
+          "markPrice": "",
+          "rateType": "Regular"
+        },
+        {
+          "symbol": "ETHUSD_PERP",
+          "fundingTime": 1622534400007,
+          "fundingRate": "0.00010000",
+          "markPrice": "",
+          "rateType": "Regular"
+        }
+      ],
+      "sha256": "02e1301fd4f82f1589ccaa4ddd4d0ca2a07623486d5d56483807130c8c851779"
+    }
+  },
+  "first_party_sources": {
+    "author": "https://www.fmz.com/strategy/323894",
+    "profile": "https://www.fmz.com/user/f902dd00393078e5e672b900d4ef3fe4",
+    "binance_historical_0_05_pct_coin_taker_fee": "https://www.binance.com/en-NG/support/announcement/detail/18a3602534d744e4966673b953b55257",
+    "binance_coin_contract_units": "https://www.binance.com/en-AE/support/faq/detail/85eac2bba0b342819122dc9bd4745e9b",
+    "binance_dated_btc_eth_contract_listing": "https://www.binance.com/en/support/announcement/detail/74bd9e4fa5c34c7193f41b46b824a75c",
+    "binance_funding_clock": "https://www.binance.com/en-AE/support/faq/detail/360033525031",
+    "binance_dapi_funding_documentation": "https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-coin-m-futures/api/rest-api/market-data",
+    "date_matched_binance_snapshot_probe": {
+      "BTCUSD_PERP": {
+        "url": "https://data.binance.vision/data/futures/cm/daily/liquidationSnapshot/BTCUSD_PERP/BTCUSD_PERP-liquidationSnapshot-2021-06-01.zip",
+        "http": 404,
+        "bounded_response_bytes": 371,
+        "sha256": "86ac79d8470cddf8e39395cc9b480a8e9ba9bf97b9f46768c387216a0702049f"
+      },
+      "ETHUSD_PERP": {
+        "url": "https://data.binance.vision/data/futures/cm/daily/liquidationSnapshot/ETHUSD_PERP/ETHUSD_PERP-liquidationSnapshot-2021-06-01.zip",
+        "http": 404,
+        "bounded_response_bytes": 371,
+        "sha256": "c7afad9b812d41bf2a022ec978e4882028e00d775719670de2fad112e5bfaf79"
+      },
+      "BTCUSDT": {
+        "url": "https://data.binance.vision/data/futures/um/daily/liquidationSnapshot/BTCUSDT/BTCUSDT-liquidationSnapshot-2021-06-01.zip",
+        "http": 404,
+        "bounded_response_bytes": 383,
+        "sha256": "777e96ffecb9dd810171570541a4898485dd8bdca580d65b7244ae1ae1be6c28"
+      },
+      "ETHUSDT": {
+        "url": "https://data.binance.vision/data/futures/um/daily/liquidationSnapshot/ETHUSDT/ETHUSDT-liquidationSnapshot-2021-06-01.zip",
+        "http": 404,
+        "bounded_response_bytes": 363,
+        "sha256": "c6015770f4be5ebe48fb7df139e8742448d6c754cc06fe4b8e398f68d53d558a"
+      }
+    },
+    "source_author_sibling_not_a_helper_definition": {
+      "url": "https://raw.githubusercontent.com/fmzquant/strategies/7853bb2bf262c4567ac238d3552d97f0e50cb801/%E4%B8%89%E5%9D%87%E7%BA%BF%E7%B3%BB%E7%BB%9FExodus.md",
+      "sha256": "8c51da985b8d9d6bf50ba4854f5cb837e5dd23db479e3cbf317e01edb344d6a6"
+    }
+  },
+  "archived_capture_inputs": {
+    "BTC": {
+      "coin-liquidations.csv.gz": {
+        "full_day": true,
+        "sha256": "f534d92e8b89d3ec2a1ee20a4555f233daf74ed5ce32c7a1efdb835c49d3195d",
+        "url": "https://datasets.tardis.dev/v1/binance-delivery/liquidations/2021/06/01/BTCUSD_PERP.csv.gz"
+      },
+      "coin-quotes.csv": {
+        "end_us": 1622505840000000,
+        "rows": 8986,
+        "sha256": "7c93f14806780c6cd7aa725010157a2fab94404e309fcc6f28fd67297342161a",
+        "url": "https://datasets.tardis.dev/v1/binance-delivery/quotes/2021/06/01/BTCUSD_PERP.csv.gz"
+      },
+      "coin-trades.csv": {
+        "end_us": 1622505840000000,
+        "rows": 9203,
+        "sha256": "603161ce4c1085803899a40fef4c032d61c686e5f73dd79da21d5ace52e7035e",
+        "url": "https://datasets.tardis.dev/v1/binance-delivery/trades/2021/06/01/BTCUSD_PERP.csv.gz"
+      },
+      "linear-liquidations.csv.gz": {
+        "full_day": true,
+        "sha256": "7b1b6640e163f7b7cf2ebae4a7624bd246147a4b6cd4cf90c993f8cb439224cf",
+        "url": "https://datasets.tardis.dev/v1/binance-futures/liquidations/2021/06/01/BTCUSDT.csv.gz"
+      },
+      "linear-quotes.csv": {
+        "end_us": 1622505840000000,
+        "rows": 6767,
+        "sha256": "17920ec51cd8f1aa2aca28ff132cd5898586faa5ce435043e7b404a7727875b1",
+        "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2021/06/01/BTCUSDT.csv.gz"
+      },
+      "linear-trades.csv": {
+        "end_us": 1622505840000000,
+        "rows": 47272,
+        "sha256": "a66f0a9fd043445c4365108131c6475a3e9a29deea8aa509cdb08c1057a28af7",
+        "url": "https://datasets.tardis.dev/v1/binance-futures/trades/2021/06/01/BTCUSDT.csv.gz"
+      }
+    },
+    "ETH": {
+      "eth-coin-liquidations.csv.gz": {
+        "url": "https://datasets.tardis.dev/v1/binance-delivery/liquidations/2021/06/01/ETHUSD_PERP.csv.gz",
+        "sha256": "ce8d2db7cd6372f99739c618e7bc1e38cd04870f68129661d11e139d625d82a8",
+        "rows": null,
+        "ends_us": null
+      },
+      "eth-coin-quotes.csv": {
+        "url": "https://datasets.tardis.dev/v1/binance-delivery/quotes/2021/06/01/ETHUSD_PERP.csv.gz",
+        "sha256": "110ce222e79b3f69716543e40c202afdfe500b2672decb04d4a5ca49b40368a2",
+        "rows": 10200,
+        "ends_us": 1622505840000000
+      },
+      "eth-coin-trades.csv": {
+        "url": "https://datasets.tardis.dev/v1/binance-delivery/trades/2021/06/01/ETHUSD_PERP.csv.gz",
+        "sha256": "80c78a03e3615442eca55f8167b51021c8738a4c5d68619b1bbcf352d16af780",
+        "rows": 6358,
+        "ends_us": 1622505840000000
+      },
+      "eth-linear-liquidations.csv.gz": {
+        "url": "https://datasets.tardis.dev/v1/binance-futures/liquidations/2021/06/01/ETHUSDT.csv.gz",
+        "sha256": "c706da103107c6fc2f33f376d4dd96b11e53e45e2f09016f0010767b3e1275e0",
+        "rows": null,
+        "ends_us": null
+      },
+      "eth-linear-quotes.csv": {
+        "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2021/06/01/ETHUSDT.csv.gz",
+        "sha256": "6fcb410cbc14435137fc038fc71155d3b28869c5419ad1903e64e2ae8e19ff78",
+        "rows": 6814,
+        "ends_us": 1622505840000000
+      },
+      "eth-linear-trades.csv": {
+        "url": "https://datasets.tardis.dev/v1/binance-futures/trades/2021/06/01/ETHUSDT.csv.gz",
+        "sha256": "0081f4021abe7abccbf3339a7e029e72e2ba232186419c72d31271c39c3c778f",
+        "rows": 34407,
+        "ends_us": 1622505840000000
+      }
+    },
+    "counts": {
+      "BTC_coin": {
+        "full_day_liquidations": 581,
+        "first_four_minute_liquidations": 14
+      },
+      "BTC_linear": {
+        "full_day_liquidations": 3487,
+        "first_four_minute_liquidations": 68
+      },
+      "ETH_coin": {
+        "full_day_liquidations": 546,
+        "first_four_minute_liquidations": 12
+      },
+      "ETH_linear": {
+        "full_day_liquidations": 2795,
+        "first_four_minute_liquidations": 47
+      }
+    }
+  },
+  "market_eligibility_diagnostics": {
+    "warm_assumption": "Zero initial position, modeled wallet already synchronized by anchor poll and 1 coin available collateral. Published scope uses USDT symbols; neither the changed inverse alias nor any host substitution is claimed as original execution.",
+    "clock_scope": "Public capture receipts. Source HTTP/network operations not timed. Latest packet per strictly greater-than-15-second whole-second poll, newest quote at simulated market action, actual later signed prints within 250 ms only as additional evidence. Coin signal routes are sensitivity controls and cannot be produced by the source's fixed fstream URL.",
+    "size_and_fees": "Exactly three Binance inverse contracts each, 20x opening margin, official June 2021 regular taker rate 0.05% per modeled entry/exit, end marked on opposing COIN-M BBO. Detect a possible settlement window within 60 seconds of dated funding receipt. Closed equity drawdown is a diagnostic marked on a declared 1-coin seed; final position left open.",
+    "models": {
+      "BTC_coin_offset_0_delay_0": {
+        "origin_utc": "2021-06-01T00:00:00.000000+00:00",
+        "source_loop_seconds": 16,
+        "assumed_helper_close_to_open_ms": 0,
+        "received_liquidation_messages": 14,
+        "consumed_buckets": 5,
+        "same_side_ignored": 3,
+        "counterfactual_reversal_count": 1,
+        "counterfactual_reversals_supported_by_both_signed_market_witnesses": 0,
+        "counterfactual_aggregate_gross": "0.0000601481420806900381329520313156808640236900",
+        "counterfactual_two_way_fees": "0.00000804360090433494630603888544277080711978080",
+        "counterfactual_fee_only_net": "0.0000521045411763550918269131458729100569039092",
+        "unresolved_funding_overlaps": 1,
+        "counterfactual_closed_after_fee_funding": null,
+        "counterfactual_closed_win_rate_pct": null,
+        "counterfactual_closed_dd_pct_of_explicit_1_coin_account": null,
+        "final_open_unsettled": {
+          "signed_contract_qty": "-3",
+          "opened_utc": "2021-06-01T00:02:56.000000+00:00",
+          "entry_price": "37436.7",
+          "last_opposing_quote_arrival_utc": "2021-06-01T00:03:59.984134+00:00",
+          "last_opposing_quote": "37630",
+          "last_opposing_displayed_contracts": "2768",
+          "marked_gross_settlement_asset": "-0.0000411643565473251774852980797837081174792800"
+        },
+        "market_decisions": [
+          {
+            "decision_utc": "2021-06-01T00:00:48.000000+00:00",
+            "force_order": "sell",
+            "packet_arrival_utc": "2021-06-01T00:00:42.079727+00:00",
+            "force_event_utc": "2021-06-01T00:00:42.065000+00:00",
+            "superseded_packets": 1,
+            "next_side": 1,
+            "open_order_timestamp_utc": "2021-06-01T00:00:48.000000+00:00",
+            "open_quote_arrival_utc": "2021-06-01T00:00:47.998748+00:00",
+            "open_price": "37157.8",
+            "open_displayed_contracts": "340",
+            "open_required_contracts": "3",
+            "native_print_confirmation": null
+          },
+          {
+            "decision_utc": "2021-06-01T00:02:56.000000+00:00",
+            "force_order": "buy",
+            "packet_arrival_utc": "2021-06-01T00:02:55.720302+00:00",
+            "force_event_utc": "2021-06-01T00:02:55.709000+00:00",
+            "superseded_packets": 1,
+            "next_side": -1,
+            "open_order_timestamp_utc": "2021-06-01T00:02:56.000000+00:00",
+            "open_quote_arrival_utc": "2021-06-01T00:02:55.982083+00:00",
+            "open_price": "37436.7",
+            "open_displayed_contracts": "611",
+            "open_required_contracts": "6",
+            "native_print_confirmation": null,
+            "close_quote_arrival_utc": "2021-06-01T00:02:55.982083+00:00",
+            "close_price": "37436.7",
+            "close_displayed_contracts": "611"
+          }
+        ],
+        "closed_cohorts": [
+          {
+            "entry_ts_utc": "2021-06-01T00:00:48.000000+00:00",
+            "exit_ts_utc": "2021-06-01T00:02:56.000000+00:00",
+            "long_or_short": 1,
+            "contracts": "3",
+            "entry_price": "37157.8",
+            "exit_price": "37436.7",
+            "entry_margin_at_20x_in_settlement_asset": "0.000403683748768764566255268072921432377589631",
+            "gross_settlement_asset": "0.0000601481420806900381329520313156808640236900",
+            "fees_settlement_asset": "0.00000804360090433494630603888544277080711978080",
+            "funding_settlement_asset": null,
+            "funding_window_overlap": [
+              {
+                "symbol": "BTCUSD_PERP",
+                "fundingTime": 1622505600018,
+                "fundingRate": "0.00010000",
+                "markPrice": "",
+                "rateType": "Regular"
+              }
+            ],
+            "net_settlement_asset": null,
+            "entry_signed_market_witness": null,
+            "exit_signed_market_witness": null
+          }
+        ],
+        "blocked": {}
+      },
+      "BTC_coin_offset_0_delay_25": {
+        "origin_utc": "2021-06-01T00:00:00.000000+00:00",
+        "source_loop_seconds": 16,
+        "assumed_helper_close_to_open_ms": 25,
+        "received_liquidation_messages": 14,
+        "consumed_buckets": 5,
+        "same_side_ignored": 3,
+        "counterfactual_reversal_count": 1,
+        "counterfactual_reversals_supported_by_both_signed_market_witnesses": 0,
+        "counterfactual_aggregate_gross": "0.0000601481420806900381329520313156808640236900",
+        "counterfactual_two_way_fees": "0.00000804360090433494630603888544277080711978080",
+        "counterfactual_fee_only_net": "0.0000521045411763550918269131458729100569039092",
+        "unresolved_funding_overlaps": 1,
+        "counterfactual_closed_after_fee_funding": null,
+        "counterfactual_closed_win_rate_pct": null,
+        "counterfactual_closed_dd_pct_of_explicit_1_coin_account": null,
+        "final_open_unsettled": {
+          "signed_contract_qty": "-3",
+          "opened_utc": "2021-06-01T00:02:56.025000+00:00",
+          "entry_price": "37436.7",
+          "last_opposing_quote_arrival_utc": "2021-06-01T00:03:59.984134+00:00",
+          "last_opposing_quote": "37630",
+          "last_opposing_displayed_contracts": "2768",
+          "marked_gross_settlement_asset": "-0.0000411643565473251774852980797837081174792800"
+        },
+        "market_decisions": [
+          {
+            "decision_utc": "2021-06-01T00:00:48.000000+00:00",
+            "force_order": "sell",
+            "packet_arrival_utc": "2021-06-01T00:00:42.079727+00:00",
+            "force_event_utc": "2021-06-01T00:00:42.065000+00:00",
+            "superseded_packets": 1,
+            "next_side": 1,
+            "open_order_timestamp_utc": "2021-06-01T00:00:48.000000+00:00",
+            "open_quote_arrival_utc": "2021-06-01T00:00:47.998748+00:00",
+            "open_price": "37157.8",
+            "open_displayed_contracts": "340",
+            "open_required_contracts": "3",
+            "native_print_confirmation": null
+          },
+          {
+            "decision_utc": "2021-06-01T00:02:56.000000+00:00",
+            "force_order": "buy",
+            "packet_arrival_utc": "2021-06-01T00:02:55.720302+00:00",
+            "force_event_utc": "2021-06-01T00:02:55.709000+00:00",
+            "superseded_packets": 1,
+            "next_side": -1,
+            "open_order_timestamp_utc": "2021-06-01T00:02:56.025000+00:00",
+            "open_quote_arrival_utc": "2021-06-01T00:02:55.982083+00:00",
+            "open_price": "37436.7",
+            "open_displayed_contracts": "611",
+            "open_required_contracts": "6",
+            "native_print_confirmation": null,
+            "close_quote_arrival_utc": "2021-06-01T00:02:55.982083+00:00",
+            "close_price": "37436.7",
+            "close_displayed_contracts": "611"
+          }
+        ],
+        "closed_cohorts": [
+          {
+            "entry_ts_utc": "2021-06-01T00:00:48.000000+00:00",
+            "exit_ts_utc": "2021-06-01T00:02:56.000000+00:00",
+            "long_or_short": 1,
+            "contracts": "3",
+            "entry_price": "37157.8",
+            "exit_price": "37436.7",
+            "entry_margin_at_20x_in_settlement_asset": "0.000403683748768764566255268072921432377589631",
+            "gross_settlement_asset": "0.0000601481420806900381329520313156808640236900",
+            "fees_settlement_asset": "0.00000804360090433494630603888544277080711978080",
+            "funding_settlement_asset": null,
+            "funding_window_overlap": [
+              {
+                "symbol": "BTCUSD_PERP",
+                "fundingTime": 1622505600018,
+                "fundingRate": "0.00010000",
+                "markPrice": "",
+                "rateType": "Regular"
+              }
+            ],
+            "net_settlement_asset": null,
+            "entry_signed_market_witness": null,
+            "exit_signed_market_witness": null
+          }
+        ],
+        "blocked": {}
+      },
+      "BTC_coin_offset_0_delay_100": {
+        "origin_utc": "2021-06-01T00:00:00.000000+00:00",
+        "source_loop_seconds": 16,
+        "assumed_helper_close_to_open_ms": 100,
+        "received_liquidation_messages": 14,
+        "consumed_buckets": 5,
+        "same_side_ignored": 3,
+        "counterfactual_reversal_count": 1,
+        "counterfactual_reversals_supported_by_both_signed_market_witnesses": 0,
+        "counterfactual_aggregate_gross": "0.0000601481420806900381329520313156808640236900",
+        "counterfactual_two_way_fees": "0.00000804360090433494630603888544277080711978080",
+        "counterfactual_fee_only_net": "0.0000521045411763550918269131458729100569039092",
+        "unresolved_funding_overlaps": 1,
+        "counterfactual_closed_after_fee_funding": null,
+        "counterfactual_closed_win_rate_pct": null,
+        "counterfactual_closed_dd_pct_of_explicit_1_coin_account": null,
+        "final_open_unsettled": {
+          "signed_contract_qty": "-3",
+          "opened_utc": "2021-06-01T00:02:56.100000+00:00",
+          "entry_price": "37436.7",
+          "last_opposing_quote_arrival_utc": "2021-06-01T00:03:59.984134+00:00",
+          "last_opposing_quote": "37630",
+          "last_opposing_displayed_contracts": "2768",
+          "marked_gross_settlement_asset": "-0.0000411643565473251774852980797837081174792800"
+        },
+        "market_decisions": [
+          {
+            "decision_utc": "2021-06-01T00:00:48.000000+00:00",
+            "force_order": "sell",
+            "packet_arrival_utc": "2021-06-01T00:00:42.079727+00:00",
+            "force_event_utc": "2021-06-01T00:00:42.065000+00:00",
+            "superseded_packets": 1,
+            "next_side": 1,
+            "open_order_timestamp_utc": "2021-06-01T00:00:48.000000+00:00",
+            "open_quote_arrival_utc": "2021-06-01T00:00:47.998748+00:00",
+            "open_price": "37157.8",
+            "open_displayed_contracts": "340",
+            "open_required_contracts": "3",
+            "native_print_confirmation": null
+          },
+          {
+            "decision_utc": "2021-06-01T00:02:56.000000+00:00",
+            "force_order": "buy",
+            "packet_arrival_utc": "2021-06-01T00:02:55.720302+00:00",
+            "force_event_utc": "2021-06-01T00:02:55.709000+00:00",
+            "superseded_packets": 1,
+            "next_side": -1,
+            "open_order_timestamp_utc": "2021-06-01T00:02:56.100000+00:00",
+            "open_quote_arrival_utc": "2021-06-01T00:02:56.088103+00:00",
+            "open_price": "37436.7",
+            "open_displayed_contracts": "661",
+            "open_required_contracts": "6",
+            "native_print_confirmation": null,
+            "close_quote_arrival_utc": "2021-06-01T00:02:55.982083+00:00",
+            "close_price": "37436.7",
+            "close_displayed_contracts": "611"
+          }
+        ],
+        "closed_cohorts": [
+          {
+            "entry_ts_utc": "2021-06-01T00:00:48.000000+00:00",
+            "exit_ts_utc": "2021-06-01T00:02:56.000000+00:00",
+            "long_or_short": 1,
+            "contracts": "3",
+            "entry_price": "37157.8",
+            "exit_price": "37436.7",
+            "entry_margin_at_20x_in_settlement_asset": "0.000403683748768764566255268072921432377589631",
+            "gross_settlement_asset": "0.0000601481420806900381329520313156808640236900",
+            "fees_settlement_asset": "0.00000804360090433494630603888544277080711978080",
+            "funding_settlement_asset": null,
+            "funding_window_overlap": [
+              {
+                "symbol": "BTCUSD_PERP",
+                "fundingTime": 1622505600018,
+                "fundingRate": "0.00010000",
+                "markPrice": "",
+                "rateType": "Regular"
+              }
+            ],
+            "net_settlement_asset": null,
+            "entry_signed_market_witness": null,
+            "exit_signed_market_witness": null
+          }
+        ],
+        "blocked": {}
+      },
+      "BTC_coin_offset_61_delay_0": {
+        "origin_utc": "2021-06-01T00:01:01.000000+00:00",
+        "source_loop_seconds": 16,
+        "assumed_helper_close_to_open_ms": 0,
+        "received_liquidation_messages": 10,
+        "consumed_buckets": 3,
+        "same_side_ignored": 2,
+        "counterfactual_reversal_count": 0,
+        "counterfactual_reversals_supported_by_both_signed_market_witnesses": 0,
+        "counterfactual_aggregate_gross": "0",
+        "counterfactual_two_way_fees": "0",
+        "counterfactual_fee_only_net": "0",
+        "unresolved_funding_overlaps": 0,
+        "counterfactual_closed_after_fee_funding": "0",
+        "counterfactual_closed_win_rate_pct": null,
+        "counterfactual_closed_dd_pct_of_explicit_1_coin_account": null,
+        "final_open_unsettled": {
+          "signed_contract_qty": "-3",
+          "opened_utc": "2021-06-01T00:02:53.000000+00:00",
+          "entry_price": "37431.4",
+          "last_opposing_quote_arrival_utc": "2021-06-01T00:03:59.984134+00:00",
+          "last_opposing_quote": "37630",
+          "last_opposing_displayed_contracts": "2768",
+          "marked_gross_settlement_asset": "-0.0000422990106670338014432839892063772862372200"
+        },
+        "market_decisions": [
+          {
+            "decision_utc": "2021-06-01T00:02:53.000000+00:00",
+            "force_order": "buy",
+            "packet_arrival_utc": "2021-06-01T00:02:41.515949+00:00",
+            "force_event_utc": "2021-06-01T00:02:41.504000+00:00",
+            "superseded_packets": 0,
+            "next_side": -1,
+            "open_order_timestamp_utc": "2021-06-01T00:02:53.000000+00:00",
+            "open_quote_arrival_utc": "2021-06-01T00:02:52.994219+00:00",
+            "open_price": "37431.4",
+            "open_displayed_contracts": "4564",
+            "open_required_contracts": "3",
+            "native_print_confirmation": null
+          }
+        ],
+        "closed_cohorts": [],
+        "blocked": {}
+      },
+      "BTC_coin_offset_61_delay_25": {
+        "origin_utc": "2021-06-01T00:01:01.000000+00:00",
+        "source_loop_seconds": 16,
+        "assumed_helper_close_to_open_ms": 25,
+        "received_liquidation_messages": 10,
+        "consumed_buckets": 3,
+        "same_side_ignored": 2,
+        "counterfactual_reversal_count": 0,
+        "counterfactual_reversals_supported_by_both_signed_market_witnesses": 0,
+        "counterfactual_aggregate_gross": "0",
+        "counterfactual_two_way_fees": "0",
+        "counterfactual_fee_only_net": "0",
+        "unresolved_funding_overlaps": 0,
+        "counterfactual_closed_after_fee_funding": "0",
+        "counterfactual_closed_win_rate_pct": null,
+        "counterfactual_closed_dd_pct_of_explicit_1_coin_account": null,
+        "final_open_unsettled": {
+          "signed_contract_qty": "-3",
+          "opened_utc": "2021-06-01T00:02:53.000000+00:00",
+          "entry_price": "37431.4",
+          "last_opposing_quote_arrival_utc": "2021-06-01T00:03:59.984134+00:00",
+          "last_opposing_quote": "37630",
+          "last_opposing_displayed_contracts": "2768",
+          "marked_gross_settlement_asset": "-0.0000422990106670338014432839892063772862372200"
+        },
+        "market_decisions": [
+          {
+            "decision_utc": "2021-06-01T00:02:53.000000+00:00",
+            "force_order": "buy",
+            "packet_arrival_utc": "2021-06-01T00:02:41.515949+00:00",
+            "force_event_utc": "2021-06-01T00:02:41.504000+00:00",
+            "superseded_packets": 0,
+            "next_side": -1,
+            "open_order_timestamp_utc": "2021-06-01T00:02:53.000000+00:00",
+            "open_quote_arrival_utc": "2021-06-01T00:02:52.994219+00:00",
+            "open_price": "37431.4",
+            "open_displayed_contracts": "4564",
+            "open_required_contracts": "3",
+            "native_print_confirmation": null
+          }
+        ],
+        "closed_cohorts": [],
+        "blocked": {}
+      },
+      "BTC_coin_offset_61_delay_100": {
+        "origin_utc": "2021-06-01T00:01:01.000000+00:00",
+        "source_loop_seconds": 16,
+        "assumed_helper_close_to_open_ms": 100,
+        "received_liquidation_messages": 10,
+        "consumed_buckets": 3,
+        "same_side_ignored": 2,
+        "counterfactual_reversal_count": 0,
+        "counterfactual_reversals_supported_by_both_signed_market_witnesses": 0,
+        "counterfactual_aggregate_gross": "0",
+        "counterfactual_two_way_fees": "0",
+        "counterfactual_fee_only_net": "0",
+        "unresolved_funding_overlaps": 0,
+        "counterfactual_closed_after_fee_funding": "0",
+        "counterfactual_closed_win_rate_pct": null,
+        "counterfactual_closed_dd_pct_of_explicit_1_coin_account": null,
+        "final_open_unsettled": {
+          "signed_contract_qty": "-3",
+          "opened_utc": "2021-06-01T00:02:53.000000+00:00",
+          "entry_price": "37431.4",
+          "last_opposing_quote_arrival_utc": "2021-06-01T00:03:59.984134+00:00",
+          "last_opposing_quote": "37630",
+          "last_opposing_displayed_contracts": "2768",
+          "marked_gross_settlement_asset": "-0.0000422990106670338014432839892063772862372200"
+        },
+        "market_decisions": [
+          {
+            "decision_utc": "2021-06-01T00:02:53.000000+00:00",
+            "force_order": "buy",
+            "packet_arrival_utc": "2021-06-01T00:02:41.515949+00:00",
+            "force_event_utc": "2021-06-01T00:02:41.504000+00:00",
+            "superseded_packets": 0,
+            "next_side": -1,
+            "open_order_timestamp_utc": "2021-06-01T00:02:53.000000+00:00",
+            "open_quote_arrival_utc": "2021-06-01T00:02:52.994219+00:00",
+            "open_price": "37431.4",
+            "open_displayed_contracts": "4564",
+            "open_required_contracts": "3",
+            "native_print_confirmation": null
+          }
+        ],
+        "closed_cohorts": [],
+        "blocked": {}
+      },
+      "BTC_linear_offset_0_delay_0": {
+        "origin_utc": "2021-06-01T00:00:00.000000+00:00",
+        "source_loop_seconds": 16,
+        "assumed_helper_close_to_open_ms": 0,
+        "received_liquidation_messages": 68,
+        "consumed_buckets": 9,
+        "same_side_ignored": 7,
+        "counterfactual_reversal_count": 1,
+        "counterfactual_reversals_supported_by_both_signed_market_witnesses": 0,
+        "counterfactual_aggregate_gross": "0.0000186708463722108126123824495648455749174900",
+        "counterfactual_two_way_fees": "0.00000804701607005864386660808650987895533202770",
+        "counterfactual_fee_only_net": "0.0000106238303021521687457743630549666195854623",
+        "unresolved_funding_overlaps": 1,
+        "counterfactual_closed_after_fee_funding": null,
+        "counterfactual_closed_win_rate_pct": null,
+        "counterfactual_closed_dd_pct_of_explicit_1_coin_account": null,
+        "final_open_unsettled": {
+          "signed_contract_qty": "-3",
+          "opened_utc": "2021-06-01T00:02:24.000000+00:00",
+          "entry_price": "37324.2",
+          "last_opposing_quote_arrival_utc": "2021-06-01T00:03:59.984134+00:00",
+          "last_opposing_quote": "37630",
+          "last_opposing_displayed_contracts": "2768",
+          "marked_gross_settlement_asset": "-0.0000653181701252623508147839377672739742792700"
+        },
+        "market_decisions": [
+          {
+            "decision_utc": "2021-06-01T00:00:16.000000+00:00",
+            "force_order": "sell",
+            "packet_arrival_utc": "2021-06-01T00:00:14.511910+00:00",
+            "force_event_utc": "2021-06-01T00:00:14.502000+00:00",
+            "superseded_packets": 3,
+            "next_side": 1,
+            "open_order_timestamp_utc": "2021-06-01T00:00:16.000000+00:00",
+            "open_quote_arrival_utc": "2021-06-01T00:00:15.992153+00:00",
+            "open_price": "37237.7",
+            "open_displayed_contracts": "4613",
+            "open_required_contracts": "3",
+            "native_print_confirmation": null
+          },
+          {
+            "decision_utc": "2021-06-01T00:02:24.000000+00:00",
+            "force_order": "buy",
+            "packet_arrival_utc": "2021-06-01T00:02:23.036059+00:00",
+            "force_event_utc": "2021-06-01T00:02:23.026000+00:00",
+            "superseded_packets": 6,
+            "next_side": -1,
+            "open_order_timestamp_utc": "2021-06-01T00:02:24.000000+00:00",
+            "open_quote_arrival_utc": "2021-06-01T00:02:23.995489+00:00",
+            "open_price": "37324.2",
+            "open_displayed_contracts": "1703",
+            "open_required_contracts": "6",
+            "native_print_confirmation": null,
+            "close_quote_arrival_utc": "2021-06-01T00:02:23.995489+00:00",
+            "close_price": "37324.2",
+            "close_displayed_contracts": "1703"
+          }
+        ],
+        "closed_cohorts": [
+          {
+            "entry_ts_utc": "2021-06-01T00:00:16.000000+00:00",
+            "exit_ts_utc": "2021-06-01T00:02:24.000000+00:00",
+            "long_or_short": 1,
+            "contracts": "3",
+            "entry_price": "37237.7",
+            "exit_price": "37324.2",
+            "entry_margin_at_20x_in_settlement_asset": "0.000402817574662237463645713886733068905974322",
+            "gross_settlement_asset": "0.0000186708463722108126123824495648455749174900",
+            "fees_settlement_asset": "0.00000804701607005864386660808650987895533202770",
+            "funding_settlement_asset": null,
+            "funding_window_overlap": [
+              {
+                "symbol": "BTCUSD_PERP",
+                "fundingTime": 1622505600018,
+                "fundingRate": "0.00010000",
+                "markPrice": "",
+                "rateType": "Regular"
+              }
+            ],
+            "net_settlement_asset": null,
+            "entry_signed_market_witness": null,
+            "exit_signed_market_witness": null
+          }
+        ],
+        "blocked": {}
+      },
+      "BTC_linear_offset_0_delay_25": {
+        "origin_utc": "2021-06-01T00:00:00.000000+00:00",
+        "source_loop_seconds": 16,
+        "assumed_helper_close_to_open_ms": 25,
+        "received_liquidation_messages": 68,
+        "consumed_buckets": 9,
+        "same_side_ignored": 7,
+        "counterfactual_reversal_count": 1,
+        "counterfactual_reversals_supported_by_both_signed_market_witnesses": 0,
+        "counterfactual_aggregate_gross": "0.0000186708463722108126123824495648455749174900",
+        "counterfactual_two_way_fees": "0.00000804701607005864386660808650987895533202770",
+        "counterfactual_fee_only_net": "0.0000106238303021521687457743630549666195854623",
+        "unresolved_funding_overlaps": 1,
+        "counterfactual_closed_after_fee_funding": null,
+        "counterfactual_closed_win_rate_pct": null,
+        "counterfactual_closed_dd_pct_of_explicit_1_coin_account": null,
+        "final_open_unsettled": {
+          "signed_contract_qty": "-3",
+          "opened_utc": "2021-06-01T00:02:24.025000+00:00",
+          "entry_price": "37324.2",
+          "last_opposing_quote_arrival_utc": "2021-06-01T00:03:59.984134+00:00",
+          "last_opposing_quote": "37630",
+          "last_opposing_displayed_contracts": "2768",
+          "marked_gross_settlement_asset": "-0.0000653181701252623508147839377672739742792700"
+        },
+        "market_decisions": [
+          {
+            "decision_utc": "2021-06-01T00:00:16.000000+00:00",
+            "force_order": "sell",
+            "packet_arrival_utc": "2021-06-01T00:00:14.511910+00:00",
+            "force_event_utc": "2021-06-01T00:00:14.502000+00:00",
+            "superseded_packets": 3,
+            "next_side": 1,
+            "open_order_timestamp_utc": "2021-06-01T00:00:16.000000+00:00",
+            "open_quote_arrival_utc": "2021-06-01T00:00:15.992153+00:00",
+            "open_price": "37237.7",
+            "open_displayed_contracts": "4613",
+            "open_required_contracts": "3",
+            "native_print_confirmation": null
+          },
+          {
+            "decision_utc": "2021-06-01T00:02:24.000000+00:00",
+            "force_order": "buy",
+            "packet_arrival_utc": "2021-06-01T00:02:23.036059+00:00",
+            "force_event_utc": "2021-06-01T00:02:23.026000+00:00",
+            "superseded_packets": 6,
+            "next_side": -1,
+            "open_order_timestamp_utc": "2021-06-01T00:02:24.025000+00:00",
+            "open_quote_arrival_utc": "2021-06-01T00:02:24.017968+00:00",
+            "open_price": "37324.2",
+            "open_displayed_contracts": "1900",
+            "open_required_contracts": "6",
+            "native_print_confirmation": null,
+            "close_quote_arrival_utc": "2021-06-01T00:02:23.995489+00:00",
+            "close_price": "37324.2",
+            "close_displayed_contracts": "1703"
+          }
+        ],
+        "closed_cohorts": [
+          {
+            "entry_ts_utc": "2021-06-01T00:00:16.000000+00:00",
+            "exit_ts_utc": "2021-06-01T00:02:24.000000+00:00",
+            "long_or_short": 1,
+            "contracts": "3",
+            "entry_price": "37237.7",
+            "exit_price": "37324.2",
+            "entry_margin_at_20x_in_settlement_asset": "0.000402817574662237463645713886733068905974322",
+            "gross_settlement_asset": "0.0000186708463722108126123824495648455749174900",
+            "fees_settlement_asset": "0.00000804701607005864386660808650987895533202770",
+            "funding_settlement_asset": null,
+            "funding_window_overlap": [
+              {
+                "symbol": "BTCUSD_PERP",
+                "fundingTime": 1622505600018,
+                "fundingRate": "0.00010000",
+                "markPrice": "",
+                "rateType": "Regular"
+              }
+            ],
+            "net_settlement_asset": null,
+            "entry_signed_market_witness": null,
+            "exit_signed_market_witness": null
+          }
+        ],
+        "blocked": {}
+      },
+      "BTC_linear_offset_0_delay_100": {
+        "origin_utc": "2021-06-01T00:00:00.000000+00:00",
+        "source_loop_seconds": 16,
+        "assumed_helper_close_to_open_ms": 100,
+        "received_liquidation_messages": 68,
+        "consumed_buckets": 9,
+        "same_side_ignored": 7,
+        "counterfactual_reversal_count": 1,
+        "counterfactual_reversals_supported_by_both_signed_market_witnesses": 0,
+        "counterfactual_aggregate_gross": "0.0000186708463722108126123824495648455749174900",
+        "counterfactual_two_way_fees": "0.00000804701607005864386660808650987895533202770",
+        "counterfactual_fee_only_net": "0.0000106238303021521687457743630549666195854623",
+        "unresolved_funding_overlaps": 1,
+        "counterfactual_closed_after_fee_funding": null,
+        "counterfactual_closed_win_rate_pct": null,
+        "counterfactual_closed_dd_pct_of_explicit_1_coin_account": null,
+        "final_open_unsettled": {
+          "signed_contract_qty": "-3",
+          "opened_utc": "2021-06-01T00:02:24.100000+00:00",
+          "entry_price": "37324.6",
+          "last_opposing_quote_arrival_utc": "2021-06-01T00:03:59.984134+00:00",
+          "last_opposing_quote": "37630",
+          "last_opposing_displayed_contracts": "2768",
+          "marked_gross_settlement_asset": "-0.0000652320319681555361299883670682165533553500"
+        },
+        "market_decisions": [
+          {
+            "decision_utc": "2021-06-01T00:00:16.000000+00:00",
+            "force_order": "sell",
+            "packet_arrival_utc": "2021-06-01T00:00:14.511910+00:00",
+            "force_event_utc": "2021-06-01T00:00:14.502000+00:00",
+            "superseded_packets": 3,
+            "next_side": 1,
+            "open_order_timestamp_utc": "2021-06-01T00:00:16.000000+00:00",
+            "open_quote_arrival_utc": "2021-06-01T00:00:15.992153+00:00",
+            "open_price": "37237.7",
+            "open_displayed_contracts": "4613",
+            "open_required_contracts": "3",
+            "native_print_confirmation": null
+          },
+          {
+            "decision_utc": "2021-06-01T00:02:24.000000+00:00",
+            "force_order": "buy",
+            "packet_arrival_utc": "2021-06-01T00:02:23.036059+00:00",
+            "force_event_utc": "2021-06-01T00:02:23.026000+00:00",
+            "superseded_packets": 6,
+            "next_side": -1,
+            "open_order_timestamp_utc": "2021-06-01T00:02:24.100000+00:00",
+            "open_quote_arrival_utc": "2021-06-01T00:02:24.088163+00:00",
+            "open_price": "37324.6",
+            "open_displayed_contracts": "2733",
+            "open_required_contracts": "3",
+            "native_print_confirmation": null,
+            "close_quote_arrival_utc": "2021-06-01T00:02:23.995489+00:00",
+            "close_price": "37324.2",
+            "close_displayed_contracts": "1703"
+          }
+        ],
+        "closed_cohorts": [
+          {
+            "entry_ts_utc": "2021-06-01T00:00:16.000000+00:00",
+            "exit_ts_utc": "2021-06-01T00:02:24.000000+00:00",
+            "long_or_short": 1,
+            "contracts": "3",
+            "entry_price": "37237.7",
+            "exit_price": "37324.2",
+            "entry_margin_at_20x_in_settlement_asset": "0.000402817574662237463645713886733068905974322",
+            "gross_settlement_asset": "0.0000186708463722108126123824495648455749174900",
+            "fees_settlement_asset": "0.00000804701607005864386660808650987895533202770",
+            "funding_settlement_asset": null,
+            "funding_window_overlap": [
+              {
+                "symbol": "BTCUSD_PERP",
+                "fundingTime": 1622505600018,
+                "fundingRate": "0.00010000",
+                "markPrice": "",
+                "rateType": "Regular"
+              }
+            ],
+            "net_settlement_asset": null,
+            "entry_signed_market_witness": null,
+            "exit_signed_market_witness": null
+          }
+        ],
+        "blocked": {}
+      },
+      "BTC_linear_offset_61_delay_0": {
+        "origin_utc": "2021-06-01T00:01:01.000000+00:00",
+        "source_loop_seconds": 16,
+        "assumed_helper_close_to_open_ms": 0,
+        "received_liquidation_messages": 37,
+        "consumed_buckets": 5,
+        "same_side_ignored": 4,
+        "counterfactual_reversal_count": 0,
+        "counterfactual_reversals_supported_by_both_signed_market_witnesses": 0,
+        "counterfactual_aggregate_gross": "0",
+        "counterfactual_two_way_fees": "0",
+        "counterfactual_fee_only_net": "0",
+        "unresolved_funding_overlaps": 0,
+        "counterfactual_closed_after_fee_funding": "0",
+        "counterfactual_closed_win_rate_pct": null,
+        "counterfactual_closed_dd_pct_of_explicit_1_coin_account": null,
+        "final_open_unsettled": {
+          "signed_contract_qty": "-3",
+          "opened_utc": "2021-06-01T00:02:21.000000+00:00",
+          "entry_price": "37327.9",
+          "last_opposing_quote_arrival_utc": "2021-06-01T00:03:59.984134+00:00",
+          "last_opposing_quote": "37630",
+          "last_opposing_displayed_contracts": "2768",
+          "marked_gross_settlement_asset": "-0.0000645214626117556067358746765295708843541800"
+        },
+        "market_decisions": [
+          {
+            "decision_utc": "2021-06-01T00:02:21.000000+00:00",
+            "force_order": "buy",
+            "packet_arrival_utc": "2021-06-01T00:02:20.055207+00:00",
+            "force_event_utc": "2021-06-01T00:02:20.047000+00:00",
+            "superseded_packets": 4,
+            "next_side": -1,
+            "open_order_timestamp_utc": "2021-06-01T00:02:21.000000+00:00",
+            "open_quote_arrival_utc": "2021-06-01T00:02:20.984840+00:00",
+            "open_price": "37327.9",
+            "open_displayed_contracts": "3058",
+            "open_required_contracts": "3",
+            "native_print_confirmation": null
+          }
+        ],
+        "closed_cohorts": [],
+        "blocked": {}
+      },
+      "BTC_linear_offset_61_delay_25": {
+        "origin_utc": "2021-06-01T00:01:01.000000+00:00",
+        "source_loop_seconds": 16,
+        "assumed_helper_close_to_open_ms": 25,
+        "received_liquidation_messages": 37,
+        "consumed_buckets": 5,
+        "same_side_ignored": 4,
+        "counterfactual_reversal_count": 0,
+        "counterfactual_reversals_supported_by_both_signed_market_witnesses": 0,
+        "counterfactual_aggregate_gross": "0",
+        "counterfactual_two_way_fees": "0",
+        "counterfactual_fee_only_net": "0",
+        "unresolved_funding_overlaps": 0,
+        "counterfactual_closed_after_fee_funding": "0",
+        "counterfactual_closed_win_rate_pct": null,
+        "counterfactual_closed_dd_pct_of_explicit_1_coin_account": null,
+        "final_open_unsettled": {
+          "signed_contract_qty": "-3",
+          "opened_utc": "2021-06-01T00:02:21.000000+00:00",
+          "entry_price": "37327.9",
+          "last_opposing_quote_arrival_utc": "2021-06-01T00:03:59.984134+00:00",
+          "last_opposing_quote": "37630",
+          "last_opposing_displayed_contracts": "2768",
+          "marked_gross_settlement_asset": "-0.0000645214626117556067358746765295708843541800"
+        },
+        "market_decisions": [
+          {
+            "decision_utc": "2021-06-01T00:02:21.000000+00:00",
+            "force_order": "buy",
+            "packet_arrival_utc": "2021-06-01T00:02:20.055207+00:00",
+            "force_event_utc": "2021-06-01T00:02:20.047000+00:00",
+            "superseded_packets": 4,
+            "next_side": -1,
+            "open_order_timestamp_utc": "2021-06-01T00:02:21.000000+00:00",
+            "open_quote_arrival_utc": "2021-06-01T00:02:20.984840+00:00",
+            "open_price": "37327.9",
+            "open_displayed_contracts": "3058",
+            "open_required_contracts": "3",
+            "native_print_confirmation": null
+          }
+        ],
+        "closed_cohorts": [],
+        "blocked": {}
+      },
+      "BTC_linear_offset_61_delay_100": {
+        "origin_utc": "2021-06-01T00:01:01.000000+00:00",
+        "source_loop_seconds": 16,
+        "assumed_helper_close_to_open_ms": 100,
+        "received_liquidation_messages": 37,
+        "consumed_buckets": 5,
+        "same_side_ignored": 4,
+        "counterfactual_reversal_count": 0,
+        "counterfactual_reversals_supported_by_both_signed_market_witnesses": 0,
+        "counterfactual_aggregate_gross": "0",
+        "counterfactual_two_way_fees": "0",
+        "counterfactual_fee_only_net": "0",
+        "unresolved_funding_overlaps": 0,
+        "counterfactual_closed_after_fee_funding": "0",
+        "counterfactual_closed_win_rate_pct": null,
+        "counterfactual_closed_dd_pct_of_explicit_1_coin_account": null,
+        "final_open_unsettled": {
+          "signed_contract_qty": "-3",
+          "opened_utc": "2021-06-01T00:02:21.000000+00:00",
+          "entry_price": "37327.9",
+          "last_opposing_quote_arrival_utc": "2021-06-01T00:03:59.984134+00:00",
+          "last_opposing_quote": "37630",
+          "last_opposing_displayed_contracts": "2768",
+          "marked_gross_settlement_asset": "-0.0000645214626117556067358746765295708843541800"
+        },
+        "market_decisions": [
+          {
+            "decision_utc": "2021-06-01T00:02:21.000000+00:00",
+            "force_order": "buy",
+            "packet_arrival_utc": "2021-06-01T00:02:20.055207+00:00",
+            "force_event_utc": "2021-06-01T00:02:20.047000+00:00",
+            "superseded_packets": 4,
+            "next_side": -1,
+            "open_order_timestamp_utc": "2021-06-01T00:02:21.000000+00:00",
+            "open_quote_arrival_utc": "2021-06-01T00:02:20.984840+00:00",
+            "open_price": "37327.9",
+            "open_displayed_contracts": "3058",
+            "open_required_contracts": "3",
+            "native_print_confirmation": null
+          }
+        ],
+        "closed_cohorts": [],
+        "blocked": {}
+      },
+      "ETH_coin_offset_0_delay_0": {
+        "origin_utc": "2021-06-01T00:00:00.000000+00:00",
+        "source_loop_seconds": 16,
+        "assumed_helper_close_to_open_ms": 0,
+        "received_liquidation_messages": 12,
+        "consumed_buckets": 4,
+        "same_side_ignored": 2,
+        "counterfactual_reversal_count": 1,
+        "counterfactual_reversals_supported_by_both_signed_market_witnesses": 0,
+        "counterfactual_aggregate_gross": "0.000128173985498128391206123033267783721644530",
+        "counterfactual_two_way_fees": "0.0000110716051276351914204976645304923571926439",
+        "counterfactual_fee_only_net": "0.000117102380370493199785625368737291364451886",
+        "unresolved_funding_overlaps": 1,
+        "counterfactual_closed_after_fee_funding": null,
+        "counterfactual_closed_win_rate_pct": null,
+        "counterfactual_closed_dd_pct_of_explicit_1_coin_account": null,
+        "final_open_unsettled": {
+          "signed_contract_qty": "-3",
+          "opened_utc": "2021-06-01T00:02:56.000000+00:00",
+          "entry_price": "2725.41",
+          "last_opposing_quote_arrival_utc": "2021-06-01T00:03:59.973174+00:00",
+          "last_opposing_quote": "2727.72",
+          "last_opposing_displayed_contracts": "26014",
+          "marked_gross_settlement_asset": "-0.000009321839078639652856417276319421734971500"
+        },
+        "market_decisions": [
+          {
+            "decision_utc": "2021-06-01T00:00:48.000000+00:00",
+            "force_order": "sell",
+            "packet_arrival_utc": "2021-06-01T00:00:41.761769+00:00",
+            "force_event_utc": "2021-06-01T00:00:41.749000+00:00",
+            "superseded_packets": 0,
+            "next_side": 1,
+            "open_order_timestamp_utc": "2021-06-01T00:00:48.000000+00:00",
+            "open_quote_arrival_utc": "2021-06-01T00:00:47.992421+00:00",
+            "open_price": "2694.04",
+            "open_displayed_contracts": "250",
+            "open_required_contracts": "3",
+            "native_print_confirmation": {
+              "target_contract_qty": "3",
+              "cumulative_qty": "250",
+              "crossing_prints": [
+                {
+                  "id": "128261939",
+                  "event_utc": "2021-06-01T00:00:48.063000+00:00",
+                  "receipt_utc": "2021-06-01T00:00:48.076326+00:00",
+                  "price": "2694.04",
+                  "qty": "250"
+                }
+              ]
+            }
+          },
+          {
+            "decision_utc": "2021-06-01T00:02:56.000000+00:00",
+            "force_order": "buy",
+            "packet_arrival_utc": "2021-06-01T00:02:54.261850+00:00",
+            "force_event_utc": "2021-06-01T00:02:54.249000+00:00",
+            "superseded_packets": 4,
+            "next_side": -1,
+            "open_order_timestamp_utc": "2021-06-01T00:02:56.000000+00:00",
+            "open_quote_arrival_utc": "2021-06-01T00:02:55.997664+00:00",
+            "open_price": "2725.41",
+            "open_displayed_contracts": "2679",
+            "open_required_contracts": "6",
+            "native_print_confirmation": null,
+            "close_quote_arrival_utc": "2021-06-01T00:02:55.997664+00:00",
+            "close_price": "2725.41",
+            "close_displayed_contracts": "2679"
+          }
+        ],
+        "closed_cohorts": [
+          {
+            "entry_ts_utc": "2021-06-01T00:00:48.000000+00:00",
+            "exit_ts_utc": "2021-06-01T00:02:56.000000+00:00",
+            "long_or_short": 1,
+            "contracts": "3",
+            "entry_price": "2694.04",
+            "exit_price": "2725.41",
+            "entry_margin_at_20x_in_settlement_asset": "0.00055678460601921278080503630235631245267331",
+            "gross_settlement_asset": "0.000128173985498128391206123033267783721644530",
+            "fees_settlement_asset": "0.0000110716051276351914204976645304923571926439",
+            "funding_settlement_asset": null,
+            "funding_window_overlap": [
+              {
+                "symbol": "ETHUSD_PERP",
+                "fundingTime": 1622505600018,
+                "fundingRate": "0.00010000",
+                "markPrice": "",
+                "rateType": "Regular"
+              }
+            ],
+            "net_settlement_asset": null,
+            "entry_signed_market_witness": {
+              "target_contract_qty": "3",
+              "cumulative_qty": "250",
+              "crossing_prints": [
+                {
+                  "id": "128261939",
+                  "event_utc": "2021-06-01T00:00:48.063000+00:00",
+                  "receipt_utc": "2021-06-01T00:00:48.076326+00:00",
+                  "price": "2694.04",
+                  "qty": "250"
+                }
+              ]
+            },
+            "exit_signed_market_witness": null
+          }
+        ],
+        "blocked": {}
+      },
+      "ETH_coin_offset_0_delay_25": {
+        "origin_utc": "2021-06-01T00:00:00.000000+00:00",
+        "source_loop_seconds": 16,
+        "assumed_helper_close_to_open_ms": 25,
+        "received_liquidation_messages": 12,
+        "consumed_buckets": 4,
+        "same_side_ignored": 2,
+        "counterfactual_reversal_count": 1,
+        "counterfactual_reversals_supported_by_both_signed_market_witnesses": 0,
+        "counterfactual_aggregate_gross": "0.000128173985498128391206123033267783721644530",
+        "counterfactual_two_way_fees": "0.0000110716051276351914204976645304923571926439",
+        "counterfactual_fee_only_net": "0.000117102380370493199785625368737291364451886",
+        "unresolved_funding_overlaps": 1,
+        "counterfactual_closed_after_fee_funding": null,
+        "counterfactual_closed_win_rate_pct": null,
+        "counterfactual_closed_dd_pct_of_explicit_1_coin_account": null,
+        "final_open_unsettled": {
+          "signed_contract_qty": "-3",
+          "opened_utc": "2021-06-01T00:02:56.025000+00:00",
+          "entry_price": "2725.41",
+          "last_opposing_quote_arrival_utc": "2021-06-01T00:03:59.973174+00:00",
+          "last_opposing_quote": "2727.72",
+          "last_opposing_displayed_contracts": "26014",
+          "marked_gross_settlement_asset": "-0.000009321839078639652856417276319421734971500"
+        },
+        "market_decisions": [
+          {
+            "decision_utc": "2021-06-01T00:00:48.000000+00:00",
+            "force_order": "sell",
+            "packet_arrival_utc": "2021-06-01T00:00:41.761769+00:00",
+            "force_event_utc": "2021-06-01T00:00:41.749000+00:00",
+            "superseded_packets": 0,
+            "next_side": 1,
+            "open_order_timestamp_utc": "2021-06-01T00:00:48.000000+00:00",
+            "open_quote_arrival_utc": "2021-06-01T00:00:47.992421+00:00",
+            "open_price": "2694.04",
+            "open_displayed_contracts": "250",
+            "open_required_contracts": "3",
+            "native_print_confirmation": {
+              "target_contract_qty": "3",
+              "cumulative_qty": "250",
+              "crossing_prints": [
+                {
+                  "id": "128261939",
+                  "event_utc": "2021-06-01T00:00:48.063000+00:00",
+                  "receipt_utc": "2021-06-01T00:00:48.076326+00:00",
+                  "price": "2694.04",
+                  "qty": "250"
+                }
+              ]
+            }
+          },
+          {
+            "decision_utc": "2021-06-01T00:02:56.000000+00:00",
+            "force_order": "buy",
+            "packet_arrival_utc": "2021-06-01T00:02:54.261850+00:00",
+            "force_event_utc": "2021-06-01T00:02:54.249000+00:00",
+            "superseded_packets": 4,
+            "next_side": -1,
+            "open_order_timestamp_utc": "2021-06-01T00:02:56.025000+00:00",
+            "open_quote_arrival_utc": "2021-06-01T00:02:55.997664+00:00",
+            "open_price": "2725.41",
+            "open_displayed_contracts": "2679",
+            "open_required_contracts": "6",
+            "native_print_confirmation": null,
+            "close_quote_arrival_utc": "2021-06-01T00:02:55.997664+00:00",
+            "close_price": "2725.41",
+            "close_displayed_contracts": "2679"
+          }
+        ],
+        "closed_cohorts": [
+          {
+            "entry_ts_utc": "2021-06-01T00:00:48.000000+00:00",
+            "exit_ts_utc": "2021-06-01T00:02:56.000000+00:00",
+            "long_or_short": 1,
+            "contracts": "3",
+            "entry_price": "2694.04",
+            "exit_price": "2725.41",
+            "entry_margin_at_20x_in_settlement_asset": "0.00055678460601921278080503630235631245267331",
+            "gross_settlement_asset": "0.000128173985498128391206123033267783721644530",
+            "fees_settlement_asset": "0.0000110716051276351914204976645304923571926439",
+            "funding_settlement_asset": null,
+            "funding_window_overlap": [
+              {
+                "symbol": "ETHUSD_PERP",
+                "fundingTime": 1622505600018,
+                "fundingRate": "0.00010000",
+                "markPrice": "",
+                "rateType": "Regular"
+              }
+            ],
+            "net_settlement_asset": null,
+            "entry_signed_market_witness": {
+              "target_contract_qty": "3",
+              "cumulative_qty": "250",
+              "crossing_prints": [
+                {
+                  "id": "128261939",
+                  "event_utc": "2021-06-01T00:00:48.063000+00:00",
+                  "receipt_utc": "2021-06-01T00:00:48.076326+00:00",
+                  "price": "2694.04",
+                  "qty": "250"
+                }
+              ]
+            },
+            "exit_signed_market_witness": null
+          }
+        ],
+        "blocked": {}
+      },
+      "ETH_coin_offset_0_delay_100": {
+        "origin_utc": "2021-06-01T00:00:00.000000+00:00",
+        "source_loop_seconds": 16,
+        "assumed_helper_close_to_open_ms": 100,
+        "received_liquidation_messages": 12,
+        "consumed_buckets": 4,
+        "same_side_ignored": 2,
+        "counterfactual_reversal_count": 1,
+        "counterfactual_reversals_supported_by_both_signed_market_witnesses": 0,
+        "counterfactual_aggregate_gross": "0.000128173985498128391206123033267783721644530",
+        "counterfactual_two_way_fees": "0.0000110716051276351914204976645304923571926439",
+        "counterfactual_fee_only_net": "0.000117102380370493199785625368737291364451886",
+        "unresolved_funding_overlaps": 1,
+        "counterfactual_closed_after_fee_funding": null,
+        "counterfactual_closed_win_rate_pct": null,
+        "counterfactual_closed_dd_pct_of_explicit_1_coin_account": null,
+        "final_open_unsettled": {
+          "signed_contract_qty": "-3",
+          "opened_utc": "2021-06-01T00:02:56.100000+00:00",
+          "entry_price": "2725.41",
+          "last_opposing_quote_arrival_utc": "2021-06-01T00:03:59.973174+00:00",
+          "last_opposing_quote": "2727.72",
+          "last_opposing_displayed_contracts": "26014",
+          "marked_gross_settlement_asset": "-0.000009321839078639652856417276319421734971500"
+        },
+        "market_decisions": [
+          {
+            "decision_utc": "2021-06-01T00:00:48.000000+00:00",
+            "force_order": "sell",
+            "packet_arrival_utc": "2021-06-01T00:00:41.761769+00:00",
+            "force_event_utc": "2021-06-01T00:00:41.749000+00:00",
+            "superseded_packets": 0,
+            "next_side": 1,
+            "open_order_timestamp_utc": "2021-06-01T00:00:48.000000+00:00",
+            "open_quote_arrival_utc": "2021-06-01T00:00:47.992421+00:00",
+            "open_price": "2694.04",
+            "open_displayed_contracts": "250",
+            "open_required_contracts": "3",
+            "native_print_confirmation": {
+              "target_contract_qty": "3",
+              "cumulative_qty": "250",
+              "crossing_prints": [
+                {
+                  "id": "128261939",
+                  "event_utc": "2021-06-01T00:00:48.063000+00:00",
+                  "receipt_utc": "2021-06-01T00:00:48.076326+00:00",
+                  "price": "2694.04",
+                  "qty": "250"
+                }
+              ]
+            }
+          },
+          {
+            "decision_utc": "2021-06-01T00:02:56.000000+00:00",
+            "force_order": "buy",
+            "packet_arrival_utc": "2021-06-01T00:02:54.261850+00:00",
+            "force_event_utc": "2021-06-01T00:02:54.249000+00:00",
+            "superseded_packets": 4,
+            "next_side": -1,
+            "open_order_timestamp_utc": "2021-06-01T00:02:56.100000+00:00",
+            "open_quote_arrival_utc": "2021-06-01T00:02:56.031582+00:00",
+            "open_price": "2725.41",
+            "open_displayed_contracts": "2186",
+            "open_required_contracts": "6",
+            "native_print_confirmation": null,
+            "close_quote_arrival_utc": "2021-06-01T00:02:55.997664+00:00",
+            "close_price": "2725.41",
+            "close_displayed_contracts": "2679"
+          }
+        ],
+        "closed_cohorts": [
+          {
+            "entry_ts_utc": "2021-06-01T00:00:48.000000+00:00",
+            "exit_ts_utc": "2021-06-01T00:02:56.000000+00:00",
+            "long_or_short": 1,
+            "contracts": "3",
+            "entry_price": "2694.04",
+            "exit_price": "2725.41",
+            "entry_margin_at_20x_in_settlement_asset": "0.00055678460601921278080503630235631245267331",
+            "gross_settlement_asset": "0.000128173985498128391206123033267783721644530",
+            "fees_settlement_asset": "0.0000110716051276351914204976645304923571926439",
+            "funding_settlement_asset": null,
+            "funding_window_overlap": [
+              {
+                "symbol": "ETHUSD_PERP",
+                "fundingTime": 1622505600018,
+                "fundingRate": "0.00010000",
+                "markPrice": "",
+                "rateType": "Regular"
+              }
+            ],
+            "net_settlement_asset": null,
+            "entry_signed_market_witness": {
+              "target_contract_qty": "3",
+              "cumulative_qty": "250",
+              "crossing_prints": [
+                {
+                  "id": "128261939",
+                  "event_utc": "2021-06-01T00:00:48.063000+00:00",
+                  "receipt_utc": "2021-06-01T00:00:48.076326+00:00",
+                  "price": "2694.04",
+                  "qty": "250"
+                }
+              ]
+            },
+            "exit_signed_market_witness": null
+          }
+        ],
+        "blocked": {}
+      },
+      "ETH_coin_offset_61_delay_0": {
+        "origin_utc": "2021-06-01T00:01:01.000000+00:00",
+        "source_loop_seconds": 16,
+        "assumed_helper_close_to_open_ms": 0,
+        "received_liquidation_messages": 9,
+        "consumed_buckets": 4,
+        "same_side_ignored": 2,
+        "counterfactual_reversal_count": 1,
+        "counterfactual_reversals_supported_by_both_signed_market_witnesses": 0,
+        "counterfactual_aggregate_gross": "0.000117895153943366029164024815289745410041580",
+        "counterfactual_two_way_fees": "0.0000110685663138748240588076508737847902796752",
+        "counterfactual_fee_only_net": "0.000106826587629491205105217164415960619761905",
+        "unresolved_funding_overlaps": 0,
+        "counterfactual_closed_after_fee_funding": "0.000106826587629491205105217164415960619761905",
+        "counterfactual_closed_win_rate_pct": "100",
+        "counterfactual_closed_dd_pct_of_explicit_1_coin_account": "0",
+        "final_open_unsettled": {
+          "signed_contract_qty": "-3",
+          "opened_utc": "2021-06-01T00:02:53.000000+00:00",
+          "entry_price": "2724.89",
+          "last_opposing_quote_arrival_utc": "2021-06-01T00:03:59.973174+00:00",
+          "last_opposing_quote": "2727.72",
+          "last_opposing_displayed_contracts": "26014",
+          "marked_gross_settlement_asset": "-0.000011422441095653472187452728600873977804260"
+        },
+        "market_decisions": [
+          {
+            "decision_utc": "2021-06-01T00:01:17.000000+00:00",
+            "force_order": "sell",
+            "packet_arrival_utc": "2021-06-01T00:01:03.096757+00:00",
+            "force_event_utc": "2021-06-01T00:01:03.081000+00:00",
+            "superseded_packets": 0,
+            "next_side": 1,
+            "open_order_timestamp_utc": "2021-06-01T00:01:17.000000+00:00",
+            "open_quote_arrival_utc": "2021-06-01T00:01:16.981110+00:00",
+            "open_price": "2696.02",
+            "open_displayed_contracts": "2668",
+            "open_required_contracts": "3",
+            "native_print_confirmation": {
+              "target_contract_qty": "3",
+              "cumulative_qty": "125",
+              "crossing_prints": [
+                {
+                  "id": "128262868",
+                  "event_utc": "2021-06-01T00:01:17.110000+00:00",
+                  "receipt_utc": "2021-06-01T00:01:17.120367+00:00",
+                  "price": "2696.02",
+                  "qty": "125"
+                }
+              ]
+            }
+          },
+          {
+            "decision_utc": "2021-06-01T00:02:53.000000+00:00",
+            "force_order": "buy",
+            "packet_arrival_utc": "2021-06-01T00:02:52.408106+00:00",
+            "force_event_utc": "2021-06-01T00:02:52.398000+00:00",
+            "superseded_packets": 3,
+            "next_side": -1,
+            "open_order_timestamp_utc": "2021-06-01T00:02:53.000000+00:00",
+            "open_quote_arrival_utc": "2021-06-01T00:02:52.997937+00:00",
+            "open_price": "2724.89",
+            "open_displayed_contracts": "1089",
+            "open_required_contracts": "6",
+            "native_print_confirmation": null,
+            "close_quote_arrival_utc": "2021-06-01T00:02:52.997937+00:00",
+            "close_price": "2724.89",
+            "close_displayed_contracts": "1089"
+          }
+        ],
+        "closed_cohorts": [
+          {
+            "entry_ts_utc": "2021-06-01T00:01:17.000000+00:00",
+            "exit_ts_utc": "2021-06-01T00:02:53.000000+00:00",
+            "long_or_short": 1,
+            "contracts": "3",
+            "entry_price": "2696.02",
+            "exit_price": "2724.89",
+            "entry_margin_at_20x_in_settlement_asset": "0.0005563756945423253536694831640714831492348",
+            "gross_settlement_asset": "0.000117895153943366029164024815289745410041580",
+            "fees_settlement_asset": "0.0000110685663138748240588076508737847902796752",
+            "funding_settlement_asset": "0",
+            "funding_window_overlap": [],
+            "net_settlement_asset": "0.000106826587629491205105217164415960619761905",
+            "entry_signed_market_witness": {
+              "target_contract_qty": "3",
+              "cumulative_qty": "125",
+              "crossing_prints": [
+                {
+                  "id": "128262868",
+                  "event_utc": "2021-06-01T00:01:17.110000+00:00",
+                  "receipt_utc": "2021-06-01T00:01:17.120367+00:00",
+                  "price": "2696.02",
+                  "qty": "125"
+                }
+              ]
+            },
+            "exit_signed_market_witness": null
+          }
+        ],
+        "blocked": {}
+      },
+      "ETH_coin_offset_61_delay_25": {
+        "origin_utc": "2021-06-01T00:01:01.000000+00:00",
+        "source_loop_seconds": 16,
+        "assumed_helper_close_to_open_ms": 25,
+        "received_liquidation_messages": 9,
+        "consumed_buckets": 4,
+        "same_side_ignored": 2,
+        "counterfactual_reversal_count": 1,
+        "counterfactual_reversals_supported_by_both_signed_market_witnesses": 0,
+        "counterfactual_aggregate_gross": "0.000117895153943366029164024815289745410041580",
+        "counterfactual_two_way_fees": "0.0000110685663138748240588076508737847902796752",
+        "counterfactual_fee_only_net": "0.000106826587629491205105217164415960619761905",
+        "unresolved_funding_overlaps": 0,
+        "counterfactual_closed_after_fee_funding": "0.000106826587629491205105217164415960619761905",
+        "counterfactual_closed_win_rate_pct": "100",
+        "counterfactual_closed_dd_pct_of_explicit_1_coin_account": "0",
+        "final_open_unsettled": {
+          "signed_contract_qty": "-3",
+          "opened_utc": "2021-06-01T00:02:53.025000+00:00",
+          "entry_price": "2724.9",
+          "last_opposing_quote_arrival_utc": "2021-06-01T00:03:59.973174+00:00",
+          "last_opposing_quote": "2727.72",
+          "last_opposing_displayed_contracts": "26014",
+          "marked_gross_settlement_asset": "-0.000011382037342352789075983589775720247694610"
+        },
+        "market_decisions": [
+          {
+            "decision_utc": "2021-06-01T00:01:17.000000+00:00",
+            "force_order": "sell",
+            "packet_arrival_utc": "2021-06-01T00:01:03.096757+00:00",
+            "force_event_utc": "2021-06-01T00:01:03.081000+00:00",
+            "superseded_packets": 0,
+            "next_side": 1,
+            "open_order_timestamp_utc": "2021-06-01T00:01:17.000000+00:00",
+            "open_quote_arrival_utc": "2021-06-01T00:01:16.981110+00:00",
+            "open_price": "2696.02",
+            "open_displayed_contracts": "2668",
+            "open_required_contracts": "3",
+            "native_print_confirmation": {
+              "target_contract_qty": "3",
+              "cumulative_qty": "125",
+              "crossing_prints": [
+                {
+                  "id": "128262868",
+                  "event_utc": "2021-06-01T00:01:17.110000+00:00",
+                  "receipt_utc": "2021-06-01T00:01:17.120367+00:00",
+                  "price": "2696.02",
+                  "qty": "125"
+                }
+              ]
+            }
+          },
+          {
+            "decision_utc": "2021-06-01T00:02:53.000000+00:00",
+            "force_order": "buy",
+            "packet_arrival_utc": "2021-06-01T00:02:52.408106+00:00",
+            "force_event_utc": "2021-06-01T00:02:52.398000+00:00",
+            "superseded_packets": 3,
+            "next_side": -1,
+            "open_order_timestamp_utc": "2021-06-01T00:02:53.025000+00:00",
+            "open_quote_arrival_utc": "2021-06-01T00:02:53.013000+00:00",
+            "open_price": "2724.9",
+            "open_displayed_contracts": "960",
+            "open_required_contracts": "3",
+            "native_print_confirmation": null,
+            "close_quote_arrival_utc": "2021-06-01T00:02:52.997937+00:00",
+            "close_price": "2724.89",
+            "close_displayed_contracts": "1089"
+          }
+        ],
+        "closed_cohorts": [
+          {
+            "entry_ts_utc": "2021-06-01T00:01:17.000000+00:00",
+            "exit_ts_utc": "2021-06-01T00:02:53.000000+00:00",
+            "long_or_short": 1,
+            "contracts": "3",
+            "entry_price": "2696.02",
+            "exit_price": "2724.89",
+            "entry_margin_at_20x_in_settlement_asset": "0.0005563756945423253536694831640714831492348",
+            "gross_settlement_asset": "0.000117895153943366029164024815289745410041580",
+            "fees_settlement_asset": "0.0000110685663138748240588076508737847902796752",
+            "funding_settlement_asset": "0",
+            "funding_window_overlap": [],
+            "net_settlement_asset": "0.000106826587629491205105217164415960619761905",
+            "entry_signed_market_witness": {
+              "target_contract_qty": "3",
+              "cumulative_qty": "125",
+              "crossing_prints": [
+                {
+                  "id": "128262868",
+                  "event_utc": "2021-06-01T00:01:17.110000+00:00",
+                  "receipt_utc": "2021-06-01T00:01:17.120367+00:00",
+                  "price": "2696.02",
+                  "qty": "125"
+                }
+              ]
+            },
+            "exit_signed_market_witness": null
+          }
+        ],
+        "blocked": {}
+      },
+      "ETH_coin_offset_61_delay_100": {
+        "origin_utc": "2021-06-01T00:01:01.000000+00:00",
+        "source_loop_seconds": 16,
+        "assumed_helper_close_to_open_ms": 100,
+        "received_liquidation_messages": 9,
+        "consumed_buckets": 4,
+        "same_side_ignored": 2,
+        "counterfactual_reversal_count": 1,
+        "counterfactual_reversals_supported_by_both_signed_market_witnesses": 0,
+        "counterfactual_aggregate_gross": "0.000117895153943366029164024815289745410041580",
+        "counterfactual_two_way_fees": "0.0000110685663138748240588076508737847902796752",
+        "counterfactual_fee_only_net": "0.000106826587629491205105217164415960619761905",
+        "unresolved_funding_overlaps": 0,
+        "counterfactual_closed_after_fee_funding": "0.000106826587629491205105217164415960619761905",
+        "counterfactual_closed_win_rate_pct": "100",
+        "counterfactual_closed_dd_pct_of_explicit_1_coin_account": "0",
+        "final_open_unsettled": {
+          "signed_contract_qty": "-3",
+          "opened_utc": "2021-06-01T00:02:53.100000+00:00",
+          "entry_price": "2725.33",
+          "last_opposing_quote_arrival_utc": "2021-06-01T00:03:59.973174+00:00",
+          "last_opposing_quote": "2727.72",
+          "last_opposing_displayed_contracts": "26014",
+          "marked_gross_settlement_asset": "-0.000009644956444533284151706862623138597599720"
+        },
+        "market_decisions": [
+          {
+            "decision_utc": "2021-06-01T00:01:17.000000+00:00",
+            "force_order": "sell",
+            "packet_arrival_utc": "2021-06-01T00:01:03.096757+00:00",
+            "force_event_utc": "2021-06-01T00:01:03.081000+00:00",
+            "superseded_packets": 0,
+            "next_side": 1,
+            "open_order_timestamp_utc": "2021-06-01T00:01:17.000000+00:00",
+            "open_quote_arrival_utc": "2021-06-01T00:01:16.981110+00:00",
+            "open_price": "2696.02",
+            "open_displayed_contracts": "2668",
+            "open_required_contracts": "3",
+            "native_print_confirmation": {
+              "target_contract_qty": "3",
+              "cumulative_qty": "125",
+              "crossing_prints": [
+                {
+                  "id": "128262868",
+                  "event_utc": "2021-06-01T00:01:17.110000+00:00",
+                  "receipt_utc": "2021-06-01T00:01:17.120367+00:00",
+                  "price": "2696.02",
+                  "qty": "125"
+                }
+              ]
+            }
+          },
+          {
+            "decision_utc": "2021-06-01T00:02:53.000000+00:00",
+            "force_order": "buy",
+            "packet_arrival_utc": "2021-06-01T00:02:52.408106+00:00",
+            "force_event_utc": "2021-06-01T00:02:52.398000+00:00",
+            "superseded_packets": 3,
+            "next_side": -1,
+            "open_order_timestamp_utc": "2021-06-01T00:02:53.100000+00:00",
+            "open_quote_arrival_utc": "2021-06-01T00:02:53.097725+00:00",
+            "open_price": "2725.33",
+            "open_displayed_contracts": "28465",
+            "open_required_contracts": "3",
+            "native_print_confirmation": null,
+            "close_quote_arrival_utc": "2021-06-01T00:02:52.997937+00:00",
+            "close_price": "2724.89",
+            "close_displayed_contracts": "1089"
+          }
+        ],
+        "closed_cohorts": [
+          {
+            "entry_ts_utc": "2021-06-01T00:01:17.000000+00:00",
+            "exit_ts_utc": "2021-06-01T00:02:53.000000+00:00",
+            "long_or_short": 1,
+            "contracts": "3",
+            "entry_price": "2696.02",
+            "exit_price": "2724.89",
+            "entry_margin_at_20x_in_settlement_asset": "0.0005563756945423253536694831640714831492348",
+            "gross_settlement_asset": "0.000117895153943366029164024815289745410041580",
+            "fees_settlement_asset": "0.0000110685663138748240588076508737847902796752",
+            "funding_settlement_asset": "0",
+            "funding_window_overlap": [],
+            "net_settlement_asset": "0.000106826587629491205105217164415960619761905",
+            "entry_signed_market_witness": {
+              "target_contract_qty": "3",
+              "cumulative_qty": "125",
+              "crossing_prints": [
+                {
+                  "id": "128262868",
+                  "event_utc": "2021-06-01T00:01:17.110000+00:00",
+                  "receipt_utc": "2021-06-01T00:01:17.120367+00:00",
+                  "price": "2696.02",
+                  "qty": "125"
+                }
+              ]
+            },
+            "exit_signed_market_witness": null
+          }
+        ],
+        "blocked": {}
+      },
+      "ETH_linear_offset_0_delay_0": {
+        "origin_utc": "2021-06-01T00:00:00.000000+00:00",
+        "source_loop_seconds": 16,
+        "assumed_helper_close_to_open_ms": 0,
+        "received_liquidation_messages": 47,
+        "consumed_buckets": 8,
+        "same_side_ignored": 6,
+        "counterfactual_reversal_count": 1,
+        "counterfactual_reversals_supported_by_both_signed_market_witnesses": 1,
+        "counterfactual_aggregate_gross": "0.000073541269520486003829113369901373963586190",
+        "counterfactual_two_way_fees": "0.0000110989214856240126141861693621755620716730",
+        "counterfactual_fee_only_net": "0.0000624423480348619912149272005391984015145170",
+        "unresolved_funding_overlaps": 1,
+        "counterfactual_closed_after_fee_funding": null,
+        "counterfactual_closed_win_rate_pct": null,
+        "counterfactual_closed_dd_pct_of_explicit_1_coin_account": null,
+        "final_open_unsettled": {
+          "signed_contract_qty": "-3",
+          "opened_utc": "2021-06-01T00:02:08.000000+00:00",
+          "entry_price": "2711.95",
+          "last_opposing_quote_arrival_utc": "2021-06-01T00:03:59.973174+00:00",
+          "last_opposing_quote": "2727.72",
+          "last_opposing_displayed_contracts": "26014",
+          "marked_gross_settlement_asset": "-0.000063954555056282040233426939685831493029840"
+        },
+        "market_decisions": [
+          {
+            "decision_utc": "2021-06-01T00:00:48.000000+00:00",
+            "force_order": "sell",
+            "packet_arrival_utc": "2021-06-01T00:00:47.224929+00:00",
+            "force_event_utc": "2021-06-01T00:00:47.214000+00:00",
+            "superseded_packets": 4,
+            "next_side": 1,
+            "open_order_timestamp_utc": "2021-06-01T00:00:48.000000+00:00",
+            "open_quote_arrival_utc": "2021-06-01T00:00:47.992421+00:00",
+            "open_price": "2694.04",
+            "open_displayed_contracts": "250",
+            "open_required_contracts": "3",
+            "native_print_confirmation": {
+              "target_contract_qty": "3",
+              "cumulative_qty": "250",
+              "crossing_prints": [
+                {
+                  "id": "128261939",
+                  "event_utc": "2021-06-01T00:00:48.063000+00:00",
+                  "receipt_utc": "2021-06-01T00:00:48.076326+00:00",
+                  "price": "2694.04",
+                  "qty": "250"
+                }
+              ]
+            }
+          },
+          {
+            "decision_utc": "2021-06-01T00:02:08.000000+00:00",
+            "force_order": "buy",
+            "packet_arrival_utc": "2021-06-01T00:02:07.118604+00:00",
+            "force_event_utc": "2021-06-01T00:02:07.108000+00:00",
+            "superseded_packets": 0,
+            "next_side": -1,
+            "open_order_timestamp_utc": "2021-06-01T00:02:08.000000+00:00",
+            "open_quote_arrival_utc": "2021-06-01T00:02:07.988183+00:00",
+            "open_price": "2711.95",
+            "open_displayed_contracts": "6126",
+            "open_required_contracts": "6",
+            "native_print_confirmation": {
+              "target_contract_qty": "6",
+              "cumulative_qty": "117",
+              "crossing_prints": [
+                {
+                  "id": "128264261",
+                  "event_utc": "2021-06-01T00:02:08.009000+00:00",
+                  "receipt_utc": "2021-06-01T00:02:08.024455+00:00",
+                  "price": "2711.95",
+                  "qty": "117"
+                }
+              ]
+            },
+            "close_quote_arrival_utc": "2021-06-01T00:02:07.988183+00:00",
+            "close_price": "2711.95",
+            "close_displayed_contracts": "6126"
+          }
+        ],
+        "closed_cohorts": [
+          {
+            "entry_ts_utc": "2021-06-01T00:00:48.000000+00:00",
+            "exit_ts_utc": "2021-06-01T00:02:08.000000+00:00",
+            "long_or_short": 1,
+            "contracts": "3",
+            "entry_price": "2694.04",
+            "exit_price": "2711.95",
+            "entry_margin_at_20x_in_settlement_asset": "0.00055678460601921278080503630235631245267331",
+            "gross_settlement_asset": "0.000073541269520486003829113369901373963586190",
+            "fees_settlement_asset": "0.0000110989214856240126141861693621755620716730",
+            "funding_settlement_asset": null,
+            "funding_window_overlap": [
+              {
+                "symbol": "ETHUSD_PERP",
+                "fundingTime": 1622505600018,
+                "fundingRate": "0.00010000",
+                "markPrice": "",
+                "rateType": "Regular"
+              }
+            ],
+            "net_settlement_asset": null,
+            "entry_signed_market_witness": {
+              "target_contract_qty": "3",
+              "cumulative_qty": "250",
+              "crossing_prints": [
+                {
+                  "id": "128261939",
+                  "event_utc": "2021-06-01T00:00:48.063000+00:00",
+                  "receipt_utc": "2021-06-01T00:00:48.076326+00:00",
+                  "price": "2694.04",
+                  "qty": "250"
+                }
+              ]
+            },
+            "exit_signed_market_witness": {
+              "target_contract_qty": "3",
+              "cumulative_qty": "117",
+              "crossing_prints": [
+                {
+                  "id": "128264261",
+                  "event_utc": "2021-06-01T00:02:08.009000+00:00",
+                  "receipt_utc": "2021-06-01T00:02:08.024455+00:00",
+                  "price": "2711.95",
+                  "qty": "117"
+                }
+              ]
+            }
+          }
+        ],
+        "blocked": {}
+      },
+      "ETH_linear_offset_0_delay_25": {
+        "origin_utc": "2021-06-01T00:00:00.000000+00:00",
+        "source_loop_seconds": 16,
+        "assumed_helper_close_to_open_ms": 25,
+        "received_liquidation_messages": 47,
+        "consumed_buckets": 8,
+        "same_side_ignored": 6,
+        "counterfactual_reversal_count": 1,
+        "counterfactual_reversals_supported_by_both_signed_market_witnesses": 1,
+        "counterfactual_aggregate_gross": "0.000073541269520486003829113369901373963586190",
+        "counterfactual_two_way_fees": "0.0000110989214856240126141861693621755620716730",
+        "counterfactual_fee_only_net": "0.0000624423480348619912149272005391984015145170",
+        "unresolved_funding_overlaps": 1,
+        "counterfactual_closed_after_fee_funding": null,
+        "counterfactual_closed_win_rate_pct": null,
+        "counterfactual_closed_dd_pct_of_explicit_1_coin_account": null,
+        "final_open_unsettled": {
+          "signed_contract_qty": "-3",
+          "opened_utc": "2021-06-01T00:02:08.025000+00:00",
+          "entry_price": "2711.95",
+          "last_opposing_quote_arrival_utc": "2021-06-01T00:03:59.973174+00:00",
+          "last_opposing_quote": "2727.72",
+          "last_opposing_displayed_contracts": "26014",
+          "marked_gross_settlement_asset": "-0.000063954555056282040233426939685831493029840"
+        },
+        "market_decisions": [
+          {
+            "decision_utc": "2021-06-01T00:00:48.000000+00:00",
+            "force_order": "sell",
+            "packet_arrival_utc": "2021-06-01T00:00:47.224929+00:00",
+            "force_event_utc": "2021-06-01T00:00:47.214000+00:00",
+            "superseded_packets": 4,
+            "next_side": 1,
+            "open_order_timestamp_utc": "2021-06-01T00:00:48.000000+00:00",
+            "open_quote_arrival_utc": "2021-06-01T00:00:47.992421+00:00",
+            "open_price": "2694.04",
+            "open_displayed_contracts": "250",
+            "open_required_contracts": "3",
+            "native_print_confirmation": {
+              "target_contract_qty": "3",
+              "cumulative_qty": "250",
+              "crossing_prints": [
+                {
+                  "id": "128261939",
+                  "event_utc": "2021-06-01T00:00:48.063000+00:00",
+                  "receipt_utc": "2021-06-01T00:00:48.076326+00:00",
+                  "price": "2694.04",
+                  "qty": "250"
+                }
+              ]
+            }
+          },
+          {
+            "decision_utc": "2021-06-01T00:02:08.000000+00:00",
+            "force_order": "buy",
+            "packet_arrival_utc": "2021-06-01T00:02:07.118604+00:00",
+            "force_event_utc": "2021-06-01T00:02:07.108000+00:00",
+            "superseded_packets": 0,
+            "next_side": -1,
+            "open_order_timestamp_utc": "2021-06-01T00:02:08.025000+00:00",
+            "open_quote_arrival_utc": "2021-06-01T00:02:08.024547+00:00",
+            "open_price": "2711.95",
+            "open_displayed_contracts": "6635",
+            "open_required_contracts": "6",
+            "native_print_confirmation": {
+              "target_contract_qty": "6",
+              "cumulative_qty": "200",
+              "crossing_prints": [
+                {
+                  "id": "128264262",
+                  "event_utc": "2021-06-01T00:02:08.025000+00:00",
+                  "receipt_utc": "2021-06-01T00:02:08.036721+00:00",
+                  "price": "2711.95",
+                  "qty": "200"
+                }
+              ]
+            },
+            "close_quote_arrival_utc": "2021-06-01T00:02:07.988183+00:00",
+            "close_price": "2711.95",
+            "close_displayed_contracts": "6126"
+          }
+        ],
+        "closed_cohorts": [
+          {
+            "entry_ts_utc": "2021-06-01T00:00:48.000000+00:00",
+            "exit_ts_utc": "2021-06-01T00:02:08.000000+00:00",
+            "long_or_short": 1,
+            "contracts": "3",
+            "entry_price": "2694.04",
+            "exit_price": "2711.95",
+            "entry_margin_at_20x_in_settlement_asset": "0.00055678460601921278080503630235631245267331",
+            "gross_settlement_asset": "0.000073541269520486003829113369901373963586190",
+            "fees_settlement_asset": "0.0000110989214856240126141861693621755620716730",
+            "funding_settlement_asset": null,
+            "funding_window_overlap": [
+              {
+                "symbol": "ETHUSD_PERP",
+                "fundingTime": 1622505600018,
+                "fundingRate": "0.00010000",
+                "markPrice": "",
+                "rateType": "Regular"
+              }
+            ],
+            "net_settlement_asset": null,
+            "entry_signed_market_witness": {
+              "target_contract_qty": "3",
+              "cumulative_qty": "250",
+              "crossing_prints": [
+                {
+                  "id": "128261939",
+                  "event_utc": "2021-06-01T00:00:48.063000+00:00",
+                  "receipt_utc": "2021-06-01T00:00:48.076326+00:00",
+                  "price": "2694.04",
+                  "qty": "250"
+                }
+              ]
+            },
+            "exit_signed_market_witness": {
+              "target_contract_qty": "3",
+              "cumulative_qty": "117",
+              "crossing_prints": [
+                {
+                  "id": "128264261",
+                  "event_utc": "2021-06-01T00:02:08.009000+00:00",
+                  "receipt_utc": "2021-06-01T00:02:08.024455+00:00",
+                  "price": "2711.95",
+                  "qty": "117"
+                }
+              ]
+            }
+          }
+        ],
+        "blocked": {}
+      },
+      "ETH_linear_offset_0_delay_100": {
+        "origin_utc": "2021-06-01T00:00:00.000000+00:00",
+        "source_loop_seconds": 16,
+        "assumed_helper_close_to_open_ms": 100,
+        "received_liquidation_messages": 47,
+        "consumed_buckets": 8,
+        "same_side_ignored": 6,
+        "counterfactual_reversal_count": 1,
+        "counterfactual_reversals_supported_by_both_signed_market_witnesses": 1,
+        "counterfactual_aggregate_gross": "0.000073541269520486003829113369901373963586190",
+        "counterfactual_two_way_fees": "0.0000110989214856240126141861693621755620716730",
+        "counterfactual_fee_only_net": "0.0000624423480348619912149272005391984015145170",
+        "unresolved_funding_overlaps": 1,
+        "counterfactual_closed_after_fee_funding": null,
+        "counterfactual_closed_win_rate_pct": null,
+        "counterfactual_closed_dd_pct_of_explicit_1_coin_account": null,
+        "final_open_unsettled": {
+          "signed_contract_qty": "-3",
+          "opened_utc": "2021-06-01T00:02:08.100000+00:00",
+          "entry_price": "2711.82",
+          "last_opposing_quote_arrival_utc": "2021-06-01T00:03:59.973174+00:00",
+          "last_opposing_quote": "2727.72",
+          "last_opposing_displayed_contracts": "26014",
+          "marked_gross_settlement_asset": "-0.000064484855596366666074963365277515024297280"
+        },
+        "market_decisions": [
+          {
+            "decision_utc": "2021-06-01T00:00:48.000000+00:00",
+            "force_order": "sell",
+            "packet_arrival_utc": "2021-06-01T00:00:47.224929+00:00",
+            "force_event_utc": "2021-06-01T00:00:47.214000+00:00",
+            "superseded_packets": 4,
+            "next_side": 1,
+            "open_order_timestamp_utc": "2021-06-01T00:00:48.000000+00:00",
+            "open_quote_arrival_utc": "2021-06-01T00:00:47.992421+00:00",
+            "open_price": "2694.04",
+            "open_displayed_contracts": "250",
+            "open_required_contracts": "3",
+            "native_print_confirmation": {
+              "target_contract_qty": "3",
+              "cumulative_qty": "250",
+              "crossing_prints": [
+                {
+                  "id": "128261939",
+                  "event_utc": "2021-06-01T00:00:48.063000+00:00",
+                  "receipt_utc": "2021-06-01T00:00:48.076326+00:00",
+                  "price": "2694.04",
+                  "qty": "250"
+                }
+              ]
+            }
+          },
+          {
+            "decision_utc": "2021-06-01T00:02:08.000000+00:00",
+            "force_order": "buy",
+            "packet_arrival_utc": "2021-06-01T00:02:07.118604+00:00",
+            "force_event_utc": "2021-06-01T00:02:07.108000+00:00",
+            "superseded_packets": 0,
+            "next_side": -1,
+            "open_order_timestamp_utc": "2021-06-01T00:02:08.100000+00:00",
+            "open_quote_arrival_utc": "2021-06-01T00:02:08.087920+00:00",
+            "open_price": "2711.82",
+            "open_displayed_contracts": "1837",
+            "open_required_contracts": "3",
+            "native_print_confirmation": null,
+            "close_quote_arrival_utc": "2021-06-01T00:02:07.988183+00:00",
+            "close_price": "2711.95",
+            "close_displayed_contracts": "6126"
+          }
+        ],
+        "closed_cohorts": [
+          {
+            "entry_ts_utc": "2021-06-01T00:00:48.000000+00:00",
+            "exit_ts_utc": "2021-06-01T00:02:08.000000+00:00",
+            "long_or_short": 1,
+            "contracts": "3",
+            "entry_price": "2694.04",
+            "exit_price": "2711.95",
+            "entry_margin_at_20x_in_settlement_asset": "0.00055678460601921278080503630235631245267331",
+            "gross_settlement_asset": "0.000073541269520486003829113369901373963586190",
+            "fees_settlement_asset": "0.0000110989214856240126141861693621755620716730",
+            "funding_settlement_asset": null,
+            "funding_window_overlap": [
+              {
+                "symbol": "ETHUSD_PERP",
+                "fundingTime": 1622505600018,
+                "fundingRate": "0.00010000",
+                "markPrice": "",
+                "rateType": "Regular"
+              }
+            ],
+            "net_settlement_asset": null,
+            "entry_signed_market_witness": {
+              "target_contract_qty": "3",
+              "cumulative_qty": "250",
+              "crossing_prints": [
+                {
+                  "id": "128261939",
+                  "event_utc": "2021-06-01T00:00:48.063000+00:00",
+                  "receipt_utc": "2021-06-01T00:00:48.076326+00:00",
+                  "price": "2694.04",
+                  "qty": "250"
+                }
+              ]
+            },
+            "exit_signed_market_witness": {
+              "target_contract_qty": "3",
+              "cumulative_qty": "117",
+              "crossing_prints": [
+                {
+                  "id": "128264261",
+                  "event_utc": "2021-06-01T00:02:08.009000+00:00",
+                  "receipt_utc": "2021-06-01T00:02:08.024455+00:00",
+                  "price": "2711.95",
+                  "qty": "117"
+                }
+              ]
+            }
+          }
+        ],
+        "blocked": {}
+      },
+      "ETH_linear_offset_61_delay_0": {
+        "origin_utc": "2021-06-01T00:01:01.000000+00:00",
+        "source_loop_seconds": 16,
+        "assumed_helper_close_to_open_ms": 0,
+        "received_liquidation_messages": 36,
+        "consumed_buckets": 6,
+        "same_side_ignored": 4,
+        "counterfactual_reversal_count": 1,
+        "counterfactual_reversals_supported_by_both_signed_market_witnesses": 1,
+        "counterfactual_aggregate_gross": "0.000096642157823018670512811933457137209225700",
+        "counterfactual_two_way_fees": "0.0000110791928119349977381332573147010943800831",
+        "counterfactual_fee_only_net": "0.0000855629650110836727746786761424361148456169",
+        "unresolved_funding_overlaps": 0,
+        "counterfactual_closed_after_fee_funding": "0.0000855629650110836727746786761424361148456169",
+        "counterfactual_closed_win_rate_pct": "100",
+        "counterfactual_closed_dd_pct_of_explicit_1_coin_account": "0",
+        "final_open_unsettled": {
+          "signed_contract_qty": "-3",
+          "opened_utc": "2021-06-01T00:02:21.000000+00:00",
+          "entry_price": "2719.64",
+          "last_opposing_quote_arrival_utc": "2021-06-01T00:03:59.973174+00:00",
+          "last_opposing_quote": "2727.72",
+          "last_opposing_displayed_contracts": "26014",
+          "marked_gross_settlement_asset": "-0.000032675437216000830838665610433482178620140"
+        },
+        "market_decisions": [
+          {
+            "decision_utc": "2021-06-01T00:01:17.000000+00:00",
+            "force_order": "sell",
+            "packet_arrival_utc": "2021-06-01T00:01:02.457440+00:00",
+            "force_event_utc": "2021-06-01T00:01:02.446000+00:00",
+            "superseded_packets": 0,
+            "next_side": 1,
+            "open_order_timestamp_utc": "2021-06-01T00:01:17.000000+00:00",
+            "open_quote_arrival_utc": "2021-06-01T00:01:16.981110+00:00",
+            "open_price": "2696.02",
+            "open_displayed_contracts": "2668",
+            "open_required_contracts": "3",
+            "native_print_confirmation": {
+              "target_contract_qty": "3",
+              "cumulative_qty": "125",
+              "crossing_prints": [
+                {
+                  "id": "128262868",
+                  "event_utc": "2021-06-01T00:01:17.110000+00:00",
+                  "receipt_utc": "2021-06-01T00:01:17.120367+00:00",
+                  "price": "2696.02",
+                  "qty": "125"
+                }
+              ]
+            }
+          },
+          {
+            "decision_utc": "2021-06-01T00:02:21.000000+00:00",
+            "force_order": "buy",
+            "packet_arrival_utc": "2021-06-01T00:02:20.213944+00:00",
+            "force_event_utc": "2021-06-01T00:02:20.204000+00:00",
+            "superseded_packets": 4,
+            "next_side": -1,
+            "open_order_timestamp_utc": "2021-06-01T00:02:21.000000+00:00",
+            "open_quote_arrival_utc": "2021-06-01T00:02:20.994914+00:00",
+            "open_price": "2719.64",
+            "open_displayed_contracts": "2627",
+            "open_required_contracts": "6",
+            "native_print_confirmation": {
+              "target_contract_qty": "6",
+              "cumulative_qty": "39",
+              "crossing_prints": [
+                {
+                  "id": "128264725",
+                  "event_utc": "2021-06-01T00:02:21.019000+00:00",
+                  "receipt_utc": "2021-06-01T00:02:21.039090+00:00",
+                  "price": "2719.37",
+                  "qty": "39"
+                }
+              ]
+            },
+            "close_quote_arrival_utc": "2021-06-01T00:02:20.994914+00:00",
+            "close_price": "2719.64",
+            "close_displayed_contracts": "2627"
+          }
+        ],
+        "closed_cohorts": [
+          {
+            "entry_ts_utc": "2021-06-01T00:01:17.000000+00:00",
+            "exit_ts_utc": "2021-06-01T00:02:21.000000+00:00",
+            "long_or_short": 1,
+            "contracts": "3",
+            "entry_price": "2696.02",
+            "exit_price": "2719.64",
+            "entry_margin_at_20x_in_settlement_asset": "0.0005563756945423253536694831640714831492348",
+            "gross_settlement_asset": "0.000096642157823018670512811933457137209225700",
+            "fees_settlement_asset": "0.0000110791928119349977381332573147010943800831",
+            "funding_settlement_asset": "0",
+            "funding_window_overlap": [],
+            "net_settlement_asset": "0.0000855629650110836727746786761424361148456169",
+            "entry_signed_market_witness": {
+              "target_contract_qty": "3",
+              "cumulative_qty": "125",
+              "crossing_prints": [
+                {
+                  "id": "128262868",
+                  "event_utc": "2021-06-01T00:01:17.110000+00:00",
+                  "receipt_utc": "2021-06-01T00:01:17.120367+00:00",
+                  "price": "2696.02",
+                  "qty": "125"
+                }
+              ]
+            },
+            "exit_signed_market_witness": {
+              "target_contract_qty": "3",
+              "cumulative_qty": "39",
+              "crossing_prints": [
+                {
+                  "id": "128264725",
+                  "event_utc": "2021-06-01T00:02:21.019000+00:00",
+                  "receipt_utc": "2021-06-01T00:02:21.039090+00:00",
+                  "price": "2719.37",
+                  "qty": "39"
+                }
+              ]
+            }
+          }
+        ],
+        "blocked": {}
+      },
+      "ETH_linear_offset_61_delay_25": {
+        "origin_utc": "2021-06-01T00:01:01.000000+00:00",
+        "source_loop_seconds": 16,
+        "assumed_helper_close_to_open_ms": 25,
+        "received_liquidation_messages": 36,
+        "consumed_buckets": 6,
+        "same_side_ignored": 4,
+        "counterfactual_reversal_count": 1,
+        "counterfactual_reversals_supported_by_both_signed_market_witnesses": 1,
+        "counterfactual_aggregate_gross": "0.000096642157823018670512811933457137209225700",
+        "counterfactual_two_way_fees": "0.0000110791928119349977381332573147010943800831",
+        "counterfactual_fee_only_net": "0.0000855629650110836727746786761424361148456169",
+        "unresolved_funding_overlaps": 0,
+        "counterfactual_closed_after_fee_funding": "0.0000855629650110836727746786761424361148456169",
+        "counterfactual_closed_win_rate_pct": "100",
+        "counterfactual_closed_dd_pct_of_explicit_1_coin_account": "0",
+        "final_open_unsettled": {
+          "signed_contract_qty": "-3",
+          "opened_utc": "2021-06-01T00:02:21.025000+00:00",
+          "entry_price": "2719.37",
+          "last_opposing_quote_arrival_utc": "2021-06-01T00:03:59.973174+00:00",
+          "last_opposing_quote": "2727.72",
+          "last_opposing_displayed_contracts": "26014",
+          "marked_gross_settlement_asset": "-0.000033770667128780754816931440336714391213290"
+        },
+        "market_decisions": [
+          {
+            "decision_utc": "2021-06-01T00:01:17.000000+00:00",
+            "force_order": "sell",
+            "packet_arrival_utc": "2021-06-01T00:01:02.457440+00:00",
+            "force_event_utc": "2021-06-01T00:01:02.446000+00:00",
+            "superseded_packets": 0,
+            "next_side": 1,
+            "open_order_timestamp_utc": "2021-06-01T00:01:17.000000+00:00",
+            "open_quote_arrival_utc": "2021-06-01T00:01:16.981110+00:00",
+            "open_price": "2696.02",
+            "open_displayed_contracts": "2668",
+            "open_required_contracts": "3",
+            "native_print_confirmation": {
+              "target_contract_qty": "3",
+              "cumulative_qty": "125",
+              "crossing_prints": [
+                {
+                  "id": "128262868",
+                  "event_utc": "2021-06-01T00:01:17.110000+00:00",
+                  "receipt_utc": "2021-06-01T00:01:17.120367+00:00",
+                  "price": "2696.02",
+                  "qty": "125"
+                }
+              ]
+            }
+          },
+          {
+            "decision_utc": "2021-06-01T00:02:21.000000+00:00",
+            "force_order": "buy",
+            "packet_arrival_utc": "2021-06-01T00:02:20.213944+00:00",
+            "force_event_utc": "2021-06-01T00:02:20.204000+00:00",
+            "superseded_packets": 4,
+            "next_side": -1,
+            "open_order_timestamp_utc": "2021-06-01T00:02:21.025000+00:00",
+            "open_quote_arrival_utc": "2021-06-01T00:02:21.011840+00:00",
+            "open_price": "2719.37",
+            "open_displayed_contracts": "951",
+            "open_required_contracts": "3",
+            "native_print_confirmation": {
+              "target_contract_qty": "3",
+              "cumulative_qty": "200",
+              "crossing_prints": [
+                {
+                  "id": "128264726",
+                  "event_utc": "2021-06-01T00:02:21.043000+00:00",
+                  "receipt_utc": "2021-06-01T00:02:21.070610+00:00",
+                  "price": "2719.37",
+                  "qty": "200"
+                }
+              ]
+            },
+            "close_quote_arrival_utc": "2021-06-01T00:02:20.994914+00:00",
+            "close_price": "2719.64",
+            "close_displayed_contracts": "2627"
+          }
+        ],
+        "closed_cohorts": [
+          {
+            "entry_ts_utc": "2021-06-01T00:01:17.000000+00:00",
+            "exit_ts_utc": "2021-06-01T00:02:21.000000+00:00",
+            "long_or_short": 1,
+            "contracts": "3",
+            "entry_price": "2696.02",
+            "exit_price": "2719.64",
+            "entry_margin_at_20x_in_settlement_asset": "0.0005563756945423253536694831640714831492348",
+            "gross_settlement_asset": "0.000096642157823018670512811933457137209225700",
+            "fees_settlement_asset": "0.0000110791928119349977381332573147010943800831",
+            "funding_settlement_asset": "0",
+            "funding_window_overlap": [],
+            "net_settlement_asset": "0.0000855629650110836727746786761424361148456169",
+            "entry_signed_market_witness": {
+              "target_contract_qty": "3",
+              "cumulative_qty": "125",
+              "crossing_prints": [
+                {
+                  "id": "128262868",
+                  "event_utc": "2021-06-01T00:01:17.110000+00:00",
+                  "receipt_utc": "2021-06-01T00:01:17.120367+00:00",
+                  "price": "2696.02",
+                  "qty": "125"
+                }
+              ]
+            },
+            "exit_signed_market_witness": {
+              "target_contract_qty": "3",
+              "cumulative_qty": "39",
+              "crossing_prints": [
+                {
+                  "id": "128264725",
+                  "event_utc": "2021-06-01T00:02:21.019000+00:00",
+                  "receipt_utc": "2021-06-01T00:02:21.039090+00:00",
+                  "price": "2719.37",
+                  "qty": "39"
+                }
+              ]
+            }
+          }
+        ],
+        "blocked": {}
+      },
+      "ETH_linear_offset_61_delay_100": {
+        "origin_utc": "2021-06-01T00:01:01.000000+00:00",
+        "source_loop_seconds": 16,
+        "assumed_helper_close_to_open_ms": 100,
+        "received_liquidation_messages": 36,
+        "consumed_buckets": 6,
+        "same_side_ignored": 4,
+        "counterfactual_reversal_count": 1,
+        "counterfactual_reversals_supported_by_both_signed_market_witnesses": 1,
+        "counterfactual_aggregate_gross": "0.000096642157823018670512811933457137209225700",
+        "counterfactual_two_way_fees": "0.0000110791928119349977381332573147010943800831",
+        "counterfactual_fee_only_net": "0.0000855629650110836727746786761424361148456169",
+        "unresolved_funding_overlaps": 0,
+        "counterfactual_closed_after_fee_funding": "0.0000855629650110836727746786761424361148456169",
+        "counterfactual_closed_win_rate_pct": "100",
+        "counterfactual_closed_dd_pct_of_explicit_1_coin_account": "0",
+        "final_open_unsettled": {
+          "signed_contract_qty": "-3",
+          "opened_utc": "2021-06-01T00:02:21.100000+00:00",
+          "entry_price": "2719.02",
+          "last_opposing_quote_arrival_utc": "2021-06-01T00:03:59.973174+00:00",
+          "last_opposing_quote": "2727.72",
+          "last_opposing_displayed_contracts": "26014",
+          "marked_gross_settlement_asset": "-0.000035190733342720958976665201402192583832620"
+        },
+        "market_decisions": [
+          {
+            "decision_utc": "2021-06-01T00:01:17.000000+00:00",
+            "force_order": "sell",
+            "packet_arrival_utc": "2021-06-01T00:01:02.457440+00:00",
+            "force_event_utc": "2021-06-01T00:01:02.446000+00:00",
+            "superseded_packets": 0,
+            "next_side": 1,
+            "open_order_timestamp_utc": "2021-06-01T00:01:17.000000+00:00",
+            "open_quote_arrival_utc": "2021-06-01T00:01:16.981110+00:00",
+            "open_price": "2696.02",
+            "open_displayed_contracts": "2668",
+            "open_required_contracts": "3",
+            "native_print_confirmation": {
+              "target_contract_qty": "3",
+              "cumulative_qty": "125",
+              "crossing_prints": [
+                {
+                  "id": "128262868",
+                  "event_utc": "2021-06-01T00:01:17.110000+00:00",
+                  "receipt_utc": "2021-06-01T00:01:17.120367+00:00",
+                  "price": "2696.02",
+                  "qty": "125"
+                }
+              ]
+            }
+          },
+          {
+            "decision_utc": "2021-06-01T00:02:21.000000+00:00",
+            "force_order": "buy",
+            "packet_arrival_utc": "2021-06-01T00:02:20.213944+00:00",
+            "force_event_utc": "2021-06-01T00:02:20.204000+00:00",
+            "superseded_packets": 4,
+            "next_side": -1,
+            "open_order_timestamp_utc": "2021-06-01T00:02:21.100000+00:00",
+            "open_quote_arrival_utc": "2021-06-01T00:02:21.093433+00:00",
+            "open_price": "2719.02",
+            "open_displayed_contracts": "1025",
+            "open_required_contracts": "3",
+            "native_print_confirmation": null,
+            "close_quote_arrival_utc": "2021-06-01T00:02:20.994914+00:00",
+            "close_price": "2719.64",
+            "close_displayed_contracts": "2627"
+          }
+        ],
+        "closed_cohorts": [
+          {
+            "entry_ts_utc": "2021-06-01T00:01:17.000000+00:00",
+            "exit_ts_utc": "2021-06-01T00:02:21.000000+00:00",
+            "long_or_short": 1,
+            "contracts": "3",
+            "entry_price": "2696.02",
+            "exit_price": "2719.64",
+            "entry_margin_at_20x_in_settlement_asset": "0.0005563756945423253536694831640714831492348",
+            "gross_settlement_asset": "0.000096642157823018670512811933457137209225700",
+            "fees_settlement_asset": "0.0000110791928119349977381332573147010943800831",
+            "funding_settlement_asset": "0",
+            "funding_window_overlap": [],
+            "net_settlement_asset": "0.0000855629650110836727746786761424361148456169",
+            "entry_signed_market_witness": {
+              "target_contract_qty": "3",
+              "cumulative_qty": "125",
+              "crossing_prints": [
+                {
+                  "id": "128262868",
+                  "event_utc": "2021-06-01T00:01:17.110000+00:00",
+                  "receipt_utc": "2021-06-01T00:01:17.120367+00:00",
+                  "price": "2696.02",
+                  "qty": "125"
+                }
+              ]
+            },
+            "exit_signed_market_witness": {
+              "target_contract_qty": "3",
+              "cumulative_qty": "39",
+              "crossing_prints": [
+                {
+                  "id": "128264725",
+                  "event_utc": "2021-06-01T00:02:21.019000+00:00",
+                  "receipt_utc": "2021-06-01T00:02:21.039090+00:00",
+                  "price": "2719.37",
+                  "qty": "39"
+                }
+              ]
+            }
+          }
+        ],
+        "blocked": {}
+      }
+    }
+  },
+  "remaining_dependency": "A published original matching signal and settlement deployment plus the exact CloseAmount helper, market/order response and cash ledger. Direct tests of misconfigured zero-activity and unscored market witnesses do not establish closed strategy trade count, P&L or drawdown."
+}
