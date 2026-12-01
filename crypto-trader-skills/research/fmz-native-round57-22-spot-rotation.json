@@ -1,0 +1,283 @@
+{
+  "schema": "FMZ spot inventory historical replay",
+  "coverage": [
+    [
+      22,
+      "Tested · recorded spot inventory rotation and doubling limit",
+      "The original four source defaults and FMZ spot library ran on BTC/USDT and ETH/USDT archives. Matched BTC buybacks, open maximum-gear inventory, and an ETH sale without a close are all documented. These are modeled spot inventory paths."
+    ]
+  ],
+  "results": [
+    {
+      "id": 22,
+      "group": "FMZ spot inventory rotation / recorded market",
+      "period": "2025-04-29 04:00 to 2025-05-02 23:58 UTC",
+      "market": "Bybit BTCUSDT spot",
+      "currency": "USDT",
+      "interval": "500 ms causal market snapshots and signed resting fills",
+      "exit": "Published 500-unit thresholds / matched source buyback calls",
+      "trades": 26,
+      "unsettled": 1,
+      "gross_wins": 7,
+      "fee_wins": 7,
+      "net_wins": 7,
+      "gross": -692.5035922,
+      "fees": 1215.0535488772,
+      "after_fees": -1907.5571410772,
+      "net": -1907.5571410772,
+      "execution": 0.0,
+      "funding": 0.0,
+      "gross_dd": 838.5470098,
+      "fee_dd": 1907.5571410772,
+      "net_dd": 1907.5571410772,
+      "net_dd_pct": 0.004450339757986225
+    },
+    {
+      "id": 22,
+      "group": "FMZ spot inventory rotation / recorded market",
+      "period": "2025-04-29 04:00 to 2025-05-02 23:58 UTC",
+      "market": "Bybit ETHUSDT spot",
+      "currency": "USDT",
+      "interval": "500 ms causal market snapshots and signed resting fills",
+      "exit": "Published 500-unit thresholds / matched source buyback calls",
+      "trades": 0,
+      "unsettled": 1,
+      "gross_wins": 0,
+      "fee_wins": 0,
+      "net_wins": 0,
+      "gross": 0.0,
+      "fees": 0.0,
+      "after_fees": 0.0,
+      "net": 0.0,
+      "execution": 0.0,
+      "funding": 0.0,
+      "gross_dd": 0.0,
+      "fee_dd": 0.0,
+      "net_dd": 0.0,
+      "net_dd_pct": 0.0
+    }
+  ],
+  "cases": [
+    {
+      "symbol": "BTCUSDT",
+      "orders": 62,
+      "fills": 116,
+      "matched_raw_books": 62,
+      "maker_prints": 54,
+      "terminal_gear": 8,
+      "terminal_source_hold": {
+        "price": 96069.7594,
+        "amount": 2.56
+      },
+      "base_change_from_seed": "-2.559907999999999922",
+      "all_fills_ending_mark_usdt": "-3973.4724280165999411693112",
+      "all_fills_500ms_marked_drawdown_usdt": "6586.1704668165998616405112",
+      "taker_and_maker_fee_per_side": "0.002",
+      "trigger_counts": {
+        "winning_trigger_closes": 7,
+        "adverse_trigger_closes": 19,
+        "max_gear_adverse_samples": 207591
+      },
+      "archived_books": {
+        "symbol": "BTCUSDT",
+        "start": 1745899200000,
+        "end_exclusive": 1746230280000,
+        "interval_ms": 500,
+        "archives": [
+          {
+            "file": "2025-04-29_BTCUSDT_ob200.data.zip",
+            "sha256": "d01a9fbfe89d06dfd163c39256820f613f744ccbcb1857209ff165355182d327",
+            "messages": 376875,
+            "snapshots": 2,
+            "duplicate_boundary_snapshot": 0,
+            "first_ms": 1745895573947,
+            "last_ms": 1745971200947
+          },
+          {
+            "file": "2025-04-30_BTCUSDT_ob200.data.zip",
+            "sha256": "98c3d85fa22d062a578fe07f62964174042e26977a118de11a5e0ef09eb00d2b",
+            "messages": 430706,
+            "snapshots": 2,
+            "duplicate_boundary_snapshot": 1,
+            "first_ms": 1745971200947,
+            "last_ms": 1746057600947
+          },
+          {
+            "file": "2025-05-01_BTCUSDT_ob200.data.zip",
+            "sha256": "27e7d1a7005ef8d28e9c77285d2ea3544f3eb6a0b1f056cb90a59e29f99e6401",
+            "messages": 431274,
+            "snapshots": 2,
+            "duplicate_boundary_snapshot": 1,
+            "first_ms": 1746057600947,
+            "last_ms": 1746144000948
+          },
+          {
+            "file": "2025-05-02_BTCUSDT_ob200.data.zip",
+            "sha256": "208f38969450c69eae6025fc8d6191eecfbc1aa34d433e3bb5ce14150e7d483c",
+            "messages": 431126,
+            "snapshots": 2,
+            "duplicate_boundary_snapshot": 1,
+            "first_ms": 1746144000948,
+            "last_ms": 1746230400948
+          }
+        ],
+        "age_ms": {
+          "median": 152,
+          "p99": 153,
+          "max": 753,
+          "above_2000": 0
+        },
+        "sha256": "c391ac09c6228eea8e67e08d4b9ca6ea8943f219b32d51f775659b7f63bb118b",
+        "sample_count": 662160
+      },
+      "archived_signed_trades": [
+        {
+          "file": "BTCUSDT_2025-04-29.csv.gz",
+          "sha256": "a679e1a001b046f29ca143c089167f6439362c07ee88813f6795618f92b78eb5",
+          "rows": 799121,
+          "in_window": 669508
+        },
+        {
+          "file": "BTCUSDT_2025-04-30.csv.gz",
+          "sha256": "950240e4798f83f029cbd4b507a8a782702645fbb2c3259bbb2fbc42717dfe24",
+          "rows": 775163,
+          "in_window": 775163
+        },
+        {
+          "file": "BTCUSDT_2025-05-01.csv.gz",
+          "sha256": "f4c95126b35e303d69dbd8d0aaa36f298c41cb097563b0d4b28c297cad491fd3",
+          "rows": 796323,
+          "in_window": 796323
+        },
+        {
+          "file": "BTCUSDT_2025-05-02.csv.gz",
+          "sha256": "d513d58b371c00d1668b1f7dfc5caad7c1982ec5ebb3889e1186bccfe2b224c7",
+          "rows": 872891,
+          "in_window": 872825
+        }
+      ]
+    },
+    {
+      "symbol": "ETHUSDT",
+      "orders": 1,
+      "fills": 1,
+      "matched_raw_books": 1,
+      "maker_prints": 0,
+      "terminal_gear": 0,
+      "terminal_source_hold": {
+        "price": 1798.43,
+        "amount": 0.01
+      },
+      "base_change_from_seed": "-0.01",
+      "all_fills_ending_mark_usdt": "-0.4385408",
+      "all_fills_500ms_marked_drawdown_usdt": "1.4136000",
+      "taker_and_maker_fee_per_side": "0.002",
+      "trigger_counts": {
+        "winning_trigger_closes": 0,
+        "adverse_trigger_closes": 0,
+        "max_gear_adverse_samples": 0
+      },
+      "archived_books": {
+        "symbol": "ETHUSDT",
+        "start": 1745899200000,
+        "end_exclusive": 1746230280000,
+        "interval_ms": 500,
+        "archives": [
+          {
+            "file": "2025-04-29_ETHUSDT_ob200.data.zip",
+            "sha256": "360c8f33f84b9660059d4a2baff1a70bf2d71405b19982f2c098f42eaf185909",
+            "messages": 375198,
+            "snapshots": 2,
+            "duplicate_boundary_snapshot": 0,
+            "first_ms": 1745895574159,
+            "last_ms": 1745971201159
+          },
+          {
+            "file": "2025-04-30_ETHUSDT_ob200.data.zip",
+            "sha256": "53d1fc08ec8ee4ba0b31e45049f675c78ed7ff128219e7c0200d4b4c98d13262",
+            "messages": 427931,
+            "snapshots": 2,
+            "duplicate_boundary_snapshot": 1,
+            "first_ms": 1745971201159,
+            "last_ms": 1746057601159
+          },
+          {
+            "file": "2025-05-01_ETHUSDT_ob200.data.zip",
+            "sha256": "db532e5290a60aae993e0cfa5de26451c29077e6e301565418670d252230a995",
+            "messages": 427741,
+            "snapshots": 2,
+            "duplicate_boundary_snapshot": 1,
+            "first_ms": 1746057601159,
+            "last_ms": 1746144001159
+          },
+          {
+            "file": "2025-05-02_ETHUSDT_ob200.data.zip",
+            "sha256": "7303d9226875b6f02d01e71bb743010ba7d3cbf52d5be976303a5b1cc5762458",
+            "messages": 427466,
+            "snapshots": 2,
+            "duplicate_boundary_snapshot": 1,
+            "first_ms": 1746144001159,
+            "last_ms": 1746230401159
+          }
+        ],
+        "age_ms": {
+          "median": 140,
+          "p99": 141,
+          "max": 1141,
+          "above_2000": 0
+        },
+        "sha256": "2e1a8f6c7d190853ed8121ebc419b6a66b96e633fc5d861a82961a8429e26f16",
+        "sample_count": 662160
+      },
+      "archived_signed_trades": [
+        {
+          "file": "ETHUSDT_2025-04-29.csv.gz",
+          "sha256": "b17980b7e8317d2c38414d5f85459c8c9173ff9b1770b37d1c7bc60335a5039e",
+          "rows": 483859,
+          "in_window": 428387
+        },
+        {
+          "file": "ETHUSDT_2025-04-30.csv.gz",
+          "sha256": "effe3fc0e85b41b827b417fa44a5c9bb9972f6784ab5b93ad86d08472e1f833c",
+          "rows": 467618,
+          "in_window": 467618
+        },
+        {
+          "file": "ETHUSDT_2025-05-01.csv.gz",
+          "sha256": "9686fd2b705a25583803500cfdabb92d51b615cd93638e5517db4c152fb62106",
+          "rows": 472373,
+          "in_window": 472373
+        },
+        {
+          "file": "ETHUSDT_2025-05-02.csv.gz",
+          "sha256": "2a23610b0cadeeb93c29a9c390cb02343bf06952b209c268473f41fe231e8be7",
+          "rows": 395353,
+          "in_window": 395270
+        }
+      ]
+    }
+  ],
+  "proof": {
+    "params": {
+      "_StopWin": 500,
+      "_StopLoss": 500,
+      "_FirstAmount": 0.01,
+      "_MaxGear": 8
+    },
+    "wallet": [
+      50000,
+      4
+    ],
+    "fee_per_side": 0.002,
+    "source_sha256": "f08e230fb4b7e40e06e14c4678be7b9659c65de16cb45777e1b39ec40b44b3f6",
+    "document_sha256": "e5e50945b6d80fc304a9b646f2a1293acf5fb2927c9912a960842c98ae54bfbe",
+    "template_sha256": "645145f2317682c13bfadf50dd35d095f7f2ccd73782e01a3d0787ec771f20e3",
+    "worker_sha256": "218dec29c46870be424a3a93ef91780a6100f92df190688cb9a5087b9b1986dc",
+    "host_sha256": "2182f3d10e04e0746a02a26a883657b65d89de8ec2cdb95a25f72c583499e34a",
+    "receipt_sha256": "a4fbbf49dd668c97908a0cbf2706d21e5c76eb633734ecbc8d46178a8e2055db",
+    "verifier_sha256": "0103e01f0ab9ce674f3dbe1afba374af2d223a7e617ebe74966ce4cadef9fee9",
+    "public_author": "https://www.fmz.com/strategy/113986",
+    "library": "https://www.fmz.com/bbs-topic/483"
+  },
+  "scope": "Publisher specifies the four numeric strategy arguments and leaves date, venue, cash, inventory and live latency unspecified. The modeled source sells owned spot inventory with 4 base units and 50,000 USDT per market. Source library uses direct mode and 500ms retry. The simulated fees are 0.20% in USDT on each execution. Closed values pair each authored sell with its buyback, allocating the smallest actual matched size. Unmatched base remains in the wallet and its impact appears in incremental marked P&L and drawdown. The archived source never closes automatically on the adverse branch after gear eight. The run authorizes no live orders."
+}

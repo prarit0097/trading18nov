@@ -1,0 +1,719 @@
+{
+  "schema": "fmz_cross_venue_spot_source_and_archive_diagnostic_v1",
+  "coverage": [
+    [
+      4807,
+      "Pending · original CNY two-venue tape and leg fills",
+      "Author source and six numeric defaults verified. Same-era Huobi and OKCoin China XBT-CNY top quotes, sizes and trades are catalogued behind university access for Apr–Oct 2017. Original account inventory and exact dated public book and order lifecycle were not recovered."
+    ]
+  ],
+  "results": [],
+  "source": {
+    "author_page": "https://www.fmz.com/strategy/30573",
+    "pinned_document": "https://raw.githubusercontent.com/fmzquant/strategies/7853bb2bf262c4567ac238d3552d97f0e50cb801/%E6%AF%94%E7%89%B9%E5%B8%81%E7%8E%B0%E8%B4%A7%E9%98%B6%E6%A2%AF%E5%B7%AE%E4%BB%B7%E5%AF%B9%E5%86%B2.md",
+    "source_sha256": "49011090fefe430b2c37c522b7637b4af8849c1d482a6e6f864a5342f8607434",
+    "document_sha256": "ad0bc27bd7f17da91b102207736ded174081ddccd08b749997f70094242df436",
+    "author_html_sha256": "8a00930fa228d2107535f32d313c1d6afac080da46a3243ef95b5d16d29a6b55",
+    "parameters": {
+      "jizhun": 1,
+      "fanwei": 5,
+      "maxliang": 0.5,
+      "xianbijia": 6000,
+      "lirun": 1,
+      "zhanghushu": 12
+    },
+    "exact_author_source_match": true,
+    "displayed_publication": "2017-01-06 15:57:55",
+    "displayed_last_edit": "2017-01-26 22:10:43",
+    "roles": [
+      "index 0 Huobi, index 1 OKCoin, from source comments and logs"
+    ],
+    "quote_currency": "BTC/CNY is inferred from the contemporary China spot venues and 6000 calibration. The code does not bind quote currency or venue IDs.",
+    "backtest_header_present": false,
+    "market_observations": "Both top prices and amounts, plus initial observations and later updates. After more than 20 identical price-and-size observations it suppresses decisions.",
+    "account_observations": "Independent cash/base stocks on both venues, open Huobi orders and OKCoin frozen balances. The quote-valued frozen limit is 2500.",
+    "fill_controls": "The legs can use different sizes after frozen-inventory compensation. The active source submits a Huobi Go order and a direct OKCoin order, then continues. Explicit ticket/status and fill inspection blocks are commented out.",
+    "api_semantics": {
+      "exchange_go": "https://www.fmz.com/syntax-guide/fun/threads/exchange.go",
+      "matching": "https://www.fmz.com/user-guide/strategy-framework-and-api-functions/trading-functions",
+      "fmz_native_values": "The native backtest executes Go sequentially and has full fills on touch rather than partial fills. An adapter with synchronized recorded quotes and trade-aware leg matching would be needed for execution evidence.",
+      "matching_detail": "https://www.fmz.com/user-guide/backtesting-system/backtest-modes-and-order-matching"
+    },
+    "chronological_fee_context": "A contemporaneous SEC filing records fixed 0.2% fees on Bitcoin buys and sells from January 24, 2017 on these venues, between publication and last edit. Later dates still require their applicable rates and any fee schedule changes.",
+    "dated_fee_source": "https://www.sec.gov/Archives/edgar/data/1588489/000119312517095754/d157414ds1a.htm"
+  },
+  "market_data_candidates": {
+    "catalogue": "https://www.cryptodatawarehouse.org/pages/early-crypto-markets-data.html",
+    "catalogue_artifact": {
+      "file": "warehouse-catalog.html",
+      "sha256": "c796abfa3bb4ee362c920d59206bce317029410d0ddee635e1bf4f9fad44c9ca"
+    },
+    "catalogue_coverage": {
+      "Huobi": {
+        "symbol": "XBT-CNY",
+        "first_catalogue_day": "2017-04-18",
+        "last_catalogue_day": "2017-10-31"
+      },
+      "Okcoincn": {
+        "symbol": "XBT-CNY",
+        "first_catalogue_day": "2017-04-18",
+        "last_catalogue_day": "2017-10-30"
+      }
+    },
+    "common_catalogue_dates_inclusive": [
+      "2017-04-18",
+      "2017-10-30"
+    ],
+    "schema": [
+      "exchange",
+      "symbol",
+      "exchange timestamp",
+      "bid price",
+      "ask price",
+      "bid amount",
+      "ask amount",
+      "trade side",
+      "trade ID",
+      "trade quantity"
+    ],
+    "access": "Publisher FAQ limits market records to eligible university researchers, normally through university subscription. Public pages list metadata only.",
+    "access_authority": "https://www.cryptodatawarehouse.org/pages/faq.html",
+    "faq_artifact": {
+      "file": "warehouse-faq.html",
+      "sha256": "762531c0aeb40cfb89677fb647557ef6aaa72c164316685938a17eec10473a83"
+    },
+    "other_verified_limits": [
+      {
+        "url": "https://bitcoinpricedata.com/downloads/",
+        "finding": "Public OKCoin China collection is 2014–15 top prices and imbalance, without best size and paired Huobi depth."
+      },
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8601454/",
+        "finding": "The paper records OKCoin order books covering 2016-11-03 to 2017-07-28. Its data availability points to other venues; no matching Huobi tape is supplied."
+      },
+      {
+        "url": "https://www.coinapi.io/products/market-data-api/docs/rest-api/order-book/orderbooks/symbol_id/history/get",
+        "finding": "Historical book endpoint requires authorization. No exact December 2016–January 2017 Huobi/OKCoin record was acquired there."
+      }
+    ],
+    "public_probes": [
+      {
+        "key": "Huobi:BTC_CNY:2017-01-06:60000",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Huobi&depth=5&trades=0&custom=0&period=60000&symbol=BTC_CNY&from=1483660800&to=1483661100",
+        "http_status": 500,
+        "bytes_read": 24,
+        "sha256": "8759fbfc862a8feb1018240b4520f9118903e6d2d0609491fa7c4d802bc116ce",
+        "content_type": "text/plain; charset=utf-8",
+        "content_range": null
+      },
+      {
+        "key": "Huobi:BTC_CNY:2017-01-06:1000",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Huobi&depth=5&trades=1&custom=0&period=1000&symbol=BTC_CNY&from=1483660800&to=1483661100",
+        "http_status": 500,
+        "bytes_read": 24,
+        "sha256": "8759fbfc862a8feb1018240b4520f9118903e6d2d0609491fa7c4d802bc116ce",
+        "content_type": "text/plain; charset=utf-8",
+        "content_range": null
+      },
+      {
+        "key": "HTX:BTC_CNY:2017-01-06:60000",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=HTX&depth=5&trades=0&custom=0&period=60000&symbol=BTC_CNY&from=1483660800&to=1483661100",
+        "http_status": 500,
+        "bytes_read": 22,
+        "sha256": "99de73a3e7cdee1eaa4fd7669bafec83aca8149981c8bce8bcb8615262fcd788",
+        "content_type": "text/plain; charset=utf-8",
+        "content_range": null
+      },
+      {
+        "key": "HTX:BTC_CNY:2017-01-06:1000",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=HTX&depth=5&trades=1&custom=0&period=1000&symbol=BTC_CNY&from=1483660800&to=1483661100",
+        "http_status": 500,
+        "bytes_read": 22,
+        "sha256": "99de73a3e7cdee1eaa4fd7669bafec83aca8149981c8bce8bcb8615262fcd788",
+        "content_type": "text/plain; charset=utf-8",
+        "content_range": null
+      },
+      {
+        "key": "OKCoin:BTC_CNY:2017-01-06:60000",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=OKCoin&depth=5&trades=0&custom=0&period=60000&symbol=BTC_CNY&from=1483660800&to=1483661100",
+        "http_status": 500,
+        "bytes_read": 25,
+        "sha256": "6d20ecbb3a39a939e115d63e351446b77f2eaa5f3a43ee92dac7898f72c2ec1b",
+        "content_type": "text/plain; charset=utf-8",
+        "content_range": null
+      },
+      {
+        "key": "OKCoin:BTC_CNY:2017-01-06:1000",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=OKCoin&depth=5&trades=1&custom=0&period=1000&symbol=BTC_CNY&from=1483660800&to=1483661100",
+        "http_status": 500,
+        "bytes_read": 25,
+        "sha256": "6d20ecbb3a39a939e115d63e351446b77f2eaa5f3a43ee92dac7898f72c2ec1b",
+        "content_type": "text/plain; charset=utf-8",
+        "content_range": null
+      },
+      {
+        "key": "OKEX:BTC_CNY:2017-01-06:60000",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=OKEX&depth=5&trades=0&custom=0&period=60000&symbol=BTC_CNY&from=1483660800&to=1483661100",
+        "http_status": 500,
+        "bytes_read": 23,
+        "sha256": "e714766dd0a368ac49aeb4bc4735401e62bd3659df6d0bb0b7d8b04f2833c953",
+        "content_type": "text/plain; charset=utf-8",
+        "content_range": null
+      },
+      {
+        "key": "OKEX:BTC_CNY:2017-01-06:1000",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=OKEX&depth=5&trades=1&custom=0&period=1000&symbol=BTC_CNY&from=1483660800&to=1483661100",
+        "http_status": 500,
+        "bytes_read": 23,
+        "sha256": "e714766dd0a368ac49aeb4bc4735401e62bd3659df6d0bb0b7d8b04f2833c953",
+        "content_type": "text/plain; charset=utf-8",
+        "content_range": null
+      },
+      {
+        "key": "OKX:BTC_CNY:2017-01-06:60000",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=OKX&depth=5&trades=0&custom=0&period=60000&symbol=BTC_CNY&from=1483660800&to=1483661100",
+        "http_status": 500,
+        "bytes_read": 22,
+        "sha256": "0dbf5ae9d8b2ad93c8be6ff58059ab04523492bc05e5324f7c47899d0a58a037",
+        "content_type": "text/plain; charset=utf-8",
+        "content_range": null
+      },
+      {
+        "key": "OKX:BTC_CNY:2017-01-06:1000",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=OKX&depth=5&trades=1&custom=0&period=1000&symbol=BTC_CNY&from=1483660800&to=1483661100",
+        "http_status": 500,
+        "bytes_read": 22,
+        "sha256": "0dbf5ae9d8b2ad93c8be6ff58059ab04523492bc05e5324f7c47899d0a58a037",
+        "content_type": "text/plain; charset=utf-8",
+        "content_range": null
+      },
+      {
+        "key": "Huobi:BTC_CNY:2017-01-26:60000",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Huobi&depth=5&trades=0&custom=0&period=60000&symbol=BTC_CNY&from=1485388800&to=1485389100",
+        "http_status": 500,
+        "bytes_read": 24,
+        "sha256": "8759fbfc862a8feb1018240b4520f9118903e6d2d0609491fa7c4d802bc116ce",
+        "content_type": "text/plain; charset=utf-8",
+        "content_range": null
+      },
+      {
+        "key": "Huobi:BTC_CNY:2017-01-26:1000",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Huobi&depth=5&trades=1&custom=0&period=1000&symbol=BTC_CNY&from=1485388800&to=1485389100",
+        "http_status": 500,
+        "bytes_read": 24,
+        "sha256": "8759fbfc862a8feb1018240b4520f9118903e6d2d0609491fa7c4d802bc116ce",
+        "content_type": "text/plain; charset=utf-8",
+        "content_range": null
+      },
+      {
+        "key": "HTX:BTC_CNY:2017-01-26:60000",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=HTX&depth=5&trades=0&custom=0&period=60000&symbol=BTC_CNY&from=1485388800&to=1485389100",
+        "http_status": 500,
+        "bytes_read": 22,
+        "sha256": "99de73a3e7cdee1eaa4fd7669bafec83aca8149981c8bce8bcb8615262fcd788",
+        "content_type": "text/plain; charset=utf-8",
+        "content_range": null
+      },
+      {
+        "key": "HTX:BTC_CNY:2017-01-26:1000",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=HTX&depth=5&trades=1&custom=0&period=1000&symbol=BTC_CNY&from=1485388800&to=1485389100",
+        "http_status": 500,
+        "bytes_read": 22,
+        "sha256": "99de73a3e7cdee1eaa4fd7669bafec83aca8149981c8bce8bcb8615262fcd788",
+        "content_type": "text/plain; charset=utf-8",
+        "content_range": null
+      },
+      {
+        "key": "OKCoin:BTC_CNY:2017-01-26:60000",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=OKCoin&depth=5&trades=0&custom=0&period=60000&symbol=BTC_CNY&from=1485388800&to=1485389100",
+        "http_status": 500,
+        "bytes_read": 25,
+        "sha256": "6d20ecbb3a39a939e115d63e351446b77f2eaa5f3a43ee92dac7898f72c2ec1b",
+        "content_type": "text/plain; charset=utf-8",
+        "content_range": null
+      },
+      {
+        "key": "OKCoin:BTC_CNY:2017-01-26:1000",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=OKCoin&depth=5&trades=1&custom=0&period=1000&symbol=BTC_CNY&from=1485388800&to=1485389100",
+        "http_status": 500,
+        "bytes_read": 25,
+        "sha256": "6d20ecbb3a39a939e115d63e351446b77f2eaa5f3a43ee92dac7898f72c2ec1b",
+        "content_type": "text/plain; charset=utf-8",
+        "content_range": null
+      },
+      {
+        "key": "OKEX:BTC_CNY:2017-01-26:60000",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=OKEX&depth=5&trades=0&custom=0&period=60000&symbol=BTC_CNY&from=1485388800&to=1485389100",
+        "http_status": 500,
+        "bytes_read": 23,
+        "sha256": "e714766dd0a368ac49aeb4bc4735401e62bd3659df6d0bb0b7d8b04f2833c953",
+        "content_type": "text/plain; charset=utf-8",
+        "content_range": null
+      },
+      {
+        "key": "OKEX:BTC_CNY:2017-01-26:1000",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=OKEX&depth=5&trades=1&custom=0&period=1000&symbol=BTC_CNY&from=1485388800&to=1485389100",
+        "http_status": 500,
+        "bytes_read": 23,
+        "sha256": "e714766dd0a368ac49aeb4bc4735401e62bd3659df6d0bb0b7d8b04f2833c953",
+        "content_type": "text/plain; charset=utf-8",
+        "content_range": null
+      },
+      {
+        "key": "OKX:BTC_CNY:2017-01-26:60000",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=OKX&depth=5&trades=0&custom=0&period=60000&symbol=BTC_CNY&from=1485388800&to=1485389100",
+        "http_status": 500,
+        "bytes_read": 22,
+        "sha256": "0dbf5ae9d8b2ad93c8be6ff58059ab04523492bc05e5324f7c47899d0a58a037",
+        "content_type": "text/plain; charset=utf-8",
+        "content_range": null
+      },
+      {
+        "key": "OKX:BTC_CNY:2017-01-26:1000",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=OKX&depth=5&trades=1&custom=0&period=1000&symbol=BTC_CNY&from=1485388800&to=1485389100",
+        "http_status": 500,
+        "bytes_read": 22,
+        "sha256": "0dbf5ae9d8b2ad93c8be6ff58059ab04523492bc05e5324f7c47899d0a58a037",
+        "content_type": "text/plain; charset=utf-8",
+        "content_range": null
+      },
+      {
+        "key": "Huobi:BTC_CNY:2017-04-18:60000",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Huobi&depth=5&trades=0&custom=0&period=60000&symbol=BTC_CNY&from=1492473600&to=1492473900",
+        "http_status": 500,
+        "bytes_read": 24,
+        "sha256": "8759fbfc862a8feb1018240b4520f9118903e6d2d0609491fa7c4d802bc116ce",
+        "content_type": "text/plain; charset=utf-8",
+        "content_range": null
+      },
+      {
+        "key": "Huobi:BTC_CNY:2017-04-18:1000",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Huobi&depth=5&trades=1&custom=0&period=1000&symbol=BTC_CNY&from=1492473600&to=1492473900",
+        "http_status": 500,
+        "bytes_read": 24,
+        "sha256": "8759fbfc862a8feb1018240b4520f9118903e6d2d0609491fa7c4d802bc116ce",
+        "content_type": "text/plain; charset=utf-8",
+        "content_range": null
+      },
+      {
+        "key": "HTX:BTC_CNY:2017-04-18:60000",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=HTX&depth=5&trades=0&custom=0&period=60000&symbol=BTC_CNY&from=1492473600&to=1492473900",
+        "http_status": 500,
+        "bytes_read": 22,
+        "sha256": "99de73a3e7cdee1eaa4fd7669bafec83aca8149981c8bce8bcb8615262fcd788",
+        "content_type": "text/plain; charset=utf-8",
+        "content_range": null
+      },
+      {
+        "key": "HTX:BTC_CNY:2017-04-18:1000",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=HTX&depth=5&trades=1&custom=0&period=1000&symbol=BTC_CNY&from=1492473600&to=1492473900",
+        "http_status": 500,
+        "bytes_read": 22,
+        "sha256": "99de73a3e7cdee1eaa4fd7669bafec83aca8149981c8bce8bcb8615262fcd788",
+        "content_type": "text/plain; charset=utf-8",
+        "content_range": null
+      },
+      {
+        "key": "OKCoin:BTC_CNY:2017-04-18:60000",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=OKCoin&depth=5&trades=0&custom=0&period=60000&symbol=BTC_CNY&from=1492473600&to=1492473900",
+        "http_status": 500,
+        "bytes_read": 25,
+        "sha256": "6d20ecbb3a39a939e115d63e351446b77f2eaa5f3a43ee92dac7898f72c2ec1b",
+        "content_type": "text/plain; charset=utf-8",
+        "content_range": null
+      },
+      {
+        "key": "OKCoin:BTC_CNY:2017-04-18:1000",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=OKCoin&depth=5&trades=1&custom=0&period=1000&symbol=BTC_CNY&from=1492473600&to=1492473900",
+        "http_status": 500,
+        "bytes_read": 25,
+        "sha256": "6d20ecbb3a39a939e115d63e351446b77f2eaa5f3a43ee92dac7898f72c2ec1b",
+        "content_type": "text/plain; charset=utf-8",
+        "content_range": null
+      },
+      {
+        "key": "OKEX:BTC_CNY:2017-04-18:60000",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=OKEX&depth=5&trades=0&custom=0&period=60000&symbol=BTC_CNY&from=1492473600&to=1492473900",
+        "http_status": 500,
+        "bytes_read": 23,
+        "sha256": "e714766dd0a368ac49aeb4bc4735401e62bd3659df6d0bb0b7d8b04f2833c953",
+        "content_type": "text/plain; charset=utf-8",
+        "content_range": null
+      },
+      {
+        "key": "OKEX:BTC_CNY:2017-04-18:1000",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=OKEX&depth=5&trades=1&custom=0&period=1000&symbol=BTC_CNY&from=1492473600&to=1492473900",
+        "http_status": 500,
+        "bytes_read": 23,
+        "sha256": "e714766dd0a368ac49aeb4bc4735401e62bd3659df6d0bb0b7d8b04f2833c953",
+        "content_type": "text/plain; charset=utf-8",
+        "content_range": null
+      },
+      {
+        "key": "OKX:BTC_CNY:2017-04-18:60000",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=OKX&depth=5&trades=0&custom=0&period=60000&symbol=BTC_CNY&from=1492473600&to=1492473900",
+        "http_status": 500,
+        "bytes_read": 22,
+        "sha256": "0dbf5ae9d8b2ad93c8be6ff58059ab04523492bc05e5324f7c47899d0a58a037",
+        "content_type": "text/plain; charset=utf-8",
+        "content_range": null
+      },
+      {
+        "key": "OKX:BTC_CNY:2017-04-18:1000",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=OKX&depth=5&trades=1&custom=0&period=1000&symbol=BTC_CNY&from=1492473600&to=1492473900",
+        "http_status": 500,
+        "bytes_read": 22,
+        "sha256": "0dbf5ae9d8b2ad93c8be6ff58059ab04523492bc05e5324f7c47899d0a58a037",
+        "content_type": "text/plain; charset=utf-8",
+        "content_range": null
+      },
+      {
+        "key": "HTX:BTC_USDT:2021-09-01:60000",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=HTX&depth=5&trades=0&custom=0&period=60000&symbol=BTC_USDT&from=1630454400&to=1630454700",
+        "http_status": 200,
+        "bytes_read": 392,
+        "sha256": "1900663729df0d502e12264a02cca5c0ada15d2429a0f9615914d0f600fff65b",
+        "content_type": "application/json; charset=utf-8",
+        "content_range": null,
+        "rows": 0,
+        "schema": [
+          "time",
+          "open",
+          "high",
+          "low",
+          "close",
+          "vol"
+        ],
+        "detail": {
+          "symbol": "BTC_USDT",
+          "alias": "btcusdt",
+          "baseCurrency": "BTC",
+          "basePrecision": 6,
+          "quoteCurrency": "USDT",
+          "quotePrecision": 2,
+          "marginCurrency": "USDT",
+          "minQty": 1e-05,
+          "maxQty": 1000,
+          "minNotional": 1,
+          "maxNotional": 1.7976931348623157e+308,
+          "priceTick": 0.01,
+          "volumeTick": 1e-06,
+          "eid": "HTX",
+          "marginLevel": 10
+        }
+      },
+      {
+        "key": "HTX:BTC_USDT:2021-09-01:1000",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=HTX&depth=5&trades=1&custom=0&period=1000&symbol=BTC_USDT&from=1630454400&to=1630454700",
+        "http_status": 500,
+        "bytes_read": 253,
+        "sha256": "3be3929d4acf691018d04752e895f91c068b727545e36bb010864100b2c78b53",
+        "content_type": "text/plain; charset=utf-8",
+        "content_range": null
+      },
+      {
+        "key": "OKX:BTC_USDT:2021-09-01:60000",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=OKX&depth=5&trades=0&custom=0&period=60000&symbol=BTC_USDT&from=1630454400&to=1630454700",
+        "http_status": 200,
+        "bytes_read": 704,
+        "sha256": "b5be78cf520a4eb7ebcfe0d5a8c445b9a249af2048953f5d4c527f895a05c162",
+        "content_type": "application/json; charset=utf-8",
+        "content_range": null,
+        "rows": 6,
+        "schema": [
+          "time",
+          "open",
+          "high",
+          "low",
+          "close",
+          "vol"
+        ],
+        "detail": {
+          "symbol": "BTC_USDT",
+          "alias": "BTC-USDT",
+          "baseCurrency": "BTC",
+          "basePrecision": 8,
+          "quoteCurrency": "USDT",
+          "quotePrecision": 1,
+          "marginCurrency": "USDT",
+          "minQty": 1e-05,
+          "maxQty": 1000000,
+          "minNotional": 0,
+          "maxNotional": 1000000,
+          "priceTick": 0.1,
+          "volumeTick": 1e-08,
+          "eid": "OKX",
+          "marginLevel": 10
+        }
+      },
+      {
+        "key": "OKX:BTC_USDT:2021-09-01:1000",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=OKX&depth=5&trades=1&custom=0&period=1000&symbol=BTC_USDT&from=1630454400&to=1630454700",
+        "http_status": 200,
+        "bytes_read": 388,
+        "sha256": "eca3f8a78dcada6e3462ce5b2e6d521216516a34614c54e3eb4ec6755964c986",
+        "content_type": "application/json; charset=utf-8",
+        "content_range": null,
+        "rows": 0,
+        "schema": [
+          "time",
+          "asks",
+          "bids",
+          "close",
+          "vol",
+          "position",
+          "trades"
+        ],
+        "detail": {
+          "symbol": "BTC_USDT",
+          "alias": "BTC-USDT",
+          "baseCurrency": "BTC",
+          "basePrecision": 8,
+          "quoteCurrency": "USDT",
+          "quotePrecision": 1,
+          "marginCurrency": "USDT",
+          "minQty": 1e-05,
+          "maxQty": 1000000,
+          "minNotional": 0,
+          "maxNotional": 1000000,
+          "priceTick": 0.1,
+          "volumeTick": 1e-08,
+          "eid": "OKX",
+          "marginLevel": 10
+        }
+      },
+      {
+        "key": "bitcoincharts:huobiCNY",
+        "url": "https://api.bitcoincharts.com/v1/csv/huobiCNY.csv.gz",
+        "error": "<urlopen error timed out>"
+      },
+      {
+        "key": "bitcoincharts:okcoinCNY",
+        "url": "https://api.bitcoincharts.com/v1/csv/okcoinCNY.csv.gz",
+        "error": "<urlopen error timed out>"
+      },
+      {
+        "key": "bitcoincharts:bitstampUSD",
+        "url": "https://api.bitcoincharts.com/v1/csv/bitstampUSD.csv.gz",
+        "error": "<urlopen error timed out>"
+      }
+    ],
+    "interpretation": "Sample Jan/Apr CNY archive requests failed while an OKX USDT candle control succeeded. Bitcoincharts checks timed out including their positive control. These do not bound unspecified datasets or establish trade availability."
+  },
+  "decision_only_controls": {
+    "source_sha256": "49011090fefe430b2c37c522b7637b4af8849c1d482a6e6f864a5342f8607434",
+    "worker_sha256": "b33e69fc804b6be9ce385cf5dfbcb0fa0fe902c83c71aefb82c8be6fd7f466f2",
+    "mode": "Synthetic host/input controls for unchanged branch logic only. No execution, fill or historical performance modeled.",
+    "cases": [
+      {
+        "name": "Huobi bid 29 CNY above OKCoin ask",
+        "read_calls": [
+          [
+            "Huobi",
+            "initial depth"
+          ],
+          [
+            "OKCoin",
+            "initial depth"
+          ],
+          [
+            "Huobi",
+            "GetAccount"
+          ],
+          [
+            "OKCoin",
+            "GetAccount"
+          ],
+          [
+            "Huobi",
+            "open orders"
+          ],
+          [
+            "Huobi",
+            "GetDepth"
+          ],
+          [
+            "OKCoin",
+            "GetDepth"
+          ]
+        ],
+        "captured_order_intents": [
+          {
+            "venue": "Huobi",
+            "method": "Sell",
+            "price": 6017,
+            "amount": 0.5,
+            "async": true
+          },
+          {
+            "venue": "OKCoin",
+            "method": "Buy",
+            "price": 6014,
+            "amount": 0.5,
+            "async": false
+          }
+        ],
+        "explicit_order_ack_reads": 0
+      },
+      {
+        "name": "OKCoin bid 29 CNY above Huobi ask",
+        "read_calls": [
+          [
+            "Huobi",
+            "initial depth"
+          ],
+          [
+            "OKCoin",
+            "initial depth"
+          ],
+          [
+            "Huobi",
+            "GetAccount"
+          ],
+          [
+            "OKCoin",
+            "GetAccount"
+          ],
+          [
+            "Huobi",
+            "open orders"
+          ],
+          [
+            "Huobi",
+            "GetDepth"
+          ],
+          [
+            "OKCoin",
+            "GetDepth"
+          ]
+        ],
+        "captured_order_intents": [
+          {
+            "venue": "Huobi",
+            "method": "Buy",
+            "price": 6017,
+            "amount": 0.5,
+            "async": true
+          },
+          {
+            "venue": "OKCoin",
+            "method": "Sell",
+            "price": 6014,
+            "amount": 0.5,
+            "async": false
+          }
+        ],
+        "explicit_order_ack_reads": 0
+      },
+      {
+        "name": "Same first spread with Huobi partial open orders and 0.12 BTC frozen on OKCoin",
+        "read_calls": [
+          [
+            "Huobi",
+            "initial depth"
+          ],
+          [
+            "OKCoin",
+            "initial depth"
+          ],
+          [
+            "Huobi",
+            "GetAccount"
+          ],
+          [
+            "OKCoin",
+            "GetAccount"
+          ],
+          [
+            "Huobi",
+            "open orders"
+          ],
+          [
+            "Huobi",
+            "GetDepth"
+          ],
+          [
+            "OKCoin",
+            "GetDepth"
+          ]
+        ],
+        "captured_order_intents": [
+          {
+            "venue": "Huobi",
+            "method": "Sell",
+            "price": 6017,
+            "amount": 0.491665,
+            "async": true
+          },
+          {
+            "venue": "OKCoin",
+            "method": "Buy",
+            "price": 6014,
+            "amount": 0.485,
+            "async": false
+          }
+        ],
+        "explicit_order_ack_reads": 0
+      },
+      {
+        "name": "Same first spread but blocked by 2501 CNY frozen",
+        "read_calls": [
+          [
+            "Huobi",
+            "initial depth"
+          ],
+          [
+            "OKCoin",
+            "initial depth"
+          ],
+          [
+            "Huobi",
+            "GetAccount"
+          ],
+          [
+            "OKCoin",
+            "GetAccount"
+          ],
+          [
+            "Huobi",
+            "open orders"
+          ]
+        ],
+        "captured_order_intents": [],
+        "explicit_order_ack_reads": 0
+      }
+    ]
+  },
+  "reproduce": {
+    "stage": "python stage4807.py <scratch-directory> with pinned 4807.md and author.html",
+    "market_checks": "python probe4807.py public-probes.json",
+    "run": "node decision4807.cjs job4807.json control-first.json, then repeat into control-repeat.json",
+    "verify": "python report4807.py <scratch-directory>",
+    "artifacts": [
+      {
+        "file": "stage4807.py",
+        "sha256": "4e5c6ee552ff449720bad946c0699a8ba376e6afde3d982fdf807685138ec9ba"
+      },
+      {
+        "file": "probe4807.py",
+        "sha256": "0272a5b7dc6d0b56fd15331614f1731fd934235d0660275fb72728b9579bed2a"
+      },
+      {
+        "file": "decision4807.cjs",
+        "sha256": "b33e69fc804b6be9ce385cf5dfbcb0fa0fe902c83c71aefb82c8be6fd7f466f2"
+      },
+      {
+        "file": "control-first.json",
+        "sha256": "f1df945a5b46fa3100f6a1b96ca826f72b762e2b10c5436233d093791a9c9a64"
+      },
+      {
+        "file": "control-repeat.json",
+        "sha256": "f1df945a5b46fa3100f6a1b96ca826f72b762e2b10c5436233d093791a9c9a64"
+      },
+      {
+        "file": "public-probes.json",
+        "sha256": "0710938380793efd59f850d79018944370957c8e07e0e6e36bd01533a6238513"
+      }
+    ]
+  }
+}

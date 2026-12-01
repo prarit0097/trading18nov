@@ -1,0 +1,166 @@
+{
+  "schema": "Verified observed voting and partial realized settlement, with strategy policy unresolved",
+  "coverage": [
+    [
+      6184,
+      "Pending · actual Curve rotation receipts, original policy and total economics unresolved",
+      "One public wallet’s four-gauge full-allocation sequence, all 17 Votemarket claims in a bounded window and both exact swETH reward swaps were verified. Two USDC claims match historical voting eligibility. CRV reward sales mix opening inventory, ZUN stays unsold, and the Curve guide supplies no ex-ante rotation universe, timing policy or portfolio exit rule."
+    ]
+  ],
+  "results": [],
+  "historical_period_utc": "2024-03-12 through 2024-07-04 inclusive through final selected claim block",
+  "voter_public_address": "0x26de224cbe06fd4321ce5747a176cbbd24773beb",
+  "ethereum_contracts": {
+    "gauge_controller": "0x2f50d538606fa9edd2b11e2446beb18c9d5846bb",
+    "classic_votemarket_platform": "0x0000000895cb182e6f983eb4d8b4e0aa0b31ae4c"
+  },
+  "curve_gauge_metadata_from_official_registry": {
+    "0x55e5adb2cb00bfdb085440ca6a5ec628705b2e7f": {
+      "curve_name": "WETH+rswETH (0xeE04…3939)",
+      "swap": "0xee04382c4ca6c450213923fe0f0dab19b0ff3939",
+      "pool_type": "stable"
+    },
+    "0x41ebf0bec45642a675e8b7536a2ce9c078a814b4": {
+      "curve_name": "Lending: Borrow crvUSD (tBTC collateral) (0xb2b2…AAC9)",
+      "swap": null,
+      "pool_type": null
+    },
+    "0x39d053f054e9e5e5ada759fbddcec904d43e9b7c": {
+      "curve_name": "arbitrum-zunETH+WETH (0xEBEE…86C8)",
+      "swap": "0xebeec2edbbc66eb9055fe772b154f34d3dd686c8",
+      "pool_type": "crypto"
+    },
+    "0x393f3d6bba96db02c3653d21ec582b7f843a2668": {
+      "curve_name": "optimism-crvUSD+USDT (0xD1b3…7BB6)",
+      "swap": "0xd1b30ba128573fcd7d141c8a987961b40e047bb6",
+      "pool_type": "crypto"
+    }
+  },
+  "measured_window": {
+    "vote_history": [
+      {
+        "time_utc_seconds": 1710241787,
+        "gauge": "0x55e5adb2cb00bfdb085440ca6a5ec628705b2e7f",
+        "bps": 10000,
+        "tx": "0x6f3991e5dc77041184741af9ff6039c25cb1d1500055da13590e445fe8522cda"
+      },
+      {
+        "time_utc_seconds": 1711920635,
+        "gauge": "0x55e5adb2cb00bfdb085440ca6a5ec628705b2e7f",
+        "bps": 0,
+        "tx": "0x80437b580baf2072b1f1bed97b63a32a24ec78b9df201a391052e7cbbdff1e66"
+      },
+      {
+        "time_utc_seconds": 1711920803,
+        "gauge": "0x393f3d6bba96db02c3653d21ec582b7f843a2668",
+        "bps": 10000,
+        "tx": "0xd9e1d5ccf74066a281c50822c8b70de9215efe743c48ad99b93552f0a6704db6"
+      },
+      {
+        "time_utc_seconds": 1713994247,
+        "gauge": "0x393f3d6bba96db02c3653d21ec582b7f843a2668",
+        "bps": 0,
+        "tx": "0x265857004444b72fe60800d59d294fde59365192933d19e061d0dbf8ab81e98f"
+      },
+      {
+        "time_utc_seconds": 1713994451,
+        "gauge": "0x41ebf0bec45642a675e8b7536a2ce9c078a814b4",
+        "bps": 10000,
+        "tx": "0x2171d54dfd0ae034b61233f786c29ff9464d1429e153cf58692040c871558436"
+      },
+      {
+        "time_utc_seconds": 1720001423,
+        "gauge": "0x41ebf0bec45642a675e8b7536a2ce9c078a814b4",
+        "bps": 0,
+        "tx": "0x11c940ca13c7d105a7da64fea72b0c6f26d40a8e419080193fc81ec497136b1c"
+      },
+      {
+        "time_utc_seconds": 1720001615,
+        "gauge": "0x39d053f054e9e5e5ada759fbddcec904d43e9b7c",
+        "bps": 10000,
+        "tx": "0x3c5103e752473d4a00167c7cffd433f4f0ba1cc40ae5f26ab1b99000061bbb87"
+      }
+    ],
+    "exact_usdc_cases": [
+      {
+        "bounty": 181,
+        "gauge": "0x55e5adb2cb00bfdb085440ca6a5ec628705b2e7f",
+        "epoch_utc_seconds": 1710374400,
+        "claim_tx": "0xefc31c6dff4515898da6ef9138c941f37efb559266ba2584529eea987302acab",
+        "gross_usdc": "89.456978",
+        "protocol_fee_usdc": "3.578279",
+        "exact_usdc_transfer": "85.878699"
+      },
+      {
+        "bounty": 243,
+        "gauge": "0x39d053f054e9e5e5ada759fbddcec904d43e9b7c",
+        "epoch_utc_seconds": 1720051200,
+        "claim_tx": "0x8e602682eed404a88523df0a7159976bebb27fc9529b1cc99296ad8b5381f687",
+        "gross_usdc": "25.218001",
+        "protocol_fee_usdc": "1.008720",
+        "exact_usdc_transfer": "24.209281"
+      }
+    ],
+    "all_reward_tokens": {
+      "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48": {
+        "claims": 2,
+        "atoms_paid": 110087980,
+        "fee_atoms": 4586999
+      },
+      "0xf951e335afb289353dc249e82926178eac7ded78": {
+        "claims": 3,
+        "atoms_paid": 128612786761011781,
+        "fee_atoms": 5358866115042156
+      },
+      "0xd533a949740bb3306d119cc777fa900ba034cd52": {
+        "claims": 11,
+        "atoms_paid": 2208012028495997552801,
+        "fee_atoms": 92000501187333231362
+      },
+      "0x6b5204b0be36771253cc38e88012e02b752f0f36": {
+        "claims": 1,
+        "atoms_paid": 145374924938637394222,
+        "fee_atoms": 6057288539109891425
+      }
+    },
+    "sweth_conversions": {
+      "cowswap_tx": "0x9d29126177f1b6c173750f290a66e0b7596d5a6ebd4e1afec5827da108b8a2cf",
+      "sold_sweth_first": "0.043944944076579744",
+      "received_eth": "0.040466402360899653",
+      "cowswap_holder_gas_eth": "0",
+      "cowswap_payer": "0x4339889fd9dfca20a423fba011e9dff1c856caeb",
+      "uniswap_tx": "0x6cde51b4c66c055284d94901f98ad48d57a293def916890bd2b6c35d945ef67e",
+      "sold_sweth_second": "0.084667842684432037",
+      "received_usdc": "320.664319",
+      "uniswap_holder_gas_eth": "0.005040987680809825"
+    },
+    "gas": {
+      "native_eth_exact_all_claim_votes": "0.074136139713692158",
+      "payer_receipts_all_claim_votes": 23,
+      "two_claims_and_three_selected_votes_mark_usdc": "147.8288079517901469226623757"
+    }
+  },
+  "scope_details": {
+    "initial_scan": "Historical Ethereum classic Votemarket contract blocks 17,123,807–22,385,000. Public logs contain 25,515 Claimed entries and 270 BountyCreated entries across 546 claim-user addresses. Eight addresses met the initial rule for direct USDC or WETH claims from at least two gauges and epochs. Chose the smallest such payout count with one direct USDC receipt at each end and audited every claim and vote in the exact observed interval. This is a retrospective evidence selection.",
+    "bounded-window": "The exact Curve controller scan from block 19,418,607 through 20,235,182 contains seven vote actions at 100% or zero weight across four distinct gauges. The full start-to-end sequence is WETH+rswETH, Optimism crvUSD+USDT, Curve tBTC collateral lending, and Arbitrum zunETH+WETH. Two bounties denominated in Ethereum USDC relate to the first and last gauges respectively.",
+    "bounty_math": "Classic price is the lesser of contract rewardPerVote and configured maximum. For the exact USDC cases, archive arithmetic reproduces positive slope × (lock end minus epoch), gross reward and 4% token fee. The pretransaction claimable preview differs from the transfer by one micro-USDC in both cases. Two successful receipts, 100% pre-claim relative allocation, blacklisting checks, observed gross/fee rounding and cleared claimable state are all recorded.",
+    "costs": "All 17 window claims and seven vote actions map to 23 unique independently reconciled Ethereum receipts: two claims share one transaction. Holder cost uses gasUsed × effectiveGasPrice only on paid transactions. Two additional receipts reconcile both reward sales. CoW network gas payer is external, so no owner ETH gas is recorded for that settlement. The Uniswap sale gas is separate. For the separately labelled five-transaction subtotal, Chainlink ETH/USD divided by USDC/USD marks exact native gas at each preceding Ethereum block. It covers two USDC claims and three selected votes only.",
+    "reward_conversions": "All three swETH claims total the participant’s exactly matched two outgoing sales, with zero swETH on both boundaries. The first CoW Trade log reports the actual native ETH output and two network traces identify the exact native transfer to the same wallet. The second observed router receipt has direct USDC proceeds. The CRV conversion cannot be allocated to the reward lots because the holder had an opening CRV inventory. The observed ZUN amount remains unconverted through the end of the bounded transfer probe.",
+    "remaining": "The Curve material documents incentive infrastructure. Defensible strategy-level results still require a defined pre-trade universe and incentive-selection timing rule, a full record of wallet routing/other compensation and any asset conversion and true CRV capital economics or a separately defined incremental strategy benchmark. The matched historical gas and reward quantities establish the event sample only."
+  },
+  "sources": {
+    "catalogue_curvedocs": "https://docs.curve.finance/protocol/gauge/incentives/",
+    "curve_controller_mechanics": "https://docs.curve.finance/developer/gauges/gauge-controller/",
+    "curve_gauge_registry": "https://api.curve.finance/api/getAllGauges",
+    "stake_dao_contracts": "https://docs.stakedao.org/addresses",
+    "classic_protocol": "https://classic.votemarket.org/whitepaper.pdf",
+    "verified_platform_code": "https://sourcify.dev/server/v2/contract/1/0x0000000895cb182e6f983eb4d8b4e0aa0b31ae4c?fields=abi,deployment,sources",
+    "chainlink_eth_usd": "https://data.chain.link/feeds/ethereum/mainnet/eth-usd",
+    "chainlink_usdc_usd": "https://data.chain.link/feeds/ethereum/mainnet/usdc-usd",
+    "cow_fill_event": "https://github.com/cowprotocol/contracts/blob/main/src/contracts/GPv2Settlement.sol"
+  },
+  "evidence_file": "curve-6184-votes-rewards-evidence.json",
+  "evidence_sha256": "f5415086cb16e198d679f5b1671f0614ca8d168943da3fc2bb25f79a51954cf1",
+  "verifier": "verify6184.py",
+  "verifier_sha256": "275eabbe9cdd86f934e7de9601f88cd25b2ffd8642b8843834ff23fed4f5924c"
+}
