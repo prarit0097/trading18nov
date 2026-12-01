@@ -1,0 +1,734 @@
+{
+  "id": 4425,
+  "coverage": [
+    [
+      4425,
+      "Tested \u00b7 conditional paired orphan-close lifecycle",
+      "Native FMZ order, cancellation and orphan closure complete 0.022 BTC per wallet. Signed trade-through, causal depth and funding verify historical inputs. Wallet, margin filters, arrival and matching are offline execution assumptions."
+    ]
+  ],
+  "metrics_ledger": {
+    "id": 4425,
+    "group": "FMZ BTC dual-wallet hedge / native orphan closure",
+    "market": "Binance BTCUSDT USD-M perpetual",
+    "quote_currency": "USDT",
+    "period": "2020-10-01 00:00:02.102783 to 16:16:04.250 UTC",
+    "exit": "Short GTC profit target trades through; authored orphan cleanup cancels protections and offsets remaining long via MARKET.",
+    "interval": "1s native polling and modeled 250ms cleanup; signed trades and causal book replay",
+    "trades": 1,
+    "unsettled": 0,
+    "gross_wins": 0,
+    "fee_wins": 0,
+    "net_wins": 0,
+    "gross": -0.17798,
+    "fees": 0.32941502,
+    "after_fees": -0.50739502,
+    "net": -0.50739502,
+    "funding": 0,
+    "execution": 0,
+    "gross_dd": 0.17798,
+    "fee_dd": 0.50739502,
+    "net_dd": 0.50739502,
+    "net_dd_pct": 0.03903038615384615,
+    "realized_gross": -0.17798,
+    "realized_after_fees": -0.50739502,
+    "realized_net": -0.50739502
+  },
+  "scope": "One dated source-faithful conditional simulation. No observed private account fill or claim of expected performance.",
+  "source": {
+    "publisher": "https://www.fmz.com/strategy/211262",
+    "sha256": "3cbe32e01648b725a1116bb7091418b7f036a2c92364d5b53a1e0e5ee9b7ddbc",
+    "official_open_close_one_way": "https://www.fmz.com/bbs-topic/10133",
+    "parameters": {
+      "Reset": false,
+      "MarginLevel": 50,
+      "CloseAllOnExit": false
+    },
+    "path": "Unchanged original init, onTick, updateAccount, updateTick, makeOrder, waitOrder, cancelAll, closeAll and onexit. Detached host and UI-only status stub. R73 fallback required two open wallets; signed trade precedence makes the earlier native orphan branch the correct continuation in this fixture."
+  },
+  "execution": {
+    "clock": {
+      "decision": 1601510402000000,
+      "short_receipt": 1601568963466363,
+      "poll": 1601568964000000,
+      "long_receipt": 1601568964250000
+    },
+    "closed_order_states": {
+      "1": "FILLED",
+      "2": "FILLED",
+      "3": "CANCELED",
+      "4": "CANCELED",
+      "5": "FILLED",
+      "6": "CANCELED",
+      "7": "FILLED"
+    },
+    "native_trace": [
+      [
+        "mode",
+        1601510402000000,
+        0,
+        "ONE_WAY"
+      ],
+      [
+        "mode",
+        1601510402000000,
+        1,
+        "ONE_WAY"
+      ],
+      [
+        "margin",
+        1601510402000000,
+        0,
+        "isolated"
+      ],
+      [
+        "margin",
+        1601510402000000,
+        1,
+        "isolated"
+      ],
+      [
+        "margin",
+        1601510402000000,
+        0,
+        "cross"
+      ],
+      [
+        "margin",
+        1601510402000000,
+        1,
+        "isolated"
+      ],
+      [
+        "order",
+        1601510402000000,
+        0,
+        "buy",
+        {
+          "status": "NEW",
+          "orderId": 1,
+          "symbol": "BTCUSDT",
+          "type": "MARKET",
+          "price": -1,
+          "side": "BUY",
+          "reduceOnly": false,
+          "quantity": "0.022",
+          "origQty": "0.022",
+          "executedQty": 0,
+          "avgPrice": 0
+        }
+      ],
+      [
+        "order",
+        1601510402102783,
+        1,
+        "sell",
+        {
+          "status": "NEW",
+          "orderId": 2,
+          "symbol": "BTCUSDT",
+          "type": "MARKET",
+          "price": -1,
+          "side": "SELL",
+          "reduceOnly": false,
+          "quantity": "0.022",
+          "origQty": "0.022",
+          "executedQty": 0,
+          "avgPrice": 0
+        }
+      ],
+      [
+        "stop",
+        1601510402344962,
+        0,
+        {
+          "status": "NEW",
+          "orderId": 3,
+          "symbol": "BTCUSDT",
+          "side": "SELL",
+          "positionSide": "BOTH",
+          "type": "STOP",
+          "stopPrice": "10604.41",
+          "workingType": "MARK_PRICE",
+          "quantity": "0.022",
+          "price": "10595.41",
+          "timeInForce": "GTC",
+          "reduceOnly": true,
+          "origQty": "0.022",
+          "executedQty": 0,
+          "avgPrice": 0
+        }
+      ],
+      [
+        "order",
+        1601510402344962,
+        0,
+        "closebuy",
+        {
+          "status": "NEW",
+          "orderId": 4,
+          "symbol": "BTCUSDT",
+          "type": "LIMIT",
+          "price": "10946.7",
+          "side": "SELL",
+          "reduceOnly": true,
+          "quantity": "0.022",
+          "origQty": "0.022",
+          "executedQty": 0,
+          "avgPrice": 0
+        }
+      ],
+      [
+        "order",
+        1601510402344962,
+        1,
+        "closesell",
+        {
+          "status": "NEW",
+          "orderId": 5,
+          "symbol": "BTCUSDT",
+          "type": "LIMIT",
+          "price": "10594.41",
+          "side": "BUY",
+          "reduceOnly": true,
+          "quantity": "0.022",
+          "origQty": "0.022",
+          "executedQty": 0,
+          "avgPrice": 0
+        }
+      ],
+      [
+        "stop",
+        1601510402344962,
+        1,
+        {
+          "status": "NEW",
+          "orderId": 6,
+          "symbol": "BTCUSDT",
+          "side": "BUY",
+          "positionSide": "BOTH",
+          "type": "STOP",
+          "stopPrice": "10936.7",
+          "workingType": "MARK_PRICE",
+          "quantity": "0.022",
+          "price": "10945.7",
+          "timeInForce": "GTC",
+          "reduceOnly": true,
+          "origQty": "0.022",
+          "executedQty": 0,
+          "avgPrice": 0
+        }
+      ],
+      [
+        "fund",
+        1601539200091965,
+        0,
+        "-0.023803139424944"
+      ],
+      [
+        "fund",
+        1601539200091965,
+        1,
+        "0.023803139424944"
+      ],
+      [
+        "fund",
+        1601568000086175,
+        0,
+        "-0.02357527048217"
+      ],
+      [
+        "fund",
+        1601568000086175,
+        1,
+        "0.02357527048217"
+      ],
+      [
+        "cancel",
+        1601568964000000,
+        0,
+        3,
+        "NEW",
+        "CANCELED"
+      ],
+      [
+        "cancel",
+        1601568964000000,
+        0,
+        4,
+        "NEW",
+        "CANCELED"
+      ],
+      [
+        "cancel",
+        1601568964000000,
+        1,
+        6,
+        "NEW",
+        "CANCELED"
+      ],
+      [
+        "order",
+        1601568964000000,
+        0,
+        "sell",
+        {
+          "status": "NEW",
+          "orderId": 7,
+          "symbol": "BTCUSDT",
+          "type": "MARKET",
+          "price": -1,
+          "side": "SELL",
+          "reduceOnly": false,
+          "quantity": "0.022",
+          "origQty": "0.022",
+          "executedQty": 0,
+          "avgPrice": 0
+        }
+      ],
+      [
+        "cancel",
+        1601568964250000,
+        0,
+        7,
+        "FILLED",
+        "FILLED"
+      ]
+    ],
+    "signed_trade_traversal_proof": {
+      "matched_trade": {
+        "e": "aggTrade",
+        "E": 1601568963355,
+        "a": 149088006,
+        "s": "BTCUSDT",
+        "p": "10594.26",
+        "q": "5.225",
+        "f": 219484308,
+        "l": 219484308,
+        "T": 1601568963340,
+        "m": true
+      },
+      "raw_received": "2020-10-01T16:16:03.4660954Z",
+      "official_agg_archive_row": [
+        "149088006",
+        "10594.26",
+        "5.225",
+        "219484308",
+        "219484308",
+        "1601568963340",
+        "true"
+      ],
+      "conservative_replay_receipt": "2020-10-01T16:16:03.466363+00:00"
+    },
+    "market_depth_proof": [
+      {
+        "normalized": {
+          "timestamp": "1601510402097000",
+          "local_timestamp": "1601510402102783",
+          "exchange": "binance-futures",
+          "symbol": "BTCUSDT"
+        },
+        "execution_level": {
+          "price": "10775",
+          "available": "5.35",
+          "amount": "0.022"
+        },
+        "exact_historical_native_depth_update": {
+          "receipt": "2020-10-01T00:00:02.1027839Z",
+          "update_id": 71644293770,
+          "native_event_ms": 1601510402097
+        },
+        "latest_matching_raw_depth_size": {
+          "size": "5.350",
+          "receipt": "2020-10-01T00:00:01.6901987Z",
+          "update_id": 71644290451
+        },
+        "latest_raw_top_quote_before_arrival": [
+          1601510402099303,
+          "2020-10-01T00:00:02.0993036Z",
+          {
+            "u": 71644293733,
+            "s": "BTCUSDT",
+            "b": "10774.99",
+            "B": "2.646",
+            "a": "10775.00",
+            "A": "5.350",
+            "T": 1601510402089,
+            "E": 1601510402094
+          }
+        ]
+      },
+      {
+        "normalized": {
+          "timestamp": "1601510402290000",
+          "local_timestamp": "1601510402344962",
+          "exchange": "binance-futures",
+          "symbol": "BTCUSDT"
+        },
+        "execution_level": {
+          "price": "10774.99",
+          "available": "7.534",
+          "amount": "0.022"
+        },
+        "exact_historical_native_depth_update": {
+          "receipt": "2020-10-01T00:00:02.3449620Z",
+          "update_id": 71644296279,
+          "native_event_ms": 1601510402290
+        },
+        "latest_matching_raw_depth_size": {
+          "size": "7.534",
+          "receipt": "2020-10-01T00:00:02.3449620Z",
+          "update_id": 71644296279
+        },
+        "latest_raw_top_quote_before_arrival": [
+          1601510402344960,
+          "2020-10-01T00:00:02.3449602Z",
+          {
+            "u": 71644296256,
+            "s": "BTCUSDT",
+            "b": "10774.99",
+            "B": "7.534",
+            "a": "10775.00",
+            "A": "4.794",
+            "T": 1601510402282,
+            "E": 1601510402287
+          }
+        ]
+      },
+      {
+        "normalized": {
+          "timestamp": "1601568964233000",
+          "local_timestamp": "1601568964241170",
+          "exchange": "binance-futures",
+          "symbol": "BTCUSDT"
+        },
+        "execution_level": {
+          "price": "10586.33",
+          "available": "0.058",
+          "amount": "0.022"
+        },
+        "exact_historical_native_depth_update": {
+          "receipt": "2020-10-01T16:16:04.2411704Z",
+          "update_id": 71939717014,
+          "native_event_ms": 1601568964233
+        },
+        "latest_matching_raw_depth_size": {
+          "size": "0.058",
+          "receipt": "2020-10-01T16:16:04.2411704Z",
+          "update_id": 71939717014
+        },
+        "latest_raw_top_quote_before_arrival": [
+          1601568964249319,
+          "2020-10-01T16:16:04.2493192Z",
+          {
+            "u": 71939717432,
+            "s": "BTCUSDT",
+            "b": "10586.33",
+            "B": "0.026",
+            "a": "10586.77",
+            "A": "0.324",
+            "T": 1601568964237,
+            "E": 1601568964243
+          }
+        ]
+      }
+    ],
+    "legs": [
+      {
+        "id": 1,
+        "wallet": 0,
+        "effect": "open",
+        "side": "BUY",
+        "amount": "0.022",
+        "price": 10775,
+        "liquidity": "taker",
+        "pnl": 0,
+        "fee": "0.094820000",
+        "receipt_us": 1601510402102783,
+        "resulting_position": "0.022",
+        "resulting_wallet": "4.90518",
+        "realized_gross": "0",
+        "receipt_utc": "2020-10-01T00:00:02.102783+00:00"
+      },
+      {
+        "id": 2,
+        "wallet": 1,
+        "effect": "open",
+        "side": "SELL",
+        "amount": "0.022",
+        "price": "10774.99",
+        "liquidity": "taker",
+        "pnl": 0,
+        "fee": "0.094819912",
+        "receipt_us": 1601510402344962,
+        "resulting_position": "-0.022",
+        "resulting_wallet": "7.905180088",
+        "realized_gross": "0",
+        "receipt_utc": "2020-10-01T00:00:02.344962+00:00"
+      },
+      {
+        "id": 5,
+        "wallet": 1,
+        "effect": "close",
+        "side": "BUY",
+        "amount": "0.022",
+        "price": "10594.41",
+        "liquidity": "maker",
+        "pnl": "3.9727599999999983",
+        "fee": "0.046615404",
+        "receipt_us": 1601568963466363,
+        "resulting_position": 0,
+        "resulting_wallet": "11.878703093907111",
+        "realized_gross": "3.97276",
+        "receipt_utc": "2020-10-01T16:16:03.466363+00:00"
+      },
+      {
+        "id": 7,
+        "wallet": 0,
+        "effect": "close",
+        "side": "SELL",
+        "amount": "0.022",
+        "price": "10586.33",
+        "liquidity": "taker",
+        "pnl": "-4.150740000000002",
+        "fee": "0.093159704",
+        "receipt_us": 1601568964250000,
+        "resulting_position": 0,
+        "resulting_wallet": "0.6139018860928847",
+        "realized_gross": "-4.15074",
+        "receipt_utc": "2020-10-01T16:16:04.250000+00:00"
+      }
+    ],
+    "terminal": "1317 \u5bf9\u51b2\u7ed3\u675f,\u8bf7\u68c0\u67e5\u4ed3\u4f4d\uff0c\u59d4\u6258\u5355\u662f\u5426\u5df2\u7ecf\u6e05\u9664\uff0c\u5e76\u91cd\u542f",
+    "queue_model": "Unchanged 0.022 BTC resting target fills at own limit 10594.41 after first strictly lower signed 5.225 BTC Sell print at 10594.26. No earlier qualifying or same-price opposing trade in replay. Receipt uses conservative later observed normalized capture. This is a conditional price-priority inference.",
+    "timing_model": "October 1 first-month sample frozen in R73. Then 1s poll and 250ms market-transport model. All three used price/size levels were independently corroborated by raw depth updates and contemporaneous top quotes. Closing snapshot had 0.058 BTC and newer causal raw quote still had 0.026 BTC at 10586.33, each enough for 0.022.",
+    "stop_and_liquidation": "Both wallets start ONE-WAY. Long cross and short isolated 50x. Signed price-priority target closes short before its orphan poll at 16:16:04 UTC. All remaining protections canceled; no liquidation or triggered STOP before confirmed flat. Native plain opposite SELL offsets the long in ONE-WAY; later cancel cannot change already filled market order.",
+    "wallet_assumptions": "5/8 USDT pre-funded, 0.01/.001 filters and .004 maintenance model inherited from R73. The contemporaneous authenticated exchange metadata and wallet receipt are unavailable. Near-date primary margin-rate table retained for context.",
+    "margin_rate_context": "https://www.binance.com/en/support/announcement/detail/f55d25695ca8453ab4c132c1fd4dc36a",
+    "margin_and_marks": {
+      "samples": {
+        "decision": {
+          "exchange": "binance-futures",
+          "symbol": "BTCUSDT",
+          "timestamp": "1601510401611000",
+          "local_timestamp": "1601510401641185",
+          "funding_timestamp": "1601539200000000",
+          "funding_rate": "0.00007412",
+          "predicted_funding_rate": "",
+          "open_interest": "",
+          "last_price": "10773.93",
+          "index_price": "10776.22457233",
+          "mark_price": "10773"
+        },
+        "short_receipt": {
+          "exchange": "binance-futures",
+          "symbol": "BTCUSDT",
+          "timestamp": "1601568963202000",
+          "local_timestamp": "1601568963214982",
+          "funding_timestamp": "1601596800000000",
+          "funding_rate": "0.0001",
+          "predicted_funding_rate": "",
+          "open_interest": "35204.258",
+          "last_price": "10600.47",
+          "index_price": "10610.25191434",
+          "mark_price": "10606.82805584"
+        },
+        "poll": {
+          "exchange": "binance-futures",
+          "symbol": "BTCUSDT",
+          "timestamp": "1601568963701000",
+          "local_timestamp": "1601568963744179",
+          "funding_timestamp": "1601596800000000",
+          "funding_rate": "0.0001",
+          "predicted_funding_rate": "",
+          "open_interest": "35204.258",
+          "last_price": "10591.02",
+          "index_price": "10610.25191434",
+          "mark_price": "10606.82805584"
+        },
+        "long_receipt": {
+          "exchange": "binance-futures",
+          "symbol": "BTCUSDT",
+          "timestamp": "1601568964202000",
+          "local_timestamp": "1601568964214410",
+          "funding_timestamp": "1601596800000000",
+          "funding_rate": "0.0001",
+          "predicted_funding_rate": "",
+          "open_interest": "35204.258",
+          "last_price": "10586.77",
+          "index_price": "10608.02562402",
+          "mark_price": "10604.60176552"
+        }
+      },
+      "through_open_count": 86794,
+      "unneeded_trigger_evidence": {
+        "published_dynamic_first_cross": {
+          "row": {
+            "exchange": "binance-futures",
+            "symbol": "BTCUSDT",
+            "timestamp": "1601568964000000",
+            "local_timestamp": "1601568964047540",
+            "funding_timestamp": "1601596800000000",
+            "funding_rate": "0.0001",
+            "predicted_funding_rate": "",
+            "open_interest": "35204.258",
+            "last_price": "10591.02",
+            "index_price": "10608.02562402",
+            "mark_price": "10604.60176552"
+          },
+          "mark": "10604.60176552",
+          "liq": "10596.57714539554189485213582"
+        },
+        "published_stop_first_cross": {
+          "row": {
+            "exchange": "binance-futures",
+            "symbol": "BTCUSDT",
+            "timestamp": "1601568965000000",
+            "local_timestamp": "1601568965043792",
+            "funding_timestamp": "1601596800000000",
+            "funding_rate": "0.0001",
+            "predicted_funding_rate": "",
+            "open_interest": "35204.258",
+            "last_price": "10586.55",
+            "index_price": "10605.34949499",
+            "mark_price": "10601.92563649"
+          },
+          "mark": "10601.92563649"
+        },
+        "published_long_liq_first_cross": {
+          "row": {
+            "exchange": "binance-futures",
+            "symbol": "BTCUSDT",
+            "timestamp": "1601568966000000",
+            "local_timestamp": "1601568966066869",
+            "funding_timestamp": "1601596800000000",
+            "funding_rate": "0.0001",
+            "predicted_funding_rate": "",
+            "open_interest": "35204.258",
+            "last_price": "10586.5",
+            "index_price": "10599.34993871",
+            "mark_price": "10595.92608021"
+          },
+          "mark": "10595.92608021",
+          "liq": "10596.57714539554189485213582"
+        }
+      },
+      "short_isolated_static_liq": "10946.70298804780876494023904",
+      "minimum_long_safety_USDT": "8.02462012445810514786418",
+      "minimum_short_safety_USDT": "33.70298804780876494023904"
+    },
+    "cleanup_quote_sensitivity_USDT": {
+      "100000": "10586.32",
+      "250000": "10586.33",
+      "500000": "10586.31"
+    }
+  },
+  "fees_and_risk": {
+    "starting_combined_equity_USDT": 13,
+    "full_gross_USDT": "-0.17798",
+    "total_fees_USDT": "0.329415020",
+    "net_USDT": "-0.507395020000000",
+    "historical_regular_fee_schedule": "https://www.binance.com/en/support/announcement/detail/360037673592",
+    "taker_fee_rate": "0.0004",
+    "maker_fee_rate": "0.0002",
+    "official_funding_rate_archive": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2020-10.zip",
+    "funding_settlement": [
+      {
+        "sampled_mark_and_model_transfer": {
+          "receipt_us": 1601539200091965,
+          "event_us": 1601539200000000,
+          "mark": "10819.60882952",
+          "rate": "0.0001",
+          "long_wallet_debit": "0.023803139424944",
+          "short_wallet_credit": "0.023803139424944"
+        },
+        "verified_official_rate_row": {
+          "calc_time": "1601539200000",
+          "funding_interval_hours": "8",
+          "last_funding_rate": "0.00010000"
+        }
+      },
+      {
+        "sampled_mark_and_model_transfer": {
+          "receipt_us": 1601568000086175,
+          "event_us": 1601568000000000,
+          "mark": "10716.03203735",
+          "rate": "0.0001",
+          "long_wallet_debit": "0.023575270482170",
+          "short_wallet_credit": "0.023575270482170"
+        },
+        "verified_official_rate_row": {
+          "calc_time": "1601568000000",
+          "funding_interval_hours": "8",
+          "last_funding_rate": "0.00010000"
+        }
+      }
+    ],
+    "gross_aggregate_funding_USDT": "0E-15",
+    "funding_wallet_credits": "Same mark and rate on each equal and opposite leg, short credit allocated to available balance rather than isolated collateral. Both wallet ledgers independently reconciled.",
+    "funding_wallet_guide": "https://www.binance.com/en/blog/futures/457299340443288694",
+    "wallets_flat": [
+      {
+        "wallet": 0,
+        "gross": "-4.15074",
+        "fees": "0.187979704",
+        "funding": "-0.047378409907114",
+        "end_wallet": "0.613901886092886"
+      },
+      {
+        "wallet": 1,
+        "gross": "3.97276",
+        "fees": "0.141435316",
+        "funding": "0.047378409907114",
+        "end_wallet": "11.878703093907114"
+      }
+    ],
+    "closed_equity_net_drawdown_USDT": "0.507395020000000",
+    "marked_equity_drawdown_USDT": {
+      "gross": "0.45095722848",
+      "net": "0.54411693248",
+      "peak_gross": "13.27297722848",
+      "peak_net": "13.03672191248",
+      "end_net_equity": "12.492604980",
+      "mark_updates_checked": 86797
+    },
+    "count": "One strategy cycle completed via four individual fills. Closed equity drawdown is on the combined 13 USDT. Intracycle witnessed mark-to-market is reported separately."
+  },
+  "provenance": {
+    "normalized_binance_reference": "https://docs.tardis.dev/historical-data-details/binance-futures",
+    "raw_stream_url": "https://api.tardis.dev/v1/data-feeds/binance-futures?from=2020-10-01",
+    "raw_filter": {
+      "channels": [
+        "depth",
+        "bookTicker",
+        "aggTrade"
+      ],
+      "symbols": [
+        "btcusdt"
+      ],
+      "minute_offsets": [
+        0,
+        976
+      ]
+    },
+    "official_agg_url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2020-10-01.zip",
+    "archives_sha256": {
+      "quotes.csv.gz": "6b7ee2232a72d3d2ac019cde1d274c0721993df55adfdee3a299c7d69e32c2bd",
+      "derivative_ticker.csv.gz": "5481aa4638d5df79dabf8205244cf3ad2f4dcd7d6f44d4eef83d148e1bf8520d",
+      "book_snapshot_25.csv.gz": "37299e371589ec4b5508f61d09940b46119b7ca5fe65164e11b11c3ad690da81",
+      "mark.zip": "418021185f2077b558020396c84732ef4d391e3fd39eadac0b9cd3e542f53aca",
+      "btc-agg-20201001.zip": "769ba1c823d23da74d946c5fbcc0561b33d2c45974f8e495b914b94d2d7fdc04",
+      "btc-futures-trades-20201001.csv.gz": "f06a298f01cd2846bf98f0f8f6677dfa1ec19eeaaa02ac3e245be20200ffb9ce",
+      "raw-lower-0000.bin": "8e539d6398e653961d2b2e8cc4f1179eebed6460c86c098de8159713b6aa8cae",
+      "raw-lower-1616.bin": "503927fd6f0da9d8391ff95907796e0a63d93243e0356859d7b0af101b870a35",
+      "funding202010.zip": "4c55b191c101f39c7fb193a6529665dd9e83302ca21876521e4c93b3902e9fb1",
+      "execution_inputs4425.json": "bd408cac2caed0032f9a782e9d00a8cd554a5866c8b3f397b6062f310ef78c59"
+    },
+    "deterministic_offline_receipt_sha256": "6e2661d98ac1b989dd41fc2f285f97534b9079f81bde20cbdbfc53471109c74d",
+    "programs": {
+      "stage_execution4425.py": "55e733400a878d3419cae810c6a53a555766163aced38231eaea43ab9e335b5d",
+      "lifecycle4425.cjs": "ecd2bf55a3c22c9447e933782469eb36ae45ebad69c65b06199816a11ead115e",
+      "verify_execution4425.py": "0fce2386bd76cdedcc3535bfecdb0fb43d6a95bf18762771f33568e8b4f3f134"
+    }
+  }
+}

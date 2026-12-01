@@ -1,0 +1,369 @@
+{
+  "coverage": [
+    [
+      5994,
+      "Pending · funded hedge replay retained terminal exposure",
+      "Pinned V1 hedge code replayed with the author's named starting inventory against three matched Binance futures/Binance spot/KuCoin sessions. The model admits five sell fills at causal capacity and accrues dated funding. No buy, return-to-anchor adjustment cycle or full close occurred. Published Bybit testnet configuration lacks an inventory history, cash ledger and original closing behavior."
+    ]
+  ],
+  "replay": {
+    "arrival_latency_ms": 100,
+    "days": [
+      "2026-09-01",
+      "2026-10-01",
+      "2026-11-01"
+    ],
+    "fees": "Binance's disclosed 5 bps regular taker tariff is the primary modeled fee. The pinned Hummingbot estimator's 4 bps is a sensitivity. No assumed VIP or BNB reduction.",
+    "first_clock_seconds_after_utc_date_open": 60,
+    "funding": "Official BTCUSDT historical mark and rate at each settlement. Wallet delta is relative to the seeded -1 BTC. The midnight payment precedes the replay. The other two funding marks are applied at their reported millisecond times; all fills avoid the settlement adjacency window.",
+    "model": "Exact source executes strategy decisions in the existing offline named-connector host. Sell and buy fills are modeled at bid and ask at order arrival, using only preceding local receipts and enough visible quantity. Cash and a conservative ask-based collateral check are modeled. No live fills or exchange account actions occur.",
+    "not_scored": "Open-ask marks and peak-to-trough changes in sampled mark are diagnostic. They exclude the primary spot inventory and pre-seeded -1 BTC economic exposure. None gives a closed-trade observation, actual win rate or modelled full portfolio equity.",
+    "stop": "First source-generated signed quantity return to initial post-entry anchor after at least one more fill, or 23:59 UTC if still open. No external flatten or spot transactions injected.",
+    "venue_rules": "Observed lot step 0.001 BTC and price tick 0.10 USDT from the archived October 31 disclosure. The public April 14 2026 venue notice sets the 50 USDT minimum across the tested windows. Earlier exact-day exchangeInfo captures and actual account eligibility remain unavailable."
+  },
+  "results": [],
+  "scenarios": [
+    {
+      "age_bounds_us": {
+        "binance": 2183195,
+        "binance_perpetual": 2788400,
+        "kucoin": 8741781
+      },
+      "archive_files": {
+        "binance": {
+          "filename": "sep-binance-spot-quotes.csv.gz",
+          "sha256": "d458e7dbc10aa0b626379c0a9904a43efe6fe49587de47dfba9b79d0ca892055",
+          "url": "https://datasets.tardis.dev/v1/binance/quotes/2026/09/01/BTCUSDT.csv.gz"
+        },
+        "binance_perpetual": {
+          "filename": "sep-binance-futures-quotes.csv.gz",
+          "sha256": "9ba4b4763cf5ad96f501815764eefdfb840ae97bbed6f2c7d019e303da4cd4c8",
+          "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2026/09/01/BTCUSDT.csv.gz"
+        },
+        "kucoin": {
+          "filename": "sep-kucoin-quotes.csv.gz",
+          "sha256": "709fabb9ff66c125e84a9072538592f6e0083b0431a48696166804eb4b242431",
+          "url": "https://datasets.tardis.dev/v1/kucoin/quotes/2026/09/01/BTC-USDT.csv.gz"
+        }
+      },
+      "date": "2026-09-01",
+      "failed_acceptance": null,
+      "first_admitted_anchor_qty": "-1.500",
+      "funding_payments": [
+        {
+          "full_fixture_credit_quote": "11.7900300000000000000",
+          "increment_since_seed_credit_quote": "3.9300100000000000000",
+          "mark": "78600.20000000",
+          "rate": "0.00010000",
+          "signed_base_qty": "-1.500",
+          "utc": "2026-09-01T08:00:00+00:00"
+        },
+        {
+          "full_fixture_credit_quote": "4.4906515572580350000",
+          "increment_since_seed_credit_quote": "1.4968838524193450000",
+          "mark": "77881.57400725",
+          "rate": "0.00003844",
+          "signed_base_qty": "-1.500",
+          "utc": "2026-09-01T16:00:00+00:00"
+        }
+      ],
+      "funding_source": {
+        "sha256": "678551087b7d1ccc894de1b05800dc4bf60fed112a892f36a3d8e68ba533b428",
+        "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&startTime=1788220800000&endTime=1788307200000&limit=10"
+      },
+      "minimum_model_margin_excess_quote": "15801.94007500000000000000000",
+      "mode": "value",
+      "observed_modelled_hedge_fills": [
+        {
+          "arrival": "2026-09-01T00:01:00.100000+00:00",
+          "decision": "2026-09-01T00:01:00+00:00",
+          "execution_bbo": "78519.7",
+          "fee_quote": "19.62992500",
+          "fill_time_us": 1788220860100000,
+          "limit": "76949.30",
+          "mode": "value",
+          "post_fill_quantity": "-1.500",
+          "pre_fill_quantity": "-1",
+          "quantity": "0.500",
+          "quote_origin": "2026-09-01T00:01:00.088000+00:00",
+          "quote_receipt": "2026-09-01T00:01:00.090045+00:00",
+          "reference_mids": {
+            "binance": "78562.005",
+            "binance_perpetual": "78519.75",
+            "kucoin": "78570.45"
+          },
+          "side": "SELL",
+          "visible_capacity": "3.38"
+        },
+        {
+          "arrival": "2026-09-01T16:12:00.100000+00:00",
+          "decision": "2026-09-01T16:12:00+00:00",
+          "execution_bbo": "77755.1",
+          "fee_quote": "0.03887755",
+          "fill_time_us": 1788279120100000,
+          "limit": "76200.00",
+          "mode": "value",
+          "post_fill_quantity": "-1.501",
+          "pre_fill_quantity": "-1.500",
+          "quantity": "0.001",
+          "quote_origin": "2026-09-01T16:12:00.094000+00:00",
+          "quote_receipt": "2026-09-01T16:12:00.096908+00:00",
+          "reference_mids": {
+            "binance": "77798.745",
+            "binance_perpetual": "77755.15",
+            "kucoin": "77811.15"
+          },
+          "side": "SELL",
+          "visible_capacity": "4.896"
+        }
+      ],
+      "processed_minute_ticks": 1439,
+      "reference_run_sha256": "7f0eb5b407a70144f15de41bd8f40fc2392694bc0a863c2aa55f1e51242915ea",
+      "starting_fixture_signed_qty": "-1",
+      "stop_reason": "end_of_market_day_open_seed_or_increment",
+      "terminal_mark_ask": "77406.4",
+      "terminal_signed_qty": "-1.501",
+      "unscored_increment_since_seed": {
+        "estimated_net_marked_at_old_fee_usdt": "546.6905518124193450000",
+        "gross_marked_usdt": "556.9987",
+        "max_1min_ask_mark_drawdown_usdt": "588.9756000000000000000",
+        "net_marked_usdt": "542.7567913024193450000",
+        "scope": "Incremental futures wallet against the already held -1 BTC; spot inventory remains external.",
+        "signed_funding_usdt": "5.4268938524193450000",
+        "trade_fees_hummingbot_estimator_usdt": "15.73504204",
+        "trade_fees_main_regular_usdt": "19.66880255"
+      }
+    },
+    {
+      "age_bounds_us": {
+        "binance": 1483578,
+        "binance_perpetual": 684812,
+        "kucoin": 11821695
+      },
+      "archive_files": {
+        "binance": {
+          "filename": "oct-binance-spot-quotes.csv.gz",
+          "sha256": "c40e1dffc1101944e27ab02f719ff5eb07b2305a09a6a5bdf1782e2856bb6080",
+          "url": "https://datasets.tardis.dev/v1/binance/quotes/2026/10/01/BTCUSDT.csv.gz"
+        },
+        "binance_perpetual": {
+          "filename": "oct-binance-futures-quotes.csv.gz",
+          "sha256": "b7b1cabb3899db6d1a91ba87920a6a4a5dd5786a3fe2eb133ea781ec84c94d34",
+          "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2026/10/01/BTCUSDT.csv.gz"
+        },
+        "kucoin": {
+          "filename": "oct-kucoin-quotes.csv.gz",
+          "sha256": "1b4f7c5980fd56f35c5f691d465ba939c2d6614ffb8a43e990b9171ae1b07075",
+          "url": "https://datasets.tardis.dev/v1/kucoin/quotes/2026/10/01/BTC-USDT.csv.gz"
+        }
+      },
+      "date": "2026-10-01",
+      "failed_acceptance": null,
+      "first_admitted_anchor_qty": "-1.500",
+      "funding_payments": [
+        {
+          "full_fixture_credit_quote": "5.7133072320000000000",
+          "increment_since_seed_credit_quote": "1.9044357440000000000",
+          "mark": "83381.60000000",
+          "rate": "0.00004568",
+          "signed_base_qty": "-1.500",
+          "utc": "2026-10-01T08:00:00.005000+00:00"
+        },
+        {
+          "full_fixture_credit_quote": "8.8139072331714742280",
+          "increment_since_seed_credit_quote": "2.9418837600392462280",
+          "mark": "84126.41078986",
+          "rate": "0.00006980",
+          "signed_base_qty": "-1.501",
+          "utc": "2026-10-01T16:00:00.003000+00:00"
+        }
+      ],
+      "funding_source": {
+        "sha256": "d106dcb6e6a6545cc8f5aaa263125da0bde34caa26d47bd4a97edf3359d8572e",
+        "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&startTime=1790812800000&endTime=1790899200000&limit=10"
+      },
+      "minimum_model_margin_excess_quote": "8927.00854276517147422800000",
+      "mode": "value",
+      "observed_modelled_hedge_fills": [
+        {
+          "arrival": "2026-10-01T00:01:00.100000+00:00",
+          "decision": "2026-10-01T00:01:00+00:00",
+          "execution_bbo": "83536.4",
+          "fee_quote": "20.88410000",
+          "fill_time_us": 1790812860100000,
+          "limit": "81865.70",
+          "mode": "value",
+          "post_fill_quantity": "-1.500",
+          "pre_fill_quantity": "-1",
+          "quantity": "0.500",
+          "quote_origin": "2026-10-01T00:01:00.092000+00:00",
+          "quote_receipt": "2026-10-01T00:01:00.094079+00:00",
+          "reference_mids": {
+            "binance": "83578.005",
+            "binance_perpetual": "83536.45",
+            "kucoin": "83588.95"
+          },
+          "side": "SELL",
+          "visible_capacity": "1.099"
+        },
+        {
+          "arrival": "2026-10-01T08:21:00.100000+00:00",
+          "decision": "2026-10-01T08:21:00+00:00",
+          "execution_bbo": "83303.4",
+          "fee_quote": "0.04165170",
+          "fill_time_us": 1790842860100000,
+          "limit": "81637.30",
+          "mode": "value",
+          "post_fill_quantity": "-1.501",
+          "pre_fill_quantity": "-1.500",
+          "quantity": "0.001",
+          "quote_origin": "2026-10-01T08:21:00.036000+00:00",
+          "quote_receipt": "2026-10-01T08:21:00.037430+00:00",
+          "reference_mids": {
+            "binance": "83350.005",
+            "binance_perpetual": "83303.45",
+            "kucoin": "83370.05"
+          },
+          "side": "SELL",
+          "visible_capacity": "3.777"
+        }
+      ],
+      "processed_minute_ticks": 1439,
+      "reference_run_sha256": "9b229cbb9a43383ce0e4dc630f338484ad07e631c88e23cc741ebe601a6f7f70",
+      "starting_fixture_signed_qty": "-1",
+      "stop_reason": "end_of_market_day_open_seed_or_increment",
+      "terminal_mark_ask": "84841.9",
+      "terminal_signed_qty": "-1.501",
+      "unscored_increment_since_seed": {
+        "estimated_net_marked_at_old_fee_usdt": "-666.1827818559607537720",
+        "gross_marked_usdt": "-654.2885",
+        "max_1min_ask_mark_drawdown_usdt": "1028.1161162399607537720",
+        "net_marked_usdt": "-670.3679321959607537720",
+        "scope": "Incremental futures wallet against the already held -1 BTC; spot inventory remains external.",
+        "signed_funding_usdt": "4.8463195040392462280",
+        "trade_fees_hummingbot_estimator_usdt": "16.74060136",
+        "trade_fees_main_regular_usdt": "20.92575170"
+      }
+    },
+    {
+      "age_bounds_us": {
+        "binance": 2783495,
+        "binance_perpetual": 841371,
+        "kucoin": 10524676
+      },
+      "archive_files": {
+        "binance": {
+          "filename": "nov-binance-spot-quotes.csv.gz",
+          "sha256": "9ce90899c3c354c6dadaf0bb6410a041f3c56cc8cff6c5669c34ac5fc1f072f6",
+          "url": "https://datasets.tardis.dev/v1/binance/quotes/2026/11/01/BTCUSDT.csv.gz"
+        },
+        "binance_perpetual": {
+          "filename": "nov-binance-futures-quotes.csv.gz",
+          "sha256": "d06e2c9e412b2de4b38c1880a515a7cf85a9aea4c02966fa5f900762e155788b",
+          "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2026/11/01/BTCUSDT.csv.gz"
+        },
+        "kucoin": {
+          "filename": "nov-kucoin-quotes.csv.gz",
+          "sha256": "83b8411b681d4d3d68e998e0fd46a0f7b5dc4d85caff314ede209fad613ae7d5",
+          "url": "https://datasets.tardis.dev/v1/kucoin/quotes/2026/11/01/BTC-USDT.csv.gz"
+        }
+      },
+      "date": "2026-11-01",
+      "failed_acceptance": null,
+      "first_admitted_anchor_qty": "-1.500",
+      "funding_payments": [
+        {
+          "full_fixture_credit_quote": "11.6895150000000000000",
+          "increment_since_seed_credit_quote": "3.8965050000000000000",
+          "mark": "77930.10000000",
+          "rate": "0.00010000",
+          "signed_base_qty": "-1.500",
+          "utc": "2026-11-01T08:00:00.003000+00:00"
+        },
+        {
+          "full_fixture_credit_quote": "11.6926392152175000000",
+          "increment_since_seed_credit_quote": "3.8975464050725000000",
+          "mark": "77950.92810145",
+          "rate": "0.00010000",
+          "signed_base_qty": "-1.500",
+          "utc": "2026-11-01T16:00:00+00:00"
+        }
+      ],
+      "funding_source": {
+        "sha256": "d9e6a7662117a982345a3ee81ca0467cde29783502a36ef219ea89d5ea05679a",
+        "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&startTime=1793491200000&endTime=1793577600000&limit=10"
+      },
+      "minimum_model_margin_excess_quote": "16641.66480421521750000000000",
+      "mode": "value",
+      "observed_modelled_hedge_fills": [
+        {
+          "arrival": "2026-11-01T00:01:00.100000+00:00",
+          "decision": "2026-11-01T00:01:00+00:00",
+          "execution_bbo": "77477.4",
+          "fee_quote": "19.36935000",
+          "fill_time_us": 1793491260100000,
+          "limit": "75927.90",
+          "mode": "value",
+          "post_fill_quantity": "-1.500",
+          "pre_fill_quantity": "-1",
+          "quantity": "0.500",
+          "quote_origin": "2026-11-01T00:01:00.086000+00:00",
+          "quote_receipt": "2026-11-01T00:01:00.088499+00:00",
+          "reference_mids": {
+            "binance": "77533.645",
+            "binance_perpetual": "77477.45",
+            "kucoin": "77503.95"
+          },
+          "side": "SELL",
+          "visible_capacity": "4.919"
+        }
+      ],
+      "processed_minute_ticks": 1439,
+      "reference_run_sha256": "6e25ded01fa80d48f5de0afad6dbb71ef7799fce357547ec5cc58ec658bac73a",
+      "starting_fixture_signed_qty": "-1",
+      "stop_reason": "end_of_market_day_open_seed_or_increment",
+      "terminal_mark_ask": "78321.1",
+      "terminal_signed_qty": "-1.500",
+      "unscored_increment_since_seed": {
+        "estimated_net_marked_at_old_fee_usdt": "-429.5514285949275000000",
+        "gross_marked_usdt": "-421.8500",
+        "max_1min_ask_mark_drawdown_usdt": "438.2752985949275000000",
+        "net_marked_usdt": "-433.4252985949275000000",
+        "scope": "Incremental futures wallet against the already held -1 BTC; spot inventory remains external.",
+        "signed_funding_usdt": "7.7940514050725000000",
+        "trade_fees_hummingbot_estimator_usdt": "15.49548000",
+        "trade_fees_main_regular_usdt": "19.36935000"
+      }
+    }
+  ],
+  "source_revision": "3351adad0a09f6a57a202219d3e52fe794672421",
+  "sources": {
+    "authored_bybit_yaml": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/test/hummingbot/strategy/hedge/test_config.yml",
+    "authored_test": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/test/hummingbot/strategy/hedge/test_hedge.py",
+    "binance_2026_minimum_notional_notice": "https://www.binance.com/en/support/announcement/detail/10999fd17dc045de801c0c78ab29e6fc",
+    "binance_regular_usdm_trading_fee": "https://www.binance.com/en/vip-institutional-services",
+    "binance_usdm_rules": "https://www.binance.com/en-KZ/futures/trading-parameters/perpetual",
+    "funding_history_schema": "https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Get-Funding-Rate-History",
+    "hummingbot_manual": "https://hummingbot.org/strategies/v1-strategies/hedge/",
+    "market_data_schema": "https://docs.tardis.dev/downloadable-csv-files/data-types#quotes",
+    "pinned_fee_estimator": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/connector/derivative/binance_perpetual/binance_perpetual_utils.py",
+    "pinned_fee_estimator_sha256": "edeccb992fa6f33ec6665760c55cde007afa512d1df3fbf6bc2ef038ce13f941",
+    "startup": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy/hedge/start.py",
+    "strategy": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy/hedge/hedge.py"
+  },
+  "starting_funded_fixture": {
+    "binance_perpetual_btcusdt_signed_btc": "-1",
+    "binance_spot_btc": "0.5",
+    "interval_seconds": 60,
+    "kucoin_spot_btc": "1",
+    "leverage": 25,
+    "limitations": "Original published unit-test quantities. The spot holdings, collateral and seeded futures basis are hypothetical; no author's portfolio history is asserted. The pinned revision is applied retrospectively.",
+    "perpetual_collateral_cash_usdt": "100000",
+    "perpetual_entry_basis_usdt": "95",
+    "position_mode": "ONEWAY",
+    "price_buffer_fraction": "0.02",
+    "ratio": "1",
+    "value_mode": true
+  },
+  "strategy_id": 5994
+}
