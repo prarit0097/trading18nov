@@ -1,0 +1,1568 @@
+{
+  "id": 2326,
+  "classification": "Chart-evidenced portable causal profile independently replayed. Original FMZ 370-minute host semantics and exact native fill ledger remain Pending.",
+  "publisher": {
+    "fmz_page": "https://www.fmz.com/lang/en/strategy/435488",
+    "author_example_png": "https://www.fmz.com/upload/asset/6314600bfe7988c227.png",
+    "archived_source_git_revision": "7853bb2bf262c4567ac238d3552d97f0e50cb801",
+    "archived_repo_revision_page": "https://github.com/fmzquant/strategies/blob/7853bb2bf262c4567ac238d3552d97f0e50cb801/%E5%8F%8C%E9%87%8D%E7%A1%AE%E8%AE%A4%E7%AA%81%E7%A0%B4%E7%AD%96%E7%95%A5Breakout-Strategy-with-Confirmation-on-Multiple-Time-Frames.md",
+    "source_file_sha256": "6f5756b59524762720aa7f5c760f4f3e56d7042059e9597081d639750e45f62c",
+    "instrument": "Futures_Binance BTC_USDT swap",
+    "display_clock": "UTC+08 established by matching exact terminal close/OHLC",
+    "start_local": "2023-11-14T00:00:00+08:00",
+    "end_local_exclusive": "2023-12-14T00:00:00+08:00",
+    "chart_interval": "1h",
+    "stored_base_interval": "15m",
+    "saved_arguments": {
+      "tim": "1440",
+      "sim": "370"
+    },
+    "replay_start_ms": 1699891200000,
+    "replay_end_ms_exclusive": 1702483200000,
+    "initial_usdt": "50000",
+    "visible_lot_btc": "1",
+    "native_trade_event_count": 175,
+    "sim_closeout_pnl": "8584.824",
+    "sim_open_position_pnl": "-326.802",
+    "sim_commission": "680.7770182",
+    "sim_estimated_returns": "7517.944108817996",
+    "sim_display_max_drawdown_pct": "3.309",
+    "sim_current_margin": "4170.3502",
+    "unattributed_native_estimated_return_residual": "-59.300872982004",
+    "recovered_native_gross_closed_trades_count": null,
+    "recovered_native_commission_rate": null,
+    "unresolved": "The archived default says 370m while the displayed green curve most closely tracks 1h closes. Explicit parameter overrides, the FMZ time merge, the native events ledger and the capital/account conventions needed to explain exact host metrics remain unknown."
+  },
+  "sources": [
+    {
+      "filename": "BTCUSDT-1h-2023-11.zip",
+      "sha256": "26f1a2870f57925303edcf75581f0a33ff5e145c2126e15afc5fc1b400522428",
+      "source": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-11.zip"
+    },
+    {
+      "filename": "BTCUSDT-1h-2023-12.zip",
+      "sha256": "5377bec9e6dc04027717836cc1c2a3789da4e4122d57e8395265a0414b766b7c",
+      "source": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-12.zip"
+    },
+    {
+      "filename": "BTCUSDT-5m-2023-11.zip",
+      "sha256": "c386879e037bdac37634b2cfd43d0e00033bcf9eef5d8a42284927314d727cfb",
+      "source": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2023-11.zip"
+    },
+    {
+      "filename": "BTCUSDT-5m-2023-12.zip",
+      "sha256": "2c6f4d22a095de8df65e7661231eaeb8344345674e65c478ba1efa2f1e0fb5c5",
+      "source": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/5m/BTCUSDT-5m-2023-12.zip"
+    },
+    {
+      "filename": "funding-BTCUSDT.json",
+      "sha256": "fa3abb8440bf6cf26e15c2a4662dcc371f27907a75ca8b0a0b168c818f7b47e0",
+      "source": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&startTime=1699891200000&endTime=1702483200000&limit=1000"
+    },
+    {
+      "filename": "ETHUSDT-1h-2023-11.zip",
+      "sha256": "d57c333ac46e779b2399c498cc8fedfbc8804deb688873585ded09aceec1fa16",
+      "source": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2023-11.zip"
+    },
+    {
+      "filename": "ETHUSDT-1h-2023-12.zip",
+      "sha256": "8f581fcee21156d501435fc88db1d99515e6d7432fa7ae2993de3b5f95bb0069",
+      "source": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2023-12.zip"
+    },
+    {
+      "filename": "ETHUSDT-5m-2023-11.zip",
+      "sha256": "17de88d37e1f3c1c583a2caa2822d9875f6c937470ec05607285854b95a92eb6",
+      "source": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2023-11.zip"
+    },
+    {
+      "filename": "ETHUSDT-5m-2023-12.zip",
+      "sha256": "df31bb309cdecc733892da2317a121af11a05fdeaf134f84de2e64acb661a429",
+      "source": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/5m/ETHUSDT-5m-2023-12.zip"
+    },
+    {
+      "filename": "funding-ETHUSDT.json",
+      "sha256": "f86f8444bd205cbcfea63f21ac1fc3f14df20aedd9028596a60c3d98971e0970",
+      "source": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=ETHUSDT&startTime=1699891200000&endTime=1702483200000&limit=1000"
+    }
+  ],
+  "artifacts_sha256": {
+    "fmz2326-author.png": "44d5612eb0ad29c8669fcf23829d66b07657af31ea3c4a2f58af4acc74310b01",
+    "fmz2326-publisher.md": "6f5756b59524762720aa7f5c760f4f3e56d7042059e9597081d639750e45f62c",
+    "fmz2326-page.html": "db0a30ad077bd96873d2223ef090b37ffe3ee30188ea11f06aaa8c3d701cfb89",
+    "fmz2326-raster-initial.json": "a4933143426a5cd72bd69acb053447d6c51285ceabeb89700f07228a35eb29cc",
+    "fmz2326-replay-ledger.json": "fb582182efa3e2595e2c7f7dfa5be46ba295bfb682b9e20c81ca798eab903e8b",
+    "fmz2326-pine-independent.json": "b24d8d4ea1cd37a509db30da17248e31ab9716b6fb43f7910d64f27580d64266",
+    "fmz2326-clock-normalized.pine": "b210795931ce7e01622342f5cf875ec9056a9a388cef801f44a3c09aac7b4d9d",
+    "digitize_fmz2326_r87.py": "3f83030f00817353957cd0f09f8711d0b439beb12b7aa1fe408d6501cc8402b4",
+    "replay_fmz2326_r87.py": "44903a9d67f29041eddb451d067b4cc986dfff2cc479a17c8359306b4aa6539b",
+    "verify_fmz2326_pine_r87.py": "2a87b0d7d855a4cb21be16686730209a29f5b90f511d549d9bbecbb0fe5337ba"
+  },
+  "raster": {
+    "plot_y_beta": -0.06421969696969697,
+    "material_trace_difference": {
+      "timestamp_utc": 1702404000000,
+      "axis_x": 1484,
+      "day_open": "41271.10",
+      "hourly_close": "41334.90",
+      "day_open_y": 648.9097371212123,
+      "hourly_close_y": 644.8125204545454,
+      "nearby_green_y": [
+        650
+      ],
+      "meaning": "Visible example where the sampled green stroke is below the red level while the public hourly close is above. The corresponding next-open reversal is present only in the portable hourly-clock replay."
+    },
+    "price_axis_grid": [
+      [
+        45600,
+        371
+      ],
+      [
+        44800,
+        422
+      ],
+      [
+        44000,
+        474
+      ],
+      [
+        43200,
+        525
+      ],
+      [
+        42400,
+        576
+      ],
+      [
+        41600,
+        628
+      ],
+      [
+        40800,
+        679
+      ],
+      [
+        40000,
+        731
+      ],
+      [
+        39200,
+        782
+      ],
+      [
+        38400,
+        833
+      ]
+    ],
+    "red_fit_y_beta": -0.06429500747297721,
+    "red_transitions": [
+      {
+        "before_hour": 1701558000000,
+        "axis_x": 77,
+        "midpoint_y": 791.7086553030304,
+        "observed_y": 792,
+        "error": 0.29134469696964516
+      },
+      {
+        "before_hour": 1701644400000,
+        "axis_x": 221,
+        "midpoint_y": 749.326866287879,
+        "observed_y": 749,
+        "error": 0.32686628787905647
+      },
+      {
+        "before_hour": 1701730800000,
+        "axis_x": 365,
+        "midpoint_y": 667.1898738636365,
+        "observed_y": 667,
+        "error": 0.18987386363653513
+      },
+      {
+        "before_hour": 1701817200000,
+        "axis_x": 509,
+        "midpoint_y": 535.4784863636363,
+        "observed_y": 535,
+        "error": 0.47848636363630703
+      },
+      {
+        "before_hour": 1701990000000,
+        "axis_x": 797,
+        "midpoint_y": 503.48744431818164,
+        "observed_y": 503,
+        "error": 0.4874443181816446
+      },
+      {
+        "before_hour": 1702076400000,
+        "axis_x": 941,
+        "midpoint_y": 489.535715151515,
+        "observed_y": 490,
+        "error": 0.46428484848502194
+      },
+      {
+        "before_hour": 1702162800000,
+        "axis_x": 1085,
+        "midpoint_y": 475.4651795454545,
+        "observed_y": 475,
+        "error": 0.4651795454544754
+      },
+      {
+        "before_hour": 1702335600000,
+        "axis_x": 1373,
+        "midpoint_y": 567.3828318181819,
+        "observed_y": 567,
+        "error": 0.3828318181818986
+      },
+      {
+        "before_hour": 1702422000000,
+        "axis_x": 1517,
+        "midpoint_y": 641.0813560606061,
+        "observed_y": 641,
+        "error": 0.08135606060614009
+      }
+    ],
+    "red_fit_sample_count": 201,
+    "terminal_utc": 1702479600000,
+    "red_utc_daily_open_phase_tests": {
+      "-12": {
+        "matched": 103,
+        "sampled": 216,
+        "median_pixel_error": 4.730201515151748
+      },
+      "-11": {
+        "matched": 113,
+        "sampled": 215,
+        "median_pixel_error": 0.4568840909089431
+      },
+      "-10": {
+        "matched": 123,
+        "sampled": 216,
+        "median_pixel_error": 0.4138568181820119
+      },
+      "-9": {
+        "matched": 134,
+        "sampled": 219,
+        "median_pixel_error": 0.3997901515151625
+      },
+      "-8": {
+        "matched": 143,
+        "sampled": 218,
+        "median_pixel_error": 0.269798484848252
+      },
+      "-7": {
+        "matched": 151,
+        "sampled": 217,
+        "median_pixel_error": 0.269798484848252
+      },
+      "-6": {
+        "matched": 161,
+        "sampled": 217,
+        "median_pixel_error": 0.2529749999998785
+      },
+      "-5": {
+        "matched": 170,
+        "sampled": 215,
+        "median_pixel_error": 0.20015757575765747
+      },
+      "-4": {
+        "matched": 180,
+        "sampled": 214,
+        "median_pixel_error": 0.20015757575765747
+      },
+      "-3": {
+        "matched": 191,
+        "sampled": 215,
+        "median_pixel_error": 0.20015757575765747
+      },
+      "-2": {
+        "matched": 202,
+        "sampled": 215,
+        "median_pixel_error": 0.1828992424241278
+      },
+      "-1": {
+        "matched": 212,
+        "sampled": 215,
+        "median_pixel_error": 0.1828992424241278
+      },
+      "0": {
+        "matched": 223,
+        "sampled": 223,
+        "median_pixel_error": 0.1828992424241278
+      },
+      "1": {
+        "matched": 222,
+        "sampled": 222,
+        "median_pixel_error": 0.1828992424241278
+      },
+      "2": {
+        "matched": 211,
+        "sampled": 214,
+        "median_pixel_error": 0.1828992424241278
+      },
+      "3": {
+        "matched": 200,
+        "sampled": 214,
+        "median_pixel_error": 0.1828992424241278
+      },
+      "4": {
+        "matched": 189,
+        "sampled": 214,
+        "median_pixel_error": 0.20015757575765747
+      },
+      "5": {
+        "matched": 179,
+        "sampled": 215,
+        "median_pixel_error": 0.20015757575765747
+      },
+      "6": {
+        "matched": 169,
+        "sampled": 216,
+        "median_pixel_error": 0.2529749999998785
+      },
+      "7": {
+        "matched": 159,
+        "sampled": 216,
+        "median_pixel_error": 0.2529749999998785
+      },
+      "8": {
+        "matched": 150,
+        "sampled": 217,
+        "median_pixel_error": 0.269798484848252
+      },
+      "9": {
+        "matched": 140,
+        "sampled": 217,
+        "median_pixel_error": 0.269798484848252
+      },
+      "10": {
+        "matched": 130,
+        "sampled": 216,
+        "median_pixel_error": 0.4138568181820119
+      },
+      "11": {
+        "matched": 120,
+        "sampled": 216,
+        "median_pixel_error": 0.4568840909089431
+      },
+      "12": {
+        "matched": 110,
+        "sampled": 216,
+        "median_pixel_error": 0.4568840909089431
+      }
+    },
+    "green_candidate_line_fit": {
+      "370m-0-False-confirmed": {
+        "matched": 35,
+        "sampled": 247,
+        "median_pixel_error": 11.863454545454488
+      },
+      "370m-0-False-projected": {
+        "matched": 68,
+        "sampled": 247,
+        "median_pixel_error": 4.862348484848496
+      },
+      "370m--480-False-confirmed": {
+        "matched": 38,
+        "sampled": 247,
+        "median_pixel_error": 8.733968939393776
+      },
+      "370m--480-False-projected": {
+        "matched": 54,
+        "sampled": 247,
+        "median_pixel_error": 6.665740909091028
+      },
+      "370m-0-True-confirmed": {
+        "matched": 40,
+        "sampled": 247,
+        "median_pixel_error": 7.946766666666576
+      },
+      "370m-0-True-projected": {
+        "matched": 50,
+        "sampled": 247,
+        "median_pixel_error": 6.830052651515075
+      },
+      "360m-0-False-confirmed": {
+        "matched": 32,
+        "sampled": 247,
+        "median_pixel_error": 9.446694696969644
+      },
+      "360m-0-False-projected": {
+        "matched": 58,
+        "sampled": 247,
+        "median_pixel_error": 5.73966287878784
+      },
+      "375m-0-False-confirmed": {
+        "matched": 43,
+        "sampled": 247,
+        "median_pixel_error": 9.793481060606098
+      },
+      "375m-0-False-projected": {
+        "matched": 68,
+        "sampled": 247,
+        "median_pixel_error": 5.017408333333151
+      },
+      "240m-0-False-confirmed": {
+        "matched": 56,
+        "sampled": 247,
+        "median_pixel_error": 6.283987500000194
+      },
+      "240m-0-False-projected": {
+        "matched": 77,
+        "sampled": 247,
+        "median_pixel_error": 4.753446969696938
+      },
+      "hourly_close": {
+        "matched": 221,
+        "sampled": 247,
+        "median_pixel_error": 0.3451746212122089
+      },
+      "hourly_open": {
+        "matched": 78,
+        "sampled": 247,
+        "median_pixel_error": 3.6082825757576416
+      },
+      "subbar_close_00m_from_hour_open": {
+        "matched": 79,
+        "sampled": 247,
+        "median_pixel_error": 3.6114935606058225
+      },
+      "subbar_close_05m_from_hour_open": {
+        "matched": 72,
+        "sampled": 247,
+        "median_pixel_error": 3.978835984848729
+      },
+      "subbar_close_10m_from_hour_open": {
+        "matched": 82,
+        "sampled": 247,
+        "median_pixel_error": 3.3786344696969763
+      },
+      "subbar_close_15m_from_hour_open": {
+        "matched": 93,
+        "sampled": 247,
+        "median_pixel_error": 3.1179208333334145
+      },
+      "subbar_close_20m_from_hour_open": {
+        "matched": 99,
+        "sampled": 247,
+        "median_pixel_error": 2.784443181818176
+      },
+      "subbar_close_25m_from_hour_open": {
+        "matched": 101,
+        "sampled": 247,
+        "median_pixel_error": 2.647768939393927
+      },
+      "subbar_close_30m_from_hour_open": {
+        "matched": 113,
+        "sampled": 247,
+        "median_pixel_error": 2.2466590909091337
+      },
+      "subbar_close_35m_from_hour_open": {
+        "matched": 129,
+        "sampled": 247,
+        "median_pixel_error": 1.8168981060607052
+      },
+      "subbar_close_40m_from_hour_open": {
+        "matched": 131,
+        "sampled": 247,
+        "median_pixel_error": 1.7903761363634771
+      },
+      "subbar_close_45m_from_hour_open": {
+        "matched": 150,
+        "sampled": 247,
+        "median_pixel_error": 1.4552833333331137
+      },
+      "subbar_close_50m_from_hour_open": {
+        "matched": 159,
+        "sampled": 247,
+        "median_pixel_error": 1.1867708333332985
+      },
+      "subbar_close_55m_from_hour_open": {
+        "matched": 182,
+        "sampled": 247,
+        "median_pixel_error": 0.9591215909092057
+      },
+      "subbar_close_60m_from_hour_open": {
+        "matched": 221,
+        "sampled": 247,
+        "median_pixel_error": 0.3451746212122089
+      },
+      "subbar_close_65m_from_hour_open": {
+        "matched": 188,
+        "sampled": 247,
+        "median_pixel_error": 0.6927227272725531
+      },
+      "subbar_close_70m_from_hour_open": {
+        "matched": 146,
+        "sampled": 247,
+        "median_pixel_error": 1.4100431818180823
+      },
+      "subbar_close_75m_from_hour_open": {
+        "matched": 130,
+        "sampled": 247,
+        "median_pixel_error": 1.9256280303028461
+      }
+    }
+  },
+  "strict_pine_compile_diagnostic": "E_LEGACY_VERSION_FEATURE:Error:6:8: the source spelling `request.security` requires Pine v5 or later and is not available in v2",
+  "portable_profile": {
+    "buy_and_sell": "Uses the author's active crossover/under and default candle-pattern expressions. The pattern checks can enter only while flat. Existing lots reverse solely on the opposite signal.",
+    "requested_data": "Current UTC trading-day opening price and finalized current hourly close. Pine 1440m lookahead_on is applied solely to the already observed open. Eight independently truncated prefixes per market establish causal input and trade stability.",
+    "fill_clock": "Signal at end of 1h bar. Modeled market execution at next archived 1h open, verified against aligned independent 5m archive opens. One fixed BTC lot as shown by the author; one fixed ETH unit is a transfer assumption. One warmup signal bar, prior UTC daily open available.",
+    "execution_scope": "Single position, no pyramiding or forced flatten. 0bp extra slippage as baseline, with 1bp, 5bp, and 5-minute delay separately quantified. An OHLC open is a modeled execution price. The author did not publish a time-stamped order ledger, queue, latency, or slippage settings.",
+    "margin_scope": "Initial 50,000 USDT. At every modeled hourly equity observation each account covers the entire open notional. No intrahour liquidation engine or exact native margin schedule is claimed.",
+    "fee_configuration": "0.05% per transacted unit per side using Binance's documented regular-user taker example. Same-open reversals close one lot and open one lot. The 0.01% sensitivity is illustrative. Neither is claimed to be the author's exact rate.",
+    "funding": "Signed native Binance historical rate × published mark × opposite position sign. An exact nominal tie applies to the position already held. Exchange funding at t+1ms applies after a nominal t fill. Delayed 5-minute fills occur after the hourly funding event. Fee and funding cash are independently rebuilt from native replay fills.",
+    "funding_api": "https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Get-Funding-Rate-History",
+    "fee_source": "https://www.binance.com/en-AU/support/faq/detail/360033544231",
+    "pine_strategy_orders": "https://www.tradingview.com/pine-script-docs/concepts/strategies/",
+    "drawdown": "Closed-trade max peak-to-trough drop, with 50,000 USDT starting equity included. Reportable percent is the amount divided by that starting equity. Hourly mark-to-market max drop and final open lot are recorded separately.",
+    "original_testing_scope": "Native 175 trade events and gross 8584.824 occur in the author screenshot. The same-hour-close local diagnostic also has 175 lot-fill events but different P&L and forces an unsupported final-bar immediate fill, so carries no workbook score. Literal confirmed/projected 370m tests are distinct signal-clock witnesses and excluded from scored rows."
+  },
+  "results": [
+    {
+      "id": 2326,
+      "market": "BTCUSDT",
+      "group": "FMZ Pine Compat · chart-evidenced hourly-close and UTC daily-open profile",
+      "period": "2023-11-13 16:00 UTC to 2023-12-13 16:00 UTC exclusive",
+      "exit": "Opposite crossover market reversal at next hour open",
+      "interval": "1h",
+      "archive_interval": "1h",
+      "currency": "USDT",
+      "trades": 86,
+      "unsettled": 1,
+      "gross_wins": 20,
+      "fee_wins": 20,
+      "net_wins": 20,
+      "gross": 6084.9,
+      "fees": 3359.59725,
+      "after_fees": 2725.30275,
+      "execution": 0.0,
+      "funding": -36.390432280491936,
+      "net": 2688.912317719508,
+      "gross_dd": 2194.3,
+      "fee_dd": 2559.49375,
+      "net_dd": 2547.024985212723,
+      "net_dd_pct": 0.05094049970425446
+    },
+    {
+      "id": 2326,
+      "market": "ETHUSDT",
+      "group": "FMZ Pine Compat · chart-evidenced hourly-close and UTC daily-open profile",
+      "period": "2023-11-13 16:00 UTC to 2023-12-13 16:00 UTC exclusive",
+      "exit": "Opposite crossover market reversal at next hour open",
+      "interval": "1h",
+      "archive_interval": "1h",
+      "currency": "USDT",
+      "trades": 97,
+      "unsettled": 1,
+      "gross_wins": 19,
+      "fee_wins": 17,
+      "net_wins": 17,
+      "gross": 86.08,
+      "fees": 206.54803,
+      "after_fees": -120.46803,
+      "execution": 0.0,
+      "funding": -3.7583454257456665,
+      "net": -124.22637542574567,
+      "gross_dd": 189.01,
+      "fee_dd": 254.18547,
+      "net_dd": 258.56316299098324,
+      "net_dd_pct": 0.005171263259819665
+    }
+  ],
+  "sensitivity": {
+    "BTCUSDT": {
+      "hourly": {
+        "gross": "6084.90",
+        "fees": "3359.597250",
+        "after": "2725.302750",
+        "funding": "-36.3904322804919356",
+        "net": "2688.9123177195080644",
+        "adverse_price_cost": "0.00",
+        "closed": 86,
+        "fill_events": 173,
+        "order_fills": 87,
+        "first": "2023-11-13T17:00:00+00:00",
+        "last": "2023-12-13T01:00:00+00:00",
+        "gross_wins": 20,
+        "fee_wins": 20,
+        "net_wins": 20,
+        "closed_dd": {
+          "gross": "2194.30",
+          "fee": "2559.493750",
+          "net": "2547.0249852127230000"
+        },
+        "end_open": {
+          "position": {
+            "side": -1,
+            "entry_time": 1702429200000,
+            "signal_time": 1702429200000,
+            "entry": "41432.60",
+            "entry_fee": "20.716300",
+            "funding": "4.1807708372998498",
+            "entry_price_cost": "0.00"
+          },
+          "unrealized": "-527.40",
+          "unfilled_signal": [
+            1,
+            1702483200000
+          ]
+        },
+        "worst_close_margin_surplus_at_unlevered_notional": "9430.5003157931857311",
+        "marked_close_dd": "3900.8017598935092188",
+        "total_fees_charged": "3380.313550",
+        "total_funding_charged_signed": "-32.2096614431920858",
+        "end_total_net_marked": "2144.9767885568079142",
+        "exit_reason_counts": {
+          "signal_reversal": 86
+        },
+        "marked_at": "last hourly candle close"
+      },
+      "confirmed_370": {
+        "gross": "3427.40",
+        "fees": "1799.292100",
+        "after": "1628.107900",
+        "funding": "-52.2755160714597984",
+        "net": "1575.8323839285402016",
+        "adverse_price_cost": "0.00",
+        "closed": 46,
+        "fill_events": 93,
+        "order_fills": 47,
+        "first": "2023-11-13T17:00:00+00:00",
+        "last": "2023-12-13T07:00:00+00:00",
+        "gross_wins": 18,
+        "fee_wins": 15,
+        "net_wins": 16,
+        "closed_dd": {
+          "gross": "3554.10",
+          "fee": "3813.855800",
+          "net": "3810.1073860910460000"
+        },
+        "end_open": {
+          "position": {
+            "side": -1,
+            "entry_time": 1702450800000,
+            "signal_time": 1702450800000,
+            "entry": "40885.50",
+            "entry_fee": "20.442750",
+            "funding": "4.1807708372998498",
+            "entry_price_cost": "0.00"
+          },
+          "unrealized": "-1074.50",
+          "unfilled_signal": null
+        },
+        "worst_close_margin_surplus_at_unlevered_notional": "6376.3744262780237311",
+        "marked_close_dd": "4362.3299838351680204",
+        "total_fees_charged": "1819.734850",
+        "total_funding_charged_signed": "-48.0947452341599486",
+        "end_total_net_marked": "485.0704047658400514",
+        "exit_reason_counts": {
+          "signal_reversal": 46
+        },
+        "marked_at": "last hourly candle close"
+      },
+      "projected_370_diagnostic": {
+        "gross": "22191.50",
+        "fees": "1593.006750",
+        "after": "20598.493250",
+        "funding": "-71.5095586019319486",
+        "net": "20526.9836913980680514",
+        "adverse_price_cost": "0.00",
+        "closed": 41,
+        "fill_events": 83,
+        "order_fills": 42,
+        "first": "2023-11-13T17:00:00+00:00",
+        "last": "2023-12-13T14:00:00+00:00",
+        "gross_wins": 33,
+        "fee_wins": 30,
+        "net_wins": 30,
+        "closed_dd": {
+          "gross": "358.30",
+          "fee": "441.344350",
+          "net": "450.4368975493150816"
+        },
+        "end_open": {
+          "position": {
+            "side": 1,
+            "entry_time": 1702476000000,
+            "signal_time": 1702476000000,
+            "entry": "41488",
+            "entry_fee": "20.7440",
+            "funding": "0",
+            "entry_price_cost": "0"
+          },
+          "unrealized": "472",
+          "unfilled_signal": null
+        },
+        "worst_close_margin_surplus_at_unlevered_notional": "13117.854250",
+        "marked_close_dd": "1983.0387745587120000",
+        "total_fees_charged": "1613.750750",
+        "total_funding_charged_signed": "-71.5095586019319486",
+        "end_total_net_marked": "20978.2396913980680514",
+        "exit_reason_counts": {
+          "signal_reversal": 41
+        },
+        "marked_at": "last hourly candle close"
+      },
+      "hourly_no_warm_start": {
+        "gross": "5890.20",
+        "fees": "3359.499900",
+        "after": "2530.700100",
+        "funding": "-36.3904322804919356",
+        "net": "2494.3096677195080644",
+        "adverse_price_cost": "0.00",
+        "closed": 86,
+        "fill_events": 173,
+        "order_fills": 87,
+        "first": "2023-11-13T18:00:00+00:00",
+        "last": "2023-12-13T01:00:00+00:00",
+        "gross_wins": 20,
+        "fee_wins": 20,
+        "net_wins": 20,
+        "closed_dd": {
+          "gross": "2194.30",
+          "fee": "2559.493750",
+          "net": "2547.0249852127230000"
+        },
+        "end_open": {
+          "position": {
+            "side": -1,
+            "entry_time": 1702429200000,
+            "signal_time": 1702429200000,
+            "entry": "41432.60",
+            "entry_fee": "20.716300",
+            "funding": "4.1807708372998498",
+            "entry_price_cost": "0.00"
+          },
+          "unrealized": "-527.40",
+          "unfilled_signal": [
+            1,
+            1702483200000
+          ]
+        },
+        "worst_close_margin_surplus_at_unlevered_notional": "9235.8976657931857311",
+        "marked_close_dd": "3900.8017598935092188",
+        "total_fees_charged": "3380.216200",
+        "total_funding_charged_signed": "-32.2096614431920858",
+        "end_total_net_marked": "1950.3741385568079142",
+        "exit_reason_counts": {
+          "signal_reversal": 86
+        },
+        "marked_at": "last hourly candle close"
+      },
+      "hourly_close_fill_diagnostic": {
+        "gross": "5557.10",
+        "fees": "3401.292550",
+        "after": "2155.807450",
+        "funding": "-44.7863690532879486",
+        "net": "2111.0210809467120514",
+        "adverse_price_cost": "0.00",
+        "closed": 87,
+        "fill_events": 175,
+        "order_fills": 88,
+        "first": "2023-11-13T16:59:59.999000+00:00",
+        "last": "2023-12-13T15:59:59.999000+00:00",
+        "gross_wins": 20,
+        "fee_wins": 20,
+        "net_wins": 20,
+        "closed_dd": {
+          "gross": "2721.80",
+          "fee": "2969.834300",
+          "net": "2978.9268475493150816"
+        },
+        "end_open": {
+          "position": {
+            "side": 1,
+            "entry_time": 1702483199999,
+            "signal_time": 1702483200000,
+            "entry": "41960",
+            "entry_fee": "20.9800",
+            "funding": "0",
+            "entry_price_cost": "0"
+          },
+          "unrealized": "0",
+          "unfilled_signal": null
+        },
+        "worst_close_margin_surplus_at_unlevered_notional": "9427.2103958388957311",
+        "marked_close_dd": "3952.6474475493150816",
+        "total_fees_charged": "3422.272550",
+        "total_funding_charged_signed": "-44.7863690532879486",
+        "end_total_net_marked": "2090.0410809467120514",
+        "exit_reason_counts": {
+          "signal_reversal": 87
+        },
+        "marked_at": "last hourly candle close"
+      },
+      "hourly_low_fee": {
+        "gross": "6084.90",
+        "fees": "671.919450",
+        "after": "5412.980550",
+        "funding": "-36.3904322804919356",
+        "net": "5376.5901177195080644",
+        "adverse_price_cost": "0.00",
+        "closed": 86,
+        "fill_events": 173,
+        "order_fills": 87,
+        "first": "2023-11-13T17:00:00+00:00",
+        "last": "2023-12-13T01:00:00+00:00",
+        "gross_wins": 20,
+        "fee_wins": 20,
+        "net_wins": 20,
+        "closed_dd": {
+          "gross": "2194.30",
+          "fee": "2235.567630",
+          "net": "2238.9550607308090686"
+        },
+        "end_open": {
+          "position": {
+            "side": -1,
+            "entry_time": 1702429200000,
+            "signal_time": 1702429200000,
+            "entry": "41432.60",
+            "entry_fee": "4.143260",
+            "funding": "4.1807708372998498",
+            "entry_price_cost": "0.00"
+          },
+          "unrealized": "-527.40",
+          "unfilled_signal": [
+            1,
+            1702483200000
+          ]
+        },
+        "worst_close_margin_surplus_at_unlevered_notional": "11796.5514757931857311",
+        "marked_close_dd": "3702.4639998935092188",
+        "total_fees_charged": "676.062710",
+        "total_funding_charged_signed": "-32.2096614431920858",
+        "end_total_net_marked": "4849.2276285568079142",
+        "exit_reason_counts": {
+          "signal_reversal": 86
+        },
+        "marked_at": "last hourly candle close"
+      },
+      "hourly_funding_tie_post": {
+        "gross": "6084.90",
+        "fees": "3359.597250",
+        "after": "2725.302750",
+        "funding": "-48.9671398905877984",
+        "net": "2676.3356101094122016",
+        "adverse_price_cost": "0.00",
+        "closed": 86,
+        "fill_events": 173,
+        "order_fills": 87,
+        "first": "2023-11-13T17:00:00+00:00",
+        "last": "2023-12-13T01:00:00+00:00",
+        "gross_wins": 20,
+        "fee_wins": 20,
+        "net_wins": 20,
+        "closed_dd": {
+          "gross": "2194.30",
+          "fee": "2559.493750",
+          "net": "2560.1062054473290000"
+        },
+        "end_open": {
+          "position": {
+            "side": -1,
+            "entry_time": 1702429200000,
+            "signal_time": 1702429200000,
+            "entry": "41432.60",
+            "entry_fee": "20.716300",
+            "funding": "4.1807708372998498",
+            "entry_price_cost": "0.00"
+          },
+          "unrealized": "-527.40",
+          "unfilled_signal": [
+            1,
+            1702483200000
+          ]
+        },
+        "worst_close_margin_surplus_at_unlevered_notional": "9427.8094958388957311",
+        "marked_close_dd": "3910.6876475493150816",
+        "total_fees_charged": "3380.313550",
+        "total_funding_charged_signed": "-44.7863690532879486",
+        "end_total_net_marked": "2132.4000809467120514",
+        "exit_reason_counts": {
+          "signal_reversal": 86
+        },
+        "marked_at": "last hourly candle close"
+      },
+      "hourly_daily_utc8_boundary": {
+        "gross": "820.70",
+        "fees": "3208.055650",
+        "after": "-2387.355650",
+        "funding": "-16.2517501890608896",
+        "net": "-2403.6074001890608896",
+        "adverse_price_cost": "0.00",
+        "closed": 82,
+        "fill_events": 165,
+        "order_fills": 83,
+        "first": "2023-11-13T17:00:00+00:00",
+        "last": "2023-12-13T14:00:00+00:00",
+        "gross_wins": 16,
+        "fee_wins": 16,
+        "net_wins": 16,
+        "closed_dd": {
+          "gross": "3141.90",
+          "fee": "4012.461550",
+          "net": "3963.6100639264606207"
+        },
+        "end_open": {
+          "position": {
+            "side": 1,
+            "entry_time": 1702476000000,
+            "signal_time": 1702476000000,
+            "entry": "41488",
+            "entry_fee": "20.7440",
+            "funding": "0",
+            "entry_price_cost": "0"
+          },
+          "unrealized": "472",
+          "unfilled_signal": null
+        },
+        "worst_close_margin_surplus_at_unlevered_notional": "5379.8204802496240271",
+        "marked_close_dd": "4591.4892064566026207",
+        "total_fees_charged": "3228.799650",
+        "total_funding_charged_signed": "-16.2517501890608896",
+        "end_total_net_marked": "-1952.3514001890608896",
+        "exit_reason_counts": {
+          "signal_reversal": 82
+        },
+        "marked_at": "last hourly candle close"
+      },
+      "hourly_slippage_1bp": {
+        "gross": "5404.8",
+        "fees": "3359.59680",
+        "after": "2045.20320",
+        "funding": "-36.3904322804919356",
+        "net": "2008.8127677195080644",
+        "adverse_price_cost": "680.10",
+        "closed": 86,
+        "fill_events": 173,
+        "order_fills": 87,
+        "first": "2023-11-13T17:00:00+00:00",
+        "last": "2023-12-13T01:00:00+00:00",
+        "gross_wins": 20,
+        "fee_wins": 20,
+        "net_wins": 20,
+        "closed_dd": {
+          "gross": "2236.1",
+          "fee": "2922.39360",
+          "net": "2908.0962364690390000"
+        },
+        "end_open": {
+          "position": {
+            "side": -1,
+            "entry_time": 1702429200000,
+            "signal_time": 1702429200000,
+            "entry": "41428.4",
+            "entry_fee": "20.71420",
+            "funding": "4.1807708372998498",
+            "entry_price_cost": "4.20"
+          },
+          "unrealized": "-531.6",
+          "unfilled_signal": [
+            1,
+            1702483200000
+          ]
+        },
+        "worst_close_margin_surplus_at_unlevered_notional": "8831.6029657931857311",
+        "marked_close_dd": "3951.0018598935092188",
+        "total_fees_charged": "3380.31100",
+        "total_funding_charged_signed": "-32.2096614431920858",
+        "end_total_net_marked": "1460.6793385568079142",
+        "exit_reason_counts": {
+          "signal_reversal": 86
+        },
+        "marked_at": "last hourly candle close"
+      },
+      "hourly_slippage_5bp": {
+        "gross": "2716.6",
+        "fees": "3359.59590",
+        "after": "-642.99590",
+        "funding": "-36.3904322804919356",
+        "net": "-679.3863322804919356",
+        "adverse_price_cost": "3368.30",
+        "closed": 86,
+        "fill_events": 173,
+        "order_fills": 87,
+        "first": "2023-11-13T17:00:00+00:00",
+        "last": "2023-12-13T01:00:00+00:00",
+        "gross_wins": 20,
+        "fee_wins": 18,
+        "net_wins": 18,
+        "closed_dd": {
+          "gross": "2564.9",
+          "fee": "4357.29425",
+          "net": "4342.9968864690390000"
+        },
+        "end_open": {
+          "position": {
+            "side": -1,
+            "entry_time": 1702429200000,
+            "signal_time": 1702429200000,
+            "entry": "41411.8",
+            "entry_fee": "20.70590",
+            "funding": "4.1807708372998498",
+            "entry_price_cost": "20.80"
+          },
+          "unrealized": "-548.2",
+          "unfilled_signal": [
+            1,
+            1702483200000
+          ]
+        },
+        "worst_close_margin_surplus_at_unlevered_notional": "6465.0126657931857311",
+        "marked_close_dd": "4929.8732052895168373",
+        "total_fees_charged": "3380.30180",
+        "total_funding_charged_signed": "-32.2096614431920858",
+        "end_total_net_marked": "-1244.1114614431920858",
+        "exit_reason_counts": {
+          "signal_reversal": 86
+        },
+        "marked_at": "last hourly candle close"
+      },
+      "hourly_delayed_5m": {
+        "gross": "5833.80",
+        "fees": "3359.123900",
+        "after": "2474.676100",
+        "funding": "-46.8610086606940626",
+        "net": "2427.8150913393059374",
+        "adverse_price_cost": "0.00",
+        "closed": 86,
+        "fill_events": 173,
+        "order_fills": 87,
+        "first": "2023-11-13T17:05:00+00:00",
+        "last": "2023-12-13T01:05:00+00:00",
+        "gross_wins": 22,
+        "fee_wins": 19,
+        "net_wins": 19,
+        "closed_dd": {
+          "gross": "1918.70",
+          "fee": "3008.329650",
+          "net": "2994.0322864690390000"
+        },
+        "end_open": {
+          "position": {
+            "side": -1,
+            "entry_time": 1702429500000,
+            "signal_time": 1702429200000,
+            "entry": "41434.40",
+            "entry_fee": "20.717200",
+            "funding": "4.1807708372998498",
+            "entry_price_cost": "0.00"
+          },
+          "unrealized": "-525.60",
+          "unfilled_signal": [
+            1,
+            1702483200000
+          ]
+        },
+        "worst_close_margin_surplus_at_unlevered_notional": "8575.3797894129836041",
+        "marked_close_dd": "3443.5465864073550000",
+        "total_fees_charged": "3379.841100",
+        "total_funding_charged_signed": "-42.6802378233942128",
+        "end_total_net_marked": "1885.6786621766057872",
+        "exit_reason_counts": {
+          "signal_reversal": 86
+        },
+        "marked_at": "last hourly candle close"
+      }
+    },
+    "ETHUSDT": {
+      "hourly": {
+        "gross": "86.08",
+        "fees": "206.548030",
+        "after": "-120.468030",
+        "funding": "-3.7583454257456665",
+        "net": "-124.2263754257456665",
+        "adverse_price_cost": "0.00",
+        "closed": 97,
+        "fill_events": 195,
+        "order_fills": 98,
+        "first": "2023-11-13T18:00:00+00:00",
+        "last": "2023-12-13T02:00:00+00:00",
+        "gross_wins": 19,
+        "fee_wins": 17,
+        "net_wins": 17,
+        "closed_dd": {
+          "gross": "189.01",
+          "fee": "254.185470",
+          "net": "258.5631629909832470"
+        },
+        "end_open": {
+          "position": {
+            "side": -1,
+            "entry_time": 1702432800000,
+            "signal_time": 1702432800000,
+            "entry": "2175.51",
+            "entry_fee": "1.087755",
+            "funding": "0.3274037885283462",
+            "entry_price_cost": "0.00"
+          },
+          "unrealized": "-43.27",
+          "unfilled_signal": [
+            1,
+            1702483200000
+          ]
+        },
+        "worst_close_margin_surplus_at_unlevered_notional": "47502.4312952122487530",
+        "marked_close_dd": "301.6422049767133203",
+        "total_fees_charged": "207.635785",
+        "total_funding_charged_signed": "-3.4309416372173203",
+        "end_total_net_marked": "-168.2567266372173203",
+        "exit_reason_counts": {
+          "signal_reversal": 97
+        },
+        "marked_at": "last hourly candle close"
+      },
+      "confirmed_370": {
+        "gross": "372.80",
+        "fees": "91.621270",
+        "after": "281.178730",
+        "funding": "-0.8921777707600982",
+        "net": "280.2865522292399018",
+        "adverse_price_cost": "0.00",
+        "closed": 43,
+        "fill_events": 87,
+        "order_fills": 44,
+        "first": "2023-11-13T18:00:00+00:00",
+        "last": "2023-12-12T07:00:00+00:00",
+        "gross_wins": 20,
+        "fee_wins": 20,
+        "net_wins": 20,
+        "closed_dd": {
+          "gross": "89.22",
+          "fee": "117.052660",
+          "net": "119.1428733333180000"
+        },
+        "end_open": {
+          "position": {
+            "side": -1,
+            "entry_time": 1702364400000,
+            "signal_time": 1702364400000,
+            "entry": "2225.61",
+            "entry_fee": "1.112805",
+            "funding": "1.0527241505339267",
+            "entry_price_cost": "0.00"
+          },
+          "unrealized": "6.83",
+          "unfilled_signal": null
+        },
+        "worst_close_margin_surplus_at_unlevered_notional": "47804.6247724991590000",
+        "marked_close_dd": "199.4117172448650000",
+        "total_fees_charged": "92.734075",
+        "total_funding_charged_signed": "0.1605463797738285",
+        "end_total_net_marked": "287.0564713797738285",
+        "exit_reason_counts": {
+          "signal_reversal": 43
+        },
+        "marked_at": "last hourly candle close"
+      },
+      "projected_370_diagnostic": {
+        "gross": "1289.80",
+        "fees": "71.816980",
+        "after": "1217.983020",
+        "funding": "-1.6992701668053203",
+        "net": "1216.2837498331946797",
+        "adverse_price_cost": "0.00",
+        "closed": 34,
+        "fill_events": 69,
+        "order_fills": 35,
+        "first": "2023-11-13T18:00:00+00:00",
+        "last": "2023-12-13T14:00:00+00:00",
+        "gross_wins": 22,
+        "fee_wins": 22,
+        "net_wins": 22,
+        "closed_dd": {
+          "gross": "36.61",
+          "fee": "42.789355",
+          "net": "42.1721975358970000"
+        },
+        "end_open": {
+          "position": {
+            "side": 1,
+            "entry_time": 1702476000000,
+            "signal_time": 1702476000000,
+            "entry": "2192.15",
+            "entry_fee": "1.096075",
+            "funding": "0",
+            "entry_price_cost": "0.00"
+          },
+          "unrealized": "26.63",
+          "unfilled_signal": null
+        },
+        "worst_close_margin_surplus_at_unlevered_notional": "47909.7398110771000000",
+        "marked_close_dd": "74.2897011362640000",
+        "total_fees_charged": "72.913055",
+        "total_funding_charged_signed": "-1.6992701668053203",
+        "end_total_net_marked": "1241.8176748331946797",
+        "exit_reason_counts": {
+          "signal_reversal": 34
+        },
+        "marked_at": "last hourly candle close"
+      },
+      "hourly_no_warm_start": {
+        "gross": "86.08",
+        "fees": "206.548030",
+        "after": "-120.468030",
+        "funding": "-3.7583454257456665",
+        "net": "-124.2263754257456665",
+        "adverse_price_cost": "0.00",
+        "closed": 97,
+        "fill_events": 195,
+        "order_fills": 98,
+        "first": "2023-11-13T18:00:00+00:00",
+        "last": "2023-12-13T02:00:00+00:00",
+        "gross_wins": 19,
+        "fee_wins": 17,
+        "net_wins": 17,
+        "closed_dd": {
+          "gross": "189.01",
+          "fee": "254.185470",
+          "net": "258.5631629909832470"
+        },
+        "end_open": {
+          "position": {
+            "side": -1,
+            "entry_time": 1702432800000,
+            "signal_time": 1702432800000,
+            "entry": "2175.51",
+            "entry_fee": "1.087755",
+            "funding": "0.3274037885283462",
+            "entry_price_cost": "0.00"
+          },
+          "unrealized": "-43.27",
+          "unfilled_signal": [
+            1,
+            1702483200000
+          ]
+        },
+        "worst_close_margin_surplus_at_unlevered_notional": "47502.4312952122487530",
+        "marked_close_dd": "301.6422049767133203",
+        "total_fees_charged": "207.635785",
+        "total_funding_charged_signed": "-3.4309416372173203",
+        "end_total_net_marked": "-168.2567266372173203",
+        "exit_reason_counts": {
+          "signal_reversal": 97
+        },
+        "marked_at": "last hourly candle close"
+      },
+      "hourly_close_fill_diagnostic": {
+        "gross": "43.58",
+        "fees": "208.745410",
+        "after": "-165.165410",
+        "funding": "-4.3290156765196423",
+        "net": "-169.4944256765196423",
+        "adverse_price_cost": "0.00",
+        "closed": 98,
+        "fill_events": 197,
+        "order_fills": 99,
+        "first": "2023-11-13T17:59:59.999000+00:00",
+        "last": "2023-12-13T15:59:59.999000+00:00",
+        "gross_wins": 19,
+        "fee_wins": 17,
+        "net_wins": 17,
+        "closed_dd": {
+          "gross": "188.91",
+          "fee": "270.674605",
+          "net": "274.2893477475176423"
+        },
+        "end_open": {
+          "position": {
+            "side": 1,
+            "entry_time": 1702483199999,
+            "signal_time": 1702483200000,
+            "entry": "2218.78",
+            "entry_fee": "1.109390",
+            "funding": "0",
+            "entry_price_cost": "0.00"
+          },
+          "unrealized": "0.00",
+          "unfilled_signal": null
+        },
+        "worst_close_margin_surplus_at_unlevered_notional": "47499.6778861729464310",
+        "marked_close_dd": "303.6923928837816423",
+        "total_fees_charged": "209.854800",
+        "total_funding_charged_signed": "-4.3290156765196423",
+        "end_total_net_marked": "-170.6038156765196423",
+        "exit_reason_counts": {
+          "signal_reversal": 98
+        },
+        "marked_at": "last hourly candle close"
+      },
+      "hourly_low_fee": {
+        "gross": "86.08",
+        "fees": "41.309606",
+        "after": "44.770394",
+        "funding": "-3.7583454257456665",
+        "net": "41.0120485742543335",
+        "adverse_price_cost": "0.00",
+        "closed": 97,
+        "fill_events": 195,
+        "order_fills": 98,
+        "first": "2023-11-13T18:00:00+00:00",
+        "last": "2023-12-13T02:00:00+00:00",
+        "gross_wins": 19,
+        "fee_wins": 18,
+        "net_wins": 18,
+        "closed_dd": {
+          "gross": "189.01",
+          "fee": "197.489799",
+          "net": "199.3113929106102470"
+        },
+        "end_open": {
+          "position": {
+            "side": -1,
+            "entry_time": 1702432800000,
+            "signal_time": 1702432800000,
+            "entry": "2175.51",
+            "entry_fee": "0.217551",
+            "funding": "0.3274037885283462",
+            "entry_price_cost": "0.00"
+          },
+          "unrealized": "-43.27",
+          "unfilled_signal": [
+            1,
+            1702483200000
+          ]
+        },
+        "worst_close_margin_surplus_at_unlevered_notional": "47652.4901312122487530",
+        "marked_close_dd": "223.7542902469102470",
+        "total_fees_charged": "41.527157",
+        "total_funding_charged_signed": "-3.4309416372173203",
+        "end_total_net_marked": "-2.1480986372173203",
+        "exit_reason_counts": {
+          "signal_reversal": 97
+        },
+        "marked_at": "last hourly candle close"
+      },
+      "hourly_funding_tie_post": {
+        "gross": "86.08",
+        "fees": "206.548030",
+        "after": "-120.468030",
+        "funding": "-4.6564194650479885",
+        "net": "-125.1244494650479885",
+        "adverse_price_cost": "0.00",
+        "closed": 97,
+        "fill_events": 195,
+        "order_fills": 98,
+        "first": "2023-11-13T18:00:00+00:00",
+        "last": "2023-12-13T02:00:00+00:00",
+        "gross_wins": 19,
+        "fee_wins": 17,
+        "net_wins": 17,
+        "closed_dd": {
+          "gross": "189.01",
+          "fee": "254.185470",
+          "net": "259.0744308980515690"
+        },
+        "end_open": {
+          "position": {
+            "side": -1,
+            "entry_time": 1702432800000,
+            "signal_time": 1702432800000,
+            "entry": "2175.51",
+            "entry_fee": "1.087755",
+            "funding": "0.3274037885283462",
+            "entry_price_cost": "0.00"
+          },
+          "unrealized": "-43.27",
+          "unfilled_signal": [
+            1,
+            1702483200000
+          ]
+        },
+        "worst_close_margin_surplus_at_unlevered_notional": "47501.5332211729464310",
+        "marked_close_dd": "302.1534728837816423",
+        "total_fees_charged": "207.635785",
+        "total_funding_charged_signed": "-4.3290156765196423",
+        "end_total_net_marked": "-169.1548006765196423",
+        "exit_reason_counts": {
+          "signal_reversal": 97
+        },
+        "marked_at": "last hourly candle close"
+      },
+      "hourly_daily_utc8_boundary": {
+        "gross": "38.74",
+        "fees": "155.607870",
+        "after": "-116.867870",
+        "funding": "-6.8421530226919885",
+        "net": "-123.7100230226919885",
+        "adverse_price_cost": "0.00",
+        "closed": 74,
+        "fill_events": 149,
+        "order_fills": 75,
+        "first": "2023-11-13T17:00:00+00:00",
+        "last": "2023-12-13T02:00:00+00:00",
+        "gross_wins": 19,
+        "fee_wins": 19,
+        "net_wins": 18,
+        "closed_dd": {
+          "gross": "154.92",
+          "fee": "227.248405",
+          "net": "228.9093993519670000"
+        },
+        "end_open": {
+          "position": {
+            "side": -1,
+            "entry_time": 1702432800000,
+            "signal_time": 1702432800000,
+            "entry": "2175.51",
+            "entry_fee": "1.087755",
+            "funding": "0.3274037885283462",
+            "entry_price_cost": "0.00"
+          },
+          "unrealized": "-43.27",
+          "unfilled_signal": [
+            1,
+            1702483200000
+          ]
+        },
+        "worst_close_margin_surplus_at_unlevered_notional": "47554.2383645949042646",
+        "marked_close_dd": "262.5872843519670000",
+        "total_fees_charged": "156.695625",
+        "total_funding_charged_signed": "-6.5147492341636423",
+        "end_total_net_marked": "-167.7403742341636423",
+        "exit_reason_counts": {
+          "signal_reversal": 74
+        },
+        "marked_at": "last hourly candle close"
+      },
+      "hourly_slippage_1bp": {
+        "gross": "43.89",
+        "fees": "206.547985",
+        "after": "-162.657985",
+        "funding": "-3.7583454257456665",
+        "net": "-166.4163304257456665",
+        "adverse_price_cost": "42.19",
+        "closed": 97,
+        "fill_events": 195,
+        "order_fills": 98,
+        "first": "2023-11-13T18:00:00+00:00",
+        "last": "2023-12-13T02:00:00+00:00",
+        "gross_wins": 18,
+        "fee_wins": 17,
+        "net_wins": 17,
+        "closed_dd": {
+          "gross": "197.65",
+          "fee": "281.655455",
+          "net": "286.0331479909832470"
+        },
+        "end_open": {
+          "position": {
+            "side": -1,
+            "entry_time": 1702432800000,
+            "signal_time": 1702432800000,
+            "entry": "2175.29",
+            "entry_fee": "1.087645",
+            "funding": "0.3274037885283462",
+            "entry_price_cost": "0.22"
+          },
+          "unrealized": "-43.49",
+          "unfilled_signal": [
+            1,
+            1702483200000
+          ]
+        },
+        "worst_close_margin_surplus_at_unlevered_notional": "47464.1612202122487530",
+        "marked_close_dd": "333.2219749767133203",
+        "total_fees_charged": "207.635630",
+        "total_funding_charged_signed": "-3.4309416372173203",
+        "end_total_net_marked": "-210.6665716372173203",
+        "exit_reason_counts": {
+          "signal_reversal": 97
+        },
+        "marked_at": "last hourly candle close"
+      },
+      "hourly_slippage_5bp": {
+        "gross": "-121.56",
+        "fees": "206.548040",
+        "after": "-328.108040",
+        "funding": "-3.7583454257456665",
+        "net": "-331.8663854257456665",
+        "adverse_price_cost": "207.64",
+        "closed": 97,
+        "fill_events": 195,
+        "order_fills": 98,
+        "first": "2023-11-13T18:00:00+00:00",
+        "last": "2023-12-13T02:00:00+00:00",
+        "gross_wins": 17,
+        "fee_wins": 16,
+        "net_wins": 16,
+        "closed_dd": {
+          "gross": "254.91",
+          "fee": "389.635505",
+          "net": "394.0131979909832470"
+        },
+        "end_open": {
+          "position": {
+            "side": -1,
+            "entry_time": 1702432800000,
+            "signal_time": 1702432800000,
+            "entry": "2174.42",
+            "entry_fee": "1.087210",
+            "funding": "0.3274037885283462",
+            "entry_price_cost": "1.09"
+          },
+          "unrealized": "-44.36",
+          "unfilled_signal": [
+            1,
+            1702483200000
+          ]
+        },
+        "worst_close_margin_surplus_at_unlevered_notional": "47313.8606902122487530",
+        "marked_close_dd": "457.1011749767133203",
+        "total_fees_charged": "207.635250",
+        "total_funding_charged_signed": "-3.4309416372173203",
+        "end_total_net_marked": "-376.9861916372173203",
+        "exit_reason_counts": {
+          "signal_reversal": 97
+        },
+        "marked_at": "last hourly candle close"
+      },
+      "hourly_delayed_5m": {
+        "gross": "178.48",
+        "fees": "206.549020",
+        "after": "-28.069020",
+        "funding": "-3.7583454257456665",
+        "net": "-31.8273654257456665",
+        "adverse_price_cost": "0.00",
+        "closed": 97,
+        "fill_events": 195,
+        "order_fills": 98,
+        "first": "2023-11-13T18:05:00+00:00",
+        "last": "2023-12-13T02:05:00+00:00",
+        "gross_wins": 22,
+        "fee_wins": 19,
+        "net_wins": 19,
+        "closed_dd": {
+          "gross": "184.04",
+          "fee": "240.457480",
+          "net": "244.8351729909832470"
+        },
+        "end_open": {
+          "position": {
+            "side": -1,
+            "entry_time": 1702433100000,
+            "signal_time": 1702432800000,
+            "entry": "2181",
+            "entry_fee": "1.0905",
+            "funding": "0.3274037885283462",
+            "entry_price_cost": "0"
+          },
+          "unrealized": "-37.78",
+          "unfilled_signal": [
+            1,
+            1702483200000
+          ]
+        },
+        "worst_close_margin_surplus_at_unlevered_notional": "47588.9135165044505866",
+        "marked_close_dd": "269.7078731272472470",
+        "total_fees_charged": "207.639520",
+        "total_funding_charged_signed": "-3.4309416372173203",
+        "end_total_net_marked": "-70.3704616372173203",
+        "exit_reason_counts": {
+          "signal_reversal": 97
+        },
+        "marked_at": "last hourly candle close"
+      }
+    }
+  }
+}

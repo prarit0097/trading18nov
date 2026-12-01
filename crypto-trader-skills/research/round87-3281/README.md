@@ -1,0 +1,7 @@
+# FMZ #3281 developing multi-timeframe replay
+
+The active chart matches all 120 observed daily, 10-day, 15-day and 30-day colors when each group uses only prices available at that daily close. The model retains the published trend and Keltner-channel order rules and follows the FMZ-documented synthetic tick schedule. The authored BTC scale supplies the one-unit BTC order size. ETH uses the same numerical unit as a transfer assumption. [FMZ publication](https://www.fmz.com/strategy/442089) · [Original Pine source](https://www.tradingview.com/script/qNWtyF7T-RichG-Easy-MTF-Strategy-v1-1/) · [FMZ tick model](https://www.fmz.com/bbs-topic/9127)
+
+Each modeled fill uses sufficient same-direction public aggregate trade volume within four minutes of its clock. The first 31 of 32 orders complete within five seconds. One BTC close takes 24.394 seconds. The main case uses the inferred 0.01% fee and historical funding. It leaves one position open per market and reports those marks separately. The publisher's hosted print ledger remains unavailable.
+
+Run `python stage_3281.py`, `python model_3281.py`, `python tape_3281.py` and `python build_3281_report.py` in that order, using Python with requests and Pillow. The staging script fetches public inputs and the evidence lists their checksums. [Replay results and checks](fmz-native-round87-3281-developing-clock-signed-replay.json) · [Binance public archive](https://github.com/binance/binance-public-data)
