@@ -1,0 +1,918 @@
+{
+  "id": 1204,
+  "title": "Triangular arbitrage from small-asset order-book spreads",
+  "original_publisher": "https://www.fmz.com/strategy/365407",
+  "published_default_args": {
+    "maxElapse": 60,
+    "pricePrecisions": "1,1,1",
+    "amountPrecisions": "1,1,1",
+    "runMode": 0,
+    "placePriceRatio": 0.8,
+    "cancelPriceRatio": 0.2,
+    "minTakerAmount": 1,
+    "maxTakerAmount": 1,
+    "buyMaxTakerAmount": 1000,
+    "sellMaxTakerAmount": 1000,
+    "restoreData": false
+  },
+  "published_default_no_order_on_fresh_account": true,
+  "original_active_config_verified": false,
+  "pinned_markup_sha256": "3643778b0d91207ff548bb25b594067a545fa298245f0fd3027f1acdfe59fb36",
+  "verified_contemporary_publisher_sources": [
+    {
+      "publisher_snapshot": "https://web.archive.org/web/20220704055327id_/https://www.fmz.com/strategy/365407",
+      "public_capture_sha256": "812b46bcee2e442c6841fb5a77aa646741d74c2f774dcc31c1f8b333ce17cc3f",
+      "matching_normalized_source_sha256": "63a3109b8be1f6c7d04adeaed86a0592c1143d856462fbd3e8a689506dfe3aba"
+    },
+    {
+      "publisher_snapshot": "https://web.archive.org/web/20221127051148id_/https://www.fmz.com/strategy/365407",
+      "public_capture_sha256": "fe322cd096359092fe94c354365cc7ab6d5cf636d3e3af5ca1eb3c24dce57e4c",
+      "matching_normalized_source_sha256": "63a3109b8be1f6c7d04adeaed86a0592c1143d856462fbd3e8a689506dfe3aba"
+    }
+  ],
+  "scope": {
+    "routes": "12 ETH/BTC plus ETH/quote and BTC/quote same-venue route-days from Binance, Huobi, Gate.io and OKX.",
+    "trigger": "Authored maker spread floor 0.5% after source tariffs, existing 0.8/0.2 quote and cancellation ratios, and the original 1 ETH hedge minimum and cap.",
+    "active_variant": "Explicit Buy-only option, reversed third leg, a 2 ETH maker cap and field precision that preserves posted prices.",
+    "execution_clock": "Causal 500 ms screen uses max(exchange, local capture timestamp). Snapshot age sensitivities are 500 ms and 5 s. Full source clips use a 20 ms modeled API delay with the original 60 ms wait threshold.",
+    "time_selection": "First 5 predeclared route-days drove native selection. Use the longest consecutive qualifying window per route, followed by up to 45 seconds of public tape."
+  },
+  "screen": {
+    "totals": {
+      "half_second": {
+        "grid_polls": 2073600,
+        "usable_route_polls": 383171,
+        "maker_spread_gate_passes": 1350,
+        "buy_signal_and_capacity_passes": 18
+      },
+      "five_seconds": {
+        "grid_polls": 2073600,
+        "usable_route_polls": 1152254,
+        "maker_spread_gate_passes": 7401,
+        "buy_signal_and_capacity_passes": 32
+      }
+    },
+    "per_route": [
+      {
+        "venue": "Binance",
+        "day": "2022-06-01",
+        "route": [
+          "ETHDAI",
+          "ETHBTC",
+          "BTCDAI"
+        ],
+        "files": [
+          "binance-2022-06-01-ETHDAI-book5.csv.gz",
+          "binance-2022-06-01-ETHBTC-book5.csv.gz",
+          "binance-2022-06-01-BTCDAI-book5.csv.gz"
+        ],
+        "archive_usable_snapshot_rows": [
+          222324,
+          445775,
+          221392
+        ],
+        "stats": {
+          "half_second": {
+            "grid_polls": 172800,
+            "usable_route_polls": 58271,
+            "maker_spread_gate_passes": 1,
+            "buy_signal_and_capacity_passes": 1,
+            "maximum_maker_spread_fee_adjusted": 0.005492337132465935
+          },
+          "five_seconds": {
+            "grid_polls": 172800,
+            "usable_route_polls": 155578,
+            "maker_spread_gate_passes": 1,
+            "buy_signal_and_capacity_passes": 1,
+            "maximum_maker_spread_fee_adjusted": 0.005492337132465935
+          }
+        }
+      },
+      {
+        "venue": "Binance",
+        "day": "2022-06-01",
+        "route": [
+          "ETHUSDP",
+          "ETHBTC",
+          "BTCUSDP"
+        ],
+        "files": [
+          "binance-2022-06-01-ETHUSDP-book5.csv.gz",
+          "binance-2022-06-01-ETHBTC-book5.csv.gz",
+          "binance-2022-06-01-BTCUSDP-book5.csv.gz"
+        ],
+        "archive_usable_snapshot_rows": [
+          118124,
+          445775,
+          111515
+        ],
+        "stats": {
+          "half_second": {
+            "grid_polls": 172800,
+            "usable_route_polls": 30208,
+            "maker_spread_gate_passes": 34,
+            "buy_signal_and_capacity_passes": 6,
+            "maximum_maker_spread_fee_adjusted": 0.02576917576270095
+          },
+          "five_seconds": {
+            "grid_polls": 172800,
+            "usable_route_polls": 130811,
+            "maker_spread_gate_passes": 35,
+            "buy_signal_and_capacity_passes": 6,
+            "maximum_maker_spread_fee_adjusted": 0.02576917576270095
+          }
+        }
+      },
+      {
+        "venue": "Binance",
+        "day": "2022-06-01",
+        "route": [
+          "ETHTUSD",
+          "ETHBTC",
+          "BTCTUSD"
+        ],
+        "files": [
+          "binance-2022-06-01-ETHTUSD-book5.csv.gz",
+          "binance-2022-06-01-ETHBTC-book5.csv.gz",
+          "binance-2022-06-01-BTCTUSD-book5.csv.gz"
+        ],
+        "archive_usable_snapshot_rows": [
+          102565,
+          445775,
+          80455
+        ],
+        "stats": {
+          "half_second": {
+            "grid_polls": 172800,
+            "usable_route_polls": 24730,
+            "maker_spread_gate_passes": 79,
+            "buy_signal_and_capacity_passes": 9,
+            "maximum_maker_spread_fee_adjusted": 0.03270504105140768
+          },
+          "five_seconds": {
+            "grid_polls": 172800,
+            "usable_route_polls": 121555,
+            "maker_spread_gate_passes": 152,
+            "buy_signal_and_capacity_passes": 20,
+            "maximum_maker_spread_fee_adjusted": 0.03270504105140768
+          }
+        }
+      },
+      {
+        "venue": "Binance",
+        "day": "2022-06-01",
+        "route": [
+          "ETHBIDR",
+          "ETHBTC",
+          "BTCBIDR"
+        ],
+        "files": [
+          "binance-2022-06-01-ETHBIDR-book5.csv.gz",
+          "binance-2022-06-01-ETHBTC-book5.csv.gz",
+          "binance-2022-06-01-BTCBIDR-book5.csv.gz"
+        ],
+        "archive_usable_snapshot_rows": [
+          82084,
+          445775,
+          61196
+        ],
+        "stats": {
+          "half_second": {
+            "grid_polls": 172800,
+            "usable_route_polls": 14017,
+            "maker_spread_gate_passes": 0,
+            "buy_signal_and_capacity_passes": 0,
+            "maximum_maker_spread_fee_adjusted": 0.0027305376532586758
+          },
+          "five_seconds": {
+            "grid_polls": 172800,
+            "usable_route_polls": 100567,
+            "maker_spread_gate_passes": 0,
+            "buy_signal_and_capacity_passes": 0,
+            "maximum_maker_spread_fee_adjusted": 0.0027305376532586758
+          }
+        }
+      },
+      {
+        "venue": "Huobi",
+        "day": "2022-10-01",
+        "route": [
+          "ETHHUSD",
+          "ETHBTC",
+          "BTCHUSD"
+        ],
+        "files": [
+          "huobi-2022-10-01-ETHHUSD-book5.csv.gz",
+          "huobi-2022-10-01-ETHBTC-book5.csv.gz",
+          "huobi-2022-10-01-BTCHUSD-book5.csv.gz"
+        ],
+        "archive_usable_snapshot_rows": [
+          374405,
+          238586,
+          189336
+        ],
+        "stats": {
+          "half_second": {
+            "grid_polls": 172800,
+            "usable_route_polls": 4803,
+            "maker_spread_gate_passes": 163,
+            "buy_signal_and_capacity_passes": 2,
+            "maximum_maker_spread_fee_adjusted": 0.01267654729638115
+          },
+          "five_seconds": {
+            "grid_polls": 172800,
+            "usable_route_polls": 14511,
+            "maker_spread_gate_passes": 441,
+            "buy_signal_and_capacity_passes": 5,
+            "maximum_maker_spread_fee_adjusted": 0.01267654729638115
+          }
+        }
+      },
+      {
+        "venue": "Binance",
+        "day": "2022-06-01",
+        "route": [
+          "ETHRUB",
+          "ETHBTC",
+          "BTCRUB"
+        ],
+        "files": [
+          "binance-2022-06-01-ETHRUB-book5.csv.gz",
+          "binance-2022-06-01-ETHBTC-book5.csv.gz",
+          "binance-2022-06-01-BTCRUB-book5.csv.gz"
+        ],
+        "archive_usable_snapshot_rows": [
+          137310,
+          445775,
+          209961
+        ],
+        "stats": {
+          "half_second": {
+            "grid_polls": 172800,
+            "usable_route_polls": 36437,
+            "maker_spread_gate_passes": 9,
+            "buy_signal_and_capacity_passes": 0,
+            "maximum_maker_spread_fee_adjusted": 0.006619173272912213
+          },
+          "five_seconds": {
+            "grid_polls": 172800,
+            "usable_route_polls": 144935,
+            "maker_spread_gate_passes": 25,
+            "buy_signal_and_capacity_passes": 0,
+            "maximum_maker_spread_fee_adjusted": 0.006619173272912213
+          }
+        }
+      },
+      {
+        "venue": "Binance",
+        "day": "2022-06-01",
+        "route": [
+          "ETHUAH",
+          "ETHBTC",
+          "BTCUAH"
+        ],
+        "files": [
+          "binance-2022-06-01-ETHUAH-book5.csv.gz",
+          "binance-2022-06-01-ETHBTC-book5.csv.gz",
+          "binance-2022-06-01-BTCUAH-book5.csv.gz"
+        ],
+        "archive_usable_snapshot_rows": [
+          274975,
+          445775,
+          140150
+        ],
+        "stats": {
+          "half_second": {
+            "grid_polls": 172800,
+            "usable_route_polls": 25081,
+            "maker_spread_gate_passes": 1001,
+            "buy_signal_and_capacity_passes": 0,
+            "maximum_maker_spread_fee_adjusted": 0.018079782504970943
+          },
+          "five_seconds": {
+            "grid_polls": 172800,
+            "usable_route_polls": 133119,
+            "maker_spread_gate_passes": 6268,
+            "buy_signal_and_capacity_passes": 0,
+            "maximum_maker_spread_fee_adjusted": 0.018079782504970943
+          }
+        }
+      },
+      {
+        "venue": "Binance",
+        "day": "2022-06-01",
+        "route": [
+          "ETHBRL",
+          "ETHBTC",
+          "BTCBRL"
+        ],
+        "files": [
+          "binance-2022-06-01-ETHBRL-book5.csv.gz",
+          "binance-2022-06-01-ETHBTC-book5.csv.gz",
+          "binance-2022-06-01-BTCBRL-book5.csv.gz"
+        ],
+        "archive_usable_snapshot_rows": [
+          453300,
+          445775,
+          370054
+        ],
+        "stats": {
+          "half_second": {
+            "grid_polls": 172800,
+            "usable_route_polls": 102685,
+            "maker_spread_gate_passes": 0,
+            "buy_signal_and_capacity_passes": 0,
+            "maximum_maker_spread_fee_adjusted": 0.002564529481233917
+          },
+          "five_seconds": {
+            "grid_polls": 172800,
+            "usable_route_polls": 170177,
+            "maker_spread_gate_passes": 0,
+            "buy_signal_and_capacity_passes": 0,
+            "maximum_maker_spread_fee_adjusted": 0.002564529481233917
+          }
+        }
+      },
+      {
+        "venue": "Binance",
+        "day": "2022-06-01",
+        "route": [
+          "ETHGBP",
+          "ETHBTC",
+          "BTCGBP"
+        ],
+        "files": [
+          "binance-2022-06-01-ETHGBP-book5.csv.gz",
+          "binance-2022-06-01-ETHBTC-book5.csv.gz",
+          "binance-2022-06-01-BTCGBP-book5.csv.gz"
+        ],
+        "archive_usable_snapshot_rows": [
+          269912,
+          445775,
+          450212
+        ],
+        "stats": {
+          "half_second": {
+            "grid_polls": 172800,
+            "usable_route_polls": 82138,
+            "maker_spread_gate_passes": 0,
+            "buy_signal_and_capacity_passes": 0,
+            "maximum_maker_spread_fee_adjusted": 0.001572508139193174
+          },
+          "five_seconds": {
+            "grid_polls": 172800,
+            "usable_route_polls": 167217,
+            "maker_spread_gate_passes": 0,
+            "buy_signal_and_capacity_passes": 0,
+            "maximum_maker_spread_fee_adjusted": 0.001572508139193174
+          }
+        }
+      },
+      {
+        "venue": "Huobi",
+        "day": "2022-11-01",
+        "route": [
+          "ETHUSDD",
+          "ETHBTC",
+          "BTCUSDD"
+        ],
+        "files": [
+          "huobi-2022-11-01-ETHUSDD-book5.csv.gz",
+          "huobi-2022-11-01-ETHBTC-book5.csv.gz",
+          "huobi-2022-11-01-BTCUSDD-book5.csv.gz"
+        ],
+        "archive_usable_snapshot_rows": [
+          390033,
+          345450,
+          251081
+        ],
+        "stats": {
+          "half_second": {
+            "grid_polls": 172800,
+            "usable_route_polls": 4353,
+            "maker_spread_gate_passes": 0,
+            "buy_signal_and_capacity_passes": 0,
+            "maximum_maker_spread_fee_adjusted": 0.0023200511783347676
+          },
+          "five_seconds": {
+            "grid_polls": 172800,
+            "usable_route_polls": 6253,
+            "maker_spread_gate_passes": 0,
+            "buy_signal_and_capacity_passes": 0,
+            "maximum_maker_spread_fee_adjusted": 0.0023200511783347676
+          }
+        }
+      },
+      {
+        "venue": "GateIO",
+        "day": "2024-04-01",
+        "route": [
+          "ETH_TRY",
+          "ETH_BTC",
+          "BTC_TRY"
+        ],
+        "files": [
+          "gate-io-2024-04-01-ETH_TRY-book5.csv.gz",
+          "gate-io-2024-04-01-ETH_BTC-book5.csv.gz",
+          "gate-io-2024-04-01-BTC_TRY-book5.csv.gz"
+        ],
+        "archive_usable_snapshot_rows": [
+          21266,
+          93114,
+          18317
+        ],
+        "stats": {
+          "half_second": {
+            "grid_polls": 172800,
+            "usable_route_polls": 448,
+            "maker_spread_gate_passes": 63,
+            "buy_signal_and_capacity_passes": 0,
+            "maximum_maker_spread_fee_adjusted": 0.04853120390570187
+          },
+          "five_seconds": {
+            "grid_polls": 172800,
+            "usable_route_polls": 7531,
+            "maker_spread_gate_passes": 479,
+            "buy_signal_and_capacity_passes": 0,
+            "maximum_maker_spread_fee_adjusted": 0.056168821079951387
+          }
+        }
+      },
+      {
+        "venue": "OKEX",
+        "day": "2024-12-01",
+        "route": [
+          "ETH-DAI",
+          "ETH-BTC",
+          "BTC-DAI"
+        ],
+        "files": [
+          "okex-2024-12-01-ETH-DAI-book5.csv.gz",
+          "okex-2024-12-01-ETH-BTC-book5.csv.gz",
+          "okex-2024-12-01-BTC-DAI-book5.csv.gz"
+        ],
+        "archive_usable_snapshot_rows": [
+          49942,
+          604285,
+          37595
+        ],
+        "stats": {
+          "half_second": {
+            "grid_polls": 172800,
+            "usable_route_polls": 0,
+            "maker_spread_gate_passes": 0,
+            "buy_signal_and_capacity_passes": 0,
+            "maximum_maker_spread_fee_adjusted": null
+          },
+          "five_seconds": {
+            "grid_polls": 172800,
+            "usable_route_polls": 0,
+            "maker_spread_gate_passes": 0,
+            "buy_signal_and_capacity_passes": 0,
+            "maximum_maker_spread_fee_adjusted": null
+          }
+        }
+      }
+    ]
+  },
+  "source_runtime_and_print_evidence": {
+    "id": 1204,
+    "isolated_repeats_match": true,
+    "receipt_sha256": "0f8cbe9dd1e4fc883309dfa35a63ce87a7aab46ff468040d68d363935d6054d0",
+    "archived_publisher_source_matches": [
+      {
+        "publisher_snapshot": "https://web.archive.org/web/20220704055327id_/https://www.fmz.com/strategy/365407",
+        "public_capture_sha256": "812b46bcee2e442c6841fb5a77aa646741d74c2f774dcc31c1f8b333ce17cc3f",
+        "matching_normalized_source_sha256": "63a3109b8be1f6c7d04adeaed86a0592c1143d856462fbd3e8a689506dfe3aba"
+      },
+      {
+        "publisher_snapshot": "https://web.archive.org/web/20221127051148id_/https://www.fmz.com/strategy/365407",
+        "public_capture_sha256": "fe322cd096359092fe94c354365cc7ab6d5cf636d3e3af5ca1eb3c24dce57e4c",
+        "matching_normalized_source_sha256": "63a3109b8be1f6c7d04adeaed86a0592c1143d856462fbd3e8a689506dfe3aba"
+      }
+    ],
+    "official_ethtusd_trade_count": 1972,
+    "signed_tardis_ethtusd_prints_matching_official": 1972,
+    "ethtusd_no_prints_first_five_seconds": true,
+    "native_cases": [
+      {
+        "route": [
+          "ETHDAI",
+          "ETHBTC",
+          "BTCDAI"
+        ],
+        "test_mode_orders": 0,
+        "active_orders": 1,
+        "safety_end": "交易对差价比例过小",
+        "qualification_fee_adjusted_maker_spread": "0.005492337132465949307983696000",
+        "terminal_causal_maker_spread": "0.004646644878426431633137305478",
+        "orders": [
+          {
+            "limit": 1870.0,
+            "size_eth": 2,
+            "accepted_utc": "2022-06-01T15:35:38.520000+00:00",
+            "end_utc": "2022-06-01T15:35:39.080000+00:00",
+            "maker_active_at_observation_cutoff": false,
+            "nonmarketable_causal_ask_at_acceptance": 1883.15,
+            "eligible_sell_prints_until_accept_cancel_or_cutoff": 0,
+            "later_same_day_reachable_volume_eth_at_fixed_limit": 1323.4527,
+            "first_later_reachable_sell_utc": "2022-06-01T16:02:10.022000+00:00"
+          }
+        ]
+      },
+      {
+        "route": [
+          "ETHUSDP",
+          "ETHBTC",
+          "BTCUSDP"
+        ],
+        "test_mode_orders": 0,
+        "active_orders": 1,
+        "safety_end": "交易对差价比例过小",
+        "qualification_fee_adjusted_maker_spread": "0.008510618939416565033037661482",
+        "terminal_causal_maker_spread": "0.002625498023665062629795608158",
+        "orders": [
+          {
+            "limit": 1821.21,
+            "size_eth": 2,
+            "accepted_utc": "2022-06-01T17:08:27.520000+00:00",
+            "end_utc": "2022-06-01T17:08:28.080000+00:00",
+            "maker_active_at_observation_cutoff": false,
+            "nonmarketable_causal_ask_at_acceptance": 1839.6,
+            "eligible_sell_prints_until_accept_cancel_or_cutoff": 0,
+            "later_same_day_reachable_volume_eth_at_fixed_limit": 55.0301,
+            "first_later_reachable_sell_utc": "2022-06-01T19:03:06.162000+00:00"
+          }
+        ]
+      },
+      {
+        "route": [
+          "ETHTUSD",
+          "ETHBTC",
+          "BTCTUSD"
+        ],
+        "test_mode_orders": 0,
+        "active_orders": 3,
+        "safety_end": "交易对差价比例过小",
+        "qualification_fee_adjusted_maker_spread": "0.01193712142698017658547311659",
+        "terminal_causal_maker_spread": "0.003652963991170904146003742656",
+        "orders": [
+          {
+            "limit": 1882.27,
+            "size_eth": 2,
+            "accepted_utc": "2022-06-01T14:43:00.020000+00:00",
+            "end_utc": "2022-06-01T14:43:00.580000+00:00",
+            "maker_active_at_observation_cutoff": false,
+            "nonmarketable_causal_ask_at_acceptance": 1907.87,
+            "eligible_sell_prints_until_accept_cancel_or_cutoff": 0,
+            "later_same_day_reachable_volume_eth_at_fixed_limit": 103.8844,
+            "first_later_reachable_sell_utc": "2022-06-01T15:26:32.506000+00:00"
+          },
+          {
+            "limit": 1885.81,
+            "size_eth": 2,
+            "accepted_utc": "2022-06-01T14:43:01.660000+00:00",
+            "end_utc": "2022-06-01T14:43:02.220000+00:00",
+            "maker_active_at_observation_cutoff": false,
+            "nonmarketable_causal_ask_at_acceptance": 1907.87,
+            "eligible_sell_prints_until_accept_cancel_or_cutoff": 0,
+            "later_same_day_reachable_volume_eth_at_fixed_limit": 104.7556,
+            "first_later_reachable_sell_utc": "2022-06-01T15:26:32.506000+00:00"
+          },
+          {
+            "limit": 1891.69,
+            "size_eth": 2,
+            "accepted_utc": "2022-06-01T14:43:03.300000+00:00",
+            "end_utc": "2022-06-01T14:43:04.400000+00:00",
+            "maker_active_at_observation_cutoff": false,
+            "nonmarketable_causal_ask_at_acceptance": 1907.87,
+            "eligible_sell_prints_until_accept_cancel_or_cutoff": 0,
+            "later_same_day_reachable_volume_eth_at_fixed_limit": 109.2237,
+            "first_later_reachable_sell_utc": "2022-06-01T15:26:32.331000+00:00"
+          }
+        ]
+      },
+      {
+        "route": [
+          "ETHHUSD",
+          "ETHBTC",
+          "BTCHUSD"
+        ],
+        "test_mode_orders": 0,
+        "active_orders": 2,
+        "safety_end": "historical observation cutoff",
+        "qualification_fee_adjusted_maker_spread": "0.007787855660919202179455135589",
+        "terminal_causal_maker_spread": "0.01050744253304840781838773980",
+        "orders": [
+          {
+            "limit": 1328.54,
+            "size_eth": 2,
+            "accepted_utc": "2022-10-01T07:05:10.020000+00:00",
+            "end_utc": "2022-10-01T07:05:10.580000+00:00",
+            "maker_active_at_observation_cutoff": false,
+            "nonmarketable_causal_ask_at_acceptance": 1341.38,
+            "eligible_sell_prints_until_accept_cancel_or_cutoff": 0,
+            "later_same_day_reachable_volume_eth_at_fixed_limit": 0.5467,
+            "first_later_reachable_sell_utc": "2022-10-01T16:42:27.115000+00:00"
+          },
+          {
+            "limit": 1328.58,
+            "size_eth": 2,
+            "accepted_utc": "2022-10-01T07:05:11.660000+00:00",
+            "end_utc": "2022-10-01T07:05:55+00:00",
+            "maker_active_at_observation_cutoff": true,
+            "nonmarketable_causal_ask_at_acceptance": 1343.33,
+            "eligible_sell_prints_until_accept_cancel_or_cutoff": 0,
+            "later_same_day_reachable_volume_eth_at_fixed_limit": 0.5467,
+            "first_later_reachable_sell_utc": "2022-10-01T16:42:27.115000+00:00"
+          }
+        ]
+      }
+    ]
+  },
+  "major_findings": [
+    "Default Test placed zero orders on four favorable clips. Buy-only submitted seven passive orders, and none had a signed sell even at the limit while working within its observed lifetime.",
+    "The best ETH/TUSD launch had 1.1937% fee-adjusted spread and ten qualifying half-second polls with the broader freshness assumption. The source placed and repriced three bids and stopped after 4.92 seconds. All 1,972 daily Binance prints matched the independent capture. The first five seconds contain zero prints.",
+    "The Huobi ETH/HUSD fixed surviving limit had only 0.5467 ETH in later reachable sell volume. That is below the original 1 ETH hedge threshold.",
+    "The main spread guard precedes the hedge handler. If it throws, the error hook cancels working orders on the first venue. It does not flatten inventory.",
+    "FMZ documents Binance market buy size in quote currency. Some source branches assume base size instead. The analyzed reversed Buy-only hedge path would use two market sells, but no maker fill reached it."
+  ],
+  "remaining_dependency": "A signed maker fill of sufficient quantity before the source cancellation, followed by execution of both hedge legs with verified precision, quantity and fee semantics.",
+  "references": [
+    "https://www.fmz.com/strategy/365407",
+    "https://www.fmz.com/syntax-guide/exchanges/cex/binance",
+    "https://github.com/binance/binance-public-data",
+    "https://docs.tardis.dev/historical-data-details/binance",
+    "https://docs.tardis.dev/historical-data-details/huobi",
+    "https://docs.tardis.dev/historical-data-details/gate-io",
+    "https://docs.tardis.dev/historical-data-details/okex"
+  ],
+  "archive_manifest": {
+    "cases": [
+      [
+        "binance",
+        "Binance",
+        "2022-06-01",
+        "DAI"
+      ],
+      [
+        "binance",
+        "Binance",
+        "2022-06-01",
+        "USDP"
+      ],
+      [
+        "binance",
+        "Binance",
+        "2022-06-01",
+        "TUSD"
+      ],
+      [
+        "binance",
+        "Binance",
+        "2022-06-01",
+        "BIDR"
+      ],
+      [
+        "huobi",
+        "Huobi",
+        "2022-10-01",
+        "HUSD"
+      ],
+      [
+        "binance",
+        "Binance",
+        "2022-06-01",
+        "RUB"
+      ],
+      [
+        "binance",
+        "Binance",
+        "2022-06-01",
+        "UAH"
+      ],
+      [
+        "binance",
+        "Binance",
+        "2022-06-01",
+        "BRL"
+      ],
+      [
+        "binance",
+        "Binance",
+        "2022-06-01",
+        "GBP"
+      ],
+      [
+        "huobi",
+        "Huobi",
+        "2022-11-01",
+        "USDD"
+      ],
+      [
+        "gate-io",
+        "GateIO",
+        "2024-04-01",
+        "TRY"
+      ],
+      [
+        "okex",
+        "OKEX",
+        "2024-12-01",
+        "DAI"
+      ]
+    ],
+    "downloads": {
+      "binance-2022-06-01-ETHDAI-book5.csv.gz": {
+        "url": "https://datasets.tardis.dev/v1/binance/book_snapshot_5/2022/06/01/ETHDAI.csv.gz",
+        "size": 5324689,
+        "sha256": "702801d04cdf4df65cb32824a9b6971c55ab02e09fa3692d5d1840b82b00ea05"
+      },
+      "binance-2022-06-01-ETHBTC-book5.csv.gz": {
+        "url": "https://datasets.tardis.dev/v1/binance/book_snapshot_5/2022/06/01/ETHBTC.csv.gz",
+        "size": 9567281,
+        "sha256": "e536f1aedc8d3de42a10f303331bb7926e876a936a2fe6f5c178c7a5402212ea"
+      },
+      "binance-2022-06-01-BTCDAI-book5.csv.gz": {
+        "url": "https://datasets.tardis.dev/v1/binance/book_snapshot_5/2022/06/01/BTCDAI.csv.gz",
+        "size": 5412060,
+        "sha256": "c75664fe7b3a12713e9a58b66d62d4e0b7ee05f8da0d62b619c92d2a6f43b0a3"
+      },
+      "binance-2022-06-01-ETHUSDP-book5.csv.gz": {
+        "url": "https://datasets.tardis.dev/v1/binance/book_snapshot_5/2022/06/01/ETHUSDP.csv.gz",
+        "size": 2754200,
+        "sha256": "43ae1e72ca4717d7a26746177d79e60fa050ada1fa69a7154910548424fc4a91"
+      },
+      "binance-2022-06-01-BTCUSDP-book5.csv.gz": {
+        "url": "https://datasets.tardis.dev/v1/binance/book_snapshot_5/2022/06/01/BTCUSDP.csv.gz",
+        "size": 2456901,
+        "sha256": "e79446f615c9cb191ed0022b10649fc61373337b4a7eaeb196422d070a61f6f8"
+      },
+      "binance-2022-06-01-ETHTUSD-book5.csv.gz": {
+        "url": "https://datasets.tardis.dev/v1/binance/book_snapshot_5/2022/06/01/ETHTUSD.csv.gz",
+        "size": 2192125,
+        "sha256": "72b0ae6d3ec7ea79ed7c061ec3121af5882eb147197721809207a41a87273ecd"
+      },
+      "binance-2022-06-01-BTCTUSD-book5.csv.gz": {
+        "url": "https://datasets.tardis.dev/v1/binance/book_snapshot_5/2022/06/01/BTCTUSD.csv.gz",
+        "size": 1768723,
+        "sha256": "20d42fd8b7e73a6e77e27f1f6d5bf45c7a873da6b16f8c939c6b0efe21867700"
+      },
+      "binance-2022-06-01-ETHBIDR-book5.csv.gz": {
+        "url": "https://datasets.tardis.dev/v1/binance/book_snapshot_5/2022/06/01/ETHBIDR.csv.gz",
+        "size": 1679158,
+        "sha256": "f0996fcd2fdf36f562738c6e54dac1aac49d5aa19befd22fed8d4d967d5f6a9b"
+      },
+      "binance-2022-06-01-BTCBIDR-book5.csv.gz": {
+        "url": "https://datasets.tardis.dev/v1/binance/book_snapshot_5/2022/06/01/BTCBIDR.csv.gz",
+        "size": 1321657,
+        "sha256": "a0757d480c826bf4b9f5ef94b687c27b01740ad2a8e12a85ed6781ff47d6d610"
+      },
+      "huobi-2022-10-01-ETHHUSD-book5.csv.gz": {
+        "url": "https://datasets.tardis.dev/v1/huobi/book_snapshot_5/2022/10/01/ETHHUSD.csv.gz",
+        "size": 7479956,
+        "sha256": "f1ea6a9da5a2e402a816b99a8e4e52d2fcc960dab32ce3bc5279f0913cd11f9e"
+      },
+      "huobi-2022-10-01-ETHBTC-book5.csv.gz": {
+        "url": "https://datasets.tardis.dev/v1/huobi/book_snapshot_5/2022/10/01/ETHBTC.csv.gz",
+        "size": 4487071,
+        "sha256": "df3a76eaf8bb79c1e68054bbf90f79e323dfbe27985d2a40747c7fca62c9e120"
+      },
+      "huobi-2022-10-01-BTCHUSD-book5.csv.gz": {
+        "url": "https://datasets.tardis.dev/v1/huobi/book_snapshot_5/2022/10/01/BTCHUSD.csv.gz",
+        "size": 3676960,
+        "sha256": "5045ffeee558c6c31c86af418d3245ae56cbd6e79919742c13114d9bbba76882"
+      },
+      "publisher-20220704.html": {
+        "url": "https://web.archive.org/web/20220704055327id_/https://www.fmz.com/strategy/365407",
+        "size": 43069,
+        "sha256": "812b46bcee2e442c6841fb5a77aa646741d74c2f774dcc31c1f8b333ce17cc3f"
+      },
+      "publisher-20221127.html": {
+        "url": "https://web.archive.org/web/20221127051148id_/https://www.fmz.com/strategy/365407",
+        "size": 43154,
+        "sha256": "fe322cd096359092fe94c354365cc7ab6d5cf636d3e3af5ca1eb3c24dce57e4c"
+      },
+      "binance-2022-06-01-ETHRUB-book5.csv.gz": {
+        "url": "https://datasets.tardis.dev/v1/binance/book_snapshot_5/2022/06/01/ETHRUB.csv.gz",
+        "size": 2812072,
+        "sha256": "02f774dc736fd6a0fd62fdf2348bcf8595fb0c8663219c92c612389e62f4ff4a"
+      },
+      "binance-2022-06-01-BTCRUB-book5.csv.gz": {
+        "url": "https://datasets.tardis.dev/v1/binance/book_snapshot_5/2022/06/01/BTCRUB.csv.gz",
+        "size": 4019404,
+        "sha256": "f92448a194f3cca4cec6d958366f83d985268f00ab80e081467a183c6bc15227"
+      },
+      "binance-2022-06-01-ETHUAH-book5.csv.gz": {
+        "url": "https://datasets.tardis.dev/v1/binance/book_snapshot_5/2022/06/01/ETHUAH.csv.gz",
+        "size": 4701229,
+        "sha256": "a7eebaf1395f7eb576958bf93f7c4911684c4d765f44d2ec7f47ed162cbb81cd"
+      },
+      "binance-2022-06-01-BTCUAH-book5.csv.gz": {
+        "url": "https://datasets.tardis.dev/v1/binance/book_snapshot_5/2022/06/01/BTCUAH.csv.gz",
+        "size": 2492196,
+        "sha256": "42fc912aa5401879804423c5c6357fef5017f4886e6f16d2ccaacfe102a16c9a"
+      },
+      "binance-2022-06-01-ETHBRL-book5.csv.gz": {
+        "url": "https://datasets.tardis.dev/v1/binance/book_snapshot_5/2022/06/01/ETHBRL.csv.gz",
+        "size": 10375008,
+        "sha256": "0f9de75f76988c7ccced1f72fcc972df5faf81fddbeb8e4d6334302af389c2a7"
+      },
+      "binance-2022-06-01-BTCBRL-book5.csv.gz": {
+        "url": "https://datasets.tardis.dev/v1/binance/book_snapshot_5/2022/06/01/BTCBRL.csv.gz",
+        "size": 7576966,
+        "sha256": "903b87ff38725d8a4a48dcc96cd537009802d962af12bc0ea507961107c119b3"
+      },
+      "binance-2022-06-01-ETHGBP-book5.csv.gz": {
+        "url": "https://datasets.tardis.dev/v1/binance/book_snapshot_5/2022/06/01/ETHGBP.csv.gz",
+        "size": 6398481,
+        "sha256": "677eb4f098a0527f127419c939a8090f6712d94e428bb173050e77fa31edf892"
+      },
+      "binance-2022-06-01-BTCGBP-book5.csv.gz": {
+        "url": "https://datasets.tardis.dev/v1/binance/book_snapshot_5/2022/06/01/BTCGBP.csv.gz",
+        "size": 10593444,
+        "sha256": "8ef8cc28391c40b27eec2c0c5f522c3b283148e74d018240cde94e33accc625f"
+      },
+      "huobi-2022-11-01-ETHUSDD-book5.csv.gz": {
+        "url": "https://datasets.tardis.dev/v1/huobi/book_snapshot_5/2022/11/01/ETHUSDD.csv.gz",
+        "size": 8160894,
+        "sha256": "402e16a8256178343321d04b6751f96fb41968846c8d81c939dc988e466f4cd8"
+      },
+      "huobi-2022-11-01-ETHBTC-book5.csv.gz": {
+        "url": "https://datasets.tardis.dev/v1/huobi/book_snapshot_5/2022/11/01/ETHBTC.csv.gz",
+        "size": 7134884,
+        "sha256": "6cf203da3ba179eba413a3e130d4263c2e1db90e50d4834a5e24bdbf50d779e2"
+      },
+      "huobi-2022-11-01-BTCUSDD-book5.csv.gz": {
+        "url": "https://datasets.tardis.dev/v1/huobi/book_snapshot_5/2022/11/01/BTCUSDD.csv.gz",
+        "size": 4672565,
+        "sha256": "ec91185da9d5bfb4f1026d81a8e1cfb59e53b9d64e9df2b0289dec6aebb86af8"
+      },
+      "gate-io-2024-04-01-ETH_TRY-book5.csv.gz": {
+        "url": "https://datasets.tardis.dev/v1/gate-io/book_snapshot_5/2024/04/01/ETH_TRY.csv.gz",
+        "size": 425039,
+        "sha256": "40139c8ed4e42cf168a5218d29b5f93f46cafdda6f8a2ece66d395b627095550"
+      },
+      "gate-io-2024-04-01-ETH_BTC-book5.csv.gz": {
+        "url": "https://datasets.tardis.dev/v1/gate-io/book_snapshot_5/2024/04/01/ETH_BTC.csv.gz",
+        "size": 1807520,
+        "sha256": "00139ec07bf027a734cc7c4622809a83f78b55bad0d48dc23ea874d700eab9d7"
+      },
+      "gate-io-2024-04-01-BTC_TRY-book5.csv.gz": {
+        "url": "https://datasets.tardis.dev/v1/gate-io/book_snapshot_5/2024/04/01/BTC_TRY.csv.gz",
+        "size": 370562,
+        "sha256": "ba57fbd3f77b228a0db1941fc4c0bd79a92ef3c9cfb23fd314e601ffe20a881d"
+      },
+      "okex-2024-12-01-ETH-DAI-book5.csv.gz": {
+        "url": "https://datasets.tardis.dev/v1/okex/book_snapshot_5/2024/12/01/ETH-DAI.csv.gz",
+        "size": 953954,
+        "sha256": "87c96a83289ead90c2bf512132a77a717ec390c7d063f052d3e34d1c6e188264"
+      },
+      "okex-2024-12-01-ETH-BTC-book5.csv.gz": {
+        "url": "https://datasets.tardis.dev/v1/okex/book_snapshot_5/2024/12/01/ETH-BTC.csv.gz",
+        "size": 10336185,
+        "sha256": "f1168d73ad513796555a6a9b1a99ef857fe4a03f33c9923b129259ccc119ba03"
+      },
+      "okex-2024-12-01-BTC-DAI-book5.csv.gz": {
+        "url": "https://datasets.tardis.dev/v1/okex/book_snapshot_5/2024/12/01/BTC-DAI.csv.gz",
+        "size": 671599,
+        "sha256": "d1216755bbf05c23c025ee56a2c532a786ec317f9696ad46d2ef57c22a325e75"
+      }
+    }
+  },
+  "artifact_sha256": {
+    "1204.md": "3643778b0d91207ff548bb25b594067a545fa298245f0fd3027f1acdfe59fb36",
+    "publisher.html": "b10ddc593eda659d00806c370d07dc3e58f220c1ece8d0747d3f6b0376d7c937",
+    "job.json": "e6800797a38b7dd7233c2fd783d7ab1831d6ef4a7506920e34c9ae4529bbcffa",
+    "archive-downloads.json": "714e5f2844c566eaf57a48d4bee851d19d25fe611d9a543a31faff49a73dcd94",
+    "trade-downloads.json": "6a5b4f06d3c400af5350cde0f134ce9a31138bb229eb89fcc4cd57a9879b5b95",
+    "get_candidates.py": "4340865ead0ea01861c33e61f77605572e89c62541437b17e788550ac9051ce3",
+    "get_more1204.py": "b93b6460d028198095441c10d2f1d366810cd93b5808344b27a0c5ed01687d84",
+    "get_tape1204.py": "6ee3092299d47f106b26f3be05515fc8178112c6c28cfa760b1ae35d62ed6669",
+    "screen1204.py": "3dc081b6fd7878e615df084faf465040a8cbdffe81edadb92882977ba6f5f78a",
+    "stage_runtime1204.py": "1b3f728bf7b42277cc15d4925181a58fece8db2cd73b29ebc3161df0fc13a1f9",
+    "route-screen.json": "a4034db79a579165690038403fd09b23717f05886707932153109a89d59b8046",
+    "initial-route-screen.json": "cac234fd3996742fa90998b61a54518871606b49a969238652fed677415b364d",
+    "runtime-input1204.json.gz": "10a2c8ee245073ad8b1e82baad3fbf696794de8fbabba3e50f5456c0566aa267",
+    "replay1204.cjs": "af1c70646694e81d8c24ca357753499e6f6c077773692fde8109bf6365c9a55f",
+    "sandbox.ps1": "ac4c2ddfde33c1006aed4dcf0329303a11dcb51dd095fdbf04b9d8f1155aa2f9",
+    "verify_native1204.py": "c2b87f8d7eaa78fac0736f63f91814990880e5c180d4c8ac071bd668f76f8bae",
+    "verified-native1204.json": "710d945ef5de4e8c89835b61d49215c0b2e7373918a8ee0818558348105e4569",
+    "native1204.json.gz": "0f8cbe9dd1e4fc883309dfa35a63ce87a7aab46ff468040d68d363935d6054d0"
+  },
+  "metrics": {
+    "closed_trades": null,
+    "win_rate": null,
+    "gross_pnl": null,
+    "after_fee_pnl": null,
+    "drawdown": null
+  },
+  "coverage": [
+    [
+      1204,
+      "Pending · verified active posts, maker fill and three-leg settlement unavailable",
+      "Twelve route-days yielded 18 qualifying fresh Buy-only polls or 32 under the longer freshness sensitivity. Default Test submitted no orders. Active unchanged source submitted seven passive orders across four clips. None filled before cancellation or cutoff. Win rate, P&L and drawdown remain unmeasured."
+    ]
+  ],
+  "results": []
+}

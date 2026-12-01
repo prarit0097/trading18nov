@@ -1,0 +1,669 @@
+{
+  "schema": "Verified funded closed transactions and position-attributed seasonal rewards with a causal delivery mark",
+  "coverage": [
+    [
+      6182,
+      "Tested · Notional ETH leveraged positions with position-attributable ARB credits",
+      "Two fully funded Arbitrum fixed-term WETH/wstETH Aura-Balancer positions were closed, each with only one nonzero points product in the applicable season. Actual treasury ARB delivery was traced to both wallets. One of two was positive after financing, gas and causal ARB marks. ETH cash returns totaled separately, ARB credited amounts are verified, and token conversion was not inferred. Ethereum Renzo REZ allocation remains a separate unresolved cohort."
+    ]
+  ],
+  "results": [
+    {
+      "id": 6182,
+      "group": "Notional ETH leveraged points farming · season one",
+      "period": "2024-06-24 to 2024-07-02 UTC",
+      "market": "Notional WETH/wstETH on Arbitrum",
+      "quote_currency": "ETH",
+      "exit": "Vault redeemed. ARB valued at credit.",
+      "interval": "Fixed-term vault. See report for ARB credit and closed cashflow drawdown.",
+      "trades": 1,
+      "unsettled": 0,
+      "gross_wins": 1,
+      "fee_wins": 1,
+      "net_wins": 1,
+      "gross": 0.10125965701345897,
+      "fees": 3.221205e-05,
+      "after_fees": 0.10122744496345898,
+      "net": 0.015629864963458976,
+      "execution": 0,
+      "funding": -0.08559758,
+      "gross_dd": 0.0,
+      "fee_dd": 0.0,
+      "net_dd": 0.015982325802695024,
+      "net_dd_pct": 0.0031964651605390047,
+      "realized_gross": 0.06964746624730497,
+      "realized_after_fees": 0.06961525419730498,
+      "realized_net": -0.015982325802695024
+    },
+    {
+      "id": 6182,
+      "group": "Notional ETH leveraged points farming · season two",
+      "period": "2024-07-25 to 2024-08-05 UTC",
+      "market": "Notional WETH/wstETH on Arbitrum",
+      "quote_currency": "ETH",
+      "exit": "Vault redeemed. ARB valued at credit.",
+      "interval": "Fixed-term vault. See report for ARB credit and closed cashflow drawdown.",
+      "trades": 1,
+      "unsettled": 0,
+      "gross_wins": 0,
+      "fee_wins": 0,
+      "net_wins": 0,
+      "gross": -0.02165530735797377,
+      "fees": 0.000687151602098,
+      "after_fees": -0.02234245896007177,
+      "net": -0.03088676896007177,
+      "execution": 0,
+      "funding": -0.00854431,
+      "gross_dd": 0.028709391033639925,
+      "fee_dd": 0.029396542635737925,
+      "net_dd": 0.037940852635737925,
+      "net_dd_pct": 0.037940852635737925,
+      "realized_gross": -0.028709391033639925,
+      "realized_after_fees": -0.029396542635737925,
+      "realized_net": -0.037940852635737925
+    }
+  ],
+  "findings": {
+    "observed_wins": 1,
+    "observed_closed_positions": 2,
+    "sample_observed_win_rate_not_forecast": 0.5,
+    "funded_position_quote": "ETH",
+    "verified_token_payout_symbol": "ARB",
+    "claim_user_paid_gas_wei": 0,
+    "approach": "Each wallet has exactly one positive product across all seasons in Notional's live issuer archive. Each earned that product through one funded position fully extinguished within the one applicable season. Treasury ERC-20 transfers were verified in the season-end batches. Balances, exact debt, withdrawal histories and state quantities agree across archive sources. ARB is valued at the published feeds at the block of actual credit.",
+    "marks": "Closed performance includes exact ETH flows and available ARB received at contemporaneous on-chain price ratios. No permissioned claim or sale inference. Financing is a signed debit in workbook rows; actual financing cost is positive in the cashflow detail. DEX and vault execution costs are already embedded in actual pool values and cannot be removed. Drawdown uses capital-at-start, settled ETH result, and later ARB receipt accrual checkpoints, excluding open mark-to-market.",
+    "additional_rewards": "No BAL/AURA/NOTE transfers from this vault to these two wallets observed in the bounded chain scan. Pool appreciation is captured in real pool redemption. This cannot attribute all the wallets' unrelated rewards.",
+    "scope": "Original Notional leveraged points farming category through its own Arbitrum STIP-B points route. This specific regular ETH/wstETH funded sample has no assumed Renzo rewards. The previous ETH/ezETH Renzo REZ position remains not attributable."
+  },
+  "positions": [
+    {
+      "season": "season_one",
+      "position_entry_utc": "2024-06-24T22:56:20+00:00",
+      "position_close_utc": "2024-07-02T19:12:30+00:00",
+      "point_settlement_utc": "2024-07-26T12:10:05+00:00",
+      "points_source_row": {
+        "account": "0x16f037a3ddf53da1b047a926e1833219f0a8e1fc",
+        "token": "0x000000000e8c1a069f40d0e8fa861239d3e62003cbf3dcb200010066e4d20009",
+        "season_one": "934715.614432",
+        "season_two": "0",
+        "season_three": "0"
+      },
+      "public_action_tx": [
+        "0x092d036092f0119e21894c500e56d7f1c0790c983ebff7d6b3376d4d14c0c018",
+        "0x43cc53fc8d19322dbc5eaaa78a60a7b44adec98ed2b91659110331acab61cf51",
+        "0x6065738c3f70a289dfed50511a73f755c6fbd33a3a16fe92de49af0363fbc545"
+      ],
+      "public_ARBs_paid_tx": "0x3c5f2c59793d2cf51d211bd5f7eddda4475312f30fb11af0598a781913dc2790",
+      "allocated_and_credited_arb": "142.1497494095",
+      "airdrop_batch_transfer_count": 194,
+      "airdrop_batch_gross_arb": "54999.9999999995996233",
+      "airdrop_receiver_gas_wei": 0,
+      "published_season_budget_arb": 55000,
+      "calculated_eth": {
+        "funded_eth": "5",
+        "pool_deposit_eth": "27.03577821",
+        "pool_redemptions_eth": "27.105425676247304977",
+        "wallet_redemption_eth": "4.984049886247304977",
+        "pool_change_eth_after_embedded_dex_cost_before_financing": "0.069647466247304977",
+        "borrow_net_proceeds_eth": "22.03577821",
+        "debt_repayment_eth": "22.12137579",
+        "financing_cost_eth": "0.08559758",
+        "wallet_network_fee_eth": "0.00003221205",
+        "wallet_cash_pnl_before_network_fees_eth": "-0.015950113752695023",
+        "wallet_cash_pnl_after_financing_and_fees_before_arb_eth": "-0.015982325802695023"
+      },
+      "arb_mark_at_delivery_eth": "0.03161219076615400048743129490653106583777343494667728668",
+      "delivered_arb_and_financed_cash_economic_pnl_eth": "0.01562986496345897748743129490653106583777343494667728668",
+      "closed_cashflow_trough_pnl_eth": "-0.015982325802695023",
+      "closed_cashflow_drawdown_fraction_of_deposit": "0.0031964651605390046",
+      "higher_frequency_drawdown_observed": false,
+      "oracle_evidence": {
+        "arb_usd": {
+          "round": [
+            18446744073710058083,
+            72269804,
+            1721995718,
+            1721995718,
+            18446744073710058083
+          ],
+          "price": "0.72269804",
+          "updated_seconds_before_payment": 87,
+          "feed": "0xb2a824043730fe05f3da2efafa1cbbe83fa548d6"
+        },
+        "eth_usd": {
+          "round": [
+            18446744073710185912,
+            324973824322,
+            1721995659,
+            1721995659,
+            18446744073710185912
+          ],
+          "price": "3249.73824322",
+          "updated_seconds_before_payment": 146,
+          "feed": "0x639fe6ab55c921f74e7fac1ee960c0b6293ba612"
+        }
+      },
+      "sale_trace": "The first outgoing ARB transfer exceeds the credited allotment. No actual conversion is attributed.",
+      "transfer_before_and_after_balances_arb_raw": [
+        2945021547753782456612,
+        3087171297163282456612
+      ],
+      "position": [
+        {
+          "wallet": "0x16f037a3ddf53da1b047a926e1833219f0a8e1fc",
+          "receipt": {
+            "from": "0x16f037a3ddf53da1b047a926e1833219f0a8e1fc",
+            "to": "0x1344a36a1b56144c3bc62e7757377d288fde0369",
+            "status": "0x1",
+            "blockNumber": "0xd6ee280",
+            "transactionHash": "0x092d036092f0119e21894c500e56d7f1c0790c983ebff7d6b3376d4d14c0c018",
+            "gasUsed": "0x11dfe3",
+            "effectiveGasPrice": "0x989680"
+          },
+          "native_wei": [
+            5556918410198281175,
+            556906695928281175
+          ],
+          "account_state": [
+            [
+              0,
+              0,
+              0,
+              130954822742556623849716269029621512208718029308,
+              0,
+              0
+            ],
+            [
+              -2257784322,
+              1726272000,
+              2651694446,
+              130954822742556623849716269029621512208718029308,
+              0,
+              1719269780
+            ]
+          ],
+          "archive_trace_provider": "https://arbitrum-one.api.pocket.network",
+          "tx_calldata": "0x95c1a20200000000000000000000000016f037a3ddf53da1b047a926e1833219f0a8e1fc0000000000000000000000000e8c1a069f40d0e8fa861239d3e62003cbf3dcb20000000000000000000000000000000000000000000000004563918244f400000000000000000000000000000000000000000000000000000000000066e4d2000000000000000000000000000000000000000000000000000000000086930e0200000000000000000000000000000000000000000000000000000000062a73c900000000000000000000000000000000000000000000000000000000000000e0000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000017216135919c9dfa600000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000000",
+          "kind": "mint",
+          "timestamp": "2024-06-24T22:56:20+00:00",
+          "gas_wei": 11714270000000,
+          "eth_wallet_before_gas_wei": -5000000000000000000,
+          "block": 225370752,
+          "paths": {
+            "actual_equity": {
+              "path": [],
+              "value_wei": 5000000000000000000
+            },
+            "funded_vault": {
+              "path": [
+                0,
+                0,
+                7
+              ],
+              "value_wei": 27035778210000000000
+            },
+            "pool_deposit": {
+              "path": [
+                0,
+                0,
+                9,
+                0,
+                1
+              ],
+              "value_wei": 27035778210000000000
+            }
+          },
+          "pool_amount_wei": 27035778210000000000
+        },
+        {
+          "wallet": "0x16f037a3ddf53da1b047a926e1833219f0a8e1fc",
+          "receipt": {
+            "from": "0x16f037a3ddf53da1b047a926e1833219f0a8e1fc",
+            "to": "0x1344a36a1b56144c3bc62e7757377d288fde0369",
+            "status": "0x1",
+            "blockNumber": "0xd8963a3",
+            "transactionHash": "0x43cc53fc8d19322dbc5eaaa78a60a7b44adec98ed2b91659110331acab61cf51",
+            "gasUsed": "0x10d513",
+            "effectiveGasPrice": "0x989680"
+          },
+          "native_wei": [
+            4098939160022657247,
+            4099709232388685999
+          ],
+          "account_state": [
+            [
+              -2257784322,
+              1726272000,
+              2651694446,
+              130954822742556623849716269029621512208718029308,
+              0,
+              1719269780
+            ],
+            [
+              -1393921018,
+              1726272000,
+              1819959267,
+              130954822742556623849716269029621512208718029308,
+              0,
+              1719269780
+            ]
+          ],
+          "archive_trace_provider": "https://arbitrum-one.api.pocket.network",
+          "tx_calldata": "0x6ce48f0100000000000000000000000016f037a3ddf53da1b047a926e1833219f0a8e1fc0000000000000000000000000e8c1a069f40d0e8fa861239d3e62003cbf3dcb200000000000000000000000016f037a3ddf53da1b047a926e1833219f0a8e1fc000000000000000000000000000000000000000000000000000000003193458b00000000000000000000000000000000000000000000000000000000337d82080000000000000000000000000000000000000000000000000000000004b625cd00000000000000000000000000000000000000000000000000000000000000e000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000c00000000000000000000000000000000000000000000000000000000000000003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000075d7261d15b9018d00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "kind": "burn",
+          "timestamp": "2024-06-29T23:42:27+00:00",
+          "gas_wei": 11031230000000,
+          "eth_wallet_before_gas_wei": 781103596028752,
+          "block": 227107747,
+          "paths": {
+            "pool_redemption": {
+              "path": [
+                0,
+                0,
+                3,
+                0,
+                2,
+                3
+              ],
+              "value_wei": 8495533543596028752
+            },
+            "debt_repayment": {
+              "path": [
+                0,
+                0,
+                3,
+                0,
+                5
+              ],
+              "value_wei": 8494752440000000000
+            },
+            "wallet_redemption": {
+              "path": [
+                0,
+                0,
+                3,
+                0,
+                4
+              ],
+              "value_wei": 781103596028752
+            }
+          },
+          "pool_amount_wei": 8495533543596028752,
+          "repaid_debt_wei": 8494752440000000000
+        },
+        {
+          "wallet": "0x16f037a3ddf53da1b047a926e1833219f0a8e1fc",
+          "receipt": {
+            "from": "0x16f037a3ddf53da1b047a926e1833219f0a8e1fc",
+            "to": "0x1344a36a1b56144c3bc62e7757377d288fde0369",
+            "status": "0x1",
+            "blockNumber": "0xd983267",
+            "transactionHash": "0x6065738c3f70a289dfed50511a73f755c6fbd33a3a16fe92de49af0363fbc545",
+            "gasUsed": "0xe71df",
+            "effectiveGasPrice": "0x989680"
+          },
+          "native_wei": [
+            4099709232388685999,
+            9082968548489962224
+          ],
+          "account_state": [
+            [
+              -1393921018,
+              1726272000,
+              1819959267,
+              130954822742556623849716269029621512208718029308,
+              0,
+              1719269780
+            ],
+            [
+              0,
+              0,
+              0,
+              130954822742556623849716269029621512208718029308,
+              0,
+              1719269780
+            ]
+          ],
+          "archive_trace_provider": "https://arbitrum-one.api.pocket.network",
+          "tx_calldata": "0x6ce48f0100000000000000000000000016f037a3ddf53da1b047a926e1833219f0a8e1fc0000000000000000000000000e8c1a069f40d0e8fa861239d3e62003cbf3dcb200000000000000000000000016f037a3ddf53da1b047a926e1833219f0a8e1fc000000000000000000000000000000000000000000000000000000006c7a5fe30000000000000000000000000000000000000000000000000000000053158bfa00000000000000000000000000000000000000000000000000000000069e60e900000000000000000000000000000000000000000000000000000000000000e000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000c00000000000000000000000000000000000000000000000000000000000000003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000102243df37e6cb55000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "kind": "burn",
+          "timestamp": "2024-07-02T19:12:30+00:00",
+          "gas_wei": 9466550000000,
+          "eth_wallet_before_gas_wei": 4983268782651276225,
+          "block": 228078183,
+          "paths": {
+            "pool_redemption": {
+              "path": [
+                0,
+                0,
+                3,
+                0,
+                2,
+                3
+              ],
+              "value_wei": 18609892132651276225
+            },
+            "debt_repayment": {
+              "path": [
+                0,
+                0,
+                3,
+                0,
+                5
+              ],
+              "value_wei": 13626623350000000000
+            },
+            "wallet_redemption": {
+              "path": [
+                0,
+                0,
+                3,
+                0,
+                4
+              ],
+              "value_wei": 4983268782651276225
+            }
+          },
+          "pool_amount_wei": 18609892132651276225,
+          "repaid_debt_wei": 13626623350000000000
+        }
+      ],
+      "reward_log": {
+        "address": "0x912ce59144191c1204e64559fe8253a0e49e6548",
+        "topics": [
+          "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+          "0x000000000000000000000000bf778fc19d0b55575711b6339a3680d07352b221",
+          "0x00000000000000000000000016f037a3ddf53da1b047a926e1833219f0a8e1fc"
+        ],
+        "data": "0x000000000000000000000000000000000000000000000007b4b95bf2400a6f00",
+        "blockNumber": "0xe14bf9f",
+        "transactionHash": "0x3c5f2c59793d2cf51d211bd5f7eddda4475312f30fb11af0598a781913dc2790",
+        "transactionIndex": "0x1",
+        "blockHash": "0x0dde4274d5ae2ec1cc05b8d69cdd40c0810153e8acc5597d077129b48ac4933d",
+        "logIndex": "0x20",
+        "blockTimestamp": "0x66a3921d",
+        "removed": false
+      }
+    },
+    {
+      "season": "season_two",
+      "position_entry_utc": "2024-07-25T08:19:04+00:00",
+      "position_close_utc": "2024-08-05T05:24:45+00:00",
+      "point_settlement_utc": "2024-08-21T12:34:59+00:00",
+      "points_source_row": {
+        "account": "0x286da21d7ea75f480b809ed23c1eea36f1eced15",
+        "token": "0x000000000e8c1a069f40d0e8fa861239d3e62003cbf3dcb200010066e4d20009",
+        "season_one": "0",
+        "season_two": "302183.211528",
+        "season_three": "0"
+      },
+      "public_action_tx": [
+        "0x48350a6fde36ef6420e32deaebe38f301d422683965562262a25932ca1e37658",
+        "0x73e47891c2c3bc1d61968b98cc30c0ddbaf5580fd595c57a8e455c99090fc30e"
+      ],
+      "public_ARBs_paid_tx": "0xbb2ca1df09a470f80ce676d8a1e0cc257e699e06fe06bea2f88ce3612e5205ee",
+      "allocated_and_credited_arb": "34.011119228623835",
+      "airdrop_batch_transfer_count": 208,
+      "airdrop_batch_gross_arb": "59999.9999999999970897",
+      "airdrop_receiver_gas_wei": 0,
+      "published_season_budget_arb": 60000,
+      "calculated_eth": {
+        "funded_eth": "1",
+        "pool_deposit_eth": "4.47356779",
+        "pool_redemptions_eth": "4.444858398966360076",
+        "wallet_redemption_eth": "0.962746298966360076",
+        "pool_change_eth_after_embedded_dex_cost_before_financing": "-0.028709391033639924",
+        "borrow_net_proceeds_eth": "3.47356779",
+        "debt_repayment_eth": "3.4821121",
+        "financing_cost_eth": "0.00854431",
+        "wallet_network_fee_eth": "0.000687151602098",
+        "wallet_cash_pnl_before_network_fees_eth": "-0.037253701033639924",
+        "wallet_cash_pnl_after_financing_and_fees_before_arb_eth": "-0.037940852635737924"
+      },
+      "arb_mark_at_delivery_eth": "0.007054083675666153171498882939495912890971176430488160088",
+      "delivered_arb_and_financed_cash_economic_pnl_eth": "-0.03088676896007177082850111706050408710902882356951183991",
+      "closed_cashflow_trough_pnl_eth": "-0.037940852635737924",
+      "closed_cashflow_drawdown_fraction_of_deposit": "0.037940852635737924",
+      "higher_frequency_drawdown_observed": false,
+      "oracle_evidence": {
+        "arb_usd": {
+          "round": [
+            18446744073710087080,
+            53547382,
+            1724243680,
+            1724243680,
+            18446744073710087080
+          ],
+          "price": "0.53547382",
+          "updated_seconds_before_payment": 19,
+          "feed": "0xb2a824043730fe05f3da2efafa1cbbe83fa548d6"
+        },
+        "eth_usd": {
+          "round": [
+            18446744073710209789,
+            258177600000,
+            1724243525,
+            1724243525,
+            18446744073710209789
+          ],
+          "price": "2581.776",
+          "updated_seconds_before_payment": 174,
+          "feed": "0x639fe6ab55c921f74e7fac1ee960c0b6293ba612"
+        }
+      },
+      "sale_trace": "The first outgoing ARB transfer exceeds the credited allotment. No actual conversion is attributed.",
+      "transfer_before_and_after_balances_arb_raw": [
+        0,
+        34011119228623835000
+      ],
+      "position": [
+        {
+          "wallet": "0x286da21d7ea75f480b809ed23c1eea36f1eced15",
+          "receipt": {
+            "from": "0x286da21d7ea75f480b809ed23c1eea36f1eced15",
+            "to": "0x1344a36a1b56144c3bc62e7757377d288fde0369",
+            "status": "0x1",
+            "blockNumber": "0xe0ea6a4",
+            "transactionHash": "0x48350a6fde36ef6420e32deaebe38f301d422683965562262a25932ca1e37658",
+            "gasUsed": "0x12f035",
+            "effectiveGasPrice": "0x989680"
+          },
+          "native_wei": [
+            4679805966202799337,
+            3679793554792799337
+          ],
+          "account_state": [
+            [
+              0,
+              0,
+              0,
+              230804534286454778340099933673785957830844280085,
+              0,
+              0
+            ],
+            [
+              -350011475,
+              1726272000,
+              434503560,
+              230804534286454778340099933673785957830844280085,
+              0,
+              1721895544
+            ]
+          ],
+          "archive_trace_provider": "https://arbitrum-one.api.pocket.network",
+          "tx_calldata": "0x95c1a202000000000000000000000000286da21d7ea75f480b809ed23c1eea36f1eced150000000000000000000000000e8c1a069f40d0e8fa861239d3e62003cbf3dcb20000000000000000000000000000000000000000000000000de0b6b3a76400000000000000000000000000000000000000000000000000000000000066e4d2000000000000000000000000000000000000000000000000000000000014dcc0530000000000000000000000000000000000000000000000000000000002f4f67d00000000000000000000000000000000000000000000000000000000000000e0000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000003d1e9c8e42db47a700000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000000",
+          "kind": "mint",
+          "timestamp": "2024-07-25T08:19:04+00:00",
+          "gas_wei": 12411410000000,
+          "eth_wallet_before_gas_wei": -1000000000000000000,
+          "block": 235841188,
+          "paths": {
+            "actual_equity": {
+              "path": [],
+              "value_wei": 1000000000000000000
+            },
+            "funded_vault": {
+              "path": [
+                0,
+                0,
+                7
+              ],
+              "value_wei": 4473567790000000000
+            },
+            "pool_deposit": {
+              "path": [
+                0,
+                0,
+                9,
+                0,
+                1
+              ],
+              "value_wei": 4473567790000000000
+            }
+          },
+          "pool_amount_wei": 4473567790000000000
+        },
+        {
+          "wallet": "0x286da21d7ea75f480b809ed23c1eea36f1eced15",
+          "receipt": {
+            "from": "0x286da21d7ea75f480b809ed23c1eea36f1eced15",
+            "to": "0x1344a36a1b56144c3bc62e7757377d288fde0369",
+            "status": "0x1",
+            "blockNumber": "0xe47ccd4",
+            "transactionHash": "0x73e47891c2c3bc1d61968b98cc30c0ddbaf5580fd595c57a8e455c99090fc30e",
+            "gasUsed": "0xe1993",
+            "effectiveGasPrice": "0x2b85eff0"
+          },
+          "native_wei": [
+            155235437571232390,
+            1117306996345494466
+          ],
+          "account_state": [
+            [
+              -350011475,
+              1726272000,
+              434503560,
+              230804534286454778340099933673785957830844280085,
+              0,
+              1721895544
+            ],
+            [
+              0,
+              0,
+              0,
+              230804534286454778340099933673785957830844280085,
+              0,
+              1721895544
+            ]
+          ],
+          "archive_trace_provider": "https://arbitrum-one.api.pocket.network",
+          "tx_calldata": "0x6ce48f01000000000000000000000000286da21d7ea75f480b809ed23c1eea36f1eced150000000000000000000000000e8c1a069f40d0e8fa861239d3e62003cbf3dcb2000000000000000000000000286da21d7ea75f480b809ed23c1eea36f1eced150000000000000000000000000000000000000000000000000000000019e5ff880000000000000000000000000000000000000000000000000000000014dcc0530000000000000000000000000000000000000000000000000000000002c08da000000000000000000000000000000000000000000000000000000000000000e000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000c0000000000000000000000000000000000000000000000000000000000000000300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003da769e05c53e6df00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "kind": "burn",
+          "timestamp": "2024-08-05T05:24:45+00:00",
+          "gas_wei": 674740192098000,
+          "eth_wallet_before_gas_wei": 962746298966360076,
+          "block": 239586516,
+          "paths": {
+            "pool_redemption": {
+              "path": [
+                0,
+                0,
+                3,
+                0,
+                2,
+                3
+              ],
+              "value_wei": 4444858398966360076
+            },
+            "debt_repayment": {
+              "path": [
+                0,
+                0,
+                3,
+                0,
+                5
+              ],
+              "value_wei": 3482112100000000000
+            },
+            "wallet_redemption": {
+              "path": [
+                0,
+                0,
+                3,
+                0,
+                4
+              ],
+              "value_wei": 962746298966360076
+            }
+          },
+          "pool_amount_wei": 4444858398966360076,
+          "repaid_debt_wei": 3482112100000000000
+        }
+      ],
+      "reward_log": {
+        "address": "0x912ce59144191c1204e64559fe8253a0e49e6548",
+        "topics": [
+          "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+          "0x000000000000000000000000bf778fc19d0b55575711b6339a3680d07352b221",
+          "0x000000000000000000000000286da21d7ea75f480b809ed23c1eea36f1eced15"
+        ],
+        "data": "0x000000000000000000000000000000000000000000000001d7ffc4bd6394cf78",
+        "blockNumber": "0xe9d34c3",
+        "transactionHash": "0xbb2ca1df09a470f80ce676d8a1e0cc257e699e06fe06bea2f88ce3612e5205ee",
+        "transactionIndex": "0x1",
+        "blockHash": "0x041ae950c32e77e1b1b89698c137195bbe515fffecfb2d69fd16a4c26fb9ad9b",
+        "logIndex": "0x26",
+        "blockTimestamp": "0x66c5def3",
+        "removed": false
+      }
+    }
+  ],
+  "protocol": {
+    "vault": "0x0e8c1a069f40d0e8fa861239d3e62003cbf3dcb2",
+    "balancer": "wstETH-WETH Stable Pool",
+    "aura_strategy": "SingleSidedLP:Aura:wstETH/[WETH]",
+    "point_token_id": "0x000000000e8c1a069f40d0e8fa861239d3e62003cbf3dcb200010066e4d20009",
+    "confirmed_funding_address": "0xbf778fc19d0b55575711b6339a3680d07352b221",
+    "historical_census_rows": 17701
+  },
+  "sources": {
+    "catalogue_original": "https://docs.notional.finance/notional-v3/product-guides/leveraged-points-farming",
+    "approved_grant_treasury": "https://forum.arbitrum.foundation/t/start-of-stip-b-streams-and-timeline-of-incentives/25014",
+    "issuer_campaign": "https://forum.arbitrum.foundation/t/notional-stip-b-bi-weekly-update/25228",
+    "pins_live_points_index": "https://github.com/notional-finance/notional-monorepo/blob/b8932c2e09557b88079b942c0806508594b11a91/apps/points/src/arb_points.ts",
+    "pinned_season_boundaries": "https://github.com/notional-finance/notional-monorepo/blob/b8932c2e09557b88079b942c0806508594b11a91/apps/web/src/containers/TradingContest/points-dashboard/points-dashboard-constants.ts",
+    "product_specific_verified_index": "https://registry.notional.finance/arbitrum/views/points",
+    "arbitrum_notional_proxy": "https://docs.notional.finance/v3-technical-docs/deployed-contracts/notional-v3/arbitrum",
+    "gas_and_l1": "https://docs.arbitrum.io/arbitrum-essentials/how-to-estimate-gas",
+    "arbitrum_oracles": "https://docs.chain.link/data-feeds/price-feeds/addresses?network=arbitrum",
+    "arb_feed_confirmation": "https://docs.arbitrum.io/oracles/chainlink/chainlink",
+    "sample_transactions": {
+      "season_one": [
+        "https://arbiscan.io/tx/0x092d036092f0119e21894c500e56d7f1c0790c983ebff7d6b3376d4d14c0c018",
+        "https://arbiscan.io/tx/0x43cc53fc8d19322dbc5eaaa78a60a7b44adec98ed2b91659110331acab61cf51",
+        "https://arbiscan.io/tx/0x6065738c3f70a289dfed50511a73f755c6fbd33a3a16fe92de49af0363fbc545",
+        "https://arbiscan.io/tx/0x3c5f2c59793d2cf51d211bd5f7eddda4475312f30fb11af0598a781913dc2790"
+      ],
+      "season_two": [
+        "https://arbiscan.io/tx/0x48350a6fde36ef6420e32deaebe38f301d422683965562262a25932ca1e37658",
+        "https://arbiscan.io/tx/0x73e47891c2c3bc1d61968b98cc30c0ddbaf5580fd595c57a8e455c99090fc30e",
+        "https://arbiscan.io/tx/0xbb2ca1df09a470f80ce676d8a1e0cc257e699e06fe06bea2f88ce3612e5205ee"
+      ]
+    }
+  },
+  "raw_evidence_sha256": {
+    "registry-points.source": "7f12c12b5fdb8fcb3dd9e87c03d5868594d7e9b7357a5358fb906fca24d3fdd9",
+    "0x16f037a3ddf5-arb_reward-236240799.json": "1ae147a4cc94e1be3afef95d4d8280dc7f0fa243c8aad977bbf6fd6684fed46d",
+    "0x16f037a3ddf5-burn-227107747.json": "67760a9333bd690945875e75fed325f980ca27ce6c3c93078088069a6d2816fb",
+    "0x16f037a3ddf5-burn-228078183.json": "58a22b54ba61494746518fc07bc6a4f48dcf7a2fe8c4c14167028f00e78162c5",
+    "0x16f037a3ddf5-mint-225370752.json": "49c87494835875da36cb854bba61be1c0b092a004d7f17069744d60edda4f7c1",
+    "0x286da21d7ea7-arb_reward-245183683.json": "3d3913679bc50ab54d382716aa20535d3da9fcb5eeb224f89304d72c63541b80",
+    "0x286da21d7ea7-burn-239586516.json": "a2b10798db7d0ba2f5c8cfa0ddb6e0f4efe4d773bf42595bc3017647d1db45be",
+    "0x286da21d7ea7-mint-235841188.json": "4d3aa134612eb14a36944717338015f40348a9b49467baefeed50f603e347236",
+    "vault-implementation-and-transfer-screen6182.json": "c33787b4ba3e69bd3c0e7ef55cc234aef13727d1dd17dd9b2baec29a35765cd5",
+    "vault-separate-reward-audit6182.json": "5e4f02e47969fba0188ff6a6c84f8b945ed83fa99d2f71e5cd520b5d618ecf29",
+    "arb-wallet-cohort-6182.json": "a488230c473b152b64eb90f383fe2c400e9bca3194d333a1827fabffbc0a363a",
+    "updates.source": "6a6de87b435fb1f2c78d58a023adc4e653007b4f9274fcfa3ab12ca6051bd3af",
+    "arb_points.ts": "04ac3218c82c021a58815abded8400fde7e648c2102fe5aa87c7e7e6d38855e1"
+  }
+}

@@ -1,0 +1,7 @@
+# FMZ #1204 triangular spot execution check
+
+The Buy-only alternate reached the source's first-order branch on four real historical clips. The report preserves the original Test setting, the market archive timestamps and the reasons passive opening orders remained unfilled. [Detailed result](../fmz-native-round70-1204-authored-spot-triangle-lifecycle.json)
+
+Copy the scripts and JSON manifests to one scratch directory. Save the pinned strategy as `1204.md` and extract its JavaScript fence body. Strip trailing whitespace on each line and remove the final line break. Verify the resulting source hash against the report, then insert that exact string into the `source` field of `job-template.json` and save it as `job.json`. The original source file is identified in the [preceding source checkpoint](../fmz-native-round65-1204-triangle-mode.json).
+
+Stage the matching public book and trade inputs from the archive manifests. The verifier also uses the two dated publisher captures and the official Binance ETHTUSD trade ZIP with its checksum. See the report and `verify_native1204.py` for exact filenames. The supplied `initial-route-screen.json` contains the causal first-pass anchors. Run `stage_runtime1204.py`, then run `replay1204.cjs` twice under the [offline AppContainer runner](../round69-bybit1101/sandbox.ps1) with output names `native1204.json.gz` and `repeat1204.json.gz`. The scratch directory requires a local Node executable named `node.exe`. Run `verify_native1204.py` to compare receipts and cross-check the public prints and book.

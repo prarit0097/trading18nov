@@ -1,0 +1,548 @@
+{
+  "actual_archive_quote_rows": {
+    "BTC-USDT": 1439837,
+    "ETH-USDT": 1542508
+  },
+  "archive_fee_and_funding_scope": "Public funding rates are preserved for context only. There are no attributed historical executions, wallet margin, or fee/funding cash flows.",
+  "commit": "3351adad0a09f6a57a202219d3e52fe794672421",
+  "config": {
+    "connector_pair_dominant": {
+      "connector_name": "binance_perpetual",
+      "trading_pair": "BTC-USDT"
+    },
+    "connector_pair_hedge": {
+      "connector_name": "binance_perpetual",
+      "trading_pair": "ETH-USDT"
+    },
+    "controller_name": "stat_arb",
+    "controller_type": "generic",
+    "entry_threshold": "2.0",
+    "id": "venue-minimum-only",
+    "interval": "1m",
+    "leverage": 20,
+    "lookback_period": 300,
+    "max_orders_filled_per_side": 2,
+    "max_orders_placed_per_side": 2,
+    "max_position_deviation": "0.1",
+    "min_amount_quote": "78",
+    "pos_hedge_ratio": "1.0",
+    "position_mode": "HEDGE",
+    "quoter_cooldown": 30,
+    "quoter_refresh": 10,
+    "quoter_spread": "0.0001",
+    "sl_global": "0.05",
+    "take_profit": "0.0008",
+    "total_amount_quote": "156",
+    "tp_global": "0.01"
+  },
+  "coverage": [
+    [
+      5985,
+      "Pending \u00b7 BTC/ETH size adaptation and HEDGE reconciliation defect",
+      "A BBO-fixed 78 USDT per-leg sizing adaptation produces venue-admissible orders near the start. Across 102 isolated actionable minutes, one supported both first maker legs. It produced no paired maker round trip before native position hold. Exact HEDGE hold accounting preserved four reported positions after controlled balanced CLOSE receipts. Historical portfolio closure and P&L remain unverified."
+    ]
+  ],
+  "documented_market_source": "https://github.com/hummingbot/hummingbot/pull/7554",
+  "funding_observations": {
+    "BTC-USDT": [
+      {
+        "fundingRate": "0.00010000",
+        "fundingTime": 1793491200000,
+        "markPrice": "77528.51118333",
+        "rateType": "Regular",
+        "symbol": "BTCUSDT"
+      },
+      {
+        "fundingRate": "0.00010000",
+        "fundingTime": 1793520000003,
+        "markPrice": "77930.10000000",
+        "rateType": "Regular",
+        "symbol": "BTCUSDT"
+      },
+      {
+        "fundingRate": "0.00010000",
+        "fundingTime": 1793548800000,
+        "markPrice": "77950.92810145",
+        "rateType": "Regular",
+        "symbol": "BTCUSDT"
+      }
+    ],
+    "ETH-USDT": [
+      {
+        "fundingRate": "-0.00003076",
+        "fundingTime": 1793491200000,
+        "markPrice": "2254.54000000",
+        "rateType": "Regular",
+        "symbol": "ETHUSDT"
+      },
+      {
+        "fundingRate": "0.00001499",
+        "fundingTime": 1793520000003,
+        "markPrice": "2269.16563964",
+        "rateType": "Regular",
+        "symbol": "ETHUSDT"
+      },
+      {
+        "fundingRate": "-0.00001034",
+        "fundingTime": 1793548800000,
+        "markPrice": "2265.78263566",
+        "rateType": "Regular",
+        "symbol": "ETHUSDT"
+      }
+    ]
+  },
+  "hedge_position_accounting_control": {
+    "cause": "Native PositionExecutorConfig has no position_action field, so entry holdings are stored in None side buckets. Native OrderExecutor CLOSE configs do have position_action, so the paired market reductions resolve to explicit direction buckets. The exact lookup treats those labels as different from None, creates new holds and reports both sides after the fixture fills.",
+    "executed_hooks": [
+      "PositionExecutor.early_stop and control_shutdown_process",
+      "StatArb.get_executors_to_reduce_position_on_opposite_signal",
+      "OrderExecutor.control_shutdown_process",
+      "ExecutorOrchestrator._update_positions_from_done_executors and HEDGE bucket resolution",
+      "PositionHold.get_position_summary"
+    ],
+    "fixture_scope": "Entry quantities and prices are anchored to an isolated public-capacity witness; backtest controller exposure, opposite signal and completed market reduction receipts are controlled inputs to native accounting, not historical execution claims.",
+    "hedge_mode_holds_before_reductions": [
+      {
+        "client_order_ids": [
+          "native-entry-0"
+        ],
+        "lookup_side": null,
+        "pair": "BTC-USDT",
+        "quantity": "0.001",
+        "reported_side": "SELL"
+      },
+      {
+        "client_order_ids": [
+          "native-entry-1"
+        ],
+        "lookup_side": null,
+        "pair": "ETH-USDT",
+        "quantity": "0.034",
+        "reported_side": "BUY"
+      }
+    ],
+    "hedge_mode_report_after_balanced_close_receipts": [
+      {
+        "client_order_ids": [
+          "native-entry-0"
+        ],
+        "lookup_side": null,
+        "pair": "BTC-USDT",
+        "quantity": "0.001",
+        "reported_side": "SELL"
+      },
+      {
+        "client_order_ids": [
+          "native-entry-1"
+        ],
+        "lookup_side": null,
+        "pair": "ETH-USDT",
+        "quantity": "0.034",
+        "reported_side": "BUY"
+      },
+      {
+        "client_order_ids": [
+          "native-reduction-0"
+        ],
+        "lookup_side": "SELL",
+        "pair": "BTC-USDT",
+        "quantity": "0.001",
+        "reported_side": "BUY"
+      },
+      {
+        "client_order_ids": [
+          "native-reduction-1"
+        ],
+        "lookup_side": "BUY",
+        "pair": "ETH-USDT",
+        "quantity": "0.034",
+        "reported_side": "SELL"
+      }
+    ],
+    "oneway_routing_control_after_same_receipts": [
+      {
+        "client_order_ids": [
+          "native-entry-0",
+          "native-reduction-0"
+        ],
+        "lookup_side": null,
+        "pair": "BTC-USDT",
+        "quantity": "0",
+        "reported_side": "BUY"
+      },
+      {
+        "client_order_ids": [
+          "native-entry-1",
+          "native-reduction-1"
+        ],
+        "lookup_side": null,
+        "pair": "ETH-USDT",
+        "quantity": "0",
+        "reported_side": "BUY"
+      }
+    ],
+    "quote_gap_control_with_initial_pair_reported_held": [
+      {
+        "held_entry_notional": "77.78470",
+        "new_raw_quote_size": "78.00000000000000000000000003",
+        "pair": "BTC-USDT",
+        "target_gap": "0.21530"
+      },
+      {
+        "held_entry_notional": "76.77098",
+        "new_raw_quote_size": "78.00000000000000000000000000",
+        "pair": "ETH-USDT",
+        "target_gap": "1.22902"
+      }
+    ],
+    "remaining": "The source HEDGE accounting path needs a source-authorized handling of side identity, or separately sourced historical account-level position reconciliation. A quote-size adjustment alone cannot produce a verified native HEDGE flat state.",
+    "repeated_close_requests_from_residual_hedge_report": [
+      {
+        "pair": "BTC-USDT",
+        "quantity": "0.001",
+        "side": "BUY"
+      },
+      {
+        "pair": "ETH-USDT",
+        "quantity": "0.034",
+        "side": "SELL"
+      }
+    ]
+  },
+  "official_binance_aggregate_trade_cross_checks": {
+    "BTC-USDT/8224617436": {
+      "agg_trade_id": "3503855005",
+      "first_trade_id": "8224617436",
+      "is_buyer_maker": "false",
+      "last_trade_id": "8224617438",
+      "price": "77784.8",
+      "quantity": "0.041",
+      "transact_time": "1793535727487"
+    },
+    "ETH-USDT/8922523325": {
+      "agg_trade_id": "3136639273",
+      "first_trade_id": "8922523325",
+      "is_buyer_maker": "true",
+      "last_trade_id": "8922523327",
+      "price": "2257.96",
+      "quantity": "0.762",
+      "transact_time": "1793535725891"
+    }
+  },
+  "prior_evidence": "research/nonpine-round68-hummingbot-stat-arb-5985.json",
+  "prospective_shared_quote_usdt": "78",
+  "public_market_files": {
+    "BTCUSDT-1m-2026-11-01.zip": {
+      "sha256": "20caedd6ab76f4f03ee8707bd0c4cfe97104f86a5a05a019e75062ee6e918a3c",
+      "url": "https://data.binance.vision/data/futures/um/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-11-01.zip"
+    },
+    "BTCUSDT-aggTrades-2026-11-01.zip": {
+      "sha256": "531d1668bbf26779e6f7ce572988e5517f6fb150fd5498b8b22f43303325f114",
+      "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2026-11-01.zip"
+    },
+    "BTCUSDT-funding.json": {
+      "sha256": "d9e6a7662117a982345a3ee81ca0467cde29783502a36ef219ea89d5ea05679a",
+      "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&startTime=1793491200000&endTime=1793577599999"
+    },
+    "BTCUSDT-fundingRate-2026-11.zip": {
+      "sha256": "984610400ab023b5f275c6cb8fcc748270d56738524f70809111349d462fe6d2",
+      "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2026-11.zip"
+    },
+    "BTCUSDT-quotes.csv.gz": {
+      "sha256": "d06e2c9e412b2de4b38c1880a515a7cf85a9aea4c02966fa5f900762e155788b",
+      "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2026/11/01/BTCUSDT.csv.gz"
+    },
+    "BTCUSDT-trades.csv.gz": {
+      "sha256": "635a750afca5659cf7848487a1a8105e9dd8a38ce57254689b77ee7ec596efc4",
+      "url": "https://datasets.tardis.dev/v1/binance-futures/trades/2026/11/01/BTCUSDT.csv.gz"
+    },
+    "ETHUSDT-1m-2026-11-01.zip": {
+      "sha256": "01cc6cc4bfd0db00866f3061f0c232ed53727896971638ff4a49ffba60fb53e1",
+      "url": "https://data.binance.vision/data/futures/um/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2026-11-01.zip"
+    },
+    "ETHUSDT-aggTrades-2026-11-01.zip": {
+      "sha256": "0364d84c58b57a79d0ab069611a40b1c17e455587a20cdb17d2c9f814f5d446c",
+      "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2026-11-01.zip"
+    },
+    "ETHUSDT-funding.json": {
+      "sha256": "537ad8d20c1f2ca42c30d50faa13fb285fd4312a31a18ae4706922e4f19bb1a1",
+      "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=ETHUSDT&startTime=1793491200000&endTime=1793577599999"
+    },
+    "ETHUSDT-fundingRate-2026-11.zip": {
+      "sha256": "6ae184c75e02e5f3e58daa7d540d83a1dcbd56cc029d89070dc03830b2bc51bd",
+      "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2026-11.zip"
+    },
+    "ETHUSDT-quotes.csv.gz": {
+      "sha256": "798bbed224a71fef1e4ece89d2c5255d6cd0526efd43c01d1f55b3b4a26cec7b",
+      "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2026/11/01/ETHUSDT.csv.gz"
+    },
+    "ETHUSDT-trades.csv.gz": {
+      "sha256": "4379645aa8e5c0172a284e3d138629bcb1348296b10bf794f1fb9ff98a5627bb",
+      "url": "https://datasets.tardis.dev/v1/binance-futures/trades/2026/11/01/ETHUSDT.csv.gz"
+    },
+    "binance-futures-rules-20261031.json": {
+      "sha256": "eb5f3908625ff68bc938190e627eecef60dd7f6f07ae31b9550db62a10c94eb1",
+      "url": "https://web.archive.org/web/20261031014945id_/https://fapi.binance.com/fapi/v1/exchangeInfo"
+    }
+  },
+  "published_market": "Binance perpetual SOL-USDT dominant / POPCAT-USDT hedge, 10 USDT per order",
+  "quote_admission_replay": {
+    "exact_admission_and_capacity_counts": {
+      "BTC-USDT": {
+        "complete_strict_through_capacity_before_refresh": 5,
+        "connector_minimum_rejected": 44,
+        "no_complete_strict_through_capacity_before_refresh": 51,
+        "post_only_rejected": 2
+      },
+      "ETH-USDT": {
+        "complete_strict_through_capacity_before_refresh": 21,
+        "no_complete_strict_through_capacity_before_refresh": 76,
+        "post_only_rejected": 5
+      }
+    },
+    "filled_legs_per_isolated_signal_minute": {
+      "0": 77,
+      "1": 24,
+      "2": 1
+    },
+    "first_actionable_minute": {
+      "decision_at": "2026-11-01T07:15:00+00:00",
+      "decision_unix": 1793517300,
+      "orders": [
+        {
+          "ack_book": {
+            "ask": "77872.3",
+            "ask_size": "12.906",
+            "bid": "77872.2",
+            "bid_size": "4.648",
+            "local_receipt_us": 1793517301224374
+          },
+          "ack_us": 1793517301250000,
+          "disposition": "no_full_capacity",
+          "native_limit_price": "77880.037225",
+          "native_raw_quantity": "0.001001640507369441617521003952",
+          "pair": "BTC-USDT",
+          "quantized_limit": "77880.00",
+          "quantized_quantity": "0.001",
+          "side": "SELL",
+          "strict_through_entry_capacity": null
+        },
+        {
+          "ack_book": {
+            "ask": "2265.65",
+            "ask_size": "276.946",
+            "bid": "2265.64",
+            "bid_size": "73.807",
+            "local_receipt_us": 1793517301210788
+          },
+          "ack_us": 1793517301250000,
+          "disposition": "no_full_capacity",
+          "native_limit_price": "2265.4184355",
+          "native_raw_quantity": "0.03442728229709420496150102951",
+          "pair": "ETH-USDT",
+          "quantized_limit": "2265.41",
+          "quantized_quantity": "0.034",
+          "side": "BUY",
+          "strict_through_entry_capacity": null
+        }
+      ],
+      "signal": -1,
+      "z_score": "-2.080193254941351"
+    },
+    "isolated_complete_both_maker_TPs": 0,
+    "paired_capacity_windows": [
+      {
+        "decision_at": "2026-11-01T12:22:00+00:00",
+        "decision_unix": 1793535720,
+        "orders": [
+          {
+            "ack_book": {
+              "ask": "77780",
+              "ask_size": "6.745",
+              "bid": "77779.9",
+              "bid_size": "8.94",
+              "local_receipt_us": 1793535721242848
+            },
+            "ack_us": 1793535721250000,
+            "disposition": "strict_through_capacity",
+            "native_limit_price": "77784.727695",
+            "native_raw_quantity": "0.001002867816236044226470696010",
+            "pair": "BTC-USDT",
+            "quantized_limit": "77784.70",
+            "quantized_quantity": "0.001",
+            "side": "SELL",
+            "strict_through_entry_capacity": {
+              "aggressor": "buy",
+              "exchange_us": 1793535727487000,
+              "local_receipt_us": 1793535727490614,
+              "print_price": "77784.8",
+              "print_size": "0.002",
+              "trade_id": 8224617436
+            },
+            "strict_through_take_profit_capacity_before_hold": null,
+            "take_profit_ack_us": 1793535728250000,
+            "take_profit_candidate": "77722.40",
+            "take_profit_post_only_admitted": true
+          },
+          {
+            "ack_book": {
+              "ask": "2258.05",
+              "ask_size": "239.645",
+              "bid": "2258.04",
+              "bid_size": "59.639",
+              "local_receipt_us": 1793535721226542
+            },
+            "ack_us": 1793535721250000,
+            "disposition": "strict_through_capacity",
+            "native_limit_price": "2257.9791795",
+            "native_raw_quantity": "0.03454070821736733378944781364",
+            "pair": "ETH-USDT",
+            "quantized_limit": "2257.97",
+            "quantized_quantity": "0.034",
+            "side": "BUY",
+            "strict_through_entry_capacity": {
+              "aggressor": "sell",
+              "exchange_us": 1793535725891000,
+              "local_receipt_us": 1793535725893462,
+              "print_price": "2257.96",
+              "print_size": "0.376",
+              "trade_id": 8922523325
+            },
+            "strict_through_take_profit_capacity_before_hold": null,
+            "take_profit_ack_us": 1793535726250000,
+            "take_profit_candidate": "2259.77",
+            "take_profit_post_only_admitted": true
+          }
+        ],
+        "signal": -1,
+        "z_score": "-4.813877634954325"
+      }
+    ],
+    "quotes_read_near_windows": {
+      "BTC-USDT": 65778,
+      "ETH-USDT": 69755
+    },
+    "trade_prints_read_near_windows": {
+      "BTC-USDT": 84346,
+      "ETH-USDT": 122800
+    }
+  },
+  "r68_verifier_sha256": "2fce81e57bd216898f4d69cdf3f65cbcdce8eb5250539b4b334731554af2628c",
+  "remaining": "A published or explicitly qualified BTC/ETH deployment with supported HEDGE accounting, paired execution traces and matched dated fees/funding. The isolated capacity and controlled receipt fixture supply no performance figures.",
+  "results": [],
+  "scope": [
+    "The active scanner uses exact pinned signal and quote selection with each actionable minute initialized flat. It applies native lot/notional admission through PositionExecutor and the Binance USD-M inherited order path.",
+    "A modeled 1s executor start and additional 250ms acknowledgment are predeclared. A maker candidate must remain noncrossing at acknowledgment and strictly worse-priced subsequent contra-aggressor size must cover the full amount in one observed public print. Entry capacity must precede native 10s quote refresh; TP capacity must precede native 30s position hold. Tape witnesses are isolated attempts, without a full 1s multi-order strategy simulation.",
+    "The accounting fixture exercises the exact next conditional hold and market reduction paths with controlled fully filled order receipts. A supplied opposite signal selects the real reduction rule. Venue receipts are deliberately hypothetical for the market closes. The accounted residual is a software observation and does not imply the exchange position stayed open.",
+    "The published defaults, original relative pair choice, pair beta versus deployed hedge, runtime native backtester defects and probe limitations remain in Round 68. Futures parameters and qualification remain explicit."
+  ],
+  "sizing_capital_target_usdt": "156 (native controller target; remaining amounts are not capped per order)",
+  "sizing_clock": "2026-11-01T05:00:00+00:00",
+  "sizing_inputs": {
+    "BTC-USDT": {
+      "ask": "77770.3",
+      "bid": "77770.2",
+      "market_receipt_us": 1793509199984372,
+      "mid": "77770.25",
+      "min_base_quantity": "0.001",
+      "ordinary_min_notional": "50",
+      "required_quote_ceiling_usdt": "78"
+    },
+    "ETH-USDT": {
+      "ask": "2265.49",
+      "bid": "2265.48",
+      "market_receipt_us": 1793509199688375,
+      "mid": "2265.485",
+      "min_base_quantity": "0.009",
+      "ordinary_min_notional": "20",
+      "required_quote_ceiling_usdt": "21"
+    }
+  },
+  "sizing_rule": "At the common first 300-bar closed cutoff, require timestamp-causal quote midpoints. Compute sufficient base quantity for both size and notional using the lower maker limit, round to lot increments, then round required quote up to the next whole USDT and take the maximum across both legs. Freeze the common per-order value for every subsequent attempt.",
+  "source_files": {
+    "backtesting_data_provider.py": {
+      "sha256": "e1060d4bc0d32621aa7d58f87f37a649a609fe7dff9ed997bc4038533b9478e7",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/backtesting/backtesting_data_provider.py"
+    },
+    "backtesting_engine_base.py": {
+      "sha256": "850265b79f666c0df3e66ed4677b7156d81c413813b4559c8b526260abcfa308",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/backtesting/backtesting_engine_base.py"
+    },
+    "binance_perpetual_derivative.py": {
+      "sha256": "38aa4dd903f184c1cfeeb2c43114964494975d45cd77b383a7bab9b391876edd",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/connector/derivative/binance_perpetual/binance_perpetual_derivative.py"
+    },
+    "client_config.py": {
+      "sha256": "30021373812e03931b936f94492273285e562e52c8834c2448e240e154f8e4e0",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/client/config/config_data_types.py"
+    },
+    "connector_base.pyx": {
+      "sha256": "81a8b6af73c59f524630c6784a9d7855d8474be8c6172fd605df0aa311c65010",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/connector/connector_base.pyx"
+    },
+    "controller_base.py": {
+      "sha256": "1ea9e474c8495373bba65ca8e1918e506a512548c6fd58ca5a2d3081e69b7ee2",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/controllers/controller_base.py"
+    },
+    "exchange_py_base.py": {
+      "sha256": "f566952170cce7dd3305d7e5f218d32c512bba4adba52b7c2b82e021d59501e9",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/connector/exchange_py_base.py"
+    },
+    "executor_data.py": {
+      "sha256": "9f9c60a70e25e7dee4288bbfcef43a228ffe7e2ae544fd19943e5df4b09a3b1a",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/executors/data_types.py"
+    },
+    "executor_orchestrator.py": {
+      "sha256": "bc026ea13f71e8ef02e96a8c93818269a6c7788cad309c72630cc23ca6796d6c",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/executors/executor_orchestrator.py"
+    },
+    "executors_model.py": {
+      "sha256": "bb567313b858df2f908f7570199ff661b3f353d51fa6692ec40476ddeda584d6",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/models/executors.py"
+    },
+    "order_data.py": {
+      "sha256": "ff62fbd7c774754ba872d9692129f06e473821638277d850d80480f1cd67b409",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/executors/order_executor/data_types.py"
+    },
+    "order_executor.py": {
+      "sha256": "7ba680564d3b68edf78f8d80a885d599598035c7c6748abd9a37c89c293a4b09",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/executors/order_executor/order_executor.py"
+    },
+    "perpetual_derivative_py_base.py": {
+      "sha256": "330ce8b40deb1f6d7e08b5515a37ec737ea247650b870406ed4d4e0b98e5fa2e",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/connector/perpetual_derivative_py_base.py"
+    },
+    "position_data.py": {
+      "sha256": "54f4b904726db51de8ce7e0221f4c09e46b780aeb0b1dac15f7465fa246a563f",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/executors/position_executor/data_types.py"
+    },
+    "position_executor.py": {
+      "sha256": "09aef3092e616822568272e2b75181267913240398779f4cf57791cddae60c09",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/executors/position_executor/position_executor.py"
+    },
+    "stat_arb.py": {
+      "sha256": "8f2d70b2cb39a20a2d4ba6cffff6442adcb3578ef79023ce970eb1da08645aa3",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/controllers/generic/stat_arb.py"
+    },
+    "trade_common.py": {
+      "sha256": "b06a787e9ca30d07d9a319a1daa8bcdced727d5be84cacef32893c76e07b680b",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/core/data_type/common.py"
+    },
+    "validation.py": {
+      "sha256": "31ca6612070fdd46816625a93458e1a5e11709ce5a47c7f289f1bcc19999e09b",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/executors/validation.py"
+    }
+  },
+  "source_only_settings_changes": [
+    "id",
+    "total_amount_quote",
+    "connector_pair_dominant",
+    "connector_pair_hedge",
+    "min_amount_quote"
+  ],
+  "strategy_id": 5985,
+  "versions": {
+    "pandas": "2.2.3",
+    "pydantic": "2.12.5"
+  }
+}

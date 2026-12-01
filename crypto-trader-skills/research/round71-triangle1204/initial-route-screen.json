@@ -1,0 +1,888 @@
+{
+  "criterion": "Authored 0.5% fee-adjusted maker spread plus unchanged Buy-only placement condition at source taker size 1. Gate pass is no fill/closure.",
+  "dataset_clock": "max(exchange timestamp, archive local capture time), 500 ms grid, test freshness sensitivities 500ms and 5s separately. This age is distinct from the 60 ms strategy API wait gate.",
+  "routes": [
+    {
+      "venue": "Binance",
+      "day": "2022-06-01",
+      "route": [
+        "ETHDAI",
+        "ETHBTC",
+        "BTCDAI"
+      ],
+      "mode_considered": "Buy only, reversed conversion leg, no change to authored price thresholds",
+      "files": [
+        "binance-2022-06-01-ETHDAI-book5.csv.gz",
+        "binance-2022-06-01-ETHBTC-book5.csv.gz",
+        "binance-2022-06-01-BTCDAI-book5.csv.gz"
+      ],
+      "archive_usable_snapshot_rows": [
+        222324,
+        445775,
+        221392
+      ],
+      "stats": {
+        "half_second": {
+          "grid_polls": 172800,
+          "usable_route_polls": 58271,
+          "maker_spread_gate_passes": 1,
+          "buy_signal_and_capacity_passes": 1,
+          "maximum_maker_spread_fee_adjusted": 0.005492337132465935,
+          "longest_qualified_runs": [
+            {
+              "first_us": 1654097738500000,
+              "first_utc": "2022-06-01T15:35:38.500000+00:00",
+              "last_us": 1654097738500000,
+              "duration_polls": 1,
+              "at_launch": {
+                "maker_bid": 1870.0,
+                "maker_ask": 1883.15,
+                "spread_fee_adjusted": 0.005492337132465935,
+                "synthetic_bid_worst_depth": 1876.8461665920559,
+                "placement_target": 1875.513849376216,
+                "depth_source_asof_us": [
+                  1654097738434710,
+                  1654097738435117,
+                  1654097738438805
+                ],
+                "positive_quantity_at_source_maker_price_post_requires_later_fill": true
+              }
+            }
+          ]
+        },
+        "five_seconds": {
+          "grid_polls": 172800,
+          "usable_route_polls": 155578,
+          "maker_spread_gate_passes": 1,
+          "buy_signal_and_capacity_passes": 1,
+          "maximum_maker_spread_fee_adjusted": 0.005492337132465935,
+          "longest_qualified_runs": [
+            {
+              "first_us": 1654097738500000,
+              "first_utc": "2022-06-01T15:35:38.500000+00:00",
+              "last_us": 1654097738500000,
+              "duration_polls": 1,
+              "at_launch": {
+                "maker_bid": 1870.0,
+                "maker_ask": 1883.15,
+                "spread_fee_adjusted": 0.005492337132465935,
+                "synthetic_bid_worst_depth": 1876.8461665920559,
+                "placement_target": 1875.513849376216,
+                "depth_source_asof_us": [
+                  1654097738434710,
+                  1654097738435117,
+                  1654097738438805
+                ],
+                "positive_quantity_at_source_maker_price_post_requires_later_fill": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "venue": "Binance",
+      "day": "2022-06-01",
+      "route": [
+        "ETHUSDP",
+        "ETHBTC",
+        "BTCUSDP"
+      ],
+      "mode_considered": "Buy only, reversed conversion leg, no change to authored price thresholds",
+      "files": [
+        "binance-2022-06-01-ETHUSDP-book5.csv.gz",
+        "binance-2022-06-01-ETHBTC-book5.csv.gz",
+        "binance-2022-06-01-BTCUSDP-book5.csv.gz"
+      ],
+      "archive_usable_snapshot_rows": [
+        118124,
+        445775,
+        111515
+      ],
+      "stats": {
+        "half_second": {
+          "grid_polls": 172800,
+          "usable_route_polls": 30208,
+          "maker_spread_gate_passes": 34,
+          "buy_signal_and_capacity_passes": 6,
+          "maximum_maker_spread_fee_adjusted": 0.02576917576270095,
+          "longest_qualified_runs": [
+            {
+              "first_us": 1654103307500000,
+              "first_utc": "2022-06-01T17:08:27.500000+00:00",
+              "last_us": 1654103307500000,
+              "duration_polls": 1,
+              "at_launch": {
+                "maker_bid": 1821.21,
+                "maker_ask": 1839.6,
+                "spread_fee_adjusted": 0.008510618939416494,
+                "synthetic_bid_worst_depth": 1830.1888406040837,
+                "placement_target": 1828.7804071147575,
+                "depth_source_asof_us": [
+                  1654103307308826,
+                  1654103307406131,
+                  1654103307405038
+                ],
+                "positive_quantity_at_source_maker_price_post_requires_later_fill": true
+              }
+            },
+            {
+              "first_us": 1654103308500000,
+              "first_utc": "2022-06-01T17:08:28.500000+00:00",
+              "last_us": 1654103308500000,
+              "duration_polls": 1,
+              "at_launch": {
+                "maker_bid": 1821.22,
+                "maker_ask": 1839.6,
+                "spread_fee_adjusted": 0.008505174815009843,
+                "synthetic_bid_worst_depth": 1829.9773157287018,
+                "placement_target": 1828.78647972898,
+                "depth_source_asof_us": [
+                  1654103308407070,
+                  1654103308408292,
+                  1654103308307900
+                ],
+                "positive_quantity_at_source_maker_price_post_requires_later_fill": true
+              }
+            },
+            {
+              "first_us": 1654103310500000,
+              "first_utc": "2022-06-01T17:08:30.500000+00:00",
+              "last_us": 1654103310500000,
+              "duration_polls": 1,
+              "at_launch": {
+                "maker_bid": 1821.22,
+                "maker_ask": 1839.61,
+                "spread_fee_adjusted": 0.008510564516224667,
+                "synthetic_bid_worst_depth": 1830.575450296488,
+                "placement_target": 1828.7904090063882,
+                "depth_source_asof_us": [
+                  1654103310207242,
+                  1654103310406266,
+                  1654103310406311
+                ],
+                "positive_quantity_at_source_maker_price_post_requires_later_fill": true
+              }
+            },
+            {
+              "first_us": 1654103317500000,
+              "first_utc": "2022-06-01T17:08:37.500000+00:00",
+              "last_us": 1654103317500000,
+              "duration_polls": 1,
+              "at_launch": {
+                "maker_bid": 1821.25,
+                "maker_ask": 1838.85,
+                "spread_fee_adjusted": 0.008084441121307778,
+                "synthetic_bid_worst_depth": 1830.5333582256958,
+                "placement_target": 1828.5098699933903,
+                "depth_source_asof_us": [
+                  1654103317408307,
+                  1654103317409466,
+                  1654103317407938
+                ],
+                "positive_quantity_at_source_maker_price_post_requires_later_fill": true
+              }
+            },
+            {
+              "first_us": 1654115355000000,
+              "first_utc": "2022-06-01T20:29:15+00:00",
+              "last_us": 1654115355000000,
+              "duration_polls": 1,
+              "at_launch": {
+                "maker_bid": 1738.02,
+                "maker_ask": 1786.67,
+                "spread_fee_adjusted": 0.02576917576270095,
+                "synthetic_bid_worst_depth": 1771.2422247897846,
+                "placement_target": 1757.2518883464936,
+                "depth_source_asof_us": [
+                  1654115354909910,
+                  1654115354909640,
+                  1654115354908572
+                ],
+                "positive_quantity_at_source_maker_price_post_requires_later_fill": true
+              }
+            },
+            {
+              "first_us": 1654126582500000,
+              "first_utc": "2022-06-01T23:36:22.500000+00:00",
+              "last_us": 1654126582500000,
+              "duration_polls": 1,
+              "at_launch": {
+                "maker_bid": 1812.24,
+                "maker_ask": 1829.65,
+                "spread_fee_adjusted": 0.008028639193165238,
+                "synthetic_bid_worst_depth": 1821.0300288726455,
+                "placement_target": 1819.4234733828962,
+                "depth_source_asof_us": [
+                  1654126582269777,
+                  1654126582367251,
+                  1654126582463990
+                ],
+                "positive_quantity_at_source_maker_price_post_requires_later_fill": true
+              }
+            }
+          ]
+        },
+        "five_seconds": {
+          "grid_polls": 172800,
+          "usable_route_polls": 130811,
+          "maker_spread_gate_passes": 35,
+          "buy_signal_and_capacity_passes": 6,
+          "maximum_maker_spread_fee_adjusted": 0.02576917576270095,
+          "longest_qualified_runs": [
+            {
+              "first_us": 1654103307500000,
+              "first_utc": "2022-06-01T17:08:27.500000+00:00",
+              "last_us": 1654103307500000,
+              "duration_polls": 1,
+              "at_launch": {
+                "maker_bid": 1821.21,
+                "maker_ask": 1839.6,
+                "spread_fee_adjusted": 0.008510618939416494,
+                "synthetic_bid_worst_depth": 1830.1888406040837,
+                "placement_target": 1828.7804071147575,
+                "depth_source_asof_us": [
+                  1654103307308826,
+                  1654103307406131,
+                  1654103307405038
+                ],
+                "positive_quantity_at_source_maker_price_post_requires_later_fill": true
+              }
+            },
+            {
+              "first_us": 1654103308500000,
+              "first_utc": "2022-06-01T17:08:28.500000+00:00",
+              "last_us": 1654103308500000,
+              "duration_polls": 1,
+              "at_launch": {
+                "maker_bid": 1821.22,
+                "maker_ask": 1839.6,
+                "spread_fee_adjusted": 0.008505174815009843,
+                "synthetic_bid_worst_depth": 1829.9773157287018,
+                "placement_target": 1828.78647972898,
+                "depth_source_asof_us": [
+                  1654103308407070,
+                  1654103308408292,
+                  1654103308307900
+                ],
+                "positive_quantity_at_source_maker_price_post_requires_later_fill": true
+              }
+            },
+            {
+              "first_us": 1654103310500000,
+              "first_utc": "2022-06-01T17:08:30.500000+00:00",
+              "last_us": 1654103310500000,
+              "duration_polls": 1,
+              "at_launch": {
+                "maker_bid": 1821.22,
+                "maker_ask": 1839.61,
+                "spread_fee_adjusted": 0.008510564516224667,
+                "synthetic_bid_worst_depth": 1830.575450296488,
+                "placement_target": 1828.7904090063882,
+                "depth_source_asof_us": [
+                  1654103310207242,
+                  1654103310406266,
+                  1654103310406311
+                ],
+                "positive_quantity_at_source_maker_price_post_requires_later_fill": true
+              }
+            },
+            {
+              "first_us": 1654103317500000,
+              "first_utc": "2022-06-01T17:08:37.500000+00:00",
+              "last_us": 1654103317500000,
+              "duration_polls": 1,
+              "at_launch": {
+                "maker_bid": 1821.25,
+                "maker_ask": 1838.85,
+                "spread_fee_adjusted": 0.008084441121307778,
+                "synthetic_bid_worst_depth": 1830.5333582256958,
+                "placement_target": 1828.5098699933903,
+                "depth_source_asof_us": [
+                  1654103317408307,
+                  1654103317409466,
+                  1654103317407938
+                ],
+                "positive_quantity_at_source_maker_price_post_requires_later_fill": true
+              }
+            },
+            {
+              "first_us": 1654115355000000,
+              "first_utc": "2022-06-01T20:29:15+00:00",
+              "last_us": 1654115355000000,
+              "duration_polls": 1,
+              "at_launch": {
+                "maker_bid": 1738.02,
+                "maker_ask": 1786.67,
+                "spread_fee_adjusted": 0.02576917576270095,
+                "synthetic_bid_worst_depth": 1771.2422247897846,
+                "placement_target": 1757.2518883464936,
+                "depth_source_asof_us": [
+                  1654115354909910,
+                  1654115354909640,
+                  1654115354908572
+                ],
+                "positive_quantity_at_source_maker_price_post_requires_later_fill": true
+              }
+            },
+            {
+              "first_us": 1654126582500000,
+              "first_utc": "2022-06-01T23:36:22.500000+00:00",
+              "last_us": 1654126582500000,
+              "duration_polls": 1,
+              "at_launch": {
+                "maker_bid": 1812.24,
+                "maker_ask": 1829.65,
+                "spread_fee_adjusted": 0.008028639193165238,
+                "synthetic_bid_worst_depth": 1821.0300288726455,
+                "placement_target": 1819.4234733828962,
+                "depth_source_asof_us": [
+                  1654126582269777,
+                  1654126582367251,
+                  1654126582463990
+                ],
+                "positive_quantity_at_source_maker_price_post_requires_later_fill": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "venue": "Binance",
+      "day": "2022-06-01",
+      "route": [
+        "ETHTUSD",
+        "ETHBTC",
+        "BTCTUSD"
+      ],
+      "mode_considered": "Buy only, reversed conversion leg, no change to authored price thresholds",
+      "files": [
+        "binance-2022-06-01-ETHTUSD-book5.csv.gz",
+        "binance-2022-06-01-ETHBTC-book5.csv.gz",
+        "binance-2022-06-01-BTCTUSD-book5.csv.gz"
+      ],
+      "archive_usable_snapshot_rows": [
+        102565,
+        445775,
+        80455
+      ],
+      "stats": {
+        "half_second": {
+          "grid_polls": 172800,
+          "usable_route_polls": 24730,
+          "maker_spread_gate_passes": 79,
+          "buy_signal_and_capacity_passes": 9,
+          "maximum_maker_spread_fee_adjusted": 0.03270504105140768,
+          "longest_qualified_runs": [
+            {
+              "first_us": 1654097209500000,
+              "first_utc": "2022-06-01T15:26:49.500000+00:00",
+              "last_us": 1654097210000000,
+              "duration_polls": 2,
+              "at_launch": {
+                "maker_bid": 1880.06,
+                "maker_ask": 1897.22,
+                "spread_fee_adjusted": 0.007557264494897089,
+                "synthetic_bid_worst_depth": 1888.9605401382692,
+                "placement_target": 1887.1575517077165,
+                "depth_source_asof_us": [
+                  1654097209316953,
+                  1654097209421488,
+                  1654097209019390
+                ],
+                "positive_quantity_at_source_maker_price_post_requires_later_fill": true
+              }
+            },
+            {
+              "first_us": 1654094231000000,
+              "first_utc": "2022-06-01T14:37:11+00:00",
+              "last_us": 1654094231000000,
+              "duration_polls": 1,
+              "at_launch": {
+                "maker_bid": 1883.24,
+                "maker_ask": 1901.44,
+                "spread_fee_adjusted": 0.008084935504051467,
+                "synthetic_bid_worst_depth": 1891.637071999309,
+                "placement_target": 1890.7473473376415,
+                "depth_source_asof_us": [
+                  1654094230927955,
+                  1654094230925489,
+                  1654094230726397
+                ],
+                "positive_quantity_at_source_maker_price_post_requires_later_fill": true
+              }
+            },
+            {
+              "first_us": 1654094580500000,
+              "first_utc": "2022-06-01T14:43:00.500000+00:00",
+              "last_us": 1654094580500000,
+              "duration_polls": 1,
+              "at_launch": {
+                "maker_bid": 1883.46,
+                "maker_ask": 1907.87,
+                "spread_fee_adjusted": 0.011312452901475308,
+                "synthetic_bid_worst_depth": 1900.4320927517274,
+                "placement_target": 1893.4016079824876,
+                "depth_source_asof_us": [
+                  1654094580463644,
+                  1654094580463785,
+                  1654094580161775
+                ],
+                "positive_quantity_at_source_maker_price_post_requires_later_fill": true
+              }
+            },
+            {
+              "first_us": 1654095078000000,
+              "first_utc": "2022-06-01T14:51:18+00:00",
+              "last_us": 1654095078000000,
+              "duration_polls": 1,
+              "at_launch": {
+                "maker_bid": 1880.02,
+                "maker_ask": 1897.74,
+                "spread_fee_adjusted": 0.007850313209418768,
+                "synthetic_bid_worst_depth": 1890.8205822131938,
+                "placement_target": 1887.3379409597408,
+                "depth_source_asof_us": [
+                  1654095077983330,
+                  1654095077885586,
+                  1654095077984410
+                ],
+                "positive_quantity_at_source_maker_price_post_requires_later_fill": true
+              }
+            },
+            {
+              "first_us": 1654097193000000,
+              "first_utc": "2022-06-01T15:26:33+00:00",
+              "last_us": 1654097193000000,
+              "duration_polls": 1,
+              "at_launch": {
+                "maker_bid": 1880.03,
+                "maker_ask": 1899.77,
+                "spread_fee_adjusted": 0.008905203460831646,
+                "synthetic_bid_worst_depth": 1891.74013614899,
+                "placement_target": 1888.1418649798857,
+                "depth_source_asof_us": [
+                  1654097192912111,
+                  1654097192911807,
+                  1654097192910913
+                ],
+                "positive_quantity_at_source_maker_price_post_requires_later_fill": true
+              }
+            },
+            {
+              "first_us": 1654100645000000,
+              "first_utc": "2022-06-01T16:24:05+00:00",
+              "last_us": 1654100645000000,
+              "duration_polls": 1,
+              "at_launch": {
+                "maker_bid": 1839.41,
+                "maker_ask": 1853.87,
+                "spread_fee_adjusted": 0.006310482455934039,
+                "synthetic_bid_worst_depth": 1847.265034098922,
+                "placement_target": 1845.4360655830683,
+                "depth_source_asof_us": [
+                  1654100644903641,
+                  1654100644898535,
+                  1654100644995384
+                ],
+                "positive_quantity_at_source_maker_price_post_requires_later_fill": true
+              }
+            },
+            {
+              "first_us": 1654100911500000,
+              "first_utc": "2022-06-01T16:28:31.500000+00:00",
+              "last_us": 1654100911500000,
+              "duration_polls": 1,
+              "at_launch": {
+                "maker_bid": 1848.18,
+                "maker_ask": 1860.43,
+                "spread_fee_adjusted": 0.005093257600085844,
+                "synthetic_bid_worst_depth": 1854.491907151787,
+                "placement_target": 1853.33426170958,
+                "depth_source_asof_us": [
+                  1654100911407706,
+                  1654100911407305,
+                  1654100911205627
+                ],
+                "positive_quantity_at_source_maker_price_post_requires_later_fill": true
+              }
+            },
+            {
+              "first_us": 1654110199500000,
+              "first_utc": "2022-06-01T19:03:19.500000+00:00",
+              "last_us": 1654110199500000,
+              "duration_polls": 1,
+              "at_launch": {
+                "maker_bid": 1791.52,
+                "maker_ask": 1812.79,
+                "spread_fee_adjusted": 0.010249782394690186,
+                "synthetic_bid_worst_depth": 1803.6435193859775,
+                "placement_target": 1800.2142248693408,
+                "depth_source_asof_us": [
+                  1654110199456983,
+                  1654110199457847,
+                  1654110199257479
+                ],
+                "positive_quantity_at_source_maker_price_post_requires_later_fill": true
+              }
+            }
+          ]
+        },
+        "five_seconds": {
+          "grid_polls": 172800,
+          "usable_route_polls": 121555,
+          "maker_spread_gate_passes": 152,
+          "buy_signal_and_capacity_passes": 20,
+          "maximum_maker_spread_fee_adjusted": 0.03270504105140768,
+          "longest_qualified_runs": [
+            {
+              "first_us": 1654094580000000,
+              "first_utc": "2022-06-01T14:43:00+00:00",
+              "last_us": 1654094584500000,
+              "duration_polls": 10,
+              "at_launch": {
+                "maker_bid": 1882.27,
+                "maker_ask": 1907.87,
+                "spread_fee_adjusted": 0.011937121426980104,
+                "synthetic_bid_worst_depth": 1900.4320927517274,
+                "placement_target": 1892.6759973850094,
+                "depth_source_asof_us": [
+                  1654094579966518,
+                  1654094579966396,
+                  1654094579462359
+                ],
+                "positive_quantity_at_source_maker_price_post_requires_later_fill": true
+              }
+            },
+            {
+              "first_us": 1654097209500000,
+              "first_utc": "2022-06-01T15:26:49.500000+00:00",
+              "last_us": 1654097210000000,
+              "duration_polls": 2,
+              "at_launch": {
+                "maker_bid": 1880.06,
+                "maker_ask": 1897.22,
+                "spread_fee_adjusted": 0.007557264494897089,
+                "synthetic_bid_worst_depth": 1888.9605401382692,
+                "placement_target": 1887.1575517077165,
+                "depth_source_asof_us": [
+                  1654097209316953,
+                  1654097209421488,
+                  1654097209019390
+                ],
+                "positive_quantity_at_source_maker_price_post_requires_later_fill": true
+              }
+            },
+            {
+              "first_us": 1654094009500000,
+              "first_utc": "2022-06-01T14:33:29.500000+00:00",
+              "last_us": 1654094009500000,
+              "duration_polls": 1,
+              "at_launch": {
+                "maker_bid": 1901.05,
+                "maker_ask": 1918.02,
+                "spread_fee_adjusted": 0.007359821437490254,
+                "synthetic_bid_worst_depth": 1909.9619016607144,
+                "placement_target": 1908.0765403340595,
+                "depth_source_asof_us": [
+                  1654094009440048,
+                  1654094009441297,
+                  1654094008337927
+                ],
+                "positive_quantity_at_source_maker_price_post_requires_later_fill": true
+              }
+            },
+            {
+              "first_us": 1654094231000000,
+              "first_utc": "2022-06-01T14:37:11+00:00",
+              "last_us": 1654094231000000,
+              "duration_polls": 1,
+              "at_launch": {
+                "maker_bid": 1883.24,
+                "maker_ask": 1901.44,
+                "spread_fee_adjusted": 0.008084935504051467,
+                "synthetic_bid_worst_depth": 1891.637071999309,
+                "placement_target": 1890.7473473376415,
+                "depth_source_asof_us": [
+                  1654094230927955,
+                  1654094230925489,
+                  1654094230726397
+                ],
+                "positive_quantity_at_source_maker_price_post_requires_later_fill": true
+              }
+            },
+            {
+              "first_us": 1654094323500000,
+              "first_utc": "2022-06-01T14:38:43.500000+00:00",
+              "last_us": 1654094323500000,
+              "duration_polls": 1,
+              "at_launch": {
+                "maker_bid": 1887.4,
+                "maker_ask": 1902.93,
+                "spread_fee_adjusted": 0.0066722239290518525,
+                "synthetic_bid_worst_depth": 1896.8903333535259,
+                "placement_target": 1893.8565901241102,
+                "depth_source_asof_us": [
+                  1654094323461063,
+                  1654094323460531,
+                  1654094322258098
+                ],
+                "positive_quantity_at_source_maker_price_post_requires_later_fill": true
+              }
+            },
+            {
+              "first_us": 1654095078000000,
+              "first_utc": "2022-06-01T14:51:18+00:00",
+              "last_us": 1654095078000000,
+              "duration_polls": 1,
+              "at_launch": {
+                "maker_bid": 1880.02,
+                "maker_ask": 1897.74,
+                "spread_fee_adjusted": 0.007850313209418768,
+                "synthetic_bid_worst_depth": 1890.8205822131938,
+                "placement_target": 1887.3379409597408,
+                "depth_source_asof_us": [
+                  1654095077983330,
+                  1654095077885586,
+                  1654095077984410
+                ],
+                "positive_quantity_at_source_maker_price_post_requires_later_fill": true
+              }
+            },
+            {
+              "first_us": 1654097193000000,
+              "first_utc": "2022-06-01T15:26:33+00:00",
+              "last_us": 1654097193000000,
+              "duration_polls": 1,
+              "at_launch": {
+                "maker_bid": 1880.03,
+                "maker_ask": 1899.77,
+                "spread_fee_adjusted": 0.008905203460831646,
+                "synthetic_bid_worst_depth": 1891.74013614899,
+                "placement_target": 1888.1418649798857,
+                "depth_source_asof_us": [
+                  1654097192912111,
+                  1654097192911807,
+                  1654097192910913
+                ],
+                "positive_quantity_at_source_maker_price_post_requires_later_fill": true
+              }
+            },
+            {
+              "first_us": 1654100645000000,
+              "first_utc": "2022-06-01T16:24:05+00:00",
+              "last_us": 1654100645000000,
+              "duration_polls": 1,
+              "at_launch": {
+                "maker_bid": 1839.41,
+                "maker_ask": 1853.87,
+                "spread_fee_adjusted": 0.006310482455934039,
+                "synthetic_bid_worst_depth": 1847.265034098922,
+                "placement_target": 1845.4360655830683,
+                "depth_source_asof_us": [
+                  1654100644903641,
+                  1654100644898535,
+                  1654100644995384
+                ],
+                "positive_quantity_at_source_maker_price_post_requires_later_fill": true
+              }
+            },
+            {
+              "first_us": 1654100911500000,
+              "first_utc": "2022-06-01T16:28:31.500000+00:00",
+              "last_us": 1654100911500000,
+              "duration_polls": 1,
+              "at_launch": {
+                "maker_bid": 1848.18,
+                "maker_ask": 1860.43,
+                "spread_fee_adjusted": 0.005093257600085844,
+                "synthetic_bid_worst_depth": 1854.491907151787,
+                "placement_target": 1853.33426170958,
+                "depth_source_asof_us": [
+                  1654100911407706,
+                  1654100911407305,
+                  1654100911205627
+                ],
+                "positive_quantity_at_source_maker_price_post_requires_later_fill": true
+              }
+            },
+            {
+              "first_us": 1654110199500000,
+              "first_utc": "2022-06-01T19:03:19.500000+00:00",
+              "last_us": 1654110199500000,
+              "duration_polls": 1,
+              "at_launch": {
+                "maker_bid": 1791.52,
+                "maker_ask": 1812.79,
+                "spread_fee_adjusted": 0.010249782394690186,
+                "synthetic_bid_worst_depth": 1803.6435193859775,
+                "placement_target": 1800.2142248693408,
+                "depth_source_asof_us": [
+                  1654110199456983,
+                  1654110199457847,
+                  1654110199257479
+                ],
+                "positive_quantity_at_source_maker_price_post_requires_later_fill": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "venue": "Binance",
+      "day": "2022-06-01",
+      "route": [
+        "ETHBIDR",
+        "ETHBTC",
+        "BTCBIDR"
+      ],
+      "mode_considered": "Buy only, reversed conversion leg, no change to authored price thresholds",
+      "files": [
+        "binance-2022-06-01-ETHBIDR-book5.csv.gz",
+        "binance-2022-06-01-ETHBTC-book5.csv.gz",
+        "binance-2022-06-01-BTCBIDR-book5.csv.gz"
+      ],
+      "archive_usable_snapshot_rows": [
+        82084,
+        445775,
+        61196
+      ],
+      "stats": {
+        "half_second": {
+          "grid_polls": 172800,
+          "usable_route_polls": 14017,
+          "maker_spread_gate_passes": 0,
+          "buy_signal_and_capacity_passes": 0,
+          "maximum_maker_spread_fee_adjusted": 0.0027305376532586758,
+          "longest_qualified_runs": []
+        },
+        "five_seconds": {
+          "grid_polls": 172800,
+          "usable_route_polls": 100567,
+          "maker_spread_gate_passes": 0,
+          "buy_signal_and_capacity_passes": 0,
+          "maximum_maker_spread_fee_adjusted": 0.0027305376532586758,
+          "longest_qualified_runs": []
+        }
+      }
+    },
+    {
+      "venue": "Huobi",
+      "day": "2022-10-01",
+      "route": [
+        "ETHHUSD",
+        "ETHBTC",
+        "BTCHUSD"
+      ],
+      "mode_considered": "Buy only, reversed conversion leg, no change to authored price thresholds",
+      "files": [
+        "huobi-2022-10-01-ETHHUSD-book5.csv.gz",
+        "huobi-2022-10-01-ETHBTC-book5.csv.gz",
+        "huobi-2022-10-01-BTCHUSD-book5.csv.gz"
+      ],
+      "archive_usable_snapshot_rows": [
+        374405,
+        238586,
+        189336
+      ],
+      "stats": {
+        "half_second": {
+          "grid_polls": 172800,
+          "usable_route_polls": 4803,
+          "maker_spread_gate_passes": 163,
+          "buy_signal_and_capacity_passes": 2,
+          "maximum_maker_spread_fee_adjusted": 0.01267654729638115,
+          "longest_qualified_runs": [
+            {
+              "first_us": 1664607910000000,
+              "first_utc": "2022-10-01T07:05:10+00:00",
+              "last_us": 1664607910000000,
+              "duration_polls": 1,
+              "at_launch": {
+                "maker_bid": 1328.54,
+                "maker_ask": 1341.38,
+                "spread_fee_adjusted": 0.007787855660919499,
+                "synthetic_bid_worst_depth": 1334.8934305171,
+                "placement_target": 1333.8780018358964,
+                "depth_source_asof_us": [
+                  1664607909818960,
+                  1664607909544098,
+                  1664607909644708
+                ],
+                "positive_quantity_at_source_maker_price_post_requires_later_fill": true
+              }
+            },
+            {
+              "first_us": 1664607914000000,
+              "first_utc": "2022-10-01T07:05:14+00:00",
+              "last_us": 1664607914000000,
+              "duration_polls": 1,
+              "at_launch": {
+                "maker_bid": 1328.61,
+                "maker_ask": 1343.33,
+                "spread_fee_adjusted": 0.009175963994656372,
+                "synthetic_bid_worst_depth": 1334.9096389225365,
+                "placement_target": 1334.6866488690844,
+                "depth_source_asof_us": [
+                  1664607913727485,
+                  1664607913979936,
+                  1664607913985943
+                ],
+                "positive_quantity_at_source_maker_price_post_requires_later_fill": true
+              }
+            }
+          ]
+        },
+        "five_seconds": {
+          "grid_polls": 172800,
+          "usable_route_polls": 14511,
+          "maker_spread_gate_passes": 441,
+          "buy_signal_and_capacity_passes": 5,
+          "maximum_maker_spread_fee_adjusted": 0.01267654729638115,
+          "longest_qualified_runs": [
+            {
+              "first_us": 1664607910000000,
+              "first_utc": "2022-10-01T07:05:10+00:00",
+              "last_us": 1664607911500000,
+              "duration_polls": 4,
+              "at_launch": {
+                "maker_bid": 1328.54,
+                "maker_ask": 1341.38,
+                "spread_fee_adjusted": 0.007787855660919499,
+                "synthetic_bid_worst_depth": 1334.8934305171,
+                "placement_target": 1333.8780018358964,
+                "depth_source_asof_us": [
+                  1664607909818960,
+                  1664607909544098,
+                  1664607909644708
+                ],
+                "positive_quantity_at_source_maker_price_post_requires_later_fill": true
+              }
+            },
+            {
+              "first_us": 1664607914000000,
+              "first_utc": "2022-10-01T07:05:14+00:00",
+              "last_us": 1664607914000000,
+              "duration_polls": 1,
+              "at_launch": {
+                "maker_bid": 1328.61,
+                "maker_ask": 1343.33,
+                "spread_fee_adjusted": 0.009175963994656372,
+                "synthetic_bid_worst_depth": 1334.9096389225365,
+                "placement_target": 1334.6866488690844,
+                "depth_source_asof_us": [
+                  1664607913727485,
+                  1664607913979936,
+                  1664607913985943
+                ],
+                "positive_quantity_at_source_maker_price_post_requires_later_fill": true
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
