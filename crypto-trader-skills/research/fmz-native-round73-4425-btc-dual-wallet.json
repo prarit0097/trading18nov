@@ -1,0 +1,371 @@
+{
+  "coverage": [
+    [
+      4425,
+      "Pending · BTC dual-wallet source orders and mark fallback replayed",
+      "Publisher-identical JavaScript requests a 0.022 BTC pair on a modeled two-wallet setup using archived USD-M top quotes and triggers both market-flatten requests at a verified historical mark. Static stops, target queue, margin state and native acknowledgments lack a validated joint fill sequence. No scored P&L."
+    ]
+  ],
+  "results": [],
+  "scope": "October 1 is the first public monthly sample following the September 8, 2020 revision. Exact FMZ JavaScript with fixture wallet, margin, market metadata, and order acknowledgments. Source closures are requests only. The account emulator neither models target/stop priority nor claims actual fills.",
+  "pinned_source": "https://github.com/fmzquant/strategies/blob/7853bb2bf262c4567ac238d3552d97f0e50cb801/%E5%B8%81%E5%AE%89%E6%B0%B8%E7%BB%AD%E5%8F%8C%E8%B4%A6%E6%88%B7%E5%8D%95%E5%B8%81%E7%A7%8D%E5%AF%B9%E5%86%B2YNRUN.md",
+  "market_sources": {
+    "provider": "https://docs.tardis.dev/historical-data-details/binance-futures",
+    "mark_zip": "https://data.binance.vision/data/futures/um/daily/markPriceKlines/BTCUSDT/1m/BTCUSDT-1m-2020-10-01.zip",
+    "fmz_truncation": "https://www.fmz.com/bbs-topic/5447",
+    "fee_assumption_reference": "https://www.binance.com/en-IN/blog/futures/421499824684902239"
+  },
+  "assumptions": [
+    "Wallet 0 starts with 5 USDT and switches to cross, wallet 1 starts with 8 USDT and remains isolated. The source accepts new orders on simulated acknowledgments. 50x is authored.",
+    "The 0.01 quote tick, 0.001 quantity step and minimum, regular 4 bp fee, 0.4% maintenance and funding attribution are model fixtures. No assertion about the chronological native exchangeInfo response ordering or authenticated account state.",
+    "The hypothetical collision test makes another BTC-base instrument last and reproduces overwrite of BTC quantity and price precision. It demonstrates source behavior without treating the fixture as an October 2020 market listing.",
+    "Top quotes and marks are joined in capture receipt order. Five selected BBO rows match top-of-book in the 25-level snapshots. Order latency offsets are hypothetical. Binance mark bars confirm the observed launch-day fallback minute's range.",
+    "Intent to flatten both positions remains conditional on both being open at the poll. Native target fill, stop queue/activation, liquidation precedence and sequential market acknowledgments require a synchronized matching model."
+  ],
+  "market_inputs": {
+    "script_sha256": "3cbe32e01648b725a1116bb7091418b7f036a2c92364d5b53a1e0e5ee9b7ddbc",
+    "defaults": {
+      "Reset": false,
+      "MarginLevel": 50,
+      "CloseAllOnExit": false
+    },
+    "market_sha256": {
+      "quotes.csv.gz": "6b7ee2232a72d3d2ac019cde1d274c0721993df55adfdee3a299c7d69e32c2bd",
+      "derivative_ticker.csv.gz": "5481aa4638d5df79dabf8205244cf3ad2f4dcd7d6f44d4eef83d148e1bf8520d",
+      "book_snapshot_25.csv.gz": "37299e371589ec4b5508f61d09940b46119b7ca5fe65164e11b11c3ad690da81",
+      "mark.zip": "418021185f2077b558020396c84732ef4d391e3fd39eadac0b9cd3e542f53aca"
+    },
+    "publication_url": "https://www.fmz.com/strategy/211262",
+    "publisher_sha256": "65b45b63446216425afb65c2b51db0c6ecbc896cae8f48b783c37c881bea7dd9",
+    "window_utc": "2020-10-01",
+    "quote_count": 1550496,
+    "mark_count": 135777,
+    "fixture_balances_usdt": [
+      5,
+      8
+    ],
+    "fixture_tick_step_min": [
+      "0.01",
+      "0.001",
+      "0.001"
+    ],
+    "fixture_maintenance": 0.004,
+    "fixture_taker_fee": 0.0004,
+    "initial_quote": {
+      "ask_price": 10774.68,
+      "bid_price": 10774.67
+    },
+    "initial_quote_witness": {
+      "timestamp": "1601510401936000",
+      "local_timestamp": "1601510401941352",
+      "ask_price": "10774.68",
+      "ask_amount": "8.338",
+      "bid_price": "10774.67",
+      "bid_amount": "7.46"
+    },
+    "opening_quote_witnesses": [
+      {
+        "timestamp": "1601510402097000",
+        "local_timestamp": "1601510402102783",
+        "ask_price": "10775",
+        "ask_amount": "5.35",
+        "bid_price": "10774.99",
+        "bid_amount": "2.646"
+      },
+      {
+        "timestamp": "1601510402290000",
+        "local_timestamp": "1601510402344962",
+        "ask_price": "10775",
+        "ask_amount": "4.794",
+        "bid_price": "10774.99",
+        "bid_amount": "7.534"
+      }
+    ],
+    "opening_liquidation_prices": [
+      10594.4149324571,
+      10946.70298804781
+    ],
+    "entry_prices": [
+      10775.0,
+      10774.99
+    ],
+    "quantity": 0.022,
+    "first_mark": 10773.0,
+    "funding_fixture": [
+      {
+        "receipt": "2020-10-01T08:00:00.091965+00:00",
+        "mark": "10819.60882952",
+        "rate": "0.0001",
+        "long_debit_short_credit": "0.023803139424944"
+      },
+      {
+        "receipt": "2020-10-01T16:00:00.086175+00:00",
+        "mark": "10716.03203735",
+        "rate": "0.0001",
+        "long_debit_short_credit": "0.023575270482170"
+      }
+    ],
+    "trigger": {
+      "poll": "2020-10-01T16:16:05+00:00",
+      "mark_receipt": "2020-10-01T16:16:04.719020+00:00",
+      "mark_price": 10604.60176552,
+      "liquidation_prices": [
+        10596.577145395542,
+        10948.847972197895
+      ],
+      "official_minute": [
+        "1601568960000",
+        "10609.93753353",
+        "10609.93753353",
+        "10559.82044159",
+        "10581.49000000",
+        "0",
+        "1601569019999"
+      ]
+    },
+    "post_poll_quote_witnesses": [
+      {
+        "timestamp": "1601568965096000",
+        "local_timestamp": "1601568965113860",
+        "ask_price": "10588.5",
+        "ask_amount": "0.8",
+        "bid_price": "10587.98",
+        "bid_amount": "0.057"
+      },
+      {
+        "timestamp": "1601568965219000",
+        "local_timestamp": "1601568965238264",
+        "ask_price": "10588.49",
+        "ask_amount": "0.448",
+        "bid_price": "10586.45",
+        "bid_amount": "0.009"
+      }
+    ],
+    "quote_snapshot_crosschecks": [
+      "2020-10-01T00:00:01.941352+00:00",
+      "2020-10-01T00:00:02.102783+00:00",
+      "2020-10-01T00:00:02.344962+00:00",
+      "2020-10-01T16:16:05.113860+00:00",
+      "2020-10-01T16:16:05.238264+00:00"
+    ]
+  },
+  "offline_receipt_sha256": "e52aa9630142a1fb38263d42e8d9a343db9260fcfb8409f3292796b89579dcce",
+  "verification_program_sha256": {
+    "stage4425.py": "fc24248c49fb42c52a7011b1022c8f09d4f24ee7fed3f7231401c3ef909ea563",
+    "replay4425.cjs": "07fe83f8936cc81656da34ddb71e4b4be9b176795fcce5e62045a64803aa1fad",
+    "report4425.py": "79a0f9e50162fabfe57c4834aa31260ac21d4024033055cc2cbd3be49d4b156a"
+  },
+  "controller_decisions": {
+    "opening": {
+      "metrics": {
+        "minQty": 0.001,
+        "priceSize": 2,
+        "amountSize": 3
+      },
+      "calls": [
+        [
+          "wallet0",
+          "pair",
+          "BTC_USDT"
+        ],
+        [
+          "wallet0",
+          "contract",
+          "swap"
+        ],
+        [
+          "wallet0",
+          "leverage",
+          50
+        ],
+        [
+          "wallet1",
+          "pair",
+          "BTC_USDT"
+        ],
+        [
+          "wallet1",
+          "contract",
+          "swap"
+        ],
+        [
+          "wallet1",
+          "leverage",
+          50
+        ],
+        [
+          "wallet0",
+          "cross",
+          true,
+          "BTCUSDT"
+        ],
+        [
+          "wallet1",
+          "cross",
+          false,
+          "BTCUSDT"
+        ],
+        [
+          "wallet0",
+          "cancel",
+          "BTC"
+        ],
+        [
+          "wallet0",
+          "direction",
+          "buy"
+        ],
+        [
+          "wallet0",
+          "buy",
+          -1,
+          0.022,
+          "BTC"
+        ],
+        [
+          "wallet1",
+          "cancel",
+          "BTC"
+        ],
+        [
+          "wallet1",
+          "direction",
+          "sell"
+        ],
+        [
+          "wallet1",
+          "sell",
+          -1,
+          0.022,
+          "BTC"
+        ],
+        [
+          "wallet0",
+          "direction",
+          "closebuy"
+        ],
+        [
+          "wallet0",
+          "protect",
+          {
+            "symbol": "BTCUSDT",
+            "side": "SELL",
+            "positionSide": "BOTH",
+            "type": "STOP",
+            "stopPrice": 10604.41,
+            "workingType": "MARK_PRICE",
+            "quantity": 0.022,
+            "price": 10595.41,
+            "timeInForce": "GTC",
+            "reduceOnly": true
+          }
+        ],
+        [
+          "wallet0",
+          "direction",
+          "closebuy"
+        ],
+        [
+          "wallet0",
+          "sell",
+          10946.7,
+          0.022,
+          "BTC"
+        ],
+        [
+          "wallet1",
+          "direction",
+          "closesell"
+        ],
+        [
+          "wallet1",
+          "buy",
+          10594.41,
+          0.022,
+          "BTC"
+        ],
+        [
+          "wallet1",
+          "protect",
+          {
+            "symbol": "BTCUSDT",
+            "side": "BUY",
+            "positionSide": "BOTH",
+            "type": "STOP",
+            "stopPrice": 10936.7,
+            "workingType": "MARK_PRICE",
+            "quantity": 0.022,
+            "price": 10945.7,
+            "timeInForce": "GTC",
+            "reduceOnly": true
+          }
+        ]
+      ],
+      "halt": null
+    },
+    "fallback": {
+      "metrics": {
+        "minQty": 0.001,
+        "priceSize": 2,
+        "amountSize": 3
+      },
+      "calls": [
+        [
+          "wallet0",
+          "cancel",
+          "BTC"
+        ],
+        [
+          "wallet1",
+          "cancel",
+          "BTC"
+        ],
+        [
+          "wallet0",
+          "flatten",
+          "BTC"
+        ],
+        [
+          "wallet1",
+          "flatten",
+          "BTC"
+        ]
+      ],
+      "halt": null
+    },
+    "orphan": {
+      "metrics": {
+        "minQty": 0.001,
+        "priceSize": 2,
+        "amountSize": 3
+      },
+      "calls": [
+        [
+          "wallet0",
+          "cancel",
+          "BTC"
+        ],
+        [
+          "wallet1",
+          "cancel",
+          "BTC"
+        ],
+        [
+          "wallet1",
+          "flatten",
+          "BTC"
+        ],
+        [
+          "campaign",
+          "exit"
+        ]
+      ],
+      "halt": "orphan-close"
+    },
+    "hypothetical_second_market_overwrites_filters": {
+      "minQty": 0.01,
+      "priceSize": 1,
+      "amountSize": 3
+    }
+  }
+}

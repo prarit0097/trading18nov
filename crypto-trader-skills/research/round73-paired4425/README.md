@@ -1,0 +1,7 @@
+# FMZ #4425 BTC dual-wallet decision replay
+
+The pinned JavaScript places an equal BTCUSDT market long and short in two wallets. The app then builds protective stops and targets from the wallets' liquidation prices. On the October 1, 2020 sample, the offline host fixture reaches the paired market-flatten branch from archived mark prices. It also verifies the orphaned-leg branch separately. [Publisher strategy](https://www.fmz.com/strategy/211262) · [Full decision evidence](../fmz-native-round73-4425-btc-dual-wallet.json)
+
+Use a scratch folder. Download the pinned Markdown and FMZ publisher page as `publisher.html`. Download the BTCUSDT October 1, 2020 Tardis `quotes`, `book_snapshot_25` and `derivative_ticker` data using the type-specific names in the evidence. Download the Binance mark ZIP and checksum as `mark.zip` and `mark.zip.CHECKSUM`. Run `python stage4425.py <pinned-markdown> <scratch-folder>`.
+
+Copy `replay4425.cjs` and a Node executable named `node.exe` into the scratch folder. Run the [offline Windows launcher](../round69-bybit1101/sandbox.ps1) twice with `-Root <scratch-folder> -Script replay4425.cjs` and `-Argument` set to `receipt4425.json` and `repeat4425.json` respectively. Run `python report4425.py <scratch-folder> <output.json>` for the independent checks. The entry sizes, modeled margin state and order intents are covered. The queue, stop and terminal fills still need a synchronized replay.

@@ -1,0 +1,302 @@
+{
+  "schema": "fmz-native-scope-evidence-v1",
+  "coverage": [
+    [
+      4406,
+      "Tested · bounded Binance/OKX BTC perpetual net hedge",
+      "Unchanged FMZ JavaScript completes one flat-to-flat BTC cycle with explicitly varied BTC contract multiplier and price precision. One of 17 July opening-first consecutive opposite-branch pairs met four depth/price screens. The original defaults and author’s deployment remain unverified for a closed lifecycle."
+    ]
+  ],
+  "results": [
+    {
+      "id": 4406,
+      "group": "FMZ BTC contract-unit alternate / paired perpetual hedge",
+      "period": "2024-07-01 16:13:48.300–16:13:49.100 UTC",
+      "market": "OKX BTC-USDT-SWAP + Binance USD-M BTCUSDT perpetual",
+      "quote_currency": "USDT",
+      "exit": "Source opposite branch sells Binance and buys OKX in one-way net mode. Both legs flatten.",
+      "interval": "700 ms source sleep and 25 ms per sequential order in the replay model",
+      "trades": 1,
+      "unsettled": 0,
+      "gross_wins": 0,
+      "fee_wins": 0,
+      "net_wins": 0,
+      "gross": -15.4,
+      "fees": 126.6041,
+      "after_fees": -142.0041,
+      "net": -142.0041,
+      "execution": 0,
+      "funding": 0.0,
+      "gross_dd": 15.4,
+      "fee_dd": 142.0041,
+      "net_dd": 142.0041,
+      "net_dd_pct": 0.0007100205,
+      "realized_gross": -15.4,
+      "realized_after_fees": -142.0041,
+      "realized_net": -142.0041
+    }
+  ],
+  "source": {
+    "pinned_markdown": "https://raw.githubusercontent.com/fmzquant/strategies/7853bb2bf262c4567ac238d3552d97f0e50cb801/%E5%B8%81%E5%AE%89OKX%E6%B0%B8%E7%BB%AD%E8%87%AA%E5%8A%A8%E5%AF%B9%E5%86%B2.md",
+    "md_sha256": "1923b579c0e923d6514ff8ff994ab285e6e60bcaa1e45c981f90f76d5bd174bd",
+    "html_sha256": "5301b8f5e4b53066caa6782b70854665dba01df49bdff8c8e6d32c3f6ed1ffc7",
+    "js_sha256": "bac8e31515cafdd14cb501c154fd1c213eb3782bb0c25878d1b420ba2650e29e",
+    "defaults": {
+      "Direction": 0,
+      "Amount": 100,
+      "Ice_amount": 1,
+      "Open_diff": 10,
+      "Close_diff": 2,
+      "Amount_N": 0,
+      "Price_N": 2,
+      "Multiplier": 10
+    },
+    "url": "https://www.fmz.com/strategy/437254",
+    "replay_settings": {
+      "Direction": 0,
+      "Amount": 100,
+      "Ice_amount": 1,
+      "Open_diff": 10,
+      "Close_diff": 2,
+      "Amount_N": 0,
+      "Price_N": 1,
+      "Multiplier": 100
+    },
+    "archive_revision": "7853bb2bf262c4567ac238d3552d97f0e50cb801",
+    "varied_parameters": {
+      "Price_N": [
+        2,
+        1
+      ],
+      "Multiplier": [
+        10,
+        100
+      ]
+    },
+    "position_modes": {
+      "okx": "net_mode",
+      "binance": "one-way"
+    },
+    "lot_reason": "The 1 BTC Binance iceberg matches 100 OKX BTC-USDT-SWAP contracts at 0.01 BTC each. The original multiplier submits only 10 OKX contracts on BTC.",
+    "price_reason": "One decimal explicitly aligns the price to 0.1 on both public BTC product definitions. Two decimal source defaults would submit nonaligned limits at the four selected quotes.",
+    "original_defaults_status": "Round 59 ran original numeric defaults against authentic quotes. Its only captured default ETH opening was rejected by the native OKX collar. No verified original-wallet, default BTC hedge, or original complete market session exists in the evidence."
+  },
+  "selection": {
+    "prior_dates_screened_for_quote_pairs": [
+      "2023-12-01",
+      "2024-01-01",
+      "2024-07-01"
+    ],
+    "depth_date": "2024-07-01",
+    "why_this_date": "Existing both-venue causal five-level and derivative-ticker public archives, plus accessible native OKX price-limit partitions. The matching full-size case was selected without using P&L.",
+    "quote_pair_counts": {
+      "2023-12-01": 13,
+      "2024-01-01": 1,
+      "2024-07-01": 35
+    },
+    "july_source_open_then_opposite_immediate_candidate_count": 17,
+    "july_full_size_four_fill_candidate_count": 1,
+    "phase_rule": "2024-07-01 public archives. From 700ms midnight-aligned UTC signals, earliest opening followed by opposite branch 750ms later with all four causal books, quantity, and recorded caps feasible. Direct source prices use the disclosed 1-decimal BTC tick alignment. Full 1 BTC slice is tried before using a smaller valid user-configurable slice.",
+    "boundary": "Flat initial positions at the selected 16:13:48.300 poll. Replay ends at the source’s post-order sleep after the first verified flat cycle at 16:13:49.100. The unbounded author loop would continue.",
+    "scope_limit": "This is an execution-feasibility-selected observation. It provides no representative win rate, trading recommendation, or claim of measured author production performance."
+  },
+  "execution": {
+    "guard": "Original source must issue the order sides in original sequence. One-way net positions allow the second branch to net the first. The source itself sets neither mode and it does not submit reduce-only or check fill completion.",
+    "source_delay_ms": 700,
+    "modeled_per_order_delay_ms": 25,
+    "largest_accepted_quote_and_depth_age_ms": 500,
+    "maximum_okx_price_limit_age_ms": 500,
+    "maximum_mark_age_ms": 1500,
+    "market_clock": "Records are visible no earlier than both exchange and capture timestamps. No use of post-submission book or mark updates for a match.",
+    "match": "Marketable source limits sweep at most five causally visible levels at each modeled arrival. All four required amounts fit the first visible level. Current public Binance BTC mark-based 0.97–1.03 filter models quantity/price validation. Native historical OKX band is rechecked per arrival. No private order receipts or actual execution are inferred.",
+    "entry_trigger_usdt": 18.9,
+    "exit_trigger_usdt": -1.5,
+    "cost_bps_per_fill_each_exchange": 5,
+    "separate_slippage_charge_usdt": 0,
+    "slippage_detail": "Spread, sequential latency and depth slippage are already in the realized gross fill prices. The Binance buy at 63,316.5 was 35.8 USDT beyond the source poll ask at 63,280.7.",
+    "mark_and_margin": "The isolated model begins with 100,000 USDT at each venue and marks at each causal derivative-ticker update. One-times notional collateral remains positive throughout.",
+    "minimum_venue_free_margin_usdt_at_one_times": 36651.84175,
+    "funding": "Zero. Both recorded next funding timestamps were beyond the second same-second pair. Funding values are read directly from exchange derivative-ticker captures.",
+    "first_fill_and_last_fill_utc": [
+      "2024-07-01T16:13:48.325Z",
+      "2024-07-01T16:13:49.100Z"
+    ],
+    "drawdown": "The workbook uses closed-cycle equity. Full marked pooled equity including the temporary one-sided intervals was measured independently at the exchange mark updates.",
+    "full_marked_drawdown_usdt": 142.0041,
+    "order_witness": [
+      {
+        "venue": "okx",
+        "side": "sell",
+        "accepted_us": 1719850428325000,
+        "quote_us": 1719850428292109,
+        "book_us": 1719850428321740,
+        "mark_us": 1719850428275889,
+        "native_qty": "100",
+        "limit": "62033.6",
+        "eligible_posted_native_qty": "340.7",
+        "fills": [
+          [
+            "63299.6",
+            "100",
+            "31.6498000"
+          ]
+        ]
+      },
+      {
+        "venue": "binance",
+        "side": "buy",
+        "accepted_us": 1719850428350000,
+        "quote_us": 1719850428175787,
+        "book_us": 1719850428345591,
+        "mark_us": 1719850428029603,
+        "native_qty": "1",
+        "limit": "64546.3",
+        "eligible_posted_native_qty": "3.121",
+        "fills": [
+          [
+            "63316.5",
+            "1",
+            "31.65825"
+          ]
+        ]
+      },
+      {
+        "venue": "binance",
+        "side": "sell",
+        "accepted_us": 1719850429075000,
+        "quote_us": 1719850429010969,
+        "book_us": 1719850429062175,
+        "mark_us": 1719850429023333,
+        "native_qty": "1",
+        "limit": "62030.9",
+        "eligible_posted_native_qty": "5.879",
+        "fills": [
+          [
+            "63296.8",
+            "1",
+            "31.64840"
+          ]
+        ]
+      },
+      {
+        "venue": "okx",
+        "side": "buy",
+        "accepted_us": 1719850429100000,
+        "quote_us": 1719850429040740,
+        "book_us": 1719850429080634,
+        "mark_us": 1719850429048638,
+        "native_qty": "100",
+        "limit": "64561.2",
+        "eligible_posted_native_qty": "1291.6",
+        "fills": [
+          [
+            "63295.3",
+            "100",
+            "31.6476500"
+          ]
+        ]
+      }
+    ]
+  },
+  "archives": {
+    "okx-book_snapshot_5": {
+      "file": "2024-07-01-okex-swap-BTC-USDT-SWAP-book_snapshot_5.csv.gz",
+      "sha256": "774bb89dc370681c677ca61159457b592e62e0c4bdec60efbe71776979ffb000",
+      "public_url": "https://datasets.tardis.dev/v1/okex-swap/book_snapshot_5/2024/07/01/BTC-USDT-SWAP.csv.gz"
+    },
+    "binance-book_snapshot_5": {
+      "file": "2024-07-01-binance-futures-BTCUSDT-book_snapshot_5.csv.gz",
+      "sha256": "822df7ed98a2d578aba93a3b0833317076a51eb4350847095c0467fa034ea6d1",
+      "public_url": "https://datasets.tardis.dev/v1/binance-futures/book_snapshot_5/2024/07/01/BTCUSDT.csv.gz"
+    },
+    "okx-derivative_ticker": {
+      "file": "2024-07-01-okex-swap-BTC-USDT-SWAP-derivative_ticker.csv.gz",
+      "sha256": "57773fac990d1d718375eeb0761afd106318fd4f1f95c97c30f3207ba5d1e22c",
+      "public_url": "https://datasets.tardis.dev/v1/okex-swap/derivative_ticker/2024/07/01/BTC-USDT-SWAP.csv.gz"
+    },
+    "binance-derivative_ticker": {
+      "file": "2024-07-01-binance-futures-BTCUSDT-derivative_ticker.csv.gz",
+      "sha256": "3df826c09dbf7a1a29065a2757b3a7a529c15debf224bad5302e248b1eb384e6",
+      "public_url": "https://datasets.tardis.dev/v1/binance-futures/derivative_ticker/2024/07/01/BTCUSDT.csv.gz"
+    },
+    "okx-quotes": {
+      "url": "https://datasets.tardis.dev/v1/okex-swap/quotes/2024/07/01/BTC-USDT-SWAP.csv.gz",
+      "sha256": "e71b27989de012a58db67ff19099cf99f3fef0b0980b46388034b74c6e04da28"
+    },
+    "binance-quotes": {
+      "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2024/07/01/BTCUSDT.csv.gz",
+      "sha256": "6f55f511d0a9a15fa0f44c24b79fd319e461c0516ea01c82582559ca16637739"
+    },
+    "exact_raw_price_limit_partition": {
+      "name": "july-btc-price-limit-0970.ndjson.gz",
+      "url": "https://api.tardis.dev/v1/data-feeds/okex-swap?from=2024-07-01&offset=970&sliceSize=10&filters=%5B%7B%22channel%22%3A%22price-limit%22%2C%22symbols%22%3A%5B%22BTC-USDT-SWAP%22%5D%7D%5D",
+      "offset_minutes": 970,
+      "sha256": "cff6ab9542738f7689f80cf35fa9365f281994224f31c6a1a8d35493798aa197",
+      "band_rows": 531
+    }
+  },
+  "reproduction": {
+    "first_replay_sha256": "0689a8448b1678bc175cf1331c5a02ac7c99f322774bf738fc68fbea69e25c31",
+    "second_replay_identical": true,
+    "commands": [
+      "py shortlist4406.py",
+      "py get_july_caps4406.py",
+      "py stage_hedge4406.py",
+      "py stage_lifecycle4406.py",
+      "powershell.exe -NoProfile -ExecutionPolicy Bypass -File sandbox.ps1 -Root . -Script replay4406.cjs -Argument native4406.json -TimeoutSeconds 55",
+      "powershell.exe -NoProfile -ExecutionPolicy Bypass -File sandbox.ps1 -Root . -Script replay4406.cjs -Argument native4406-repeat.json -TimeoutSeconds 55",
+      "py verify_lifecycle4406.py",
+      "py report4406.py"
+    ],
+    "note": "Reuse the shared verified R59 2024-07-01 archives. Do not send the third-party script to an exchange connector. The shortlisting also reads the R59 December and January BTC quote archives.",
+    "checks": "Pinned source hash, reused archive hashes, unchanged-source isolated repeat, independent Decimal native-capture reconstruction, zero inventory and four fee-bearing fills, fee and funding reconciliation, marked and closed equity.",
+    "file_sha256": {
+      "4406.md": "1923b579c0e923d6514ff8ff994ab285e6e60bcaa1e45c981f90f76d5bd174bd",
+      "shortlist4406.py": "4cc1dcbfc31bfb207bc40f8a2ab1afe01e4c41eed910793a0978d5c33a92b50f",
+      "get_july_caps4406.py": "b983ea64dc405baf217628756c7e4e0b64f05faef979dac70c70d9fe207a18f1",
+      "stage_hedge4406.py": "be7e1e1dddda2578d59cb54ca3f84e0a2bacf30c65c656be8f254b85b222a6cf",
+      "stage_lifecycle4406.py": "fdb410effab29a418b3477bdbd3257b6a36d6d005fa0319f5427a07c5b4f5134",
+      "replay4406.cjs": "88cc760bca8752c1c209b807f0943a6db25e9baa9b242c84a09266b466ba6b99",
+      "sandbox.ps1": "ac4c2ddfde33c1006aed4dcf0329303a11dcb51dd095fdbf04b9d8f1155aa2f9",
+      "verify_lifecycle4406.py": "5c17ff4a9418400551350e2f04b921a96ef4f987d5a6a3c3ce2c908542773ae1",
+      "report4406.py": "144b69f5f84fd3fea948c2f99094bba8dfa529876b9595deb3c41b6658accc03",
+      "pair-shortlist4406.json": "9e6a914db792c00f5a475d5d938f2c5cc306588bde7a230afb0692ac7a6ce98c",
+      "execution-screen4406.json": "751b54fc7cb8931ae0c835eb81e2a91906a9442c861fe1bf6a6339e82ef13383",
+      "lifecycle-input4406.json": "8ac4220336979737e9b49008d2ec44abea9d008eded65f772309eb723a24581e",
+      "native4406.json": "0689a8448b1678bc175cf1331c5a02ac7c99f322774bf738fc68fbea69e25c31",
+      "native4406-repeat.json": "0689a8448b1678bc175cf1331c5a02ac7c99f322774bf738fc68fbea69e25c31",
+      "validation4406.json": "98e0d9b2575ab8e09b67033296d7f99d23214bdb8d870d379508b46c4b121227",
+      "okx-pub-meta.json": "1a6eeb4c4cc625067010d0110718feaee4a6f03becc60f661b800acb4f5ac4e2",
+      "binance-pub-meta.json": "f4084592d95b96ba36dde6be63b729d5e224a26ee05cf89774139d087f4e6cca",
+      "fmz-native-round59-4406-okx-binance-swap.json": "4c24b611b3c5f04831691800cb410601eeaf8cf33ab04de5760098ce0473bcee"
+    },
+    "original_report_sha256": "18e68873d48495b23eb76d8057706fbbea74ee9e12470284f8694498c1856896",
+    "published_file_sha256": {
+      "shortlist4406.py": "57ec9efd254b58617a3bb4e7a855cc10bdf389ddc37812c2045237bd42dc04a3",
+      "get_july_caps4406.py": "23310ec920469bee5172664887f946c917491e2f0caceb8b8327218050a07bda",
+      "stage_hedge4406.py": "28a88cf4908078084fb0741059fab6eb1908dc5232dc89bed2a82c356e5f3647",
+      "stage_lifecycle4406.py": "fdb410effab29a418b3477bdbd3257b6a36d6d005fa0319f5427a07c5b4f5134",
+      "replay4406.cjs": "88cc760bca8752c1c209b807f0943a6db25e9baa9b242c84a09266b466ba6b99",
+      "sandbox.ps1": "78123c7da1ec104923e3672f68cc58dcf86440b4ba63c87aec4193aaace25ac2",
+      "verify_lifecycle4406.py": "5c17ff4a9418400551350e2f04b921a96ef4f987d5a6a3c3ce2c908542773ae1",
+      "report4406.py": "144b69f5f84fd3fea948c2f99094bba8dfa529876b9595deb3c41b6658accc03"
+    },
+    "publication_note": "Published scripts normalize line endings and final blank lines. Original capture checksums refer to original scratch bytes."
+  },
+  "primary_references": [
+    "https://www.fmz.com/syntax-guide/fun/futures/exchange.setdirection",
+    "https://www.fmz.com/syntax-guide/conventions/symbol",
+    "https://www.fmz.com/syntax-guide/exchanges/cex/okx",
+    "https://www.fmz.com/syntax-guide/exchanges/cex/binance",
+    "https://www.okx.com/en-gb/help/adjustment-of-face-value-for-usdt-margined-perpetual-swap-futures-trading",
+    "https://www.okx.com/en-gb/help/iii-price-limit-rules",
+    "https://www.okx.com/docs-v5/en/#public-data-websocket-price-limit-channel",
+    "https://docs.tardis.dev/historical-data-details/okex-swap",
+    "https://docs.tardis.dev/faq/data#what-is-the-difference-between-exchange-native-and-normalized-data-format",
+    "https://www.okx.com/en-us/help/how-to-calculate-the-contract-transaction-fee",
+    "https://www.binance.com/en-PH/support/faq/detail/360033544231",
+    "https://www.okx.com/api/v5/public/instruments?instType=SWAP&instId=BTC-USDT-SWAP",
+    "https://fapi.binance.com/fapi/v1/exchangeInfo",
+    "https://docs.tardis.dev/historical-data-details/binance-futures"
+  ]
+}

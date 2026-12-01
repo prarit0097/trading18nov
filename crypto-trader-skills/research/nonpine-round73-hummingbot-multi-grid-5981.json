@@ -1,0 +1,240 @@
+{
+  "config_archive": "https://github.com/user-attachments/files/23389715/conf.%2B.data.zip",
+  "config_archive_sha256": "daea570dd51473a5f2ef98d50b8c6bb9bf62357dd8aaaa9aba7ac5ab736b7c63",
+  "config_members_sha256": {
+    "deriveperp1.yml": "fe75b87a0da1fe9ef75337dfde4868cba90e44d765ada1f4f8a0e030b0d2e28a",
+    "multiplegsderive2.yml": "240378f46c509066ee370eff386c64d79899c4c8d1a2a7b2d317facfbee9b6d8"
+  },
+  "coverage": [
+    [
+      5981,
+      "Pending · Published one-grid ETH input and dated Derive prints verified",
+      "Public Derive ETH config uses a single grid, allocates 899% of declared quote and requests unsupported HEDGE plus unapplied 5x. 1,590 settled regular prints verified across three days, including 97 in-band. Timestamped Derive BBO and applicable 2025 funding were unavailable in examined sources. No admissible authored BTC/ETH multi-grid portfolio or scored fills."
+    ]
+  ],
+  "evaluation_scope": "Archive diagnostics and exact offline controller decisions only. Oct 27 is a nearby pre-publication tape-only diagnostic day, not a known deployment. Prints are settled price and aggressor observations, not a BBO or resting orders that can be attributed to this configuration. The fixture mid is synthetic. No fees, fills, return, win rate or drawdown are imputed.",
+  "market_evidence": {
+    "dated_funding_counts": {
+      "2025-10-27": 0,
+      "2025-10-30": 0,
+      "2025-11-05": 0,
+      "2026-11-28": 24
+    },
+    "public_rest_historical_bbo_route_in_captured_schema": null,
+    "public_rest_ticker_fields": [
+      "instrument_name"
+    ],
+    "utc_trade_sessions": [
+      {
+        "day_utc": "2025-10-27",
+        "earliest_timestamp_ms": 1761524257631,
+        "eligible_settled_non_rfq_non_block_trade_ids": 97,
+        "latest_timestamp_ms": 1761607460338,
+        "matched_eth_amount": "71.8757",
+        "max_print_usdc": "4250.89",
+        "min_print_usdc": "4100",
+        "normalized_input_sha256": "c6e321ae3dead0e5ddfb25f9057cb3b679511d54a26ebd7ffcec7f9016f6edf9",
+        "prints_in_published_entry_band": 97,
+        "records": 194,
+        "source": "https://api.derive.xyz/v3/public/get_trade_history",
+        "taker_counts_by_side": {
+          "buy": 41,
+          "sell": 56
+        },
+        "unique_reported_trade_ids": 97
+      },
+      {
+        "day_utc": "2025-10-30",
+        "earliest_timestamp_ms": 1761782566971,
+        "eligible_settled_non_rfq_non_block_trade_ids": 470,
+        "latest_timestamp_ms": 1761868384471,
+        "matched_eth_amount": "262.5105",
+        "max_print_usdc": "3949.39",
+        "min_print_usdc": "3682.48",
+        "normalized_input_sha256": "549e6e1dc89c591891dd219f71f17f08b4455c445a0606fbc0fbd4ba532dd47f",
+        "prints_in_published_entry_band": 0,
+        "records": 942,
+        "source": "https://api.derive.xyz/v3/public/get_trade_history",
+        "taker_counts_by_side": {
+          "buy": 268,
+          "sell": 202
+        },
+        "unique_reported_trade_ids": 471
+      },
+      {
+        "day_utc": "2025-11-05",
+        "earliest_timestamp_ms": 1762300802099,
+        "eligible_settled_non_rfq_non_block_trade_ids": 1023,
+        "latest_timestamp_ms": 1762386670900,
+        "matched_eth_amount": "1256.1165",
+        "max_print_usdc": "3486.31",
+        "min_print_usdc": "3160.17",
+        "normalized_input_sha256": "f00193870e71dc5f1941f661d098a6948231daf57946533289ce8a4ec7f912eb",
+        "prints_in_published_entry_band": 0,
+        "records": 2046,
+        "source": "https://api.derive.xyz/v3/public/get_trade_history",
+        "taker_counts_by_side": {
+          "buy": 502,
+          "sell": 521
+        },
+        "unique_reported_trade_ids": 1023
+      }
+    ]
+  },
+  "next_evidence_needed": "An eligible BTC/ETH multi-grid configuration with source-supported effective position mode/collateral, time-linked Derive BBO and signed trade capacity, plus funding, fee eligibility and closed inventory evidence.",
+  "pinned_revision": "3351adad0a09f6a57a202219d3e52fe794672421",
+  "public_data_sha256": {
+    "derive-eth-perp-funding.json": "429f360fb1ae453360cd0927a67fa18671bf95c98a17f8e275ffbb84d181aff2",
+    "derive-eth-perp-prints-2025-10-27.json": "c6e321ae3dead0e5ddfb25f9057cb3b679511d54a26ebd7ffcec7f9016f6edf9",
+    "derive-eth-perp-prints-2025-10-30.json": "549e6e1dc89c591891dd219f71f17f08b4455c445a0606fbc0fbd4ba532dd47f",
+    "derive-eth-perp-prints-2025-11-05.json": "f00193870e71dc5f1941f661d098a6948231daf57946533289ce8a4ec7f912eb",
+    "derive-openapi.json": "47021314ae54000303574d4ae65ea91b170bf73644d2e44381ee6fc28f612e80",
+    "public-deriveperp1.yml": "edeff245439bf14a89db140c4c17256c77f033f7c1b39c11458fbc6efa23bc56",
+    "public-multiplegsderive2.yml": "7afda481c348321ed6c89719064f0d654ff004b5cabcc546295aa1a881f21b32"
+  },
+  "results": [],
+  "source_files": {
+    "derive_perpetual_api_order_book_data_source.py": [
+      "hummingbot/connector/derivative/derive_perpetual/derive_perpetual_api_order_book_data_source.py",
+      "80652710e907063fa26b9ef4630239f6d156b7517944c7a9baeaca6c0f5c2dae"
+    ],
+    "derive_perpetual_derivative.py": [
+      "hummingbot/connector/derivative/derive_perpetual/derive_perpetual_derivative.py",
+      "90931991d1e8292a56ea13c4955d40084767612c16927c124b2a6059ab99cdc7"
+    ],
+    "derive_perpetual_web_utils.py": [
+      "hummingbot/connector/derivative/derive_perpetual/derive_perpetual_web_utils.py",
+      "522286dc8d861584a33d9346728151995f43bb3d5fd05e30f9fe916fd166ad28"
+    ],
+    "multi_grid_strike.py": [
+      "controllers/generic/multi_grid_strike.py",
+      "a0061cffa61afbdb0e61c5b61dbf01de235c80494daa511240aa1f9d44c5c804"
+    ],
+    "perpetual_derivative_py_base.py": [
+      "hummingbot/connector/perpetual_derivative_py_base.py",
+      "330ce8b40deb1f6d7e08b5515a37ec737ea247650b870406ed4d4e0b98e5fa2e"
+    ],
+    "v2_with_controllers.py": [
+      "scripts/v2_with_controllers.py",
+      "3de6403017eef1f6053ab2e92a6fd2f933304b6344bcbdb0033831cae20e13ad"
+    ]
+  },
+  "source_replay": {
+    "book_capture_requirement": "causally prior timestamped full-book snapshot from the Derive orderbook stream",
+    "ena_public_parameters": {
+      "activation_bounds": 0.005,
+      "connector_name": "derive_perpetual",
+      "controller_name": "multi_grid_strike",
+      "controller_type": "generic",
+      "grids": [
+        {
+          "amount_quote_pct": 0.1,
+          "enabled": true,
+          "end_price": 0.41,
+          "grid_id": "buylow",
+          "limit_price": 0.4,
+          "side": 1,
+          "start_price": 0.47
+        },
+        {
+          "amount_quote_pct": 0.1,
+          "enabled": true,
+          "end_price": 0.37,
+          "grid_id": "sell",
+          "limit_price": 0.395,
+          "side": 2,
+          "start_price": 0.39
+        }
+      ],
+      "keep_position": false,
+      "leverage": 1,
+      "max_open_orders": 3,
+      "max_orders_per_batch": 2,
+      "min_order_amount_quote": "100",
+      "min_spread_between_orders": "0.026",
+      "order_frequency": 10,
+      "position_mode": "HEDGE",
+      "total_amount_quote": "400",
+      "trading_pair": "ENA-USDC",
+      "triple_barrier_config": {
+        "open_order_type": 3,
+        "stop_loss": null,
+        "stop_loss_order_type": 1,
+        "take_profit": "0.009",
+        "take_profit_order_type": 3,
+        "time_limit": null,
+        "time_limit_order_type": 1,
+        "trailing_stop": null
+      }
+    },
+    "eth_controller_quote_allocation_usdc": "2697.00",
+    "eth_leverage_applied": false,
+    "eth_leverage_reason": "Derive is cross-margined per subaccount, so leverage cannot be set per position and the requested 5x was not applied.",
+    "eth_mapping": {
+      "ETH-PERP": "ETH-USDC"
+    },
+    "eth_position_mode_error": "Position mode PositionMode.HEDGE is not supported. Mode not set.",
+    "eth_public_parameters": {
+      "activation_bounds": 0.005,
+      "connector_name": "derive_perpetual",
+      "controller_name": "multi_grid_strike",
+      "controller_type": "generic",
+      "grids": [
+        {
+          "amount_quote_pct": 8.99,
+          "enabled": true,
+          "end_price": 4500,
+          "grid_id": "sell2buy",
+          "limit_price": 3800,
+          "side": 1,
+          "start_price": 4100
+        }
+      ],
+      "keep_position": false,
+      "leverage": 5,
+      "max_open_orders": 2,
+      "max_orders_per_batch": 1,
+      "min_order_amount_quote": "100",
+      "min_spread_between_orders": "0.026",
+      "order_frequency": 900,
+      "position_mode": "HEDGE",
+      "total_amount_quote": "300",
+      "trading_pair": "ETH-USDC",
+      "triple_barrier_config": {
+        "open_order_type": 3,
+        "stop_loss": null,
+        "stop_loss_order_type": 1,
+        "take_profit": "0.008",
+        "take_profit_order_type": 3,
+        "time_limit": null,
+        "time_limit_order_type": 1,
+        "trailing_stop": null
+      }
+    },
+    "isolated_fixtures": {
+      "changed_bounds_keep_active_executor_at_original_bounds": true,
+      "default_empty_admissions": 0,
+      "duplicate_ids_create": [
+        "same",
+        "same"
+      ],
+      "duplicate_ids_stop": [
+        "second"
+      ],
+      "ena_inverted_enabled_ranges_are_mathematically_inadmissible": true,
+      "inactive_report_blocks_recreate_until_removed": true,
+      "quote_for_two_75_pct_grids_usdc": "450"
+    },
+    "synthetic_control_clock": {
+      "mid_usdc": "4300",
+      "utc_epoch_s": 1761523200
+    }
+  },
+  "sources": {
+    "api_usage_without_numeric_config": "https://github.com/hummingbot/hummingbot-api/pull/174",
+    "derive_public_request_schema": "https://docs.derive.xyz/openapi.json",
+    "independent_config_publication": "https://github.com/hummingbot/hummingbot/issues/7845",
+    "publisher_introduction": "https://github.com/hummingbot/hummingbot/pull/7711"
+  },
+  "strategy_id": 5981
+}
