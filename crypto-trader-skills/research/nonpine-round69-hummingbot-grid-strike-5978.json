@@ -1,0 +1,3406 @@
+{
+  "commit": "3351adad0a09f6a57a202219d3e52fe794672421",
+  "config": {
+    "activation_bounds": null,
+    "connector_name": "binance",
+    "controller_name": "grid_strike",
+    "controller_type": "generic",
+    "end_price": "2005.371",
+    "id": "backtest_grid_strike",
+    "keep_position": false,
+    "leverage": 20,
+    "limit_price": "1907.46171",
+    "max_open_orders": 2,
+    "max_orders_per_batch": 1,
+    "min_order_amount_quote": "5",
+    "min_spread_between_orders": "0.001",
+    "order_frequency": 3,
+    "position_mode": "HEDGE",
+    "side": 1,
+    "start_price": "1926.729",
+    "total_amount_quote": "1000",
+    "trading_pair": "ETH-USDT",
+    "triple_barrier_config": {
+      "open_order_type": 3,
+      "stop_loss": null,
+      "stop_loss_order_type": 1,
+      "take_profit": "0.001",
+      "take_profit_order_type": 3,
+      "time_limit": null,
+      "time_limit_order_type": 1,
+      "trailing_stop": null
+    }
+  },
+  "coverage": [
+    [
+      5978,
+      "Tested \u00b7 Grid Strike public-capacity ETH lifecycle",
+      "Published ETHUSDT spot settings executed on the pinned native grid steps with a causal first complete candle reference. A single complete March 1 grid produced 17 modeled round trips after strict-through execution capacity validated against Binance public aggregate receipts, with every position closed and results negative after regular spot fees."
+    ]
+  ],
+  "date_selection": "March 1 Binance ETH was fixed before the capacity run. It had the earliest visible daily first-bar-based grid boundary breach among inspected 2026 first-of-month spot candle samples. Single full grid lifecycle is an engineering witness, not a sampled win-rate estimate.",
+  "fee_reference": "https://www.binance.com/en/fee/trading",
+  "first_closed_binance_candle": {
+    "first_candle_close_us": 1772323259999999,
+    "first_candle_open_us": 1772323200000000,
+    "pre_market_last_5min_candle_range": [
+      "1963.01000000",
+      "1965.38000000"
+    ],
+    "receipt_after_close_utc": "2026-03-01T00:01:00+00:00",
+    "reference_usdt": "1966.05000000",
+    "verified_market_rows": 1440
+  },
+  "metadata_coverage": "Venue rules use a public Dec 9, 2025 Binance spot capture. The venue tape cross-checks actual trade increments. Later spot metadata matched .01 price tick, .0001 lot increment and 5 USDT minimum. This scan does not assert exact same-day metadata or a private fee tier.",
+  "primary": {
+    "acknowledgments_assumed_us": 250000,
+    "archive_observed_print_price_range": [
+      "1943.58",
+      "2009"
+    ],
+    "archive_observed_quote_price_range": [
+      "1943.58",
+      "2008.23"
+    ],
+    "completed_round_trips": 17,
+    "event_counts": {
+      "admitted_BUY": 19,
+      "admitted_SELL": 17,
+      "cancelled": 2,
+      "causal_quote_rows": 39680,
+      "causal_trade_prints": 451382,
+      "filled_BUY_LIMIT_MAKER": 17,
+      "filled_SELL_LIMIT_MAKER": 17,
+      "rejected_post_only_would_cross": 1,
+      "strict_through_print_insufficient_atomic_size": 276,
+      "submitted_BUY_LIMIT_MAKER": 20,
+      "submitted_SELL_LIMIT_MAKER": 17
+    },
+    "exact_account_available_quote_final": "1000.1445650910000000000",
+    "fee_reserve_final_eth": "0.09978370000",
+    "fee_reserve_initial_eth": "0.1",
+    "fee_reserve_initial_usdt_equivalent_at_reference": "196.605",
+    "fees_consumed_eth": "0.00021630000",
+    "fees_usdt": "0.8464457460000000000",
+    "fills": [
+      {
+        "acknowledged_us": 1772323264250000,
+        "admission_quote": {
+          "ask": "1965.26",
+          "ask_size_eth": "48.3509",
+          "bid": "1965.25",
+          "bid_size_eth": "5.9805",
+          "book_receipt_us": 1772323264217731
+        },
+        "executed_price": "1965.06000000",
+        "fill_evidence": {
+          "aggressor_side": "SELL",
+          "available_base_before_this_fill": "0.0255",
+          "exchange_us": 1772323288237447,
+          "local_receipt_us": 1772323288240925,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "0.0255",
+          "price": "1965.05",
+          "tardis_trade_id": 3732593728,
+          "used_base": "0.01270000"
+        },
+        "filled_us": 1772323288240925,
+        "level": "L20",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925212940,
+          "base_eth": "0.08520000",
+          "first_trade_id": 3732593728,
+          "last_trade_id": 3732593730,
+          "trade_price": "1965.05000000",
+          "transaction_us": 1772323288237447
+        },
+        "order_id": "offline-2",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1965.06000000",
+        "side": "BUY",
+        "size_eth": "0.01270000",
+        "submitted_us": 1772323264000000
+      },
+      {
+        "acknowledged_us": 1772323261250000,
+        "admission_quote": {
+          "ask": "1965.57",
+          "ask_size_eth": "46.4968",
+          "bid": "1965.56",
+          "bid_size_eth": "0.0433",
+          "book_receipt_us": 1772323261217696
+        },
+        "executed_price": "1965.04000000",
+        "fill_evidence": {
+          "aggressor_side": "SELL",
+          "available_base_before_this_fill": "0.3273",
+          "exchange_us": 1772323288270039,
+          "local_receipt_us": 1772323288273041,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "0.3273",
+          "price": "1965.02",
+          "tardis_trade_id": 3732593755,
+          "used_base": "0.01270000"
+        },
+        "filled_us": 1772323288273041,
+        "level": "L19",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925212944,
+          "base_eth": "0.44730000",
+          "first_trade_id": 3732593753,
+          "last_trade_id": 3732593759,
+          "trade_price": "1965.02000000",
+          "transaction_us": 1772323288270039
+        },
+        "order_id": "offline-1",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1965.04000000",
+        "side": "BUY",
+        "size_eth": "0.01270000",
+        "submitted_us": 1772323261000000
+      },
+      {
+        "acknowledged_us": 1772323289250000,
+        "admission_quote": {
+          "ask": "1964.89",
+          "ask_size_eth": "30.4726",
+          "bid": "1964.88",
+          "bid_size_eth": "0.5032",
+          "book_receipt_us": 1772323289216855
+        },
+        "executed_price": "1967.00000000",
+        "fill_evidence": {
+          "aggressor_side": "BUY",
+          "available_base_before_this_fill": "0.0255",
+          "exchange_us": 1772323369236871,
+          "local_receipt_us": 1772323369239889,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "0.0255",
+          "price": "1967.02",
+          "tardis_trade_id": 3732599465,
+          "used_base": "0.01270000"
+        },
+        "filled_us": 1772323369239889,
+        "level": "L19",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925214053,
+          "base_eth": "0.02550000",
+          "first_trade_id": 3732599465,
+          "last_trade_id": 3732599465,
+          "trade_price": "1967.02000000",
+          "transaction_us": 1772323369236871
+        },
+        "order_id": "offline-4",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1967.00000000",
+        "side": "SELL",
+        "size_eth": "0.01270000",
+        "submitted_us": 1772323289000000
+      },
+      {
+        "acknowledged_us": 1772323289250000,
+        "admission_quote": {
+          "ask": "1964.89",
+          "ask_size_eth": "30.4726",
+          "bid": "1964.88",
+          "bid_size_eth": "0.5032",
+          "book_receipt_us": 1772323289216855
+        },
+        "executed_price": "1969.02000000",
+        "fill_evidence": {
+          "aggressor_side": "BUY",
+          "available_base_before_this_fill": "0.0242",
+          "exchange_us": 1772323448897578,
+          "local_receipt_us": 1772323448907158,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "0.0242",
+          "price": "1969.09",
+          "tardis_trade_id": 3732603395,
+          "used_base": "0.01270000"
+        },
+        "filled_us": 1772323448907158,
+        "level": "L20",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925214789,
+          "base_eth": "0.05110000",
+          "first_trade_id": 3732603395,
+          "last_trade_id": 3732603400,
+          "trade_price": "1969.09000000",
+          "transaction_us": 1772323448897578
+        },
+        "order_id": "offline-5",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1969.02000000",
+        "side": "SELL",
+        "size_eth": "0.01270000",
+        "submitted_us": 1772323289000000
+      },
+      {
+        "acknowledged_us": 1772323289250000,
+        "admission_quote": {
+          "ask": "1964.89",
+          "ask_size_eth": "30.4726",
+          "bid": "1964.88",
+          "bid_size_eth": "0.5032",
+          "book_receipt_us": 1772323289216855
+        },
+        "executed_price": "1963.02000000",
+        "fill_evidence": {
+          "aggressor_side": "SELL",
+          "available_base_before_this_fill": "0.0509",
+          "exchange_us": 1772323617055940,
+          "local_receipt_us": 1772323617062630,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "0.0509",
+          "price": "1963",
+          "tardis_trade_id": 3732610689,
+          "used_base": "0.01270000"
+        },
+        "filled_us": 1772323617062630,
+        "level": "L18",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925216248,
+          "base_eth": "0.05090000",
+          "first_trade_id": 3732610689,
+          "last_trade_id": 3732610689,
+          "trade_price": "1963.00000000",
+          "transaction_us": 1772323617055940
+        },
+        "order_id": "offline-3",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1963.02000000",
+        "side": "BUY",
+        "size_eth": "0.01270000",
+        "submitted_us": 1772323289000000
+      },
+      {
+        "acknowledged_us": 1772323618250000,
+        "admission_quote": {
+          "ask": "1962.9",
+          "ask_size_eth": "53.7067",
+          "bid": "1962.89",
+          "bid_size_eth": "0.1868",
+          "book_receipt_us": 1772323618017073
+        },
+        "executed_price": "1962.69000000",
+        "fill_evidence": {
+          "aggressor_side": "SELL",
+          "available_base_before_this_fill": "0.1218",
+          "exchange_us": 1772323677009557,
+          "local_receipt_us": 1772323677011719,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "0.1218",
+          "price": "1962.64",
+          "tardis_trade_id": 3732614481,
+          "used_base": "0.01270000"
+        },
+        "filled_us": 1772323677011719,
+        "level": "L19",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925217012,
+          "base_eth": "0.13230000",
+          "first_trade_id": 3732614481,
+          "last_trade_id": 3732614485,
+          "trade_price": "1962.64000000",
+          "transaction_us": 1772323677009557
+        },
+        "order_id": "offline-7",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1962.69000000",
+        "side": "BUY",
+        "size_eth": "0.01270000",
+        "submitted_us": 1772323618000000
+      },
+      {
+        "acknowledged_us": 1772323292250000,
+        "admission_quote": {
+          "ask": "1964.94",
+          "ask_size_eth": "4.719",
+          "bid": "1964.93",
+          "bid_size_eth": "47.5059",
+          "book_receipt_us": 1772323292117016
+        },
+        "executed_price": "1961.00000000",
+        "fill_evidence": {
+          "aggressor_side": "SELL",
+          "available_base_before_this_fill": "0.0787",
+          "exchange_us": 1772323746776658,
+          "local_receipt_us": 1772323746778785,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "0.0787",
+          "price": "1960.94",
+          "tardis_trade_id": 3732617026,
+          "used_base": "0.01270000"
+        },
+        "filled_us": 1772323746778785,
+        "level": "L17",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925217494,
+          "base_eth": "0.07870000",
+          "first_trade_id": 3732617026,
+          "last_trade_id": 3732617026,
+          "trade_price": "1960.94000000",
+          "transaction_us": 1772323746776658
+        },
+        "order_id": "offline-6",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1961.00000000",
+        "side": "BUY",
+        "size_eth": "0.01270000",
+        "submitted_us": 1772323292000000
+      },
+      {
+        "acknowledged_us": 1772323747250000,
+        "admission_quote": {
+          "ask": "1960.95",
+          "ask_size_eth": "20.7707",
+          "bid": "1960.94",
+          "bid_size_eth": "11.8069",
+          "book_receipt_us": 1772323747216939
+        },
+        "executed_price": "1962.96000000",
+        "fill_evidence": {
+          "aggressor_side": "BUY",
+          "available_base_before_this_fill": "0.185",
+          "exchange_us": 1772324118966059,
+          "local_receipt_us": 1772324118969066,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "0.185",
+          "price": "1962.98",
+          "tardis_trade_id": 3732630729,
+          "used_base": "0.01270000"
+        },
+        "filled_us": 1772324118969066,
+        "level": "L17",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925220170,
+          "base_eth": "0.19830000",
+          "first_trade_id": 3732630729,
+          "last_trade_id": 3732630734,
+          "trade_price": "1962.98000000",
+          "transaction_us": 1772324118966059
+        },
+        "order_id": "offline-12",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1962.96000000",
+        "side": "SELL",
+        "size_eth": "0.01270000",
+        "submitted_us": 1772323747000000
+      },
+      {
+        "acknowledged_us": 1772323618250000,
+        "admission_quote": {
+          "ask": "1962.9",
+          "ask_size_eth": "53.7067",
+          "bid": "1962.89",
+          "bid_size_eth": "0.1868",
+          "book_receipt_us": 1772323618017073
+        },
+        "executed_price": "1964.98000000",
+        "fill_evidence": {
+          "aggressor_side": "BUY",
+          "available_base_before_this_fill": "0.1372",
+          "exchange_us": 1772324630347342,
+          "local_receipt_us": 1772324630350095,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "0.1372",
+          "price": "1964.99",
+          "tardis_trade_id": 3732645139,
+          "used_base": "0.01270000"
+        },
+        "filled_us": 1772324630350095,
+        "level": "L18",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925222842,
+          "base_eth": "0.14240000",
+          "first_trade_id": 3732645137,
+          "last_trade_id": 3732645139,
+          "trade_price": "1964.99000000",
+          "transaction_us": 1772324630347342
+        },
+        "order_id": "offline-8",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1964.98000000",
+        "side": "SELL",
+        "size_eth": "0.01270000",
+        "submitted_us": 1772323618000000
+      },
+      {
+        "acknowledged_us": 1772323678250000,
+        "admission_quote": {
+          "ask": "1962.54",
+          "ask_size_eth": "11.1681",
+          "bid": "1962.53",
+          "bid_size_eth": "15.3347",
+          "book_receipt_us": 1772323678216943
+        },
+        "executed_price": "1958.99000000",
+        "fill_evidence": {
+          "aggressor_side": "SELL",
+          "available_base_before_this_fill": "0.1277",
+          "exchange_us": 1772324751748075,
+          "local_receipt_us": 1772324751752939,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "0.1277",
+          "price": "1958.98",
+          "tardis_trade_id": 3732651157,
+          "used_base": "0.01270000"
+        },
+        "filled_us": 1772324751752939,
+        "level": "L16",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925223901,
+          "base_eth": "0.13840000",
+          "first_trade_id": 3732651157,
+          "last_trade_id": 3732651161,
+          "trade_price": "1958.98000000",
+          "transaction_us": 1772324751748075
+        },
+        "order_id": "offline-9",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1958.99000000",
+        "side": "BUY",
+        "size_eth": "0.01270000",
+        "submitted_us": 1772323678000000
+      },
+      {
+        "acknowledged_us": 1772324752250000,
+        "admission_quote": {
+          "ask": "1958.74",
+          "ask_size_eth": "29.3391",
+          "bid": "1958.73",
+          "bid_size_eth": "5.1301",
+          "book_receipt_us": 1772324752116984
+        },
+        "executed_price": "1958.58000000",
+        "fill_evidence": {
+          "aggressor_side": "SELL",
+          "available_base_before_this_fill": "0.0256",
+          "exchange_us": 1772324875271944,
+          "local_receipt_us": 1772324875274904,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "0.0256",
+          "price": "1958.57",
+          "tardis_trade_id": 3732655625,
+          "used_base": "0.01270000"
+        },
+        "filled_us": 1772324875274904,
+        "level": "L17",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925224821,
+          "base_eth": "0.03910000",
+          "first_trade_id": 3732655625,
+          "last_trade_id": 3732655629,
+          "trade_price": "1958.57000000",
+          "transaction_us": 1772324875271944
+        },
+        "order_id": "offline-13",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1958.58000000",
+        "side": "BUY",
+        "size_eth": "0.01270000",
+        "submitted_us": 1772324752000000
+      },
+      {
+        "acknowledged_us": 1772324752250000,
+        "admission_quote": {
+          "ask": "1958.74",
+          "ask_size_eth": "29.3391",
+          "bid": "1958.73",
+          "bid_size_eth": "5.1301",
+          "book_receipt_us": 1772324752116984
+        },
+        "executed_price": "1960.95000000",
+        "fill_evidence": {
+          "aggressor_side": "BUY",
+          "available_base_before_this_fill": "0.0255",
+          "exchange_us": 1772325103636518,
+          "local_receipt_us": 1772325103640095,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "0.0255",
+          "price": "1961.12",
+          "tardis_trade_id": 3732662889,
+          "used_base": "0.01270000"
+        },
+        "filled_us": 1772325103640095,
+        "level": "L16",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925226238,
+          "base_eth": "0.03300000",
+          "first_trade_id": 3732662889,
+          "last_trade_id": 3732662892,
+          "trade_price": "1961.12000000",
+          "transaction_us": 1772325103636518
+        },
+        "order_id": "offline-14",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1960.95000000",
+        "side": "SELL",
+        "size_eth": "0.01270000",
+        "submitted_us": 1772324752000000
+      },
+      {
+        "acknowledged_us": 1772323747250000,
+        "admission_quote": {
+          "ask": "1960.95",
+          "ask_size_eth": "20.7707",
+          "bid": "1960.94",
+          "bid_size_eth": "11.8069",
+          "book_receipt_us": 1772323747216939
+        },
+        "executed_price": "1956.97000000",
+        "fill_evidence": {
+          "aggressor_side": "SELL",
+          "available_base_before_this_fill": "0.2346",
+          "exchange_us": 1772325684717395,
+          "local_receipt_us": 1772325684722014,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "0.2346",
+          "price": "1956.94",
+          "tardis_trade_id": 3732684503,
+          "used_base": "0.01270000"
+        },
+        "filled_us": 1772325684722014,
+        "level": "L15",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925230314,
+          "base_eth": "0.23980000",
+          "first_trade_id": 3732684501,
+          "last_trade_id": 3732684503,
+          "trade_price": "1956.94000000",
+          "transaction_us": 1772325684717395
+        },
+        "order_id": "offline-11",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1956.97000000",
+        "side": "BUY",
+        "size_eth": "0.01270000",
+        "submitted_us": 1772323747000000
+      },
+      {
+        "acknowledged_us": 1772325685250000,
+        "admission_quote": {
+          "ask": "1956.93",
+          "ask_size_eth": "19.9825",
+          "bid": "1956.92",
+          "bid_size_eth": "0.0992",
+          "book_receipt_us": 1772325685217178
+        },
+        "executed_price": "1956.72000000",
+        "fill_evidence": {
+          "aggressor_side": "SELL",
+          "available_base_before_this_fill": "0.0221",
+          "exchange_us": 1772325687616089,
+          "local_receipt_us": 1772325687618876,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "0.0221",
+          "price": "1956.7",
+          "tardis_trade_id": 3732684725,
+          "used_base": "0.01270000"
+        },
+        "filled_us": 1772325687618876,
+        "level": "L16",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925230348,
+          "base_eth": "0.06120000",
+          "first_trade_id": 3732684716,
+          "last_trade_id": 3732684729,
+          "trade_price": "1956.70000000",
+          "transaction_us": 1772325687616089
+        },
+        "order_id": "offline-17",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1956.72000000",
+        "side": "BUY",
+        "size_eth": "0.01270000",
+        "submitted_us": 1772325685000000
+      },
+      {
+        "acknowledged_us": 1772324876250000,
+        "admission_quote": {
+          "ask": "1958.16",
+          "ask_size_eth": "11.0672",
+          "bid": "1958.15",
+          "bid_size_eth": "24.369",
+          "book_receipt_us": 1772324876217295
+        },
+        "executed_price": "1954.95000000",
+        "fill_evidence": {
+          "aggressor_side": "SELL",
+          "available_base_before_this_fill": "0.4579",
+          "exchange_us": 1772325690160850,
+          "local_receipt_us": 1772325690180602,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "0.4579",
+          "price": "1954.94",
+          "tardis_trade_id": 3732685546,
+          "used_base": "0.01270000"
+        },
+        "filled_us": 1772325690180602,
+        "level": "L14",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925230575,
+          "base_eth": "0.45790000",
+          "first_trade_id": 3732685546,
+          "last_trade_id": 3732685546,
+          "trade_price": "1954.94000000",
+          "transaction_us": 1772325690160850
+        },
+        "order_id": "offline-15",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1954.95000000",
+        "side": "BUY",
+        "size_eth": "0.01270000",
+        "submitted_us": 1772324876000000
+      },
+      {
+        "acknowledged_us": 1772325691250000,
+        "admission_quote": {
+          "ask": "1955.66",
+          "ask_size_eth": "0.0161",
+          "bid": "1955.65",
+          "bid_size_eth": "53.0673",
+          "book_receipt_us": 1772325691217188
+        },
+        "executed_price": "1956.91000000",
+        "fill_evidence": {
+          "aggressor_side": "BUY",
+          "available_base_before_this_fill": "0.3641",
+          "exchange_us": 1772325725089655,
+          "local_receipt_us": 1772325725106352,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "0.3641",
+          "price": "1956.94",
+          "tardis_trade_id": 3732691148,
+          "used_base": "0.01270000"
+        },
+        "filled_us": 1772325725106352,
+        "level": "L14",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925232261,
+          "base_eth": "0.37210000",
+          "first_trade_id": 3732691148,
+          "last_trade_id": 3732691151,
+          "trade_price": "1956.94000000",
+          "transaction_us": 1772325725089655
+        },
+        "order_id": "offline-22",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1956.91000000",
+        "side": "SELL",
+        "size_eth": "0.01270000",
+        "submitted_us": 1772325691000000
+      },
+      {
+        "acknowledged_us": 1772325685250000,
+        "admission_quote": {
+          "ask": "1956.93",
+          "ask_size_eth": "19.9825",
+          "bid": "1956.92",
+          "bid_size_eth": "0.0992",
+          "book_receipt_us": 1772325685217178
+        },
+        "executed_price": "1958.93000000",
+        "fill_evidence": {
+          "aggressor_side": "BUY",
+          "available_base_before_this_fill": "0.0256",
+          "exchange_us": 1772326288472002,
+          "local_receipt_us": 1772326288476918,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "0.0256",
+          "price": "1958.96",
+          "tardis_trade_id": 3732714502,
+          "used_base": "0.01270000"
+        },
+        "filled_us": 1772326288476918,
+        "level": "L15",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925236473,
+          "base_eth": "0.06080000",
+          "first_trade_id": 3732714502,
+          "last_trade_id": 3732714505,
+          "trade_price": "1958.96000000",
+          "transaction_us": 1772326288472002
+        },
+        "order_id": "offline-18",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1958.93000000",
+        "side": "SELL",
+        "size_eth": "0.01270000",
+        "submitted_us": 1772325685000000
+      },
+      {
+        "acknowledged_us": 1772325688250000,
+        "admission_quote": {
+          "ask": "1956.66",
+          "ask_size_eth": "32.1744",
+          "bid": "1956.65",
+          "bid_size_eth": "0.8136",
+          "book_receipt_us": 1772325688217282
+        },
+        "executed_price": "1960.95000000",
+        "fill_evidence": {
+          "aggressor_side": "BUY",
+          "available_base_before_this_fill": "0.27",
+          "exchange_us": 1772326401051664,
+          "local_receipt_us": 1772326401057014,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "0.27",
+          "price": "1960.96",
+          "tardis_trade_id": 3732718533,
+          "used_base": "0.01270000"
+        },
+        "filled_us": 1772326401057014,
+        "level": "L16",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925237339,
+          "base_eth": "0.27790000",
+          "first_trade_id": 3732718533,
+          "last_trade_id": 3732718536,
+          "trade_price": "1960.96000000",
+          "transaction_us": 1772326401051664
+        },
+        "order_id": "offline-20",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1960.95000000",
+        "side": "SELL",
+        "size_eth": "0.01270000",
+        "submitted_us": 1772325688000000
+      },
+      {
+        "acknowledged_us": 1772324876250000,
+        "admission_quote": {
+          "ask": "1958.16",
+          "ask_size_eth": "11.0672",
+          "bid": "1958.15",
+          "bid_size_eth": "24.369",
+          "book_receipt_us": 1772324876217295
+        },
+        "executed_price": "1962.96000000",
+        "fill_evidence": {
+          "aggressor_side": "BUY",
+          "available_base_before_this_fill": "0.1212",
+          "exchange_us": 1772326485625494,
+          "local_receipt_us": 1772326485628823,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "0.1212",
+          "price": "1962.97",
+          "tardis_trade_id": 3732723002,
+          "used_base": "0.01270000"
+        },
+        "filled_us": 1772326485628823,
+        "level": "L17",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925238212,
+          "base_eth": "0.13440000",
+          "first_trade_id": 3732723001,
+          "last_trade_id": 3732723006,
+          "trade_price": "1962.97000000",
+          "transaction_us": 1772326485625494
+        },
+        "order_id": "offline-16",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1962.96000000",
+        "side": "SELL",
+        "size_eth": "0.01270000",
+        "submitted_us": 1772324876000000
+      },
+      {
+        "acknowledged_us": 1772325688250000,
+        "admission_quote": {
+          "ask": "1956.66",
+          "ask_size_eth": "32.1744",
+          "bid": "1956.65",
+          "bid_size_eth": "0.8136",
+          "book_receipt_us": 1772325688217282
+        },
+        "executed_price": "1952.94000000",
+        "fill_evidence": {
+          "aggressor_side": "SELL",
+          "available_base_before_this_fill": "0.0134",
+          "exchange_us": 1772327462951170,
+          "local_receipt_us": 1772327463089679,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "0.0134",
+          "price": "1952.9",
+          "tardis_trade_id": 3732767923,
+          "used_base": "0.01270000"
+        },
+        "filled_us": 1772327463089679,
+        "level": "L13",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925246540,
+          "base_eth": "0.14830000",
+          "first_trade_id": 3732767923,
+          "last_trade_id": 3732767925,
+          "trade_price": "1952.90000000",
+          "transaction_us": 1772327462951170
+        },
+        "order_id": "offline-19",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1952.94000000",
+        "side": "BUY",
+        "size_eth": "0.01270000",
+        "submitted_us": 1772325688000000
+      },
+      {
+        "acknowledged_us": 1772325691250000,
+        "admission_quote": {
+          "ask": "1955.66",
+          "ask_size_eth": "0.0161",
+          "bid": "1955.65",
+          "bid_size_eth": "53.0673",
+          "book_receipt_us": 1772325691217188
+        },
+        "executed_price": "1950.92000000",
+        "fill_evidence": {
+          "aggressor_side": "SELL",
+          "available_base_before_this_fill": "0.0287",
+          "exchange_us": 1772327463191121,
+          "local_receipt_us": 1772327463561163,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "0.0287",
+          "price": "1950.88",
+          "tardis_trade_id": 3732768309,
+          "used_base": "0.01270000"
+        },
+        "filled_us": 1772327463561163,
+        "level": "L12",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925246734,
+          "base_eth": "0.02870000",
+          "first_trade_id": 3732768309,
+          "last_trade_id": 3732768309,
+          "trade_price": "1950.88000000",
+          "transaction_us": 1772327463191121
+        },
+        "order_id": "offline-21",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1950.92000000",
+        "side": "BUY",
+        "size_eth": "0.01270000",
+        "submitted_us": 1772325691000000
+      },
+      {
+        "acknowledged_us": 1772327464250000,
+        "admission_quote": {
+          "ask": "1950.24",
+          "ask_size_eth": "4.365",
+          "bid": "1950.03",
+          "bid_size_eth": "25.9728",
+          "book_receipt_us": 1772327464215783
+        },
+        "executed_price": "1948.91000000",
+        "fill_evidence": {
+          "aggressor_side": "SELL",
+          "available_base_before_this_fill": "0.0133",
+          "exchange_us": 1772327464295733,
+          "local_receipt_us": 1772327464432388,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "0.0133",
+          "price": "1948.88",
+          "tardis_trade_id": 3732769227,
+          "used_base": "0.01280000"
+        },
+        "filled_us": 1772327464432388,
+        "level": "L11",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925247141,
+          "base_eth": "0.02070000",
+          "first_trade_id": 3732769226,
+          "last_trade_id": 3732769228,
+          "trade_price": "1948.88000000",
+          "transaction_us": 1772327464295733
+        },
+        "order_id": "offline-23",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1948.91000000",
+        "side": "BUY",
+        "size_eth": "0.01280000",
+        "submitted_us": 1772327464000000
+      },
+      {
+        "acknowledged_us": 1772327465250000,
+        "admission_quote": {
+          "ask": "1948.55",
+          "ask_size_eth": "0.0052",
+          "bid": "1948.51",
+          "bid_size_eth": "1.5685",
+          "book_receipt_us": 1772327465234152
+        },
+        "executed_price": "1950.85000000",
+        "fill_evidence": {
+          "aggressor_side": "BUY",
+          "available_base_before_this_fill": "0.0139",
+          "exchange_us": 1772327469569590,
+          "local_receipt_us": 1772327469572700,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "0.0139",
+          "price": "1950.91",
+          "tardis_trade_id": 3732772099,
+          "used_base": "0.01280000"
+        },
+        "filled_us": 1772327469572700,
+        "level": "L11",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925248064,
+          "base_eth": "0.01390000",
+          "first_trade_id": 3732772099,
+          "last_trade_id": 3732772099,
+          "trade_price": "1950.91000000",
+          "transaction_us": 1772327469569590
+        },
+        "order_id": "offline-26",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1950.85000000",
+        "side": "SELL",
+        "size_eth": "0.01280000",
+        "submitted_us": 1772327465000000
+      },
+      {
+        "acknowledged_us": 1772327470250000,
+        "admission_quote": {
+          "ask": "1951.42",
+          "ask_size_eth": "3.5416",
+          "bid": "1951.41",
+          "bid_size_eth": "10.7051",
+          "book_receipt_us": 1772327470217626
+        },
+        "executed_price": "1948.91000000",
+        "fill_evidence": {
+          "aggressor_side": "SELL",
+          "available_base_before_this_fill": "0.06",
+          "exchange_us": 1772327481761050,
+          "local_receipt_us": 1772327481763808,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "0.06",
+          "price": "1948.9",
+          "tardis_trade_id": 3732776222,
+          "used_base": "0.01270000"
+        },
+        "filled_us": 1772327481763808,
+        "level": "L11",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925249033,
+          "base_eth": "0.07380000",
+          "first_trade_id": 3732776222,
+          "last_trade_id": 3732776227,
+          "trade_price": "1948.90000000",
+          "transaction_us": 1772327481761050
+        },
+        "order_id": "offline-28",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1948.91000000",
+        "side": "BUY",
+        "size_eth": "0.01270000",
+        "submitted_us": 1772327470000000
+      },
+      {
+        "acknowledged_us": 1772327467250000,
+        "admission_quote": {
+          "ask": "1949.53",
+          "ask_size_eth": "0.1383",
+          "bid": "1949.52",
+          "bid_size_eth": "19.2617",
+          "book_receipt_us": 1772327467218130
+        },
+        "executed_price": "1946.89000000",
+        "fill_evidence": {
+          "aggressor_side": "SELL",
+          "available_base_before_this_fill": "0.0173",
+          "exchange_us": 1772327495634120,
+          "local_receipt_us": 1772327495641772,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "0.0173",
+          "price": "1946.88",
+          "tardis_trade_id": 3732779333,
+          "used_base": "0.01280000"
+        },
+        "filled_us": 1772327495641772,
+        "level": "L10",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925249735,
+          "base_eth": "0.19020000",
+          "first_trade_id": 3732779332,
+          "last_trade_id": 3732779338,
+          "trade_price": "1946.88000000",
+          "transaction_us": 1772327495634120
+        },
+        "order_id": "offline-27",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1946.89000000",
+        "side": "BUY",
+        "size_eth": "0.01280000",
+        "submitted_us": 1772327467000000
+      },
+      {
+        "acknowledged_us": 1772327496250000,
+        "admission_quote": {
+          "ask": "1947.77",
+          "ask_size_eth": "9.0285",
+          "bid": "1947.76",
+          "bid_size_eth": "10.3679",
+          "book_receipt_us": 1772327496217769
+        },
+        "executed_price": "1948.84000000",
+        "fill_evidence": {
+          "aggressor_side": "BUY",
+          "available_base_before_this_fill": "0.1126",
+          "exchange_us": 1772327580458022,
+          "local_receipt_us": 1772327580460935,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "0.1126",
+          "price": "1948.85",
+          "tardis_trade_id": 3732788536,
+          "used_base": "0.01280000"
+        },
+        "filled_us": 1772327580460935,
+        "level": "L10",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925251841,
+          "base_eth": "0.12330000",
+          "first_trade_id": 3732788536,
+          "last_trade_id": 3732788540,
+          "trade_price": "1948.85000000",
+          "transaction_us": 1772327580458022
+        },
+        "order_id": "offline-32",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1948.84000000",
+        "side": "SELL",
+        "size_eth": "0.01280000",
+        "submitted_us": 1772327496000000
+      },
+      {
+        "acknowledged_us": 1772327482250000,
+        "admission_quote": {
+          "ask": "1948.54",
+          "ask_size_eth": "19.3507",
+          "bid": "1948.53",
+          "bid_size_eth": "0.086",
+          "book_receipt_us": 1772327482218547
+        },
+        "executed_price": "1944.87000000",
+        "fill_evidence": {
+          "aggressor_side": "SELL",
+          "available_base_before_this_fill": "0.2273",
+          "exchange_us": 1772327862899139,
+          "local_receipt_us": 1772327862902346,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "0.2273",
+          "price": "1944.85",
+          "tardis_trade_id": 3732813036,
+          "used_base": "0.01280000"
+        },
+        "filled_us": 1772327862902346,
+        "level": "L9",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925256627,
+          "base_eth": "0.26670000",
+          "first_trade_id": 3732813035,
+          "last_trade_id": 3732813046,
+          "trade_price": "1944.85000000",
+          "transaction_us": 1772327862899139
+        },
+        "order_id": "offline-29",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1944.87000000",
+        "side": "BUY",
+        "size_eth": "0.01280000",
+        "submitted_us": 1772327482000000
+      },
+      {
+        "acknowledged_us": 1772327864250000,
+        "admission_quote": {
+          "ask": "1944.81",
+          "ask_size_eth": "3.1303",
+          "bid": "1944.8",
+          "bid_size_eth": "31.2519",
+          "book_receipt_us": 1772327864217195
+        },
+        "executed_price": "1944.51000000",
+        "fill_evidence": {
+          "aggressor_side": "SELL",
+          "available_base_before_this_fill": "0.1286",
+          "exchange_us": 1772327878760157,
+          "local_receipt_us": 1772327878764315,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "0.1286",
+          "price": "1944.5",
+          "tardis_trade_id": 3732816097,
+          "used_base": "0.01280000"
+        },
+        "filled_us": 1772327878764315,
+        "level": "L10",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925257429,
+          "base_eth": "0.16540000",
+          "first_trade_id": 3732816097,
+          "last_trade_id": 3732816102,
+          "trade_price": "1944.50000000",
+          "transaction_us": 1772327878760157
+        },
+        "order_id": "offline-35",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1944.51000000",
+        "side": "BUY",
+        "size_eth": "0.01280000",
+        "submitted_us": 1772327864000000
+      },
+      {
+        "acknowledged_us": 1772327863250000,
+        "admission_quote": {
+          "ask": "1944.3",
+          "ask_size_eth": "15.2106",
+          "bid": "1944.29",
+          "bid_size_eth": "0.0028",
+          "book_receipt_us": 1772327863139578
+        },
+        "executed_price": "1946.82000000",
+        "fill_evidence": {
+          "aggressor_side": "BUY",
+          "available_base_before_this_fill": "0.0257",
+          "exchange_us": 1772327922511364,
+          "local_receipt_us": 1772327922513909,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "0.0257",
+          "price": "1946.84",
+          "tardis_trade_id": 3732819452,
+          "used_base": "0.01280000"
+        },
+        "filled_us": 1772327922513909,
+        "level": "L9",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925258072,
+          "base_eth": "2.99350000",
+          "first_trade_id": 3732819452,
+          "last_trade_id": 3732819465,
+          "trade_price": "1946.84000000",
+          "transaction_us": 1772327922511364
+        },
+        "order_id": "offline-34",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1946.82000000",
+        "side": "SELL",
+        "size_eth": "0.01280000",
+        "submitted_us": 1772327863000000
+      },
+      {
+        "acknowledged_us": 1772327879250000,
+        "admission_quote": {
+          "ask": "1945.26",
+          "ask_size_eth": "5.6364",
+          "bid": "1945.25",
+          "bid_size_eth": "28.7477",
+          "book_receipt_us": 1772327879221548
+        },
+        "executed_price": "1948.84000000",
+        "fill_evidence": {
+          "aggressor_side": "BUY",
+          "available_base_before_this_fill": "0.4427",
+          "exchange_us": 1772328007503457,
+          "local_receipt_us": 1772328007506015,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "0.4427",
+          "price": "1948.88",
+          "tardis_trade_id": 3732823314,
+          "used_base": "0.01280000"
+        },
+        "filled_us": 1772328007506015,
+        "level": "L10",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925258714,
+          "base_eth": "0.44530000",
+          "first_trade_id": 3732823313,
+          "last_trade_id": 3732823314,
+          "trade_price": "1948.88000000",
+          "transaction_us": 1772328007503457
+        },
+        "order_id": "offline-37",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1948.84000000",
+        "side": "SELL",
+        "size_eth": "0.01280000",
+        "submitted_us": 1772327879000000
+      },
+      {
+        "acknowledged_us": 1772327482250000,
+        "admission_quote": {
+          "ask": "1948.54",
+          "ask_size_eth": "19.3507",
+          "bid": "1948.53",
+          "bid_size_eth": "0.086",
+          "book_receipt_us": 1772327482218547
+        },
+        "executed_price": "1950.85000000",
+        "fill_evidence": {
+          "aggressor_side": "BUY",
+          "available_base_before_this_fill": "1",
+          "exchange_us": 1772328034961579,
+          "local_receipt_us": 1772328034963782,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "1",
+          "price": "1950.87",
+          "tardis_trade_id": 3732825318,
+          "used_base": "0.01270000"
+        },
+        "filled_us": 1772328034963782,
+        "level": "L11",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925259085,
+          "base_eth": "1.00000000",
+          "first_trade_id": 3732825318,
+          "last_trade_id": 3732825318,
+          "trade_price": "1950.87000000",
+          "transaction_us": 1772328034961579
+        },
+        "order_id": "offline-30",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1950.85000000",
+        "side": "SELL",
+        "size_eth": "0.01270000",
+        "submitted_us": 1772327482000000
+      },
+      {
+        "acknowledged_us": 1772327464250000,
+        "admission_quote": {
+          "ask": "1950.24",
+          "ask_size_eth": "4.365",
+          "bid": "1950.03",
+          "bid_size_eth": "25.9728",
+          "book_receipt_us": 1772327464215783
+        },
+        "executed_price": "1952.87000000",
+        "fill_evidence": {
+          "aggressor_side": "BUY",
+          "available_base_before_this_fill": "0.0257",
+          "exchange_us": 1772328101914844,
+          "local_receipt_us": 1772328101918134,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "0.0257",
+          "price": "1952.89",
+          "tardis_trade_id": 3732831073,
+          "used_base": "0.01270000"
+        },
+        "filled_us": 1772328101918134,
+        "level": "L12",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925260234,
+          "base_eth": "0.04170000",
+          "first_trade_id": 3732831073,
+          "last_trade_id": 3732831079,
+          "trade_price": "1952.89000000",
+          "transaction_us": 1772328101914844
+        },
+        "order_id": "offline-24",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1952.87000000",
+        "side": "SELL",
+        "size_eth": "0.01270000",
+        "submitted_us": 1772327464000000
+      },
+      {
+        "acknowledged_us": 1772327464250000,
+        "admission_quote": {
+          "ask": "1950.24",
+          "ask_size_eth": "4.365",
+          "bid": "1950.03",
+          "bid_size_eth": "25.9728",
+          "book_receipt_us": 1772327464215783
+        },
+        "executed_price": "1954.89000000",
+        "fill_evidence": {
+          "aggressor_side": "BUY",
+          "available_base_before_this_fill": "3.2083",
+          "exchange_us": 1772328195740306,
+          "local_receipt_us": 1772328195743993,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "3.2083",
+          "price": "1954.91",
+          "tardis_trade_id": 3732835980,
+          "used_base": "0.01270000"
+        },
+        "filled_us": 1772328195743993,
+        "level": "L13",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925261175,
+          "base_eth": "3.91430000",
+          "first_trade_id": 3732835979,
+          "last_trade_id": 3732835990,
+          "trade_price": "1954.91000000",
+          "transaction_us": 1772328195740306
+        },
+        "order_id": "offline-25",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1954.89000000",
+        "side": "SELL",
+        "size_eth": "0.01270000",
+        "submitted_us": 1772327464000000
+      },
+      {
+        "acknowledged_us": 1772323678250000,
+        "admission_quote": {
+          "ask": "1962.54",
+          "ask_size_eth": "11.1681",
+          "bid": "1962.53",
+          "bid_size_eth": "15.3347",
+          "book_receipt_us": 1772323678216943
+        },
+        "executed_price": "1967.00000000",
+        "fill_evidence": {
+          "aggressor_side": "BUY",
+          "available_base_before_this_fill": "0.06",
+          "exchange_us": 1772329028267091,
+          "local_receipt_us": 1772329028276666,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "0.06",
+          "price": "1967.01",
+          "tardis_trade_id": 3732888254,
+          "used_base": "0.01270000"
+        },
+        "filled_us": 1772329028276666,
+        "level": "L19",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925271085,
+          "base_eth": "0.06800000",
+          "first_trade_id": 3732888254,
+          "last_trade_id": 3732888257,
+          "trade_price": "1967.01000000",
+          "transaction_us": 1772329028267091
+        },
+        "order_id": "offline-10",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1967.00000000",
+        "side": "SELL",
+        "size_eth": "0.01270000",
+        "submitted_us": 1772323678000000
+      }
+    ],
+    "gross_closed_drawdown_usdt": "0",
+    "gross_marked_drawdown_usdt": "0.4638440000000000",
+    "gross_pnl_usdt": "0.5680720000000000",
+    "gross_wins": 17,
+    "initial_wallet_quote_and_fee_inventory_at_reference_usdt": "1196.605",
+    "launch_at": "2026-03-01T00:01:00+00:00",
+    "max_observed_open_base_eth": "0.07640000",
+    "max_occupied_grid_notional_usdt": "198.7517660000000000",
+    "native_barrier_at": "2026-03-01T01:50:54+00:00",
+    "native_close_type": "TAKE_PROFIT",
+    "native_grid_levels": 40,
+    "net_closed_drawdown_ratio_of_grid_quote_allocation": "0.0002832036830000000",
+    "net_closed_drawdown_usdt": "0.2832036830000000000",
+    "net_marked_drawdown_usdt": "0.9713950310000000000",
+    "net_pnl_usdt": "-0.2783737460000000000",
+    "net_wins": 5,
+    "opening_concurrent_max": 2,
+    "round_trips": [
+      {
+        "amount_eth": "0.01270000",
+        "entry_id": "offline-1",
+        "entry_price": "1965.04000000",
+        "entry_us": 1772323288273041,
+        "exit_id": "offline-4",
+        "exit_price": "1967.00000000",
+        "exit_type": "LIMIT_MAKER",
+        "exit_us": 1772323369239889,
+        "fees_usdt": "0.0499369080000000000",
+        "gross_usdt": "0.0248920000000000",
+        "level": "L19",
+        "net_usdt": "-0.0250449080000000000"
+      },
+      {
+        "amount_eth": "0.01270000",
+        "entry_id": "offline-2",
+        "entry_price": "1965.06000000",
+        "entry_us": 1772323288240925,
+        "exit_id": "offline-5",
+        "exit_price": "1969.02000000",
+        "exit_type": "LIMIT_MAKER",
+        "exit_us": 1772323448907158,
+        "fees_usdt": "0.0499628160000000000",
+        "gross_usdt": "0.0502920000000000",
+        "level": "L20",
+        "net_usdt": "0.0003291840000000000"
+      },
+      {
+        "amount_eth": "0.01270000",
+        "entry_id": "offline-6",
+        "entry_price": "1961.00000000",
+        "entry_us": 1772323746778785,
+        "exit_id": "offline-12",
+        "exit_price": "1962.96000000",
+        "exit_type": "LIMIT_MAKER",
+        "exit_us": 1772324118969066,
+        "fees_usdt": "0.0498342920000000000",
+        "gross_usdt": "0.0248920000000000",
+        "level": "L17",
+        "net_usdt": "-0.0249422920000000000"
+      },
+      {
+        "amount_eth": "0.01270000",
+        "entry_id": "offline-3",
+        "entry_price": "1963.02000000",
+        "entry_us": 1772323617062630,
+        "exit_id": "offline-8",
+        "exit_price": "1964.98000000",
+        "exit_type": "LIMIT_MAKER",
+        "exit_us": 1772324630350095,
+        "fees_usdt": "0.0498856000000000000",
+        "gross_usdt": "0.0248920000000000",
+        "level": "L18",
+        "net_usdt": "-0.0249936000000000000"
+      },
+      {
+        "amount_eth": "0.01270000",
+        "entry_id": "offline-9",
+        "entry_price": "1958.99000000",
+        "entry_us": 1772324751752939,
+        "exit_id": "offline-14",
+        "exit_price": "1960.95000000",
+        "exit_type": "LIMIT_MAKER",
+        "exit_us": 1772325103640095,
+        "fees_usdt": "0.0497832380000000000",
+        "gross_usdt": "0.0248920000000000",
+        "level": "L16",
+        "net_usdt": "-0.0248912380000000000"
+      },
+      {
+        "amount_eth": "0.01270000",
+        "entry_id": "offline-15",
+        "entry_price": "1954.95000000",
+        "entry_us": 1772325690180602,
+        "exit_id": "offline-22",
+        "exit_price": "1956.91000000",
+        "exit_type": "LIMIT_MAKER",
+        "exit_us": 1772325725106352,
+        "fees_usdt": "0.0496806220000000000",
+        "gross_usdt": "0.0248920000000000",
+        "level": "L14",
+        "net_usdt": "-0.0247886220000000000"
+      },
+      {
+        "amount_eth": "0.01270000",
+        "entry_id": "offline-11",
+        "entry_price": "1956.97000000",
+        "entry_us": 1772325684722014,
+        "exit_id": "offline-18",
+        "exit_price": "1958.93000000",
+        "exit_type": "LIMIT_MAKER",
+        "exit_us": 1772326288476918,
+        "fees_usdt": "0.0497319300000000000",
+        "gross_usdt": "0.0248920000000000",
+        "level": "L15",
+        "net_usdt": "-0.0248399300000000000"
+      },
+      {
+        "amount_eth": "0.01270000",
+        "entry_id": "offline-17",
+        "entry_price": "1956.72000000",
+        "entry_us": 1772325687618876,
+        "exit_id": "offline-20",
+        "exit_price": "1960.95000000",
+        "exit_type": "LIMIT_MAKER",
+        "exit_us": 1772326401057014,
+        "fees_usdt": "0.0497544090000000000",
+        "gross_usdt": "0.0537210000000000",
+        "level": "L16",
+        "net_usdt": "0.0039665910000000000"
+      },
+      {
+        "amount_eth": "0.01270000",
+        "entry_id": "offline-13",
+        "entry_price": "1958.58000000",
+        "entry_us": 1772324875274904,
+        "exit_id": "offline-16",
+        "exit_price": "1962.96000000",
+        "exit_type": "LIMIT_MAKER",
+        "exit_us": 1772326485628823,
+        "fees_usdt": "0.0498035580000000000",
+        "gross_usdt": "0.0556260000000000",
+        "level": "L17",
+        "net_usdt": "0.0058224420000000000"
+      },
+      {
+        "amount_eth": "0.01280000",
+        "entry_id": "offline-23",
+        "entry_price": "1948.91000000",
+        "entry_us": 1772327464432388,
+        "exit_id": "offline-26",
+        "exit_price": "1950.85000000",
+        "exit_type": "LIMIT_MAKER",
+        "exit_us": 1772327469572700,
+        "fees_usdt": "0.0499169280000000000",
+        "gross_usdt": "0.0248320000000000",
+        "level": "L11",
+        "net_usdt": "-0.0250849280000000000"
+      },
+      {
+        "amount_eth": "0.01280000",
+        "entry_id": "offline-27",
+        "entry_price": "1946.89000000",
+        "entry_us": 1772327495641772,
+        "exit_id": "offline-32",
+        "exit_price": "1948.84000000",
+        "exit_type": "LIMIT_MAKER",
+        "exit_us": 1772327580460935,
+        "fees_usdt": "0.0498653440000000000",
+        "gross_usdt": "0.0249600000000000",
+        "level": "L10",
+        "net_usdt": "-0.0249053440000000000"
+      },
+      {
+        "amount_eth": "0.01280000",
+        "entry_id": "offline-29",
+        "entry_price": "1944.87000000",
+        "entry_us": 1772327862902346,
+        "exit_id": "offline-34",
+        "exit_price": "1946.82000000",
+        "exit_type": "LIMIT_MAKER",
+        "exit_us": 1772327922513909,
+        "fees_usdt": "0.0498136320000000000",
+        "gross_usdt": "0.0249600000000000",
+        "level": "L9",
+        "net_usdt": "-0.0248536320000000000"
+      },
+      {
+        "amount_eth": "0.01280000",
+        "entry_id": "offline-35",
+        "entry_price": "1944.51000000",
+        "entry_us": 1772327878764315,
+        "exit_id": "offline-37",
+        "exit_price": "1948.84000000",
+        "exit_type": "LIMIT_MAKER",
+        "exit_us": 1772328007506015,
+        "fees_usdt": "0.0498348800000000000",
+        "gross_usdt": "0.0554240000000000",
+        "level": "L10",
+        "net_usdt": "0.0055891200000000000"
+      },
+      {
+        "amount_eth": "0.01270000",
+        "entry_id": "offline-28",
+        "entry_price": "1948.91000000",
+        "entry_us": 1772327481763808,
+        "exit_id": "offline-30",
+        "exit_price": "1950.85000000",
+        "exit_type": "LIMIT_MAKER",
+        "exit_us": 1772328034963782,
+        "fees_usdt": "0.0495269520000000000",
+        "gross_usdt": "0.0246380000000000",
+        "level": "L11",
+        "net_usdt": "-0.0248889520000000000"
+      },
+      {
+        "amount_eth": "0.01270000",
+        "entry_id": "offline-21",
+        "entry_price": "1950.92000000",
+        "entry_us": 1772327463561163,
+        "exit_id": "offline-24",
+        "exit_price": "1952.87000000",
+        "exit_type": "LIMIT_MAKER",
+        "exit_us": 1772328101918134,
+        "fees_usdt": "0.0495781330000000000",
+        "gross_usdt": "0.0247650000000000",
+        "level": "L12",
+        "net_usdt": "-0.0248131330000000000"
+      },
+      {
+        "amount_eth": "0.01270000",
+        "entry_id": "offline-19",
+        "entry_price": "1952.94000000",
+        "entry_us": 1772327463089679,
+        "exit_id": "offline-25",
+        "exit_price": "1954.89000000",
+        "exit_type": "LIMIT_MAKER",
+        "exit_us": 1772328195743993,
+        "fees_usdt": "0.0496294410000000000",
+        "gross_usdt": "0.0247650000000000",
+        "level": "L13",
+        "net_usdt": "-0.0248644410000000000"
+      },
+      {
+        "amount_eth": "0.01270000",
+        "entry_id": "offline-7",
+        "entry_price": "1962.69000000",
+        "entry_us": 1772323677011719,
+        "exit_id": "offline-10",
+        "exit_price": "1967.00000000",
+        "exit_type": "LIMIT_MAKER",
+        "exit_us": 1772329028276666,
+        "fees_usdt": "0.0499070630000000000",
+        "gross_usdt": "0.0547370000000000",
+        "level": "L19",
+        "net_usdt": "0.0048299370000000000"
+      }
+    ],
+    "termination_at": "2026-03-01T01:50:55+00:00"
+  },
+  "prior_evidence": "research/nonpine-round39-grid-strike-evidence.json",
+  "public_market_files": {
+    "ETHUSDT-1m-2026-02-28.zip": {
+      "sha256": "437b3e19f8564c05aa6d0e7b557a40f0c426cb8bf743cce43e90af8444d58718",
+      "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2026-02-28.zip"
+    },
+    "ETHUSDT-1m-2026-03-01.zip": {
+      "sha256": "4ccd316e1342d00bee15d58e98ace42f4eb83ac7673504a0625b48cd827649b1",
+      "url": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2026-03-01.zip"
+    },
+    "ETHUSDT-aggTrades-2026-03-01.zip": {
+      "sha256": "464f1c28ff83c09592b5e974eeeceb1d277ddd985a6a7a6e54202134bf3925cb",
+      "url": "https://data.binance.vision/data/spot/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2026-03-01.zip"
+    },
+    "binance-spot-info-20251209.json": {
+      "sha256": "1d28e2ea39c634f862dd864fde513138b078502b45bf15923ec89d6c970dec8e",
+      "url": "https://web.archive.org/web/20251209111642id_/https://api.binance.com/api/v3/exchangeInfo"
+    },
+    "eth-spot-quotes.csv.gz": {
+      "sha256": "6c6f28d44c8385e1d9e7640a84fe602d9ab31e53952f16bab2e7a89d1efb1243",
+      "url": "https://datasets.tardis.dev/v1/binance/quotes/2026/03/01/ETHUSDT.csv.gz"
+    },
+    "eth-spot-trades.csv.gz": {
+      "sha256": "e9df54cd315671c70c78577fedd7e5c71b46d6eec6e1ac7876aeb876f57cf3e0",
+      "url": "https://datasets.tardis.dev/v1/binance/trades/2026/03/01/ETHUSDT.csv.gz"
+    }
+  },
+  "pydantic_version": "2.12.5",
+  "results": [
+    {
+      "after_fees": -0.278373746,
+      "archive_interval": "Binance public L1 and raw trades",
+      "currency": "USDT",
+      "execution": 0.0,
+      "exit": "Maker closes; native upper-grid termination",
+      "fee_dd": 0.283203683,
+      "fee_wins": 5,
+      "fees": 0.846445746,
+      "gross": 0.568072,
+      "gross_dd": 0.0,
+      "gross_wins": 17,
+      "group": "Hummingbot \u00b7 Public trade-capacity replay",
+      "id": 5978,
+      "interval": "1m reference / 1s native grid cycle",
+      "market": "ETHUSDT spot",
+      "net": -0.278373746,
+      "net_dd": 0.283203683,
+      "net_dd_pct": 0.000283203683,
+      "net_wins": 5,
+      "period": "2026-03-01",
+      "trades": 17,
+      "unsettled": 0
+    }
+  ],
+  "scope": [
+    "The exact CLI parser/build/run path provides bounds and settings; native initialization begins once the sizing reference candle is observable. It intentionally avoids replaying the same candle that produced these bounds as an entry.",
+    "GridStrike determines the first valid executor and the exact GridExecutor methods run on 1s cycles through the first terminal cancellation. The modeled book, broker, fees, account, venue acknowledgment and transport are offline. No second grid or account was entered.",
+    "For each limit a 250ms acknowledgment uses last received BBO to reject a crossing post-only request; 1000ms is a sensitivity. A maker order fills at its quantized resting price only after a later strictly worse-priced contra aggressive print can cover its entire size. The observed trade quantity is allocated at most once across eligible orders. Same-price and insufficient-size prints confer no fill. Live order queue and matching impact remain counterfactual.",
+    "Source LIMIT_MAKER quantity and price floors, source 3s order frequency, one open per batch, maximum two working opening orders, native limit/control cancellation and source net P&L are checked. Book/print interval prices together with the five-minute pre-open candles keep all orders well inside captured percentage-price envelopes.",
+    "Binance regular fees are 0.10% for maker and taker. ETH buy fees are valued at fill price and charged to ETH inventory; quote fees on sells. Separate 0.10 ETH static fee reserve supports native full-size sells with deduct_base_fees=False. Equity excludes passive price drift of the reserve. No margin/funding is applicable to spot.",
+    "Primary workbook marks closed equity on allocated 1000 USDT grid capital for drawdown percentage. Intra-lifecycle marked drawdown is separately logged at 1s executable bid less modeled round-trip fees. Quote/print execution price and stated fees exhaust costs in this no-extra-slippage model.",
+    "The source CLI candle simulator has its own 0.02% per-side assumed trade_cost and does not model this native receipt-based execution. R39 remains a non-qualifying candle simulation. The workbook records only the primary archived capacity run."
+  ],
+  "sensitivity": {
+    "acknowledgments_assumed_us": 1000000,
+    "archive_observed_print_price_range": [
+      "1943.58",
+      "2009"
+    ],
+    "archive_observed_quote_price_range": [
+      "1943.58",
+      "2008.23"
+    ],
+    "completed_round_trips": 17,
+    "event_counts": {
+      "admitted_BUY": 19,
+      "admitted_SELL": 17,
+      "cancelled": 2,
+      "causal_quote_rows": 39680,
+      "causal_trade_prints": 451382,
+      "filled_BUY_LIMIT_MAKER": 17,
+      "filled_SELL_LIMIT_MAKER": 17,
+      "strict_through_print_insufficient_atomic_size": 284,
+      "submitted_BUY_LIMIT_MAKER": 19,
+      "submitted_SELL_LIMIT_MAKER": 17
+    },
+    "exact_account_available_quote_final": "1000.1436690910000000000",
+    "fee_reserve_final_eth": "0.09978370000",
+    "fee_reserve_initial_eth": "0.1",
+    "fee_reserve_initial_usdt_equivalent_at_reference": "196.605",
+    "fees_consumed_eth": "0.00021630000",
+    "fees_usdt": "0.8464466420000000000",
+    "fills": [
+      {
+        "acknowledged_us": 1772323265000000,
+        "admission_quote": {
+          "ask": "1965.26",
+          "ask_size_eth": "48.4681",
+          "bid": "1965.25",
+          "bid_size_eth": "0.0552",
+          "book_receipt_us": 1772323264917062
+        },
+        "executed_price": "1965.06000000",
+        "fill_evidence": {
+          "aggressor_side": "SELL",
+          "available_base_before_this_fill": "0.0255",
+          "exchange_us": 1772323288237447,
+          "local_receipt_us": 1772323288240925,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "0.0255",
+          "price": "1965.05",
+          "tardis_trade_id": 3732593728,
+          "used_base": "0.01270000"
+        },
+        "filled_us": 1772323288240925,
+        "level": "L20",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925212940,
+          "base_eth": "0.08520000",
+          "first_trade_id": 3732593728,
+          "last_trade_id": 3732593730,
+          "trade_price": "1965.05000000",
+          "transaction_us": 1772323288237447
+        },
+        "order_id": "offline-2",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1965.06000000",
+        "side": "BUY",
+        "size_eth": "0.01270000",
+        "submitted_us": 1772323264000000
+      },
+      {
+        "acknowledged_us": 1772323262000000,
+        "admission_quote": {
+          "ask": "1965.31",
+          "ask_size_eth": "34.2264",
+          "bid": "1965.3",
+          "bid_size_eth": "2.4547",
+          "book_receipt_us": 1772323261916997
+        },
+        "executed_price": "1965.04000000",
+        "fill_evidence": {
+          "aggressor_side": "SELL",
+          "available_base_before_this_fill": "0.3273",
+          "exchange_us": 1772323288270039,
+          "local_receipt_us": 1772323288273041,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "0.3273",
+          "price": "1965.02",
+          "tardis_trade_id": 3732593755,
+          "used_base": "0.01270000"
+        },
+        "filled_us": 1772323288273041,
+        "level": "L19",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925212944,
+          "base_eth": "0.44730000",
+          "first_trade_id": 3732593753,
+          "last_trade_id": 3732593759,
+          "trade_price": "1965.02000000",
+          "transaction_us": 1772323288270039
+        },
+        "order_id": "offline-1",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1965.04000000",
+        "side": "BUY",
+        "size_eth": "0.01270000",
+        "submitted_us": 1772323261000000
+      },
+      {
+        "acknowledged_us": 1772323290000000,
+        "admission_quote": {
+          "ask": "1964.89",
+          "ask_size_eth": "30.4726",
+          "bid": "1964.88",
+          "bid_size_eth": "0.5032",
+          "book_receipt_us": 1772323289216855
+        },
+        "executed_price": "1967.00000000",
+        "fill_evidence": {
+          "aggressor_side": "BUY",
+          "available_base_before_this_fill": "0.0255",
+          "exchange_us": 1772323369236871,
+          "local_receipt_us": 1772323369239889,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "0.0255",
+          "price": "1967.02",
+          "tardis_trade_id": 3732599465,
+          "used_base": "0.01270000"
+        },
+        "filled_us": 1772323369239889,
+        "level": "L19",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925214053,
+          "base_eth": "0.02550000",
+          "first_trade_id": 3732599465,
+          "last_trade_id": 3732599465,
+          "trade_price": "1967.02000000",
+          "transaction_us": 1772323369236871
+        },
+        "order_id": "offline-4",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1967.00000000",
+        "side": "SELL",
+        "size_eth": "0.01270000",
+        "submitted_us": 1772323289000000
+      },
+      {
+        "acknowledged_us": 1772323290000000,
+        "admission_quote": {
+          "ask": "1964.89",
+          "ask_size_eth": "30.4726",
+          "bid": "1964.88",
+          "bid_size_eth": "0.5032",
+          "book_receipt_us": 1772323289216855
+        },
+        "executed_price": "1969.02000000",
+        "fill_evidence": {
+          "aggressor_side": "BUY",
+          "available_base_before_this_fill": "0.0242",
+          "exchange_us": 1772323448897578,
+          "local_receipt_us": 1772323448907158,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "0.0242",
+          "price": "1969.09",
+          "tardis_trade_id": 3732603395,
+          "used_base": "0.01270000"
+        },
+        "filled_us": 1772323448907158,
+        "level": "L20",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925214789,
+          "base_eth": "0.05110000",
+          "first_trade_id": 3732603395,
+          "last_trade_id": 3732603400,
+          "trade_price": "1969.09000000",
+          "transaction_us": 1772323448897578
+        },
+        "order_id": "offline-5",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1969.02000000",
+        "side": "SELL",
+        "size_eth": "0.01270000",
+        "submitted_us": 1772323289000000
+      },
+      {
+        "acknowledged_us": 1772323290000000,
+        "admission_quote": {
+          "ask": "1964.89",
+          "ask_size_eth": "30.4726",
+          "bid": "1964.88",
+          "bid_size_eth": "0.5032",
+          "book_receipt_us": 1772323289216855
+        },
+        "executed_price": "1963.02000000",
+        "fill_evidence": {
+          "aggressor_side": "SELL",
+          "available_base_before_this_fill": "0.0509",
+          "exchange_us": 1772323617055940,
+          "local_receipt_us": 1772323617062630,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "0.0509",
+          "price": "1963",
+          "tardis_trade_id": 3732610689,
+          "used_base": "0.01270000"
+        },
+        "filled_us": 1772323617062630,
+        "level": "L18",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925216248,
+          "base_eth": "0.05090000",
+          "first_trade_id": 3732610689,
+          "last_trade_id": 3732610689,
+          "trade_price": "1963.00000000",
+          "transaction_us": 1772323617055940
+        },
+        "order_id": "offline-3",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1963.02000000",
+        "side": "BUY",
+        "size_eth": "0.01270000",
+        "submitted_us": 1772323289000000
+      },
+      {
+        "acknowledged_us": 1772323619000000,
+        "admission_quote": {
+          "ask": "1962.91",
+          "ask_size_eth": "4.6304",
+          "bid": "1962.9",
+          "bid_size_eth": "41.7025",
+          "book_receipt_us": 1772323618817129
+        },
+        "executed_price": "1962.69000000",
+        "fill_evidence": {
+          "aggressor_side": "SELL",
+          "available_base_before_this_fill": "0.1218",
+          "exchange_us": 1772323677009557,
+          "local_receipt_us": 1772323677011719,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "0.1218",
+          "price": "1962.64",
+          "tardis_trade_id": 3732614481,
+          "used_base": "0.01270000"
+        },
+        "filled_us": 1772323677011719,
+        "level": "L19",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925217012,
+          "base_eth": "0.13230000",
+          "first_trade_id": 3732614481,
+          "last_trade_id": 3732614485,
+          "trade_price": "1962.64000000",
+          "transaction_us": 1772323677009557
+        },
+        "order_id": "offline-7",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1962.69000000",
+        "side": "BUY",
+        "size_eth": "0.01270000",
+        "submitted_us": 1772323618000000
+      },
+      {
+        "acknowledged_us": 1772323293000000,
+        "admission_quote": {
+          "ask": "1964.94",
+          "ask_size_eth": "4.719",
+          "bid": "1964.93",
+          "bid_size_eth": "47.5059",
+          "book_receipt_us": 1772323292117016
+        },
+        "executed_price": "1961.00000000",
+        "fill_evidence": {
+          "aggressor_side": "SELL",
+          "available_base_before_this_fill": "0.0787",
+          "exchange_us": 1772323746776658,
+          "local_receipt_us": 1772323746778785,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "0.0787",
+          "price": "1960.94",
+          "tardis_trade_id": 3732617026,
+          "used_base": "0.01270000"
+        },
+        "filled_us": 1772323746778785,
+        "level": "L17",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925217494,
+          "base_eth": "0.07870000",
+          "first_trade_id": 3732617026,
+          "last_trade_id": 3732617026,
+          "trade_price": "1960.94000000",
+          "transaction_us": 1772323746776658
+        },
+        "order_id": "offline-6",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1961.00000000",
+        "side": "BUY",
+        "size_eth": "0.01270000",
+        "submitted_us": 1772323292000000
+      },
+      {
+        "acknowledged_us": 1772323748000000,
+        "admission_quote": {
+          "ask": "1960.95",
+          "ask_size_eth": "23.9687",
+          "bid": "1960.94",
+          "bid_size_eth": "7.0375",
+          "book_receipt_us": 1772323747916751
+        },
+        "executed_price": "1962.96000000",
+        "fill_evidence": {
+          "aggressor_side": "BUY",
+          "available_base_before_this_fill": "0.185",
+          "exchange_us": 1772324118966059,
+          "local_receipt_us": 1772324118969066,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "0.185",
+          "price": "1962.98",
+          "tardis_trade_id": 3732630729,
+          "used_base": "0.01270000"
+        },
+        "filled_us": 1772324118969066,
+        "level": "L17",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925220170,
+          "base_eth": "0.19830000",
+          "first_trade_id": 3732630729,
+          "last_trade_id": 3732630734,
+          "trade_price": "1962.98000000",
+          "transaction_us": 1772324118966059
+        },
+        "order_id": "offline-12",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1962.96000000",
+        "side": "SELL",
+        "size_eth": "0.01270000",
+        "submitted_us": 1772323747000000
+      },
+      {
+        "acknowledged_us": 1772323619000000,
+        "admission_quote": {
+          "ask": "1962.91",
+          "ask_size_eth": "4.6304",
+          "bid": "1962.9",
+          "bid_size_eth": "41.7025",
+          "book_receipt_us": 1772323618817129
+        },
+        "executed_price": "1964.98000000",
+        "fill_evidence": {
+          "aggressor_side": "BUY",
+          "available_base_before_this_fill": "0.1372",
+          "exchange_us": 1772324630347342,
+          "local_receipt_us": 1772324630350095,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "0.1372",
+          "price": "1964.99",
+          "tardis_trade_id": 3732645139,
+          "used_base": "0.01270000"
+        },
+        "filled_us": 1772324630350095,
+        "level": "L18",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925222842,
+          "base_eth": "0.14240000",
+          "first_trade_id": 3732645137,
+          "last_trade_id": 3732645139,
+          "trade_price": "1964.99000000",
+          "transaction_us": 1772324630347342
+        },
+        "order_id": "offline-8",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1964.98000000",
+        "side": "SELL",
+        "size_eth": "0.01270000",
+        "submitted_us": 1772323618000000
+      },
+      {
+        "acknowledged_us": 1772323679000000,
+        "admission_quote": {
+          "ask": "1962.54",
+          "ask_size_eth": "12.6824",
+          "bid": "1962.53",
+          "bid_size_eth": "15.3056",
+          "book_receipt_us": 1772323678916857
+        },
+        "executed_price": "1958.99000000",
+        "fill_evidence": {
+          "aggressor_side": "SELL",
+          "available_base_before_this_fill": "0.1277",
+          "exchange_us": 1772324751748075,
+          "local_receipt_us": 1772324751752939,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "0.1277",
+          "price": "1958.98",
+          "tardis_trade_id": 3732651157,
+          "used_base": "0.01270000"
+        },
+        "filled_us": 1772324751752939,
+        "level": "L16",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925223901,
+          "base_eth": "0.13840000",
+          "first_trade_id": 3732651157,
+          "last_trade_id": 3732651161,
+          "trade_price": "1958.98000000",
+          "transaction_us": 1772324751748075
+        },
+        "order_id": "offline-9",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1958.99000000",
+        "side": "BUY",
+        "size_eth": "0.01270000",
+        "submitted_us": 1772323678000000
+      },
+      {
+        "acknowledged_us": 1772324753000000,
+        "admission_quote": {
+          "ask": "1958.74",
+          "ask_size_eth": "27.6069",
+          "bid": "1958.73",
+          "bid_size_eth": "9.4922",
+          "book_receipt_us": 1772324752917049
+        },
+        "executed_price": "1958.58000000",
+        "fill_evidence": {
+          "aggressor_side": "SELL",
+          "available_base_before_this_fill": "0.0256",
+          "exchange_us": 1772324875271944,
+          "local_receipt_us": 1772324875274904,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "0.0256",
+          "price": "1958.57",
+          "tardis_trade_id": 3732655625,
+          "used_base": "0.01270000"
+        },
+        "filled_us": 1772324875274904,
+        "level": "L17",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925224821,
+          "base_eth": "0.03910000",
+          "first_trade_id": 3732655625,
+          "last_trade_id": 3732655629,
+          "trade_price": "1958.57000000",
+          "transaction_us": 1772324875271944
+        },
+        "order_id": "offline-13",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1958.58000000",
+        "side": "BUY",
+        "size_eth": "0.01270000",
+        "submitted_us": 1772324752000000
+      },
+      {
+        "acknowledged_us": 1772324753000000,
+        "admission_quote": {
+          "ask": "1958.74",
+          "ask_size_eth": "27.6069",
+          "bid": "1958.73",
+          "bid_size_eth": "9.4922",
+          "book_receipt_us": 1772324752917049
+        },
+        "executed_price": "1960.95000000",
+        "fill_evidence": {
+          "aggressor_side": "BUY",
+          "available_base_before_this_fill": "0.0255",
+          "exchange_us": 1772325103636518,
+          "local_receipt_us": 1772325103640095,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "0.0255",
+          "price": "1961.12",
+          "tardis_trade_id": 3732662889,
+          "used_base": "0.01270000"
+        },
+        "filled_us": 1772325103640095,
+        "level": "L16",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925226238,
+          "base_eth": "0.03300000",
+          "first_trade_id": 3732662889,
+          "last_trade_id": 3732662892,
+          "trade_price": "1961.12000000",
+          "transaction_us": 1772325103636518
+        },
+        "order_id": "offline-14",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1960.95000000",
+        "side": "SELL",
+        "size_eth": "0.01270000",
+        "submitted_us": 1772324752000000
+      },
+      {
+        "acknowledged_us": 1772323748000000,
+        "admission_quote": {
+          "ask": "1960.95",
+          "ask_size_eth": "23.9687",
+          "bid": "1960.94",
+          "bid_size_eth": "7.0375",
+          "book_receipt_us": 1772323747916751
+        },
+        "executed_price": "1956.97000000",
+        "fill_evidence": {
+          "aggressor_side": "SELL",
+          "available_base_before_this_fill": "0.2346",
+          "exchange_us": 1772325684717395,
+          "local_receipt_us": 1772325684722014,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "0.2346",
+          "price": "1956.94",
+          "tardis_trade_id": 3732684503,
+          "used_base": "0.01270000"
+        },
+        "filled_us": 1772325684722014,
+        "level": "L15",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925230314,
+          "base_eth": "0.23980000",
+          "first_trade_id": 3732684501,
+          "last_trade_id": 3732684503,
+          "trade_price": "1956.94000000",
+          "transaction_us": 1772325684717395
+        },
+        "order_id": "offline-11",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1956.97000000",
+        "side": "BUY",
+        "size_eth": "0.01270000",
+        "submitted_us": 1772323747000000
+      },
+      {
+        "acknowledged_us": 1772325686000000,
+        "admission_quote": {
+          "ask": "1956.87",
+          "ask_size_eth": "34.1981",
+          "bid": "1956.86",
+          "bid_size_eth": "0.0498",
+          "book_receipt_us": 1772325685917094
+        },
+        "executed_price": "1956.72000000",
+        "fill_evidence": {
+          "aggressor_side": "SELL",
+          "available_base_before_this_fill": "0.0221",
+          "exchange_us": 1772325687616089,
+          "local_receipt_us": 1772325687618876,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "0.0221",
+          "price": "1956.7",
+          "tardis_trade_id": 3732684725,
+          "used_base": "0.01270000"
+        },
+        "filled_us": 1772325687618876,
+        "level": "L16",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925230348,
+          "base_eth": "0.06120000",
+          "first_trade_id": 3732684716,
+          "last_trade_id": 3732684729,
+          "trade_price": "1956.70000000",
+          "transaction_us": 1772325687616089
+        },
+        "order_id": "offline-17",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1956.72000000",
+        "side": "BUY",
+        "size_eth": "0.01270000",
+        "submitted_us": 1772325685000000
+      },
+      {
+        "acknowledged_us": 1772324877000000,
+        "admission_quote": {
+          "ask": "1958.16",
+          "ask_size_eth": "9.0732",
+          "bid": "1958.15",
+          "bid_size_eth": "22.9114",
+          "book_receipt_us": 1772324876916983
+        },
+        "executed_price": "1954.95000000",
+        "fill_evidence": {
+          "aggressor_side": "SELL",
+          "available_base_before_this_fill": "0.4579",
+          "exchange_us": 1772325690160850,
+          "local_receipt_us": 1772325690180602,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "0.4579",
+          "price": "1954.94",
+          "tardis_trade_id": 3732685546,
+          "used_base": "0.01270000"
+        },
+        "filled_us": 1772325690180602,
+        "level": "L14",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925230575,
+          "base_eth": "0.45790000",
+          "first_trade_id": 3732685546,
+          "last_trade_id": 3732685546,
+          "trade_price": "1954.94000000",
+          "transaction_us": 1772325690160850
+        },
+        "order_id": "offline-15",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1954.95000000",
+        "side": "BUY",
+        "size_eth": "0.01270000",
+        "submitted_us": 1772324876000000
+      },
+      {
+        "acknowledged_us": 1772325692000000,
+        "admission_quote": {
+          "ask": "1955.79",
+          "ask_size_eth": "23.1724",
+          "bid": "1955.78",
+          "bid_size_eth": "4.2456",
+          "book_receipt_us": 1772325691917148
+        },
+        "executed_price": "1956.91000000",
+        "fill_evidence": {
+          "aggressor_side": "BUY",
+          "available_base_before_this_fill": "0.3641",
+          "exchange_us": 1772325725089655,
+          "local_receipt_us": 1772325725106352,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "0.3641",
+          "price": "1956.94",
+          "tardis_trade_id": 3732691148,
+          "used_base": "0.01270000"
+        },
+        "filled_us": 1772325725106352,
+        "level": "L14",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925232261,
+          "base_eth": "0.37210000",
+          "first_trade_id": 3732691148,
+          "last_trade_id": 3732691151,
+          "trade_price": "1956.94000000",
+          "transaction_us": 1772325725089655
+        },
+        "order_id": "offline-22",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1956.91000000",
+        "side": "SELL",
+        "size_eth": "0.01270000",
+        "submitted_us": 1772325691000000
+      },
+      {
+        "acknowledged_us": 1772325686000000,
+        "admission_quote": {
+          "ask": "1956.87",
+          "ask_size_eth": "34.1981",
+          "bid": "1956.86",
+          "bid_size_eth": "0.0498",
+          "book_receipt_us": 1772325685917094
+        },
+        "executed_price": "1958.93000000",
+        "fill_evidence": {
+          "aggressor_side": "BUY",
+          "available_base_before_this_fill": "0.0256",
+          "exchange_us": 1772326288472002,
+          "local_receipt_us": 1772326288476918,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "0.0256",
+          "price": "1958.96",
+          "tardis_trade_id": 3732714502,
+          "used_base": "0.01270000"
+        },
+        "filled_us": 1772326288476918,
+        "level": "L15",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925236473,
+          "base_eth": "0.06080000",
+          "first_trade_id": 3732714502,
+          "last_trade_id": 3732714505,
+          "trade_price": "1958.96000000",
+          "transaction_us": 1772326288472002
+        },
+        "order_id": "offline-18",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1958.93000000",
+        "side": "SELL",
+        "size_eth": "0.01270000",
+        "submitted_us": 1772325685000000
+      },
+      {
+        "acknowledged_us": 1772325689000000,
+        "admission_quote": {
+          "ask": "1956.61",
+          "ask_size_eth": "7.7358",
+          "bid": "1956.6",
+          "bid_size_eth": "0.0071",
+          "book_receipt_us": 1772325688916914
+        },
+        "executed_price": "1960.95000000",
+        "fill_evidence": {
+          "aggressor_side": "BUY",
+          "available_base_before_this_fill": "0.27",
+          "exchange_us": 1772326401051664,
+          "local_receipt_us": 1772326401057014,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "0.27",
+          "price": "1960.96",
+          "tardis_trade_id": 3732718533,
+          "used_base": "0.01270000"
+        },
+        "filled_us": 1772326401057014,
+        "level": "L16",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925237339,
+          "base_eth": "0.27790000",
+          "first_trade_id": 3732718533,
+          "last_trade_id": 3732718536,
+          "trade_price": "1960.96000000",
+          "transaction_us": 1772326401051664
+        },
+        "order_id": "offline-20",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1960.95000000",
+        "side": "SELL",
+        "size_eth": "0.01270000",
+        "submitted_us": 1772325688000000
+      },
+      {
+        "acknowledged_us": 1772324877000000,
+        "admission_quote": {
+          "ask": "1958.16",
+          "ask_size_eth": "9.0732",
+          "bid": "1958.15",
+          "bid_size_eth": "22.9114",
+          "book_receipt_us": 1772324876916983
+        },
+        "executed_price": "1962.96000000",
+        "fill_evidence": {
+          "aggressor_side": "BUY",
+          "available_base_before_this_fill": "0.1212",
+          "exchange_us": 1772326485625494,
+          "local_receipt_us": 1772326485628823,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "0.1212",
+          "price": "1962.97",
+          "tardis_trade_id": 3732723002,
+          "used_base": "0.01270000"
+        },
+        "filled_us": 1772326485628823,
+        "level": "L17",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925238212,
+          "base_eth": "0.13440000",
+          "first_trade_id": 3732723001,
+          "last_trade_id": 3732723006,
+          "trade_price": "1962.97000000",
+          "transaction_us": 1772326485625494
+        },
+        "order_id": "offline-16",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1962.96000000",
+        "side": "SELL",
+        "size_eth": "0.01270000",
+        "submitted_us": 1772324876000000
+      },
+      {
+        "acknowledged_us": 1772325689000000,
+        "admission_quote": {
+          "ask": "1956.61",
+          "ask_size_eth": "7.7358",
+          "bid": "1956.6",
+          "bid_size_eth": "0.0071",
+          "book_receipt_us": 1772325688916914
+        },
+        "executed_price": "1952.94000000",
+        "fill_evidence": {
+          "aggressor_side": "SELL",
+          "available_base_before_this_fill": "0.0134",
+          "exchange_us": 1772327462951170,
+          "local_receipt_us": 1772327463089679,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "0.0134",
+          "price": "1952.9",
+          "tardis_trade_id": 3732767923,
+          "used_base": "0.01270000"
+        },
+        "filled_us": 1772327463089679,
+        "level": "L13",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925246540,
+          "base_eth": "0.14830000",
+          "first_trade_id": 3732767923,
+          "last_trade_id": 3732767925,
+          "trade_price": "1952.90000000",
+          "transaction_us": 1772327462951170
+        },
+        "order_id": "offline-19",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1952.94000000",
+        "side": "BUY",
+        "size_eth": "0.01270000",
+        "submitted_us": 1772325688000000
+      },
+      {
+        "acknowledged_us": 1772325692000000,
+        "admission_quote": {
+          "ask": "1955.79",
+          "ask_size_eth": "23.1724",
+          "bid": "1955.78",
+          "bid_size_eth": "4.2456",
+          "book_receipt_us": 1772325691917148
+        },
+        "executed_price": "1950.92000000",
+        "fill_evidence": {
+          "aggressor_side": "SELL",
+          "available_base_before_this_fill": "0.0287",
+          "exchange_us": 1772327463191121,
+          "local_receipt_us": 1772327463561163,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "0.0287",
+          "price": "1950.88",
+          "tardis_trade_id": 3732768309,
+          "used_base": "0.01270000"
+        },
+        "filled_us": 1772327463561163,
+        "level": "L12",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925246734,
+          "base_eth": "0.02870000",
+          "first_trade_id": 3732768309,
+          "last_trade_id": 3732768309,
+          "trade_price": "1950.88000000",
+          "transaction_us": 1772327463191121
+        },
+        "order_id": "offline-21",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1950.92000000",
+        "side": "BUY",
+        "size_eth": "0.01270000",
+        "submitted_us": 1772325691000000
+      },
+      {
+        "acknowledged_us": 1772327465000000,
+        "admission_quote": {
+          "ask": "1949.08",
+          "ask_size_eth": "0.126",
+          "bid": "1949.07",
+          "bid_size_eth": "17.5842",
+          "book_receipt_us": 1772327464926283
+        },
+        "executed_price": "1948.91000000",
+        "fill_evidence": {
+          "aggressor_side": "SELL",
+          "available_base_before_this_fill": "0.5205",
+          "exchange_us": 1772327465111771,
+          "local_receipt_us": 1772327465127325,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "0.5205",
+          "price": "1948.89",
+          "tardis_trade_id": 3732769631,
+          "used_base": "0.01280000"
+        },
+        "filled_us": 1772327465127325,
+        "level": "L11",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925247334,
+          "base_eth": "0.52050000",
+          "first_trade_id": 3732769631,
+          "last_trade_id": 3732769631,
+          "trade_price": "1948.89000000",
+          "transaction_us": 1772327465111771
+        },
+        "order_id": "offline-23",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1948.91000000",
+        "side": "BUY",
+        "size_eth": "0.01280000",
+        "submitted_us": 1772327464000000
+      },
+      {
+        "acknowledged_us": 1772327467000000,
+        "admission_quote": {
+          "ask": "1948.89",
+          "ask_size_eth": "9.5968",
+          "bid": "1948.88",
+          "bid_size_eth": "1.0529",
+          "book_receipt_us": 1772327466917171
+        },
+        "executed_price": "1950.85000000",
+        "fill_evidence": {
+          "aggressor_side": "BUY",
+          "available_base_before_this_fill": "0.0139",
+          "exchange_us": 1772327469569590,
+          "local_receipt_us": 1772327469572700,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "0.0139",
+          "price": "1950.91",
+          "tardis_trade_id": 3732772099,
+          "used_base": "0.01280000"
+        },
+        "filled_us": 1772327469572700,
+        "level": "L11",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925248064,
+          "base_eth": "0.01390000",
+          "first_trade_id": 3732772099,
+          "last_trade_id": 3732772099,
+          "trade_price": "1950.91000000",
+          "transaction_us": 1772327469569590
+        },
+        "order_id": "offline-26",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1950.85000000",
+        "side": "SELL",
+        "size_eth": "0.01280000",
+        "submitted_us": 1772327466000000
+      },
+      {
+        "acknowledged_us": 1772327471000000,
+        "admission_quote": {
+          "ask": "1951.6",
+          "ask_size_eth": "0.0212",
+          "bid": "1951.59",
+          "bid_size_eth": "13.4341",
+          "book_receipt_us": 1772327470917508
+        },
+        "executed_price": "1948.91000000",
+        "fill_evidence": {
+          "aggressor_side": "SELL",
+          "available_base_before_this_fill": "0.06",
+          "exchange_us": 1772327481761050,
+          "local_receipt_us": 1772327481763808,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "0.06",
+          "price": "1948.9",
+          "tardis_trade_id": 3732776222,
+          "used_base": "0.01270000"
+        },
+        "filled_us": 1772327481763808,
+        "level": "L11",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925249033,
+          "base_eth": "0.07380000",
+          "first_trade_id": 3732776222,
+          "last_trade_id": 3732776227,
+          "trade_price": "1948.90000000",
+          "transaction_us": 1772327481761050
+        },
+        "order_id": "offline-28",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1948.91000000",
+        "side": "BUY",
+        "size_eth": "0.01270000",
+        "submitted_us": 1772327470000000
+      },
+      {
+        "acknowledged_us": 1772327468000000,
+        "admission_quote": {
+          "ask": "1949.37",
+          "ask_size_eth": "17.2865",
+          "bid": "1949.36",
+          "bid_size_eth": "6.6751",
+          "book_receipt_us": 1772327467917827
+        },
+        "executed_price": "1946.89000000",
+        "fill_evidence": {
+          "aggressor_side": "SELL",
+          "available_base_before_this_fill": "0.0173",
+          "exchange_us": 1772327495634120,
+          "local_receipt_us": 1772327495641772,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "0.0173",
+          "price": "1946.88",
+          "tardis_trade_id": 3732779333,
+          "used_base": "0.01280000"
+        },
+        "filled_us": 1772327495641772,
+        "level": "L10",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925249735,
+          "base_eth": "0.19020000",
+          "first_trade_id": 3732779332,
+          "last_trade_id": 3732779338,
+          "trade_price": "1946.88000000",
+          "transaction_us": 1772327495634120
+        },
+        "order_id": "offline-27",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1946.89000000",
+        "side": "BUY",
+        "size_eth": "0.01280000",
+        "submitted_us": 1772327467000000
+      },
+      {
+        "acknowledged_us": 1772327497000000,
+        "admission_quote": {
+          "ask": "1948.04",
+          "ask_size_eth": "3.8",
+          "bid": "1948.03",
+          "bid_size_eth": "0.0135",
+          "book_receipt_us": 1772327496917399
+        },
+        "executed_price": "1948.84000000",
+        "fill_evidence": {
+          "aggressor_side": "BUY",
+          "available_base_before_this_fill": "0.1126",
+          "exchange_us": 1772327580458022,
+          "local_receipt_us": 1772327580460935,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "0.1126",
+          "price": "1948.85",
+          "tardis_trade_id": 3732788536,
+          "used_base": "0.01280000"
+        },
+        "filled_us": 1772327580460935,
+        "level": "L10",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925251841,
+          "base_eth": "0.12330000",
+          "first_trade_id": 3732788536,
+          "last_trade_id": 3732788540,
+          "trade_price": "1948.85000000",
+          "transaction_us": 1772327580458022
+        },
+        "order_id": "offline-32",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1948.84000000",
+        "side": "SELL",
+        "size_eth": "0.01280000",
+        "submitted_us": 1772327496000000
+      },
+      {
+        "acknowledged_us": 1772327483000000,
+        "admission_quote": {
+          "ask": "1948.49",
+          "ask_size_eth": "19.5144",
+          "bid": "1948.48",
+          "bid_size_eth": "1.482",
+          "book_receipt_us": 1772327482917159
+        },
+        "executed_price": "1944.87000000",
+        "fill_evidence": {
+          "aggressor_side": "SELL",
+          "available_base_before_this_fill": "0.2273",
+          "exchange_us": 1772327862899139,
+          "local_receipt_us": 1772327862902346,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "0.2273",
+          "price": "1944.85",
+          "tardis_trade_id": 3732813036,
+          "used_base": "0.01280000"
+        },
+        "filled_us": 1772327862902346,
+        "level": "L9",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925256627,
+          "base_eth": "0.26670000",
+          "first_trade_id": 3732813035,
+          "last_trade_id": 3732813046,
+          "trade_price": "1944.85000000",
+          "transaction_us": 1772327862899139
+        },
+        "order_id": "offline-29",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1944.87000000",
+        "side": "BUY",
+        "size_eth": "0.01280000",
+        "submitted_us": 1772327482000000
+      },
+      {
+        "acknowledged_us": 1772327864000000,
+        "admission_quote": {
+          "ask": "1944.72",
+          "ask_size_eth": "0.0185",
+          "bid": "1944.71",
+          "bid_size_eth": "45.3868",
+          "book_receipt_us": 1772327863917373
+        },
+        "executed_price": "1944.58000000",
+        "fill_evidence": {
+          "aggressor_side": "SELL",
+          "available_base_before_this_fill": "0.0514",
+          "exchange_us": 1772327878760157,
+          "local_receipt_us": 1772327878764282,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "0.0514",
+          "price": "1944.53",
+          "tardis_trade_id": 3732816078,
+          "used_base": "0.01280000"
+        },
+        "filled_us": 1772327878764282,
+        "level": "L10",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925257426,
+          "base_eth": "0.05660000",
+          "first_trade_id": 3732816077,
+          "last_trade_id": 3732816079,
+          "trade_price": "1944.53000000",
+          "transaction_us": 1772327878760157
+        },
+        "order_id": "offline-33",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1944.58000000",
+        "side": "BUY",
+        "size_eth": "0.01280000",
+        "submitted_us": 1772327863000000
+      },
+      {
+        "acknowledged_us": 1772327864000000,
+        "admission_quote": {
+          "ask": "1944.72",
+          "ask_size_eth": "0.0185",
+          "bid": "1944.71",
+          "bid_size_eth": "45.3868",
+          "book_receipt_us": 1772327863917373
+        },
+        "executed_price": "1946.82000000",
+        "fill_evidence": {
+          "aggressor_side": "BUY",
+          "available_base_before_this_fill": "0.0257",
+          "exchange_us": 1772327922511364,
+          "local_receipt_us": 1772327922513909,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "0.0257",
+          "price": "1946.84",
+          "tardis_trade_id": 3732819452,
+          "used_base": "0.01280000"
+        },
+        "filled_us": 1772327922513909,
+        "level": "L9",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925258072,
+          "base_eth": "2.99350000",
+          "first_trade_id": 3732819452,
+          "last_trade_id": 3732819465,
+          "trade_price": "1946.84000000",
+          "transaction_us": 1772327922511364
+        },
+        "order_id": "offline-34",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1946.82000000",
+        "side": "SELL",
+        "size_eth": "0.01280000",
+        "submitted_us": 1772327863000000
+      },
+      {
+        "acknowledged_us": 1772327880000000,
+        "admission_quote": {
+          "ask": "1945.26",
+          "ask_size_eth": "10.752",
+          "bid": "1945.25",
+          "bid_size_eth": "0.0346",
+          "book_receipt_us": 1772327879917037
+        },
+        "executed_price": "1948.84000000",
+        "fill_evidence": {
+          "aggressor_side": "BUY",
+          "available_base_before_this_fill": "0.4427",
+          "exchange_us": 1772328007503457,
+          "local_receipt_us": 1772328007506015,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "0.4427",
+          "price": "1948.88",
+          "tardis_trade_id": 3732823314,
+          "used_base": "0.01280000"
+        },
+        "filled_us": 1772328007506015,
+        "level": "L10",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925258714,
+          "base_eth": "0.44530000",
+          "first_trade_id": 3732823313,
+          "last_trade_id": 3732823314,
+          "trade_price": "1948.88000000",
+          "transaction_us": 1772328007503457
+        },
+        "order_id": "offline-36",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1948.84000000",
+        "side": "SELL",
+        "size_eth": "0.01280000",
+        "submitted_us": 1772327879000000
+      },
+      {
+        "acknowledged_us": 1772327483000000,
+        "admission_quote": {
+          "ask": "1948.49",
+          "ask_size_eth": "19.5144",
+          "bid": "1948.48",
+          "bid_size_eth": "1.482",
+          "book_receipt_us": 1772327482917159
+        },
+        "executed_price": "1950.85000000",
+        "fill_evidence": {
+          "aggressor_side": "BUY",
+          "available_base_before_this_fill": "1",
+          "exchange_us": 1772328034961579,
+          "local_receipt_us": 1772328034963782,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "1",
+          "price": "1950.87",
+          "tardis_trade_id": 3732825318,
+          "used_base": "0.01270000"
+        },
+        "filled_us": 1772328034963782,
+        "level": "L11",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925259085,
+          "base_eth": "1.00000000",
+          "first_trade_id": 3732825318,
+          "last_trade_id": 3732825318,
+          "trade_price": "1950.87000000",
+          "transaction_us": 1772328034961579
+        },
+        "order_id": "offline-30",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1950.85000000",
+        "side": "SELL",
+        "size_eth": "0.01270000",
+        "submitted_us": 1772327482000000
+      },
+      {
+        "acknowledged_us": 1772327465000000,
+        "admission_quote": {
+          "ask": "1949.08",
+          "ask_size_eth": "0.126",
+          "bid": "1949.07",
+          "bid_size_eth": "17.5842",
+          "book_receipt_us": 1772327464926283
+        },
+        "executed_price": "1952.87000000",
+        "fill_evidence": {
+          "aggressor_side": "BUY",
+          "available_base_before_this_fill": "0.0257",
+          "exchange_us": 1772328101914844,
+          "local_receipt_us": 1772328101918134,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "0.0257",
+          "price": "1952.89",
+          "tardis_trade_id": 3732831073,
+          "used_base": "0.01270000"
+        },
+        "filled_us": 1772328101918134,
+        "level": "L12",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925260234,
+          "base_eth": "0.04170000",
+          "first_trade_id": 3732831073,
+          "last_trade_id": 3732831079,
+          "trade_price": "1952.89000000",
+          "transaction_us": 1772328101914844
+        },
+        "order_id": "offline-24",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1952.87000000",
+        "side": "SELL",
+        "size_eth": "0.01270000",
+        "submitted_us": 1772327464000000
+      },
+      {
+        "acknowledged_us": 1772327465000000,
+        "admission_quote": {
+          "ask": "1949.08",
+          "ask_size_eth": "0.126",
+          "bid": "1949.07",
+          "bid_size_eth": "17.5842",
+          "book_receipt_us": 1772327464926283
+        },
+        "executed_price": "1954.89000000",
+        "fill_evidence": {
+          "aggressor_side": "BUY",
+          "available_base_before_this_fill": "3.2083",
+          "exchange_us": 1772328195740306,
+          "local_receipt_us": 1772328195743993,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "3.2083",
+          "price": "1954.91",
+          "tardis_trade_id": 3732835980,
+          "used_base": "0.01270000"
+        },
+        "filled_us": 1772328195743993,
+        "level": "L13",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925261175,
+          "base_eth": "3.91430000",
+          "first_trade_id": 3732835979,
+          "last_trade_id": 3732835990,
+          "trade_price": "1954.91000000",
+          "transaction_us": 1772328195740306
+        },
+        "order_id": "offline-25",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1954.89000000",
+        "side": "SELL",
+        "size_eth": "0.01270000",
+        "submitted_us": 1772327464000000
+      },
+      {
+        "acknowledged_us": 1772323679000000,
+        "admission_quote": {
+          "ask": "1962.54",
+          "ask_size_eth": "12.6824",
+          "bid": "1962.53",
+          "bid_size_eth": "15.3056",
+          "book_receipt_us": 1772323678916857
+        },
+        "executed_price": "1967.00000000",
+        "fill_evidence": {
+          "aggressor_side": "BUY",
+          "available_base_before_this_fill": "0.06",
+          "exchange_us": 1772329028267091,
+          "local_receipt_us": 1772329028276666,
+          "method": "single strict-through aggressive print matching order size",
+          "original_raw_print_base": "0.06",
+          "price": "1967.01",
+          "tardis_trade_id": 3732888254,
+          "used_base": "0.01270000"
+        },
+        "filled_us": 1772329028276666,
+        "level": "L19",
+        "official_aggregate_receipt": {
+          "aggregate_id": 1925271085,
+          "base_eth": "0.06800000",
+          "first_trade_id": 3732888254,
+          "last_trade_id": 3732888257,
+          "trade_price": "1967.01000000",
+          "transaction_us": 1772329028267091
+        },
+        "order_id": "offline-10",
+        "order_type": "LIMIT_MAKER",
+        "own_order_price": "1967.00000000",
+        "side": "SELL",
+        "size_eth": "0.01270000",
+        "submitted_us": 1772323678000000
+      }
+    ],
+    "gross_closed_drawdown_usdt": "0",
+    "gross_marked_drawdown_usdt": "0.4647400000000000",
+    "gross_pnl_usdt": "0.5671760000000000",
+    "gross_wins": 17,
+    "initial_wallet_quote_and_fee_inventory_at_reference_usdt": "1196.605",
+    "launch_at": "2026-03-01T00:01:00+00:00",
+    "max_observed_open_base_eth": "0.07640000",
+    "max_occupied_grid_notional_usdt": "198.7526620000000000",
+    "native_barrier_at": "2026-03-01T01:50:54+00:00",
+    "native_close_type": "TAKE_PROFIT",
+    "native_grid_levels": 40,
+    "net_closed_drawdown_ratio_of_grid_quote_allocation": "0.0002841005790000000",
+    "net_closed_drawdown_usdt": "0.2841005790000000000",
+    "net_marked_drawdown_usdt": "0.9722919270000000000",
+    "net_pnl_usdt": "-0.2792706420000000000",
+    "net_wins": 5,
+    "opening_concurrent_max": 2,
+    "round_trips": [
+      {
+        "amount_eth": "0.01270000",
+        "entry_id": "offline-1",
+        "entry_price": "1965.04000000",
+        "entry_us": 1772323288273041,
+        "exit_id": "offline-4",
+        "exit_price": "1967.00000000",
+        "exit_type": "LIMIT_MAKER",
+        "exit_us": 1772323369239889,
+        "fees_usdt": "0.0499369080000000000",
+        "gross_usdt": "0.0248920000000000",
+        "level": "L19",
+        "net_usdt": "-0.0250449080000000000"
+      },
+      {
+        "amount_eth": "0.01270000",
+        "entry_id": "offline-2",
+        "entry_price": "1965.06000000",
+        "entry_us": 1772323288240925,
+        "exit_id": "offline-5",
+        "exit_price": "1969.02000000",
+        "exit_type": "LIMIT_MAKER",
+        "exit_us": 1772323448907158,
+        "fees_usdt": "0.0499628160000000000",
+        "gross_usdt": "0.0502920000000000",
+        "level": "L20",
+        "net_usdt": "0.0003291840000000000"
+      },
+      {
+        "amount_eth": "0.01270000",
+        "entry_id": "offline-6",
+        "entry_price": "1961.00000000",
+        "entry_us": 1772323746778785,
+        "exit_id": "offline-12",
+        "exit_price": "1962.96000000",
+        "exit_type": "LIMIT_MAKER",
+        "exit_us": 1772324118969066,
+        "fees_usdt": "0.0498342920000000000",
+        "gross_usdt": "0.0248920000000000",
+        "level": "L17",
+        "net_usdt": "-0.0249422920000000000"
+      },
+      {
+        "amount_eth": "0.01270000",
+        "entry_id": "offline-3",
+        "entry_price": "1963.02000000",
+        "entry_us": 1772323617062630,
+        "exit_id": "offline-8",
+        "exit_price": "1964.98000000",
+        "exit_type": "LIMIT_MAKER",
+        "exit_us": 1772324630350095,
+        "fees_usdt": "0.0498856000000000000",
+        "gross_usdt": "0.0248920000000000",
+        "level": "L18",
+        "net_usdt": "-0.0249936000000000000"
+      },
+      {
+        "amount_eth": "0.01270000",
+        "entry_id": "offline-9",
+        "entry_price": "1958.99000000",
+        "entry_us": 1772324751752939,
+        "exit_id": "offline-14",
+        "exit_price": "1960.95000000",
+        "exit_type": "LIMIT_MAKER",
+        "exit_us": 1772325103640095,
+        "fees_usdt": "0.0497832380000000000",
+        "gross_usdt": "0.0248920000000000",
+        "level": "L16",
+        "net_usdt": "-0.0248912380000000000"
+      },
+      {
+        "amount_eth": "0.01270000",
+        "entry_id": "offline-15",
+        "entry_price": "1954.95000000",
+        "entry_us": 1772325690180602,
+        "exit_id": "offline-22",
+        "exit_price": "1956.91000000",
+        "exit_type": "LIMIT_MAKER",
+        "exit_us": 1772325725106352,
+        "fees_usdt": "0.0496806220000000000",
+        "gross_usdt": "0.0248920000000000",
+        "level": "L14",
+        "net_usdt": "-0.0247886220000000000"
+      },
+      {
+        "amount_eth": "0.01270000",
+        "entry_id": "offline-11",
+        "entry_price": "1956.97000000",
+        "entry_us": 1772325684722014,
+        "exit_id": "offline-18",
+        "exit_price": "1958.93000000",
+        "exit_type": "LIMIT_MAKER",
+        "exit_us": 1772326288476918,
+        "fees_usdt": "0.0497319300000000000",
+        "gross_usdt": "0.0248920000000000",
+        "level": "L15",
+        "net_usdt": "-0.0248399300000000000"
+      },
+      {
+        "amount_eth": "0.01270000",
+        "entry_id": "offline-17",
+        "entry_price": "1956.72000000",
+        "entry_us": 1772325687618876,
+        "exit_id": "offline-20",
+        "exit_price": "1960.95000000",
+        "exit_type": "LIMIT_MAKER",
+        "exit_us": 1772326401057014,
+        "fees_usdt": "0.0497544090000000000",
+        "gross_usdt": "0.0537210000000000",
+        "level": "L16",
+        "net_usdt": "0.0039665910000000000"
+      },
+      {
+        "amount_eth": "0.01270000",
+        "entry_id": "offline-13",
+        "entry_price": "1958.58000000",
+        "entry_us": 1772324875274904,
+        "exit_id": "offline-16",
+        "exit_price": "1962.96000000",
+        "exit_type": "LIMIT_MAKER",
+        "exit_us": 1772326485628823,
+        "fees_usdt": "0.0498035580000000000",
+        "gross_usdt": "0.0556260000000000",
+        "level": "L17",
+        "net_usdt": "0.0058224420000000000"
+      },
+      {
+        "amount_eth": "0.01280000",
+        "entry_id": "offline-23",
+        "entry_price": "1948.91000000",
+        "entry_us": 1772327465127325,
+        "exit_id": "offline-26",
+        "exit_price": "1950.85000000",
+        "exit_type": "LIMIT_MAKER",
+        "exit_us": 1772327469572700,
+        "fees_usdt": "0.0499169280000000000",
+        "gross_usdt": "0.0248320000000000",
+        "level": "L11",
+        "net_usdt": "-0.0250849280000000000"
+      },
+      {
+        "amount_eth": "0.01280000",
+        "entry_id": "offline-27",
+        "entry_price": "1946.89000000",
+        "entry_us": 1772327495641772,
+        "exit_id": "offline-32",
+        "exit_price": "1948.84000000",
+        "exit_type": "LIMIT_MAKER",
+        "exit_us": 1772327580460935,
+        "fees_usdt": "0.0498653440000000000",
+        "gross_usdt": "0.0249600000000000",
+        "level": "L10",
+        "net_usdt": "-0.0249053440000000000"
+      },
+      {
+        "amount_eth": "0.01280000",
+        "entry_id": "offline-29",
+        "entry_price": "1944.87000000",
+        "entry_us": 1772327862902346,
+        "exit_id": "offline-34",
+        "exit_price": "1946.82000000",
+        "exit_type": "LIMIT_MAKER",
+        "exit_us": 1772327922513909,
+        "fees_usdt": "0.0498136320000000000",
+        "gross_usdt": "0.0249600000000000",
+        "level": "L9",
+        "net_usdt": "-0.0248536320000000000"
+      },
+      {
+        "amount_eth": "0.01280000",
+        "entry_id": "offline-33",
+        "entry_price": "1944.58000000",
+        "entry_us": 1772327878764282,
+        "exit_id": "offline-36",
+        "exit_price": "1948.84000000",
+        "exit_type": "LIMIT_MAKER",
+        "exit_us": 1772328007506015,
+        "fees_usdt": "0.0498357760000000000",
+        "gross_usdt": "0.0545280000000000",
+        "level": "L10",
+        "net_usdt": "0.0046922240000000000"
+      },
+      {
+        "amount_eth": "0.01270000",
+        "entry_id": "offline-28",
+        "entry_price": "1948.91000000",
+        "entry_us": 1772327481763808,
+        "exit_id": "offline-30",
+        "exit_price": "1950.85000000",
+        "exit_type": "LIMIT_MAKER",
+        "exit_us": 1772328034963782,
+        "fees_usdt": "0.0495269520000000000",
+        "gross_usdt": "0.0246380000000000",
+        "level": "L11",
+        "net_usdt": "-0.0248889520000000000"
+      },
+      {
+        "amount_eth": "0.01270000",
+        "entry_id": "offline-21",
+        "entry_price": "1950.92000000",
+        "entry_us": 1772327463561163,
+        "exit_id": "offline-24",
+        "exit_price": "1952.87000000",
+        "exit_type": "LIMIT_MAKER",
+        "exit_us": 1772328101918134,
+        "fees_usdt": "0.0495781330000000000",
+        "gross_usdt": "0.0247650000000000",
+        "level": "L12",
+        "net_usdt": "-0.0248131330000000000"
+      },
+      {
+        "amount_eth": "0.01270000",
+        "entry_id": "offline-19",
+        "entry_price": "1952.94000000",
+        "entry_us": 1772327463089679,
+        "exit_id": "offline-25",
+        "exit_price": "1954.89000000",
+        "exit_type": "LIMIT_MAKER",
+        "exit_us": 1772328195743993,
+        "fees_usdt": "0.0496294410000000000",
+        "gross_usdt": "0.0247650000000000",
+        "level": "L13",
+        "net_usdt": "-0.0248644410000000000"
+      },
+      {
+        "amount_eth": "0.01270000",
+        "entry_id": "offline-7",
+        "entry_price": "1962.69000000",
+        "entry_us": 1772323677011719,
+        "exit_id": "offline-10",
+        "exit_price": "1967.00000000",
+        "exit_type": "LIMIT_MAKER",
+        "exit_us": 1772329028276666,
+        "fees_usdt": "0.0499070630000000000",
+        "gross_usdt": "0.0547370000000000",
+        "level": "L19",
+        "net_usdt": "0.0048299370000000000"
+      }
+    ],
+    "termination_at": "2026-03-01T01:50:55+00:00"
+  },
+  "source_files": {
+    "backtest_grid_strike.py": {
+      "sha256": "7e94e7c71efeab0cf77c39e71470e2273d520d22b23ebfb16720d6b088b3822e",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/scripts/backtest_grid_strike.py"
+    },
+    "binance_spot_connector.py": {
+      "sha256": "6a88ef4dfbe2dc53f3cf7f465b76454daa7626fc81822147928cb4f21e5d41f7",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/connector/exchange/binance/binance_exchange.py"
+    },
+    "client_config.py": {
+      "sha256": "30021373812e03931b936f94492273285e562e52c8834c2448e240e154f8e4e0",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/client/config/config_data_types.py"
+    },
+    "connector_base.pyx": {
+      "sha256": "81a8b6af73c59f524630c6784a9d7855d8474be8c6172fd605df0aa311c65010",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/connector/connector_base.pyx"
+    },
+    "controller_base.py": {
+      "sha256": "1ea9e474c8495373bba65ca8e1918e506a512548c6fd58ca5a2d3081e69b7ee2",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/controllers/controller_base.py"
+    },
+    "distributions.py": {
+      "sha256": "89ea79975024c0e087e97c01f812babf17ff6992b55d2604b5122774cb29f03f",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/utils/distributions.py"
+    },
+    "executor_config_base.py": {
+      "sha256": "9f9c60a70e25e7dee4288bbfcef43a228ffe7e2ae544fd19943e5df4b09a3b1a",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/executors/data_types.py"
+    },
+    "executors_model.py": {
+      "sha256": "bb567313b858df2f908f7570199ff661b3f353d51fa6692ec40476ddeda584d6",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/models/executors.py"
+    },
+    "grid_executor.py": {
+      "sha256": "db4c0eebc2bc4f011691357f13fad8706cf461ad0b45d8e2b4e71ddd78fa0240",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/executors/grid_executor/grid_executor.py"
+    },
+    "grid_executor_data.py": {
+      "sha256": "2be2c43f6bfb8693fe7888db363379b77d7d7dce3861b1ecaf4810794c3ff9bd",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/executors/grid_executor/data_types.py"
+    },
+    "grid_strike.py": {
+      "sha256": "65878e0f648b258c644112bdd0c07fe3687fb9b3654fda6aa85f796fd05698bc",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/controllers/generic/grid_strike.py"
+    },
+    "position_executor_data.py": {
+      "sha256": "54f4b904726db51de8ce7e0221f4c09e46b780aeb0b1dac15f7465fa246a563f",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/executors/position_executor/data_types.py"
+    },
+    "trade_common.py": {
+      "sha256": "b06a787e9ca30d07d9a319a1daa8bcdced727d5be84cacef32893c76e07b680b",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/core/data_type/common.py"
+    },
+    "validation.py": {
+      "sha256": "31ca6612070fdd46816625a93458e1a5e11709ce5a47c7f289f1bcc19999e09b",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/executors/validation.py"
+    }
+  },
+  "strategy_id": 5978,
+  "venue_metadata_clock_utc": "2025-12-09T11:16:43.189000+00:00",
+  "venue_price_and_size_filters": {
+    "ICEBERG_PARTS": {
+      "filterType": "ICEBERG_PARTS",
+      "limit": 10
+    },
+    "LOT_SIZE": {
+      "filterType": "LOT_SIZE",
+      "maxQty": "9000.00000000",
+      "minQty": "0.00010000",
+      "stepSize": "0.00010000"
+    },
+    "MARKET_LOT_SIZE": {
+      "filterType": "MARKET_LOT_SIZE",
+      "maxQty": "2554.65952958",
+      "minQty": "0.00000000",
+      "stepSize": "0.00000000"
+    },
+    "MAX_NUM_ALGO_ORDERS": {
+      "filterType": "MAX_NUM_ALGO_ORDERS",
+      "maxNumAlgoOrders": 5
+    },
+    "MAX_NUM_ORDERS": {
+      "filterType": "MAX_NUM_ORDERS",
+      "maxNumOrders": 200
+    },
+    "MAX_NUM_ORDER_AMENDS": {
+      "filterType": "MAX_NUM_ORDER_AMENDS",
+      "maxNumOrderAmends": 10
+    },
+    "MAX_NUM_ORDER_LISTS": {
+      "filterType": "MAX_NUM_ORDER_LISTS",
+      "maxNumOrderLists": 20
+    },
+    "NOTIONAL": {
+      "applyMaxToMarket": false,
+      "applyMinToMarket": true,
+      "avgPriceMins": 5,
+      "filterType": "NOTIONAL",
+      "maxNotional": "9000000.00000000",
+      "minNotional": "5.00000000"
+    },
+    "PERCENT_PRICE_BY_SIDE": {
+      "askMultiplierDown": "0.2",
+      "askMultiplierUp": "5",
+      "avgPriceMins": 5,
+      "bidMultiplierDown": "0.2",
+      "bidMultiplierUp": "5",
+      "filterType": "PERCENT_PRICE_BY_SIDE"
+    },
+    "PRICE_FILTER": {
+      "filterType": "PRICE_FILTER",
+      "maxPrice": "1000000.00000000",
+      "minPrice": "0.01000000",
+      "tickSize": "0.01000000"
+    },
+    "TRAILING_DELTA": {
+      "filterType": "TRAILING_DELTA",
+      "maxTrailingAboveDelta": 2000,
+      "maxTrailingBelowDelta": 2000,
+      "minTrailingAboveDelta": 10,
+      "minTrailingBelowDelta": 10
+    }
+  }
+}

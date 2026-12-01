@@ -1,0 +1,310 @@
+{
+  "coverage": [
+    [
+      6170,
+      "Pending · paired Deribit executable-side terminal diagnostics, full authored trading policy unavailable",
+      "Published fee basis, both contractual deliveries and exact October 1 quote/index inputs are matched. Static initial-vega positions lose in both orientations at displayed crossing prices. The prospective curvature trigger, dynamic hedge/roll and complete joint value series remain absent. No scored workbook row is assigned."
+    ]
+  ],
+  "results": [],
+  "classification": "By-side executable-price terminal and first-day exit-quote diagnostic only. Fills are modeled at synchronized displayed levels, full lifecycle portfolio performance is unverified.",
+  "prior_report": "nonpine-round60-deribit-dvol-hedge-6170.json",
+  "prior_source_evidence_sha256": "192c2f99994dfefa6ad808e4bb06db7490c3d674e6550fd8b0e80cf6f0dadacb",
+  "sources": {
+    "first_party_options_vs_DVOL_mechanics": "https://insights.deribit.com/industry/demystifying-dvol-futures/",
+    "published_ATM_straddle_opposite_DVOL_initial_vega_and_curvature": "https://insights.deribit.com/industry/decoding-option-flows-q2-2023/",
+    "linear_options_contract_delivery_and_margin": "https://support.deribit.com/hc/en-us/articles/31424932728093-Linear-USDC-Options",
+    "DVOL_contract": "https://support.deribit.com/hc/en-us/articles/31424954825373-DVOL-Futures",
+    "published_cost_schedule": "https://support.deribit.com/hc/en-us/articles/25944746248989-Fees",
+    "dated_2026_linear_option_fee_formula": "https://support.deribit.com/hc/en-us/articles/32893516929437-13-January-2026",
+    "dated_standard_margin_tier": "https://support.deribit.com/hc/en-us/articles/39858424876829-Standard-Margin-Requirements-by-Instrument"
+  },
+  "modeled_test_fixed_before_new_market_path_downloads": {
+    "entry_rule": "Reuse Round60 earliest witnessed synchronized displayed depth for the pre-selected October 1 linear 84000 symbols and paired DVOL. Evaluate both orientations on the same pre-existing entry. No percentile-based signal invented.",
+    "entry_observation": {
+      "future_row": 1,
+      "future_quote": {
+        "exchange": "deribit",
+        "symbol": "BTCDVOL_USDC-28OCT26",
+        "timestamp": "1790822732367000",
+        "local_timestamp": "1790822734879039",
+        "ask_amount": "6.2",
+        "ask_price": "44.9",
+        "bid_price": "36.1",
+        "bid_amount": "10"
+      },
+      "option_bbo": [
+        {
+          "quote": {
+            "exchange": "deribit",
+            "symbol": "BTC_USDC-30OCT26-84000-C",
+            "timestamp": "1790822726531000",
+            "local_timestamp": "1790822726541249",
+            "ask_amount": "11.52",
+            "ask_price": "3100",
+            "bid_price": "3020",
+            "bid_amount": "26.14"
+          },
+          "age_seconds": "8.33779",
+          "latest_row_index": 4110
+        },
+        {
+          "quote": {
+            "exchange": "deribit",
+            "symbol": "BTC_USDC-30OCT26-84000-P",
+            "timestamp": "1790822716450000",
+            "local_timestamp": "1790822716462222",
+            "ask_amount": "20",
+            "ask_price": "3340",
+            "bid_price": "3280",
+            "bid_amount": "14.62"
+          },
+          "age_seconds": "18.416817",
+          "latest_row_index": 1317
+        }
+      ],
+      "decision_utc": "2026-10-01T02:45:34.879039+00:00"
+    },
+    "sizing": "Smallest valid option increment 0.01 BTC underlying each, opposite DVOL target with one-to-one per-point dollar-vega under a unit volatility point response, round to nearest 0.1 units. Top-of-book size passes each side.",
+    "option_BTC_each": "0.01",
+    "straddle_absolute_vega_USDC": "1.8904699",
+    "BTCDVOL_amount": "1.9",
+    "BTCDVOL_contracts": 19,
+    "absolute_initial_unit_sensitivity_residual_USDC_per_equal_vol_point": "0.0095301",
+    "BTC_USDC_fee_index_per_unit_at_cutoff": "83374.32",
+    "venue_quote_streams_captured_by_Tardis": {
+      "BTC_USDC-30OCT26-84000-C": {
+        "url": "https://datasets.tardis.dev/v1/deribit/quotes/2026/10/01/BTC_USDC-30OCT26-84000-C.csv.gz",
+        "sha256": "ea3f54df98a31eb2c20035135e0ebad33ca63976f63344d7ef5d96c27e61192c",
+        "rows": 29132
+      },
+      "BTC_USDC-30OCT26-84000-P": {
+        "url": "https://datasets.tardis.dev/v1/deribit/quotes/2026/10/01/BTC_USDC-30OCT26-84000-P.csv.gz",
+        "sha256": "8da307355e7d492f15aadbc53ab88b34f2998190574aa2a72ecb43fbf969d0b8",
+        "rows": 24901
+      },
+      "BTCDVOL_USDC-28OCT26": {
+        "url": "https://datasets.tardis.dev/v1/deribit/quotes/2026/10/01/BTCDVOL_USDC-28OCT26.csv.gz",
+        "sha256": "26e3460174ae6a0cddba4b260e1b2387afb46d09de4a177ce62d28c8e40497fe",
+        "rows": 1847
+      }
+    },
+    "asof_derivative_ticker_inputs": {
+      "BTC_USDC-30OCT26": {
+        "url": "https://datasets.tardis.dev/v1/deribit/derivative_ticker/2026/10/01/BTC_USDC-30OCT26.csv.gz",
+        "sha256": "b3a7209fbcf4c21f259e45e82c95918f5a260d38c7616a9c46595a7a0951a872",
+        "row": {
+          "exchange": "deribit",
+          "symbol": "BTC_USDC-30OCT26",
+          "timestamp": "1790822734745000",
+          "local_timestamp": "1790822734863442",
+          "funding_timestamp": "",
+          "funding_rate": "",
+          "predicted_funding_rate": "",
+          "open_interest": "16.284",
+          "last_price": "83855",
+          "index_price": "83374.32",
+          "mark_price": "83754.85"
+        },
+        "age_microseconds": 15597
+      },
+      "BTC_USDC-PERPETUAL": {
+        "url": "https://datasets.tardis.dev/v1/deribit/derivative_ticker/2026/10/01/BTC_USDC-PERPETUAL.csv.gz",
+        "sha256": "d076ce151585a9ec0fed6bb598132dc0de934f4822d7e6c6b1d6901dbf2f70fa",
+        "row": {
+          "exchange": "deribit",
+          "symbol": "BTC_USDC-PERPETUAL",
+          "timestamp": "1790822734078000",
+          "local_timestamp": "1790822734104376",
+          "funding_timestamp": "",
+          "funding_rate": "0.00009555",
+          "predicted_funding_rate": "",
+          "open_interest": "469.5484",
+          "last_price": "83403.1",
+          "index_price": "83374.32",
+          "mark_price": "83403.13"
+        },
+        "age_microseconds": 774663
+      },
+      "BTCDVOL_USDC-28OCT26": {
+        "url": "https://datasets.tardis.dev/v1/deribit/derivative_ticker/2026/10/01/BTCDVOL_USDC-28OCT26.csv.gz",
+        "sha256": "4b9ee91304181894f8712ec459961e93142e06805cf0108a8844c6f544da0eb5",
+        "row": {
+          "exchange": "deribit",
+          "symbol": "BTCDVOL_USDC-28OCT26",
+          "timestamp": "1790822732367000",
+          "local_timestamp": "1790822734863489",
+          "funding_timestamp": "",
+          "funding_rate": "",
+          "predicted_funding_rate": "",
+          "open_interest": "119",
+          "last_price": "36",
+          "index_price": "35.21",
+          "mark_price": "35.21"
+        },
+        "age_microseconds": 15550
+      }
+    },
+    "exit_rule": "Diagnostic only. Hold each leg separately to its own official contractual delivery, leaving the option legs unhedged for the final 48 hours. No intra-period adjustment is modeled.",
+    "fee_basis": "Exact instrument standard taker rates. The January 2026 linear option fee formula uses the capped base at the observed entry index. The November primary fee table states Friday options and takers are unchanged by that update. Apply 0.015% capped linear option ITM delivery and 0.05% DVOL delivery as documented benchmarks. No additional futures delivery fee from the option-created expiry position. Actual client fee tier/fills unavailable."
+  },
+  "delivery": {
+    "BTC_call_and_put_index": "78119.02",
+    "DVOL_index": "37.297",
+    "call_expiry_payoff_USDC": "0.00",
+    "put_expiry_payoff_USDC": "58.8098",
+    "DVOL_official_delivery_query": "https://www.deribit.com/api/v2/public/get_delivery_prices?index_name=btcdvol_usdc&offset=0&count=120",
+    "BTC_USDC_official_delivery_query": "https://www.deribit.com/api/v2/public/get_delivery_prices?index_name=btc_usdc&offset=0&count=120",
+    "DVOL_60m_TWAP_range_from_confirmed_1minute_index_candles": [
+      "37.2945",
+      "37.299"
+    ],
+    "DVOL_1min_source": {
+      "url": "https://www.deribit.com/api/v2/public/get_volatility_index_data?currency=BTC&resolution=60&start_timestamp=1793170740000&end_timestamp=1793174400000",
+      "sha256": "5c87fa8d49ee8ad435913c7ca845d847aa76a8ab2f564085daf0a3d85f11be77",
+      "inside_last_hour_rows": 60
+    }
+  },
+  "terminal_diagnostics": [
+    {
+      "option_side": "short",
+      "DVOL_side": "long",
+      "basis": "displayed",
+      "option_entry_each_price_per_underlying_BTC": [
+        "3020",
+        "3280"
+      ],
+      "DVOL_entry_price_per_unit": "44.9",
+      "gross_unhedged_options_USDC": "4.1902",
+      "gross_DVOL_leg_USDC": "-14.4457",
+      "gross_total_USDC": "-10.2555",
+      "entry_option_taker_fees_USDC": "0.50024592",
+      "entry_DVOL_taker_fees_USDC": "0.0298585",
+      "option_single_ITM_put_delivery_fee_USDC": "0.117178530",
+      "DVOL_delivery_fee_USDC": "0.03543215",
+      "all_fees_USDC": "0.682715100",
+      "net_unhedged_options_USDC": "3.572775550",
+      "net_total_USDC": "-10.938215100",
+      "periodic_funding_USDC": "0",
+      "actual_fills_or_credits": null
+    },
+    {
+      "option_side": "long",
+      "DVOL_side": "short",
+      "basis": "displayed",
+      "option_entry_each_price_per_underlying_BTC": [
+        "3100",
+        "3340"
+      ],
+      "DVOL_entry_price_per_unit": "36.1",
+      "gross_unhedged_options_USDC": "-5.5902",
+      "gross_DVOL_leg_USDC": "-2.2743",
+      "gross_total_USDC": "-7.8645",
+      "entry_option_taker_fees_USDC": "0.50024592",
+      "entry_DVOL_taker_fees_USDC": "0.0240065",
+      "option_single_ITM_put_delivery_fee_USDC": "0.117178530",
+      "DVOL_delivery_fee_USDC": "0.03543215",
+      "all_fees_USDC": "0.676863100",
+      "net_unhedged_options_USDC": "-6.207624450",
+      "net_total_USDC": "-8.541363100",
+      "periodic_funding_USDC": "0",
+      "actual_fills_or_credits": null
+    }
+  ],
+  "entry_spread_economics": {
+    "immediate_all_leg_crossback_before_fees_USDC": "18.12",
+    "DVOL_share_USDC": "16.72",
+    "nonexecuted_entry_mid_gross_short_options_and_long_DVOL_USDC": "-1.1955",
+    "nonexecuted_entry_mid_gross_long_options_and_short_DVOL_USDC": "1.1955"
+  },
+  "entry_margin_diagnostic_USDC": {
+    "short_call_IM": "153.2973180928388027678397132",
+    "short_put_IM": "158.185480",
+    "DVOL_IM": "6.68990",
+    "simple_segregated_standard_gross_IM_short_options_and_long_DVOL": "318.1726980928388027678397132",
+    "long_options_premium_plus_DVOL_IM": "71.08990",
+    "scope": "Entry witness only. Assumes standard margin and same-currency funding. Excludes fee/cash adjustment, intraday unrealized loss or collateral buffer and is not the documented actual account balance, required minimum or liquidation proof."
+  },
+  "first_day_hypothetical_exit_quote_diagnostics": {
+    "scope": "BBO crossing on matched quote event arrivals with at most 60 seconds option age, using side depth and one original quantity. Only first-of-month sample. No inferred exit fill, all-period drawdown or mark availability.",
+    "short_option_long_DVOL": {
+      "checked_points": 1520,
+      "first_immediate_crossback_USDC": "-18.12",
+      "lowest_before_fee_close_proxy_USDC": "-21.32",
+      "highest_before_fee_close_proxy_USDC": "-17.92",
+      "last_observation": [
+        1790899172779036,
+        "-19.92"
+      ],
+      "first_day_sample_close_proxy_drawdown_USDC_from_pre_entry_zero": "21.32"
+    },
+    "long_option_short_DVOL": {
+      "checked_points": 1520,
+      "first_immediate_crossback_USDC": "-18.12",
+      "lowest_before_fee_close_proxy_USDC": "-22.11",
+      "highest_before_fee_close_proxy_USDC": "-8.42",
+      "last_observation": [
+        1790899172779036,
+        "-16.91"
+      ],
+      "first_day_sample_close_proxy_drawdown_USDC_from_pre_entry_zero": "22.11"
+    }
+  },
+  "full_scope_public_trade_and_mark_coverage": {
+    "BTC_USDC-30OCT26-84000-C": {
+      "trade_marks": {
+        "url": "https://history.deribit.com/api/v2/public/get_last_trades_by_instrument_and_time?instrument_name=BTC_USDC-30OCT26-84000-C&start_timestamp=1790822734000&end_timestamp=1793347200000&include_old=true&count=10000&sorting=asc",
+        "sha256": "080befa5478b98c4a6b2c463710e14ee2c6d4c4d981d6c28a58747d3761cecf9",
+        "all_prints": 53,
+        "first_timestamp": 1791207042670,
+        "last_timestamp": 1793248448468
+      },
+      "chart": {
+        "url": "https://www.deribit.com/api/v2/public/get_tradingview_chart_data?instrument_name=BTC_USDC-30OCT26-84000-C&start_timestamp=1790820000000&end_timestamp=1793347200000&resolution=60",
+        "sha256": "46c7b33cf9d175190da30361b9857905315338f4d09465b20084ed0c00981832",
+        "all_hour_rows": 703,
+        "positive_volume_hour_rows": 37
+      },
+      "expired_mark_route_result": "instrument is not active"
+    },
+    "BTC_USDC-30OCT26-84000-P": {
+      "trade_marks": {
+        "url": "https://history.deribit.com/api/v2/public/get_last_trades_by_instrument_and_time?instrument_name=BTC_USDC-30OCT26-84000-P&start_timestamp=1790822734000&end_timestamp=1793347200000&include_old=true&count=10000&sorting=asc",
+        "sha256": "49daba24a6ca50aec447593506b82c35425b448387999ec56821b4ca091fe2ca",
+        "all_prints": 14,
+        "first_timestamp": 1790910139386,
+        "last_timestamp": 1793182324875
+      },
+      "chart": {
+        "url": "https://www.deribit.com/api/v2/public/get_tradingview_chart_data?instrument_name=BTC_USDC-30OCT26-84000-P&start_timestamp=1790820000000&end_timestamp=1793347200000&resolution=60",
+        "sha256": "7ccc47bba1f8a4478ab9bb77a88da6ef00c86e6d717f89b8e22cc52f53f3a8f9",
+        "all_hour_rows": 703,
+        "positive_volume_hour_rows": 12
+      },
+      "expired_mark_route_result": "instrument is not active"
+    },
+    "BTCDVOL_USDC-28OCT26": {
+      "trade_marks": {
+        "url": "https://history.deribit.com/api/v2/public/get_last_trades_by_instrument_and_time?instrument_name=BTCDVOL_USDC-28OCT26&start_timestamp=1790822734000&end_timestamp=1793347200000&include_old=true&count=10000&sorting=asc",
+        "sha256": "c0d397b20b3e91a5b3d84414e2680f17b95bb86afcf65f60088711ad6b55d0af",
+        "all_prints": 24,
+        "first_timestamp": 1790828583946,
+        "last_timestamp": 1792632265420
+      },
+      "chart": {
+        "url": "https://www.deribit.com/api/v2/public/get_tradingview_chart_data?instrument_name=BTCDVOL_USDC-28OCT26&start_timestamp=1790820000000&end_timestamp=1793347200000&resolution=60",
+        "sha256": "3a513ecdbee0e056a7380415a354d76c17d08b69cc9288fd0934412da10f5c84",
+        "all_hour_rows": 703,
+        "positive_volume_hour_rows": 14
+      },
+      "expired_mark_route_result": "instrument is not active"
+    }
+  },
+  "both_option_and_DVOL_exchange_trade_marks_in_same_UTC_hour_before_DVOL_expiry": 0,
+  "practical_limits": [
+    "The authored policy defines initial structure and mentions 90th/10th curvature percentiles. The rolling lookback, strict entry direction, one-point DVOL beta, roll/rebalance, joint exit and capital allocation are unspecified.",
+    "The archived minute/hour trading charts have sparse executed volume. Historical mark endpoint refuses expired legs and the captured quotes only cover October 1. No continuous portfolio mark and liquidation/drawdown path is established.",
+    "The assumed option exposures remain unhedged for two days after the DVOL expiry. This is part of the disclosed static diagnostic and cannot validate the author's intended ongoing hedge.",
+    "No real or Demo orders, Account or exchange writes."
+  ]
+}
