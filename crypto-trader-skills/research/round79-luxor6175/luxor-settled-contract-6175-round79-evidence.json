@@ -1,0 +1,887 @@
+{
+  "strategy_id": 6175,
+  "strategy": "Luxor Non-Deliverable Bitcoin Hashrate Forward Hedge",
+  "classification": "One issuer-displayed settled BTC forward cash-difference leg, exactly reconciled to documented rates and matched independent network controls. Specific standalone NDF and all-in costs unresolved.",
+  "sources": {
+    "issuer_contract_description": {
+      "url": "https://docs.luxor.tech/platform/derivatives/getting-started/contracts.md",
+      "filename_in_capture": "contracts-page.md",
+      "sha256": "b8cfd81284b19695efb496cfa53cb829e0d8611c41bed953fc2cc18120df9af5"
+    },
+    "issuer_settled_contract_example": {
+      "url": "https://docs.luxor.tech/images/specific-contract.png",
+      "filename_in_capture": "specific-contract.png",
+      "sha256": "7d882d6765bf5bdd0fe63c4d1b82269bcb507004c309535721785ddce4f04630"
+    },
+    "issuer_contracts_list": {
+      "url": "https://docs.luxor.tech/images/contracts.png",
+      "filename_in_capture": "contracts-screen.png",
+      "sha256": "ca59dd76e96728cc23fc60b4be0765e9e568b9e54cd9b2076cfe6c3028b18bef"
+    },
+    "issuer_ten_daily_confirmation_ref_rates": {
+      "url": "https://docs.luxor.tech/images/position-overview.png",
+      "filename_in_capture": "position-overview.png",
+      "sha256": "708079721423414da2884d7fcf348c9a10f01541a3da42a9d4e7c0a3f6fece0e"
+    },
+    "issuer_ndf_terms": {
+      "url": "https://docs.luxor.tech/platform/derivatives/luxor-contract-and-market-details/luxors-nondeliverable-bitcoin-hashrate-forward.md",
+      "filename_in_capture": "ndf.md",
+      "sha256": "64540f546c963fec50dd1513576c98063b0e60178a0c27440fc268cb89cf0716"
+    },
+    "issuer_df_terms": {
+      "url": "https://docs.luxor.tech/platform/derivatives/luxor-contract-and-market-details/luxors-deliverable-bitcoin-hashrate-forward.md",
+      "filename_in_capture": "df.md",
+      "sha256": "d1e21425ef5b5e556806a4a127f04784847f76d2ef384ecc96a25fd93377a7f8"
+    },
+    "issuer_order_book": {
+      "url": "https://docs.luxor.tech/platform/derivatives/getting-started/order-book.md",
+      "filename_in_capture": "book.md",
+      "sha256": "370290d5636bf57a0b8d55ca08f92728c7b2b577e59c09780cc231653ed5b80f"
+    },
+    "issuer_contract_details_api_schema_only": {
+      "url": "https://docs.luxor.tech/platform/api/derivatives/get-contract-details.md",
+      "filename_in_capture": "api-contract-details.md",
+      "sha256": "6f391568beccee59571d85462efa870cf0102458aaa022b23075a82ffda8fe30"
+    },
+    "issuer_payments_api_schema_only": {
+      "url": "https://docs.luxor.tech/platform/api/derivatives/get-payments.md",
+      "filename_in_capture": "api-payments.md",
+      "sha256": "9f095f80b79887516030c726e52966857cba5fef1d3f1ef716188806ec84825a"
+    },
+    "issuer_older_launch_and_contract_structure": {
+      "url": "https://hashrateindex.com/blog/luxor-now-offers-deliverable-forward-contracts-with-upfront-and-fixed-payment-options/",
+      "filename_in_capture": "luxor-forward-launch-2023.html",
+      "sha256": "45292adafa9d0a39b441625597d2153fb5064fcc99d653afde46a2a674dfabd6"
+    },
+    "issuer_daily_btc_rates": {
+      "url": "https://data.hashrateindex.com/hi-api/hashrateindex/hashprice?span=5Y&currency=BTC&hashunit=PHS&bucket=1D",
+      "filename_in_capture": "btc-phs-5y-1D.json",
+      "sha256": "f89781e5f0054e9ba6c5504b5616fd6fc8cb004c5e6d1e836275bdad8c8f5349"
+    },
+    "issuer_six_hour_btc_rates": {
+      "url": "https://data.hashrateindex.com/hi-api/hashrateindex/hashprice?span=5Y&currency=BTC&hashunit=PHS&bucket=6H",
+      "filename_in_capture": "btc-phs-5y-6H.json",
+      "sha256": "bc494a673c708f29a4eeb3554a4d043d6c3070b31003ddd978f972b87c363c4d"
+    },
+    "independent_bitcoin_network_fee_and_block_counts": {
+      "url": "https://raw.githubusercontent.com/coinmetrics/data/master/csv/btc.csv",
+      "filename_in_capture": "cm-public.csv",
+      "sha256": "06495ff8e643432e6948b7b4686ce44fc106217287dabdc1b38351d9ddec46c3"
+    },
+    "independent_bitcoin_network_difficulty_epochs": {
+      "url": "https://mempool.space/api/v1/mining/difficulty-adjustments/3y",
+      "filename_in_capture": "network-difficulty-adjustments.json",
+      "sha256": "90335a1bb03f9ac8c133392b9031b064f410623adaa0fd9926e60b852dcaafbf"
+    },
+    "dated_public_2024_different_deliverable_confirmation": "https://www.sec.gov/Archives/edgar/data/1829311/000168316824008555/bitmine_ex1013.htm",
+    "issuer_fee_and_spread_scope_example": "https://hashrateindex.com/blog/luxor-hashrate-lookback-series-may-2025/"
+  },
+  "one_settled_case": {
+    "displayed_status": "Settled",
+    "published_trade_date": "2024-08-09",
+    "published_terms_start_inclusive_utc": "2024-09-01",
+    "published_terms_end_inclusive_utc": "2024-12-31",
+    "last_utc_measurement_window_stop_exclusive": "2025-01-01",
+    "published_contract_days": 122,
+    "published_type": "STANDARD",
+    "side": "Sell",
+    "denomination": "BTC",
+    "fixed_rate_btc_per_ph_day": "0.0007",
+    "daily_hashrate_ph": "16",
+    "displayed_notional_btc": "1.3664",
+    "displayed_expired_gain_loss_btc": "0.06362368",
+    "displayed_latest_daily_btc_rate": "0.00057997",
+    "contract_screenshot_context": "Issuer Contracts documentation labels this a settled example. It gives the term September 1 to December 31, 2024 and no disclosure of the overall account or pool ledger.",
+    "list_date_precision": "The aggregate screenshot lists two matching 16 PH/s rates on August 31 start date. The detailed screenshot and exactly matched 122-day formula are authoritative for this one case. Adding August 31 gives a different P&L and treating both rows as one total would double it.",
+    "confirmed_no_delivery_obligation_for_this_leg": null,
+    "authenticated_wallet_cash_credit": null
+  },
+  "official_cashflow": {
+    "daily_fixing_count": 122,
+    "gross_btc_expired_gain": "0.06362368",
+    "signed_actual_administrative_fees_btc": null,
+    "verified_all_in_net_gain_btc": null,
+    "fixed_contract_notional_btc": "1.3664",
+    "aggregate_index_gross_mark_of_equal_hashrate_btc": "1.30277632",
+    "average_index_daily_rate_btc_per_ph": "0.0006674059016393442622950819672",
+    "latest_official_index_value_btc_per_ph_day": "0.00057997",
+    "gross_gain_to_fixed_notional_fraction": "0.04656299765807962529274004684",
+    "gross_break_even_flat_cost_bps_of_fixed_notional": "465.6299765807962529274004684",
+    "daily_cashflow_peak_to_trough_drawdown_btc": "0.01142208",
+    "daily_cashflow_dd_start_bucket_utc": "2024-09-25",
+    "daily_cashflow_dd_end_bucket_utc": "2024-10-25",
+    "daily_cashflow_drawdown_divided_by_notional_fraction": "0.008359250585480093676814988290",
+    "lowest_cashflow_cumulative_btc": "-0.01133600",
+    "lowest_cashflow_cumulative_bucket_utc": "2024-10-25",
+    "marked_account_drawdown_fraction": null,
+    "hypothetical_index_matched_mining_plus_short_btc_before_costs": "1.3664",
+    "monthly_gross_cash_settlement_btc": {
+      "2024-09": "-0.00195744",
+      "2024-10": "-0.00779536",
+      "2024-11": "0.02795456",
+      "2024-12": "0.04542192"
+    },
+    "daily_cashflow_csv_columns": [
+      "Index UTC interval start date",
+      "BTC / PH / day",
+      "seller cash difference BTC",
+      "seller cumulative cash difference BTC"
+    ],
+    "daily": [
+      [
+        "2024-09-01",
+        "0.00071238",
+        "-0.00019808",
+        "-0.00019808"
+      ],
+      [
+        "2024-09-02",
+        "0.0007126",
+        "-0.0002016",
+        "-0.00039968"
+      ],
+      [
+        "2024-09-03",
+        "0.0007137",
+        "-0.0002192",
+        "-0.00061888"
+      ],
+      [
+        "2024-09-04",
+        "0.00071537",
+        "-0.00024592",
+        "-0.00086480"
+      ],
+      [
+        "2024-09-05",
+        "0.00071518",
+        "-0.00024288",
+        "-0.00110768"
+      ],
+      [
+        "2024-09-06",
+        "0.00071768",
+        "-0.00028288",
+        "-0.00139056"
+      ],
+      [
+        "2024-09-07",
+        "0.00071303",
+        "-0.00020848",
+        "-0.00159904"
+      ],
+      [
+        "2024-09-08",
+        "0.00071126",
+        "-0.00018016",
+        "-0.00177920"
+      ],
+      [
+        "2024-09-09",
+        "0.00071223",
+        "-0.00019568",
+        "-0.00197488"
+      ],
+      [
+        "2024-09-10",
+        "0.00071367",
+        "-0.00021872",
+        "-0.00219360"
+      ],
+      [
+        "2024-09-11",
+        "0.00069364",
+        "0.00010176",
+        "-0.00209184"
+      ],
+      [
+        "2024-09-12",
+        "0.00069107",
+        "0.00014288",
+        "-0.00194896"
+      ],
+      [
+        "2024-09-13",
+        "0.00069018",
+        "0.00015712",
+        "-0.00179184"
+      ],
+      [
+        "2024-09-14",
+        "0.00068992",
+        "0.00016128",
+        "-0.00163056"
+      ],
+      [
+        "2024-09-15",
+        "0.00068855",
+        "0.00018320",
+        "-0.00144736"
+      ],
+      [
+        "2024-09-16",
+        "0.00068794",
+        "0.00019296",
+        "-0.00125440"
+      ],
+      [
+        "2024-09-17",
+        "0.00068946",
+        "0.00016864",
+        "-0.00108576"
+      ],
+      [
+        "2024-09-18",
+        "0.0006903",
+        "0.0001552",
+        "-0.00093056"
+      ],
+      [
+        "2024-09-19",
+        "0.00069164",
+        "0.00013376",
+        "-0.00079680"
+      ],
+      [
+        "2024-09-20",
+        "0.00069359",
+        "0.00010256",
+        "-0.00069424"
+      ],
+      [
+        "2024-09-21",
+        "0.00069191",
+        "0.00012944",
+        "-0.00056480"
+      ],
+      [
+        "2024-09-22",
+        "0.00068742",
+        "0.00020128",
+        "-0.00036352"
+      ],
+      [
+        "2024-09-23",
+        "0.00068732",
+        "0.00020288",
+        "-0.00016064"
+      ],
+      [
+        "2024-09-24",
+        "0.00069007",
+        "0.00015888",
+        "-0.00000176"
+      ],
+      [
+        "2024-09-25",
+        "0.00069451",
+        "0.00008784",
+        "0.00008608"
+      ],
+      [
+        "2024-09-26",
+        "0.00072254",
+        "-0.00036064",
+        "-0.00027456"
+      ],
+      [
+        "2024-09-27",
+        "0.00072845",
+        "-0.00045520",
+        "-0.00072976"
+      ],
+      [
+        "2024-09-28",
+        "0.00072975",
+        "-0.00047600",
+        "-0.00120576"
+      ],
+      [
+        "2024-09-29",
+        "0.00072445",
+        "-0.00039120",
+        "-0.00159696"
+      ],
+      [
+        "2024-09-30",
+        "0.00072253",
+        "-0.00036048",
+        "-0.00195744"
+      ],
+      [
+        "2024-10-01",
+        "0.00072295",
+        "-0.00036720",
+        "-0.00232464"
+      ],
+      [
+        "2024-10-02",
+        "0.00072144",
+        "-0.00034304",
+        "-0.00266768"
+      ],
+      [
+        "2024-10-03",
+        "0.00072175",
+        "-0.00034800",
+        "-0.00301568"
+      ],
+      [
+        "2024-10-04",
+        "0.0007215",
+        "-0.0003440",
+        "-0.00335968"
+      ],
+      [
+        "2024-10-05",
+        "0.00072449",
+        "-0.00039184",
+        "-0.00375152"
+      ],
+      [
+        "2024-10-06",
+        "0.00072766",
+        "-0.00044256",
+        "-0.00419408"
+      ],
+      [
+        "2024-10-07",
+        "0.00072609",
+        "-0.00041744",
+        "-0.00461152"
+      ],
+      [
+        "2024-10-08",
+        "0.00073462",
+        "-0.00055392",
+        "-0.00516544"
+      ],
+      [
+        "2024-10-09",
+        "0.00071356",
+        "-0.00021696",
+        "-0.00538240"
+      ],
+      [
+        "2024-10-10",
+        "0.00071334",
+        "-0.00021344",
+        "-0.00559584"
+      ],
+      [
+        "2024-10-11",
+        "0.00072748",
+        "-0.00043968",
+        "-0.00603552"
+      ],
+      [
+        "2024-10-12",
+        "0.00075844",
+        "-0.00093504",
+        "-0.00697056"
+      ],
+      [
+        "2024-10-13",
+        "0.00073427",
+        "-0.00054832",
+        "-0.00751888"
+      ],
+      [
+        "2024-10-14",
+        "0.00072251",
+        "-0.00036016",
+        "-0.00787904"
+      ],
+      [
+        "2024-10-15",
+        "0.00072038",
+        "-0.00032608",
+        "-0.00820512"
+      ],
+      [
+        "2024-10-16",
+        "0.00072518",
+        "-0.00040288",
+        "-0.00860800"
+      ],
+      [
+        "2024-10-17",
+        "0.0007922",
+        "-0.0014752",
+        "-0.01008320"
+      ],
+      [
+        "2024-10-18",
+        "0.00073313",
+        "-0.00053008",
+        "-0.01061328"
+      ],
+      [
+        "2024-10-19",
+        "0.00071182",
+        "-0.00018912",
+        "-0.01080240"
+      ],
+      [
+        "2024-10-20",
+        "0.00070037",
+        "-0.00000592",
+        "-0.01080832"
+      ],
+      [
+        "2024-10-21",
+        "0.00070109",
+        "-0.00001744",
+        "-0.01082576"
+      ],
+      [
+        "2024-10-22",
+        "0.00071021",
+        "-0.00016336",
+        "-0.01098912"
+      ],
+      [
+        "2024-10-23",
+        "0.00069357",
+        "0.00010288",
+        "-0.01088624"
+      ],
+      [
+        "2024-10-24",
+        "0.00069287",
+        "0.00011408",
+        "-0.01077216"
+      ],
+      [
+        "2024-10-25",
+        "0.00073524",
+        "-0.00056384",
+        "-0.01133600"
+      ],
+      [
+        "2024-10-26",
+        "0.00068247",
+        "0.00028048",
+        "-0.01105552"
+      ],
+      [
+        "2024-10-27",
+        "0.00066977",
+        "0.00048368",
+        "-0.01057184"
+      ],
+      [
+        "2024-10-28",
+        "0.00066664",
+        "0.00053376",
+        "-0.01003808"
+      ],
+      [
+        "2024-10-29",
+        "0.00067072",
+        "0.00046848",
+        "-0.00956960"
+      ],
+      [
+        "2024-10-30",
+        "0.00066891",
+        "0.00049744",
+        "-0.00907216"
+      ],
+      [
+        "2024-10-31",
+        "0.00074254",
+        "-0.00068064",
+        "-0.00975280"
+      ],
+      [
+        "2024-11-01",
+        "0.00067078",
+        "0.00046752",
+        "-0.00928528"
+      ],
+      [
+        "2024-11-02",
+        "0.00066885",
+        "0.00049840",
+        "-0.00878688"
+      ],
+      [
+        "2024-11-03",
+        "0.00066692",
+        "0.00052928",
+        "-0.00825760"
+      ],
+      [
+        "2024-11-04",
+        "0.00066297",
+        "0.00059248",
+        "-0.00766512"
+      ],
+      [
+        "2024-11-05",
+        "0.0006273",
+        "0.0011632",
+        "-0.00650192"
+      ],
+      [
+        "2024-11-06",
+        "0.00062851",
+        "0.00114384",
+        "-0.00535808"
+      ],
+      [
+        "2024-11-07",
+        "0.00062755",
+        "0.00115920",
+        "-0.00419888"
+      ],
+      [
+        "2024-11-08",
+        "0.00062827",
+        "0.00114768",
+        "-0.00305120"
+      ],
+      [
+        "2024-11-09",
+        "0.00063273",
+        "0.00107632",
+        "-0.00197488"
+      ],
+      [
+        "2024-11-10",
+        "0.00063594",
+        "0.00102496",
+        "-0.00094992"
+      ],
+      [
+        "2024-11-11",
+        "0.00063316",
+        "0.00106944",
+        "0.00011952"
+      ],
+      [
+        "2024-11-12",
+        "0.00064543",
+        "0.00087312",
+        "0.00099264"
+      ],
+      [
+        "2024-11-13",
+        "0.00064537",
+        "0.00087408",
+        "0.00186672"
+      ],
+      [
+        "2024-11-14",
+        "0.00065524",
+        "0.00071616",
+        "0.00258288"
+      ],
+      [
+        "2024-11-15",
+        "0.00065751",
+        "0.00067984",
+        "0.00326272"
+      ],
+      [
+        "2024-11-16",
+        "0.00066701",
+        "0.00052784",
+        "0.00379056"
+      ],
+      [
+        "2024-11-17",
+        "0.00063218",
+        "0.00108512",
+        "0.00487568"
+      ],
+      [
+        "2024-11-18",
+        "0.00063393",
+        "0.00105712",
+        "0.00593280"
+      ],
+      [
+        "2024-11-19",
+        "0.00064011",
+        "0.00095824",
+        "0.00689104"
+      ],
+      [
+        "2024-11-20",
+        "0.00064538",
+        "0.00087392",
+        "0.00776496"
+      ],
+      [
+        "2024-11-21",
+        "0.00064605",
+        "0.00086320",
+        "0.00862816"
+      ],
+      [
+        "2024-11-22",
+        "0.00063633",
+        "0.00101872",
+        "0.00964688"
+      ],
+      [
+        "2024-11-23",
+        "0.00064217",
+        "0.00092528",
+        "0.01057216"
+      ],
+      [
+        "2024-11-24",
+        "0.00063118",
+        "0.00110112",
+        "0.01167328"
+      ],
+      [
+        "2024-11-25",
+        "0.00062742",
+        "0.00116128",
+        "0.01283456"
+      ],
+      [
+        "2024-11-26",
+        "0.00063246",
+        "0.00108064",
+        "0.01391520"
+      ],
+      [
+        "2024-11-27",
+        "0.00063499",
+        "0.00104016",
+        "0.01495536"
+      ],
+      [
+        "2024-11-28",
+        "0.00063161",
+        "0.00109424",
+        "0.01604960"
+      ],
+      [
+        "2024-11-29",
+        "0.00063469",
+        "0.00104496",
+        "0.01709456"
+      ],
+      [
+        "2024-11-30",
+        "0.0006308",
+        "0.0011072",
+        "0.01820176"
+      ],
+      [
+        "2024-12-01",
+        "0.00062697",
+        "0.00116848",
+        "0.01937024"
+      ],
+      [
+        "2024-12-02",
+        "0.00064693",
+        "0.00084912",
+        "0.02021936"
+      ],
+      [
+        "2024-12-03",
+        "0.00062712",
+        "0.00116608",
+        "0.02138544"
+      ],
+      [
+        "2024-12-04",
+        "0.00062182",
+        "0.00125088",
+        "0.02263632"
+      ],
+      [
+        "2024-12-05",
+        "0.00062157",
+        "0.00125488",
+        "0.02389120"
+      ],
+      [
+        "2024-12-06",
+        "0.00062371",
+        "0.00122064",
+        "0.02511184"
+      ],
+      [
+        "2024-12-07",
+        "0.00063052",
+        "0.00111168",
+        "0.02622352"
+      ],
+      [
+        "2024-12-08",
+        "0.00062529",
+        "0.00119536",
+        "0.02741888"
+      ],
+      [
+        "2024-12-09",
+        "0.00062515",
+        "0.00119760",
+        "0.02861648"
+      ],
+      [
+        "2024-12-10",
+        "0.00062281",
+        "0.00123504",
+        "0.02985152"
+      ],
+      [
+        "2024-12-11",
+        "0.00062734",
+        "0.00116256",
+        "0.03101408"
+      ],
+      [
+        "2024-12-12",
+        "0.00063302",
+        "0.00107168",
+        "0.03208576"
+      ],
+      [
+        "2024-12-13",
+        "0.00062337",
+        "0.00122608",
+        "0.03331184"
+      ],
+      [
+        "2024-12-14",
+        "0.00062109",
+        "0.00126256",
+        "0.03457440"
+      ],
+      [
+        "2024-12-15",
+        "0.00061934",
+        "0.00129056",
+        "0.03586496"
+      ],
+      [
+        "2024-12-16",
+        "0.00059485",
+        "0.00168240",
+        "0.03754736"
+      ],
+      [
+        "2024-12-17",
+        "0.00059464",
+        "0.00168576",
+        "0.03923312"
+      ],
+      [
+        "2024-12-18",
+        "0.00059618",
+        "0.00166112",
+        "0.04089424"
+      ],
+      [
+        "2024-12-19",
+        "0.00059999",
+        "0.00160016",
+        "0.04249440"
+      ],
+      [
+        "2024-12-20",
+        "0.00060507",
+        "0.00151888",
+        "0.04401328"
+      ],
+      [
+        "2024-12-21",
+        "0.00059714",
+        "0.00164576",
+        "0.04565904"
+      ],
+      [
+        "2024-12-22",
+        "0.00059044",
+        "0.00175296",
+        "0.04741200"
+      ],
+      [
+        "2024-12-23",
+        "0.00059085",
+        "0.00174640",
+        "0.04915840"
+      ],
+      [
+        "2024-12-24",
+        "0.00059368",
+        "0.00170112",
+        "0.05085952"
+      ],
+      [
+        "2024-12-25",
+        "0.0005907",
+        "0.0017488",
+        "0.05260832"
+      ],
+      [
+        "2024-12-26",
+        "0.00058893",
+        "0.00177712",
+        "0.05438544"
+      ],
+      [
+        "2024-12-27",
+        "0.00058853",
+        "0.00178352",
+        "0.05616896"
+      ],
+      [
+        "2024-12-28",
+        "0.00058698",
+        "0.00180832",
+        "0.05797728"
+      ],
+      [
+        "2024-12-29",
+        "0.00058563",
+        "0.00182992",
+        "0.05980720"
+      ],
+      [
+        "2024-12-30",
+        "0.0005815",
+        "0.0018960",
+        "0.06170320"
+      ],
+      [
+        "2024-12-31",
+        "0.00057997",
+        "0.00192048",
+        "0.06362368"
+      ]
+    ]
+  },
+  "time_bucket_crosscheck": {
+    "six_hour_buckets": 488,
+    "daily_rates_crosschecked_against_six_hour_mean_within_three_sats": 122,
+    "daily_rates_matching_six_hour_mean_after_satoshi_rounding": 118,
+    "max_abs_daily_mean_diff": "2.250961287955E-8",
+    "six_hour_resolution_inferred_case_gain_btc": "0.063623786798182766400",
+    "publisher_screenshot_independent_views_exact_daily_rates_and_signed_gain_rows": 10,
+    "note": "This validates the published price path across two frequencies and a second displayed view. Exact report uses official 8-place daily fixings. Individual daily cash settlements belong to one trade."
+  },
+  "independent_chain_rate_check": {
+    "days": 122,
+    "independent_chain_driver_approx_short_cash_pnl_btc": "0.06319131865277621056474709180",
+    "difference_from_official_pnl_btc": "-0.00043236134722378943525290820",
+    "max_abs_daily_network_approx_rate_error": "0.0000537355007180723461286075644",
+    "avg_signed_daily_network_approx_rate_error": "2.214965918154658992074324730E-7",
+    "method": "Daily on-chain mean fees per block times official 3.125 BTC subsidy and UTC difficulty-epoch exposure using 2^32 expected hashes per unit difficulty. The independently sourced chain series does not model the issuer's 15-second capture/144-block moving-average windows exactly. Never used for booked cashflow."
+  },
+  "scope_boundaries": [
+    "The precise digital evidence covers a cash price-difference leg. The interface API exposes STANDARD and UPFRONT only. Issuer references confirm standard pricing can occur on either deliverable or non-deliverable contracts, and older issuer documentation clearly distinguishes those payment and delivery choices. The first-party screenshot could represent a standalone NDF or the price hedge on another position structure.",
+    "The historical screenshot's expired gain equals the exact sum of unadjusted differences. Actual collateral, lending costs, withdrawal, fees, any separate physical delivery, and mining operation realized returns are unknown.",
+    "The monetary drawdown is based on the cumulative daily cash differences from zero. Its fraction uses notional and is not a measured equity or margin drawdown. No analytical conclusion is drawn about fee-adjusted strategy win rate or future performance."
+  ]
+}

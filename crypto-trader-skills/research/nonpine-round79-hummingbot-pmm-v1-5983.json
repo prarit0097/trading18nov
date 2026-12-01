@@ -1,0 +1,3133 @@
+{
+  "coverage": [
+    [
+      5983,
+      "Pending · native ETH maker inventory fill and cooldown verified",
+      "The original 1% spreads, 1-base order size, 30-second refresh and 60-second fill cooldown ran on both February Binance spot archives. Forty-one strict signed prints independently verify one modeled 1 ETH buy, with no sell to settle it within the day. BTC made no fills. Closed win rate and P&L remain blank."
+    ]
+  ],
+  "results": [],
+  "source": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/controllers/generic/pmm_v1.py",
+  "exchange": "Binance BTC and ETH spot",
+  "date": "2026-02-01",
+  "historical_data": {
+    "BTC": {
+      "quotes": {
+        "url": "https://datasets.tardis.dev/v1/binance/quotes/2026/02/01/BTCUSDT.csv.gz",
+        "sha256": "23f324efe314c6c75c84c2c3ecf82e552783649749b14ee9cd4b24812567779b"
+      },
+      "prints": {
+        "url": "https://datasets.tardis.dev/v1/binance/trades/2026/02/01/BTCUSDT.csv.gz",
+        "sha256": "e97312e54ff58064dfa8fad5c2899808eedd98d4aea29d701308db2c06d6dcf0"
+      },
+      "independent": {
+        "url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2026-02-01.zip",
+        "sha256": "f43a87d0ade7c4bcda1309aa0ae6bdbaf2d73f8e62b2ada9f7e713d3d2870b3f"
+      }
+    },
+    "ETH": {
+      "quotes": {
+        "url": "https://datasets.tardis.dev/v1/binance/quotes/2026/02/01/ETHUSDT.csv.gz",
+        "sha256": "dae26fc1358bb40064d91573831a9d66a81a73bea19ce93721e34cf874b4f3aa"
+      },
+      "prints": {
+        "url": "https://datasets.tardis.dev/v1/binance/trades/2026/02/01/ETHUSDT.csv.gz",
+        "sha256": "395efcc692f9a3f3b71bc3c2973369197257eccd7d0c0486c528f575cdec59b0"
+      },
+      "independent": {
+        "url": "https://data.binance.vision/data/spot/daily/trades/ETHUSDT/ETHUSDT-trades-2026-02-01.zip",
+        "sha256": "22ea44554bf577e81df0ebdc41158a12d0a7ff352dfd662d5839c53f3255e084"
+      }
+    }
+  },
+  "setup": {
+    "fixed_delay_us": 250000,
+    "controller_tick_s": 1,
+    "native_executor_tick_s": 1,
+    "fees_maker_rate": "0.001",
+    "ledger_fee_asset": "USDT equivalent",
+    "seed_base_units": "4",
+    "seed_quote": "6 times first available midpoint",
+    "quote_policy": "Latest previous visible quote with first order decision after discovery. Both assets stayed below 3s maximum recorded age.",
+    "fill_policy": "A print strictly through a resting limit, with opposite aggressor and unused original quantity, after modeled receipt. GTC placement must remain passive.",
+    "remaining_exposure": "The ETH buy remains in inventory. Fee 2.36667 USDT is included as quote equivalent without treating the held ETH as closed.",
+    "result_selection": "Predetermined complete February 1 sample for both assets, and causal FIFO checks for any opposing closed lots."
+  },
+  "diagnostics": {
+    "BTC": {
+      "replay_sha256": "4723bfb2b95e319d964dc48cb780cbc31703f17f226dc2363b6e57c520411088",
+      "count_observed_signed_prints": 8001897,
+      "book_event_count": 679838,
+      "matched_trade_receipts": [],
+      "replay": {
+        "asset": "BTC",
+        "counters": {
+          "prints": 8001897,
+          "initial_no_quote_seconds": 1,
+          "quotes": 679838,
+          "maximum_reference_age_us": 1384307,
+          "accepted": 5400,
+          "canceled": 5398
+        },
+        "fills": [],
+        "matched_fifo_lots": [],
+        "inventory_delta": "0",
+        "all_fees_quote": "0",
+        "cooldown_requotes": [],
+        "open_order_count": 2,
+        "maker_rate": "0.001",
+        "initial_mid": "78741.095",
+        "cash_delta": "0"
+      }
+    },
+    "ETH": {
+      "replay_sha256": "a516d5e16587f5bad0777f215dca10ce40baed559db1805c8403f49d98837b94",
+      "source_clock_us": 1769948642000000,
+      "quote_reference": [
+        "2390.58",
+        "2390.59"
+      ],
+      "ack_reference": [
+        "2390.61",
+        "2390.62"
+      ],
+      "independently_verified_fill_receipts": {
+        "3549497812": {
+          "timestamp_us": 1769948645287711,
+          "price": "2366.66000000",
+          "quantity": "0.00250000",
+          "aggressor": "SELL"
+        },
+        "3549497813": {
+          "timestamp_us": 1769948645287711,
+          "price": "2366.66000000",
+          "quantity": "0.00220000",
+          "aggressor": "SELL"
+        },
+        "3549497814": {
+          "timestamp_us": 1769948645287711,
+          "price": "2366.66000000",
+          "quantity": "0.00230000",
+          "aggressor": "SELL"
+        },
+        "3549497815": {
+          "timestamp_us": 1769948645287711,
+          "price": "2366.66000000",
+          "quantity": "0.00250000",
+          "aggressor": "SELL"
+        },
+        "3549497816": {
+          "timestamp_us": 1769948645287711,
+          "price": "2366.66000000",
+          "quantity": "0.01540000",
+          "aggressor": "SELL"
+        },
+        "3549497817": {
+          "timestamp_us": 1769948645287711,
+          "price": "2366.66000000",
+          "quantity": "0.05920000",
+          "aggressor": "SELL"
+        },
+        "3549497818": {
+          "timestamp_us": 1769948645287711,
+          "price": "2366.66000000",
+          "quantity": "0.01690000",
+          "aggressor": "SELL"
+        },
+        "3549497819": {
+          "timestamp_us": 1769948645287711,
+          "price": "2366.66000000",
+          "quantity": "0.00280000",
+          "aggressor": "SELL"
+        },
+        "3549497820": {
+          "timestamp_us": 1769948645287711,
+          "price": "2366.66000000",
+          "quantity": "0.00310000",
+          "aggressor": "SELL"
+        },
+        "3549497821": {
+          "timestamp_us": 1769948645287711,
+          "price": "2366.66000000",
+          "quantity": "0.01150000",
+          "aggressor": "SELL"
+        },
+        "3549497822": {
+          "timestamp_us": 1769948645287711,
+          "price": "2366.66000000",
+          "quantity": "0.02740000",
+          "aggressor": "SELL"
+        },
+        "3549497823": {
+          "timestamp_us": 1769948645287711,
+          "price": "2366.66000000",
+          "quantity": "0.01710000",
+          "aggressor": "SELL"
+        },
+        "3549497824": {
+          "timestamp_us": 1769948645287711,
+          "price": "2366.66000000",
+          "quantity": "0.00280000",
+          "aggressor": "SELL"
+        },
+        "3549497825": {
+          "timestamp_us": 1769948645287711,
+          "price": "2366.66000000",
+          "quantity": "0.00290000",
+          "aggressor": "SELL"
+        },
+        "3549497826": {
+          "timestamp_us": 1769948645287711,
+          "price": "2366.66000000",
+          "quantity": "0.00250000",
+          "aggressor": "SELL"
+        },
+        "3549497827": {
+          "timestamp_us": 1769948645287711,
+          "price": "2366.66000000",
+          "quantity": "0.00260000",
+          "aggressor": "SELL"
+        },
+        "3549497828": {
+          "timestamp_us": 1769948645287711,
+          "price": "2366.66000000",
+          "quantity": "0.11890000",
+          "aggressor": "SELL"
+        },
+        "3549497829": {
+          "timestamp_us": 1769948645287711,
+          "price": "2366.66000000",
+          "quantity": "0.00560000",
+          "aggressor": "SELL"
+        },
+        "3549497830": {
+          "timestamp_us": 1769948645287711,
+          "price": "2366.66000000",
+          "quantity": "0.00230000",
+          "aggressor": "SELL"
+        },
+        "3549497831": {
+          "timestamp_us": 1769948645287711,
+          "price": "2366.66000000",
+          "quantity": "0.00800000",
+          "aggressor": "SELL"
+        },
+        "3549497832": {
+          "timestamp_us": 1769948645287711,
+          "price": "2366.66000000",
+          "quantity": "0.00470000",
+          "aggressor": "SELL"
+        },
+        "3549497833": {
+          "timestamp_us": 1769948645287711,
+          "price": "2366.66000000",
+          "quantity": "0.00330000",
+          "aggressor": "SELL"
+        },
+        "3549497834": {
+          "timestamp_us": 1769948645287711,
+          "price": "2366.66000000",
+          "quantity": "0.00750000",
+          "aggressor": "SELL"
+        },
+        "3549497835": {
+          "timestamp_us": 1769948645287711,
+          "price": "2366.66000000",
+          "quantity": "0.00570000",
+          "aggressor": "SELL"
+        },
+        "3549497836": {
+          "timestamp_us": 1769948645287711,
+          "price": "2366.66000000",
+          "quantity": "0.01320000",
+          "aggressor": "SELL"
+        },
+        "3549497837": {
+          "timestamp_us": 1769948645287711,
+          "price": "2366.66000000",
+          "quantity": "0.02780000",
+          "aggressor": "SELL"
+        },
+        "3549497838": {
+          "timestamp_us": 1769948645287711,
+          "price": "2366.66000000",
+          "quantity": "0.00670000",
+          "aggressor": "SELL"
+        },
+        "3549497839": {
+          "timestamp_us": 1769948645287711,
+          "price": "2366.66000000",
+          "quantity": "0.01690000",
+          "aggressor": "SELL"
+        },
+        "3549497840": {
+          "timestamp_us": 1769948645287711,
+          "price": "2366.61000000",
+          "quantity": "0.04220000",
+          "aggressor": "SELL"
+        },
+        "3549497841": {
+          "timestamp_us": 1769948645287711,
+          "price": "2366.58000000",
+          "quantity": "0.00250000",
+          "aggressor": "SELL"
+        },
+        "3549497842": {
+          "timestamp_us": 1769948645287711,
+          "price": "2366.58000000",
+          "quantity": "0.18060000",
+          "aggressor": "SELL"
+        },
+        "3549497843": {
+          "timestamp_us": 1769948645287711,
+          "price": "2366.57000000",
+          "quantity": "0.00230000",
+          "aggressor": "SELL"
+        },
+        "3549497844": {
+          "timestamp_us": 1769948645287711,
+          "price": "2366.48000000",
+          "quantity": "0.03980000",
+          "aggressor": "SELL"
+        },
+        "3549497845": {
+          "timestamp_us": 1769948645287711,
+          "price": "2366.48000000",
+          "quantity": "0.00320000",
+          "aggressor": "SELL"
+        },
+        "3549497846": {
+          "timestamp_us": 1769948645287711,
+          "price": "2366.45000000",
+          "quantity": "0.21120000",
+          "aggressor": "SELL"
+        },
+        "3549497847": {
+          "timestamp_us": 1769948645287711,
+          "price": "2366.44000000",
+          "quantity": "0.00220000",
+          "aggressor": "SELL"
+        },
+        "3549497848": {
+          "timestamp_us": 1769948645287711,
+          "price": "2366.43000000",
+          "quantity": "0.08250000",
+          "aggressor": "SELL"
+        },
+        "3549497849": {
+          "timestamp_us": 1769948645287711,
+          "price": "2366.43000000",
+          "quantity": "0.00250000",
+          "aggressor": "SELL"
+        },
+        "3549497850": {
+          "timestamp_us": 1769948645287711,
+          "price": "2366.36000000",
+          "quantity": "0.00380000",
+          "aggressor": "SELL"
+        },
+        "3549497851": {
+          "timestamp_us": 1769948645287711,
+          "price": "2366.36000000",
+          "quantity": "0.00230000",
+          "aggressor": "SELL"
+        },
+        "3549497852": {
+          "timestamp_us": 1769948645287711,
+          "price": "2366.34000000",
+          "quantity": "0.12680000",
+          "aggressor": "SELL"
+        }
+      },
+      "replay": {
+        "asset": "ETH",
+        "counters": {
+          "prints": 11038613,
+          "initial_no_quote_seconds": 1,
+          "quotes": 675479,
+          "maximum_reference_age_us": 2382486,
+          "accepted": 4550,
+          "canceled": 4547,
+          "full_orders": 1
+        },
+        "fills": [
+          {
+            "order": "paper-2791",
+            "side": "BUY",
+            "price": "2366.67",
+            "size": "0.0025",
+            "trade_id": 3549497812,
+            "trade_price": "2366.66",
+            "trade_quantity": "0.0025",
+            "exchange_us": 1769948645287711,
+            "receipt_us": 1769948645330853,
+            "ack_us": 1769948643250000
+          },
+          {
+            "order": "paper-2791",
+            "side": "BUY",
+            "price": "2366.67",
+            "size": "0.0022",
+            "trade_id": 3549497813,
+            "trade_price": "2366.66",
+            "trade_quantity": "0.0022",
+            "exchange_us": 1769948645287711,
+            "receipt_us": 1769948645330854,
+            "ack_us": 1769948643250000
+          },
+          {
+            "order": "paper-2791",
+            "side": "BUY",
+            "price": "2366.67",
+            "size": "0.0023",
+            "trade_id": 3549497814,
+            "trade_price": "2366.66",
+            "trade_quantity": "0.0023",
+            "exchange_us": 1769948645287711,
+            "receipt_us": 1769948645330854,
+            "ack_us": 1769948643250000
+          },
+          {
+            "order": "paper-2791",
+            "side": "BUY",
+            "price": "2366.67",
+            "size": "0.0025",
+            "trade_id": 3549497815,
+            "trade_price": "2366.66",
+            "trade_quantity": "0.0025",
+            "exchange_us": 1769948645287711,
+            "receipt_us": 1769948645330855,
+            "ack_us": 1769948643250000
+          },
+          {
+            "order": "paper-2791",
+            "side": "BUY",
+            "price": "2366.67",
+            "size": "0.0154",
+            "trade_id": 3549497816,
+            "trade_price": "2366.66",
+            "trade_quantity": "0.0154",
+            "exchange_us": 1769948645287711,
+            "receipt_us": 1769948645330872,
+            "ack_us": 1769948643250000
+          },
+          {
+            "order": "paper-2791",
+            "side": "BUY",
+            "price": "2366.67",
+            "size": "0.0592",
+            "trade_id": 3549497817,
+            "trade_price": "2366.66",
+            "trade_quantity": "0.0592",
+            "exchange_us": 1769948645287711,
+            "receipt_us": 1769948645330874,
+            "ack_us": 1769948643250000
+          },
+          {
+            "order": "paper-2791",
+            "side": "BUY",
+            "price": "2366.67",
+            "size": "0.0169",
+            "trade_id": 3549497818,
+            "trade_price": "2366.66",
+            "trade_quantity": "0.0169",
+            "exchange_us": 1769948645287711,
+            "receipt_us": 1769948645330878,
+            "ack_us": 1769948643250000
+          },
+          {
+            "order": "paper-2791",
+            "side": "BUY",
+            "price": "2366.67",
+            "size": "0.0028",
+            "trade_id": 3549497819,
+            "trade_price": "2366.66",
+            "trade_quantity": "0.0028",
+            "exchange_us": 1769948645287711,
+            "receipt_us": 1769948645330883,
+            "ack_us": 1769948643250000
+          },
+          {
+            "order": "paper-2791",
+            "side": "BUY",
+            "price": "2366.67",
+            "size": "0.0031",
+            "trade_id": 3549497820,
+            "trade_price": "2366.66",
+            "trade_quantity": "0.0031",
+            "exchange_us": 1769948645287711,
+            "receipt_us": 1769948645330888,
+            "ack_us": 1769948643250000
+          },
+          {
+            "order": "paper-2791",
+            "side": "BUY",
+            "price": "2366.67",
+            "size": "0.0115",
+            "trade_id": 3549497821,
+            "trade_price": "2366.66",
+            "trade_quantity": "0.0115",
+            "exchange_us": 1769948645287711,
+            "receipt_us": 1769948645330894,
+            "ack_us": 1769948643250000
+          },
+          {
+            "order": "paper-2791",
+            "side": "BUY",
+            "price": "2366.67",
+            "size": "0.0274",
+            "trade_id": 3549497822,
+            "trade_price": "2366.66",
+            "trade_quantity": "0.0274",
+            "exchange_us": 1769948645287711,
+            "receipt_us": 1769948645330906,
+            "ack_us": 1769948643250000
+          },
+          {
+            "order": "paper-2791",
+            "side": "BUY",
+            "price": "2366.67",
+            "size": "0.0171",
+            "trade_id": 3549497823,
+            "trade_price": "2366.66",
+            "trade_quantity": "0.0171",
+            "exchange_us": 1769948645287711,
+            "receipt_us": 1769948645330907,
+            "ack_us": 1769948643250000
+          },
+          {
+            "order": "paper-2791",
+            "side": "BUY",
+            "price": "2366.67",
+            "size": "0.0028",
+            "trade_id": 3549497824,
+            "trade_price": "2366.66",
+            "trade_quantity": "0.0028",
+            "exchange_us": 1769948645287711,
+            "receipt_us": 1769948645330908,
+            "ack_us": 1769948643250000
+          },
+          {
+            "order": "paper-2791",
+            "side": "BUY",
+            "price": "2366.67",
+            "size": "0.0029",
+            "trade_id": 3549497825,
+            "trade_price": "2366.66",
+            "trade_quantity": "0.0029",
+            "exchange_us": 1769948645287711,
+            "receipt_us": 1769948645330911,
+            "ack_us": 1769948643250000
+          },
+          {
+            "order": "paper-2791",
+            "side": "BUY",
+            "price": "2366.67",
+            "size": "0.0025",
+            "trade_id": 3549497826,
+            "trade_price": "2366.66",
+            "trade_quantity": "0.0025",
+            "exchange_us": 1769948645287711,
+            "receipt_us": 1769948645330917,
+            "ack_us": 1769948643250000
+          },
+          {
+            "order": "paper-2791",
+            "side": "BUY",
+            "price": "2366.67",
+            "size": "0.0026",
+            "trade_id": 3549497827,
+            "trade_price": "2366.66",
+            "trade_quantity": "0.0026",
+            "exchange_us": 1769948645287711,
+            "receipt_us": 1769948645330930,
+            "ack_us": 1769948643250000
+          },
+          {
+            "order": "paper-2791",
+            "side": "BUY",
+            "price": "2366.67",
+            "size": "0.1189",
+            "trade_id": 3549497828,
+            "trade_price": "2366.66",
+            "trade_quantity": "0.1189",
+            "exchange_us": 1769948645287711,
+            "receipt_us": 1769948645330932,
+            "ack_us": 1769948643250000
+          },
+          {
+            "order": "paper-2791",
+            "side": "BUY",
+            "price": "2366.67",
+            "size": "0.0056",
+            "trade_id": 3549497829,
+            "trade_price": "2366.66",
+            "trade_quantity": "0.0056",
+            "exchange_us": 1769948645287711,
+            "receipt_us": 1769948645330933,
+            "ack_us": 1769948643250000
+          },
+          {
+            "order": "paper-2791",
+            "side": "BUY",
+            "price": "2366.67",
+            "size": "0.0023",
+            "trade_id": 3549497830,
+            "trade_price": "2366.66",
+            "trade_quantity": "0.0023",
+            "exchange_us": 1769948645287711,
+            "receipt_us": 1769948645330951,
+            "ack_us": 1769948643250000
+          },
+          {
+            "order": "paper-2791",
+            "side": "BUY",
+            "price": "2366.67",
+            "size": "0.008",
+            "trade_id": 3549497831,
+            "trade_price": "2366.66",
+            "trade_quantity": "0.008",
+            "exchange_us": 1769948645287711,
+            "receipt_us": 1769948645330952,
+            "ack_us": 1769948643250000
+          },
+          {
+            "order": "paper-2791",
+            "side": "BUY",
+            "price": "2366.67",
+            "size": "0.0047",
+            "trade_id": 3549497832,
+            "trade_price": "2366.66",
+            "trade_quantity": "0.0047",
+            "exchange_us": 1769948645287711,
+            "receipt_us": 1769948645330953,
+            "ack_us": 1769948643250000
+          },
+          {
+            "order": "paper-2791",
+            "side": "BUY",
+            "price": "2366.67",
+            "size": "0.0033",
+            "trade_id": 3549497833,
+            "trade_price": "2366.66",
+            "trade_quantity": "0.0033",
+            "exchange_us": 1769948645287711,
+            "receipt_us": 1769948645330953,
+            "ack_us": 1769948643250000
+          },
+          {
+            "order": "paper-2791",
+            "side": "BUY",
+            "price": "2366.67",
+            "size": "0.0075",
+            "trade_id": 3549497834,
+            "trade_price": "2366.66",
+            "trade_quantity": "0.0075",
+            "exchange_us": 1769948645287711,
+            "receipt_us": 1769948645330954,
+            "ack_us": 1769948643250000
+          },
+          {
+            "order": "paper-2791",
+            "side": "BUY",
+            "price": "2366.67",
+            "size": "0.0057",
+            "trade_id": 3549497835,
+            "trade_price": "2366.66",
+            "trade_quantity": "0.0057",
+            "exchange_us": 1769948645287711,
+            "receipt_us": 1769948645330955,
+            "ack_us": 1769948643250000
+          },
+          {
+            "order": "paper-2791",
+            "side": "BUY",
+            "price": "2366.67",
+            "size": "0.0132",
+            "trade_id": 3549497836,
+            "trade_price": "2366.66",
+            "trade_quantity": "0.0132",
+            "exchange_us": 1769948645287711,
+            "receipt_us": 1769948645330972,
+            "ack_us": 1769948643250000
+          },
+          {
+            "order": "paper-2791",
+            "side": "BUY",
+            "price": "2366.67",
+            "size": "0.0278",
+            "trade_id": 3549497837,
+            "trade_price": "2366.66",
+            "trade_quantity": "0.0278",
+            "exchange_us": 1769948645287711,
+            "receipt_us": 1769948645330973,
+            "ack_us": 1769948643250000
+          },
+          {
+            "order": "paper-2791",
+            "side": "BUY",
+            "price": "2366.67",
+            "size": "0.0067",
+            "trade_id": 3549497838,
+            "trade_price": "2366.66",
+            "trade_quantity": "0.0067",
+            "exchange_us": 1769948645287711,
+            "receipt_us": 1769948645330980,
+            "ack_us": 1769948643250000
+          },
+          {
+            "order": "paper-2791",
+            "side": "BUY",
+            "price": "2366.67",
+            "size": "0.0169",
+            "trade_id": 3549497839,
+            "trade_price": "2366.66",
+            "trade_quantity": "0.0169",
+            "exchange_us": 1769948645287711,
+            "receipt_us": 1769948645330983,
+            "ack_us": 1769948643250000
+          },
+          {
+            "order": "paper-2791",
+            "side": "BUY",
+            "price": "2366.67",
+            "size": "0.0422",
+            "trade_id": 3549497840,
+            "trade_price": "2366.61",
+            "trade_quantity": "0.0422",
+            "exchange_us": 1769948645287711,
+            "receipt_us": 1769948645330986,
+            "ack_us": 1769948643250000
+          },
+          {
+            "order": "paper-2791",
+            "side": "BUY",
+            "price": "2366.67",
+            "size": "0.0025",
+            "trade_id": 3549497841,
+            "trade_price": "2366.58",
+            "trade_quantity": "0.0025",
+            "exchange_us": 1769948645287711,
+            "receipt_us": 1769948645330993,
+            "ack_us": 1769948643250000
+          },
+          {
+            "order": "paper-2791",
+            "side": "BUY",
+            "price": "2366.67",
+            "size": "0.1806",
+            "trade_id": 3549497842,
+            "trade_price": "2366.58",
+            "trade_quantity": "0.1806",
+            "exchange_us": 1769948645287711,
+            "receipt_us": 1769948645330998,
+            "ack_us": 1769948643250000
+          },
+          {
+            "order": "paper-2791",
+            "side": "BUY",
+            "price": "2366.67",
+            "size": "0.0023",
+            "trade_id": 3549497843,
+            "trade_price": "2366.57",
+            "trade_quantity": "0.0023",
+            "exchange_us": 1769948645287711,
+            "receipt_us": 1769948645331003,
+            "ack_us": 1769948643250000
+          },
+          {
+            "order": "paper-2791",
+            "side": "BUY",
+            "price": "2366.67",
+            "size": "0.0398",
+            "trade_id": 3549497844,
+            "trade_price": "2366.48",
+            "trade_quantity": "0.0398",
+            "exchange_us": 1769948645287711,
+            "receipt_us": 1769948645331009,
+            "ack_us": 1769948643250000
+          },
+          {
+            "order": "paper-2791",
+            "side": "BUY",
+            "price": "2366.67",
+            "size": "0.0032",
+            "trade_id": 3549497845,
+            "trade_price": "2366.48",
+            "trade_quantity": "0.0032",
+            "exchange_us": 1769948645287711,
+            "receipt_us": 1769948645331021,
+            "ack_us": 1769948643250000
+          },
+          {
+            "order": "paper-2791",
+            "side": "BUY",
+            "price": "2366.67",
+            "size": "0.2112",
+            "trade_id": 3549497846,
+            "trade_price": "2366.45",
+            "trade_quantity": "0.2112",
+            "exchange_us": 1769948645287711,
+            "receipt_us": 1769948645331021,
+            "ack_us": 1769948643250000
+          },
+          {
+            "order": "paper-2791",
+            "side": "BUY",
+            "price": "2366.67",
+            "size": "0.0022",
+            "trade_id": 3549497847,
+            "trade_price": "2366.44",
+            "trade_quantity": "0.0022",
+            "exchange_us": 1769948645287711,
+            "receipt_us": 1769948645331022,
+            "ack_us": 1769948643250000
+          },
+          {
+            "order": "paper-2791",
+            "side": "BUY",
+            "price": "2366.67",
+            "size": "0.0825",
+            "trade_id": 3549497848,
+            "trade_price": "2366.43",
+            "trade_quantity": "0.0825",
+            "exchange_us": 1769948645287711,
+            "receipt_us": 1769948645331025,
+            "ack_us": 1769948643250000
+          },
+          {
+            "order": "paper-2791",
+            "side": "BUY",
+            "price": "2366.67",
+            "size": "0.0025",
+            "trade_id": 3549497849,
+            "trade_price": "2366.43",
+            "trade_quantity": "0.0025",
+            "exchange_us": 1769948645287711,
+            "receipt_us": 1769948645331033,
+            "ack_us": 1769948643250000
+          },
+          {
+            "order": "paper-2791",
+            "side": "BUY",
+            "price": "2366.67",
+            "size": "0.0038",
+            "trade_id": 3549497850,
+            "trade_price": "2366.36",
+            "trade_quantity": "0.0038",
+            "exchange_us": 1769948645287711,
+            "receipt_us": 1769948645331034,
+            "ack_us": 1769948643250000
+          },
+          {
+            "order": "paper-2791",
+            "side": "BUY",
+            "price": "2366.67",
+            "size": "0.0023",
+            "trade_id": 3549497851,
+            "trade_price": "2366.36",
+            "trade_quantity": "0.0023",
+            "exchange_us": 1769948645287711,
+            "receipt_us": 1769948645331038,
+            "ack_us": 1769948643250000
+          },
+          {
+            "order": "paper-2791",
+            "side": "BUY",
+            "price": "2366.67",
+            "size": "0.0306",
+            "trade_id": 3549497852,
+            "trade_price": "2366.34",
+            "trade_quantity": "0.1268",
+            "exchange_us": 1769948645287711,
+            "receipt_us": 1769948645331044,
+            "ack_us": 1769948643250000
+          }
+        ],
+        "matched_fifo_lots": [],
+        "inventory_delta": "1.0000",
+        "all_fees_quote": "2.366670000",
+        "cooldown_requotes": [
+          [
+            "buy_0",
+            1769948706,
+            1769948706
+          ],
+          [
+            "buy_0",
+            1769948798,
+            1769948798
+          ],
+          [
+            "buy_0",
+            1769948890,
+            1769948890
+          ],
+          [
+            "buy_0",
+            1769948982,
+            1769948982
+          ],
+          [
+            "buy_0",
+            1769949074,
+            1769949074
+          ],
+          [
+            "buy_0",
+            1769949166,
+            1769949166
+          ],
+          [
+            "buy_0",
+            1769949258,
+            1769949258
+          ],
+          [
+            "buy_0",
+            1769949350,
+            1769949350
+          ],
+          [
+            "buy_0",
+            1769949442,
+            1769949442
+          ],
+          [
+            "buy_0",
+            1769949534,
+            1769949534
+          ],
+          [
+            "buy_0",
+            1769949626,
+            1769949626
+          ],
+          [
+            "buy_0",
+            1769949718,
+            1769949718
+          ],
+          [
+            "buy_0",
+            1769949810,
+            1769949810
+          ],
+          [
+            "buy_0",
+            1769949902,
+            1769949902
+          ],
+          [
+            "buy_0",
+            1769949994,
+            1769949994
+          ],
+          [
+            "buy_0",
+            1769950086,
+            1769950086
+          ],
+          [
+            "buy_0",
+            1769950178,
+            1769950178
+          ],
+          [
+            "buy_0",
+            1769950270,
+            1769950270
+          ],
+          [
+            "buy_0",
+            1769950362,
+            1769950362
+          ],
+          [
+            "buy_0",
+            1769950454,
+            1769950454
+          ],
+          [
+            "buy_0",
+            1769950546,
+            1769950546
+          ],
+          [
+            "buy_0",
+            1769950638,
+            1769950638
+          ],
+          [
+            "buy_0",
+            1769950730,
+            1769950730
+          ],
+          [
+            "buy_0",
+            1769950822,
+            1769950822
+          ],
+          [
+            "buy_0",
+            1769950914,
+            1769950914
+          ],
+          [
+            "buy_0",
+            1769951006,
+            1769951006
+          ],
+          [
+            "buy_0",
+            1769951098,
+            1769951098
+          ],
+          [
+            "buy_0",
+            1769951190,
+            1769951190
+          ],
+          [
+            "buy_0",
+            1769951282,
+            1769951282
+          ],
+          [
+            "buy_0",
+            1769951374,
+            1769951374
+          ],
+          [
+            "buy_0",
+            1769951466,
+            1769951466
+          ],
+          [
+            "buy_0",
+            1769951558,
+            1769951558
+          ],
+          [
+            "buy_0",
+            1769951650,
+            1769951650
+          ],
+          [
+            "buy_0",
+            1769951742,
+            1769951742
+          ],
+          [
+            "buy_0",
+            1769951834,
+            1769951834
+          ],
+          [
+            "buy_0",
+            1769951926,
+            1769951926
+          ],
+          [
+            "buy_0",
+            1769952018,
+            1769952018
+          ],
+          [
+            "buy_0",
+            1769952110,
+            1769952110
+          ],
+          [
+            "buy_0",
+            1769952202,
+            1769952202
+          ],
+          [
+            "buy_0",
+            1769952294,
+            1769952294
+          ],
+          [
+            "buy_0",
+            1769952386,
+            1769952386
+          ],
+          [
+            "buy_0",
+            1769952478,
+            1769952478
+          ],
+          [
+            "buy_0",
+            1769952570,
+            1769952570
+          ],
+          [
+            "buy_0",
+            1769952662,
+            1769952662
+          ],
+          [
+            "buy_0",
+            1769952754,
+            1769952754
+          ],
+          [
+            "buy_0",
+            1769952846,
+            1769952846
+          ],
+          [
+            "buy_0",
+            1769952938,
+            1769952938
+          ],
+          [
+            "buy_0",
+            1769953030,
+            1769953030
+          ],
+          [
+            "buy_0",
+            1769953122,
+            1769953122
+          ],
+          [
+            "buy_0",
+            1769953214,
+            1769953214
+          ],
+          [
+            "buy_0",
+            1769953306,
+            1769953306
+          ],
+          [
+            "buy_0",
+            1769953398,
+            1769953398
+          ],
+          [
+            "buy_0",
+            1769953490,
+            1769953490
+          ],
+          [
+            "buy_0",
+            1769953582,
+            1769953582
+          ],
+          [
+            "buy_0",
+            1769953674,
+            1769953674
+          ],
+          [
+            "buy_0",
+            1769953766,
+            1769953766
+          ],
+          [
+            "buy_0",
+            1769953858,
+            1769953858
+          ],
+          [
+            "buy_0",
+            1769953950,
+            1769953950
+          ],
+          [
+            "buy_0",
+            1769954042,
+            1769954042
+          ],
+          [
+            "buy_0",
+            1769954134,
+            1769954134
+          ],
+          [
+            "buy_0",
+            1769954226,
+            1769954226
+          ],
+          [
+            "buy_0",
+            1769954318,
+            1769954318
+          ],
+          [
+            "buy_0",
+            1769954410,
+            1769954410
+          ],
+          [
+            "buy_0",
+            1769954502,
+            1769954502
+          ],
+          [
+            "buy_0",
+            1769954594,
+            1769954594
+          ],
+          [
+            "buy_0",
+            1769954686,
+            1769954686
+          ],
+          [
+            "buy_0",
+            1769954778,
+            1769954778
+          ],
+          [
+            "buy_0",
+            1769954870,
+            1769954870
+          ],
+          [
+            "buy_0",
+            1769954962,
+            1769954962
+          ],
+          [
+            "buy_0",
+            1769955054,
+            1769955054
+          ],
+          [
+            "buy_0",
+            1769955146,
+            1769955146
+          ],
+          [
+            "buy_0",
+            1769955238,
+            1769955238
+          ],
+          [
+            "buy_0",
+            1769955330,
+            1769955330
+          ],
+          [
+            "buy_0",
+            1769955422,
+            1769955422
+          ],
+          [
+            "buy_0",
+            1769955514,
+            1769955514
+          ],
+          [
+            "buy_0",
+            1769955606,
+            1769955606
+          ],
+          [
+            "buy_0",
+            1769955698,
+            1769955698
+          ],
+          [
+            "buy_0",
+            1769955790,
+            1769955790
+          ],
+          [
+            "buy_0",
+            1769955882,
+            1769955882
+          ],
+          [
+            "buy_0",
+            1769955974,
+            1769955974
+          ],
+          [
+            "buy_0",
+            1769956066,
+            1769956066
+          ],
+          [
+            "buy_0",
+            1769956158,
+            1769956158
+          ],
+          [
+            "buy_0",
+            1769956250,
+            1769956250
+          ],
+          [
+            "buy_0",
+            1769956342,
+            1769956342
+          ],
+          [
+            "buy_0",
+            1769956434,
+            1769956434
+          ],
+          [
+            "buy_0",
+            1769956526,
+            1769956526
+          ],
+          [
+            "buy_0",
+            1769956618,
+            1769956618
+          ],
+          [
+            "buy_0",
+            1769956710,
+            1769956710
+          ],
+          [
+            "buy_0",
+            1769956802,
+            1769956802
+          ],
+          [
+            "buy_0",
+            1769956894,
+            1769956894
+          ],
+          [
+            "buy_0",
+            1769956986,
+            1769956986
+          ],
+          [
+            "buy_0",
+            1769957078,
+            1769957078
+          ],
+          [
+            "buy_0",
+            1769957170,
+            1769957170
+          ],
+          [
+            "buy_0",
+            1769957262,
+            1769957262
+          ],
+          [
+            "buy_0",
+            1769957354,
+            1769957354
+          ],
+          [
+            "buy_0",
+            1769957446,
+            1769957446
+          ],
+          [
+            "buy_0",
+            1769957538,
+            1769957538
+          ],
+          [
+            "buy_0",
+            1769957630,
+            1769957630
+          ],
+          [
+            "buy_0",
+            1769957722,
+            1769957722
+          ],
+          [
+            "buy_0",
+            1769957814,
+            1769957814
+          ],
+          [
+            "buy_0",
+            1769957906,
+            1769957906
+          ],
+          [
+            "buy_0",
+            1769957998,
+            1769957998
+          ],
+          [
+            "buy_0",
+            1769958090,
+            1769958090
+          ],
+          [
+            "buy_0",
+            1769958182,
+            1769958182
+          ],
+          [
+            "buy_0",
+            1769958274,
+            1769958274
+          ],
+          [
+            "buy_0",
+            1769958366,
+            1769958366
+          ],
+          [
+            "buy_0",
+            1769958458,
+            1769958458
+          ],
+          [
+            "buy_0",
+            1769958550,
+            1769958550
+          ],
+          [
+            "buy_0",
+            1769958642,
+            1769958642
+          ],
+          [
+            "buy_0",
+            1769958734,
+            1769958734
+          ],
+          [
+            "buy_0",
+            1769958826,
+            1769958826
+          ],
+          [
+            "buy_0",
+            1769958918,
+            1769958918
+          ],
+          [
+            "buy_0",
+            1769959010,
+            1769959010
+          ],
+          [
+            "buy_0",
+            1769959102,
+            1769959102
+          ],
+          [
+            "buy_0",
+            1769959194,
+            1769959194
+          ],
+          [
+            "buy_0",
+            1769959286,
+            1769959286
+          ],
+          [
+            "buy_0",
+            1769959378,
+            1769959378
+          ],
+          [
+            "buy_0",
+            1769959470,
+            1769959470
+          ],
+          [
+            "buy_0",
+            1769959562,
+            1769959562
+          ],
+          [
+            "buy_0",
+            1769959654,
+            1769959654
+          ],
+          [
+            "buy_0",
+            1769959746,
+            1769959746
+          ],
+          [
+            "buy_0",
+            1769959838,
+            1769959838
+          ],
+          [
+            "buy_0",
+            1769959930,
+            1769959930
+          ],
+          [
+            "buy_0",
+            1769960022,
+            1769960022
+          ],
+          [
+            "buy_0",
+            1769960114,
+            1769960114
+          ],
+          [
+            "buy_0",
+            1769960206,
+            1769960206
+          ],
+          [
+            "buy_0",
+            1769960298,
+            1769960298
+          ],
+          [
+            "buy_0",
+            1769960390,
+            1769960390
+          ],
+          [
+            "buy_0",
+            1769960482,
+            1769960482
+          ],
+          [
+            "buy_0",
+            1769960574,
+            1769960574
+          ],
+          [
+            "buy_0",
+            1769960666,
+            1769960666
+          ],
+          [
+            "buy_0",
+            1769960758,
+            1769960758
+          ],
+          [
+            "buy_0",
+            1769960850,
+            1769960850
+          ],
+          [
+            "buy_0",
+            1769960942,
+            1769960942
+          ],
+          [
+            "buy_0",
+            1769961034,
+            1769961034
+          ],
+          [
+            "buy_0",
+            1769961126,
+            1769961126
+          ],
+          [
+            "buy_0",
+            1769961218,
+            1769961218
+          ],
+          [
+            "buy_0",
+            1769961310,
+            1769961310
+          ],
+          [
+            "buy_0",
+            1769961402,
+            1769961402
+          ],
+          [
+            "buy_0",
+            1769961494,
+            1769961494
+          ],
+          [
+            "buy_0",
+            1769961586,
+            1769961586
+          ],
+          [
+            "buy_0",
+            1769961678,
+            1769961678
+          ],
+          [
+            "buy_0",
+            1769961770,
+            1769961770
+          ],
+          [
+            "buy_0",
+            1769961862,
+            1769961862
+          ],
+          [
+            "buy_0",
+            1769961954,
+            1769961954
+          ],
+          [
+            "buy_0",
+            1769962046,
+            1769962046
+          ],
+          [
+            "buy_0",
+            1769962138,
+            1769962138
+          ],
+          [
+            "buy_0",
+            1769962230,
+            1769962230
+          ],
+          [
+            "buy_0",
+            1769962322,
+            1769962322
+          ],
+          [
+            "buy_0",
+            1769962414,
+            1769962414
+          ],
+          [
+            "buy_0",
+            1769962506,
+            1769962506
+          ],
+          [
+            "buy_0",
+            1769962598,
+            1769962598
+          ],
+          [
+            "buy_0",
+            1769962690,
+            1769962690
+          ],
+          [
+            "buy_0",
+            1769962782,
+            1769962782
+          ],
+          [
+            "buy_0",
+            1769962874,
+            1769962874
+          ],
+          [
+            "buy_0",
+            1769962966,
+            1769962966
+          ],
+          [
+            "buy_0",
+            1769963058,
+            1769963058
+          ],
+          [
+            "buy_0",
+            1769963150,
+            1769963150
+          ],
+          [
+            "buy_0",
+            1769963242,
+            1769963242
+          ],
+          [
+            "buy_0",
+            1769963334,
+            1769963334
+          ],
+          [
+            "buy_0",
+            1769963426,
+            1769963426
+          ],
+          [
+            "buy_0",
+            1769963518,
+            1769963518
+          ],
+          [
+            "buy_0",
+            1769963610,
+            1769963610
+          ],
+          [
+            "buy_0",
+            1769963702,
+            1769963702
+          ],
+          [
+            "buy_0",
+            1769963794,
+            1769963794
+          ],
+          [
+            "buy_0",
+            1769963886,
+            1769963886
+          ],
+          [
+            "buy_0",
+            1769963978,
+            1769963978
+          ],
+          [
+            "buy_0",
+            1769964070,
+            1769964070
+          ],
+          [
+            "buy_0",
+            1769964162,
+            1769964162
+          ],
+          [
+            "buy_0",
+            1769964254,
+            1769964254
+          ],
+          [
+            "buy_0",
+            1769964346,
+            1769964346
+          ],
+          [
+            "buy_0",
+            1769964438,
+            1769964438
+          ],
+          [
+            "buy_0",
+            1769964530,
+            1769964530
+          ],
+          [
+            "buy_0",
+            1769964622,
+            1769964622
+          ],
+          [
+            "buy_0",
+            1769964714,
+            1769964714
+          ],
+          [
+            "buy_0",
+            1769964806,
+            1769964806
+          ],
+          [
+            "buy_0",
+            1769964898,
+            1769964898
+          ],
+          [
+            "buy_0",
+            1769964990,
+            1769964990
+          ],
+          [
+            "buy_0",
+            1769965082,
+            1769965082
+          ],
+          [
+            "buy_0",
+            1769965174,
+            1769965174
+          ],
+          [
+            "buy_0",
+            1769965266,
+            1769965266
+          ],
+          [
+            "buy_0",
+            1769965358,
+            1769965358
+          ],
+          [
+            "buy_0",
+            1769965450,
+            1769965450
+          ],
+          [
+            "buy_0",
+            1769965542,
+            1769965542
+          ],
+          [
+            "buy_0",
+            1769965634,
+            1769965634
+          ],
+          [
+            "buy_0",
+            1769965726,
+            1769965726
+          ],
+          [
+            "buy_0",
+            1769965818,
+            1769965818
+          ],
+          [
+            "buy_0",
+            1769965910,
+            1769965910
+          ],
+          [
+            "buy_0",
+            1769966002,
+            1769966002
+          ],
+          [
+            "buy_0",
+            1769966094,
+            1769966094
+          ],
+          [
+            "buy_0",
+            1769966186,
+            1769966186
+          ],
+          [
+            "buy_0",
+            1769966278,
+            1769966278
+          ],
+          [
+            "buy_0",
+            1769966370,
+            1769966370
+          ],
+          [
+            "buy_0",
+            1769966462,
+            1769966462
+          ],
+          [
+            "buy_0",
+            1769966554,
+            1769966554
+          ],
+          [
+            "buy_0",
+            1769966646,
+            1769966646
+          ],
+          [
+            "buy_0",
+            1769966738,
+            1769966738
+          ],
+          [
+            "buy_0",
+            1769966830,
+            1769966830
+          ],
+          [
+            "buy_0",
+            1769966922,
+            1769966922
+          ],
+          [
+            "buy_0",
+            1769967014,
+            1769967014
+          ],
+          [
+            "buy_0",
+            1769967106,
+            1769967106
+          ],
+          [
+            "buy_0",
+            1769967198,
+            1769967198
+          ],
+          [
+            "buy_0",
+            1769967290,
+            1769967290
+          ],
+          [
+            "buy_0",
+            1769967382,
+            1769967382
+          ],
+          [
+            "buy_0",
+            1769967474,
+            1769967474
+          ],
+          [
+            "buy_0",
+            1769967566,
+            1769967566
+          ],
+          [
+            "buy_0",
+            1769967658,
+            1769967658
+          ],
+          [
+            "buy_0",
+            1769967750,
+            1769967750
+          ],
+          [
+            "buy_0",
+            1769967842,
+            1769967842
+          ],
+          [
+            "buy_0",
+            1769967934,
+            1769967934
+          ],
+          [
+            "buy_0",
+            1769968026,
+            1769968026
+          ],
+          [
+            "buy_0",
+            1769968118,
+            1769968118
+          ],
+          [
+            "buy_0",
+            1769968210,
+            1769968210
+          ],
+          [
+            "buy_0",
+            1769968302,
+            1769968302
+          ],
+          [
+            "buy_0",
+            1769968394,
+            1769968394
+          ],
+          [
+            "buy_0",
+            1769968486,
+            1769968486
+          ],
+          [
+            "buy_0",
+            1769968578,
+            1769968578
+          ],
+          [
+            "buy_0",
+            1769968670,
+            1769968670
+          ],
+          [
+            "buy_0",
+            1769968762,
+            1769968762
+          ],
+          [
+            "buy_0",
+            1769968854,
+            1769968854
+          ],
+          [
+            "buy_0",
+            1769968946,
+            1769968946
+          ],
+          [
+            "buy_0",
+            1769969038,
+            1769969038
+          ],
+          [
+            "buy_0",
+            1769969130,
+            1769969130
+          ],
+          [
+            "buy_0",
+            1769969222,
+            1769969222
+          ],
+          [
+            "buy_0",
+            1769969314,
+            1769969314
+          ],
+          [
+            "buy_0",
+            1769969406,
+            1769969406
+          ],
+          [
+            "buy_0",
+            1769969498,
+            1769969498
+          ],
+          [
+            "buy_0",
+            1769969590,
+            1769969590
+          ],
+          [
+            "buy_0",
+            1769969682,
+            1769969682
+          ],
+          [
+            "buy_0",
+            1769969774,
+            1769969774
+          ],
+          [
+            "buy_0",
+            1769969866,
+            1769969866
+          ],
+          [
+            "buy_0",
+            1769969958,
+            1769969958
+          ],
+          [
+            "buy_0",
+            1769970050,
+            1769970050
+          ],
+          [
+            "buy_0",
+            1769970142,
+            1769970142
+          ],
+          [
+            "buy_0",
+            1769970234,
+            1769970234
+          ],
+          [
+            "buy_0",
+            1769970326,
+            1769970326
+          ],
+          [
+            "buy_0",
+            1769970418,
+            1769970418
+          ],
+          [
+            "buy_0",
+            1769970510,
+            1769970510
+          ],
+          [
+            "buy_0",
+            1769970602,
+            1769970602
+          ],
+          [
+            "buy_0",
+            1769970694,
+            1769970694
+          ],
+          [
+            "buy_0",
+            1769970786,
+            1769970786
+          ],
+          [
+            "buy_0",
+            1769970878,
+            1769970878
+          ],
+          [
+            "buy_0",
+            1769970970,
+            1769970970
+          ],
+          [
+            "buy_0",
+            1769971062,
+            1769971062
+          ],
+          [
+            "buy_0",
+            1769971154,
+            1769971154
+          ],
+          [
+            "buy_0",
+            1769971246,
+            1769971246
+          ],
+          [
+            "buy_0",
+            1769971338,
+            1769971338
+          ],
+          [
+            "buy_0",
+            1769971430,
+            1769971430
+          ],
+          [
+            "buy_0",
+            1769971522,
+            1769971522
+          ],
+          [
+            "buy_0",
+            1769971614,
+            1769971614
+          ],
+          [
+            "buy_0",
+            1769971706,
+            1769971706
+          ],
+          [
+            "buy_0",
+            1769971798,
+            1769971798
+          ],
+          [
+            "buy_0",
+            1769971890,
+            1769971890
+          ],
+          [
+            "buy_0",
+            1769971982,
+            1769971982
+          ],
+          [
+            "buy_0",
+            1769972074,
+            1769972074
+          ],
+          [
+            "buy_0",
+            1769972166,
+            1769972166
+          ],
+          [
+            "buy_0",
+            1769972258,
+            1769972258
+          ],
+          [
+            "buy_0",
+            1769972350,
+            1769972350
+          ],
+          [
+            "buy_0",
+            1769972442,
+            1769972442
+          ],
+          [
+            "buy_0",
+            1769972534,
+            1769972534
+          ],
+          [
+            "buy_0",
+            1769972626,
+            1769972626
+          ],
+          [
+            "buy_0",
+            1769972718,
+            1769972718
+          ],
+          [
+            "buy_0",
+            1769972810,
+            1769972810
+          ],
+          [
+            "buy_0",
+            1769972902,
+            1769972902
+          ],
+          [
+            "buy_0",
+            1769972994,
+            1769972994
+          ],
+          [
+            "buy_0",
+            1769973086,
+            1769973086
+          ],
+          [
+            "buy_0",
+            1769973178,
+            1769973178
+          ],
+          [
+            "buy_0",
+            1769973270,
+            1769973270
+          ],
+          [
+            "buy_0",
+            1769973362,
+            1769973362
+          ],
+          [
+            "buy_0",
+            1769973454,
+            1769973454
+          ],
+          [
+            "buy_0",
+            1769973546,
+            1769973546
+          ],
+          [
+            "buy_0",
+            1769973638,
+            1769973638
+          ],
+          [
+            "buy_0",
+            1769973730,
+            1769973730
+          ],
+          [
+            "buy_0",
+            1769973822,
+            1769973822
+          ],
+          [
+            "buy_0",
+            1769973914,
+            1769973914
+          ],
+          [
+            "buy_0",
+            1769974006,
+            1769974006
+          ],
+          [
+            "buy_0",
+            1769974098,
+            1769974098
+          ],
+          [
+            "buy_0",
+            1769974190,
+            1769974190
+          ],
+          [
+            "buy_0",
+            1769974282,
+            1769974282
+          ],
+          [
+            "buy_0",
+            1769974374,
+            1769974374
+          ],
+          [
+            "buy_0",
+            1769974466,
+            1769974466
+          ],
+          [
+            "buy_0",
+            1769974558,
+            1769974558
+          ],
+          [
+            "buy_0",
+            1769974650,
+            1769974650
+          ],
+          [
+            "buy_0",
+            1769974742,
+            1769974742
+          ],
+          [
+            "buy_0",
+            1769974834,
+            1769974834
+          ],
+          [
+            "buy_0",
+            1769974926,
+            1769974926
+          ],
+          [
+            "buy_0",
+            1769975018,
+            1769975018
+          ],
+          [
+            "buy_0",
+            1769975110,
+            1769975110
+          ],
+          [
+            "buy_0",
+            1769975202,
+            1769975202
+          ],
+          [
+            "buy_0",
+            1769975294,
+            1769975294
+          ],
+          [
+            "buy_0",
+            1769975386,
+            1769975386
+          ],
+          [
+            "buy_0",
+            1769975478,
+            1769975478
+          ],
+          [
+            "buy_0",
+            1769975570,
+            1769975570
+          ],
+          [
+            "buy_0",
+            1769975662,
+            1769975662
+          ],
+          [
+            "buy_0",
+            1769975754,
+            1769975754
+          ],
+          [
+            "buy_0",
+            1769975846,
+            1769975846
+          ],
+          [
+            "buy_0",
+            1769975938,
+            1769975938
+          ],
+          [
+            "buy_0",
+            1769976030,
+            1769976030
+          ],
+          [
+            "buy_0",
+            1769976122,
+            1769976122
+          ],
+          [
+            "buy_0",
+            1769976214,
+            1769976214
+          ],
+          [
+            "buy_0",
+            1769976306,
+            1769976306
+          ],
+          [
+            "buy_0",
+            1769976398,
+            1769976398
+          ],
+          [
+            "buy_0",
+            1769976490,
+            1769976490
+          ],
+          [
+            "buy_0",
+            1769976582,
+            1769976582
+          ],
+          [
+            "buy_0",
+            1769976674,
+            1769976674
+          ],
+          [
+            "buy_0",
+            1769976766,
+            1769976766
+          ],
+          [
+            "buy_0",
+            1769976858,
+            1769976858
+          ],
+          [
+            "buy_0",
+            1769976950,
+            1769976950
+          ],
+          [
+            "buy_0",
+            1769977042,
+            1769977042
+          ],
+          [
+            "buy_0",
+            1769977134,
+            1769977134
+          ],
+          [
+            "buy_0",
+            1769977226,
+            1769977226
+          ],
+          [
+            "buy_0",
+            1769977318,
+            1769977318
+          ],
+          [
+            "buy_0",
+            1769977410,
+            1769977410
+          ],
+          [
+            "buy_0",
+            1769977502,
+            1769977502
+          ],
+          [
+            "buy_0",
+            1769977594,
+            1769977594
+          ],
+          [
+            "buy_0",
+            1769977686,
+            1769977686
+          ],
+          [
+            "buy_0",
+            1769977778,
+            1769977778
+          ],
+          [
+            "buy_0",
+            1769977870,
+            1769977870
+          ],
+          [
+            "buy_0",
+            1769977962,
+            1769977962
+          ],
+          [
+            "buy_0",
+            1769978054,
+            1769978054
+          ],
+          [
+            "buy_0",
+            1769978146,
+            1769978146
+          ],
+          [
+            "buy_0",
+            1769978238,
+            1769978238
+          ],
+          [
+            "buy_0",
+            1769978330,
+            1769978330
+          ],
+          [
+            "buy_0",
+            1769978422,
+            1769978422
+          ],
+          [
+            "buy_0",
+            1769978514,
+            1769978514
+          ],
+          [
+            "buy_0",
+            1769978606,
+            1769978606
+          ],
+          [
+            "buy_0",
+            1769978698,
+            1769978698
+          ],
+          [
+            "buy_0",
+            1769978790,
+            1769978790
+          ],
+          [
+            "buy_0",
+            1769978882,
+            1769978882
+          ],
+          [
+            "buy_0",
+            1769978974,
+            1769978974
+          ],
+          [
+            "buy_0",
+            1769979066,
+            1769979066
+          ],
+          [
+            "buy_0",
+            1769979158,
+            1769979158
+          ],
+          [
+            "buy_0",
+            1769979250,
+            1769979250
+          ],
+          [
+            "buy_0",
+            1769979342,
+            1769979342
+          ],
+          [
+            "buy_0",
+            1769979434,
+            1769979434
+          ],
+          [
+            "buy_0",
+            1769979526,
+            1769979526
+          ],
+          [
+            "buy_0",
+            1769979618,
+            1769979618
+          ],
+          [
+            "buy_0",
+            1769979710,
+            1769979710
+          ],
+          [
+            "buy_0",
+            1769979802,
+            1769979802
+          ],
+          [
+            "buy_0",
+            1769979894,
+            1769979894
+          ],
+          [
+            "buy_0",
+            1769979986,
+            1769979986
+          ],
+          [
+            "buy_0",
+            1769980078,
+            1769980078
+          ],
+          [
+            "buy_0",
+            1769980170,
+            1769980170
+          ],
+          [
+            "buy_0",
+            1769980262,
+            1769980262
+          ],
+          [
+            "buy_0",
+            1769980354,
+            1769980354
+          ],
+          [
+            "buy_0",
+            1769980446,
+            1769980446
+          ],
+          [
+            "buy_0",
+            1769980538,
+            1769980538
+          ],
+          [
+            "buy_0",
+            1769980630,
+            1769980630
+          ],
+          [
+            "buy_0",
+            1769980722,
+            1769980722
+          ],
+          [
+            "buy_0",
+            1769980814,
+            1769980814
+          ],
+          [
+            "buy_0",
+            1769980906,
+            1769980906
+          ],
+          [
+            "buy_0",
+            1769980998,
+            1769980998
+          ],
+          [
+            "buy_0",
+            1769981090,
+            1769981090
+          ],
+          [
+            "buy_0",
+            1769981182,
+            1769981182
+          ],
+          [
+            "buy_0",
+            1769981274,
+            1769981274
+          ],
+          [
+            "buy_0",
+            1769981366,
+            1769981366
+          ],
+          [
+            "buy_0",
+            1769981458,
+            1769981458
+          ],
+          [
+            "buy_0",
+            1769981550,
+            1769981550
+          ],
+          [
+            "buy_0",
+            1769981642,
+            1769981642
+          ],
+          [
+            "buy_0",
+            1769981734,
+            1769981734
+          ],
+          [
+            "buy_0",
+            1769981826,
+            1769981826
+          ],
+          [
+            "buy_0",
+            1769981918,
+            1769981918
+          ],
+          [
+            "buy_0",
+            1769982010,
+            1769982010
+          ],
+          [
+            "buy_0",
+            1769982102,
+            1769982102
+          ],
+          [
+            "buy_0",
+            1769982194,
+            1769982194
+          ],
+          [
+            "buy_0",
+            1769982286,
+            1769982286
+          ],
+          [
+            "buy_0",
+            1769982378,
+            1769982378
+          ],
+          [
+            "buy_0",
+            1769982470,
+            1769982470
+          ],
+          [
+            "buy_0",
+            1769982562,
+            1769982562
+          ],
+          [
+            "buy_0",
+            1769982654,
+            1769982654
+          ],
+          [
+            "buy_0",
+            1769982746,
+            1769982746
+          ],
+          [
+            "buy_0",
+            1769982838,
+            1769982838
+          ],
+          [
+            "buy_0",
+            1769982930,
+            1769982930
+          ],
+          [
+            "buy_0",
+            1769983022,
+            1769983022
+          ],
+          [
+            "buy_0",
+            1769983114,
+            1769983114
+          ],
+          [
+            "buy_0",
+            1769983206,
+            1769983206
+          ],
+          [
+            "buy_0",
+            1769983298,
+            1769983298
+          ],
+          [
+            "buy_0",
+            1769983390,
+            1769983390
+          ],
+          [
+            "buy_0",
+            1769983482,
+            1769983482
+          ],
+          [
+            "buy_0",
+            1769983574,
+            1769983574
+          ],
+          [
+            "buy_0",
+            1769983666,
+            1769983666
+          ],
+          [
+            "buy_0",
+            1769983758,
+            1769983758
+          ],
+          [
+            "buy_0",
+            1769983850,
+            1769983850
+          ],
+          [
+            "buy_0",
+            1769983942,
+            1769983942
+          ],
+          [
+            "buy_0",
+            1769984034,
+            1769984034
+          ],
+          [
+            "buy_0",
+            1769984126,
+            1769984126
+          ],
+          [
+            "buy_0",
+            1769984218,
+            1769984218
+          ],
+          [
+            "buy_0",
+            1769984310,
+            1769984310
+          ],
+          [
+            "buy_0",
+            1769984402,
+            1769984402
+          ],
+          [
+            "buy_0",
+            1769984494,
+            1769984494
+          ],
+          [
+            "buy_0",
+            1769984586,
+            1769984586
+          ],
+          [
+            "buy_0",
+            1769984678,
+            1769984678
+          ],
+          [
+            "buy_0",
+            1769984770,
+            1769984770
+          ],
+          [
+            "buy_0",
+            1769984862,
+            1769984862
+          ],
+          [
+            "buy_0",
+            1769984954,
+            1769984954
+          ],
+          [
+            "buy_0",
+            1769985046,
+            1769985046
+          ],
+          [
+            "buy_0",
+            1769985138,
+            1769985138
+          ],
+          [
+            "buy_0",
+            1769985230,
+            1769985230
+          ],
+          [
+            "buy_0",
+            1769985322,
+            1769985322
+          ],
+          [
+            "buy_0",
+            1769985414,
+            1769985414
+          ],
+          [
+            "buy_0",
+            1769985506,
+            1769985506
+          ],
+          [
+            "buy_0",
+            1769985598,
+            1769985598
+          ],
+          [
+            "buy_0",
+            1769985690,
+            1769985690
+          ],
+          [
+            "buy_0",
+            1769985782,
+            1769985782
+          ],
+          [
+            "buy_0",
+            1769985874,
+            1769985874
+          ],
+          [
+            "buy_0",
+            1769985966,
+            1769985966
+          ],
+          [
+            "buy_0",
+            1769986058,
+            1769986058
+          ],
+          [
+            "buy_0",
+            1769986150,
+            1769986150
+          ],
+          [
+            "buy_0",
+            1769986242,
+            1769986242
+          ],
+          [
+            "buy_0",
+            1769986334,
+            1769986334
+          ],
+          [
+            "buy_0",
+            1769986426,
+            1769986426
+          ],
+          [
+            "buy_0",
+            1769986518,
+            1769986518
+          ],
+          [
+            "buy_0",
+            1769986610,
+            1769986610
+          ],
+          [
+            "buy_0",
+            1769986702,
+            1769986702
+          ],
+          [
+            "buy_0",
+            1769986794,
+            1769986794
+          ],
+          [
+            "buy_0",
+            1769986886,
+            1769986886
+          ],
+          [
+            "buy_0",
+            1769986978,
+            1769986978
+          ],
+          [
+            "buy_0",
+            1769987070,
+            1769987070
+          ],
+          [
+            "buy_0",
+            1769987162,
+            1769987162
+          ],
+          [
+            "buy_0",
+            1769987254,
+            1769987254
+          ],
+          [
+            "buy_0",
+            1769987346,
+            1769987346
+          ],
+          [
+            "buy_0",
+            1769987438,
+            1769987438
+          ],
+          [
+            "buy_0",
+            1769987530,
+            1769987530
+          ],
+          [
+            "buy_0",
+            1769987622,
+            1769987622
+          ],
+          [
+            "buy_0",
+            1769987714,
+            1769987714
+          ],
+          [
+            "buy_0",
+            1769987806,
+            1769987806
+          ],
+          [
+            "buy_0",
+            1769987898,
+            1769987898
+          ],
+          [
+            "buy_0",
+            1769987990,
+            1769987990
+          ],
+          [
+            "buy_0",
+            1769988082,
+            1769988082
+          ],
+          [
+            "buy_0",
+            1769988174,
+            1769988174
+          ],
+          [
+            "buy_0",
+            1769988266,
+            1769988266
+          ],
+          [
+            "buy_0",
+            1769988358,
+            1769988358
+          ],
+          [
+            "buy_0",
+            1769988450,
+            1769988450
+          ],
+          [
+            "buy_0",
+            1769988542,
+            1769988542
+          ],
+          [
+            "buy_0",
+            1769988634,
+            1769988634
+          ],
+          [
+            "buy_0",
+            1769988726,
+            1769988726
+          ],
+          [
+            "buy_0",
+            1769988818,
+            1769988818
+          ],
+          [
+            "buy_0",
+            1769988910,
+            1769988910
+          ],
+          [
+            "buy_0",
+            1769989002,
+            1769989002
+          ],
+          [
+            "buy_0",
+            1769989094,
+            1769989094
+          ],
+          [
+            "buy_0",
+            1769989186,
+            1769989186
+          ],
+          [
+            "buy_0",
+            1769989278,
+            1769989278
+          ],
+          [
+            "buy_0",
+            1769989370,
+            1769989370
+          ],
+          [
+            "buy_0",
+            1769989462,
+            1769989462
+          ],
+          [
+            "buy_0",
+            1769989554,
+            1769989554
+          ],
+          [
+            "buy_0",
+            1769989646,
+            1769989646
+          ],
+          [
+            "buy_0",
+            1769989738,
+            1769989738
+          ],
+          [
+            "buy_0",
+            1769989830,
+            1769989830
+          ],
+          [
+            "buy_0",
+            1769989922,
+            1769989922
+          ],
+          [
+            "buy_0",
+            1769990014,
+            1769990014
+          ],
+          [
+            "buy_0",
+            1769990106,
+            1769990106
+          ],
+          [
+            "buy_0",
+            1769990198,
+            1769990198
+          ],
+          [
+            "buy_0",
+            1769990290,
+            1769990290
+          ],
+          [
+            "buy_0",
+            1769990382,
+            1769990382
+          ]
+        ],
+        "open_order_count": 2,
+        "maker_rate": "0.001",
+        "initial_mid": "2451.805",
+        "cash_delta": "-2369.036670000"
+      }
+    }
+  },
+  "published_script_sha256": {
+    "replay5983.py": "14439fa30e12a334c74e2e04d5f09952ab6ee752f58dcb212a15351a6e4b7d2f",
+    "verify5983.py": "6f0c14c807a7c5b05182b67c6e4733800f6415842f59324e306ffc42e33bfe39"
+  }
+}

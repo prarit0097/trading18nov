@@ -1,0 +1,441 @@
+{
+  "schema": "fmz_annotated_okcoin_source_runtime_and_archival_lane_v1",
+  "coverage": [
+    [
+      5092,
+      "Pending - original CNY book/trade clock and financed account",
+      "Verified the archived annotated FMZ port and original Groovy dependency. The port polls every 10.28 seconds before API delays on the balanced path; the original source asks its pinned client for two depth levels but reads three, which fails if the venue returns two. Public 2016 trade archive records do not include synchronized runnable depth. The author confirms manual opening financing. No original trade lifecycle was measured."
+    ]
+  ],
+  "results": [],
+  "metrics": {
+    "scored_trades": null,
+    "win_rate": null,
+    "pnl_before_fees": null,
+    "pnl_after_fees": null,
+    "drawdown": null
+  },
+  "source_identity": {
+    "catalogue_strategy": 5092,
+    "fmz_author": "lkk91297",
+    "fmz_publisher": "https://www.fmz.com/strategy/124178",
+    "fmz_static_document_sha256": "a1797fda315a7468d1f665412e8eefe2d90242bb678e954265f58bfeabc83df8",
+    "fmz_javascript_sha256_exact_publication_match": "e9ecc4457e5e537a34d4f73c9b05f9a01f0a1edf5778898bc8ecbc1a1ce3d848",
+    "fmz_publication_defaults": {
+      "BurstThresholdPct": 5e-05,
+      "BurstThresholdVol": 10,
+      "MinStock": 0.1,
+      "CalcNetInterval": 60,
+      "BalanceTimeout": 10000,
+      "TickInterval": 280
+    },
+    "linked_original": "https://github.com/richox/okcoin-leeks-reaper",
+    "original_source_commit": "df8895853c306dfdafbee20125790f145bbf17c1",
+    "original_groovy_sha256": "c32e2e3b042d9d0a2ee0f92c93a74cd2394233ae5af669898d7a6c2b2c55ee30",
+    "original_example_config_sha256": "973f5145e5ae62963f5504d9d8d75235afb9170481295384185dcf540a331866",
+    "original_configured_tick_floor_ms": 280,
+    "original_config_defaults": {
+      "burst_pct": 5e-05,
+      "burst_vol": 10
+    },
+    "distinct_source_lanes": "The original Groovy program, the separate original FMZ port #34388 (catalogue 5094), and annotated FMZ port #124178 are distinct artifacts. The original is not inferred from the port runtime."
+  },
+  "original_market_contract_and_native_proof": {
+    "pinned_dependency": "org.oxerr:okcoin-client-rest:3.0.0",
+    "maven_jar_source_sha256": "48451011919b667f69909366fb11041ee7e17cc606231a72be0d296aca59e6f6",
+    "dependency_git_tag": "3.0.0",
+    "dependency_git_tag_commit": "57602a10bc3b14ada5c8cff28257bc44af852878",
+    "git_source_parity": "Maven source matches exact public tag for OKCoinMarketDataService, OKCoin and OKCoinAdapters.",
+    "depth_uri": "https://www.okcoin.cn/api/v1/depth.do?symbol=btc_cny&size=2",
+    "trades_uri": "https://www.okcoin.cn/api/v1/trades.do?symbol=btc_cny",
+    "clock_mapping": "The REST order-book adapter creates OrderBook(null, asks, bids). The original Java client thus does not retain a snapshot event timestamp in the constructed order book. The venue-clock and local receive ordering need independent evidence.",
+    "case_with_requested_levels": {
+      "calls": [
+        {
+          "symbol": "BTC_CNY",
+          "size": 2,
+          "response_levels_each_side": 2
+        }
+      ],
+      "failure": "NullPointerException",
+      "message": "Cannot get property 'limitPrice' on null object"
+    },
+    "case_if_venue_returns_third_level": {
+      "calls": [
+        {
+          "symbol": "BTC_CNY",
+          "size": 2,
+          "response_levels_each_side": 3
+        }
+      ],
+      "failure": null,
+      "last_weighted_price": "787.3470"
+    },
+    "original_runtime_scope": "This reproduces the exact extracted market-processing closure under Groovy 3.0.24 using the dependency tag unit-test fixture as an input. It demonstrates both branches of the size contract, without asserting archived exchange wire behavior. Program invokes that closure before the main-loop exception handler. The original requests trades and depth sequentially; it handles balancing and stale order cleanup in separate threads, begins attempting trend order cancels after 200 ms, and reduces retry quantity by (remaining−0.01)×0.98.",
+    "fixture_limits": {
+      "book": "Dependency `depth.json` contains 5 asks and 7 bids with no timestamp. It cannot bind to the strategy period.",
+      "trades": "Dependency `trades.json` contains four discrete trades from April 2013, before the source period.",
+      "trade_sample_utc": [
+        "2013-04-28T06:22:17.000+00:00",
+        "2013-04-28T06:45:26.000+00:00"
+      ]
+    }
+  },
+  "annotated_FMZ_port_diagnostics": {
+    "balanced_GetTrades_times_ms": [
+      0,
+      10280,
+      20560
+    ],
+    "latency_floor": "With successful reads and no additional operation time, the original port executes its 10000 ms balance wait unconditionally and then sleeps 280 ms at the end of main. Trigger/order handling adds latency.",
+    "minimum_depth_case": "A fresh two-level book does not update the weighted price. From a cold fixture, the third-poll higher two-level book produced no order.",
+    "liquidity_cases": "An upward 1 CNY midpoint move with three levels and 24 BTC fixture updates reaches the native passive buy branch. Holding the price move and reducing fixture prints to 0.2 BTC suppressed the order via the authored minimum-size gate.",
+    "synthetic_order_lifecycle": {
+      "upward_passive_buy_intents": [
+        {
+          "event": "order_intent",
+          "poll": 3,
+          "time": 30560,
+          "side": "buy",
+          "price": 6000.9864,
+          "size": 0.6334958532817206,
+          "id": "fixture-1"
+        },
+        {
+          "event": "order_intent",
+          "poll": 3,
+          "time": 31160,
+          "side": "buy",
+          "price": 6000.9864,
+          "size": 0.39014626795354856,
+          "id": "fixture-2"
+        }
+      ],
+      "downward_passive_sell_intent": {
+        "event": "order_intent",
+        "poll": 3,
+        "time": 30560,
+        "side": "sell",
+        "price": 5999.0136,
+        "size": 0.6400000000000001,
+        "id": "fixture-1"
+      },
+      "confirmed_fixture_partial_retry": "After a pending first order, first cancel was sent at 400 ms. A synthetic canceled response with 0.20 BTC filled reduced the second request to 90% of the unfilled remainder. The mock accepted/rejected responses merely exercise source branches.",
+      "three_false_submission_returns": "The code issued three identical requests at 0, 400 and 800 ms relative to the first attempt, before the fixture intentionally stopped. It read no order state and does not reduce quantity in the false-ID branch.",
+      "null_order_state": "Four bounded null status reads occurred at the same model clock without a delay between reads."
+    },
+    "trade_response_order_sensitivity": {
+      "ordered": {
+        "vol": 2.1,
+        "seed_price": 6001,
+        "latestId": 12
+      },
+      "reversed": {
+        "vol": 1.5,
+        "seed_price": 6000,
+        "latestId": 12
+      }
+    }
+  },
+  "historical_data_evidence": {
+    "requested_regime": "Original author describes calibrated run June 2016 to mid-January 2017 on OKCoin China BTC/CNY.",
+    "trade_only_archive_records": [
+      {
+        "capture": "20160810083327",
+        "source_url": "http://api.bitcoincharts.com/v1/csv/okcoinCNY.csv.gz",
+        "archive_record_length_bytes": 1776240287,
+        "archive_digest": "RW7CW2OEI4WJWG4QXNZ2BJWU5ACG4ODA"
+      },
+      {
+        "capture": "20161229012451",
+        "source_url": "http://api.bitcoincharts.com/v1/csv/okcoinCNY.csv.gz",
+        "archive_record_length_bytes": 2338216683,
+        "archive_digest": "X57RL4OZJRVD5F2PFG563DJJCGDGF6WO"
+      }
+    ],
+    "binary_attempt": [
+      "ReadTimeout",
+      "https://web.archive.org/web/20161229012451id_/http://api.bitcoincharts.com/v1/csv/okcoinCNY.csv.gz",
+      "HTTPSConnectionPool(host='web.archive.org', port=443): Read timed out. (read timeout=23)"
+    ],
+    "archive_specific_routes": [
+      {
+        "name": "size2-avail",
+        "source_url": "https://www.okcoin.cn/api/v1/depth.do?symbol=btc_cny&size=2",
+        "error": "ConnectTimeout"
+      },
+      {
+        "name": "size3-avail",
+        "source_url": "https://www.okcoin.cn/api/v1/depth.do?symbol=btc_cny&size=3",
+        "error": "ConnectTimeout"
+      },
+      {
+        "name": "trades-avail",
+        "source_url": "https://www.okcoin.cn/api/v1/trades.do?symbol=btc_cny",
+        "error": "ConnectTimeout"
+      },
+      {
+        "name": "size2-cdx",
+        "source_url": "https://www.okcoin.cn/api/v1/depth.do?symbol=btc_cny&size=2",
+        "error": "ConnectTimeout"
+      },
+      {
+        "name": "size3-cdx",
+        "source_url": "https://www.okcoin.cn/api/v1/depth.do?symbol=btc_cny&size=3",
+        "error": "ConnectTimeout"
+      },
+      {
+        "name": "trades-cdx",
+        "source_url": "https://www.okcoin.cn/api/v1/trades.do?symbol=btc_cny",
+        "error": "ConnectTimeout"
+      }
+    ],
+    "book_research": "The overlap study distinguishes OKCoin1 Nov 3 2016 to Jan 4 2017, with book snapshots every few seconds and market-order counts aggregated by second. It does not publish a runnable source tape for this branch. The separate publicly catalogued China CNY data begins after the original claimed interval.",
+    "why_partial_inputs_do_not_score": "Trade records lack simultaneous three-level depth, report ordering, and passive-order queue receipts. Book-only observations cannot reconstruct the print-ID volume or passive fills."
+  },
+  "original_financing_and_fees": {
+    "pre_financing_author_statement": "https://github.com/richox/okcoin-leeks-reaper/issues/7#issuecomment-312183186",
+    "fee_author_statement": "https://github.com/richox/okcoin-leeks-reaper/issues/7#issuecomment-315284758",
+    "regime": "The original narrative and dated follow-up say BTC and CNY were manually borrowed before letting the program run, and the code manages allocation rather than originating loans. The author reported that even a 0.01% fee was uneconomic in their prior turnover. This statement does not verify account records, borrowing cost, realized P&L or later performance.",
+    "fee_introduction_primary_filing": "https://www.sec.gov/Archives/edgar/data/1588489/000119312517158456/d157414ds1a.htm",
+    "future_fee_benchmark": {
+      "condition": "Illustrative matched net BTC round trip at 6000 CNY purchase, conditional on 0.2% buy fee charged in BTC and 0.2% sell fee charged in CNY, as documented for January 2017 rule change. Outside the original pre-fee benchmark.",
+      "sell_minus_buy_break_even_CNY": "24.072192481154694157854788",
+      "formula": "6000/(1−0.002)^2−6000",
+      "fee_assets_evidence": "https://www.nbd.com.cn/articles/2017-01-23/1072154.html"
+    }
+  },
+  "author_image_evidence": {
+    "file_sha256": "4bb5a1e46e57be2914b0bb46a43cf65031fad07dc0607eda8876f02be0f957bf",
+    "image_contents": "The author screenshot shows eight complete visible CNY withdrawal rows from late Dec 2016 to Jan 12 2017. It has no market orders, fills, financing, deposits, fee trail or complete inventory and cannot independently validate the asserted profit."
+  },
+  "separate_source_linked_catalogue_5094": {
+    "publisher": "https://www.fmz.com/strategy/34388",
+    "original_author_acknowledgement": "https://github.com/richox/okcoin-leeks-reaper/issues/1",
+    "explicit_header": "Binance BTC/USDT, 2019-09-05 00:00 to 22:00, mode 1, fees [0,0]; a distinct example which cannot score catalogue #5092.",
+    "fmz_probe_summary": "Six real-tick returned zero rows with working candle controls. Day-specific public archive identifies the 309846 verified spot prints but the checked public spot book paths return 404. Tardis Sep5 book endpoint returns HTTP 401 with Sep1 free control HTTP 200.",
+    "checksum_verified_trades": {
+      "official_zip_sha256": "33cec0d0dc913625261f8fa452c3a34155e6f07840402f03f5e4f8070c25fc16",
+      "rows": 309846,
+      "aggressor_counts": {
+        "buy": 153802,
+        "sell": 156044
+      },
+      "range_utc": [
+        "2019-09-05T00:00:00.001+00:00",
+        "2019-09-05T23:59:59.675+00:00"
+      ]
+    },
+    "data_probe_receipts": [
+      {
+        "name": "binance-official-signed-trades-checksum",
+        "url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2019-09-05.zip.CHECKSUM",
+        "status": 200,
+        "head_hex": "333363656330643064633931",
+        "bytes": 95,
+        "sha256": "e0da6c55a46630bef9f5f1120319a1023799e5c7d8f7a7789b665825717e22db",
+        "content_type": "application/zip",
+        "text": "33cec0d0dc913625261f8fa452c3a34155e6f07840402f03f5e4f8070c25fc16  BTCUSDT-trades-2019-09-05.zip"
+      },
+      {
+        "name": "binance-official-bookticker-checksum",
+        "url": "https://data.binance.vision/data/spot/daily/bookTicker/BTCUSDT/BTCUSDT-bookTicker-2019-09-05.zip.CHECKSUM",
+        "status": 404,
+        "head_hex": "3c3f786d6c2076657273696f",
+        "bytes": 348,
+        "sha256": "2391a5aa2e2da98ed09508b6623130a3ffd06a2a75f8325ec98bbda19e1b0b43",
+        "content_type": "application/xml"
+      },
+      {
+        "name": "binance-official-bookdepth-checksum",
+        "url": "https://data.binance.vision/data/spot/daily/bookDepth/BTCUSDT/BTCUSDT-bookDepth-2019-09-05.zip.CHECKSUM",
+        "status": 404,
+        "head_hex": "3c3f786d6c2076657273696f",
+        "bytes": 346,
+        "sha256": "fd42a415d340bca2fc9c73576b4a7657f4d27bdc1a836bab78ab4d5ae03db7f4",
+        "content_type": "application/xml"
+      },
+      {
+        "name": "binance-official-marketdepth-checksum",
+        "url": "https://data.binance.vision/data/spot/daily/depth/BTCUSDT/BTCUSDT-depth-2019-09-05.zip.CHECKSUM",
+        "status": 404,
+        "head_hex": "3c3f786d6c2076657273696f",
+        "bytes": 358,
+        "sha256": "fd136ce75fdc9e60761cae56ccc08724a368dcd4c3e520309170d9f38bc70b92",
+        "content_type": "application/xml"
+      },
+      {
+        "name": "tardis-exact-day",
+        "url": "https://datasets.tardis.dev/v1/binance/book_snapshot_5/2019/09/05/BTCUSDT.csv.gz",
+        "status": 401,
+        "head_hex": "7b0a202022636f6465223a20",
+        "bytes": 357,
+        "sha256": "7a2547b902d71663c69ab91663d499259bde8538659a7a9a654965038aba1861",
+        "content_type": "application/json"
+      },
+      {
+        "name": "tardis-first-day-control",
+        "url": "https://s3.us-east-1.wasabisys.com/datasets.tardis.dev/v1/binance/book_snapshot_5/2019/09/01/BTCUSDT.csv.gz?AWSAccessKeyId=E4QQMF0Q0XOWHR9AMQ9V&Expires=1796130474&Signature=3%2Fvr2A0ysHNOF%2Fbs%2FMAkT%2FvC%2B%2BM%3D",
+        "status": 200,
+        "head_hex": "1f8b0800000000000203d4bd",
+        "bytes": 1024,
+        "sha256": "6d58c42ac496edf4468d55ebb377225d8e6e0c410fe7ed3855e2615e61b4966f",
+        "content_type": "text/csv"
+      },
+      {
+        "name": "fmz-2019-09-04T160000-1000-1",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Binance&depth=5&trades=1&custom=0&period=1000&symbol=BTC_USDT&from=1567612800&to=1567613099",
+        "status": 200,
+        "head_hex": "7b2264657461696c223a7b22",
+        "bytes": 393,
+        "sha256": "40a24a4f78a77a276e74b559bdbd8befec1453edb8fb8a74d02620821638ba4d",
+        "content_type": "application/json; charset=utf-8",
+        "keys": {
+          "detail": "dict",
+          "schema": 7,
+          "data": 0,
+          "executionTimeMs": "int"
+        }
+      },
+      {
+        "name": "fmz-2019-09-04T160000-1000-0",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Binance&depth=5&trades=0&custom=0&period=1000&symbol=BTC_USDT&from=1567612800&to=1567613099",
+        "status": 200,
+        "head_hex": "7b2264657461696c223a7b22",
+        "bytes": 384,
+        "sha256": "1a0615b83be88876bbb79940caa77141b14d36126d82a7561a824f34aafbb16b",
+        "content_type": "application/json; charset=utf-8",
+        "keys": {
+          "detail": "dict",
+          "schema": 6,
+          "data": 0,
+          "executionTimeMs": "int"
+        }
+      },
+      {
+        "name": "fmz-2019-09-04T160000-60000-0",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Binance&depth=5&trades=0&custom=0&period=60000&symbol=BTC_USDT&from=1567612800&to=1567613099",
+        "status": 200,
+        "head_hex": "7b2264657461696c223a7b22",
+        "bytes": 658,
+        "sha256": "7e74cfaa01b8e86cb752416673c5f740a796a8f01df7b6e0648d74822ba25048",
+        "content_type": "application/json; charset=utf-8",
+        "keys": {
+          "detail": "dict",
+          "schema": 6,
+          "data": 5,
+          "executionTimeMs": "int"
+        }
+      },
+      {
+        "name": "fmz-2019-09-05T000000-1000-1",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Binance&depth=5&trades=1&custom=0&period=1000&symbol=BTC_USDT&from=1567641600&to=1567641899",
+        "status": 200,
+        "head_hex": "7b2264657461696c223a7b22",
+        "bytes": 392,
+        "sha256": "1f29162ea21f3ff49b647ceb10561ecefd5d2ab762380d70da3a9c8650749329",
+        "content_type": "application/json; charset=utf-8",
+        "keys": {
+          "detail": "dict",
+          "schema": 7,
+          "data": 0,
+          "executionTimeMs": "int"
+        }
+      },
+      {
+        "name": "fmz-2019-09-05T000000-1000-0",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Binance&depth=5&trades=0&custom=0&period=1000&symbol=BTC_USDT&from=1567641600&to=1567641899",
+        "status": 200,
+        "head_hex": "7b2264657461696c223a7b22",
+        "bytes": 383,
+        "sha256": "7b4fd56f415646b28822e593582633bb6a5bdb23063f0d76fc872dee114a7119",
+        "content_type": "application/json; charset=utf-8",
+        "keys": {
+          "detail": "dict",
+          "schema": 6,
+          "data": 0,
+          "executionTimeMs": "int"
+        }
+      },
+      {
+        "name": "fmz-2019-09-05T000000-60000-0",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Binance&depth=5&trades=0&custom=0&period=60000&symbol=BTC_USDT&from=1567641600&to=1567641899",
+        "status": 200,
+        "head_hex": "7b2264657461696c223a7b22",
+        "bytes": 660,
+        "sha256": "2d1224a9e83ff3397c90462c607ceb1d87dd5d4d18f559c44cb3d57d530c179a",
+        "content_type": "application/json; charset=utf-8",
+        "keys": {
+          "detail": "dict",
+          "schema": 6,
+          "data": 5,
+          "executionTimeMs": "int"
+        }
+      },
+      {
+        "name": "fmz-2019-09-05T150000-1000-1",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Binance&depth=5&trades=1&custom=0&period=1000&symbol=BTC_USDT&from=1567695600&to=1567695899",
+        "status": 200,
+        "head_hex": "7b2264657461696c223a7b22",
+        "bytes": 392,
+        "sha256": "92d665e78e7ad04805040afeb0a805425ba1fb8ac5bbb031b4f19962c5a3ec2e",
+        "content_type": "application/json; charset=utf-8",
+        "keys": {
+          "detail": "dict",
+          "schema": 7,
+          "data": 0,
+          "executionTimeMs": "int"
+        }
+      },
+      {
+        "name": "fmz-2019-09-05T150000-1000-0",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Binance&depth=5&trades=0&custom=0&period=1000&symbol=BTC_USDT&from=1567695600&to=1567695899",
+        "status": 200,
+        "head_hex": "7b2264657461696c223a7b22",
+        "bytes": 383,
+        "sha256": "7fc26d4d9593606e010f85bbcd520c04e57a1537e3ce81dbf0baab7872c1e74b",
+        "content_type": "application/json; charset=utf-8",
+        "keys": {
+          "detail": "dict",
+          "schema": 6,
+          "data": 0,
+          "executionTimeMs": "int"
+        }
+      },
+      {
+        "name": "fmz-2019-09-05T150000-60000-0",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Binance&depth=5&trades=0&custom=0&period=60000&symbol=BTC_USDT&from=1567695600&to=1567695899",
+        "status": 200,
+        "head_hex": "7b2264657461696c223a7b22",
+        "bytes": 656,
+        "sha256": "fee1e82a5a3caebc954f46f876c8ea59c67e5f6bcf39aabaed0b888ae5cdb7c6",
+        "content_type": "application/json; charset=utf-8",
+        "keys": {
+          "detail": "dict",
+          "schema": 6,
+          "data": 5,
+          "executionTimeMs": "int"
+        }
+      }
+    ]
+  },
+  "references": {
+    "order_book_study": "https://arxiv.org/abs/2101.06236",
+    "published_data_statement": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8601454/",
+    "restricted_other_CNY": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6586302/",
+    "official_public_Binance_archive": "https://github.com/binance/binance-public-data",
+    "Tardis_OKCoin_starts_2019": "https://docs.tardis.dev/historical-data-details/okcoin"
+  },
+  "remaining_requirements": "A genuine aligned 2016–early 2017 OKCoin China three-level book and individual prints in causal receipt order, exact deployed adapter/size behavior, manually financed opening balances and liabilities, and passive-order executions or a defensible historical execution model are still needed. The original source defects and the later port cannot decide win rate, P&L or drawdown.",
+  "reproduction": {
+    "fmz_runtime_proof_sha256": "79f080536aa85f584f8360943ddd4af6bb1a2b55fc32dd274f42e328ad1217cd",
+    "groovy_runtime_proof_sha256": "fca9122393ab92f68754719e281ed7976e4153e4f90343eddad69269a1da5490",
+    "execution": "node verify_5092_port.cjs scratch; java -cp groovy-3.0.24.jar;groovy-json-3.0.24.jar groovy.ui.GroovyMain verify_5092_original.groovy scratch",
+    "raw_files": "Verifier inputs use the public source commit and pinned Maven artifact. Synthetic fixtures are isolated from the commercial feeds and any account.",
+    "published_script_sha256": {
+      "collect_5092_verifier_inputs.py": "094066b4b0c7b64052f6ea5f3875e106120ab133ddf5e03c1786a8956a284d97",
+      "verify_5092_original.groovy": "a70208ce7b5b2b811d0b0e772cb65b17fc72dabaacca64a688521b1b0dcec3d1",
+      "verify_5092_port.cjs": "5a3de784c65f3386ba8b966a8b43e68a11fcd9ba68b6c9e5e3c0f93fddd0c04e"
+    }
+  }
+}

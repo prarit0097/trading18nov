@@ -1,0 +1,980 @@
+{
+  "schema": "nonpine-verified-native-evidence-v1",
+  "coverage": [
+    [
+      5996,
+      "Tested \u00b7 one native ETH perpetual maker entry and crossing take-profit",
+      "An explicitly configured tighter bid and ask on the chronological Binance ETH USD-M historical replay completed one round trip. Native GTC reduce-only exit consumed quoted bid size. Measured 1.458169 USDT loss net of modeled fees. Wider publisher startup fixture remains unscored."
+    ]
+  ],
+  "results": [
+    {
+      "id": 5996,
+      "group": "Hummingbot V1 perpetual_market_making / ETH spread alternate",
+      "market": "Binance ETH-USDT USD-M perpetual",
+      "quote_currency": "USDT",
+      "period": "2026-11-01 02:06:59.251918\u201302:07:00.250000 UTC",
+      "exit": "Native zero-spread take-profit via GTC reduce-only SELL through the book. One maker entry, one taker exit.",
+      "interval": "1 s strategy clock, 250 ms modeled connector receipt",
+      "trades": 1,
+      "unsettled": 0,
+      "gross_wins": 1,
+      "fee_wins": 0,
+      "net_wins": 0,
+      "gross": 0.13,
+      "fees": 1.588169,
+      "after_fees": -1.458169,
+      "net": -1.458169,
+      "execution": 0,
+      "funding": 0,
+      "gross_dd": 0,
+      "fee_dd": 1.458169,
+      "net_dd": 1.458169,
+      "net_dd_pct": 0.0007290845,
+      "realized_gross": 0.13,
+      "realized_after_fees": -1.458169,
+      "realized_net": -1.458169
+    }
+  ],
+  "source_commit": "3351adad0a09f6a57a202219d3e52fe794672421",
+  "source_files": {
+    "start.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy/perpetual_market_making/start.py",
+      "sha256": "23bb1b075f349cc269603731788f2ed44ef4a80148377d364c68cf0b693a8972"
+    },
+    "perpetual_market_making.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy/perpetual_market_making/perpetual_market_making.py",
+      "sha256": "8386f15e58b4890f5ad0fc46c49f4992c21ad63d7997eccb25e4f065ef9c48e6"
+    },
+    "perpetual_market_making_config_map.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy/perpetual_market_making/perpetual_market_making_config_map.py",
+      "sha256": "d88c6578416a83a9256788d58fc89cadba7afdaccea620039fd79e1b8a5b00ae"
+    },
+    "data_types.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy/perpetual_market_making/data_types.py",
+      "sha256": "77138d49b5b36e51be60a145ff51d3bdd3c4a977a481594cbc70212f07971b35"
+    },
+    "strategy-template.yml": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/templates/conf_perpetual_market_making_strategy_TEMPLATE.yml",
+      "sha256": "474fc116d3c9b4494cde9bc814f17380a4ee8214f96e7cc500a4123235f87609"
+    },
+    "test_perpetual_market_making.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/test/hummingbot/strategy/perpetual_market_making/test_perpetual_market_making.py",
+      "sha256": "5bfbe786657fd9044fc4ea3e8df330ac3d825a3edc15f5eac0a90b02ba28fddb"
+    },
+    "test_perpetual_market_making_start.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/test/hummingbot/strategy/perpetual_market_making/test_perpetual_market_making_start.py",
+      "sha256": "4ddef0ed9ec5920822fc7531337c92377bf0b1ac969049f27aa612fb29c6a880"
+    },
+    "configure_tests.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/test/hummingbot/strategy/__init__.py",
+      "sha256": "39e3d5dcedf981c6dae4f83ad5e3d657fc74d25dd4e8dc8dd1f4be0c475d5a49"
+    },
+    "market_trading_pair_tuple.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy/market_trading_pair_tuple.py",
+      "sha256": "3b4567defd1847e7a7a11b5dc4cbe8dbc4d6b97d55db8f080cb5551471a4219b"
+    },
+    "trade_common.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/core/data_type/common.py",
+      "sha256": "b06a787e9ca30d07d9a319a1daa8bcdced727d5be84cacef32893c76e07b680b"
+    },
+    "config_validators.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/client/config/config_validators.py",
+      "sha256": "1d1886a6dc74cd238da9f3eaa222ae09dd78a393c17cbd5e21154808bf034408"
+    },
+    "connector_base.pyx": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/connector/connector_base.pyx",
+      "sha256": "81a8b6af73c59f524630c6784a9d7855d8474be8c6172fd605df0aa311c65010"
+    },
+    "exchange_base.pyx": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/connector/exchange_base.pyx",
+      "sha256": "59f690bb28a57eebc3f2285fc2fd14e05d833ec81c130cbd20db0f011b658ad2"
+    },
+    "exchange_py_base.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/connector/exchange_py_base.py",
+      "sha256": "f566952170cce7dd3305d7e5f218d32c512bba4adba52b7c2b82e021d59501e9"
+    },
+    "binance_exchange.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/connector/exchange/binance/binance_exchange.py",
+      "sha256": "6a88ef4dfbe2dc53f3cf7f465b76454daa7626fc81822147928cb4f21e5d41f7"
+    },
+    "binance_perpetual_constants.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/connector/derivative/binance_perpetual/binance_perpetual_constants.py",
+      "sha256": "87b01351593360da9d61ccc97cad94b781949d6332c8b371693d105b1e38d100"
+    },
+    "binance_perpetual_derivative.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/connector/derivative/binance_perpetual/binance_perpetual_derivative.py",
+      "sha256": "38aa4dd903f184c1cfeeb2c43114964494975d45cd77b383a7bab9b391876edd"
+    }
+  },
+  "official_configuration_url": "https://hummingbot.org/strategies/v1-strategies/perpetual-market-making/#strategy-configs",
+  "scope": {
+    "prior_wider_fixture": {
+      "bid_pct": "1.00",
+      "ask_pct": "2.00",
+      "posted_opening_orders": 2610,
+      "fully_matched_fills": 0,
+      "notes": "The upstream ETH starter unit test uses Binance spot and was rejected as a derivative runtime. R66 offline USD-M shadow showed no price interactions with those spreads."
+    },
+    "alternate_executed": {
+      "bid_pct": "0.10",
+      "ask_pct": "0.20",
+      "capital_usdt": "2000",
+      "mode": "ONEWAY",
+      "leverage": 5,
+      "amount_base": "1.000",
+      "refresh_seconds": 60,
+      "filled_order_delay_seconds": 60,
+      "tp_pcts": "0",
+      "stop_trigger_pct": "0",
+      "stop_buffer_pct": "0.5",
+      "market": "Binance ETH/USDT perpetual",
+      "test_start": "2026-11-01T00:00:11+00:00",
+      "venue_admission_model_observed_peak_margin_usdt": "1823.473315000"
+    },
+    "selection": "One alternate was fixed before replay. Start flat on the first eligible native control tick and stop on the first flat closed cohort, independent of P&L. This is one compatibility result, not a one-day trading system backtest.",
+    "route": "Pinned strategy, startup, connector quantization and native Binance GTC API order payload were run offline. A simulated position-mode acknowledgement opens the strategy. The retained 1-ETH open limit was resting. The native profit-taking limit became marketable at receipt, so the exit uses the contemporaneous bid and taker fee. No carryover or pending exchange-model order.",
+    "fees": {
+      "maker_rate": "0.0002",
+      "taker_rate": "0.0005",
+      "basis": "Regular-user rate assumption from Binance. Per-fill fees stated in USDT. Gross already includes the observed top-of-book execution price. No additional price penalty is charged by the model.",
+      "reference": "https://www.binance.com/en-AU/support/faq/detail/360033544231"
+    },
+    "drawdown": "The workbook uses one-trade closed-equity drawdown. The report additionally shows observed one-second net liquidation-side drawdown with an assumed taker fee.",
+    "limitations": "BBO/trade timestamps and capacity come from historical archives. Modeled orders and account state remain counterfactual. Queue priority, actual venue order acknowledgments, account fees, private margin permissions and wider fixture outcomes are unmeasured."
+  },
+  "match": {
+    "gross": "0.13000",
+    "fees": "1.588169000",
+    "net": "-1.458169000",
+    "funding": "0",
+    "gross_dd": "0",
+    "closed_fee_net_dd": "1.458169000",
+    "observed_one_second_taker_liquidation_net_dd": "1.5481240000000000",
+    "open_us": 1793498819251918,
+    "close_us": 1793498820250000,
+    "quantity": "1.000",
+    "opening_notional": "2268.72000",
+    "total_signed_through_capacity": "1.445",
+    "modeled_close_execution_price_improvement_vs_limit_usdt": "0.13000",
+    "opened_at": "2026-11-01T02:06:59.251918+00:00",
+    "closed_at": "2026-11-01T02:07:00.250000+00:00",
+    "source_orders": [
+      {
+        "event": "admit",
+        "id": "local-order-240",
+        "source_request_us": 1793498771000000,
+        "modeled_us": 1793498771250000,
+        "price": "2268.72",
+        "position_action": "OPEN",
+        "book": {
+          "received": 1793498771200598,
+          "observed": 1793498771199000,
+          "bid": "2270.99",
+          "ask": "2271",
+          "bid_amount": "54.627",
+          "ask_amount": "84.186"
+        },
+        "wire": {
+          "symbol": "ETHUSDT",
+          "side": "BUY",
+          "quantity": "1.000",
+          "type": "LIMIT",
+          "newClientOrderId": "local-order-240",
+          "price": "2268.72",
+          "timeInForce": "GTC"
+        },
+        "decision_book": {
+          "received": 1793498770988432,
+          "observed": 1793498770987000,
+          "bid": "2270.99",
+          "ask": "2271",
+          "bid_amount": "54.422",
+          "ask_amount": "84.152"
+        },
+        "source_route": "opening maker quote"
+      },
+      {
+        "event": "admit",
+        "id": "local-order-242",
+        "source_request_us": 1793498820000000,
+        "modeled_us": 1793498820250000,
+        "price": "2268.72",
+        "position_action": "CLOSE",
+        "book": {
+          "received": 1793498820234640,
+          "observed": 1793498820233000,
+          "bid": "2268.85",
+          "ask": "2268.86",
+          "bid_amount": "224.083",
+          "ask_amount": "23.689"
+        },
+        "wire": {
+          "symbol": "ETHUSDT",
+          "side": "SELL",
+          "quantity": "1.000",
+          "type": "LIMIT",
+          "newClientOrderId": "local-order-242",
+          "price": "2268.72",
+          "timeInForce": "GTC",
+          "reduceOnly": "true"
+        },
+        "decision_book": {
+          "received": 1793498819998752,
+          "observed": 1793498819997000,
+          "bid": "2268.76",
+          "ask": "2268.77",
+          "bid_amount": "276.129",
+          "ask_amount": "11.521"
+        },
+        "source_route": "profit_taking_proposal"
+      }
+    ],
+    "opposite_open_canceled": {
+      "event": "cancel",
+      "id": "local-order-241",
+      "modeled_us": 1793498820250000
+    },
+    "fills": [
+      {
+        "order": "local-order-240",
+        "direction": "BUY",
+        "position_action": "OPEN",
+        "modeled_us": 1793498819251918,
+        "fill_class": "maker",
+        "qty": "0.011",
+        "price": "2268.72",
+        "fee_usdt": "0.004991184",
+        "remaining_position": "0.011",
+        "remaining_order": "0.989",
+        "witness": {
+          "kind": "strict signed trade-through",
+          "received": 1793498819251918,
+          "observed": 1793498819250000,
+          "id": 8921917538,
+          "side": "sell",
+          "price": "2268.71",
+          "qty": "0.011"
+        }
+      },
+      {
+        "order": "local-order-240",
+        "direction": "BUY",
+        "position_action": "OPEN",
+        "modeled_us": 1793498819251918,
+        "fill_class": "maker",
+        "qty": "0.009",
+        "price": "2268.72",
+        "fee_usdt": "0.004083696",
+        "remaining_position": "0.020",
+        "remaining_order": "0.980",
+        "witness": {
+          "kind": "strict signed trade-through",
+          "received": 1793498819251918,
+          "observed": 1793498819250000,
+          "id": 8921917539,
+          "side": "sell",
+          "price": "2268.71",
+          "qty": "0.009"
+        }
+      },
+      {
+        "order": "local-order-240",
+        "direction": "BUY",
+        "position_action": "OPEN",
+        "modeled_us": 1793498819251919,
+        "fill_class": "maker",
+        "qty": "0.08",
+        "price": "2268.72",
+        "fee_usdt": "0.03629952",
+        "remaining_position": "0.100",
+        "remaining_order": "0.900",
+        "witness": {
+          "kind": "strict signed trade-through",
+          "received": 1793498819251919,
+          "observed": 1793498819250000,
+          "id": 8921917540,
+          "side": "sell",
+          "price": "2268.71",
+          "qty": "0.08"
+        }
+      },
+      {
+        "order": "local-order-240",
+        "direction": "BUY",
+        "position_action": "OPEN",
+        "modeled_us": 1793498819251920,
+        "fill_class": "maker",
+        "qty": "0.012",
+        "price": "2268.72",
+        "fee_usdt": "0.005444928",
+        "remaining_position": "0.112",
+        "remaining_order": "0.888",
+        "witness": {
+          "kind": "strict signed trade-through",
+          "received": 1793498819251920,
+          "observed": 1793498819250000,
+          "id": 8921917541,
+          "side": "sell",
+          "price": "2268.71",
+          "qty": "0.012"
+        }
+      },
+      {
+        "order": "local-order-240",
+        "direction": "BUY",
+        "position_action": "OPEN",
+        "modeled_us": 1793498819251920,
+        "fill_class": "maker",
+        "qty": "0.001",
+        "price": "2268.72",
+        "fee_usdt": "0.000453744",
+        "remaining_position": "0.113",
+        "remaining_order": "0.887",
+        "witness": {
+          "kind": "strict signed trade-through",
+          "received": 1793498819251920,
+          "observed": 1793498819250000,
+          "id": 8921917542,
+          "side": "sell",
+          "price": "2268.71",
+          "qty": "0.001"
+        }
+      },
+      {
+        "order": "local-order-240",
+        "direction": "BUY",
+        "position_action": "OPEN",
+        "modeled_us": 1793498819251921,
+        "fill_class": "maker",
+        "qty": "0.001",
+        "price": "2268.72",
+        "fee_usdt": "0.000453744",
+        "remaining_position": "0.114",
+        "remaining_order": "0.886",
+        "witness": {
+          "kind": "strict signed trade-through",
+          "received": 1793498819251921,
+          "observed": 1793498819250000,
+          "id": 8921917543,
+          "side": "sell",
+          "price": "2268.71",
+          "qty": "0.001"
+        }
+      },
+      {
+        "order": "local-order-240",
+        "direction": "BUY",
+        "position_action": "OPEN",
+        "modeled_us": 1793498819251921,
+        "fill_class": "maker",
+        "qty": "0.001",
+        "price": "2268.72",
+        "fee_usdt": "0.000453744",
+        "remaining_position": "0.115",
+        "remaining_order": "0.885",
+        "witness": {
+          "kind": "strict signed trade-through",
+          "received": 1793498819251921,
+          "observed": 1793498819250000,
+          "id": 8921917544,
+          "side": "sell",
+          "price": "2268.71",
+          "qty": "0.001"
+        }
+      },
+      {
+        "order": "local-order-240",
+        "direction": "BUY",
+        "position_action": "OPEN",
+        "modeled_us": 1793498819252018,
+        "fill_class": "maker",
+        "qty": "0.001",
+        "price": "2268.72",
+        "fee_usdt": "0.000453744",
+        "remaining_position": "0.116",
+        "remaining_order": "0.884",
+        "witness": {
+          "kind": "strict signed trade-through",
+          "received": 1793498819252018,
+          "observed": 1793498819250000,
+          "id": 8921917545,
+          "side": "sell",
+          "price": "2268.71",
+          "qty": "0.001"
+        }
+      },
+      {
+        "order": "local-order-240",
+        "direction": "BUY",
+        "position_action": "OPEN",
+        "modeled_us": 1793498819252018,
+        "fill_class": "maker",
+        "qty": "0.001",
+        "price": "2268.72",
+        "fee_usdt": "0.000453744",
+        "remaining_position": "0.117",
+        "remaining_order": "0.883",
+        "witness": {
+          "kind": "strict signed trade-through",
+          "received": 1793498819252018,
+          "observed": 1793498819250000,
+          "id": 8921917546,
+          "side": "sell",
+          "price": "2268.71",
+          "qty": "0.001"
+        }
+      },
+      {
+        "order": "local-order-240",
+        "direction": "BUY",
+        "position_action": "OPEN",
+        "modeled_us": 1793498819252018,
+        "fill_class": "maker",
+        "qty": "0.009",
+        "price": "2268.72",
+        "fee_usdt": "0.004083696",
+        "remaining_position": "0.126",
+        "remaining_order": "0.874",
+        "witness": {
+          "kind": "strict signed trade-through",
+          "received": 1793498819252018,
+          "observed": 1793498819250000,
+          "id": 8921917547,
+          "side": "sell",
+          "price": "2268.7",
+          "qty": "0.009"
+        }
+      },
+      {
+        "order": "local-order-240",
+        "direction": "BUY",
+        "position_action": "OPEN",
+        "modeled_us": 1793498819252018,
+        "fill_class": "maker",
+        "qty": "0.009",
+        "price": "2268.72",
+        "fee_usdt": "0.004083696",
+        "remaining_position": "0.135",
+        "remaining_order": "0.865",
+        "witness": {
+          "kind": "strict signed trade-through",
+          "received": 1793498819252018,
+          "observed": 1793498819250000,
+          "id": 8921917548,
+          "side": "sell",
+          "price": "2268.7",
+          "qty": "0.009"
+        }
+      },
+      {
+        "order": "local-order-240",
+        "direction": "BUY",
+        "position_action": "OPEN",
+        "modeled_us": 1793498819252018,
+        "fill_class": "maker",
+        "qty": "0.649",
+        "price": "2268.72",
+        "fee_usdt": "0.294479856",
+        "remaining_position": "0.784",
+        "remaining_order": "0.216",
+        "witness": {
+          "kind": "strict signed trade-through",
+          "received": 1793498819252018,
+          "observed": 1793498819250000,
+          "id": 8921917549,
+          "side": "sell",
+          "price": "2268.7",
+          "qty": "0.649"
+        }
+      },
+      {
+        "order": "local-order-240",
+        "direction": "BUY",
+        "position_action": "OPEN",
+        "modeled_us": 1793498819252019,
+        "fill_class": "maker",
+        "qty": "0.216",
+        "price": "2268.72",
+        "fee_usdt": "0.098008704",
+        "remaining_position": "1.000",
+        "remaining_order": "0.000",
+        "witness": {
+          "kind": "strict signed trade-through",
+          "received": 1793498819252019,
+          "observed": 1793498819250000,
+          "id": 8921917550,
+          "side": "sell",
+          "price": "2268.69",
+          "qty": "0.661"
+        }
+      },
+      {
+        "order": "local-order-242",
+        "direction": "SELL",
+        "position_action": "CLOSE",
+        "modeled_us": 1793498820250000,
+        "fill_class": "taker",
+        "qty": "1.000",
+        "price": "2268.85",
+        "fee_usdt": "1.134425000",
+        "remaining_position": "0.000",
+        "remaining_order": "0.000",
+        "witness": {
+          "kind": "causal BBO crossing GTC",
+          "book": {
+            "received": 1793498820234640,
+            "observed": 1793498820233000,
+            "bid": "2268.85",
+            "ask": "2268.86",
+            "bid_amount": "224.083",
+            "ask_amount": "23.689"
+          }
+        }
+      }
+    ],
+    "flat_state": {
+      "remaining_position": "0.000",
+      "remaining_order_ids": [],
+      "closed_steps": 1,
+      "last_tick_us": 1793498821000000,
+      "model_max_margin_requirement": "1823.473315000"
+    },
+    "tape_cursor": {
+      "causal_trades": 198761,
+      "causal_quotes": 166679,
+      "ticks": 7610
+    },
+    "funding_events": [
+      {
+        "time": "2026-11-01T00:00:00+00:00",
+        "settled_rate": "-0.00003076",
+        "settlement_mark": "2254.54000000",
+        "archive_rate_crosschecked": true
+      },
+      {
+        "time": "2026-11-01T08:00:00.003000+00:00",
+        "settled_rate": "0.00001499",
+        "settlement_mark": "2269.16563964",
+        "archive_rate_crosschecked": true
+      },
+      {
+        "time": "2026-11-01T16:00:00+00:00",
+        "settled_rate": "-0.00001034",
+        "settlement_mark": "2265.78263566",
+        "archive_rate_crosschecked": true
+      }
+    ],
+    "funding_postings": [
+      {
+        "time": "2026-11-01T00:00:00+00:00",
+        "settled_rate": "-0.00003076",
+        "settlement_mark": "2254.54000000",
+        "archive_rate_crosschecked": true,
+        "position": "0",
+        "posting_usdt": "-0E-16"
+      }
+    ],
+    "marked_cash_and_liquidation_series": [
+      [
+        1793498820000000,
+        "-1.5481240000000000"
+      ],
+      [
+        1793498821000000,
+        "-1.4581690000000000"
+      ]
+    ]
+  },
+  "pinned_archive_inputs": {
+    "ETHUSDT-quotes.csv.gz": {
+      "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2026/11/01/ETHUSDT.csv.gz",
+      "sha256": "798bbed224a71fef1e4ece89d2c5255d6cd0526efd43c01d1f55b3b4a26cec7b"
+    },
+    "ETHUSDT-trades-2026-11-01.zip": {
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/ETHUSDT/ETHUSDT-trades-2026-11-01.zip",
+      "sha256": "3beed8f03701f718bc43c75b922e3b117591d724eff05b60fab3d702c499596a"
+    },
+    "ETHUSDT-tardis-trades.csv.gz": {
+      "url": "https://datasets.tardis.dev/v1/binance-futures/trades/2026/11/01/ETHUSDT.csv.gz",
+      "sha256": "4379645aa8e5c0172a284e3d138629bcb1348296b10bf794f1fb9ff98a5627bb"
+    },
+    "ETHUSDT-funding.json": {
+      "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=ETHUSDT&startTime=1793491200000&endTime=1793577599999",
+      "sha256": "537ad8d20c1f2ca42c30d50faa13fb285fd4312a31a18ae4706922e4f19bb1a1"
+    },
+    "ETHUSDT-fundingRate-2026-11.zip": {
+      "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2026-11.zip",
+      "sha256": "6ae184c75e02e5f3e58daa7d540d83a1dcbd56cc029d89070dc03830b2bc51bd"
+    },
+    "binance-eth-native-126.jsonl.gz": {
+      "url": "https://api.tardis.dev/v1/data-feeds/binance-futures?from=2026-11-01&offset=126&filters=%5B%7B%22channel%22%3A%22trade%22%2C%22symbols%22%3A%5B%22ethusdt%22%5D%7D%2C%7B%22channel%22%3A%22bookTicker%22%2C%22symbols%22%3A%5B%22ethusdt%22%5D%7D%2C%7B%22channel%22%3A%22depth%22%2C%22symbols%22%3A%5B%22ethusdt%22%5D%7D%5D",
+      "sha256": "3925503da3c5c1d4a41c7a0f9325168f5e7272b63a195223f425f5848f38e3b9",
+      "size_bytes": 1045047,
+      "request_header": "Accept-Encoding: gzip"
+    },
+    "binance-eth-native-127.jsonl.gz": {
+      "url": "https://api.tardis.dev/v1/data-feeds/binance-futures?from=2026-11-01&offset=127&filters=%5B%7B%22channel%22%3A%22trade%22%2C%22symbols%22%3A%5B%22ethusdt%22%5D%7D%2C%7B%22channel%22%3A%22bookTicker%22%2C%22symbols%22%3A%5B%22ethusdt%22%5D%7D%2C%7B%22channel%22%3A%22depth%22%2C%22symbols%22%3A%5B%22ethusdt%22%5D%7D%5D",
+      "sha256": "44e1a18dc12c4a7024634ca19eafbeefaf43f0571e12e0805265680846f68dec",
+      "size_bytes": 932792,
+      "request_header": "Accept-Encoding: gzip"
+    }
+  },
+  "venue_rules": {
+    "filename": "binance-futures-rules-20261031.json",
+    "url": "https://web.archive.org/web/20261031014945id_/https://fapi.binance.com/fapi/v1/exchangeInfo",
+    "sha256": "eb5f3908625ff68bc938190e627eecef60dd7f6f07ae31b9550db62a10c94eb1",
+    "server_time": "2026-10-30T09:29:36.477000+00:00",
+    "archive_timestamp": "2026-10-31T01:49:45+00:00",
+    "rules": {
+      "BTCUSDT": {
+        "tick": "0.10",
+        "step": "0.001",
+        "minimum_qty": "0.001",
+        "minimum_notional": "50"
+      },
+      "ETHUSDT": {
+        "tick": "0.01",
+        "step": "0.001",
+        "minimum_qty": "0.001",
+        "minimum_notional": "20"
+      }
+    }
+  },
+  "independent_market_receipts": {
+    "trade_frames": {
+      "8921917538": {
+        "collector_stamp": "2026-11-01T02:06:59.2519185Z",
+        "message": {
+          "e": "trade",
+          "E": 1793498819250,
+          "T": 1793498819250,
+          "s": "ETHUSDT",
+          "t": 8921917538,
+          "p": "2268.71",
+          "q": "0.011",
+          "X": "MARKET",
+          "m": true,
+          "st": 1
+        }
+      },
+      "8921917539": {
+        "collector_stamp": "2026-11-01T02:06:59.2519187Z",
+        "message": {
+          "e": "trade",
+          "E": 1793498819250,
+          "T": 1793498819250,
+          "s": "ETHUSDT",
+          "t": 8921917539,
+          "p": "2268.71",
+          "q": "0.009",
+          "X": "MARKET",
+          "m": true,
+          "st": 1
+        }
+      },
+      "8921917540": {
+        "collector_stamp": "2026-11-01T02:06:59.2519198Z",
+        "message": {
+          "e": "trade",
+          "E": 1793498819250,
+          "T": 1793498819250,
+          "s": "ETHUSDT",
+          "t": 8921917540,
+          "p": "2268.71",
+          "q": "0.080",
+          "X": "MARKET",
+          "m": true,
+          "st": 1
+        }
+      },
+      "8921917541": {
+        "collector_stamp": "2026-11-01T02:06:59.2519200Z",
+        "message": {
+          "e": "trade",
+          "E": 1793498819250,
+          "T": 1793498819250,
+          "s": "ETHUSDT",
+          "t": 8921917541,
+          "p": "2268.71",
+          "q": "0.012",
+          "X": "MARKET",
+          "m": true,
+          "st": 1
+        }
+      },
+      "8921917542": {
+        "collector_stamp": "2026-11-01T02:06:59.2519201Z",
+        "message": {
+          "e": "trade",
+          "E": 1793498819250,
+          "T": 1793498819250,
+          "s": "ETHUSDT",
+          "t": 8921917542,
+          "p": "2268.71",
+          "q": "0.001",
+          "X": "MARKET",
+          "m": true,
+          "st": 1
+        }
+      },
+      "8921917543": {
+        "collector_stamp": "2026-11-01T02:06:59.2519212Z",
+        "message": {
+          "e": "trade",
+          "E": 1793498819250,
+          "T": 1793498819250,
+          "s": "ETHUSDT",
+          "t": 8921917543,
+          "p": "2268.71",
+          "q": "0.001",
+          "X": "MARKET",
+          "m": true,
+          "st": 1
+        }
+      },
+      "8921917544": {
+        "collector_stamp": "2026-11-01T02:06:59.2519214Z",
+        "message": {
+          "e": "trade",
+          "E": 1793498819250,
+          "T": 1793498819250,
+          "s": "ETHUSDT",
+          "t": 8921917544,
+          "p": "2268.71",
+          "q": "0.001",
+          "X": "MARKET",
+          "m": true,
+          "st": 1
+        }
+      },
+      "8921917545": {
+        "collector_stamp": "2026-11-01T02:06:59.2520184Z",
+        "message": {
+          "e": "trade",
+          "E": 1793498819250,
+          "T": 1793498819250,
+          "s": "ETHUSDT",
+          "t": 8921917545,
+          "p": "2268.71",
+          "q": "0.001",
+          "X": "MARKET",
+          "m": true,
+          "st": 1
+        }
+      },
+      "8921917546": {
+        "collector_stamp": "2026-11-01T02:06:59.2520186Z",
+        "message": {
+          "e": "trade",
+          "E": 1793498819250,
+          "T": 1793498819250,
+          "s": "ETHUSDT",
+          "t": 8921917546,
+          "p": "2268.71",
+          "q": "0.001",
+          "X": "MARKET",
+          "m": true,
+          "st": 1
+        }
+      },
+      "8921917547": {
+        "collector_stamp": "2026-11-01T02:06:59.2520187Z",
+        "message": {
+          "e": "trade",
+          "E": 1793498819250,
+          "T": 1793498819250,
+          "s": "ETHUSDT",
+          "t": 8921917547,
+          "p": "2268.70",
+          "q": "0.009",
+          "X": "MARKET",
+          "m": true,
+          "st": 1
+        }
+      },
+      "8921917548": {
+        "collector_stamp": "2026-11-01T02:06:59.2520188Z",
+        "message": {
+          "e": "trade",
+          "E": 1793498819250,
+          "T": 1793498819250,
+          "s": "ETHUSDT",
+          "t": 8921917548,
+          "p": "2268.70",
+          "q": "0.009",
+          "X": "MARKET",
+          "m": true,
+          "st": 1
+        }
+      },
+      "8921917549": {
+        "collector_stamp": "2026-11-01T02:06:59.2520189Z",
+        "message": {
+          "e": "trade",
+          "E": 1793498819250,
+          "T": 1793498819250,
+          "s": "ETHUSDT",
+          "t": 8921917549,
+          "p": "2268.70",
+          "q": "0.649",
+          "X": "MARKET",
+          "m": true,
+          "st": 1
+        }
+      },
+      "8921917550": {
+        "collector_stamp": "2026-11-01T02:06:59.2520190Z",
+        "message": {
+          "e": "trade",
+          "E": 1793498819250,
+          "T": 1793498819250,
+          "s": "ETHUSDT",
+          "t": 8921917550,
+          "p": "2268.69",
+          "q": "0.661",
+          "X": "MARKET",
+          "m": true,
+          "st": 1
+        }
+      }
+    },
+    "first_party_archive_trades": {
+      "8921917538": {
+        "price": "2268.71",
+        "notional_base_quantity": "0.011",
+        "is_buyer_maker": true,
+        "exchange_timestamp_us": 1793498819250000
+      },
+      "8921917539": {
+        "price": "2268.71",
+        "notional_base_quantity": "0.009",
+        "is_buyer_maker": true,
+        "exchange_timestamp_us": 1793498819250000
+      },
+      "8921917540": {
+        "price": "2268.71",
+        "notional_base_quantity": "0.08",
+        "is_buyer_maker": true,
+        "exchange_timestamp_us": 1793498819250000
+      },
+      "8921917541": {
+        "price": "2268.71",
+        "notional_base_quantity": "0.012",
+        "is_buyer_maker": true,
+        "exchange_timestamp_us": 1793498819250000
+      },
+      "8921917542": {
+        "price": "2268.71",
+        "notional_base_quantity": "0.001",
+        "is_buyer_maker": true,
+        "exchange_timestamp_us": 1793498819250000
+      },
+      "8921917543": {
+        "price": "2268.71",
+        "notional_base_quantity": "0.001",
+        "is_buyer_maker": true,
+        "exchange_timestamp_us": 1793498819250000
+      },
+      "8921917544": {
+        "price": "2268.71",
+        "notional_base_quantity": "0.001",
+        "is_buyer_maker": true,
+        "exchange_timestamp_us": 1793498819250000
+      },
+      "8921917545": {
+        "price": "2268.71",
+        "notional_base_quantity": "0.001",
+        "is_buyer_maker": true,
+        "exchange_timestamp_us": 1793498819250000
+      },
+      "8921917546": {
+        "price": "2268.71",
+        "notional_base_quantity": "0.001",
+        "is_buyer_maker": true,
+        "exchange_timestamp_us": 1793498819250000
+      },
+      "8921917547": {
+        "price": "2268.7",
+        "notional_base_quantity": "0.009",
+        "is_buyer_maker": true,
+        "exchange_timestamp_us": 1793498819250000
+      },
+      "8921917548": {
+        "price": "2268.7",
+        "notional_base_quantity": "0.009",
+        "is_buyer_maker": true,
+        "exchange_timestamp_us": 1793498819250000
+      },
+      "8921917549": {
+        "price": "2268.7",
+        "notional_base_quantity": "0.649",
+        "is_buyer_maker": true,
+        "exchange_timestamp_us": 1793498819250000
+      },
+      "8921917550": {
+        "price": "2268.69",
+        "notional_base_quantity": "0.661",
+        "is_buyer_maker": true,
+        "exchange_timestamp_us": 1793498819250000
+      }
+    },
+    "latest_native_bbo_before_ack": {
+      "local-order-240": {
+        "collector_stamp": "2026-11-01T02:06:11.2421011Z",
+        "message": {
+          "e": "bookTicker",
+          "u": 11981260630113,
+          "s": "ETHUSDT",
+          "ps": "ETHUSDT",
+          "b": "2270.99",
+          "B": "54.671",
+          "a": "2271.00",
+          "A": "84.186",
+          "T": 1793498771240,
+          "E": 1793498771240,
+          "st": 1
+        }
+      },
+      "local-order-242": {
+        "collector_stamp": "2026-11-01T02:07:00.2495308Z",
+        "message": {
+          "e": "bookTicker",
+          "u": 11981264740020,
+          "s": "ETHUSDT",
+          "ps": "ETHUSDT",
+          "b": "2268.85",
+          "B": "282.418",
+          "a": "2268.86",
+          "A": "23.689",
+          "T": 1793498820247,
+          "E": 1793498820247,
+          "st": 1
+        }
+      }
+    },
+    "depth_updates_with_replay_bbo_receipts": {
+      "local-order-240": {
+        "collector_stamp": "2026-11-01T02:06:11.2005981Z",
+        "update_event_ms": 1793498771199,
+        "first_update_id": 11981260625254,
+        "last_update_id": 11981260627342,
+        "best_bid_if_in_update": "54.627",
+        "best_ask_if_in_update": null
+      },
+      "local-order-242": {
+        "collector_stamp": "2026-11-01T02:07:00.2346406Z",
+        "update_event_ms": 1793498820233,
+        "first_update_id": 11981264736583,
+        "last_update_id": 11981264738949,
+        "best_bid_if_in_update": "224.083",
+        "best_ask_if_in_update": "23.689"
+      }
+    }
+  },
+  "sha256": {
+    "replay5996.py": "b6a1ac98140008626577402aa51aaab2fd6b30fac4244381f94324dbcd2a96c6",
+    "verify5996.py": "c12e6e3385be003a5c71ebc2d7b6fcd0e97352d16aface6e70f3e9c2cff1f8a5",
+    "exact-action5996.json": "e3b7d381a35e4a7bacb2bb2cce3ddaf07ed6e39b4db387016b5180468db51efa"
+  }
+}
