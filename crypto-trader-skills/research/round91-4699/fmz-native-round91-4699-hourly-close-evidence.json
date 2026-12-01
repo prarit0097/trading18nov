@@ -1,0 +1,1160 @@
+{
+  "id": 4699,
+  "classification": "Publisher-reconciled hourly crypto close profile with exact native BTC closed gross and separate simulated ETH transfer. External USI:PCC execution profile remains Pending.",
+  "references": {
+    "FMZ archive": "https://www.fmz.com/strategy/430668",
+    "FMZ published chart": "https://www.fmz.com/upload/asset/124add98502a6f7844f.png",
+    "Pine publisher": "https://www.tradingview.com/script/EmtrWuhL/",
+    "Simulated-tick FMZ quote model": "https://www.fmz.com/user-guide/backtesting-system/backtest-modes-and-order-matching",
+    "Binance funding history": "https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Get-Funding-Rate-History",
+    "Binance fee reference": "https://www.binance.com/en-AU/support/faq/detail/360033544231"
+  },
+  "artifact_sha256": {
+    "source-4699.md": "377ddfdbd0aeeeb0a18550d2f357a50f034ab40810ceadb85c38aa1c4450ec6c",
+    "tradingview-author.pine": "3d9d494e5eae2a98df238988c204ddfbb4091d40e1da7b81fa79fce33f60e1c3",
+    "replay_fmz4699_fallback_r91.py": "91be1e159186c8a2389abc3bca23c10a1da8b0ed0ffc46b46fae45b16745fc94",
+    "assemble_4699_fallback_r91.py": "0761e5c203e484d739c537a76175e3ad49c826d4b1db3537fd1ebc1183de406b",
+    "funding-BTCUSDT.json": "1b121ecb4aa344b4c6d6445d62c34e18f299665f893022e49b173e1fd6559d87",
+    "funding-ETHUSDT.json": "cc0366cf6c04170ceea61224114c7dcc6f421bb0758810e7fce3d9466e2f42c1",
+    "r91-4699-verified-fallback-ledger.json": "7e73adb7c66e7dac4ff784bff0a129a938cd939a8b6566341f2423722899db0f",
+    "fmz-native-round83-4699-publisher-clock-evidence.json": "c4ecd687b1645c5f377de85d4d3a9bcd281e69d6ecdbff3d5106acb8ca168831"
+  },
+  "previous_exact_provider_clock_evidence_sha256": "0914a8477e6a77b59cd1c8d7bc2886c7271d956fa72adec6c2fd06e70d6d1df8",
+  "compiled_broker_sha256": "6c4ad673c8a78e3d31d40ae66908d86423c209fc92d52930c0c6f55853fafcda",
+  "publication_scope": {
+    "earliest_utc_ms": 1696003200000,
+    "last_instant_exclusive_utc_ms": 1698595200000,
+    "fmz_display_time": "UTC+08",
+    "perpetual": "Binance Futures USD-M",
+    "bars": 720,
+    "source_size_cash_usdt": 10000,
+    "account_seed_usdt": 50000,
+    "order_quantity_step": "0.001",
+    "external_feed": "The original Pine source requests daily USI:PCC. The archived exact external values and historical availability investigations were completed separately. The 24/7 availability clock and associated crypto order ledger are unresolved.",
+    "observed_hourly_close_profile": "Replacing the request result with the current archived hourly contract close preserves the original 20-bar/30-bar band calculations and matches every digitized native BTC trade marker. Tested exact USI:PCC clock choices tied at most two marker times. The result establishes the chart-evidenced input/behavior over this interval. It does not identify the original FMZ implementation or provider switch.",
+    "fill_time": "Signals evaluate after the candle closes. Market entry is next opening. The active limit exit uses the source exit order ID and full-position reservation. An independent Decimal state machine and Pine broker agree on all timestamps, sizes, entry signals, and rolling indicators. Eight chronological prefix runs per asset agree with full-history fills before their respective cutoffs.",
+    "fills_and_cost": "Add 0.001 to raw opening print for long entry and subtract 0.001 for exit as a reconstructed FMZ simulated quote adjustment. Archived 15m opens corroborate each hourly opening print. The 0.01% simulation commission on transacted notional matches the BTC author bridge. The additional 0.05% fee case uses the same fills and market funding tape. Historical day-level hourly open quotes support the modeled fills and volume, with order queue or actual exchange execution outside scope.",
+    "funding": "Binance published funding times and rates. When API settlement mark is absent, use the official Binance hourly mark opening value. An independent interval join checks funding per lot. A funding event at the exact fill millisecond is charged to the previously held position. The closed BTC net differs from the published display estimate by approximately 0.00206 USDT.",
+    "closed_drawdown": "Max peak-to-trough on the closed equity path. Return percentage uses starting seed. BTC 0.509981032% rounds to the screenshot's 0.510%. Marked hourly equity drawdown and terminal positions are retained separately.",
+    "terminal_native_inconsistency": "The publisher summary shows 20 counted events and flat position/margin fields, while the plotted final marker shows a long at 2023-10-29 03:00 UTC. The first 20 fills reconcile the 10 closed pairs. Including the final 0.293 BTC open, its entry fee and held funding, and 10% frozen margin gives free USDT 50349.44309, which rounds to the publisher displayed 50349.4. Terminal status and aggregate display fields are kept distinct; no terminal exit is introduced."
+  },
+  "verified_markets": {
+    "BTCUSDT": {
+      "archive_receipts": [
+        {
+          "kind": "trades",
+          "sha256": "7849f82af86aabcb9a79f64d0527480f22117656a68f98280fe8b840a6ee1339",
+          "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-09.zip"
+        },
+        {
+          "kind": "trades",
+          "sha256": "bbf0ef273c80f696ed9eb129a257812162487486692f124b9631ec38a924f6ae",
+          "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-10.zip"
+        },
+        {
+          "kind": "mark",
+          "sha256": "273e01ef7c664bdbe750fad4ed92716ab18bb298b26dee86b1fbf4a8bb09a29f",
+          "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2023-09.zip"
+        },
+        {
+          "kind": "mark",
+          "sha256": "507040896ca3cfec2a70aa7206e592f3597447f5e24d3cf0e56bafd586f6249d",
+          "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2023-10.zip"
+        },
+        {
+          "kind": "quarter",
+          "sha256": "bf3f1b7d22b67155373cbc0334ec44c34c8861bf2127ccd432698d95aa31ead6",
+          "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/15m/BTCUSDT-15m-2023-10.zip"
+        },
+        {
+          "kind": "funding",
+          "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&startTime=1696003200000&endTime=1698595199999&limit=1000",
+          "sha256": "1b121ecb4aa344b4c6d6445d62c34e18f299665f893022e49b173e1fd6559d87"
+        }
+      ],
+      "verified_fill_clocks": [
+        {
+          "time": 1696280400000,
+          "id": "Long",
+          "size": "0.359",
+          "trigger": 1696276800000,
+          "open": "27836.60",
+          "priced": "27836.60"
+        },
+        {
+          "time": 1696284000000,
+          "id": "SL",
+          "size": "0.359",
+          "trigger": 1696280400000,
+          "open": "27456.70",
+          "priced": "27456.70",
+          "submitted_limit": "27456.70"
+        },
+        {
+          "time": 1696525200000,
+          "id": "Long",
+          "size": "0.364",
+          "trigger": 1696521600000,
+          "open": "27433.40",
+          "priced": "27433.40"
+        },
+        {
+          "time": 1696600800000,
+          "id": "SL",
+          "size": "0.364",
+          "trigger": 1696597200000,
+          "open": "27513.80",
+          "priced": "27513.80",
+          "submitted_limit": "27513.70"
+        },
+        {
+          "time": 1696687200000,
+          "id": "Long",
+          "size": "0.358",
+          "trigger": 1696683600000,
+          "open": "27922.80",
+          "priced": "27922.80"
+        },
+        {
+          "time": 1696845600000,
+          "id": "SL",
+          "size": "0.358",
+          "trigger": 1696842000000,
+          "open": "27531",
+          "priced": "27531",
+          "submitted_limit": "27531"
+        },
+        {
+          "time": 1697277600000,
+          "id": "Long",
+          "size": "0.372",
+          "trigger": 1697274000000,
+          "open": "26870.70",
+          "priced": "26870.70"
+        },
+        {
+          "time": 1697436000000,
+          "id": "TP",
+          "size": "0.372",
+          "trigger": 1697432400000,
+          "open": "27903.40",
+          "priced": "27903.40",
+          "submitted_limit": "27903.40"
+        },
+        {
+          "time": 1697526000000,
+          "id": "Long",
+          "size": "0.354",
+          "trigger": 1697522400000,
+          "open": "28214.70",
+          "priced": "28214.70"
+        },
+        {
+          "time": 1697605200000,
+          "id": "TP",
+          "size": "0.354",
+          "trigger": 1697601600000,
+          "open": "28716.80",
+          "priced": "28716.80",
+          "submitted_limit": "28716.80"
+        },
+        {
+          "time": 1697626800000,
+          "id": "Long",
+          "size": "0.352",
+          "trigger": 1697623200000,
+          "open": "28357.80",
+          "priced": "28357.80"
+        },
+        {
+          "time": 1697774400000,
+          "id": "TP",
+          "size": "0.352",
+          "trigger": 1697770800000,
+          "open": "29222.90",
+          "priced": "29222.90",
+          "submitted_limit": "29222.80"
+        },
+        {
+          "time": 1697857200000,
+          "id": "Long",
+          "size": "0.339",
+          "trigger": 1697853600000,
+          "open": "29472",
+          "priced": "29472"
+        },
+        {
+          "time": 1697914800000,
+          "id": "TP",
+          "size": "0.339",
+          "trigger": 1697911200000,
+          "open": "30194.90",
+          "priced": "30195",
+          "submitted_limit": "30195"
+        },
+        {
+          "time": 1697968800000,
+          "id": "Long",
+          "size": "0.334",
+          "trigger": 1697965200000,
+          "open": "29864",
+          "priced": "29864"
+        },
+        {
+          "time": 1698033600000,
+          "id": "TP",
+          "size": "0.334",
+          "trigger": 1698030000000,
+          "open": "30723.90",
+          "priced": "30724",
+          "submitted_limit": "30724"
+        },
+        {
+          "time": 1698181200000,
+          "id": "Long",
+          "size": "0.297",
+          "trigger": 1698177600000,
+          "open": "33659.10",
+          "priced": "33659.10"
+        },
+        {
+          "time": 1698242400000,
+          "id": "TP",
+          "size": "0.297",
+          "trigger": 1698238800000,
+          "open": "34483.10",
+          "priced": "34483.20",
+          "submitted_limit": "34483.20"
+        },
+        {
+          "time": 1698318000000,
+          "id": "Long",
+          "size": "0.291",
+          "trigger": 1698314400000,
+          "open": "34277.10",
+          "priced": "34277.10"
+        },
+        {
+          "time": 1698332400000,
+          "id": "SL",
+          "size": "0.291",
+          "trigger": 1698328800000,
+          "open": "34198",
+          "priced": "34198",
+          "submitted_limit": "34198"
+        },
+        {
+          "time": 1698548400000,
+          "id": "Long",
+          "size": "0.293",
+          "trigger": 1698544800000,
+          "open": "34038",
+          "priced": "34038"
+        }
+      ],
+      "source_clock_witnesses": {
+        "prefixes": [
+          {
+            "bars": 57,
+            "epoch_end_exclusive": 1696208400000,
+            "orders": 0
+          },
+          {
+            "bars": 88,
+            "epoch_end_exclusive": 1696320000000,
+            "orders": 2
+          },
+          {
+            "bars": 177,
+            "epoch_end_exclusive": 1696640400000,
+            "orders": 4
+          },
+          {
+            "bars": 299,
+            "epoch_end_exclusive": 1697079600000,
+            "orders": 6
+          },
+          {
+            "bars": 400,
+            "epoch_end_exclusive": 1697443200000,
+            "orders": 8
+          },
+          {
+            "bars": 500,
+            "epoch_end_exclusive": 1697803200000,
+            "orders": 12
+          },
+          {
+            "bars": 620,
+            "epoch_end_exclusive": 1698235200000,
+            "orders": 17
+          },
+          {
+            "bars": 700,
+            "epoch_end_exclusive": 1698523200000,
+            "orders": 20
+          }
+        ],
+        "source_marked": {
+          "author_reported_closed_gross": "1373.01286",
+          "author_reported_fees": "20.11295836",
+          "author_reported_estimated_return": "1348.750452223001",
+          "author_reported_free_usdt_1dp": "50349.4",
+          "fitted_10pct_margin_at_open": "997.3134293",
+          "calculated_free_usdt": "50349.4430868667662535822",
+          "source_funding_reconciliation_difference": "0.0020614607365205822",
+          "native_marker_matches": 10
+        }
+      },
+      "round_trip_closed_cashflows": [
+        {
+          "entry_time": 1696280400000,
+          "entry": "27836.601",
+          "qty": "0.359",
+          "funding": "0",
+          "entry_fee": "0.9993339759",
+          "exit_time": 1696284000000,
+          "exit": "27456.699",
+          "id": "SL",
+          "gross": "-136.384818",
+          "fees": "1.9850294700",
+          "after": "-138.3698474700",
+          "net": "-138.3698474700"
+        },
+        {
+          "entry_time": 1696525200000,
+          "entry": "27433.401",
+          "qty": "0.364",
+          "funding": "-0.0341053283112012016",
+          "entry_fee": "0.9985757964",
+          "exit_time": 1696600800000,
+          "exit": "27513.799",
+          "id": "SL",
+          "gross": "29.264872",
+          "fees": "2.0000780800",
+          "after": "27.2647939200",
+          "net": "27.2306885916887987984"
+        },
+        {
+          "entry_time": 1696687200000,
+          "entry": "27922.801",
+          "qty": "0.358",
+          "funding": "-1.6009951993370046204",
+          "entry_fee": "0.9996362758",
+          "exit_time": 1696845600000,
+          "exit": "27530.999",
+          "id": "SL",
+          "gross": "-140.265116",
+          "fees": "1.9852460400",
+          "after": "-142.2503620400",
+          "net": "-143.8513572393370046204"
+        },
+        {
+          "entry_time": 1697277600000,
+          "entry": "26870.701",
+          "qty": "0.372",
+          "funding": "-0.7984487643098006988",
+          "entry_fee": "0.9995900772",
+          "exit_time": 1697436000000,
+          "exit": "27903.399",
+          "id": "TP",
+          "gross": "384.163656",
+          "fees": "2.0375965200",
+          "after": "382.1260594800",
+          "net": "381.3276107156901993012"
+        },
+        {
+          "entry_time": 1697526000000,
+          "entry": "28214.701",
+          "qty": "0.354",
+          "funding": "0.4184835394880411886",
+          "entry_fee": "0.9988004154",
+          "exit_time": 1697605200000,
+          "exit": "28716.799",
+          "id": "TP",
+          "gross": "177.742692",
+          "fees": "2.0153751000",
+          "after": "175.7273169000",
+          "net": "176.1458004394880411886"
+        },
+        {
+          "entry_time": 1697626800000,
+          "entry": "28357.801",
+          "qty": "0.352",
+          "funding": "2.0482230217190378560",
+          "entry_fee": "0.9981945952",
+          "exit_time": 1697774400000,
+          "exit": "29222.899",
+          "id": "TP",
+          "gross": "304.514496",
+          "fees": "2.0268406400",
+          "after": "302.4876553600",
+          "net": "304.5358783817190378560"
+        },
+        {
+          "entry_time": 1697857200000,
+          "entry": "29472.001",
+          "qty": "0.339",
+          "funding": "-1.0312146033161749416",
+          "entry_fee": "0.9991008339",
+          "exit_time": 1697914800000,
+          "exit": "30194.899",
+          "id": "TP",
+          "gross": "245.062422",
+          "fees": "2.0227079100",
+          "after": "243.0397140900",
+          "net": "242.0084994866838250584"
+        },
+        {
+          "entry_time": 1697968800000,
+          "entry": "29864.001",
+          "qty": "0.334",
+          "funding": "-1.1363388397300000000",
+          "entry_fee": "0.9974576334",
+          "exit_time": 1698033600000,
+          "exit": "30723.899",
+          "id": "TP",
+          "gross": "287.205932",
+          "fees": "2.0236358600",
+          "after": "285.1822961400",
+          "net": "284.0459573002700000000"
+        },
+        {
+          "entry_time": 1698181200000,
+          "entry": "33659.101",
+          "qty": "0.297",
+          "funding": "-2.0129917724653770000",
+          "entry_fee": "0.9996752997",
+          "exit_time": 1698242400000,
+          "exit": "34483.099",
+          "id": "TP",
+          "gross": "244.727406",
+          "fees": "2.0238233400",
+          "after": "242.7035826600",
+          "net": "240.6905908875346230000"
+        },
+        {
+          "entry_time": 1698318000000,
+          "entry": "34277.101",
+          "qty": "0.291",
+          "funding": "0",
+          "entry_fee": "0.9974636391",
+          "exit_time": 1698332400000,
+          "exit": "34197.999",
+          "id": "SL",
+          "gross": "-23.018682",
+          "fees": "1.9926254100",
+          "after": "-25.0113074100",
+          "net": "-25.0113074100"
+        }
+      ],
+      "terminal_position": {
+        "entry_time": 1698548400000,
+        "entry": "34038.001",
+        "qty": "0.293",
+        "funding": "-0.9986840876712670000",
+        "entry_fee": "0.9973134293"
+      },
+      "terminal_marked_net": "1470.4315231667662535822",
+      "terminal_native_quote_mark": "34460.10000000",
+      "marked_dd": {
+        "usdt": "280.0058001112710538860",
+        "start_fraction": "0.00560011600222542107772",
+        "peak_fraction": "0.00560011600222542107772"
+      },
+      "funding_settlement_events": 28,
+      "funding_rate_tape": [
+        {
+          "actual_millisecond_timestamp": 1696550400000,
+          "signed_cash": "0.1103011720720000000",
+          "mark_basis": "official_hour_open_mark_proxy"
+        },
+        {
+          "actual_millisecond_timestamp": 1696579200000,
+          "signed_cash": "-0.1444065003832012016",
+          "mark_basis": "official_hour_open_mark_proxy"
+        },
+        {
+          "actual_millisecond_timestamp": 1696694400000,
+          "signed_cash": "-0.2082540394193680136",
+          "mark_basis": "official_hour_open_mark_proxy"
+        },
+        {
+          "actual_millisecond_timestamp": 1696723200000,
+          "signed_cash": "-0.03141128516",
+          "mark_basis": "official_hour_open_mark_proxy"
+        },
+        {
+          "actual_millisecond_timestamp": 1696752000001,
+          "signed_cash": "-0.0972608473619196724",
+          "mark_basis": "official_hour_open_mark_proxy"
+        },
+        {
+          "actual_millisecond_timestamp": 1696780800000,
+          "signed_cash": "-0.5153876359440000000",
+          "mark_basis": "official_hour_open_mark_proxy"
+        },
+        {
+          "actual_millisecond_timestamp": 1696809600000,
+          "signed_cash": "-0.3987966464317169344",
+          "mark_basis": "official_hour_open_mark_proxy"
+        },
+        {
+          "actual_millisecond_timestamp": 1696838400000,
+          "signed_cash": "-0.3498847450200000000",
+          "mark_basis": "official_hour_open_mark_proxy"
+        },
+        {
+          "actual_millisecond_timestamp": 1697299200000,
+          "signed_cash": "-0.2460282262628480640",
+          "mark_basis": "official_hour_open_mark_proxy"
+        },
+        {
+          "actual_millisecond_timestamp": 1697328000000,
+          "signed_cash": "0.1506592787732787636",
+          "mark_basis": "official_hour_open_mark_proxy"
+        },
+        {
+          "actual_millisecond_timestamp": 1697356800000,
+          "signed_cash": "-0.4290559776480000000",
+          "mark_basis": "official_hour_open_mark_proxy"
+        },
+        {
+          "actual_millisecond_timestamp": 1697385600000,
+          "signed_cash": "-0.2224328591522411904",
+          "mark_basis": "official_hour_open_mark_proxy"
+        },
+        {
+          "actual_millisecond_timestamp": 1697414400000,
+          "signed_cash": "-0.0515909800199902080",
+          "mark_basis": "official_hour_open_mark_proxy"
+        },
+        {
+          "actual_millisecond_timestamp": 1697529600000,
+          "signed_cash": "-0.1501435868040000000",
+          "mark_basis": "official_hour_open_mark_proxy"
+        },
+        {
+          "actual_millisecond_timestamp": 1697558400000,
+          "signed_cash": "0.2327413915639394376",
+          "mark_basis": "official_hour_open_mark_proxy"
+        },
+        {
+          "actual_millisecond_timestamp": 1697587200000,
+          "signed_cash": "0.3358857347281017510",
+          "mark_basis": "official_hour_open_mark_proxy"
+        },
+        {
+          "actual_millisecond_timestamp": 1697644800000,
+          "signed_cash": "-0.1633948715520000000",
+          "mark_basis": "official_hour_open_mark_proxy"
+        },
+        {
+          "actual_millisecond_timestamp": 1697673600000,
+          "signed_cash": "0.1024313016320000000",
+          "mark_basis": "official_hour_open_mark_proxy"
+        },
+        {
+          "actual_millisecond_timestamp": 1697702400001,
+          "signed_cash": "0.0621975045120000000",
+          "mark_basis": "official_hour_open_mark_proxy"
+        },
+        {
+          "actual_millisecond_timestamp": 1697731200000,
+          "signed_cash": "1.1103743501165133632",
+          "mark_basis": "official_hour_open_mark_proxy"
+        },
+        {
+          "actual_millisecond_timestamp": 1697760000000,
+          "signed_cash": "0.9366147370105244928",
+          "mark_basis": "official_hour_open_mark_proxy"
+        },
+        {
+          "actual_millisecond_timestamp": 1697875200000,
+          "signed_cash": "-0.4401188966100248820",
+          "mark_basis": "official_hour_open_mark_proxy"
+        },
+        {
+          "actual_millisecond_timestamp": 1697904000000,
+          "signed_cash": "-0.5910957067061500596",
+          "mark_basis": "official_hour_open_mark_proxy"
+        },
+        {
+          "actual_millisecond_timestamp": 1697990400000,
+          "signed_cash": "-0.3102013627300000000",
+          "mark_basis": "official_hour_open_mark_proxy"
+        },
+        {
+          "actual_millisecond_timestamp": 1698019200000,
+          "signed_cash": "-0.8261374770000000000",
+          "mark_basis": "official_hour_open_mark_proxy"
+        },
+        {
+          "actual_millisecond_timestamp": 1698192000000,
+          "signed_cash": "-1.0074596400000000000",
+          "mark_basis": "official_hour_open_mark_proxy"
+        },
+        {
+          "actual_millisecond_timestamp": 1698220800000,
+          "signed_cash": "-1.0055321324653770000",
+          "mark_basis": "official_hour_open_mark_proxy"
+        },
+        {
+          "actual_millisecond_timestamp": 1698566400000,
+          "signed_cash": "-0.9986840876712670000",
+          "mark_basis": "official_hour_open_mark_proxy"
+        }
+      ]
+    },
+    "ETHUSDT": {
+      "archive_receipts": [
+        {
+          "kind": "trades",
+          "sha256": "38883595a881aadfbfd8c256e5170c8b016e9927119250f5128abfba96aba9c5",
+          "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2023-09.zip"
+        },
+        {
+          "kind": "trades",
+          "sha256": "61d6692284b406c9f9f655aef68e151a1eeb90509ddcd7f4a97233b1a002ef9e",
+          "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2023-10.zip"
+        },
+        {
+          "kind": "mark",
+          "sha256": "94f99da71e69e202b0c854d827e8665175471779376efe5bb2735e5659da19f4",
+          "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2023-09.zip"
+        },
+        {
+          "kind": "mark",
+          "sha256": "77c49c7e7a5aff5b9af8f79fac90d60dc34efb83a03dc5cdf21e6ce935169ba5",
+          "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1h/ETHUSDT-1h-2023-10.zip"
+        },
+        {
+          "kind": "quarter",
+          "sha256": "ecd769121c93962daf9cd5ebfc251e44466db72cf9e1487ce343888056dfadd4",
+          "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/15m/ETHUSDT-15m-2023-10.zip"
+        },
+        {
+          "kind": "funding",
+          "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=ETHUSDT&startTime=1696003200000&endTime=1698595199999&limit=1000",
+          "sha256": "cc0366cf6c04170ceea61224114c7dcc6f421bb0758810e7fce3d9466e2f42c1"
+        }
+      ],
+      "verified_fill_clocks": [
+        {
+          "time": 1696273200000,
+          "id": "Long",
+          "size": "6.033",
+          "trigger": 1696269600000,
+          "open": "1657.51",
+          "priced": "1657.51"
+        },
+        {
+          "time": 1696284000000,
+          "id": "SL",
+          "size": "6.033",
+          "trigger": 1696280400000,
+          "open": "1654",
+          "priced": "1654",
+          "submitted_limit": "1654"
+        },
+        {
+          "time": 1696676400000,
+          "id": "Long",
+          "size": "6.101",
+          "trigger": 1696672800000,
+          "open": "1638.97",
+          "priced": "1638.97"
+        },
+        {
+          "time": 1696759200000,
+          "id": "SL",
+          "size": "6.101",
+          "trigger": 1696755600000,
+          "open": "1623.93",
+          "priced": "1623.93",
+          "submitted_limit": "1623.92"
+        },
+        {
+          "time": 1697274000000,
+          "id": "Long",
+          "size": "6.463",
+          "trigger": 1697270400000,
+          "open": "1547.10",
+          "priced": "1547.10"
+        },
+        {
+          "time": 1697464800000,
+          "id": "TP",
+          "size": "6.463",
+          "trigger": 1697461200000,
+          "open": "1578.82",
+          "priced": "1578.82",
+          "submitted_limit": "1578.82"
+        },
+        {
+          "time": 1697522400000,
+          "id": "Long",
+          "size": "6.301",
+          "trigger": 1697518800000,
+          "open": "1586.98",
+          "priced": "1586.98"
+        },
+        {
+          "time": 1697551200000,
+          "id": "SL",
+          "size": "6.301",
+          "trigger": 1697547600000,
+          "open": "1570.91",
+          "priced": "1570.91",
+          "submitted_limit": "1570.91"
+        },
+        {
+          "time": 1697857200000,
+          "id": "Long",
+          "size": "6.271",
+          "trigger": 1697853600000,
+          "open": "1594.58",
+          "priced": "1594.58"
+        },
+        {
+          "time": 1697914800000,
+          "id": "TP",
+          "size": "6.271",
+          "trigger": 1697911200000,
+          "open": "1634.10",
+          "priced": "1634.11",
+          "submitted_limit": "1634.11"
+        },
+        {
+          "time": 1697983200000,
+          "id": "Long",
+          "size": "6.115",
+          "trigger": 1697979600000,
+          "open": "1635.16",
+          "priced": "1635.16"
+        },
+        {
+          "time": 1698026400000,
+          "id": "TP",
+          "size": "6.115",
+          "trigger": 1698022800000,
+          "open": "1675.52",
+          "priced": "1675.52",
+          "submitted_limit": "1675.51"
+        },
+        {
+          "time": 1698177600000,
+          "id": "Long",
+          "size": "5.628",
+          "trigger": 1698174000000,
+          "open": "1776.60",
+          "priced": "1776.60"
+        },
+        {
+          "time": 1698307200000,
+          "id": "TP",
+          "size": "5.628",
+          "trigger": 1698303600000,
+          "open": "1850.57",
+          "priced": "1850.57",
+          "submitted_limit": "1850.56"
+        },
+        {
+          "time": 1698339600000,
+          "id": "Long",
+          "size": "5.669",
+          "trigger": 1698336000000,
+          "open": "1763.83",
+          "priced": "1763.83"
+        },
+        {
+          "time": 1698429600000,
+          "id": "SL",
+          "size": "5.669",
+          "trigger": 1698426000000,
+          "open": "1761.80",
+          "priced": "1761.80",
+          "submitted_limit": "1761.80"
+        }
+      ],
+      "source_clock_witnesses": {
+        "prefixes": [
+          {
+            "bars": 57,
+            "epoch_end_exclusive": 1696208400000,
+            "orders": 0
+          },
+          {
+            "bars": 88,
+            "epoch_end_exclusive": 1696320000000,
+            "orders": 2
+          },
+          {
+            "bars": 177,
+            "epoch_end_exclusive": 1696640400000,
+            "orders": 2
+          },
+          {
+            "bars": 299,
+            "epoch_end_exclusive": 1697079600000,
+            "orders": 4
+          },
+          {
+            "bars": 400,
+            "epoch_end_exclusive": 1697443200000,
+            "orders": 5
+          },
+          {
+            "bars": 500,
+            "epoch_end_exclusive": 1697803200000,
+            "orders": 8
+          },
+          {
+            "bars": 620,
+            "epoch_end_exclusive": 1698235200000,
+            "orders": 13
+          },
+          {
+            "bars": 700,
+            "epoch_end_exclusive": 1698523200000,
+            "orders": 16
+          }
+        ],
+        "source_marked": {}
+      },
+      "round_trip_closed_cashflows": [
+        {
+          "entry_time": 1696273200000,
+          "entry": "1657.511",
+          "qty": "6.033",
+          "funding": "0",
+          "entry_fee": "0.9999763863",
+          "exit_time": 1696284000000,
+          "exit": "1653.999",
+          "id": "SL",
+          "gross": "-21.187896",
+          "fees": "1.9978339830",
+          "after": "-23.1857299830",
+          "net": "-23.1857299830"
+        },
+        {
+          "entry_time": 1696676400000,
+          "entry": "1638.971",
+          "qty": "6.101",
+          "funding": "-2.1811965776505000000",
+          "entry_fee": "0.9999362071",
+          "exit_time": 1696759200000,
+          "exit": "1623.929",
+          "id": "SL",
+          "gross": "-91.771242",
+          "fees": "1.9906952900",
+          "after": "-93.7619372900",
+          "net": "-95.9431338676505000000"
+        },
+        {
+          "entry_time": 1697274000000,
+          "entry": "1547.101",
+          "qty": "6.463",
+          "funding": "-3.0841353436877140921",
+          "entry_fee": "0.9998913763",
+          "exit_time": 1697464800000,
+          "exit": "1578.819",
+          "id": "TP",
+          "gross": "204.993434",
+          "fees": "2.0202820960",
+          "after": "202.9731519040",
+          "net": "199.8890165603122859079"
+        },
+        {
+          "entry_time": 1697522400000,
+          "entry": "1586.981",
+          "qty": "6.301",
+          "funding": "-0.2561205666662000000",
+          "entry_fee": "0.9999567281",
+          "exit_time": 1697551200000,
+          "exit": "1570.909",
+          "id": "SL",
+          "gross": "-101.269672",
+          "fees": "1.9897864890",
+          "after": "-103.2594584890",
+          "net": "-103.5155790556662000000"
+        },
+        {
+          "entry_time": 1697857200000,
+          "entry": "1594.581",
+          "qty": "6.271",
+          "funding": "-0.5597002720197788513",
+          "entry_fee": "0.9999617451",
+          "exit_time": 1697914800000,
+          "exit": "1634.099",
+          "id": "TP",
+          "gross": "247.817378",
+          "fees": "2.0247052280",
+          "after": "245.7926727720",
+          "net": "245.2329724999802211487"
+        },
+        {
+          "entry_time": 1697983200000,
+          "entry": "1635.161",
+          "qty": "6.115",
+          "funding": "-1.0017000199670000000",
+          "entry_fee": "0.9999009515",
+          "exit_time": 1698026400000,
+          "exit": "1675.519",
+          "id": "TP",
+          "gross": "246.789170",
+          "fees": "2.0244808200",
+          "after": "244.7646891800",
+          "net": "243.7629891600330000000"
+        },
+        {
+          "entry_time": 1698177600000,
+          "entry": "1776.601",
+          "qty": "5.628",
+          "funding": "-5.0632120088632320000",
+          "entry_fee": "0.9998710428",
+          "exit_time": 1698307200000,
+          "exit": "1850.569",
+          "id": "TP",
+          "gross": "416.291904",
+          "fees": "2.0413712760",
+          "after": "414.2505327240",
+          "net": "409.1873207151367680000"
+        },
+        {
+          "entry_time": 1698339600000,
+          "entry": "1763.831",
+          "qty": "5.669",
+          "funding": "-3.0405103473170250000",
+          "entry_fee": "0.9999157939",
+          "exit_time": 1698429600000,
+          "exit": "1761.799",
+          "id": "SL",
+          "gross": "-11.519408",
+          "fees": "1.9986796470",
+          "after": "-13.5180876470",
+          "net": "-16.5585979943170250000"
+        }
+      ],
+      "terminal_position": null,
+      "terminal_marked_net": "858.8692580348285500566",
+      "terminal_native_quote_mark": "1792.52000000",
+      "marked_dd": {
+        "usdt": "262.1748104313270250000",
+        "start_fraction": "0.0052434962086265405",
+        "peak_fraction": "0.005128510483475212837399747500"
+      },
+      "funding_settlement_events": 22,
+      "funding_rate_tape": [
+        {
+          "actual_millisecond_timestamp": 1696694400000,
+          "signed_cash": "-0.3612252900045000000",
+          "mark_basis": "official_hour_open_mark_proxy"
+        },
+        {
+          "actual_millisecond_timestamp": 1696723200000,
+          "signed_cash": "-0.9015400209816000000",
+          "mark_basis": "official_hour_open_mark_proxy"
+        },
+        {
+          "actual_millisecond_timestamp": 1696752000001,
+          "signed_cash": "-0.9184312666644000000",
+          "mark_basis": "official_hour_open_mark_proxy"
+        },
+        {
+          "actual_millisecond_timestamp": 1697299200000,
+          "signed_cash": "-0.6686099781677684200",
+          "mark_basis": "official_hour_open_mark_proxy"
+        },
+        {
+          "actual_millisecond_timestamp": 1697328000000,
+          "signed_cash": "-0.7114637827968468804",
+          "mark_basis": "official_hour_open_mark_proxy"
+        },
+        {
+          "actual_millisecond_timestamp": 1697356800000,
+          "signed_cash": "-0.5276994272276921511",
+          "mark_basis": "official_hour_open_mark_proxy"
+        },
+        {
+          "actual_millisecond_timestamp": 1697385600000,
+          "signed_cash": "-0.2069899144336066406",
+          "mark_basis": "official_hour_open_mark_proxy"
+        },
+        {
+          "actual_millisecond_timestamp": 1697414400000,
+          "signed_cash": "-0.5213414496500000000",
+          "mark_basis": "official_hour_open_mark_proxy"
+        },
+        {
+          "actual_millisecond_timestamp": 1697443200000,
+          "signed_cash": "-0.4480307914118000000",
+          "mark_basis": "official_hour_open_mark_proxy"
+        },
+        {
+          "actual_millisecond_timestamp": 1697529600000,
+          "signed_cash": "-0.2561205666662000000",
+          "mark_basis": "official_hour_open_mark_proxy"
+        },
+        {
+          "actual_millisecond_timestamp": 1697875200000,
+          "signed_cash": "-0.1747108185685864430",
+          "mark_basis": "official_hour_open_mark_proxy"
+        },
+        {
+          "actual_millisecond_timestamp": 1697904000000,
+          "signed_cash": "-0.3849894534511924083",
+          "mark_basis": "official_hour_open_mark_proxy"
+        },
+        {
+          "actual_millisecond_timestamp": 1697990400000,
+          "signed_cash": "-0.0599208311880000000",
+          "mark_basis": "official_hour_open_mark_proxy"
+        },
+        {
+          "actual_millisecond_timestamp": 1698019200000,
+          "signed_cash": "-0.9417791887790000000",
+          "mark_basis": "official_hour_open_mark_proxy"
+        },
+        {
+          "actual_millisecond_timestamp": 1698192000000,
+          "signed_cash": "-1.0042982825146320000",
+          "mark_basis": "official_hour_open_mark_proxy"
+        },
+        {
+          "actual_millisecond_timestamp": 1698220800000,
+          "signed_cash": "-0.9955281050043000000",
+          "mark_basis": "official_hour_open_mark_proxy"
+        },
+        {
+          "actual_millisecond_timestamp": 1698249600001,
+          "signed_cash": "-1.0165322733173160000",
+          "mark_basis": "official_hour_open_mark_proxy"
+        },
+        {
+          "actual_millisecond_timestamp": 1698278400001,
+          "signed_cash": "-1.0055603880000000000",
+          "mark_basis": "official_hour_open_mark_proxy"
+        },
+        {
+          "actual_millisecond_timestamp": 1698307200000,
+          "signed_cash": "-1.0412929600269840000",
+          "mark_basis": "official_hour_open_mark_proxy"
+        },
+        {
+          "actual_millisecond_timestamp": 1698364800000,
+          "signed_cash": "-1.0223009075042150000",
+          "mark_basis": "official_hour_open_mark_proxy"
+        },
+        {
+          "actual_millisecond_timestamp": 1698393600000,
+          "signed_cash": "-1.0072717882591570000",
+          "mark_basis": "official_hour_open_mark_proxy"
+        },
+        {
+          "actual_millisecond_timestamp": 1698422400000,
+          "signed_cash": "-1.0109376515536530000",
+          "mark_basis": "official_hour_open_mark_proxy"
+        }
+      ]
+    }
+  },
+  "cost_sensitivity": {
+    "BTCUSDT": {
+      "0.01_percent_each_leg": {
+        "gross": "1373.012860",
+        "fees": "20.1129583700",
+        "after": "1352.8999016300",
+        "funding": "-4.1473879462624794178",
+        "net": "1348.7525136837375205822"
+      },
+      "0.05_percent_each_leg": {
+        "gross": "1373.012860",
+        "fees": "100.5647918500",
+        "after": "1272.4480681500",
+        "funding": "-4.1473879462624794178",
+        "net": "1268.3006802037375205822"
+      },
+      "0.05_percent_marked_drawdown": {
+        "usdt": "307.8855747800710538860",
+        "start_fraction": "0.00615771149560142107772",
+        "peak_fraction": "0.00615771149560142107772"
+      },
+      "0.05_percent_terminal_marked_net": "1385.9904359695662535822"
+    },
+    "ETHUSDT": {
+      "0.01_percent_each_leg": {
+        "gross": "890.143668",
+        "fees": "16.0878348290",
+        "after": "874.0558331710",
+        "funding": "-15.1865751361714499434",
+        "net": "858.8692580348285500566"
+      },
+      "0.05_percent_each_leg": {
+        "gross": "890.143668",
+        "fees": "80.4391741450",
+        "after": "809.7044938550",
+        "funding": "-15.1865751361714499434",
+        "net": "794.5179187188285500566"
+      },
+      "0.05_percent_marked_drawdown": {
+        "usdt": "266.1698658437270250000",
+        "start_fraction": "0.0053233973168745405",
+        "peak_fraction": "0.005212813955165710688496445501"
+      },
+      "0.05_percent_terminal_marked_net": "794.5179187188285500566"
+    }
+  },
+  "results": [
+    {
+      "id": 4699,
+      "market": "BTCUSDT",
+      "group": "FMZ Pine · publisher BTC hourly-close profile",
+      "period": "2023-09-29 16:00 UTC to 2023-10-29 16:00 UTC exclusive",
+      "exit": "SL/TP wick trigger followed by close-price limit exit",
+      "interval": "1h",
+      "archive_interval": "1h",
+      "currency": "USDT",
+      "trades": 10,
+      "unsettled": 1,
+      "gross_wins": 7,
+      "fee_wins": 7,
+      "net_wins": 7,
+      "gross": 1373.01286,
+      "fees": 20.11295837,
+      "after_fees": 1352.89990163,
+      "execution": 0.0,
+      "funding": -4.147387946262479,
+      "net": 1348.7525136837376,
+      "gross_dd": 247.385062,
+      "fee_dd": 253.35541559,
+      "net_dd": 254.9905161176482,
+      "net_dd_pct": 0.005099810322352964
+    },
+    {
+      "id": 4699,
+      "market": "ETHUSDT",
+      "group": "FMZ Pine · hourly-close profile ETH transfer",
+      "period": "2023-09-29 16:00 UTC to 2023-10-29 16:00 UTC exclusive",
+      "exit": "SL/TP wick trigger followed by close-price limit exit",
+      "interval": "1h",
+      "archive_interval": "1h",
+      "currency": "USDT",
+      "trades": 8,
+      "unsettled": 0,
+      "gross_wins": 4,
+      "fee_wins": 4,
+      "net_wins": 4,
+      "gross": 890.143668,
+      "fees": 16.087834829,
+      "after_fees": 874.055833171,
+      "execution": 0.0,
+      "funding": -15.18657513617145,
+      "net": 858.8692580348286,
+      "gross_dd": 112.959138,
+      "fee_dd": 116.947667273,
+      "net_dd": 119.1288638506505,
+      "net_dd_pct": 0.00238257727701301
+    }
+  ]
+}

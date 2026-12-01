@@ -1,0 +1,65 @@
+{
+  "classification": "Chart-evidenced hourly-close strategy verified. Original USI:PCC release behavior remains unresolved.",
+  "coverage": [
+    [
+      4699,
+      "Tested · publisher-matched hourly-close profile",
+      "Archived crypto hourly close reproduces all 10 visible native BTC markers and exact closed gross. A native fee and quote witness, public funding proxy and free-balance reconciliation validate the scope. Independent BTC/ETH models settle 18 closed trades and keep the final BTC lot open. Literal USI:PCC availability remains unresolved."
+    ]
+  ],
+  "results": [
+    {
+      "id": 4699,
+      "market": "BTCUSDT",
+      "group": "FMZ Pine · publisher BTC hourly-close profile",
+      "period": "2023-09-29 16:00 UTC to 2023-10-29 16:00 UTC exclusive",
+      "exit": "SL/TP wick trigger followed by close-price limit exit",
+      "interval": "1h",
+      "archive_interval": "1h",
+      "currency": "USDT",
+      "trades": 10,
+      "unsettled": 1,
+      "gross_wins": 7,
+      "fee_wins": 7,
+      "net_wins": 7,
+      "gross": 1373.01286,
+      "fees": 20.11295837,
+      "after_fees": 1352.89990163,
+      "execution": 0.0,
+      "funding": -4.147387946262479,
+      "net": 1348.7525136837376,
+      "gross_dd": 247.385062,
+      "fee_dd": 253.35541559,
+      "net_dd": 254.9905161176482,
+      "net_dd_pct": 0.005099810322352964
+    },
+    {
+      "id": 4699,
+      "market": "ETHUSDT",
+      "group": "FMZ Pine · hourly-close profile ETH transfer",
+      "period": "2023-09-29 16:00 UTC to 2023-10-29 16:00 UTC exclusive",
+      "exit": "SL/TP wick trigger followed by close-price limit exit",
+      "interval": "1h",
+      "archive_interval": "1h",
+      "currency": "USDT",
+      "trades": 8,
+      "unsettled": 0,
+      "gross_wins": 4,
+      "fee_wins": 4,
+      "net_wins": 4,
+      "gross": 890.143668,
+      "fees": 16.087834829,
+      "after_fees": 874.055833171,
+      "execution": 0.0,
+      "funding": -15.18657513617145,
+      "net": 858.8692580348286,
+      "gross_dd": 112.959138,
+      "fee_dd": 116.947667273,
+      "net_dd": 119.1288638506505,
+      "net_dd_pct": 0.00238257727701301
+    }
+  ],
+  "source_report": "fmz-native-round91-4699-hourly-close-evidence.json",
+  "source_report_sha256": "fa5c6d1af35e48cfb8226cdde3523b106e1ca549f80cd6ff3ac98bdb728ef8ee",
+  "verifier": "assemble_4699_fallback_r91.py"
+}

@@ -1,0 +1,796 @@
+{
+  "id": 4650,
+  "title": "An Indicator-Driven Stop Loss and Take Profit Strategy",
+  "coverage": [
+    [
+      4650,
+      "Pending · historical template and exact terminal 1-BTC short reconstruction",
+      "July 2023 FMZ template shows one default/minimum unit and 10x leverage. The image's repeated fixed-height short, final stop-day signed tape, and exact native margin/floating-loss accounting independently corroborate an inferred one-BTC short from 24,961.199. A plausible public-data compatibility case recovers the terminal state and approximates the native residual but misses total fills, gross, fees and middle-month order sequence. Native planner and exact closed execution ledger remain missing."
+    ]
+  ],
+  "results": [],
+  "metrics": [],
+  "source_and_lineage": {
+    "native_pine_published_2023_normalized_sha256": "9ef8c4bcbcb5e8c309609cc083599a47c482e44d5b67a4059b2f5e5b97b5c512",
+    "tradingview_upstream_locator": "https://www.tradingview.com/script/m2a04xmb-noro-s-shiftma-tp-sl-strategy/",
+    "public_origin_status": "The exact original link returned 404 in six TradingView locales. The Internet Archive exact availability and wildcard CDX, plus Arquivo.pt exact history, yielded no snapshot. Separately indexed Noro ShiftMA scripts lack the exact locator and cannot establish the protective semantics of this source.",
+    "prior_origin_findings": {
+      "tradingview_locales_checked": [
+        "www",
+        "in",
+        "ru",
+        "uk_redirects_www",
+        "br",
+        "es"
+      ],
+      "internet_archive_availability": "https://archive.org/wayback/available?url=https://www.tradingview.com/script/m2a04xmb-noro-s-shiftma-tp-sl-strategy/",
+      "internet_archive_wildcard": "https://web.archive.org/cdx/search/cdx?url=*tradingview.com/script/m2a04xmb*&output=json",
+      "arquivo_version_history": "https://arquivo.pt/textsearch?versionHistory=https://www.tradingview.com/script/m2a04xmb-noro-s-shiftma-tp-sl-strategy/",
+      "limitation": "The observations are about recoverability from the checked public endpoints, not a proof that no copies exist. Common Crawl returned service errors for most tested catalogs."
+    },
+    "pinned_directions_and_size": "The native source always prepares a positive-SMA long limit with omitted size at 95% of SMA(OHLC4,3). That declaration uses 100% of quote equity and no pyramiding. The Take and Stop are independently named short entry orders with literal qty=0, at average price times 1.05 and 0.98. While flat the function cancels both.",
+    "publisher_prose_boundary": "The prose describes stop-out, profit-taking, and cancellation after exit. It also mentions short on SMA crossing below zero, a signal absent from the actual executable source. The exact script and native screenshot do not establish a pure long-only stop/target lifecycle.",
+    "documentation": {
+      "archived_2023_07_26_manual": "https://web.archive.org/web/20230726054557id_/https://www.fmz.com/bbs-topic/9293",
+      "dated_template_image": "https://www.fmz.com/upload/asset/28e144a607cf6db6c50f6.png",
+      "dated_template_image_sha256": "e28f04926c27fae5690df7eba0590c2af21167045e0170b576f5ed0273cb8ed5",
+      "visually_read_fields": {
+        "Run Model": "Bar",
+        "Default Open Lot": "1",
+        "Minimum futures volume": "1",
+        "Leverage size": "10"
+      },
+      "documented_scope": "FMZ says the default lot is for a trade order that omits its size. The parameter screenshot establishes platform template values in the 2023 manual. The publication omits its effective account and planner settings and explicitly supplies zero to both opposite-entry calls."
+    }
+  },
+  "observed_native_fields": {
+    "source": "https://www.fmz.com/upload/asset/d761aeb2d9d27ca74e.png",
+    "event_field": 59,
+    "initial_quote_balance": "50000",
+    "reported_closeout_usdt": "-9606.009416",
+    "reported_open_pnl_usdt": "-9767.301",
+    "reported_fees_usdt": "198.304677033",
+    "reported_estimated_return_usdt": "-18640.641016474",
+    "unassigned_cash_movement_after_fee_reconciliation_usdt": "930.974076559",
+    "reported_max_drawdown_pct": "38.862"
+  },
+  "independent_native_raster": {
+    "native_source_img_sha256": "344748d52267e5e4fe1f728dfce0b525be5fd66a30ac1468734e3f559c47e3ae",
+    "lower_horizontal_axis_anchor_jan9_2023_pixel": 77,
+    "date_axis_2week_tick_pixels": [
+      77,
+      152,
+      227,
+      302,
+      378,
+      453,
+      528,
+      603,
+      678,
+      753,
+      828,
+      904,
+      979,
+      1054,
+      1129,
+      1204,
+      1279,
+      1354,
+      1430,
+      1505,
+      1580,
+      1655
+    ],
+    "all_native_position_band_profiles": {
+      "long": [
+        {
+          "x": [
+            251,
+            269
+          ],
+          "rows": [
+            1686,
+            1687,
+            1688,
+            1689,
+            1690,
+            1691,
+            1692,
+            1693
+          ],
+          "nearest_date_axis_onset_utc": "2023-02-10T10:02:16.882129+00:00"
+        },
+        {
+          "x": [
+            332,
+            360
+          ],
+          "rows": [
+            1687,
+            1688,
+            1689,
+            1690,
+            1691,
+            1692,
+            1693
+          ],
+          "nearest_date_axis_onset_utc": "2023-02-25T12:13:41.292776+00:00"
+        },
+        {
+          "x": [
+            364,
+            398
+          ],
+          "rows": [
+            1686,
+            1687,
+            1688,
+            1689,
+            1690,
+            1691,
+            1692,
+            1693
+          ],
+          "nearest_date_axis_onset_utc": "2023-03-03T11:18:56.121673+00:00"
+        },
+        {
+          "x": [
+            633,
+            650
+          ],
+          "rows": [
+            1689,
+            1690,
+            1691,
+            1692,
+            1693
+          ],
+          "nearest_date_axis_onset_utc": "2023-04-22T14:08:40.152091+00:00"
+        },
+        {
+          "x": [
+            686,
+            693
+          ],
+          "rows": [
+            1690,
+            1691,
+            1692,
+            1693
+          ],
+          "nearest_date_axis_onset_utc": "2023-05-02T11:07:59.087452+00:00"
+        },
+        {
+          "x": [
+            724,
+            731
+          ],
+          "rows": [
+            1689,
+            1690,
+            1691,
+            1692,
+            1693
+          ],
+          "nearest_date_axis_onset_utc": "2023-05-09T13:02:57.946768+00:00"
+        },
+        {
+          "x": [
+            1271,
+            1289
+          ],
+          "rows": [
+            1688,
+            1689,
+            1690,
+            1691,
+            1692,
+            1693
+          ],
+          "nearest_date_axis_onset_utc": "2023-08-19T10:57:02.053232+00:00"
+        },
+        {
+          "x": [
+            1341,
+            1391
+          ],
+          "rows": [
+            1688,
+            1689,
+            1690,
+            1691,
+            1692,
+            1693
+          ],
+          "nearest_date_axis_onset_utc": "2023-09-01T11:57:15.741445+00:00"
+        }
+      ],
+      "short": [
+        {
+          "x": [
+            272,
+            329
+          ],
+          "rows": [
+            1696,
+            1697,
+            1698,
+            1699
+          ],
+          "nearest_date_axis_onset_utc": "2023-02-14T07:56:20.988593+00:00"
+        },
+        {
+          "x": [
+            401,
+            624
+          ],
+          "rows": [
+            1696,
+            1697,
+            1698,
+            1699
+          ],
+          "nearest_date_axis_onset_utc": "2023-03-10T08:45:37.642586+00:00"
+        },
+        {
+          "x": [
+            653,
+            683
+          ],
+          "rows": [
+            1696,
+            1697,
+            1698,
+            1699
+          ],
+          "nearest_date_axis_onset_utc": "2023-04-26T07:34:26.920152+00:00"
+        },
+        {
+          "x": [
+            696,
+            721
+          ],
+          "rows": [
+            1696,
+            1697,
+            1698,
+            1699
+          ],
+          "nearest_date_axis_onset_utc": "2023-05-04T07:50:52.471483+00:00"
+        },
+        {
+          "x": [
+            733,
+            742
+          ],
+          "rows": [
+            1696,
+            1697,
+            1698,
+            1699
+          ],
+          "nearest_date_axis_onset_utc": "2023-05-11T05:17:33.992395+00:00"
+        },
+        {
+          "x": [
+            749,
+            871
+          ],
+          "rows": [
+            1696,
+            1697,
+            1698,
+            1699
+          ],
+          "nearest_date_axis_onset_utc": "2023-05-14T04:50:11.406844+00:00"
+        },
+        {
+          "x": [
+            878,
+            1263
+          ],
+          "rows": [
+            1696,
+            1697,
+            1698,
+            1699
+          ],
+          "nearest_date_axis_onset_utc": "2023-06-07T05:39:28.060837+00:00"
+        },
+        {
+          "x": [
+            1292,
+            1338
+          ],
+          "rows": [
+            1696,
+            1697,
+            1698,
+            1699
+          ],
+          "nearest_date_axis_onset_utc": "2023-08-23T08:51:06.159696+00:00"
+        },
+        {
+          "x": [
+            1394,
+            1697
+          ],
+          "rows": [
+            1696,
+            1697,
+            1698,
+            1699
+          ],
+          "nearest_date_axis_onset_utc": "2023-09-11T08:56:34.676806+00:00"
+        }
+      ]
+    },
+    "first_signed_activity_exact_orange_column": 248,
+    "last_native_volume_exact_orange_column": 1394,
+    "upper_exact_final_short_arrow_center": {
+      "column": 1260,
+      "y": [
+        576,
+        589
+      ],
+      "utc_candle_date": "2023-09-11"
+    },
+    "upper_prior_long_arrow_center": {
+      "column": 1200,
+      "utc_candle_date": "2023-09-01"
+    },
+    "terminal_stop_target_line_pixels": {
+      "samples_at_x": [
+        1300,
+        1400,
+        1499,
+        1599
+      ],
+      "bright_green_solid_rows": [
+        643,
+        644
+      ],
+      "bright_red_solid_rows": [
+        684,
+        685
+      ],
+      "upper_price_axis_grid": {
+        "row_30000": 554,
+        "pixels_per_3000_usdt": 71
+      },
+      "boundary": "The graphic is within a pixel or less of 24,961.199 times 1.05 and 0.98. It cannot identify exact quote levels."
+    },
+    "late_pnl_fit": {
+      "last_traded_candle": {
+        "all": {
+          "close_hour_vs_axis_midnight_utc": -8,
+          "close_hour_candle_open_offset_hours": -9,
+          "implied_directional_slope": -0.975638,
+          "residual_rmse_usdt": 105.210054,
+          "points": 48
+        },
+        "first_22": {
+          "close_hour_vs_axis_midnight_utc": -8,
+          "close_hour_candle_open_offset_hours": -9,
+          "implied_directional_slope": -0.926187,
+          "residual_rmse_usdt": 89.185377,
+          "points": 22
+        },
+        "last_26": {
+          "close_hour_vs_axis_midnight_utc": -8,
+          "close_hour_candle_open_offset_hours": -9,
+          "implied_directional_slope": -0.97788,
+          "residual_rmse_usdt": 113.943507,
+          "points": 26
+        }
+      },
+      "official_mark_candle": {
+        "all": {
+          "close_hour_vs_axis_midnight_utc": -8,
+          "close_hour_candle_open_offset_hours": -9,
+          "implied_directional_slope": -0.975969,
+          "residual_rmse_usdt": 105.136677,
+          "points": 48
+        },
+        "first_22": {
+          "close_hour_vs_axis_midnight_utc": -8,
+          "close_hour_candle_open_offset_hours": -9,
+          "implied_directional_slope": -0.924409,
+          "residual_rmse_usdt": 89.87051,
+          "points": 22
+        },
+        "last_26": {
+          "close_hour_vs_axis_midnight_utc": -8,
+          "close_hour_candle_open_offset_hours": -9,
+          "implied_directional_slope": -0.978327,
+          "residual_rmse_usdt": 113.067162,
+          "points": 26
+        }
+      }
+    },
+    "raster_boundary": "All nine short-area bands have equal rendered heights. Pixel quantization alone does not establish exact sizes. The late unrealized-return slope is consistent with a roughly one-BTC exposure, model-dependent and sensitive to funding, path and date-axis pixel error."
+  },
+  "terminal_state_constraint": {
+    "inferred_terminal_short_size_btc": "1",
+    "historical_template_leverage": 10,
+    "implied_terminal_short_average_price": "24961.1990",
+    "last_open_state_raw_margin_usdt": "2496.1199",
+    "last_open_state_raw_loss_usdt": "-9767.301",
+    "implied_account_valuation_trade_price": "34728.50",
+    "account_valuation_anchor": "2023-11-07T16:00:00+00:00",
+    "account_valuation_anchor_definition": "Exact open of Binance hourly traded-price candle. This precedes the chart OHLC cutoff and is consistent with the separately fitted UTC+8 profit sampling boundary.",
+    "separate_terminal_chart_ohlc": [
+      "35406.50",
+      "35485",
+      "35073",
+      "35231.30"
+    ],
+    "final_short_market_witness_hour": "2023-09-11T14:00:00+00:00",
+    "final_short_market_witness_hour_ohlc": [
+      "25605.80",
+      "25624.60",
+      "24961.20",
+      "25138.90"
+    ],
+    "underlying_market_trade_proof": [
+      {
+        "agg_id": 1846629939,
+        "utc": "2023-09-11T14:49:51.089000+00:00",
+        "price": "24961.2",
+        "quantity_btc": "1.586",
+        "is_buyer_maker": true
+      },
+      {
+        "agg_id": 1846629945,
+        "utc": "2023-09-11T14:49:51.089000+00:00",
+        "price": "24961.2",
+        "quantity_btc": "0.612",
+        "is_buyer_maker": true
+      }
+    ],
+    "raw_same_price_signed_tape_capacity_btc": "2.198",
+    "source_fmz_synthetic_path_sensitivity": [
+      {
+        "utc": "2023-09-11T14:00:00+00:00",
+        "unadjusted_tick": "25605.800",
+        "illustrative_bid": "25605.799"
+      },
+      {
+        "utc": "2023-09-11T14:04:00+00:00",
+        "unadjusted_tick": "25619.900",
+        "illustrative_bid": "25619.899"
+      },
+      {
+        "utc": "2023-09-11T14:08:00+00:00",
+        "unadjusted_tick": "25615.200",
+        "illustrative_bid": "25615.199"
+      },
+      {
+        "utc": "2023-09-11T14:12:00+00:00",
+        "unadjusted_tick": "25624.600",
+        "illustrative_bid": "25624.599"
+      },
+      {
+        "utc": "2023-09-11T14:20:00+00:00",
+        "unadjusted_tick": "25403.466",
+        "illustrative_bid": "25403.465"
+      },
+      {
+        "utc": "2023-09-11T14:24:00+00:00",
+        "unadjusted_tick": "25447.693",
+        "illustrative_bid": "25447.692"
+      },
+      {
+        "utc": "2023-09-11T14:32:00+00:00",
+        "unadjusted_tick": "25182.333",
+        "illustrative_bid": "25182.332"
+      },
+      {
+        "utc": "2023-09-11T14:36:00+00:00",
+        "unadjusted_tick": "25226.560",
+        "illustrative_bid": "25226.559"
+      },
+      {
+        "utc": "2023-09-11T14:46:00+00:00",
+        "unadjusted_tick": "24961.200",
+        "illustrative_bid": "24961.199"
+      },
+      {
+        "utc": "2023-09-11T14:50:00+00:00",
+        "unadjusted_tick": "25094.475",
+        "illustrative_bid": "25094.474"
+      },
+      {
+        "utc": "2023-09-11T14:54:00+00:00",
+        "unadjusted_tick": "25050.050",
+        "illustrative_bid": "25050.049"
+      },
+      {
+        "utc": "2023-09-11T14:58:48+00:00",
+        "unadjusted_tick": "25138.900",
+        "illustrative_bid": "25138.899"
+      }
+    ],
+    "final_short_public_funding_sensitivity": {
+      "end_inclusive_period_events": 172,
+      "official_hourly_mark_open_usdt_for_one_btc": "203.0410729418379034",
+      "traded_hourly_open_usdt_for_one_btc": "203.0432048820",
+      "end_exclusive_official_mark_usdt": "199.5683784845829034",
+      "boundary": "Conditional final-short estimate only. Native account does not supply funding postings and the total native residual covers all holdings and fees."
+    },
+    "boundary": "Terminal inference conditions are a single one-BTC position and notional divided by historical template leverage. Exact accounting and independent price anchors jointly corroborate the position. The lower synthetic quote, prior long size, native settlement records and previous closed executions are not printed in the screenshot."
+  },
+  "synthetic_reconstruction_sensitivities": {
+    "candidate_count": 26,
+    "model_file_sha256": "40624f22379d52e22b0f9a65012ea6c1b9074c7ad135d879c75da6b5c6497715",
+    "generated_full_sensitivity_sha256": "1476c5d7076684e5240dbba770078ad89e594727c43be61ed3d053df13f24181",
+    "reproduction": {
+      "0utc_completed_next_hour_quote": {
+        "realized_price_pnl": "-9725.949291",
+        "fees": "213.8585920657",
+        "funding": "931.59405884601400",
+        "fill_count": 63,
+        "closed_lots": 31,
+        "terminal_qty": "-1",
+        "terminal_price": "24961.199",
+        "final_pos_mark_at_chart_account_anchor": "-9767.301",
+        "terminal_intrinsic_margin": "2496.1199",
+        "rejected_long_attempts_below_picture_template_minimum": 0
+      },
+      "0utc_completed_next_day_limit": {
+        "realized_price_pnl": "-9807.960352624999999999999979",
+        "fees": "228.2339075344874999999999998",
+        "funding": "940.30343504372900",
+        "fill_count": 67,
+        "closed_lots": 33,
+        "terminal_qty": "-1",
+        "terminal_price": "24961.199",
+        "final_pos_mark_at_chart_account_anchor": "-9767.301",
+        "terminal_intrinsic_margin": "2496.1199",
+        "rejected_long_attempts_below_picture_template_minimum": 0
+      },
+      "0utc_completed_next_day_quote": {
+        "realized_price_pnl": "-10285.121343",
+        "fees": "212.5928161301",
+        "funding": "932.61525146763900",
+        "fill_count": 63,
+        "closed_lots": 31,
+        "terminal_qty": "-1",
+        "terminal_price": "24961.199",
+        "final_pos_mark_at_chart_account_anchor": "-9767.301",
+        "terminal_intrinsic_margin": "2496.1199",
+        "rejected_long_attempts_below_picture_template_minimum": 0
+      },
+      "16utc_completed_next_hour_quote": {
+        "realized_price_pnl": "2693.492709",
+        "fees": "230.4366921095",
+        "funding": "914.19029846702500",
+        "fill_count": 59,
+        "closed_lots": 29,
+        "terminal_qty": "-1",
+        "terminal_price": "25182.332",
+        "final_pos_mark_at_chart_account_anchor": "-9546.168",
+        "terminal_intrinsic_margin": "2518.2332",
+        "rejected_long_attempts_below_picture_template_minimum": 0
+      },
+      "literal_zero_0utc": {
+        "realized_price_pnl": "0",
+        "fees": "4.998786679250000000000000001",
+        "funding": "-2807.20899512701200",
+        "fill_count": 1,
+        "closed_lots": 0,
+        "terminal_qty": "2.289",
+        "terminal_price": "21838.29916666666666666666667",
+        "final_pos_mark_at_chart_account_anchor": "29505.66970749999999999999999",
+        "terminal_intrinsic_margin": "4998.786679250000000000000001",
+        "rejected_long_attempts_below_picture_template_minimum": 0
+      },
+      "literal_zero_16utc": {
+        "realized_price_pnl": "0",
+        "fees": "4.998757420833333333333333334",
+        "funding": "-2820.69929610840000",
+        "fill_count": 1,
+        "closed_lots": 0,
+        "terminal_qty": "2.300",
+        "terminal_price": "21733.72791666666666666666667",
+        "final_pos_mark_at_chart_account_anchor": "29887.97579166666666666666666",
+        "terminal_intrinsic_margin": "4998.757420833333333333333334",
+        "rejected_long_attempts_below_picture_template_minimum": 0
+      }
+    },
+    "completed_utc_next_hour_quote_residuals": {
+      "order_count_above_native": 4,
+      "closeout_gross_minus_native_usdt": "-119.939875",
+      "fees_minus_native_usdt": "15.5539150327",
+      "funding_minus_unassigned_native_cash_movement_usdt": "0.61998228701400",
+      "estimated_return_minus_native_usdt": "-134.87380774568600"
+    },
+    "model_boundary": "These are native-style sensitivities using the template's pictured one-unit minimum, not a rewrite assigning a native broker, planner, fee rate or order sequencing to the original. All market quotes here are generated from hourly OHLC. The 1bp fee, 0.001 simulated spread and quantity rounding are explicit study assumptions. Literal-zero remains separately tested and has no closed lots. Native figures cannot qualify from terminal/accounting agreement alone."
+  },
+  "native_qualification_boundary": "The 2023 compiled numeric-zero order conversion and total closed lifecycle are unobserved. A source-faithful score requires evidence of exact plan quantities, acceptance, and simultaneous/stale order priority and independent fills/costs. No synthetic candidate recovers native closed wins or drawdown. ETH has no author-native run or verified protective lifecycle within this research checkpoint.",
+  "checked_archive_manifest": {
+    "BTCUSDT-1h-2022-12.zip": {
+      "bytes": 36820,
+      "sha256": "d313c2cb509cba13eff6538829245aedc993f18eff4a7bd48fe0eb6c3a9fa158",
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2022-12.zip"
+    },
+    "BTCUSDT-1h-2023-01.zip": {
+      "bytes": 37766,
+      "sha256": "b9ac60cc3ffc1e16db96ca2314120ff7531988108ebef1733ee54234f4fedf7f",
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-01.zip"
+    },
+    "BTCUSDT-1h-2023-02.zip": {
+      "bytes": 34682,
+      "sha256": "1ace9802f4da961db025a7b76a6171ef2c516c5307e5dee24267182f059110e0",
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-02.zip"
+    },
+    "BTCUSDT-1h-2023-03.zip": {
+      "bytes": 38700,
+      "sha256": "35f0068cc41887ea11960c4bb10e251a404fef5ad4cb4c88699cc2419b6bc38b",
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-03.zip"
+    },
+    "BTCUSDT-1h-2023-04.zip": {
+      "bytes": 37139,
+      "sha256": "ed6f0a84d1b2ed8f73fbdd4df10703e2ab49864fc4d657b0d8a9464a49dd4a29",
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-04.zip"
+    },
+    "BTCUSDT-1h-2023-05.zip": {
+      "bytes": 38198,
+      "sha256": "2f278ad3ea09cc42e577ad7185de74391a1eb09b9d9836d375e2c540aef1667f",
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-05.zip"
+    },
+    "BTCUSDT-1h-2023-06.zip": {
+      "bytes": 37120,
+      "sha256": "19bd435cdf58b426642c24a0df3b5fa755433f52a8c39f05dc5cfdeffa453aa0",
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-06.zip"
+    },
+    "BTCUSDT-1h-2023-07.zip": {
+      "bytes": 37558,
+      "sha256": "ae9ebc03dff2bdeb805a1401b5cf1256b2b84283f5f9d92b1f454f33b223f499",
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-07.zip"
+    },
+    "BTCUSDT-1h-2023-08.zip": {
+      "bytes": 37282,
+      "sha256": "599daa607ff593666036fe742d8272de6e0e9d284cd7d41d6585cf53baa20ca2",
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-08.zip"
+    },
+    "BTCUSDT-1h-2023-09.zip": {
+      "bytes": 35974,
+      "sha256": "7849f82af86aabcb9a79f64d0527480f22117656a68f98280fe8b840a6ee1339",
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-09.zip"
+    },
+    "BTCUSDT-1h-2023-10.zip": {
+      "bytes": 37679,
+      "sha256": "bbf0ef273c80f696ed9eb129a257812162487486692f124b9631ec38a924f6ae",
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-10.zip"
+    },
+    "BTCUSDT-1h-2023-11.zip": {
+      "bytes": 36685,
+      "sha256": "26f1a2870f57925303edcf75581f0a33ff5e145c2126e15afc5fc1b400522428",
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-11.zip"
+    },
+    "BTCUSDT-aggTrades-2023-09-11.zip": {
+      "bytes": 15400924,
+      "sha256": "6f117b474dfe11b204bf54afe09fb5a1a37bb4d43b8c9e35503a6ceea38b40da",
+      "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2023-09-11.zip"
+    },
+    "BTCUSDT-fundingRate-2023-01.zip": {
+      "bytes": 863,
+      "sha256": "05e3df32f28d0d50f4c5a280adee9368b4a66fc68c6ddca1b3277087ac0d19f5",
+      "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2023-01.zip"
+    },
+    "BTCUSDT-fundingRate-2023-02.zip": {
+      "bytes": 808,
+      "sha256": "5227accd9aaa59f71f5e682abffb58be5f99573ed208ab968b1704c81ac11345",
+      "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2023-02.zip"
+    },
+    "BTCUSDT-fundingRate-2023-03.zip": {
+      "bytes": 956,
+      "sha256": "ab022adff9b853d2f33cf80154e77c770f57c3392f0bbc36564b2e2cdbd0e872",
+      "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2023-03.zip"
+    },
+    "BTCUSDT-fundingRate-2023-04.zip": {
+      "bytes": 952,
+      "sha256": "2931039d26818edc65d4faefba84945fd1ba52989dd58fb127dc3cd7a12c7fbf",
+      "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2023-04.zip"
+    },
+    "BTCUSDT-fundingRate-2023-05.zip": {
+      "bytes": 983,
+      "sha256": "5d026fece46df86293054c8c56c2c8de575d30161b82979b11831831217a246e",
+      "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2023-05.zip"
+    },
+    "BTCUSDT-fundingRate-2023-06.zip": {
+      "bytes": 845,
+      "sha256": "3ffdde6f1dc9c3c065d77ae43f3ba64d19d4cb76512d4bc1d541933d4fb2e6f7",
+      "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2023-06.zip"
+    },
+    "BTCUSDT-fundingRate-2023-07.zip": {
+      "bytes": 861,
+      "sha256": "0304baed9fd407293a8a8040b30a1b68bd344803b630d33530375b421733a930",
+      "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2023-07.zip"
+    },
+    "BTCUSDT-fundingRate-2023-08.zip": {
+      "bytes": 846,
+      "sha256": "516a8f50631c6ede6a9642f6d1590b6a22c33ba09935501d2ace8dc1396501fd",
+      "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2023-08.zip"
+    },
+    "BTCUSDT-fundingRate-2023-09.zip": {
+      "bytes": 914,
+      "sha256": "3fd9df6fd1eef33cf5fe625c27012359bc6d64a68c109305d7b44a0354f533c2",
+      "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2023-09.zip"
+    },
+    "BTCUSDT-fundingRate-2023-10.zip": {
+      "bytes": 865,
+      "sha256": "03105cc140150bffca834bcccbddc6cfee245e079d2df1759653243bd6e92448",
+      "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2023-10.zip"
+    },
+    "BTCUSDT-fundingRate-2023-11.zip": {
+      "bytes": 696,
+      "sha256": "8015d2997f8d5e757ff3707ee87800ca30a74da0129daa747b64117f07bcc186",
+      "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2023-11.zip"
+    },
+    "mark-BTCUSDT-1h-2023-01.zip": {
+      "bytes": 22590,
+      "sha256": "74e6f880fbc39d87fd27a248c79f761572f2ecb67560e2346d28460d8aac8228",
+      "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2023-01.zip"
+    },
+    "mark-BTCUSDT-1h-2023-02.zip": {
+      "bytes": 20177,
+      "sha256": "f15d23370f252082d8741819800b82f62ac8bbc9001b53ab6abb5d65ccb3ed3d",
+      "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2023-02.zip"
+    },
+    "mark-BTCUSDT-1h-2023-03.zip": {
+      "bytes": 22725,
+      "sha256": "6c7ccf6e60ccf5b06905b3c7b82d6d53009105208f93621154de621f2642f251",
+      "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2023-03.zip"
+    },
+    "mark-BTCUSDT-1h-2023-04.zip": {
+      "bytes": 20385,
+      "sha256": "c12b3fc18d15bb91005493e6afedb49a6c776ff821e7fe607c87f41f7747d70e",
+      "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2023-04.zip"
+    },
+    "mark-BTCUSDT-1h-2023-05.zip": {
+      "bytes": 21365,
+      "sha256": "ca28c2dfcdadb7b7e4b7e82e12e8adfff0892447594235a04f8df1952124ffcf",
+      "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2023-05.zip"
+    },
+    "mark-BTCUSDT-1h-2023-06.zip": {
+      "bytes": 20722,
+      "sha256": "a4d224d8558feb10d7d9e08ca7d970cf8879659257e876861dd398d52ae5da46",
+      "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2023-06.zip"
+    },
+    "mark-BTCUSDT-1h-2023-07.zip": {
+      "bytes": 20691,
+      "sha256": "0ce8be53516729ebfb7fe4b7f4d0c45c118247d41484baa29e5b770f6a7daa96",
+      "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2023-07.zip"
+    },
+    "mark-BTCUSDT-1h-2023-08.zip": {
+      "bytes": 20794,
+      "sha256": "fb077979ed1b31ed6532728c9ba2c0eb1f66a9d16c9ccadc69c64461d63fc25a",
+      "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2023-08.zip"
+    },
+    "mark-BTCUSDT-1h-2023-09.zip": {
+      "bytes": 19786,
+      "sha256": "273e01ef7c664bdbe750fad4ed92716ab18bb298b26dee86b1fbf4a8bb09a29f",
+      "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2023-09.zip"
+    },
+    "mark-BTCUSDT-1h-2023-10.zip": {
+      "bytes": 21566,
+      "sha256": "507040896ca3cfec2a70aa7206e592f3597447f5e24d3cf0e56bafd586f6249d",
+      "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2023-10.zip"
+    },
+    "mark-BTCUSDT-1h-2023-11.zip": {
+      "bytes": 21542,
+      "sha256": "079a2b1817b8a94aa2f8187a2fbcc77cf61e8a92615459fceae667c8f69fccd3",
+      "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2023-11.zip"
+    }
+  },
+  "official_references": {
+    "publisher.html": "https://www.fmz.com/strategy/431665",
+    "publisher-2023.html": "https://web.archive.org/web/20231206180135id_/https://www.fmz.com/strategy/431665",
+    "fmz-doc-2023-en.html": "https://web.archive.org/web/20230726054557id_/https://www.fmz.com/bbs-topic/9293",
+    "fmz-doc-2023-zh.html": "https://web.archive.org/web/20230726054647id_/https://www.fmz.com/bbs-topic/9315",
+    "fmz-matching.html": "https://www.fmz.com/user-guide/backtesting-system/backtest-modes-and-order-matching",
+    "fmz-synthetic-ticks.html": "https://www.fmz.com/bbs-topic/9127"
+  }
+}
