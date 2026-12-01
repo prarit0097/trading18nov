@@ -1,0 +1,107 @@
+{
+  "coverage": [
+    [
+      4415,
+      "Pending · historical FMZ signed timestamp handling unresolved",
+      "Published Python sends decimal milliseconds on the USD-M private order route. The literal offline fixture rejected every request. The conditional execution proof uses explicit integer replacement. Dated public sources confirm signing and the integer parameter, but do not establish that FMZ overwrote the authors’ supplied decimal field. No closed-trade metrics are promoted."
+    ],
+    [
+      4416,
+      "Pending · published startup has an unbound target parameter",
+      "Two dated GitHub exports and the author page have the same code and the same five parameters. Both target names lack authored bindings. The original source stops at the first ticker before submitting any order. There is no source-defined replacement value."
+    ]
+  ],
+  "results": [],
+  "source_report": {
+    "path": "fmz4415-round62/fmz-native-round62-4415-binance-btc-perp.json",
+    "sha256": "297660d7a0fefb832b0042a0504ec83aaaf87bb46c15b272685678527d8c3c44"
+  },
+  "support": {
+    "timestamp_audit": {
+      "strategy_body_sha256": "ff0d068df84d1187ce8eea7e24796a2db36a968f06009aca16231374359228da",
+      "original_timestamp_expression": "'&timestamp=' + str(time.time() * 1000)",
+      "strict_local_rows": 27679,
+      "strict_local_orders": 0,
+      "strict_local_fills": 0,
+      "first_timestamp_shape_example": "1651421700400.0",
+      "repeat_journal_sha256": "97b08a41d883f8b932353e11d08d03ae7e7751a6d645052b56e0ffe851755c04",
+      "documentation": [
+        {
+          "url": "https://www.fmz.com/syntax-guide/fun/io/exchange.ioapi-...",
+          "snapshot_sha256": "8dfe7bd4ad6918f3dd8968109f950d1b841e7c5df051dda3eb5aaff6e176ed0a",
+          "finding": "Automatic signing is documented. Precedence for an expressly supplied decimal timestamp is unspecified."
+        },
+        {
+          "url": "https://www.fmz.com/strategy/261634",
+          "last_modified": "2021-03-19",
+          "snapshot_sha256": "54e6cb284c5b9e77587872a75f4bfcbefde51632b3ccaed8fed119de96be42e0",
+          "finding": "A contemporaneous Python Go/IO USD-M example explicitly constructs an integer timestamp in a JSON body. This is a different input shape and is not a gateway implementation."
+        },
+        {
+          "url": "https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#new-order-trade",
+          "finding": "USD-M New Order expects a required signed int64 millisecond timestamp."
+        },
+        {
+          "url": "https://github.com/fmzquant/docker",
+          "dockerfile_sha256": "aa003cb80f5ad48826f6aed956ea9f16de5101dcf8976b6da781580242b8f8bb",
+          "finding": "The public project packages a language runtime environment. It does not contain the native Binance signing adapter."
+        },
+        {
+          "url": "https://www.fmz.com/bbs-topic/9125",
+          "finding": "The dated vendor installation guide documents a mutable docker binary download rather than a versioned public implementation."
+        }
+      ],
+      "historical_signer_precedence": "unverified",
+      "performance_qualification": "pending",
+      "actual_market_order_requests": 0,
+      "authored_4416_bootstrap_events": [
+        "orders",
+        "public_fixture",
+        "account",
+        "position",
+        "ticker"
+      ]
+    },
+    "source_parameter_audit": {
+      "published_source": "https://www.fmz.com/strategy/322060",
+      "publisher_snapshot_sha256": "43ec6cb2f21bb9d49d341468affb4901f124c5369aa7dd9a32688191d7664749",
+      "published_source_sha256": "e251cafbbce8017dda22bc7a665384a491de503e593ab7c3a6a748f66a97f9d2",
+      "args": {
+        "value": 150,
+        "pct": 0.01,
+        "Show": true,
+        "Interval": 2,
+        "LogInterval": 600
+      },
+      "archive_exports": [
+        {
+          "source": "https://github.com/fmzquant/strategies/blob/1d48e31bb824f2c47186b1ecbca183a8ce2c1846/%E5%B8%81%E5%AE%89%E5%90%88%E7%BA%A6%E7%BD%91%E6%A0%BC-%E5%9F%BA%E7%A1%80%E7%89%88%E6%9C%AC-001.md",
+          "published_utc": "2023-04-18T15:12:35Z",
+          "document_sha256": "a2dd82fdc0ea73efbc308c070c242ddf20b29108d77561cec451822a70c88fe6",
+          "source_hash_matches_current": true
+        },
+        {
+          "source": "https://github.com/fmzquant/strategies/blob/c8182b234935139452bb0fc259bd4c19ffc7b580/%E5%B8%81%E5%AE%89%E5%90%88%E7%BA%A6%E7%BD%91%E6%A0%BC-%E5%9F%BA%E7%A1%80%E7%89%88%E6%9C%AC-001.md",
+          "published_utc": "2023-07-14T10:39:48Z",
+          "document_sha256": "75b0b0ee2982efac29bc3cdfcecb387fb5d48b733dfde98e927a3dbed2d7b234",
+          "source_hash_matches_current": true
+        }
+      ],
+      "unbound_reads": [
+        {
+          "name": "target",
+          "normalized_python_line": 183
+        },
+        {
+          "name": "target_price",
+          "normalized_python_line": 184
+        }
+      ],
+      "whole_unit_grid_sizing": [
+        "Trade('BUY', _N(buy_price, 5), _N(value / buy_price, 0))",
+        "Trade('SELL', _N(sell_price, 5), _N(value / sell_price, 0))"
+      ],
+      "flat_zero_size_condition": "At the published defaults and flat, both quantities truncate to zero when the grid anchor exceeds 150/0.99 USDT. This is static arithmetic, independent of the unbound target."
+    }
+  }
+}

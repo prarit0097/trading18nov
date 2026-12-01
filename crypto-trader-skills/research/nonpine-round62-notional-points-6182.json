@@ -1,0 +1,78 @@
+{
+  "coverage": [
+    [
+      6182,
+      "Protocol history and rules needed",
+      "Second public Notional ETH/ezETH position closed at +0.054088979086991414 ETH after financing and gas before points. The same wallet later sold 9,783.27 claimed REZ for 444.876876 USDC after the embedded router fee, with 0.000695802796505286 ETH paid in claim/approval/sale gas. The signed claim shows wallet-level rewards. The season data do not apportion rewards to this position, so a position-attributable all-in result remains unresolved."
+    ]
+  ],
+  "results": [],
+  "original_sample": {
+    "wallet": "0x84fb91bf7c2934d6dc76d94a920f91518803ec04",
+    "cash_pnl_eth_after_gas_before_points": "-0.053515352693183500",
+    "direct_REZ_or_EIGEN_transfers_observed": 0
+  },
+  "alternative": {
+    "wallet": "0x41e02fd871638cb63a640acbfecdce3f26833f03",
+    "vault": "0x914255c0c289aea36e378ebb5e28293b5ed278ca",
+    "entry": "https://etherscan.io/tx/0x93ecd3e602e3a93d4e33b92255bd68e932c41fd734585981d7bfbaa0ca34a005",
+    "exit": "https://etherscan.io/tx/0x672d0d8625945d38814aa3c685e93a861d523dba6058f093c597489bffd0b230",
+    "cashflow_eth": {
+      "deposit": "10.200000000000000000",
+      "entered_pool": "48.219834970000000000",
+      "exit_pool": "48.637806765793052076",
+      "wallet_redemption": "10.289403285793052076",
+      "debt_repaid": "38.348403480000000000",
+      "net_borrow_proceeds": "38.019834970000000000",
+      "financing_cost": "0.328568510000000000",
+      "pool_net_change": "0.417971795793052076",
+      "pre_gas_cash_pnl": "0.089403285793052076",
+      "opening_gas": "0.005133517726004752",
+      "closing_gas": "0.030180788980055910",
+      "pre_rewards_net_cash_pnl": "0.054088979086991414"
+    }
+  },
+  "wallet_reward_proceeds": {
+    "REZ_claimed_and_sold": "9783.27",
+    "USDC_wallet_proceeds": "444.876876",
+    "USDC_embedded_router_fee": "1.114979",
+    "gas_eth": {
+      "claim": "0.000248701978665936",
+      "approval": "0.000085007645789400",
+      "sale": "0.000362093172049950"
+    },
+    "total_gas_eth": "0.000695802796505286",
+    "attributable_REZ_from_this_position": null,
+    "attributable_EIGEN_from_this_position": null
+  },
+  "cohort_screen": {
+    "operators_in_both_indexed_vault_actions": 7,
+    "operators_with_August_REZ_distributor_receipts": 4,
+    "operators_with_September_EIGEN_distributor_receipts": 3,
+    "scope": "Overlap screen only. An operator in both event types can have multiple holds or a partial unwind. Only the separate 0x41e0 position was fully reconciled here."
+  },
+  "attribution_gap": "The active Notional worker establishes effective exposure by wallet, vault and block. The public distributor claim and sale establish token allocation and proceeds by wallet. Renzo can combine different deployments, wallet exposure, campaign boosts and referral credits. An authoritative dated position/feed-level allocation or audited unique-origin proof is needed before assigning any realized rewards to this Notional position.",
+  "evidence_file": "notional-points-6182-evidence.json",
+  "evidence_sha256": "5be4c948737f7dcbb9af58425bb14b23763548fc461692460b5682724c03aa8d",
+  "sources": {
+    "catalogue": "https://docs.notional.finance/notional-v3/product-guides/leveraged-points-farming",
+    "historical_vault": "https://forum.notional.finance/t/nip-73-increase-max-capacity-on-eth-ezeth-leveraged-vault-mainnet/181",
+    "pinned_actions": "https://github.com/notional-finance/contracts-v3/blob/ae20d99ebfb0b14cf7b08421722b85849fb11edf/contracts/external/actions/VaultAccountAction.sol",
+    "historical_points_worker": "https://github.com/notional-finance/notional-monorepo/blob/48cbbefde806a90328a316b9715cbcf3e0b32cb6/apps/points/src/calculate-points.ts",
+    "renzo_season2": "https://docs.renzoprotocol.com/docs/status-campaigns/renzo-ezpoints-closed/season-2",
+    "renzo_referrals": "https://blog.renzoprotocol.com/2024/01/03/introducing-ezpoints/",
+    "renzo_claim_archive": "https://web.archive.org/web/20240813222845/https://claim.renzoprotocol.com/",
+    "renzo_eigen_terms": "https://docs.renzoprotocol.com/docs/legal/terms-of-service-eigen-claim",
+    "eigen_season1": "https://blog.eigenfoundation.org/announcement/",
+    "eigen_season2": "https://blog.eigenfoundation.org/claims-s2/",
+    "ethereum_token_addresses": "https://docs.renzoprotocol.com/docs/contracts/ethereum-mainnet",
+    "blockscout": "https://eth.blockscout.com/api",
+    "trace_and_archive": "https://docs-demo.quiknode.pro/",
+    "independent_receipts": "https://eth.drpc.org",
+    "entry": "https://etherscan.io/tx/0x93ecd3e602e3a93d4e33b92255bd68e932c41fd734585981d7bfbaa0ca34a005",
+    "exit": "https://etherscan.io/tx/0x672d0d8625945d38814aa3c685e93a861d523dba6058f093c597489bffd0b230",
+    "claim": "https://etherscan.io/tx/0xa958748a3c61cf6d761a1536c32c38858d8d4ce74c1050f5fb49556054828d06",
+    "approval": "https://etherscan.io/tx/0x9b63813fab9a833d309778263c0f991e1a9a4d1ef8dd9e7bdb5df689e2b8f100",
+    "sale": "https://etherscan.io/tx/0xf455a185d1030c42748efc27bf9ced25a980e37c8f77f51a2d82f1f1a0c8b432"
+  }
+}

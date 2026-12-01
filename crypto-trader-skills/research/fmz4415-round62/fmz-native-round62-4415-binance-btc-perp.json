@@ -1,0 +1,596 @@
+{
+  "strategy_id": 4415,
+  "name": "Binance Futures Grid 002v",
+  "scope": {
+    "market": "Binance USD-M BTCUSDT perpetual",
+    "start_utc": "2022-05-01T16:15:00+00:00",
+    "end_exclusive_utc": "2022-05-01T23:55:00+00:00",
+    "date_selection": "Checksummed 1m archive screened for >2% movement and recovery around a published 1% grid in a funding-free window.",
+    "wallet_usdt": "10000",
+    "leverage": 10,
+    "fee_benchmark": {
+      "maker": "0.0002",
+      "taker": "0.0005"
+    },
+    "primary_latency_ms": 50,
+    "thresholds": {
+      "new_order_price_tick_usdt": "0.1",
+      "minimum_qty_btc": "0.001",
+      "quantity_step_btc": "0.001"
+    },
+    "fmz_signing_docs": "https://www.fmz.com/syntax-guide/fun/io/exchange.ioapi-...",
+    "transport_limit": "Source sends floating point milliseconds. One explicit conditional signing fixture replaces them with the integer clock. The preserved raw-argument control rejects decimal timestamps. Historical FMZ overwrite behavior was not independently established.",
+    "private_state": "Authored live-only guard is tested separately. The active replay exposes only simulated GetAccount, GetRawJSON and private order interfaces. No live credentials, independently observed private fills or network order calls. Raw order minimum and precision are enforced."
+  },
+  "provenance": {
+    "candle_scope_screen": {
+      "url": "https://data.binance.vision/data/futures/um/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2022-05-01.zip",
+      "sha256": "9bfcc1273dea5fb4618a0ca5b4f61b72995c3156ca92c148633414484f037902",
+      "row_count": 1440,
+      "selected_open": "38537.80",
+      "selected_high": "38666.00",
+      "selected_low": "37625.00",
+      "selected_close": "38437.60"
+    },
+    "funding": {
+      "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2022-05.zip",
+      "sha256": "bced8a5013d09742b96682e6fd01ad4456213515a03d7586ec2b1f2689af5255",
+      "row_count": 93,
+      "inside_scope": 0,
+      "prior_us": 1651420800010000,
+      "next_us": 1651449600018000
+    },
+    "trades": {
+      "url": "https://datasets.tardis.dev/v1/binance-futures/trades/2022/05/01/BTCUSDT.csv.gz",
+      "sha256": "c9c84c243fcb26f334dd3e591a48cd9b9755a68100802565ce9c3af02d00774a",
+      "compressed_bytes": 28566563,
+      "valid_scoped_rows": 1016092,
+      "excluded_invalid": 0,
+      "first_avail_us": 1651421580031370,
+      "last_avail_us": 1651449299725100,
+      "prints_outside_new_order_tick": 308,
+      "historical_new_order_tick_reference": "https://www.binance.com/en/support/announcement/detail/81e6795b0bae49828cbd52479094a987"
+    },
+    "quotes": {
+      "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2022/05/01/BTCUSDT.csv.gz",
+      "sha256": "6f9889a062106083624212e074ec59cfc0eab3b537568ac9a7cae8597850fc9e",
+      "compressed_bytes": 23777464,
+      "valid_scoped_rows": 572496,
+      "excluded_invalid": 0,
+      "first_avail_us": 1651421580043988,
+      "last_avail_us": 1651449299930705,
+      "level_prices_outside_new_order_tick": 8
+    },
+    "book": {
+      "url": "https://datasets.tardis.dev/v1/binance-futures/book_snapshot_5/2022/05/01/BTCUSDT.csv.gz",
+      "sha256": "56dd624ec4b7b012f35cb0a8808d255d47e35696e32c50b438dccd280b0ef1d2",
+      "compressed_bytes": 38413317,
+      "valid_scoped_rows": 632926,
+      "excluded_invalid": 0,
+      "first_avail_us": 1651421580043988,
+      "last_avail_us": 1651449299930705,
+      "level_prices_outside_new_order_tick": 668
+    },
+    "marks": {
+      "url": "https://datasets.tardis.dev/v1/binance-futures/derivative_ticker/2022/05/01/BTCUSDT.csv.gz",
+      "sha256": "88de56166c88bd6239f37076a0031610a9c7baf672227eeebccd8202c0d44f6a",
+      "compressed_bytes": 2900037,
+      "valid_scoped_rows": 59772,
+      "excluded_invalid": 0,
+      "first_avail_us": 1651421580105811,
+      "last_avail_us": 1651449299849436
+    }
+  },
+  "source_pins": {
+    "4415": {
+      "args": {
+        "value": 150,
+        "pct": 0.01,
+        "Show": true,
+        "target": false,
+        "target_price": 1000,
+        "LogInterval": 600,
+        "Interval": 2
+      },
+      "pinned_document_sha256": "a4cc7058f39841bbba51d81686def72ef01862034575c1ec6830a9231f14e101",
+      "body_sha256": "ff0d068df84d1187ce8eea7e24796a2db36a968f06009aca16231374359228da",
+      "publisher_snapshot_sha256": "c6cb390159ad84d3868f82575ebe7600fd844a800d211f154ab311739ff3c8e7",
+      "publisher_url": "https://www.fmz.com/strategy/322284"
+    },
+    "4416": {
+      "args": {
+        "value": 150,
+        "pct": 0.01,
+        "Show": true,
+        "Interval": 2,
+        "LogInterval": 600
+      },
+      "pinned_document_sha256": "75b0b0ee2982efac29bc3cdfcecb387fb5d48b733dfde98e927a3dbed2d7b234",
+      "body_sha256": "e251cafbbce8017dda22bc7a665384a491de503e593ab7c3a6a748f66a97f9d2",
+      "publisher_snapshot_sha256": "43ec6cb2f21bb9d49d341468affb4901f124c5369aa7dd9a32688191d7664749",
+      "publisher_url": "https://www.fmz.com/strategy/322060"
+    }
+  },
+  "verification": {
+    "journal_sha256": "97b08a41d883f8b932353e11d08d03ae7e7751a6d645052b56e0ffe851755c04",
+    "identical_repeat": true,
+    "input_sha256": "5020bc0f39392aa4cfab485ff782cd9cb6ba2f8fb235480f703b9722c3ccf3c6",
+    "worker_sha256": "ba304a15f27b905891a43fd4782f69dc259f6aa0899562c13ab1a147a73833fe",
+    "stage_sha256": "6ac05387e212f3231315edecc517a7221932ff9582c2ba498ffd63adfcd35d3a",
+    "independent_verifier_sha256": "ef1cdee3974683082b4fa05072586dfefb2c7152e1f4b285e2ea869bbe01fe5a"
+  },
+  "results": [
+    {
+      "strategy_id": 4415,
+      "transport": "integer_signed_timestamp",
+      "api_delay_ms": 50,
+      "termination": "historical_cutoff",
+      "terminal_utc": "2022-05-01T23:54:59.999999+00:00",
+      "initial_anchor_usdt": 38538.0,
+      "flat_position_round_trips": 4,
+      "gross_wins": 4,
+      "net_wins": 4,
+      "closed_gross_usdt": "2.65440",
+      "closed_fees_usdt": "0.45936237",
+      "closed_net_usdt": "2.19503763",
+      "realized_wallet_gross_usdt": "2.65440",
+      "realized_wallet_net_usdt": "2.19503763",
+      "total_fees_usdt": "0.45936237",
+      "marked_gross_usdt": "2.65440",
+      "marked_net_usdt": "2.19503763",
+      "marked_gross_drawdown_usdt": "3.09986209494",
+      "marked_net_drawdown_usdt": "3.12275365494",
+      "minimum_100_percent_margin_buffer_usdt": "9537.09819468712",
+      "terminal_position": null,
+      "terminal_orders": [
+        {
+          "id": 49,
+          "side": 1,
+          "limit": 3786080,
+          "left": 3,
+          "at": 1651447569350000
+        },
+        {
+          "id": 50,
+          "side": -1,
+          "limit": 3862560,
+          "left": 3,
+          "at": 1651447569400000
+        }
+      ],
+      "events_verified": {
+        "orders": 12575,
+        "public_fixture": 1,
+        "account": 12544,
+        "position": 12543,
+        "ticker": 12543,
+        "request": 50,
+        "order": 50,
+        "cancel": 35,
+        "fill": 20,
+        "taker": 4,
+        "maker": 16
+      },
+      "flat_position_ledger": [
+        {
+          "id": 1,
+          "side": 1,
+          "size": 0,
+          "price": "3819180",
+          "total_in": 6,
+          "total_out": 6,
+          "gross": "0.6051",
+          "fees": "0.12618924",
+          "remaining_entry_fees": "0E-8",
+          "opened_at": 1651429341300000,
+          "closed_at": 1651438956081550
+        },
+        {
+          "id": 2,
+          "side": 1,
+          "size": 0,
+          "price": "3819605",
+          "total_in": 6,
+          "total_out": 6,
+          "gross": "0.59160",
+          "fees": "0.16063560",
+          "remaining_entry_fees": "0E-9",
+          "opened_at": 1651439291200000,
+          "closed_at": 1651440070188872
+        },
+        {
+          "id": 3,
+          "side": 1,
+          "size": 0,
+          "price": "3819745",
+          "total_in": 6,
+          "total_out": 6,
+          "gross": "0.54300",
+          "fees": "0.09178248",
+          "remaining_entry_fees": "0E-8",
+          "opened_at": 1651440917214922,
+          "closed_at": 1651441790512114
+        },
+        {
+          "id": 4,
+          "side": 1,
+          "size": 0,
+          "price": "3823700",
+          "total_in": 3,
+          "total_out": 3,
+          "gross": "0.9147",
+          "fees": "0.08075505",
+          "remaining_entry_fees": "0E-7",
+          "opened_at": 1651443857500897,
+          "closed_at": 1651447569200000
+        }
+      ],
+      "opposing_order_reductions": [
+        {
+          "order": 11,
+          "out": 3,
+          "gross": "0.1833",
+          "fees": "0.06307077",
+          "last_fill": 1651438742922113
+        },
+        {
+          "order": 13,
+          "out": 3,
+          "gross": "0.4218",
+          "fees": "0.06311847",
+          "last_fill": 1651438956081550
+        },
+        {
+          "order": 30,
+          "out": 3,
+          "gross": "0.18255",
+          "fees": "0.097510755",
+          "last_fill": 1651439873750000
+        },
+        {
+          "order": 32,
+          "out": 3,
+          "gross": "0.40905",
+          "fees": "0.063124845",
+          "last_fill": 1651440070188872
+        },
+        {
+          "order": 40,
+          "out": 3,
+          "gross": "0.13815",
+          "fees": "0.04586457",
+          "last_fill": 1651441089335296
+        },
+        {
+          "order": 42,
+          "out": 3,
+          "gross": "0.40485",
+          "fees": "0.04591791",
+          "last_fill": 1651441790512114
+        },
+        {
+          "order": 48,
+          "out": 3,
+          "gross": "0.9147",
+          "fees": "0.08075505",
+          "last_fill": 1651447569200000
+        }
+      ]
+    },
+    {
+      "strategy_id": 4415,
+      "transport": "integer_signed_timestamp",
+      "api_delay_ms": 100,
+      "termination": "historical_cutoff",
+      "terminal_utc": "2022-05-01T23:54:59.999999+00:00",
+      "initial_anchor_usdt": 38540.9,
+      "flat_position_round_trips": 2,
+      "gross_wins": 2,
+      "net_wins": 2,
+      "closed_gross_usdt": "2.4691",
+      "closed_fees_usdt": "0.35566889",
+      "closed_net_usdt": "2.11343111",
+      "realized_wallet_gross_usdt": "2.4691",
+      "realized_wallet_net_usdt": "2.11343111",
+      "total_fees_usdt": "0.35566889",
+      "marked_gross_usdt": "2.4691",
+      "marked_net_usdt": "2.11343111",
+      "marked_gross_drawdown_usdt": "3.08248089618",
+      "marked_net_drawdown_usdt": "3.11563863618",
+      "minimum_100_percent_margin_buffer_usdt": "9421.08881108068",
+      "terminal_position": null,
+      "terminal_orders": [
+        {
+          "id": 23,
+          "side": 1,
+          "limit": 3786360,
+          "left": 3,
+          "at": 1651447570800000
+        },
+        {
+          "id": 24,
+          "side": -1,
+          "limit": 3862850,
+          "left": 3,
+          "at": 1651447570900000
+        }
+      ],
+      "events_verified": {
+        "orders": 11514,
+        "public_fixture": 1,
+        "account": 11499,
+        "position": 11498,
+        "ticker": 11498,
+        "request": 24,
+        "order": 24,
+        "cancel": 14,
+        "fill": 10,
+        "taker": 6,
+        "maker": 4
+      },
+      "flat_position_ledger": [
+        {
+          "id": 1,
+          "side": 1,
+          "size": 0,
+          "price": "3802230",
+          "total_in": 9,
+          "total_out": 9,
+          "gross": "1.5394",
+          "fees": "0.24048704",
+          "remaining_entry_fees": "0E-8",
+          "opened_at": 1651429333400000,
+          "closed_at": 1651443124300000
+        },
+        {
+          "id": 2,
+          "side": 1,
+          "size": 0,
+          "price": "3823900",
+          "total_in": 3,
+          "total_out": 3,
+          "gross": "0.9297",
+          "fees": "0.11518185",
+          "remaining_entry_fees": "0E-7",
+          "opened_at": 1651443857000000,
+          "closed_at": 1651447570500000
+        }
+      ],
+      "opposing_order_reductions": [
+        {
+          "order": 11,
+          "out": 3,
+          "gross": "-0.0983",
+          "fees": "0.09127058",
+          "last_fill": 1651438467200000
+        },
+        {
+          "order": 13,
+          "out": 3,
+          "gross": "0.0726",
+          "fees": "0.05711418",
+          "last_fill": 1651438469175345
+        },
+        {
+          "order": 16,
+          "out": 3,
+          "gross": "1.5651",
+          "fees": "0.09210228",
+          "last_fill": 1651443124300000
+        },
+        {
+          "order": 22,
+          "out": 3,
+          "gross": "0.9297",
+          "fees": "0.11518185",
+          "last_fill": 1651447570500000
+        }
+      ]
+    },
+    {
+      "strategy_id": 4415,
+      "transport": "integer_signed_timestamp",
+      "api_delay_ms": 200,
+      "termination": "historical_cutoff",
+      "terminal_utc": "2022-05-01T23:54:59.999999+00:00",
+      "initial_anchor_usdt": 38540.9,
+      "flat_position_round_trips": 2,
+      "gross_wins": 2,
+      "net_wins": 2,
+      "closed_gross_usdt": "2.4918",
+      "closed_fees_usdt": "0.35561868",
+      "closed_net_usdt": "2.13618132",
+      "realized_wallet_gross_usdt": "2.4918",
+      "realized_wallet_net_usdt": "2.13618132",
+      "total_fees_usdt": "0.35561868",
+      "marked_gross_usdt": "2.4918",
+      "marked_net_usdt": "2.13618132",
+      "marked_gross_drawdown_usdt": "3.08248089618",
+      "marked_net_drawdown_usdt": "3.10537413618",
+      "minimum_100_percent_margin_buffer_usdt": "9421.14913889068",
+      "terminal_position": null,
+      "terminal_orders": [
+        {
+          "id": 26,
+          "side": 1,
+          "limit": 3786360,
+          "left": 3,
+          "at": 1651447571600000
+        },
+        {
+          "id": 27,
+          "side": -1,
+          "limit": 3862850,
+          "left": 3,
+          "at": 1651447571800000
+        }
+      ],
+      "events_verified": {
+        "orders": 9871,
+        "public_fixture": 1,
+        "account": 9854,
+        "position": 9853,
+        "ticker": 9853,
+        "request": 27,
+        "order": 27,
+        "cancel": 17,
+        "fill": 9,
+        "taker": 5,
+        "maker": 4
+      },
+      "flat_position_ledger": [
+        {
+          "id": 1,
+          "side": 1,
+          "size": 0,
+          "price": "3801560",
+          "total_in": 9,
+          "total_out": 9,
+          "gross": "1.5510",
+          "fees": "0.24043488",
+          "remaining_entry_fees": "0E-8",
+          "opened_at": 1651429342800000,
+          "closed_at": 1651443127400000
+        },
+        {
+          "id": 2,
+          "side": 1,
+          "size": 0,
+          "price": "3823780",
+          "total_in": 3,
+          "total_out": 3,
+          "gross": "0.9408",
+          "fees": "0.11518380",
+          "remaining_entry_fees": "0E-8",
+          "opened_at": 1651443856800000,
+          "closed_at": 1651447571000000
+        }
+      ],
+      "opposing_order_reductions": [
+        {
+          "order": 14,
+          "out": 3,
+          "gross": "-0.1371",
+          "fees": "0.09123186",
+          "last_fill": 1651438466000000
+        },
+        {
+          "order": 16,
+          "out": 3,
+          "gross": "0.0927",
+          "fees": "0.05710491",
+          "last_fill": 1651438469175345
+        },
+        {
+          "order": 19,
+          "out": 3,
+          "gross": "1.5954",
+          "fees": "0.09209811",
+          "last_fill": 1651443127400000
+        },
+        {
+          "order": 25,
+          "out": 3,
+          "gross": "0.9408",
+          "fees": "0.11518380",
+          "last_fill": 1651447571000000
+        }
+      ]
+    },
+    {
+      "strategy_id": 4415,
+      "transport": "literal_timestamp",
+      "api_delay_ms": 50,
+      "termination": "historical_cutoff",
+      "terminal_utc": "2022-05-01T23:54:59.999999+00:00",
+      "initial_anchor_usdt": 38538.0,
+      "flat_position_round_trips": 0,
+      "gross_wins": 0,
+      "net_wins": 0,
+      "closed_gross_usdt": "0",
+      "closed_fees_usdt": "0",
+      "closed_net_usdt": "0",
+      "realized_wallet_gross_usdt": "0",
+      "realized_wallet_net_usdt": "0",
+      "total_fees_usdt": "0",
+      "marked_gross_usdt": "0",
+      "marked_net_usdt": "0",
+      "marked_gross_drawdown_usdt": "0",
+      "marked_net_drawdown_usdt": "0",
+      "minimum_100_percent_margin_buffer_usdt": "10000",
+      "terminal_position": null,
+      "terminal_orders": [],
+      "events_verified": {
+        "orders": 24389,
+        "public_fixture": 1,
+        "account": 11628,
+        "position": 11627,
+        "ticker": 11627,
+        "request": 27679,
+        "reject": 27679
+      },
+      "flat_position_ledger": [],
+      "opposing_order_reductions": []
+    },
+    {
+      "strategy_id": 4415,
+      "transport": "integer_signed_timestamp",
+      "api_delay_ms": 50,
+      "termination": "authored_builtin_backtest_disabled",
+      "terminal_utc": "2022-05-01T16:15:00+00:00",
+      "initial_anchor_usdt": null,
+      "flat_position_round_trips": 0,
+      "gross_wins": 0,
+      "net_wins": 0,
+      "closed_gross_usdt": "0",
+      "closed_fees_usdt": "0",
+      "closed_net_usdt": "0",
+      "realized_wallet_gross_usdt": "0",
+      "realized_wallet_net_usdt": "0",
+      "total_fees_usdt": "0",
+      "marked_gross_usdt": "0",
+      "marked_net_usdt": "0",
+      "marked_gross_drawdown_usdt": "0",
+      "marked_net_drawdown_usdt": "0",
+      "minimum_100_percent_margin_buffer_usdt": "10000",
+      "terminal_position": null,
+      "terminal_orders": [],
+      "events_verified": {},
+      "flat_position_ledger": [],
+      "opposing_order_reductions": []
+    },
+    {
+      "strategy_id": 4416,
+      "transport": "integer_signed_timestamp",
+      "api_delay_ms": 50,
+      "termination": "authored_target_name_error",
+      "terminal_utc": "2022-05-01T16:15:00.300000+00:00",
+      "initial_anchor_usdt": null,
+      "flat_position_round_trips": 0,
+      "gross_wins": 0,
+      "net_wins": 0,
+      "closed_gross_usdt": "0",
+      "closed_fees_usdt": "0",
+      "closed_net_usdt": "0",
+      "realized_wallet_gross_usdt": "0",
+      "realized_wallet_net_usdt": "0",
+      "total_fees_usdt": "0",
+      "marked_gross_usdt": "0",
+      "marked_net_usdt": "0",
+      "marked_gross_drawdown_usdt": "0",
+      "marked_net_drawdown_usdt": "0",
+      "minimum_100_percent_margin_buffer_usdt": "10000",
+      "terminal_position": null,
+      "terminal_orders": [],
+      "events_verified": {
+        "orders": 1,
+        "public_fixture": 1,
+        "account": 1,
+        "position": 1,
+        "ticker": 1
+      },
+      "flat_position_ledger": [],
+      "opposing_order_reductions": []
+    }
+  ]
+}

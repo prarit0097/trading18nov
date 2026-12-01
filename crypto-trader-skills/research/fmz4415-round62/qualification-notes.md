@@ -1,0 +1,15 @@
+# Qualification of the original Binance grid versions
+
+Both workbook rows remain pending. The execution metrics in the separate conditional report are research evidence.
+
+## #4415 signed timestamp
+
+The published source converts floating-point milliseconds to a string in the explicit `timestamp` query parameter. Binance documents an integer millisecond timestamp for the signed USD-M order request. FMZ documents automatic signing for its IO interface. The docs give no precedence rule for an explicitly supplied decimal timestamp. A March 2021 FMZ Python example using the same Binance route constructs an integer timestamp itself, in a JSON body. The FMZ public Docker repository contains the runtime-environment Dockerfile and documentation. The dated installation guide points to a mutable download for the native adapter. [Original #4415](https://www.fmz.com/strategy/322284), [FMZ IO behavior](https://www.fmz.com/syntax-guide/fun/io/exchange.ioapi-...), [Binance API parameter](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#new-order-trade), [March 2021 FMZ example](https://www.fmz.com/strategy/261634), [FMZ Docker packaging](https://github.com/fmzquant/docker), [Dated FMZ installation guide](https://www.fmz.com/bbs-topic/9125)
+
+The two local replay journals match byte-for-byte. Each records 27,679 decimal source arguments and zero resulting orders in the literal-integer-validation control. The positive replay rows require the modeled replacement of those arguments. Historical FMZ behavior remains the evidence gap, so the pending coverage artifact contains zero performance rows. No order request was sent outside the local simulator.
+
+## #4416 parameter provenance
+
+The April and July 2023 exports match the author page's normalized Python body and five parameter defaults. The defaults are `value=150`, `pct=0.01`, `Show=true`, `Interval=2` and `LogInterval=600`. FMZ's guide describes how declared parameters become same-named Python globals. The source reads `target` and `target_price` without declaring them, and the published metadata supplies neither. The unchanged source reached the first ticker and stopped at the unbound `target` read before requesting an order. The separate #4415 release explicitly declares both parameter names. Using its defaults for #4416 would change the published #4416 configuration. [Original #4416](https://www.fmz.com/strategy/322060), [FMZ Python parameter binding](https://www.fmz.com/user-guide/writing-strategies/programming-languages/python), [FMZ parameter guide](https://www.fmz.com/user-guide/strategy-parameters), [Separate #4415 release](https://www.fmz.com/strategy/322284)
+
+Both limit-order formulas also pass quantity through FMZ's zero-decimal truncation. At the published value and spacing, a flat grid whose anchor exceeds `150 / 0.99` USDT computes an opening quantity below one unit for either side. This is a separate property of the unchanged formulas. It does not provide the missing target parameter or a historical trade. [FMZ numeric truncation](https://www.fmz.com/bbs-topic/5447)

@@ -1,0 +1,115 @@
+{
+  "coverage": [
+    [
+      5133,
+      "Tested · original depth imbalance and public FMZ spot library",
+      "Published imbalance defaults and an unchanged documented FMZ spot library ran against historical Binance depth and signed trades. Two complete spot inventory cycles and a terminal open inventory difference were independently checked."
+    ]
+  ],
+  "results": [
+    {
+      "id": 5133,
+      "group": "Authored FMZ depth imbalance / dated spot inventory",
+      "market": "Binance BTCUSDT spot",
+      "period": "2021-09-01 UTC",
+      "interval": "10s depth tests, 1s price checks and template retries",
+      "exit": "Source stop or target followed by both executed spot legs",
+      "quote_currency": "USDT",
+      "trades": 2,
+      "unsettled": 1,
+      "gross_wins": 2,
+      "fee_wins": 2,
+      "net_wins": 2,
+      "gross": 154.864303,
+      "fees": 15.329657903,
+      "after_fees": 139.534645097,
+      "net": 139.534645097,
+      "execution": 0,
+      "funding": 0,
+      "gross_dd": 0.0,
+      "fee_dd": 0.0,
+      "net_dd": 0.0,
+      "net_dd_pct": 0.0
+    }
+  ],
+  "closed_cycles": [
+    {
+      "open_us": 1630454623000000,
+      "close_us": 1630513952000000,
+      "open_side": 1,
+      "gross": 78.485103,
+      "fees": 7.577544303,
+      "net": 70.907558697
+    },
+    {
+      "open_us": 1630514173000000,
+      "close_us": 1630518561000000,
+      "open_side": 1,
+      "gross": 76.3792,
+      "fees": 7.7521136,
+      "net": 68.6270864
+    }
+  ],
+  "terminal": {
+    "marked_pnl": 309.720456297,
+    "marked_dd": 145.6002,
+    "terminal_inventory_btc": 0.02,
+    "terminal_cash_usdt": 24043.016056297,
+    "seed_value_usdt": 24709.506,
+    "active_order_ids": []
+  },
+  "scope": "20 recorded depth levels per side. Publisher left instrument, dated wallet and template settings unspecified. This modeled Binance BTCUSDT wallet started with 20000 USDT and 0.1 BTC and uses direct FMZ spot template settings, 0.01 quote price offset, 1s retries, 10 bp per fill in quote and a minimum 0.00025 BTC. Orders cross recorded visible levels or rest until a causal opposite-side print crosses strictly through the order. Spot sale reduces owned inventory. No leverage or borrowing was modeled. The short-side display computes zero dynamic P&L in the original source. An unclosed last inventory rotation stays open in the marked result.",
+  "raw_capture_evidence": {
+    "signed_trades_verified": 1280384,
+    "depth_selections_verified": 56,
+    "order_fills": 19,
+    "depth_decisions": 51
+  },
+  "raw_inputs": {
+    "binance-book.csv.gz": {
+      "url": "https://datasets.tardis.dev/v1/binance/incremental_book_L2/2021/09/01/BTCUSDT.csv.gz",
+      "sha256": "167f095b0c98a69c85651d1a991c9e2df97c65bccf161b28a62cbd17c4d441e6"
+    },
+    "binance-trades.csv.gz": {
+      "url": "https://datasets.tardis.dev/v1/binance/trades/2021/09/01/BTCUSDT.csv.gz",
+      "sha256": "4d22ba3f506223439ca03d8fcd81bcc95494b1c152e0ecf21cda18799830f8c2"
+    }
+  },
+  "provenance": {
+    "source_sha256": "10330fe2d3f60e8d5813f1165a138b3135dbf2de4c72bdc0767224ff11a1b082",
+    "document_sha256": "9428ad1ada21908a0a1fa2e650d4222231cdf6261b525d4ff2e6518dbfc9da41",
+    "publisher_sha256": "ec20c787c6665482b0e19c1209f3d8b84121db568eabcde5cad218b366898ba9",
+    "publisher_parameters": {
+      "DepthLevel": 5,
+      "EnterPeriod": 2,
+      "CalcInterval": 10,
+      "DiffRatio": 2.1,
+      "PositionRatio": 0.8,
+      "StopProfit": 0.02,
+      "StopLoss": 0.01,
+      "Interval": 1
+    },
+    "template_url": "https://www.fmz.com/bbs-topic/483",
+    "template_sha256": "645145f2317682c13bfadf50dd35d095f7f2ccd73782e01a3d0787ec771f20e3",
+    "template_config": {
+      "OpMode": 0,
+      "SlidePrice": 0.01,
+      "MaxAmount": 1,
+      "MaxSpace": 0,
+      "RetryDelay": 1000
+    },
+    "account": {
+      "cash": 20000,
+      "base": 0.1,
+      "min_quantity": 0.00025,
+      "lot": 1e-05,
+      "fee_rate": 0.001
+    }
+  },
+  "proof": {
+    "receipt_sha256": "1b68ed3b53dcf97b6f8d43986321464277ad3c6fb8aff9f42be2b990c8fdb3f1",
+    "worker_sha256": "e469760527ce762bda4521e0bb673497b89540dece4c24e9f18ce6c6ba7e351e",
+    "verifier_sha256": "a62df64b32426f187282773cc4cc54985f7c286ffaab7a77e76b8b3aae4900b6",
+    "stager_sha256": "8c2c9369946da36e5310e6a4e90ff8ef5b5ddc7def4bf6927d67824209b6e7f8"
+  }
+}
