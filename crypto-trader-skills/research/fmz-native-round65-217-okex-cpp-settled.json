@@ -1,0 +1,1076 @@
+{
+  "coverage": [
+    [
+      217,
+      "Tested - original C++ BTC calendar hedge on dated OKEX depth",
+      "The archived 2019-08-01 weekly and quarterly contract books support one complete BTC hedge under the 25 ms depth-crossing model. The unchanged C++ source produced all four orders. Both sides closed at observed executable sizes, with gross profit and a small net loss after fees. The exact Aug 20 FMZ screenshot run is an author reference and ETH remains outside the authors' shown test scope."
+    ]
+  ],
+  "results": [
+    {
+      "id": 217,
+      "group": "Authored FMZ OKEX BTC calendar hedge / primary",
+      "period": "2019-08-01 02:27:52\u201302:42:53 UTC",
+      "market": "OKEX BTC-USD-190802 weekly + BTC-USD-190927 quarterly inverse futures",
+      "quote_currency": "BTC",
+      "exit": "Native C++ cover short; both legs closed",
+      "interval": "30 s spread bars, 25 ms private latency",
+      "archive_interval": "L2 snapshots",
+      "trades": 1,
+      "unsettled": 0,
+      "gross_wins": 1,
+      "fee_wins": 0,
+      "net_wins": 0,
+      "gross": 3.419239067585961e-05,
+      "fees": 3.961076416154783e-05,
+      "after_fees": -5.418373485688219e-06,
+      "net": -5.418373485688219e-06,
+      "execution": 0,
+      "funding": 0,
+      "gross_dd": 0,
+      "fee_dd": 5.418373485688219e-06,
+      "net_dd": 5.418373485688219e-06,
+      "net_dd_pct": 5.418373485688219e-05,
+      "realized_gross": 3.419239067585961e-05,
+      "realized_after_fees": -5.418373485688219e-06,
+      "realized_net": -5.418373485688219e-06
+    }
+  ],
+  "metrics": {
+    "completedTrades": 1,
+    "winRate": 0,
+    "grossPnl": 3.419239067585961e-05,
+    "netPnl": -5.418373485688219e-06,
+    "maxDrawdown": 5.418373485688219e-06
+  },
+  "scope": {
+    "scope": "One closed first-tradable BTC spread cycle, observed data as inputs to a hypothetical exchange execution. The Aug 20 exact author run remains separate.",
+    "inputs": "First six hours of UTC 2019-08-01. Recovered original backtest configuration and USD100 inverse face value. Signal updates use historical local receipt order, top quote in both 500 ms venue-age bounds, and documented FMZ closed-bar TA thresholds.",
+    "execution": "Two source-ordered synchronous private requests modeled at 25 ms each way. For each hypothetical server arrival, fill only at observable marketable snapshot levels at or before that venue timestamp. Venue clocks model execution, collector clocks gate strategy decisions. Book freshness cap is 250 ms. All scored fills used top displayed depth with sufficient units.",
+    "funds": "Separate offline 0.1 BTC initial equity, conservative full coin collateral at 1x, no external cashflows. Each fill uses price-level inverse settlement and source 0.05% taker fee. The contract day has no crossover of delivery settlement or funding.",
+    "status": "FMZ documents GetOrders as current contract only and GetPosition as all dated expiries. Remaining orders have no assumed passive fills. Primary and 1 ms runs had no such orders. 100 ms and 250 ms sensitivities had cancellations and are excluded from scored metrics.",
+    "drawdown": "Workbook fields measure closed BTC equity using the single scored cohort. Observed marked drawdown applies adverse contemporaneous top-of-book exit prices during the trade, with already paid fees. No costs are charged for closing before a close is executed.",
+    "qualification": "A single closed BTC sample with net loss does not establish strategy profitability, win probability or ETH behavior."
+  },
+  "source": {
+    "id": 217,
+    "name": "C\u671f\u8d27\u9ad8\u9891\u5957\u5e01\u7b56\u7565OKEX-Websocket\u7248",
+    "source": "https://github.com/fmzquant/strategies/blob/7853bb2bf262c4567ac238d3552d97f0e50cb801/C%E6%9C%9F%E8%B4%A7%E9%AB%98%E9%A2%91%E5%A5%97%E5%B8%81%E7%AD%96%E7%95%A5OKEX-Websocket%E7%89%88.md",
+    "original_status": "FMZ native offline replay pending",
+    "original_reason": "C++ OKEX high-frequency calendar hedge needs the original synchronized expiry contracts, bid/ask depth and socket/order execution state.",
+    "status": "FMZ native offline replay pending",
+    "reason": "C++ OKEX high-frequency calendar hedge needs the original synchronized expiry contracts, bid/ask depth and socket/order execution state.",
+    "selected_report": null,
+    "checks": [],
+    "pinned_document_sha256": "a035282ae76e4b22b68e72a0df800e0511adf720017b9011fbd15a0a4e74f5f9",
+    "review_disposition": "Pinned source hash verified. Prior dependency retained."
+  },
+  "original_intent_checkpoint": {
+    "path": "fmz-native-round65-217-okex-cpp-calendar.json",
+    "sha256": "4fbf2955daf4c00fce53b346ec31ce932f2e012fee01693081aebe12546b31bc"
+  },
+  "time": {
+    "open": "2019-08-01T02:27:52.167010+00:00",
+    "settled": "2019-08-01T02:42:53.197986+00:00"
+  },
+  "primary_execution": {
+    "aborted": "",
+    "cancels": [],
+    "causal_gate_passes": 133919,
+    "causal_gate_skips": 5350,
+    "fees_btc": 3.961076416154783e-05,
+    "fills": [
+      {
+        "arrival_us": 1564626472167010,
+        "book_exchange_us": 1564626472095000,
+        "book_level": 0,
+        "book_receive_us": 1564626472240326,
+        "contract": "this_week",
+        "direction": "sell",
+        "fee_btc": 9.958681430743845e-06,
+        "gross_pnl_btc": 0.0,
+        "id": 1,
+        "observed_liquidity": 15.0,
+        "price": 10041.49,
+        "size": 2.0
+      },
+      {
+        "arrival_us": 1564626472217010,
+        "book_exchange_us": 1564626472107000,
+        "book_level": 0,
+        "book_receive_us": 1564626472252155,
+        "contract": "quarter",
+        "direction": "buy",
+        "fee_btc": 9.866739812097807e-06,
+        "gross_pnl_btc": 0.0,
+        "id": 2,
+        "observed_liquidity": 101.0,
+        "price": 10135.06,
+        "size": 2.0
+      },
+      {
+        "arrival_us": 1564627373147986,
+        "book_exchange_us": 1564627373100000,
+        "book_level": 0,
+        "book_receive_us": 1564627373244156,
+        "contract": "this_week",
+        "direction": "closesell",
+        "fee_btc": 9.947190366345075e-06,
+        "gross_pnl_btc": -2.2982128797540302e-05,
+        "id": 3,
+        "observed_liquidity": 27.0,
+        "price": 10053.09,
+        "size": 2.0
+      },
+      {
+        "arrival_us": 1564627373197986,
+        "book_exchange_us": 1564627373095000,
+        "book_level": 0,
+        "book_receive_us": 1564627373238922,
+        "contract": "quarter",
+        "direction": "closebuy",
+        "fee_btc": 9.838152552361107e-06,
+        "gross_pnl_btc": 5.717451947340061e-05,
+        "id": 4,
+        "observed_liquidity": 101.0,
+        "price": 10164.51,
+        "size": 2.0
+      }
+    ],
+    "gross_btc": 3.41923906758603e-05,
+    "had_passive_or_unsupported": false,
+    "input_events": 139270,
+    "last_clock_us": 1564627373222986,
+    "latency_ms_per_hop": 25,
+    "marked_dd_btc_observed": 2.0632747599206603e-05,
+    "min_cash_btc": 0.09994724525959327,
+    "net_btc": -5.418373485687527e-06,
+    "open_units": [
+      0.0,
+      0.0
+    ],
+    "orders": [
+      {
+        "ack_us": 1564626472192010,
+        "arrival_us": 1564626472167010,
+        "contract": "this_week",
+        "direction": "sell",
+        "id": 1,
+        "price": 10040.49,
+        "remaining": 0.0,
+        "side": "sell",
+        "size": 2.0,
+        "submitted_us": 1564626472142010
+      },
+      {
+        "ack_us": 1564626472242010,
+        "arrival_us": 1564626472217010,
+        "contract": "quarter",
+        "direction": "buy",
+        "id": 2,
+        "price": 10136.0,
+        "remaining": 0.0,
+        "side": "buy",
+        "size": 2.0,
+        "submitted_us": 1564626472192010
+      },
+      {
+        "ack_us": 1564627373172986,
+        "arrival_us": 1564627373147986,
+        "contract": "this_week",
+        "direction": "closesell",
+        "id": 3,
+        "price": 10054.09,
+        "remaining": 0.0,
+        "side": "buy",
+        "size": 2.0,
+        "submitted_us": 1564627373122986
+      },
+      {
+        "ack_us": 1564627373222986,
+        "arrival_us": 1564627373197986,
+        "contract": "quarter",
+        "direction": "closebuy",
+        "id": 4,
+        "price": 10163.51,
+        "remaining": 0.0,
+        "side": "sell",
+        "size": 2.0,
+        "submitted_us": 1564627373172986
+      }
+    ],
+    "settled": true,
+    "source_flags": [
+      {
+        "color": "red",
+        "text": "diff: 93.510000",
+        "title": "S",
+        "x": 1564626472242
+      },
+      {
+        "color": "blue",
+        "text": "diff: 111.420000",
+        "title": "CS",
+        "x": 1564627373222
+      }
+    ]
+  },
+  "matching_exchange_depth_rows": [
+    {
+      "order_id": 1,
+      "snapshot": {
+        "exchange": "okex-futures",
+        "symbol": "BTC-USD-190802",
+        "timestamp": "1564626472095000",
+        "local_timestamp": "1564626472240326",
+        "asks[0].price": "10041.71",
+        "asks[0].amount": "51",
+        "bids[0].price": "10041.49",
+        "bids[0].amount": "15",
+        "asks[1].price": "10041.72",
+        "asks[1].amount": "1",
+        "bids[1].price": "10041.35",
+        "bids[1].amount": "15",
+        "asks[2].price": "10041.92",
+        "asks[2].amount": "60",
+        "bids[2].price": "10039.84",
+        "bids[2].amount": "5",
+        "asks[3].price": "10042",
+        "asks[3].amount": "22",
+        "bids[3].price": "10038.94",
+        "bids[3].amount": "31",
+        "asks[4].price": "10042.3",
+        "asks[4].amount": "100",
+        "bids[4].price": "10038.82",
+        "bids[4].amount": "42"
+      },
+      "side": "bids",
+      "symbol": "BTC-USD-190802",
+      "archive_sha256": "48148e52bb9adc76263d35fa4385150d173af87fcbea6d0ea825420c3c6f84db",
+      "archive_url": "https://datasets.tardis.dev/v1/okex-futures/book_snapshot_5/2019/08/01/BTC-USD-190802.csv.gz"
+    },
+    {
+      "order_id": 3,
+      "snapshot": {
+        "exchange": "okex-futures",
+        "symbol": "BTC-USD-190802",
+        "timestamp": "1564627373100000",
+        "local_timestamp": "1564627373244156",
+        "asks[0].price": "10053.09",
+        "asks[0].amount": "27",
+        "bids[0].price": "10053.08",
+        "bids[0].amount": "36",
+        "asks[1].price": "10054.1",
+        "asks[1].amount": "5",
+        "bids[1].price": "10052.96",
+        "bids[1].amount": "2",
+        "asks[2].price": "10054.11",
+        "asks[2].amount": "4",
+        "bids[2].price": "10052.95",
+        "bids[2].amount": "10",
+        "asks[3].price": "10054.12",
+        "asks[3].amount": "82",
+        "bids[3].price": "10052.89",
+        "bids[3].amount": "4",
+        "asks[4].price": "10054.53",
+        "asks[4].amount": "60",
+        "bids[4].price": "10052.65",
+        "bids[4].amount": "10"
+      },
+      "side": "asks",
+      "symbol": "BTC-USD-190802",
+      "archive_sha256": "48148e52bb9adc76263d35fa4385150d173af87fcbea6d0ea825420c3c6f84db",
+      "archive_url": "https://datasets.tardis.dev/v1/okex-futures/book_snapshot_5/2019/08/01/BTC-USD-190802.csv.gz"
+    },
+    {
+      "order_id": 2,
+      "snapshot": {
+        "exchange": "okex-futures",
+        "symbol": "BTC-USD-190927",
+        "timestamp": "1564626472107000",
+        "local_timestamp": "1564626472252155",
+        "asks[0].price": "10135.06",
+        "asks[0].amount": "101",
+        "bids[0].price": "10135",
+        "bids[0].amount": "578",
+        "asks[1].price": "10136.17",
+        "asks[1].amount": "60",
+        "bids[1].price": "10134.99",
+        "bids[1].amount": "371",
+        "asks[2].price": "10136.28",
+        "asks[2].amount": "1",
+        "bids[2].price": "10134.98",
+        "bids[2].amount": "238",
+        "asks[3].price": "10137.1",
+        "asks[3].amount": "27",
+        "bids[3].price": "10134.94",
+        "bids[3].amount": "14",
+        "asks[4].price": "10137.11",
+        "asks[4].amount": "2",
+        "bids[4].price": "10134.93",
+        "bids[4].amount": "304"
+      },
+      "side": "asks",
+      "symbol": "BTC-USD-190927",
+      "archive_sha256": "2d5d4c61d145c71eec56a2fcf96ab318f9b375540e5b736c222767924b218655",
+      "archive_url": "https://datasets.tardis.dev/v1/okex-futures/book_snapshot_5/2019/08/01/BTC-USD-190927.csv.gz"
+    },
+    {
+      "order_id": 4,
+      "snapshot": {
+        "exchange": "okex-futures",
+        "symbol": "BTC-USD-190927",
+        "timestamp": "1564627373095000",
+        "local_timestamp": "1564627373238922",
+        "asks[0].price": "10164.52",
+        "asks[0].amount": "218",
+        "bids[0].price": "10164.51",
+        "bids[0].amount": "101",
+        "asks[1].price": "10164.86",
+        "asks[1].amount": "60",
+        "bids[1].price": "10163.41",
+        "bids[1].amount": "60",
+        "asks[2].price": "10164.9",
+        "asks[2].amount": "51",
+        "bids[2].price": "10161.55",
+        "bids[2].amount": "2",
+        "asks[3].price": "10165",
+        "asks[3].amount": "60",
+        "bids[3].price": "10160.07",
+        "bids[3].amount": "136",
+        "asks[4].price": "10165.44",
+        "asks[4].amount": "12",
+        "bids[4].price": "10160.06",
+        "bids[4].amount": "38"
+      },
+      "side": "bids",
+      "symbol": "BTC-USD-190927",
+      "archive_sha256": "2d5d4c61d145c71eec56a2fcf96ab318f9b375540e5b736c222767924b218655",
+      "archive_url": "https://datasets.tardis.dev/v1/okex-futures/book_snapshot_5/2019/08/01/BTC-USD-190927.csv.gz"
+    }
+  ],
+  "mark_drawdown_btc_observed": 2.0632747599206603e-05,
+  "verification": {
+    "primary_and_repeat_sha256": "e83ef7ca956b40e632b262ed8e61a170bf1cd315cf526c443f3f5cef61d80fc7",
+    "alternate_1_ms_same_four_fill_prices": true,
+    "pnls_recomputed_decimal_from_raw_exchange_depth": true,
+    "offline_replay_source_sha256": "ed9ea3ded56107e285cc3a9afe3f449184f664c2c11625b78bad9d6a83f0e47e",
+    "unchanged_fmz_hedge_include_sha256": "2da02c15eba8fc815633190fae0acb07c7159d9026d54d5298b2495ea8dcacc6",
+    "archived_market_receipt": {
+      "rows": [
+        136187,
+        161272
+      ],
+      "incomplete_or_invalid": [
+        0,
+        0
+      ],
+      "end_receive_us": 1564639200000000,
+      "frames5_sha256": "a00b7f5dc16e7e515f13273526c0065aaa2bd849d93ca74a1e40d344f4639b00"
+    }
+  },
+  "latency_sensitivity": {
+    "one_ms": {
+      "aborted": "",
+      "cancels": [],
+      "causal_gate_passes": 133921,
+      "causal_gate_skips": 5348,
+      "fees_btc": 3.961076416154783e-05,
+      "fills": [
+        {
+          "arrival_us": 1564626472143010,
+          "book_exchange_us": 1564626472095000,
+          "book_level": 0,
+          "book_receive_us": 1564626472240326,
+          "contract": "this_week",
+          "direction": "sell",
+          "fee_btc": 9.958681430743845e-06,
+          "gross_pnl_btc": 0.0,
+          "id": 1,
+          "observed_liquidity": 15.0,
+          "price": 10041.49,
+          "size": 2.0
+        },
+        {
+          "arrival_us": 1564626472145010,
+          "book_exchange_us": 1564626472107000,
+          "book_level": 0,
+          "book_receive_us": 1564626472252155,
+          "contract": "quarter",
+          "direction": "buy",
+          "fee_btc": 9.866739812097807e-06,
+          "gross_pnl_btc": 0.0,
+          "id": 2,
+          "observed_liquidity": 101.0,
+          "price": 10135.06,
+          "size": 2.0
+        },
+        {
+          "arrival_us": 1564627373123986,
+          "book_exchange_us": 1564627373100000,
+          "book_level": 0,
+          "book_receive_us": 1564627373244156,
+          "contract": "this_week",
+          "direction": "closesell",
+          "fee_btc": 9.947190366345075e-06,
+          "gross_pnl_btc": -2.2982128797540302e-05,
+          "id": 3,
+          "observed_liquidity": 27.0,
+          "price": 10053.09,
+          "size": 2.0
+        },
+        {
+          "arrival_us": 1564627373125986,
+          "book_exchange_us": 1564627373095000,
+          "book_level": 0,
+          "book_receive_us": 1564627373238922,
+          "contract": "quarter",
+          "direction": "closebuy",
+          "fee_btc": 9.838152552361107e-06,
+          "gross_pnl_btc": 5.717451947340061e-05,
+          "id": 4,
+          "observed_liquidity": 101.0,
+          "price": 10164.51,
+          "size": 2.0
+        }
+      ],
+      "gross_btc": 3.41923906758603e-05,
+      "had_passive_or_unsupported": false,
+      "input_events": 139270,
+      "last_clock_us": 1564627373126986,
+      "latency_ms_per_hop": 1,
+      "marked_dd_btc_observed": 2.0632747599206603e-05,
+      "min_cash_btc": 0.09994724525959327,
+      "net_btc": -5.418373485687527e-06,
+      "open_units": [
+        0.0,
+        0.0
+      ],
+      "orders": [
+        {
+          "ack_us": 1564626472144010,
+          "arrival_us": 1564626472143010,
+          "contract": "this_week",
+          "direction": "sell",
+          "id": 1,
+          "price": 10040.49,
+          "remaining": 0.0,
+          "side": "sell",
+          "size": 2.0,
+          "submitted_us": 1564626472142010
+        },
+        {
+          "ack_us": 1564626472146010,
+          "arrival_us": 1564626472145010,
+          "contract": "quarter",
+          "direction": "buy",
+          "id": 2,
+          "price": 10136.0,
+          "remaining": 0.0,
+          "side": "buy",
+          "size": 2.0,
+          "submitted_us": 1564626472144010
+        },
+        {
+          "ack_us": 1564627373124986,
+          "arrival_us": 1564627373123986,
+          "contract": "this_week",
+          "direction": "closesell",
+          "id": 3,
+          "price": 10054.09,
+          "remaining": 0.0,
+          "side": "buy",
+          "size": 2.0,
+          "submitted_us": 1564627373122986
+        },
+        {
+          "ack_us": 1564627373126986,
+          "arrival_us": 1564627373125986,
+          "contract": "quarter",
+          "direction": "closebuy",
+          "id": 4,
+          "price": 10163.51,
+          "remaining": 0.0,
+          "side": "sell",
+          "size": 2.0,
+          "submitted_us": 1564627373124986
+        }
+      ],
+      "settled": true,
+      "source_flags": [
+        {
+          "color": "red",
+          "text": "diff: 93.510000",
+          "title": "S",
+          "x": 1564626472146
+        },
+        {
+          "color": "blue",
+          "text": "diff: 111.420000",
+          "title": "CS",
+          "x": 1564627373126
+        }
+      ]
+    },
+    "unscored_due_to_cancellations": [
+      {
+        "aborted": "",
+        "cancels": [
+          {
+            "cancelled_us": 1564626472542010,
+            "id": 2,
+            "leg": "quarter",
+            "remaining": 2.0
+          },
+          {
+            "cancelled_us": 1564626473242010,
+            "id": 3,
+            "leg": "quarter",
+            "remaining": 2.0
+          },
+          {
+            "cancelled_us": 1564626473942010,
+            "id": 4,
+            "leg": "quarter",
+            "remaining": 2.0
+          },
+          {
+            "cancelled_us": 1564627373522986,
+            "id": 7,
+            "leg": "quarter",
+            "remaining": 2.0
+          },
+          {
+            "cancelled_us": 1564627374222986,
+            "id": 8,
+            "leg": "quarter",
+            "remaining": 2.0
+          },
+          {
+            "cancelled_us": 1564627374922986,
+            "id": 9,
+            "leg": "quarter",
+            "remaining": 2.0
+          },
+          {
+            "cancelled_us": 1564627375622986,
+            "id": 10,
+            "leg": "quarter",
+            "remaining": 2.0
+          },
+          {
+            "cancelled_us": 1564627376322986,
+            "id": 11,
+            "leg": "quarter",
+            "remaining": 2.0
+          }
+        ],
+        "causal_gate_passes": 133898,
+        "causal_gate_skips": 5418,
+        "fees_btc": 3.9611562667949326e-05,
+        "fills": [
+          {
+            "arrival_us": 1564626472242010,
+            "book_exchange_us": 1564626472220000,
+            "book_level": 0,
+            "book_receive_us": 1564626472363825,
+            "contract": "this_week",
+            "direction": "sell",
+            "fee_btc": 9.958681430743845e-06,
+            "gross_pnl_btc": 0.0,
+            "id": 1,
+            "observed_liquidity": 15.0,
+            "price": 10041.49,
+            "size": 2.0
+          },
+          {
+            "arrival_us": 1564626474542010,
+            "book_exchange_us": 1564626474479000,
+            "book_level": 0,
+            "book_receive_us": 1564626474624081,
+            "contract": "quarter",
+            "direction": "buy",
+            "fee_btc": 9.861398050401606e-06,
+            "gross_pnl_btc": 0.0,
+            "id": 5,
+            "observed_liquidity": 576.0,
+            "price": 10140.55,
+            "size": 2.0
+          },
+          {
+            "arrival_us": 1564627373222986,
+            "book_exchange_us": 1564627373220000,
+            "book_level": 0,
+            "book_receive_us": 1564627373363583,
+            "contract": "this_week",
+            "direction": "closesell",
+            "fee_btc": 9.947190366345075e-06,
+            "gross_pnl_btc": -2.2982128797540302e-05,
+            "id": 6,
+            "observed_liquidity": 12.0,
+            "price": 10053.09,
+            "size": 2.0
+          },
+          {
+            "arrival_us": 1564627376922986,
+            "book_exchange_us": 1564627376858000,
+            "book_level": 0,
+            "book_receive_us": 1564627377008829,
+            "contract": "quarter",
+            "direction": "closebuy",
+            "fee_btc": 9.844292820458803e-06,
+            "gross_pnl_btc": 3.4210459885606206e-05,
+            "id": 12,
+            "observed_liquidity": 77.0,
+            "price": 10158.17,
+            "size": 2.0
+          }
+        ],
+        "gross_btc": 1.1228331088065902e-05,
+        "had_passive_or_unsupported": true,
+        "input_events": 139317,
+        "last_clock_us": 1564627377022986,
+        "latency_ms_per_hop": 100,
+        "marked_dd_btc_observed": 3.2072019382195536e-05,
+        "min_cash_btc": 0.09994725060135497,
+        "net_btc": -2.8383231579883426e-05,
+        "open_units": [
+          0.0,
+          0.0
+        ],
+        "orders": [
+          {
+            "ack_us": 1564626472342010,
+            "arrival_us": 1564626472242010,
+            "contract": "this_week",
+            "direction": "sell",
+            "id": 1,
+            "price": 10040.49,
+            "remaining": 0.0,
+            "side": "sell",
+            "size": 2.0,
+            "submitted_us": 1564626472142010
+          },
+          {
+            "ack_us": 1564626472542010,
+            "arrival_us": 1564626472442010,
+            "contract": "quarter",
+            "direction": "buy",
+            "id": 2,
+            "price": 10136.0,
+            "remaining": 2.0,
+            "side": "buy",
+            "size": 2.0,
+            "submitted_us": 1564626472342010
+          },
+          {
+            "ack_us": 1564626473242010,
+            "arrival_us": 1564626473142010,
+            "contract": "quarter",
+            "direction": "buy",
+            "id": 3,
+            "price": 10136.06,
+            "remaining": 2.0,
+            "side": "buy",
+            "size": 2.0,
+            "submitted_us": 1564626473042010
+          },
+          {
+            "ack_us": 1564626473942010,
+            "arrival_us": 1564626473842010,
+            "contract": "quarter",
+            "direction": "buy",
+            "id": 4,
+            "price": 10138.39,
+            "remaining": 2.0,
+            "side": "buy",
+            "size": 2.0,
+            "submitted_us": 1564626473742010
+          },
+          {
+            "ack_us": 1564626474642010,
+            "arrival_us": 1564626474542010,
+            "contract": "quarter",
+            "direction": "buy",
+            "id": 5,
+            "price": 10141.4,
+            "remaining": 0.0,
+            "side": "buy",
+            "size": 2.0,
+            "submitted_us": 1564626474442010
+          },
+          {
+            "ack_us": 1564627373322986,
+            "arrival_us": 1564627373222986,
+            "contract": "this_week",
+            "direction": "closesell",
+            "id": 6,
+            "price": 10054.09,
+            "remaining": 0.0,
+            "side": "buy",
+            "size": 2.0,
+            "submitted_us": 1564627373122986
+          },
+          {
+            "ack_us": 1564627373522986,
+            "arrival_us": 1564627373422986,
+            "contract": "quarter",
+            "direction": "closebuy",
+            "id": 7,
+            "price": 10163.51,
+            "remaining": 2.0,
+            "side": "sell",
+            "size": 2.0,
+            "submitted_us": 1564627373322986
+          },
+          {
+            "ack_us": 1564627374222986,
+            "arrival_us": 1564627374122986,
+            "contract": "quarter",
+            "direction": "closebuy",
+            "id": 8,
+            "price": 10163.51,
+            "remaining": 2.0,
+            "side": "sell",
+            "size": 2.0,
+            "submitted_us": 1564627374022986
+          },
+          {
+            "ack_us": 1564627374922986,
+            "arrival_us": 1564627374822986,
+            "contract": "quarter",
+            "direction": "closebuy",
+            "id": 9,
+            "price": 10161.34,
+            "remaining": 2.0,
+            "side": "sell",
+            "size": 2.0,
+            "submitted_us": 1564627374722986
+          },
+          {
+            "ack_us": 1564627375622986,
+            "arrival_us": 1564627375522986,
+            "contract": "quarter",
+            "direction": "closebuy",
+            "id": 10,
+            "price": 10160.27,
+            "remaining": 2.0,
+            "side": "sell",
+            "size": 2.0,
+            "submitted_us": 1564627375422986
+          },
+          {
+            "ack_us": 1564627376322986,
+            "arrival_us": 1564627376222986,
+            "contract": "quarter",
+            "direction": "closebuy",
+            "id": 11,
+            "price": 10160.28,
+            "remaining": 2.0,
+            "side": "sell",
+            "size": 2.0,
+            "submitted_us": 1564627376122986
+          },
+          {
+            "ack_us": 1564627377022986,
+            "arrival_us": 1564627376922986,
+            "contract": "quarter",
+            "direction": "closebuy",
+            "id": 12,
+            "price": 10157.12,
+            "remaining": 0.0,
+            "side": "sell",
+            "size": 2.0,
+            "submitted_us": 1564627376822986
+          }
+        ],
+        "settled": true,
+        "source_flags": [
+          {
+            "color": "red",
+            "text": "diff: 93.510000",
+            "title": "S",
+            "x": 1564626472542
+          },
+          {
+            "color": "blue",
+            "text": "diff: 111.420000",
+            "title": "CS",
+            "x": 1564627373522
+          }
+        ]
+      },
+      {
+        "aborted": "",
+        "cancels": [
+          {
+            "cancelled_us": 1564626473142010,
+            "id": 2,
+            "leg": "quarter",
+            "remaining": 2.0
+          },
+          {
+            "cancelled_us": 1564626474142010,
+            "id": 3,
+            "leg": "quarter",
+            "remaining": 2.0
+          },
+          {
+            "cancelled_us": 1564627374122986,
+            "id": 6,
+            "leg": "quarter",
+            "remaining": 2.0
+          },
+          {
+            "cancelled_us": 1564627375122986,
+            "id": 7,
+            "leg": "quarter",
+            "remaining": 2.0
+          },
+          {
+            "cancelled_us": 1564627376122986,
+            "id": 8,
+            "leg": "quarter",
+            "remaining": 2.0
+          },
+          {
+            "cancelled_us": 1564627377122986,
+            "id": 9,
+            "leg": "quarter",
+            "remaining": 2.0
+          }
+        ],
+        "causal_gate_passes": 133890,
+        "causal_gate_skips": 5439,
+        "fees_btc": 3.961162923188244e-05,
+        "fills": [
+          {
+            "arrival_us": 1564626472392010,
+            "book_exchange_us": 1564626472347000,
+            "book_level": 0,
+            "book_receive_us": 1564626472492668,
+            "contract": "this_week",
+            "direction": "sell",
+            "fee_btc": 9.958661595716181e-06,
+            "gross_pnl_btc": 0.0,
+            "id": 1,
+            "observed_liquidity": 10.0,
+            "price": 10041.51,
+            "size": 2.0
+          },
+          {
+            "arrival_us": 1564626474892010,
+            "book_exchange_us": 1564626474847000,
+            "book_level": 0,
+            "book_receive_us": 1564626474989384,
+            "contract": "quarter",
+            "direction": "buy",
+            "fee_btc": 4.930694162847023e-06,
+            "gross_pnl_btc": 0.0,
+            "id": 4,
+            "observed_liquidity": 1.0,
+            "price": 10140.56,
+            "size": 1.0
+          },
+          {
+            "arrival_us": 1564626474892010,
+            "book_exchange_us": 1564626474847000,
+            "book_level": 1,
+            "book_receive_us": 1564626474989384,
+            "contract": "quarter",
+            "direction": "buy",
+            "fee_btc": 4.930460781142762e-06,
+            "gross_pnl_btc": 0.0,
+            "id": 4,
+            "observed_liquidity": 1.0,
+            "price": 10141.04,
+            "size": 1.0
+          },
+          {
+            "arrival_us": 1564627373372986,
+            "book_exchange_us": 1564627373340000,
+            "book_level": 0,
+            "book_receive_us": 1564627373488093,
+            "contract": "this_week",
+            "direction": "closesell",
+            "fee_btc": 9.947190366345075e-06,
+            "gross_pnl_btc": -2.2942458742216108e-05,
+            "id": 5,
+            "observed_liquidity": 27.0,
+            "price": 10053.09,
+            "size": 2.0
+          },
+          {
+            "arrival_us": 1564627377872986,
+            "book_exchange_us": 1564627377857000,
+            "book_level": 0,
+            "book_receive_us": 1564627378008199,
+            "contract": "quarter",
+            "direction": "closebuy",
+            "fee_btc": 9.844622325831404e-06,
+            "gross_pnl_btc": 3.3065236316763036e-05,
+            "id": 10,
+            "observed_liquidity": 10.0,
+            "price": 10157.83,
+            "size": 2.0
+          }
+        ],
+        "gross_btc": 1.012277757454693e-05,
+        "had_passive_or_unsupported": true,
+        "input_events": 139330,
+        "last_clock_us": 1564627378122986,
+        "latency_ms_per_hop": 250,
+        "marked_dd_btc_observed": 3.273135963276813e-05,
+        "min_cash_btc": 0.09994729053435174,
+        "net_btc": -2.9488851657335515e-05,
+        "open_units": [
+          0.0,
+          0.0
+        ],
+        "orders": [
+          {
+            "ack_us": 1564626472642010,
+            "arrival_us": 1564626472392010,
+            "contract": "this_week",
+            "direction": "sell",
+            "id": 1,
+            "price": 10040.49,
+            "remaining": 0.0,
+            "side": "sell",
+            "size": 2.0,
+            "submitted_us": 1564626472142010
+          },
+          {
+            "ack_us": 1564626473142010,
+            "arrival_us": 1564626472892010,
+            "contract": "quarter",
+            "direction": "buy",
+            "id": 2,
+            "price": 10136.0,
+            "remaining": 2.0,
+            "side": "buy",
+            "size": 2.0,
+            "submitted_us": 1564626472642010
+          },
+          {
+            "ack_us": 1564626474142010,
+            "arrival_us": 1564626473892010,
+            "contract": "quarter",
+            "direction": "buy",
+            "id": 3,
+            "price": 10138.38,
+            "remaining": 2.0,
+            "side": "buy",
+            "size": 2.0,
+            "submitted_us": 1564626473642010
+          },
+          {
+            "ack_us": 1564626475142010,
+            "arrival_us": 1564626474892010,
+            "contract": "quarter",
+            "direction": "buy",
+            "id": 4,
+            "price": 10141.39,
+            "remaining": 0.0,
+            "side": "buy",
+            "size": 2.0,
+            "submitted_us": 1564626474642010
+          },
+          {
+            "ack_us": 1564627373622986,
+            "arrival_us": 1564627373372986,
+            "contract": "this_week",
+            "direction": "closesell",
+            "id": 5,
+            "price": 10054.09,
+            "remaining": 0.0,
+            "side": "buy",
+            "size": 2.0,
+            "submitted_us": 1564627373122986
+          },
+          {
+            "ack_us": 1564627374122986,
+            "arrival_us": 1564627373872986,
+            "contract": "quarter",
+            "direction": "closebuy",
+            "id": 6,
+            "price": 10163.51,
+            "remaining": 2.0,
+            "side": "sell",
+            "size": 2.0,
+            "submitted_us": 1564627373622986
+          },
+          {
+            "ack_us": 1564627375122986,
+            "arrival_us": 1564627374872986,
+            "contract": "quarter",
+            "direction": "closebuy",
+            "id": 7,
+            "price": 10162.05,
+            "remaining": 2.0,
+            "side": "sell",
+            "size": 2.0,
+            "submitted_us": 1564627374622986
+          },
+          {
+            "ack_us": 1564627376122986,
+            "arrival_us": 1564627375872986,
+            "contract": "quarter",
+            "direction": "closebuy",
+            "id": 8,
+            "price": 10160.28,
+            "remaining": 2.0,
+            "side": "sell",
+            "size": 2.0,
+            "submitted_us": 1564627375622986
+          },
+          {
+            "ack_us": 1564627377122986,
+            "arrival_us": 1564627376872986,
+            "contract": "quarter",
+            "direction": "closebuy",
+            "id": 9,
+            "price": 10158.22,
+            "remaining": 2.0,
+            "side": "sell",
+            "size": 2.0,
+            "submitted_us": 1564627376622986
+          },
+          {
+            "ack_us": 1564627378122986,
+            "arrival_us": 1564627377872986,
+            "contract": "quarter",
+            "direction": "closebuy",
+            "id": 10,
+            "price": 10157.16,
+            "remaining": 0.0,
+            "side": "sell",
+            "size": 2.0,
+            "submitted_us": 1564627377622986
+          }
+        ],
+        "settled": true,
+        "source_flags": [
+          {
+            "color": "red",
+            "text": "diff: 93.510000",
+            "title": "S",
+            "x": 1564626473142
+          },
+          {
+            "color": "blue",
+            "text": "diff: 111.420000",
+            "title": "CS",
+            "x": 1564627374122
+          }
+        ]
+      }
+    ]
+  },
+  "source_docs": {
+    "get_orders_and_position": "https://www.fmz.com/bbs-topic/5447",
+    "okx_inverse_math": "https://www.okx.com/help/futures-pnl-calculation-rules",
+    "expiry_futures_capture": "https://docs.tardis.dev/historical-data-details/okex-futures",
+    "fmz_publisher_guide": "https://www.fmz.com/digest-topic/4211"
+  }
+}

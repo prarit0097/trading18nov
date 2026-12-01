@@ -1,0 +1,261 @@
+{
+  "coverage": [
+    [
+      4862,
+      "Excluded · published market-making scaffold lacks execution bodies",
+      "Publisher source and two upstream exports identify 16 empty function bodies, including the order, price and precision functions. The unchanged snapshot fails before loading imports. Whitespace normalization leaves the same failure. No public algorithm exists in this edition to backtest."
+    ],
+    [
+      5141,
+      "Pending · original balance and Huobi adapter history required",
+      "Whitespacing repair permits a local fixture. Duplicate balance history stops discovery before ETH and the original script requests a negative ETH Buy size. The small exchange, original balance sequence and api/Huobiapi wrappers are absent."
+    ],
+    [
+      5767,
+      "Pending · original KuMEX settings and order lifecycle required",
+      "The exact source is unchanged in three archived exports. It requires external configuration and returns negative quantities from both close-short calls. No authored configuration or authenticated historical settlement was recovered."
+    ]
+  ],
+  "results": [],
+  "source_evidence": {
+    "4862": {
+      "publisher": "https://www.fmz.com/strategy/146238",
+      "publisher_html_sha256": "ae22d1db5df44e5171feaaa4a5b71610db123e76c29420add6620eaa1cdcfb56",
+      "pinned_document_sha256": "5e4f77d1f4286923489df08d2a693963e00f818f4ea2dffe35ae26c347f8ed83",
+      "normalized_source_sha256": "748c0857bca88678d242c786157ba6ad4a39ca5c87c41bd6c6cf7f54cfa3e9c0",
+      "independent_repository_versions": {
+        "1d48e31bb824f2c47186b1ecbca183a8ce2c1846": "7042e8158b7c205e0aa582932e0d78938730f1cdef2859082bf1cd14c100d83e",
+        "c8182b234935139452bb0fc259bd4c19ffc7b580": "5e4f77d1f4286923489df08d2a693963e00f818f4ea2dffe35ae26c347f8ed83"
+      }
+    },
+    "5141": {
+      "publisher": "https://www.fmz.com/strategy/178194",
+      "publisher_html_sha256": "6c9414e02129535a31ff9c4660c87f404df7df8edfc9306816906f43562ebf39",
+      "pinned_document_sha256": "7ad9ece11b07d423ba777d502ed1f5a029e4282a498784b33fe3b67b2ac7911b",
+      "normalized_source_sha256": "ed927b3f121f3ed40e864673070db4d15c9bcef0af1983e1b0307f2ab41f87ef",
+      "independent_repository_versions": {
+        "276639d2f093ece1c8d933c9368b87985cbf2fdb": "413ef09e9c263560a7d0be125ba5d5dab07aa3cb16d927859c27406d1a3a24e0",
+        "c8182b234935139452bb0fc259bd4c19ffc7b580": "7ad9ece11b07d423ba777d502ed1f5a029e4282a498784b33fe3b67b2ac7911b"
+      }
+    },
+    "5767": {
+      "publisher": "https://www.fmz.com/strategy/207009",
+      "publisher_html_sha256": "be30b5c6dc9dba7256744f9a419272ff305b546baac069b9e31dc2f547f5e8d8",
+      "pinned_document_sha256": "d11c115ad0f3f73b210c2882bdd87c694d5f98456b924753a68ec1bd2903f8a1",
+      "normalized_source_sha256": "eac1639bbd28dd7dfdc1ba27e93b3642fe4aa85c8b554fd6f4ffd522698d1806",
+      "independent_repository_versions": {
+        "243db7e816558a875b22361fd12a3eeb29f64d54": "074a614f4d43819b44cfc422147bbb81cc8d48d44d7246366b0c83a7cd7bcdf5",
+        "515c8fd7fd83568bf903ba1e5316b39601b54621": "2bed455744fa7232567ca32366de894eba8658bb0225d8ce30dd84451afaeb51",
+        "c8182b234935139452bb0fc259bd4c19ffc7b580": "d11c115ad0f3f73b210c2882bdd87c694d5f98456b924753a68ec1bd2903f8a1"
+      }
+    }
+  },
+  "offline_controls": {
+    "4862": {
+      "plain_compile": {
+        "name": "IndentationError",
+        "message": "expected an indented block after function definition on line 30",
+        "line": 32
+      },
+      "space_only_compile": {
+        "name": "IndentationError",
+        "message": "expected an indented block after function definition on line 30",
+        "line": 32
+      },
+      "bodyless_definitions": [
+        "GetTicker",
+        "GetPV",
+        "GetDepth",
+        "GetSign",
+        "GetOrders",
+        "create_order",
+        "CancelOrder",
+        "Buy",
+        "Sell",
+        "GetRecords",
+        "GetPrecision",
+        "getrr",
+        "ordersend_shortperoid",
+        "ordersend_longperoid",
+        "send_big_order",
+        "cancel"
+      ],
+      "independent_histories_agree": true
+    },
+    "5141": {
+      "original_problem": {
+        "name": "TabError",
+        "message": "inconsistent use of tabs and spaces in indentation",
+        "line": 53
+      },
+      "tabs_only_patch": true,
+      "inputs_are_synthetic": true,
+      "unique_asset_history": {
+        "ordering": [
+          [
+            "ETH",
+            5
+          ],
+          [
+            "BTC",
+            1
+          ]
+        ],
+        "local_adapter_invocations": [
+          [
+            "Sell",
+            "BTC",
+            0.25
+          ],
+          [
+            "Buy",
+            "ETH",
+            -0.5
+          ]
+        ],
+        "local_sqlite_rows": [
+          [
+            "BTC",
+            0.25,
+            0,
+            "offline"
+          ],
+          [
+            "ETH",
+            -0.5,
+            0,
+            "offline"
+          ]
+        ]
+      },
+      "duplicate_latest_asset": {
+        "ordering": [
+          [
+            "ETH",
+            5
+          ],
+          [
+            "BTC",
+            1
+          ],
+          [
+            "BTC",
+            1
+          ]
+        ],
+        "local_adapter_invocations": [
+          [
+            "Sell",
+            "BTC",
+            0.25
+          ]
+        ],
+        "local_sqlite_rows": [
+          [
+            "BTC",
+            0.25,
+            0,
+            "offline"
+          ]
+        ]
+      }
+    },
+    "5767": {
+      "inputs_are_synthetic": true,
+      "fixture_only_venue": true,
+      "long_entry": {
+        "positions": [
+          0,
+          0
+        ],
+        "spread": 20,
+        "requests": [
+          [
+            "fixture_perpetual",
+            "buy",
+            1.0,
+            2,
+            1021.0
+          ],
+          [
+            "fixture_quarter",
+            "sell",
+            1.0,
+            2,
+            999.0
+          ]
+        ]
+      },
+      "short_entry": {
+        "positions": [
+          0,
+          0
+        ],
+        "spread": 50,
+        "requests": [
+          [
+            "fixture_perpetual",
+            "sell",
+            1.0,
+            2,
+            1049.0
+          ],
+          [
+            "fixture_quarter",
+            "buy",
+            1.0,
+            2,
+            1001.0
+          ]
+        ]
+      },
+      "close_long": {
+        "positions": [
+          2,
+          -2
+        ],
+        "spread": 36,
+        "requests": [
+          [
+            "fixture_perpetual",
+            "sell",
+            1,
+            2,
+            1037.0
+          ],
+          [
+            "fixture_quarter",
+            "buy",
+            1,
+            2,
+            999.0
+          ]
+        ]
+      },
+      "close_short": {
+        "positions": [
+          -2,
+          2
+        ],
+        "spread": 34,
+        "requests": [
+          [
+            "fixture_perpetual",
+            "buy",
+            1,
+            -2,
+            1033.0
+          ],
+          [
+            "fixture_quarter",
+            "sell",
+            1,
+            -2,
+            1001.0
+          ]
+        ]
+      }
+    }
+  },
+  "scope": "Every request in the executable controls is intercepted locally. These are source and interface tests with no market settlement, returns, win rate or drawdown."
+}

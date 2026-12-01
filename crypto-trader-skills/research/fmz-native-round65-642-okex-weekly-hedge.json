@@ -1,0 +1,625 @@
+{
+  "coverage": [
+    [
+      642,
+      "Pending - original CMC quote chronology and weekly hedge settlement",
+      "Original OKEX USDT spot and inverse weekly futures names, entry and exit gates, FX dependency and chart controls are verified. No entry was possible within the same publisher's daily Tether/USD bounds on 55,351 fresh paired 2019-08-01 BTC/ETH polls. A cadence-matched legacy CoinMarketCap FX response tape, qualifying historical entry and convergent paired settlement remain missing. BTC/ETH win rate, P&L and drawdown are unmeasured."
+    ]
+  ],
+  "results": [],
+  "metrics": {
+    "completedTrades": null,
+    "winRate": null,
+    "grossPnl": null,
+    "netPnl": null,
+    "maxDrawdown": null
+  },
+  "source": {
+    "id": 642,
+    "name": "OKEX\u671f\u73b0\u5bf9\u51b2",
+    "source": "https://github.com/fmzquant/strategies/blob/7853bb2bf262c4567ac238d3552d97f0e50cb801/OKEX%E6%9C%9F%E7%8E%B0%E5%AF%B9%E5%86%B2.md",
+    "original_status": "FMZ native offline replay pending",
+    "original_reason": "Deployment or host API references GetCommand, HttpQuery, _G",
+    "status": "FMZ native offline replay pending",
+    "reason": "Deployment or host API references GetCommand, HttpQuery, _G",
+    "selected_report": null,
+    "checks": [],
+    "pinned_document_sha256": "15796d64a8ac503d51cc215f13c64e8ac0201746b10817f1b7e3133625634f6f",
+    "review_disposition": "Pinned source hash verified. Prior dependency retained."
+  },
+  "publisher": "larry_super",
+  "publisher_url": "https://www.fmz.com/strategy/157269",
+  "publisher_html_sha256": "bc6a1e1a683a496ed1f21b729ab7afad2e9e36970a858b4f557f800ca9c6e6ef",
+  "source_last_modified_as_displayed": "2019-07-16 14:06:39",
+  "official_refs": {
+    "spot_archive": "https://docs.tardis.dev/historical-data-details/okex",
+    "futures_archive": "https://docs.tardis.dev/historical-data-details/okex-futures",
+    "cmc_quote_docs": "https://coinmarketcap.com/api/resources/how-to-retrieve-historical-price-quotes-for-any-coin/",
+    "cmc_public_daily": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=825&convertId=2781&timeStart=1564531200&timeEnd=1564704000",
+    "cmc_v2_exact_source_url": "https://api.coinmarketcap.com/v2/ticker/825/",
+    "archived_guide_url": "https://www.pcclean.io/7w0e"
+  },
+  "scope": {
+    "settings": {
+      "venue_adapters": [
+        "OKEX",
+        "Futures_OKCoin"
+      ],
+      "margin_type_in_comments": "cross",
+      "futures_selection": "this_week",
+      "leverage": 10,
+      "poll_ms": 3000,
+      "order_wait_trigger_ms": 10000,
+      "fee_per_leg": 0.001,
+      "desired_extra_return": 0.01,
+      "basis_entry_strictly_over": 0.015,
+      "basis_exit_at_most": 0.001,
+      "futures_contract_face_usd": {
+        "BTC": 100,
+        "ETH": 10
+      },
+      "base_amount_target": {
+        "BTC": 0.05,
+        "ETH": 0.5
+      },
+      "trade_logging": false
+    },
+    "capture_date": "2019-08-01 UTC, first no-key full market day after this published revision",
+    "capture_symbols": [
+      "BTC-USDT",
+      "ETH-USDT",
+      "BTC-USD-190802",
+      "ETH-USD-190802",
+      "USDT/USD"
+    ],
+    "selector_note": "On Thursday 2019-08-01, the equally dated Friday contracts expire 2019-08-02 and are the matching nearest live this_week maturity. The spot/futures names match the precision and sizing dictionaries. The source comment uses a BCH/USDC setup example, while the implementation price and FX maps use USDT and the publisher explicitly advertises BTC/ETH support.",
+    "polling": "3 s causal grid, receive timestamp no later than decision. Maximum input ages 30 s both last prints, 3 s both five-level books, 120 s Kraken conversion proxy. Invalid or stale input rows excluded. Polling grid and staleness are offline study settings.",
+    "fx_diagnostic": "Kraken USDT/USD trade quotes are an explicitly alternate causal proxy. The CMC website same-day low/high is retrospective sensitivity only, and is not fed to an executing strategy. Its published revised daily aggregate cannot establish the legacy v2 request-time value.",
+    "original_data_availability": "Legacy CMC v2 returned HTTP 403 for the exact source URL from this host, and checked CDX endpoint spellings returned no rows. The author guide shortlink returned HTTP 404 and its checked public CDX request returned no rows.",
+    "execution": "Source snapshots B ticker/depth before it submits the spot leg. It blocks in force_limited_order until the spot order is cleared, then submits the weekly inverse leg using the earlier book. It checks for partial fills after more than 10 s and reprices; order queue and one-leg carry therefore matter. Futures disappearance may cause a forced spot unwind. Both entry and ordinary exit use two separate orders.",
+    "charts": "clearprofitchart resets chart, logprofit emits and persists combined Stocks balance. That value cannot be used as realized USD P&L."
+  },
+  "evidence": {
+    "source_canonical_sha256": "89881d651795063dcd41ddeb2289c588cc115fe679cb98878bf0b8ba5d29d4df",
+    "pinned_document_sha256": "15796d64a8ac503d51cc215f13c64e8ac0201746b10817f1b7e3133625634f6f",
+    "publisher_matches_exact": true,
+    "publisher_matches_ignoring_trailing_whitespace": true,
+    "archives": {
+      "kraken-usdt-usd-trades.gz": {
+        "url": "https://datasets.tardis.dev/v1/kraken/trades/2019/08/01/USDT-USD.csv.gz",
+        "sha256": "915713197b94b995481f51c2e587f798cf7b495290509d89fd2ed0f793b1db5d",
+        "rows": 1166,
+        "first_receive_us": 1564617775089327,
+        "last_receive_us": 1564702899567277
+      },
+      "BTC-USDT-trades.gz": {
+        "url": "https://datasets.tardis.dev/v1/okex/trades/2019/08/01/BTC-USDT.csv.gz",
+        "sha256": "07124affa3ef5e2d3ae4df0d02c34afd802f21d59d5aceac5de3647a742a34f0",
+        "rows": 228510,
+        "first_receive_us": 1564617602736575,
+        "last_receive_us": 1564703997517155
+      },
+      "BTC-USD-190802-trades.gz": {
+        "url": "https://datasets.tardis.dev/v1/okex-futures/trades/2019/08/01/BTC-USD-190802.csv.gz",
+        "sha256": "d40c8877742ccb898f5a1bc2749604663634834c9a915190043afd51346daca2",
+        "rows": 95093,
+        "first_receive_us": 1564617601861534,
+        "last_receive_us": 1564703980360642
+      },
+      "BTC-USDT-books.gz": {
+        "url": "https://datasets.tardis.dev/v1/okex/book_snapshot_5/2019/08/01/BTC-USDT.csv.gz",
+        "sha256": "370b9aede79aadb3c53eed92766046f5690e1133eed90be9805d1a24039bb48a",
+        "rows": 490448,
+        "first_receive_us": 1564617602734668,
+        "last_receive_us": 1564703999996476
+      },
+      "BTC-USD-190802-books.gz": {
+        "url": "https://datasets.tardis.dev/v1/okex-futures/book_snapshot_5/2019/08/01/BTC-USD-190802.csv.gz",
+        "sha256": "48148e52bb9adc76263d35fa4385150d173af87fcbea6d0ea825420c3c6f84db",
+        "rows": 546522,
+        "first_receive_us": 1564617601629106,
+        "last_receive_us": 1564703999789915
+      },
+      "ETH-USDT-trades.gz": {
+        "url": "https://datasets.tardis.dev/v1/okex/trades/2019/08/01/ETH-USDT.csv.gz",
+        "sha256": "b33524e7d0131fbab31cf667c325ed2190063ec59f87dca5e9d94a6d9671d8b4",
+        "rows": 133480,
+        "first_receive_us": 1564617602736597,
+        "last_receive_us": 1564703998161461
+      },
+      "ETH-USD-190802-trades.gz": {
+        "url": "https://datasets.tardis.dev/v1/okex-futures/trades/2019/08/01/ETH-USD-190802.csv.gz",
+        "sha256": "3b8d013520cb3eac5f4aa6969e91982da7864179edcd5d6d56189ab6ccfdb3ac",
+        "rows": 44826,
+        "first_receive_us": 1564617601861877,
+        "last_receive_us": 1564703976639702
+      },
+      "ETH-USDT-books.gz": {
+        "url": "https://datasets.tardis.dev/v1/okex/book_snapshot_5/2019/08/01/ETH-USDT.csv.gz",
+        "sha256": "8cf06cde020843fc0e94aff8d66e41a0768072293c4db0f97921fc4ba15b28ab",
+        "rows": 458701,
+        "first_receive_us": 1564617602734767,
+        "last_receive_us": 1564703999909193
+      },
+      "ETH-USD-190802-books.gz": {
+        "url": "https://datasets.tardis.dev/v1/okex-futures/book_snapshot_5/2019/08/01/ETH-USD-190802.csv.gz",
+        "sha256": "c4d8338e4396090fccdbc892ba7d8f7db4423aaeabf2a846008fd3f0f2153afc",
+        "rows": 557562,
+        "first_receive_us": 1564617601861120,
+        "last_receive_us": 1564703999925753
+      }
+    },
+    "scans": {
+      "BTC": {
+        "polls": 28800,
+        "usable_venue_rows": 28341,
+        "usable_kraken_proxy_rows": 6092,
+        "proxy_entry_opportunities": 0,
+        "proxy_basis_exit_windows": 2550,
+        "cmc_range_possible_entry_opportunities": 0,
+        "cmc_range_robust_entry_opportunities": 0,
+        "proxy_stale_fx": 22249,
+        "widest_absolute_proxy_basis": {
+          "basis": 0.003652706365486953,
+          "asof": "2019-08-01T06:34:24+00:00",
+          "spot": 9884.8,
+          "future": 9917.93,
+          "fx": 0.9997
+        },
+        "largest_robust_margin_vs_entry": {
+          "basis": 0,
+          "asof": "2019-08-01T00:00:03+00:00"
+        }
+      },
+      "ETH": {
+        "polls": 28800,
+        "usable_venue_rows": 27010,
+        "usable_kraken_proxy_rows": 5923,
+        "proxy_entry_opportunities": 0,
+        "proxy_basis_exit_windows": 3931,
+        "cmc_range_possible_entry_opportunities": 0,
+        "cmc_range_robust_entry_opportunities": 0,
+        "proxy_stale_fx": 21087,
+        "widest_absolute_proxy_basis": {
+          "basis": -0.003648833994896722,
+          "asof": "2019-08-01T01:31:57+00:00",
+          "spot": 212.06,
+          "future": 211.413,
+          "fx": 1.0006
+        },
+        "largest_robust_margin_vs_entry": {
+          "basis": 0.0023308189829838676,
+          "asof": "2019-08-01T01:31:57+00:00"
+        }
+      }
+    },
+    "cmc_daily_ohlc_ex_post_only": {
+      "name": "2781",
+      "open": 1.0035545961,
+      "high": 1.0091895947,
+      "low": 0.9992781131,
+      "close": 1.0060683851,
+      "volume": 17335442456.8,
+      "marketCap": 4050895289.40092,
+      "circulatingSupply": 4026461172.54,
+      "timestamp": "2019-08-01T23:59:59.999Z"
+    },
+    "cmc_prior_close": 1.0037499063
+  },
+  "native_runtime": {
+    "unchanged_source": true,
+    "fresh_offline_zero_asset_accounts": true,
+    "chart_command_checks": [
+      {
+        "asset": "BTC",
+        "case": "widest",
+        "asof": "2019-08-01T06:34:24+00:00",
+        "spot_trade_id": "1847593964",
+        "future_trade_id": "3270591128567816",
+        "statuses": [
+          {
+            "basis": 0.003652706365486953,
+            "entry": 0.015,
+            "counters": "0/0/0",
+            "fx": 0.9997,
+            "exit": 0.001
+          },
+          {
+            "basis": 0.003652706365486953,
+            "entry": 0.015,
+            "counters": "0/0/0",
+            "fx": 0.9997,
+            "exit": 0.001
+          }
+        ],
+        "callLog": [
+          [
+            "contract",
+            "this_week"
+          ],
+          [
+            "margin",
+            10
+          ],
+          [
+            "contract",
+            "this_week"
+          ],
+          [
+            "margin",
+            10
+          ],
+          [
+            "contract",
+            "this_week"
+          ],
+          [
+            "margin",
+            10
+          ]
+        ],
+        "attempts": [],
+        "recorded": [
+          [
+            "persist",
+            "pre_profit"
+          ],
+          [
+            "reset_chart"
+          ],
+          [
+            "log_profit",
+            0
+          ],
+          [
+            "persist",
+            "pre_profit",
+            0
+          ]
+        ]
+      },
+      {
+        "asset": "BTC",
+        "case": "first",
+        "asof": "2019-08-01T00:02:57+00:00",
+        "spot_trade_id": "1846288419",
+        "future_trade_id": "3269051946729473",
+        "statuses": [
+          {
+            "basis": 0.0015143279750148989,
+            "entry": 0.015,
+            "counters": "0/0/0",
+            "fx": 1.0004,
+            "exit": 0.001
+          },
+          {
+            "basis": 0.0015143279750148989,
+            "entry": 0.015,
+            "counters": "0/0/0",
+            "fx": 1.0004,
+            "exit": 0.001
+          }
+        ],
+        "callLog": [
+          [
+            "contract",
+            "this_week"
+          ],
+          [
+            "margin",
+            10
+          ],
+          [
+            "contract",
+            "this_week"
+          ],
+          [
+            "margin",
+            10
+          ],
+          [
+            "contract",
+            "this_week"
+          ],
+          [
+            "margin",
+            10
+          ]
+        ],
+        "attempts": [],
+        "recorded": [
+          [
+            "persist",
+            "pre_profit"
+          ],
+          [
+            "reset_chart"
+          ],
+          [
+            "log_profit",
+            0
+          ],
+          [
+            "persist",
+            "pre_profit",
+            0
+          ]
+        ]
+      },
+      {
+        "asset": "BTC",
+        "case": "convergence",
+        "asof": "2019-08-01T00:09:15+00:00",
+        "spot_trade_id": "1846321372",
+        "future_trade_id": "3269076877803539",
+        "statuses": [
+          {
+            "basis": 0.0005671663941311174,
+            "entry": 0.015,
+            "counters": "0/0/0",
+            "fx": 1.0006,
+            "exit": 0.001
+          },
+          {
+            "basis": 0.0005671663941311174,
+            "entry": 0.015,
+            "counters": "0/0/0",
+            "fx": 1.0006,
+            "exit": 0.001
+          }
+        ],
+        "callLog": [
+          [
+            "contract",
+            "this_week"
+          ],
+          [
+            "margin",
+            10
+          ],
+          [
+            "contract",
+            "this_week"
+          ],
+          [
+            "margin",
+            10
+          ],
+          [
+            "contract",
+            "this_week"
+          ],
+          [
+            "margin",
+            10
+          ]
+        ],
+        "attempts": [],
+        "recorded": [
+          [
+            "persist",
+            "pre_profit"
+          ],
+          [
+            "reset_chart"
+          ],
+          [
+            "log_profit",
+            0
+          ],
+          [
+            "persist",
+            "pre_profit",
+            0
+          ]
+        ]
+      },
+      {
+        "asset": "ETH",
+        "case": "widest",
+        "asof": "2019-08-01T01:31:57+00:00",
+        "spot_trade_id": "2042235058",
+        "future_trade_id": "3269402072416273",
+        "statuses": [
+          {
+            "basis": -0.003648833994896722,
+            "entry": 0.015,
+            "counters": "0/0/0",
+            "fx": 1.0006,
+            "exit": 0.001
+          },
+          {
+            "basis": -0.003648833994896722,
+            "entry": 0.015,
+            "counters": "0/0/0",
+            "fx": 1.0006,
+            "exit": 0.001
+          }
+        ],
+        "callLog": [
+          [
+            "contract",
+            "this_week"
+          ],
+          [
+            "margin",
+            10
+          ],
+          [
+            "contract",
+            "this_week"
+          ],
+          [
+            "margin",
+            10
+          ],
+          [
+            "contract",
+            "this_week"
+          ],
+          [
+            "margin",
+            10
+          ]
+        ],
+        "attempts": [],
+        "recorded": [
+          [
+            "persist",
+            "pre_profit"
+          ],
+          [
+            "reset_chart"
+          ],
+          [
+            "log_profit",
+            0
+          ],
+          [
+            "persist",
+            "pre_profit",
+            0
+          ]
+        ]
+      },
+      {
+        "asset": "ETH",
+        "case": "first",
+        "asof": "2019-08-01T00:02:57+00:00",
+        "spot_trade_id": "2041922056",
+        "future_trade_id": "3269052075442186",
+        "statuses": [
+          {
+            "basis": 0.0007676497028175031,
+            "entry": 0.015,
+            "counters": "0/0/0",
+            "fx": 1.0004,
+            "exit": 0.001
+          },
+          {
+            "basis": 0.0007676497028175031,
+            "entry": 0.015,
+            "counters": "0/0/0",
+            "fx": 1.0004,
+            "exit": 0.001
+          }
+        ],
+        "callLog": [
+          [
+            "contract",
+            "this_week"
+          ],
+          [
+            "margin",
+            10
+          ],
+          [
+            "contract",
+            "this_week"
+          ],
+          [
+            "margin",
+            10
+          ],
+          [
+            "contract",
+            "this_week"
+          ],
+          [
+            "margin",
+            10
+          ]
+        ],
+        "attempts": [],
+        "recorded": [
+          [
+            "persist",
+            "pre_profit"
+          ],
+          [
+            "reset_chart"
+          ],
+          [
+            "log_profit",
+            0
+          ],
+          [
+            "persist",
+            "pre_profit",
+            0
+          ]
+        ]
+      },
+      {
+        "asset": "ETH",
+        "case": "convergence",
+        "asof": "2019-08-01T00:02:57+00:00",
+        "spot_trade_id": "2041922056",
+        "future_trade_id": "3269052075442186",
+        "statuses": [
+          {
+            "basis": 0.0007676497028175031,
+            "entry": 0.015,
+            "counters": "0/0/0",
+            "fx": 1.0004,
+            "exit": 0.001
+          },
+          {
+            "basis": 0.0007676497028175031,
+            "entry": 0.015,
+            "counters": "0/0/0",
+            "fx": 1.0004,
+            "exit": 0.001
+          }
+        ],
+        "callLog": [
+          [
+            "contract",
+            "this_week"
+          ],
+          [
+            "margin",
+            10
+          ],
+          [
+            "contract",
+            "this_week"
+          ],
+          [
+            "margin",
+            10
+          ],
+          [
+            "contract",
+            "this_week"
+          ],
+          [
+            "margin",
+            10
+          ]
+        ],
+        "attempts": [],
+        "recorded": [
+          [
+            "persist",
+            "pre_profit"
+          ],
+          [
+            "reset_chart"
+          ],
+          [
+            "log_profit",
+            0
+          ],
+          [
+            "persist",
+            "pre_profit",
+            0
+          ]
+        ]
+      }
+    ],
+    "first_and_repeat_sha256": "404a91c19aa59caa755167f6e9c2ba0c1b99a3a8206fd3db16b599c33dca8ed0"
+  },
+  "remaining_dependency": "Locate contemporaneous old CMC response vintages at 3s order-poll cadence, or an explicitly accepted interval-based proxy, on a day with a witnessed >1.5% basis and <=0.1% convergence. With an archived market opportunity, reconstruct sequential fills, inverse contract collateral and liquidation/expiry accounting before scoring."
+}

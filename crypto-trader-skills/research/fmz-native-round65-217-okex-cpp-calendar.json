@@ -1,0 +1,375 @@
+{
+  "coverage": [
+    [
+      217,
+      "Pending - original weekly/quarterly test settlement and fill history",
+      "Original publisher source, test configuration and an August 2019 BTC screenshot order excerpt were recovered, and the pinned C++ hedge decisions were independently replayed on a synchronized 2019-08-01 OKEX weekly/September-quarter market sample. The screenshot day's exact archived tape and original FMZ tester fills were not available, so independent BTC/ETH win rate, P&L and drawdown remain unmeasured."
+    ]
+  ],
+  "results": [],
+  "metrics": {
+    "completedTrades": null,
+    "winRate": null,
+    "grossPnl": null,
+    "netPnl": null,
+    "maxDrawdown": null
+  },
+  "source": {
+    "id": 217,
+    "name": "C\u671f\u8d27\u9ad8\u9891\u5957\u5e01\u7b56\u7565OKEX-Websocket\u7248",
+    "source": "https://github.com/fmzquant/strategies/blob/7853bb2bf262c4567ac238d3552d97f0e50cb801/C%E6%9C%9F%E8%B4%A7%E9%AB%98%E9%A2%91%E5%A5%97%E5%B8%81%E7%AD%96%E7%95%A5OKEX-Websocket%E7%89%88.md",
+    "original_status": "FMZ native offline replay pending",
+    "original_reason": "C++ OKEX high-frequency calendar hedge needs the original synchronized expiry contracts, bid/ask depth and socket/order execution state.",
+    "status": "FMZ native offline replay pending",
+    "reason": "C++ OKEX high-frequency calendar hedge needs the original synchronized expiry contracts, bid/ask depth and socket/order execution state.",
+    "selected_report": null,
+    "checks": [],
+    "pinned_document_sha256": "a035282ae76e4b22b68e72a0df800e0511adf720017b9011fbd15a0a4e74f5f9",
+    "review_disposition": "Pinned source hash verified. Prior dependency retained."
+  },
+  "publisher": "FMZ Quant - Xiao Xiao Meng",
+  "publisher_strategy_url": "https://www.fmz.com/strategy/163447",
+  "publisher_guide_url": "https://www.fmz.com/digest-topic/4211",
+  "official_ta": "https://www.fmz.com/bbs-topic/5447#highest-period-highest-price",
+  "official_data_archive": "https://docs.tardis.dev/historical-data-details/okex-futures",
+  "historical_settings": {
+    "period": "1m FMZ backtest input",
+    "d_period_seconds": 30,
+    "start": "2019-07-22 00:00:00",
+    "end": "2019-08-21 00:00:00",
+    "venue": "Futures_OKCoin",
+    "instrument": "BTC_USD",
+    "stocks_btc": 0.1,
+    "fee_percent_as_authored": [
+      0.02,
+      0.05
+    ],
+    "instrument_a": "this_week",
+    "instrument_b": "quarter",
+    "n_period": 200,
+    "leave_period": 100,
+    "add_max": 3,
+    "stop_loss_spread_usd": 20,
+    "target_spread_usd": 50,
+    "open_contracts": 2,
+    "slide_price_per_leg_usd": 1,
+    "max_delay_ms": 500
+  },
+  "evidence": {
+    "source_archive_comparisons": {
+      "20190923044453": {
+        "source_sha256": "47d6224ff307e915ac24550dabcf10f49c4e966294e26ba6bc4b5699a2966206",
+        "diff": [
+          "--- \n",
+          "+++ \n",
+          "@@ -381,7 +381,7 @@\n",
+          "     double _holdAmount = 0;",
+          "     bool _isCover = false;",
+          "     bool _needCheckOrder = true;",
+          "-    Chart _c = Chart(\"{}\");",
+          "+    Chart _c = Chart(\"\");",
+          " };",
+          " inline unsigned char toHex(unsigned char x) {",
+          "     return  x > 9 ? x + 55 : x + 48;",
+          "@@ -409,6 +409,8 @@\n",
+          "     return strTemp;",
+          " }",
+          " uint64_t _Time(string &s) {",
+          "+    // \u6d4b\u8bd5",
+          "+    // Log(s);",
+          "     tm t_init;",
+          "     t_init.tm_year  = 70;",
+          "     t_init.tm_mon   = 0;",
+          "@@ -429,6 +431,7 @@\n",
+          "     return uint64_t(mktime(&t))*1000+ms-uint64_t(mktime(&t_init))*1000;",
+          " }",
+          " void main() {",
+          "+    // \u6d4b\u8bd5",
+          "     // exchange.IO(\"base\", \"https://www.okex.me\");   // \u6d4b\u8bd5",
+          "     if (IsSetProxy) {",
+          "         exchange.SetProxy(Proxy);",
+          "@@ -461,9 +464,7 @@\n",
+          "     string realSymbolB = exchange.SetContractType(symbolB)[\"instrument\"];",
+          "     string qs = urlencode(json({{\"op\", \"subscribe\"}, {\"args\", {\"futures/depth5:\" + realSymbolA, \"futures/depth5:\" + realSymbolB}}}).dump());",
+          "     Log(\"try connect to websocket\");",
+          "-    // wss://real.OKEx.com:8443/ws/v3",
+          "-    auto ws = Dial(\"wss://real.okex.com:8443/ws/v3|compress=gzip_raw&mode=recv&reconnect=true&payload=\"+qs);",
+          "-    // auto ws = Dial(\"wss://real.okex.me:8443/ws/v3|compress=gzip_raw&mode=recv&reconnect=true&payload=\"+qs);",
+          "+    auto ws = Dial(\"wss://real.okex.com:10442/ws/v3|compress=gzip_raw&mode=recv&reconnect=true&payload=\"+qs);",
+          "     Log(\"connect to websocket success\");",
+          "     Depth depthA, depthB;",
+          "     auto fillDepth = [](json &data, Depth &d) {",
+          "@@ -477,7 +478,8 @@\n",
+          "     string timeB;",
+          "     while (true) {",
+          "         auto buf = ws.read();",
+          "-        // Log(\"buf:\", buf);   // \u6d4b\u8bd5",
+          "+        // \u6d4b\u8bd5",
+          "+        // Log(\"buf:\", buf);",
+          "         json obj;",
+          "         try {",
+          "             obj = json::parse(buf);",
+          "@@ -501,6 +503,7 @@\n",
+          "         if (depthA.Valid && depthB.Valid) {",
+          "             auto diffA = uint64_t(UnixNano()/1000000)-_Time(timeA);",
+          "             auto diffB = uint64_t(UnixNano()/1000000)-_Time(timeB);",
+          "+            // Log(\"diffA:\", diffA, \"diffB:\", diffB);  // \u6d4b\u8bd5",
+          "             if (diffA > MaxDelay || diffB > MaxDelay) {",
+          "                 continue;",
+          "             }"
+        ],
+        "archive": "https://web.archive.org/web/20190923044453id_/https://www.fmz.com/strategy/163447"
+      },
+      "20191112103424": {
+        "source_sha256": "47d6224ff307e915ac24550dabcf10f49c4e966294e26ba6bc4b5699a2966206",
+        "diff": [
+          "--- \n",
+          "+++ \n",
+          "@@ -381,7 +381,7 @@\n",
+          "     double _holdAmount = 0;",
+          "     bool _isCover = false;",
+          "     bool _needCheckOrder = true;",
+          "-    Chart _c = Chart(\"{}\");",
+          "+    Chart _c = Chart(\"\");",
+          " };",
+          " inline unsigned char toHex(unsigned char x) {",
+          "     return  x > 9 ? x + 55 : x + 48;",
+          "@@ -409,6 +409,8 @@\n",
+          "     return strTemp;",
+          " }",
+          " uint64_t _Time(string &s) {",
+          "+    // \u6d4b\u8bd5",
+          "+    // Log(s);",
+          "     tm t_init;",
+          "     t_init.tm_year  = 70;",
+          "     t_init.tm_mon   = 0;",
+          "@@ -429,6 +431,7 @@\n",
+          "     return uint64_t(mktime(&t))*1000+ms-uint64_t(mktime(&t_init))*1000;",
+          " }",
+          " void main() {",
+          "+    // \u6d4b\u8bd5",
+          "     // exchange.IO(\"base\", \"https://www.okex.me\");   // \u6d4b\u8bd5",
+          "     if (IsSetProxy) {",
+          "         exchange.SetProxy(Proxy);",
+          "@@ -461,9 +464,7 @@\n",
+          "     string realSymbolB = exchange.SetContractType(symbolB)[\"instrument\"];",
+          "     string qs = urlencode(json({{\"op\", \"subscribe\"}, {\"args\", {\"futures/depth5:\" + realSymbolA, \"futures/depth5:\" + realSymbolB}}}).dump());",
+          "     Log(\"try connect to websocket\");",
+          "-    // wss://real.OKEx.com:8443/ws/v3",
+          "-    auto ws = Dial(\"wss://real.okex.com:8443/ws/v3|compress=gzip_raw&mode=recv&reconnect=true&payload=\"+qs);",
+          "-    // auto ws = Dial(\"wss://real.okex.me:8443/ws/v3|compress=gzip_raw&mode=recv&reconnect=true&payload=\"+qs);",
+          "+    auto ws = Dial(\"wss://real.okex.com:10442/ws/v3|compress=gzip_raw&mode=recv&reconnect=true&payload=\"+qs);",
+          "     Log(\"connect to websocket success\");",
+          "     Depth depthA, depthB;",
+          "     auto fillDepth = [](json &data, Depth &d) {",
+          "@@ -477,7 +478,8 @@\n",
+          "     string timeB;",
+          "     while (true) {",
+          "         auto buf = ws.read();",
+          "-        // Log(\"buf:\", buf);   // \u6d4b\u8bd5",
+          "+        // \u6d4b\u8bd5",
+          "+        // Log(\"buf:\", buf);",
+          "         json obj;",
+          "         try {",
+          "             obj = json::parse(buf);",
+          "@@ -501,6 +503,7 @@\n",
+          "         if (depthA.Valid && depthB.Valid) {",
+          "             auto diffA = uint64_t(UnixNano()/1000000)-_Time(timeA);",
+          "             auto diffB = uint64_t(UnixNano()/1000000)-_Time(timeB);",
+          "+            // Log(\"diffA:\", diffA, \"diffB:\", diffB);  // \u6d4b\u8bd5",
+          "             if (diffA > MaxDelay || diffB > MaxDelay) {",
+          "                 continue;",
+          "             }"
+        ],
+        "archive": "https://web.archive.org/web/20191112103424id_/https://www.fmz.com/strategy/163447"
+      },
+      "20200926012959": {
+        "source_sha256": "447856bf5b6199261b3d45d73b9322a9b727875d86e6d16c9c0105bf256e7590",
+        "diff": [],
+        "archive": "https://web.archive.org/web/20200926012959id_/https://www.fmz.com/strategy/163447"
+      },
+      "20210118161901": {
+        "source_sha256": "447856bf5b6199261b3d45d73b9322a9b727875d86e6d16c9c0105bf256e7590",
+        "diff": [],
+        "archive": "https://web.archive.org/web/20210118161901id_/https://www.fmz.com/strategy/163447"
+      }
+    },
+    "hedge_extract_sha256": "18e59c4e805c60cb4326968976c2d4f41420a7df36ed5e7dc0a9f4e99633dd00",
+    "archives": {
+      "BTC-USD-190802-books.gz": {
+        "sha256": "48148e52bb9adc76263d35fa4385150d173af87fcbea6d0ea825420c3c6f84db",
+        "bytes": 13047648
+      },
+      "quarter-books.gz": {
+        "sha256": "2d5d4c61d145c71eec56a2fcf96ab318f9b375540e5b736c222767924b218655",
+        "bytes": 16488571
+      },
+      "BTC-USD-190802-trades.gz": {
+        "sha256": "d40c8877742ccb898f5a1bc2749604663634834c9a915190043afd51346daca2",
+        "bytes": 1408773
+      },
+      "quarter-trades.gz": {
+        "sha256": "ff4164e4cfad04faa04f1522cd03827fb06002ba370705ab606927fc1b524abd",
+        "bytes": 5311879
+      }
+    },
+    "observation_counts": [
+      546522,
+      645808
+    ],
+    "first_local_receive": [
+      1564617601629106,
+      1564617601663247
+    ],
+    "last_local_receive": [
+      1564703999789915,
+      1564703999944724
+    ],
+    "capture_symbols": [
+      "BTC-USD-190802",
+      "BTC-USD-190927"
+    ],
+    "original_screenshots": {
+      "backtest-a.png": {
+        "url": "https://www.fmz.com/upload/asset/165549c612d8ba5ae550.png",
+        "sha256": "0c87e1017dea29b018c3f6f8e625d3b3de076a90bf077c6329b4a7b28e5ec01c"
+      },
+      "backtest-b.png": {
+        "url": "https://www.fmz.com/upload/asset/168d0e671a56094b28c3.png",
+        "sha256": "5bfe6ea20dcb5993954c70eaf08df83305138b6f11e025c03c10bb73e66188b8"
+      },
+      "backtest-c.png": {
+        "url": "https://www.fmz.com/upload/asset/170dcc772a1925d46885.png",
+        "sha256": "6c05879f68a0e56bb68bc05c9de06758527cb6fd4acee492903eb2fb0e5a74b0"
+      }
+    },
+    "author_log_witness": {
+      "timestamp_timezone": "Publisher screenshot wall time, timezone unspecified",
+      "requested_order_intents": [
+        {
+          "time": "2019-08-20 23:11:58",
+          "contract": "quarter",
+          "direction": "open_short",
+          "limit": 10778.49,
+          "contracts": 4
+        },
+        {
+          "time": "2019-08-20 23:11:58",
+          "contract": "this_week",
+          "direction": "open_long",
+          "limit": 10655.45,
+          "contracts": 4
+        },
+        {
+          "time": "2019-08-20 23:12:03",
+          "contract": "this_week",
+          "direction": "open_long",
+          "limit": 10677.35,
+          "contracts": 4
+        },
+        {
+          "time": "2019-08-20 23:30:06",
+          "contract": "quarter",
+          "direction": "close_short",
+          "limit": 10794.04,
+          "contracts": 6
+        },
+        {
+          "time": "2019-08-20 23:30:06",
+          "contract": "this_week",
+          "direction": "close_long",
+          "limit": 10709.73,
+          "contracts": 6
+        }
+      ],
+      "cancellation_seen": "2019-08-20 23:12:00",
+      "opening_spread_long": 125.04,
+      "closing_spread_short": 82.31,
+      "derived_sliding_limit_offset_per_leg_usd": 1,
+      "publisher_plot_btc_original_balance": 0.1,
+      "publisher_log_btc_result_balance": 0.11424267,
+      "publisher_reported_win_pct": 60.115,
+      "publisher_reported_equity_chart_max_drawdown_pct": 0.413,
+      "publisher_reported_floating_chart_max_drawdown_pct": 0.358,
+      "scope": "Historical FMZ tester screenshots only. These figures are not independent results and lack a full execution ledger or realized before-fee/after-fee cohort mapping."
+    },
+    "independent_decimal_route_check": {
+      "action": "S",
+      "time_us": 1564626472142010,
+      "time": "2019-08-01T02:27:52.142010+00:00",
+      "input_events": 126913,
+      "accepted": 122243,
+      "delayed": 4669,
+      "best_books": [
+        [
+          "1564626471971000",
+          "10041.49",
+          "10042",
+          "15",
+          "22"
+        ],
+        [
+          "1564626471857000",
+          "10134.99",
+          "10135",
+          "328",
+          "537"
+        ]
+      ],
+      "long_spread": "92.99",
+      "long_entry_threshold": "113.90",
+      "short_spread": "93.51",
+      "short_entry_threshold": "94.63"
+    },
+    "native_replay": {
+      "causal_gate_passes": 122243,
+      "causal_gate_skips": 4669,
+      "clock_us": 1564626472142010,
+      "firstFlag": {
+        "color": "red",
+        "text": "diff: 93.510000",
+        "title": "S",
+        "x": 1564626472142
+      },
+      "input_events": 126913,
+      "orders_are_intents_only": [
+        {
+          "asof_us": 1564626472142010,
+          "contract": "this_week",
+          "direction": "sell",
+          "limit": 10040.49,
+          "side": "sell",
+          "size": 2.0
+        },
+        {
+          "asof_us": 1564626472142010,
+          "contract": "quarter",
+          "direction": "buy",
+          "limit": 10136.0,
+          "side": "buy",
+          "size": 2.0
+        }
+      ],
+      "snapshot_source_us": [
+        1564626471971000,
+        1564626471857000
+      ],
+      "first_repeat_sha256": "74cefb88579d91c432478ba46f64f7b0fc26c3befc482a37738834410f61c3d4"
+    },
+    "reproducibility_files": {
+      "replay.cpp": "09f65c3c15c5fc7ef2d1dcd5644e80a37dae4ac1a6b775b21e92a7ef127da855",
+      "stage.py": "861b58830c120b5b0dc74576f58ceb6466c6fe5046869e357fee64927d8dda5f",
+      "hedge.inc": "2da02c15eba8fc815633190fae0acb07c7159d9026d54d5298b2495ea8dcacc6",
+      "screen.py": "54e89856ae2d743a7f109b3ab288a0a4f65abe72410993ab8a378fb88481282e",
+      "sandbox.ps1": "91523a117767eec3d624a4dd02ae33149992887e9c6ae3d673e409af70339369"
+    }
+  },
+  "scope": {
+    "archived_source": "2020 and 2021 strategy archive snapshots match the pinned C++ after insignificant whitespace. 2019 archive differs in chart constructor value, websocket port 10442 vs 8443 and comments. The decision conditions match.",
+    "backtest_path": "The strategy's IsVirtual path uses exchange.GetDepth reads for each contract. The exact 1m FMZ matching clock differs from this check of archival arrival times.",
+    "archive_day": "2019-08-01 lies inside the author's prospective period. Its week instrument is BTC-USD-190802 and quarter is BTC-USD-190927. The screenshot date 2019-08-20 would use BTC-USD-190823 and BTC-USD-190927. Tardis refuses that exact non-first calendar day without API credentials.",
+    "native": "Unchanged BarFeeder/Hedge C++ block compiled with a standard toolchain and documented FMZ API stand-ins. Bars run at 30s, and max/min omit current bar. The first decision also matched independent exact decimal arithmetic, which does not depend on the host stand-in rounding implementation. Feed was rebuilt from local-receive ordered observed best bids and asks with the live 500ms market age gate. It stops after the first two order intents. No original FMZ matching, no assumed order completion, no exchange connections.",
+    "public_instrument_scope": "The recorded author test uses BTC only. No original comparable ETH setup or reporter result was inferred."
+  },
+  "remaining_dependency": "Recover original 2019-08-20 FMZ tester price feeds, startup settings beyond source defaults, and settled order log. For an independent sampled-day score, confirm broker assumptions and replay causal per-leg order and remainder/hedge accounting all the way to settlement."
+}

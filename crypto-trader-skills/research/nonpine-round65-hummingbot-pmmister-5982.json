@@ -1,0 +1,360 @@
+{
+  "coverage": [
+    [
+      5982,
+      "Pending · PMMister default config and Binance spot admission proven",
+      "The exact controller fails when it evaluates omitted allocation weights. Explicit numeric-equivalent settings budget 5 USDT per level. All 172,798 flat-state BTC/ETH decisions using Binance books and bracketed spot filters were rejected by the original connector as below minimum notional after quantization. The candle simulator accepts a synthetic example of the same rejected order. Historical viable configuration, fills, and P&L remain unavailable."
+    ]
+  ],
+  "results": [],
+  "pinned_commit": "3351adad0a09f6a57a202219d3e52fe794672421",
+  "pinned_commit_utc": "2026-11-18T13:29:45Z",
+  "pinned_source": {
+    "pmm_mister.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/controllers/generic/pmm_mister.py",
+      "sha256": "aa531b172e5ee0933a3110eb399c39e5a54cbcb7503a1d9febd78bdc6d568da3"
+    },
+    "utils_common.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/utils/common.py",
+      "sha256": "878e6598793af9406ee6817c6950d1fbed0b2fd59aef1f44a04e3a8f45d81b00"
+    },
+    "trade_common.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/core/data_type/common.py",
+      "sha256": "b06a787e9ca30d07d9a319a1daa8bcdced727d5be84cacef32893c76e07b680b"
+    },
+    "position_executor.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/executors/position_executor/position_executor.py",
+      "sha256": "09aef3092e616822568272e2b75181267913240398779f4cf57791cddae60c09"
+    },
+    "position_data_types.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/executors/position_executor/data_types.py",
+      "sha256": "54f4b904726db51de8ce7e0221f4c09e46b780aeb0b1dac15f7465fa246a563f"
+    },
+    "position_executor_simulator.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/backtesting/executors_simulator/position_executor_simulator.py",
+      "sha256": "3084ae202f3a5ac77b9ffa5384736874e15251789f4ef1e0a4c9bf3882a64e69"
+    },
+    "controller_base.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/controllers/controller_base.py",
+      "sha256": "1ea9e474c8495373bba65ca8e1918e506a512548c6fd58ca5a2d3081e69b7ee2"
+    },
+    "client_config.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/client/config/config_data_types.py",
+      "sha256": "30021373812e03931b936f94492273285e562e52c8834c2448e240e154f8e4e0"
+    },
+    "binance_exchange.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/connector/exchange/binance/binance_exchange.py",
+      "sha256": "6a88ef4dfbe2dc53f3cf7f465b76454daa7626fc81822147928cb4f21e5d41f7"
+    },
+    "exchange_py_base.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/connector/exchange_py_base.py",
+      "sha256": "f566952170cce7dd3305d7e5f218d32c512bba4adba52b7c2b82e021d59501e9"
+    },
+    "connector_base.pyx": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/connector/connector_base.pyx",
+      "sha256": "81a8b6af73c59f524630c6784a9d7855d8474be8c6172fd605df0aa311c65010"
+    }
+  },
+  "archive_filters": {
+    "archive-20261027.json": {
+      "url": "https://web.archive.org/web/20261027043505id_/https://api.binance.com/api/v3/exchangeInfo",
+      "sha256": "90355786536a76470afefd3e6017f7395adda81d64f42099ac0690ec23b74e2f",
+      "server_time": "2026-10-27T04:35:05.830000+00:00",
+      "symbol_count": 3736,
+      "filter_evidence": {
+        "BTCUSDT": {
+          "PRICE_FILTER": {
+            "filterType": "PRICE_FILTER",
+            "minPrice": "0.01000000",
+            "maxPrice": "1000000.00000000",
+            "tickSize": "0.01000000"
+          },
+          "LOT_SIZE": {
+            "filterType": "LOT_SIZE",
+            "minQty": "0.00001000",
+            "maxQty": "9000.00000000",
+            "stepSize": "0.00001000"
+          },
+          "NOTIONAL": {
+            "filterType": "NOTIONAL",
+            "minNotional": "5.00000000",
+            "applyMinToMarket": true,
+            "maxNotional": "9000000.00000000",
+            "applyMaxToMarket": false,
+            "avgPriceMins": 5
+          }
+        },
+        "ETHUSDT": {
+          "PRICE_FILTER": {
+            "filterType": "PRICE_FILTER",
+            "minPrice": "0.01000000",
+            "maxPrice": "1000000.00000000",
+            "tickSize": "0.01000000"
+          },
+          "LOT_SIZE": {
+            "filterType": "LOT_SIZE",
+            "minQty": "0.00010000",
+            "maxQty": "9000.00000000",
+            "stepSize": "0.00010000"
+          },
+          "NOTIONAL": {
+            "filterType": "NOTIONAL",
+            "minNotional": "5.00000000",
+            "applyMinToMarket": true,
+            "maxNotional": "9000000.00000000",
+            "applyMaxToMarket": false,
+            "avgPriceMins": 5
+          }
+        }
+      }
+    },
+    "archive-20261116.json": {
+      "url": "https://web.archive.org/web/20261116023608id_/https://data-api.binance.vision/api/v3/exchangeInfo",
+      "sha256": "4bf70a6933a53f961aaf901a31f142f6d4a8b2c0f19f1a906ffb5fec1b5445a3",
+      "server_time": "2026-11-16T02:36:08.047000+00:00",
+      "symbol_count": 3742,
+      "filter_evidence": {
+        "BTCUSDT": {
+          "PRICE_FILTER": {
+            "filterType": "PRICE_FILTER",
+            "minPrice": "0.01000000",
+            "maxPrice": "1000000.00000000",
+            "tickSize": "0.01000000"
+          },
+          "LOT_SIZE": {
+            "filterType": "LOT_SIZE",
+            "minQty": "0.00001000",
+            "maxQty": "9000.00000000",
+            "stepSize": "0.00001000"
+          },
+          "NOTIONAL": {
+            "filterType": "NOTIONAL",
+            "minNotional": "5.00000000",
+            "applyMinToMarket": true,
+            "maxNotional": "9000000.00000000",
+            "applyMaxToMarket": false,
+            "avgPriceMins": 5
+          }
+        },
+        "ETHUSDT": {
+          "PRICE_FILTER": {
+            "filterType": "PRICE_FILTER",
+            "minPrice": "0.01000000",
+            "maxPrice": "1000000.00000000",
+            "tickSize": "0.01000000"
+          },
+          "LOT_SIZE": {
+            "filterType": "LOT_SIZE",
+            "minQty": "0.00010000",
+            "maxQty": "9000.00000000",
+            "stepSize": "0.00010000"
+          },
+          "NOTIONAL": {
+            "filterType": "NOTIONAL",
+            "minNotional": "5.00000000",
+            "applyMinToMarket": true,
+            "maxNotional": "9000000.00000000",
+            "applyMaxToMarket": false,
+            "avgPriceMins": 5
+          }
+        }
+      }
+    }
+  },
+  "historical_quotes": {
+    "BTC": {
+      "sha256": "9ce90899c3c354c6dadaf0bb6410a041f3c56cc8cff6c5669c34ac5fc1f072f6",
+      "url": "https://datasets.tardis.dev/v1/binance/quotes/2026/11/01/BTCUSDT.csv.gz"
+    },
+    "ETH": {
+      "sha256": "e1107e13034ea47afdb7c28327ba8d4d17f2031d9b757e31676406a4f66b6fe8",
+      "url": "https://datasets.tardis.dev/v1/binance/quotes/2026/11/01/ETHUSDT.csv.gz"
+    }
+  },
+  "protocol_sources": {
+    "binance_spot_filters": "https://developers.binance.com/docs/binance-spot-api-docs/filters",
+    "data_quote_schema": "https://docs.tardis.dev/downloadable-csv-files/data-types#quotes",
+    "pmm_controller_position_hold": "https://hummingbot.org/release-notes/2.5.0/#pmm-controller-and-positionsheld"
+  },
+  "scope": {
+    "authored_spot_pair": "BTC-USDT",
+    "ETH": "Same configuration with only the market changed to ETH-USDT.",
+    "date": "2026-11-01T00:00:01Z to 2026-11-01T23:59:59Z, sampled each second by archive local receive time",
+    "filters": "Independent complete original-wayback captures bracket the market day. Both returned BTC and ETH TRADING with identical price, quantity and NOTIONAL rule objects. Exact market-day metadata was not located. The pinned source revision is later than this sample.",
+    "startup_exposure": "Full-day analysis evaluates empty controller-held positions and no successful order path. Assumed sufficient spot cash isolates admission. Native book top observations cannot establish a private exchange account, available tier, fills or allocation.",
+    "amount": "100 USDT inherited portfolio value times 10% allocation, normalized across one equal weight each side, is 5 USDT per proposed level before spot price and amount rounding. The strategy does not redistribute the unused sell half when flat.",
+    "parameters": {
+      "spread_each_side": "0.0005",
+      "min_base_pct": "0.30",
+      "target_base_pct": "0.50",
+      "max_base_pct": "0.70",
+      "min_skew": "1",
+      "take_profit": "0.0001",
+      "open_order_type": "LIMIT_MAKER",
+      "take_profit_order_type": "LIMIT_MAKER",
+      "refresh_seconds": 30,
+      "cooldown_seconds_per_side": 60,
+      "position_effectivization_seconds_per_side": 120,
+      "global_sl_enabled": false,
+      "global_tp_enabled": false,
+      "position_profit_protection": false,
+      "leverage_field": 20,
+      "spot_leverage_used_in_budget_candidate": false
+    },
+    "method": "Pinned classes and methods were executed unchanged. Cython quantizer bodies were re-expressed as callable Python syntax with identical Decimal arithmetic. The outer host supplies quote, venue rules and local protocol callbacks. A control with doubled order amount reaches only the intercepted submission path. No credential, user ledger, actual send or fill inference."
+  },
+  "source_lines": {
+    "allocation": 228,
+    "flat_position_gating": 1007,
+    "position_executor_submission": 443,
+    "connector_admission": 417,
+    "venue_filter_parser": 227,
+    "candle_simulation": 10
+  },
+  "causal_market_admission": {
+    "BTC": {
+      "first_snapshot": {
+        "timestamp": "2026-11-01T00:00:01+00:00",
+        "bid": "77582.02",
+        "ask": "77582.03",
+        "side": "BUY",
+        "price_before_tick_rounding": "77543.23398749999999919249984",
+        "price_after_tick_rounding": "77543.23000000",
+        "quantity": "0.00006000",
+        "notional": "4.6525938000000000",
+        "admission": "below_minimum_notional",
+        "connector_reason": "Order notional 4.6525938000000000 is lower than minimum notional size 5.00000000 for the pair BTC-USDT. The order will not be created."
+      },
+      "decision_count": {
+        "control_ticks": 86399,
+        "below_minimum_notional": 86399
+      },
+      "book_updates_observed": 411529,
+      "maximum_observed_quote_age_us": 3183020,
+      "venue_admission_minimum_usdt": "5",
+      "result_minimum_notional_usdt": "4.6487064000000000",
+      "result_maximum_notional_usdt": "4.7029806000000000"
+    },
+    "ETH": {
+      "first_snapshot": {
+        "timestamp": "2026-11-01T00:00:01+00:00",
+        "bid": "2255.65",
+        "ask": "2255.66",
+        "side": "BUY",
+        "price_before_tick_rounding": "2254.527172499999999976522374",
+        "price_after_tick_rounding": "2254.52000000",
+        "quantity": "0.00220000",
+        "notional": "4.9599440000000000",
+        "admission": "below_minimum_notional",
+        "connector_reason": "Order notional 4.9599440000000000 is lower than minimum notional size 5.00000000 for the pair ETH-USDT. The order will not be created."
+      },
+      "decision_count": {
+        "control_ticks": 86399,
+        "below_minimum_notional": 86399
+      },
+      "book_updates_observed": 301254,
+      "maximum_observed_quote_age_us": 9182267,
+      "venue_admission_minimum_usdt": "5",
+      "result_minimum_notional_usdt": "4.7727120000000000",
+      "result_maximum_notional_usdt": "4.9999620000000000"
+    }
+  },
+  "native_controller_and_simulator_witness": {
+    "BTC": {
+      "omitted_input_field_types": {
+        "buy_amounts_pct": "str",
+        "sell_amounts_pct": "str",
+        "buy_spreads": "str",
+        "sell_spreads": "str",
+        "position_side": "str"
+      },
+      "omitted_input_first_error": {
+        "type": "TypeError",
+        "message": "unsupported operand type(s) for +: 'int' and 'str'"
+      },
+      "synthetic_balanced_position_pct": "0.5",
+      "balanced_first_market_snapshot": [
+        {
+          "side": "BUY",
+          "price_before_tick_rounding": "77543.23398749999999919249984",
+          "price_after_tick_rounding": "77543.23000000",
+          "quantity": "0.00006000",
+          "notional": "4.6525938000000000",
+          "admission": "below_minimum_notional",
+          "connector_reason": "Order notional 4.6525938000000000 is lower than minimum notional size 5.00000000 for the pair BTC-USDT. The order will not be created."
+        },
+        {
+          "side": "SELL",
+          "price_before_tick_rounding": "77620.81601250000000080750017",
+          "price_after_tick_rounding": "77620.81000000",
+          "quantity": "0.00006000",
+          "notional": "4.6572486000000000",
+          "admission": "below_minimum_notional",
+          "connector_reason": "Order notional 4.6572486000000000 is lower than minimum notional size 5.00000000 for the pair BTC-USDT. The order will not be created."
+        }
+      ],
+      "native_simulator_would_assume_subminimum_fill_quote": 4.652534039250001,
+      "native_simulator_fixture_kind": "Isolated synthetic candle prices around the first actual public-book order limit. No fills or profit were claimed.",
+      "admissible_control_witness": "Twice the authored order amount reached only the intercepted local submission function. No live orders.",
+      "admissible_control_order": {
+        "side": "BUY",
+        "price_before_tick_rounding": "77543.23398749999999919249984",
+        "price_after_tick_rounding": "77543.23000000",
+        "quantity": "0.00012000",
+        "notional": "9.3051876000000000",
+        "admission": "would_enter_submission_path",
+        "connector_reason": null
+      }
+    },
+    "ETH": {
+      "omitted_input_field_types": {
+        "buy_amounts_pct": "str",
+        "sell_amounts_pct": "str",
+        "buy_spreads": "str",
+        "sell_spreads": "str",
+        "position_side": "str"
+      },
+      "omitted_input_first_error": {
+        "type": "TypeError",
+        "message": "unsupported operand type(s) for +: 'int' and 'str'"
+      },
+      "synthetic_balanced_position_pct": "0.5",
+      "balanced_first_market_snapshot": [
+        {
+          "side": "BUY",
+          "price_before_tick_rounding": "2254.527172499999999976522374",
+          "price_after_tick_rounding": "2254.52000000",
+          "quantity": "0.00220000",
+          "notional": "4.9599440000000000",
+          "admission": "below_minimum_notional",
+          "connector_reason": "Order notional 4.9599440000000000 is lower than minimum notional size 5.00000000 for the pair ETH-USDT. The order will not be created."
+        },
+        {
+          "side": "SELL",
+          "price_before_tick_rounding": "2256.782827500000000023477626",
+          "price_after_tick_rounding": "2256.78000000",
+          "quantity": "0.00220000",
+          "notional": "4.9649160000000000",
+          "admission": "below_minimum_notional",
+          "connector_reason": "Order notional 4.9649160000000000 is lower than minimum notional size 5.00000000 for the pair ETH-USDT. The order will not be created."
+        }
+      ],
+      "native_simulator_would_assume_subminimum_fill_quote": 4.9577597795,
+      "native_simulator_fixture_kind": "Isolated synthetic candle prices around the first actual public-book order limit. No fills or profit were claimed.",
+      "admissible_control_witness": "Twice the authored order amount reached only the intercepted local submission function. No live orders.",
+      "admissible_control_order": {
+        "side": "BUY",
+        "price_before_tick_rounding": "2254.527172499999999976522374",
+        "price_after_tick_rounding": "2254.52000000",
+        "quantity": "0.00440000",
+        "notional": "9.9198880000000000",
+        "admission": "would_enter_submission_path",
+        "connector_reason": null
+      }
+    }
+  },
+  "runtime": {
+    "pandas": "2.2.3",
+    "pydantic": "2.12.5"
+  }
+}

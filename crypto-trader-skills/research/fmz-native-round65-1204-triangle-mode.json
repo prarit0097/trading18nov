@@ -1,0 +1,594 @@
+{
+  "coverage": [
+    [
+      1204,
+      "Pending - active triangular-arbitrage deployment missing",
+      "Exact publisher defaults are Test and have no order-submission path on a fresh host. A 2022-06-01 alternate Binance five-level market screen found 0 qualifying spreads among 276,338 causal route polls. Unchanged source reproduced the spread guard offline; the author did not pin an active triangle deployment and BTC/ETH trade metrics are unmeasured."
+    ]
+  ],
+  "results": [],
+  "metrics": {
+    "completedTrades": null,
+    "winRate": null,
+    "grossPnl": null,
+    "netPnl": null,
+    "maxDrawdown": null
+  },
+  "source": {
+    "id": 1204,
+    "name": "\u4e09\u89d2\u5957\u5229\u8d5a\u53d6\u5c0f\u5e01\u79cd\u76d8\u53e3\u4ef7\u5dee",
+    "source": "https://github.com/fmzquant/strategies/blob/7853bb2bf262c4567ac238d3552d97f0e50cb801/%E4%B8%89%E8%A7%92%E5%A5%97%E5%88%A9%E8%B5%9A%E5%8F%96%E5%B0%8F%E5%B8%81%E7%A7%8D%E7%9B%98%E5%8F%A3%E4%BB%B7%E5%B7%AE.md",
+    "original_status": "FMZ native offline replay pending",
+    "original_reason": "Deployment or host API references _G",
+    "status": "FMZ native offline replay pending",
+    "reason": "Deployment or host API references _G",
+    "selected_report": null,
+    "checks": [],
+    "pinned_document_sha256": "3643778b0d91207ff548bb25b594067a545fa298245f0fd3027f1acdfe59fb36",
+    "review_disposition": "Pinned source hash verified. Prior dependency retained."
+  },
+  "publisher_url": "https://www.fmz.com/strategy/365407",
+  "publisher": "cqz",
+  "source_last_modified_as_displayed": "2022-05-24 17:40:35",
+  "archive_documentation": "https://docs.tardis.dev/historical-data-details/binance",
+  "evidence": {
+    "settings": {
+      "maxElapse": 60,
+      "pricePrecisions": "1,1,1",
+      "amountPrecisions": "1,1,1",
+      "runMode": 0,
+      "placePriceRatio": 0.8,
+      "cancelPriceRatio": 0.2,
+      "minTakerAmount": 1,
+      "maxTakerAmount": 1,
+      "buyMaxTakerAmount": 1000,
+      "sellMaxTakerAmount": 1000,
+      "restoreData": false
+    },
+    "run_mode_enum_labels": [
+      "\u6d4b\u8bd5",
+      "\u53ea\u4e70",
+      "\u53ea\u5356",
+      "\u4e70\u5356"
+    ],
+    "source_sha256_canonical": "63a3109b8be1f6c7d04adeaed86a0592c1143d856462fbd3e8a689506dfe3aba",
+    "pinned_markdown_sha256": "3643778b0d91207ff548bb25b594067a545fa298245f0fd3027f1acdfe59fb36",
+    "publisher_html_sha256": "b10ddc593eda659d00806c370d07dc3e58f220c1ece8d0747d3f6b0376d7c937",
+    "source_matches_publisher_ignoring_trailing_spaces": true,
+    "archives": {
+      "ETHBTC": {
+        "sha256": "e536f1aedc8d3de42a10f303331bb7926e876a936a2fe6f5c178c7a5402212ea",
+        "bytes": 9567281,
+        "url": "https://datasets.tardis.dev/v1/binance/book_snapshot_5/2022/06/01/ETHBTC.csv.gz",
+        "rows": 445775,
+        "first_collector_us": 1654041602400196,
+        "last_collector_us": 1654127999992293
+      },
+      "ETHUSDT": {
+        "sha256": "04751abdc08060905f6799245261c63da4ce078d357090af3310e7dc29032216",
+        "bytes": 16673854,
+        "url": "https://datasets.tardis.dev/v1/binance/book_snapshot_5/2022/06/01/ETHUSDT.csv.gz",
+        "rows": 621534,
+        "first_collector_us": 1654041603025391,
+        "last_collector_us": 1654127999990359
+      },
+      "BTCUSDT": {
+        "sha256": "e53a4000faff9a6a15a4144fc094b723dfb61806f6a9c46d3240ccd41055a487",
+        "bytes": 17215505,
+        "url": "https://datasets.tardis.dev/v1/binance/book_snapshot_5/2022/06/01/BTCUSDT.csv.gz",
+        "rows": 669889,
+        "first_collector_us": 1654041602901820,
+        "last_collector_us": 1654127999991678
+      }
+    },
+    "depth_screen": {
+      "ETHBTC": {
+        "grid_polls": 172800,
+        "causal_books": 138169,
+        "rejected_missing_stale_or_unusable_books": 34631,
+        "source_gate_passes": 0,
+        "source_gate_failures": 138169,
+        "highest_fee_adjusted_maker_spread": -0.0003586913502149806,
+        "highest_fee_adjusted_maker_spread_collector_asof_utc": "2022-06-01T19:57:53.500000+00:00"
+      },
+      "ETHUSDT": {
+        "grid_polls": 172800,
+        "causal_books": 138169,
+        "rejected_missing_stale_or_unusable_books": 34631,
+        "source_gate_passes": 0,
+        "source_gate_failures": 138169,
+        "highest_fee_adjusted_maker_spread": 3.7568749272827414e-05,
+        "highest_fee_adjusted_maker_spread_collector_asof_utc": "2022-06-01T14:53:31.500000+00:00"
+      }
+    }
+  },
+  "scope": {
+    "mode": "Authored default Test mode (enum index 0). Active modes are Buy only, Sell only, Buy and Sell.",
+    "market": "Explicit alternate configuration: Binance ETH/BTC, ETH/USDT, BTC/USDT, with both valid maker/hedge orderings.",
+    "time": "2022-06-01 UTC, full day, first post-publication first-of-month sample.",
+    "sampling": "0.5 s grid, most recent causal local-receive snapshot per leg, age at most 0.5 s, five ordered positive and uncrossed levels.",
+    "latency_distinction": "The 0.5 s archive freshness rule is separate from the source's 60 ms synchronous adapter wait filter. Frozen local host clock does not reconstruct original API latency.",
+    "lifecycle": "The source can call cancel from exit/error even in Test when pre-existing orders are present. Fresh offline host explicitly has no pre-existing orders.",
+    "precision": "All three FMZ slots receive one price and amount decimal. The roughly 0.061 BTC ETH/BTC maker price demonstrates why these startup settings would not establish an active Binance deployment.",
+    "threshold": "Source requires fee-adjusted direct maker spread at least 0.005, and uses 0.00075 per Binance leg in its pricing functions.",
+    "choice": "Earlier #39 research used a different source, threshold and execution logic. This audit only reused the general archival-venue lead and obtained independent five-level inputs.",
+    "unmeasured": "No scored trades, wins, realized gross or net P&L, or drawdown."
+  },
+  "native_runtime": {
+    "unchanged_source": true,
+    "fresh_offline_synthetic_account": true,
+    "first_and_repeat_sha256": "0158d6c9bea424f332574b24aa99d8d4d14eb08fd5cee85e6265e4aff5e2bc56",
+    "historical_depth_samples": [
+      {
+        "case": "first_causal",
+        "route": [
+          "ETH_BTC",
+          "ETH_USDT",
+          "BTC_USDT"
+        ],
+        "timestamp": 1654041605000,
+        "spread": -0.0014847244633960277,
+        "collector_skew_us": 101278,
+        "observed": "\u4ea4\u6613\u5bf9\u5dee\u4ef7\u6bd4\u4f8b\u8fc7\u5c0f",
+        "calls": {
+          "Buy": 0,
+          "Sell": 0,
+          "CancelOrder": 0,
+          "GetOrders": 1,
+          "SetPrecision": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "GetDepth": 3,
+          "GetAccount": 1
+        },
+        "chartPoints": 0,
+        "sleeps": 0
+      },
+      {
+        "case": "first_causal",
+        "route": [
+          "ETH_BTC",
+          "ETH_USDT",
+          "BTC_USDT"
+        ],
+        "timestamp": 1654041605500,
+        "spread": -0.0014847244633960277,
+        "collector_skew_us": 100186,
+        "observed": "\u4ea4\u6613\u5bf9\u5dee\u4ef7\u6bd4\u4f8b\u8fc7\u5c0f",
+        "calls": {
+          "Buy": 0,
+          "Sell": 0,
+          "CancelOrder": 0,
+          "GetOrders": 1,
+          "SetPrecision": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "GetDepth": 3,
+          "GetAccount": 1
+        },
+        "chartPoints": 0,
+        "sleeps": 0
+      },
+      {
+        "case": "first_causal",
+        "route": [
+          "ETH_BTC",
+          "ETH_USDT",
+          "BTC_USDT"
+        ],
+        "timestamp": 1654041606000,
+        "spread": -0.0014847244633960277,
+        "collector_skew_us": 402083,
+        "observed": "\u4ea4\u6613\u5bf9\u5dee\u4ef7\u6bd4\u4f8b\u8fc7\u5c0f",
+        "calls": {
+          "Buy": 0,
+          "Sell": 0,
+          "CancelOrder": 0,
+          "GetOrders": 1,
+          "SetPrecision": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "GetDepth": 3,
+          "GetAccount": 1
+        },
+        "chartPoints": 0,
+        "sleeps": 0
+      },
+      {
+        "case": "widest_fee_adjusted_spread",
+        "route": [
+          "ETH_BTC",
+          "ETH_USDT",
+          "BTC_USDT"
+        ],
+        "timestamp": 1654113473500,
+        "spread": -0.0003586913502149806,
+        "collector_skew_us": 8779,
+        "observed": "\u4ea4\u6613\u5bf9\u5dee\u4ef7\u6bd4\u4f8b\u8fc7\u5c0f",
+        "calls": {
+          "Buy": 0,
+          "Sell": 0,
+          "CancelOrder": 0,
+          "GetOrders": 1,
+          "SetPrecision": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "GetDepth": 3,
+          "GetAccount": 1
+        },
+        "chartPoints": 0,
+        "sleeps": 0
+      },
+      {
+        "case": "widest_fee_adjusted_spread",
+        "route": [
+          "ETH_BTC",
+          "ETH_USDT",
+          "BTC_USDT"
+        ],
+        "timestamp": 1654117050000,
+        "spread": -0.0006410138911577405,
+        "collector_skew_us": 4986,
+        "observed": "\u4ea4\u6613\u5bf9\u5dee\u4ef7\u6bd4\u4f8b\u8fc7\u5c0f",
+        "calls": {
+          "Buy": 0,
+          "Sell": 0,
+          "CancelOrder": 0,
+          "GetOrders": 1,
+          "SetPrecision": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "GetDepth": 3,
+          "GetAccount": 1
+        },
+        "chartPoints": 0,
+        "sleeps": 0
+      },
+      {
+        "case": "widest_fee_adjusted_spread",
+        "route": [
+          "ETH_BTC",
+          "ETH_USDT",
+          "BTC_USDT"
+        ],
+        "timestamp": 1654104166000,
+        "spread": -0.0006806133619204837,
+        "collector_skew_us": 894,
+        "observed": "\u4ea4\u6613\u5bf9\u5dee\u4ef7\u6bd4\u4f8b\u8fc7\u5c0f",
+        "calls": {
+          "Buy": 0,
+          "Sell": 0,
+          "CancelOrder": 0,
+          "GetOrders": 1,
+          "SetPrecision": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "GetDepth": 3,
+          "GetAccount": 1
+        },
+        "chartPoints": 0,
+        "sleeps": 0
+      },
+      {
+        "case": "first_causal",
+        "route": [
+          "ETH_USDT",
+          "ETH_BTC",
+          "BTC_USDT"
+        ],
+        "timestamp": 1654041605000,
+        "spread": -0.0014959685449933908,
+        "collector_skew_us": 101278,
+        "observed": "\u4ea4\u6613\u5bf9\u5dee\u4ef7\u6bd4\u4f8b\u8fc7\u5c0f",
+        "calls": {
+          "Buy": 0,
+          "Sell": 0,
+          "CancelOrder": 0,
+          "GetOrders": 1,
+          "SetPrecision": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "GetDepth": 3,
+          "GetAccount": 1
+        },
+        "chartPoints": 0,
+        "sleeps": 0
+      },
+      {
+        "case": "first_causal",
+        "route": [
+          "ETH_USDT",
+          "ETH_BTC",
+          "BTC_USDT"
+        ],
+        "timestamp": 1654041605500,
+        "spread": -0.0014959685449933908,
+        "collector_skew_us": 100186,
+        "observed": "\u4ea4\u6613\u5bf9\u5dee\u4ef7\u6bd4\u4f8b\u8fc7\u5c0f",
+        "calls": {
+          "Buy": 0,
+          "Sell": 0,
+          "CancelOrder": 0,
+          "GetOrders": 1,
+          "SetPrecision": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "GetDepth": 3,
+          "GetAccount": 1
+        },
+        "chartPoints": 0,
+        "sleeps": 0
+      },
+      {
+        "case": "first_causal",
+        "route": [
+          "ETH_USDT",
+          "ETH_BTC",
+          "BTC_USDT"
+        ],
+        "timestamp": 1654041606000,
+        "spread": -0.0014959685449933908,
+        "collector_skew_us": 402083,
+        "observed": "\u4ea4\u6613\u5bf9\u5dee\u4ef7\u6bd4\u4f8b\u8fc7\u5c0f",
+        "calls": {
+          "Buy": 0,
+          "Sell": 0,
+          "CancelOrder": 0,
+          "GetOrders": 1,
+          "SetPrecision": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "GetDepth": 3,
+          "GetAccount": 1
+        },
+        "chartPoints": 0,
+        "sleeps": 0
+      },
+      {
+        "case": "widest_fee_adjusted_spread",
+        "route": [
+          "ETH_USDT",
+          "ETH_BTC",
+          "BTC_USDT"
+        ],
+        "timestamp": 1654095211500,
+        "spread": 3.7568749272827414e-05,
+        "collector_skew_us": 24463,
+        "observed": "\u4ea4\u6613\u5bf9\u5dee\u4ef7\u6bd4\u4f8b\u8fc7\u5c0f",
+        "calls": {
+          "Buy": 0,
+          "Sell": 0,
+          "CancelOrder": 0,
+          "GetOrders": 1,
+          "SetPrecision": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "GetDepth": 3,
+          "GetAccount": 1
+        },
+        "chartPoints": 0,
+        "sleeps": 0
+      },
+      {
+        "case": "widest_fee_adjusted_spread",
+        "route": [
+          "ETH_USDT",
+          "ETH_BTC",
+          "BTC_USDT"
+        ],
+        "timestamp": 1654115539000,
+        "spread": -0.000370514563295059,
+        "collector_skew_us": 82969,
+        "observed": "\u4ea4\u6613\u5bf9\u5dee\u4ef7\u6bd4\u4f8b\u8fc7\u5c0f",
+        "calls": {
+          "Buy": 0,
+          "Sell": 0,
+          "CancelOrder": 0,
+          "GetOrders": 1,
+          "SetPrecision": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "GetDepth": 3,
+          "GetAccount": 1
+        },
+        "chartPoints": 0,
+        "sleeps": 0
+      },
+      {
+        "case": "widest_fee_adjusted_spread",
+        "route": [
+          "ETH_USDT",
+          "ETH_BTC",
+          "BTC_USDT"
+        ],
+        "timestamp": 1654094570500,
+        "spread": -0.0005550589808168978,
+        "collector_skew_us": 6279,
+        "observed": "\u4ea4\u6613\u5bf9\u5dee\u4ef7\u6bd4\u4f8b\u8fc7\u5c0f",
+        "calls": {
+          "Buy": 0,
+          "Sell": 0,
+          "CancelOrder": 0,
+          "GetOrders": 1,
+          "SetPrecision": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "GetDepth": 3,
+          "GetAccount": 1
+        },
+        "chartPoints": 0,
+        "sleeps": 0
+      }
+    ],
+    "synthetic_wide_spread_test_mode_control": {
+      "case": "synthetic_wide_spread_test_mode_control",
+      "route": [
+        "ETH_BTC",
+        "ETH_USDT",
+        "BTC_USDT"
+      ],
+      "timestamp": 1654041605000,
+      "spread": 0.00843096587782572,
+      "collector_skew_us": 101278,
+      "observed": "End of bounded market sample",
+      "calls": {
+        "Buy": 0,
+        "Sell": 0,
+        "CancelOrder": 0,
+        "GetOrders": 1,
+        "SetPrecision": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "GetDepth": 3,
+        "GetAccount": 1
+      },
+      "chartPoints": 6,
+      "sleeps": 1
+    },
+    "control_definition": "On one cloned sample, increased all maker ask prices by 1%. The author Test mode emitted six chart points but placed no orders. Excluded from empirical market counts."
+  },
+  "remaining_dependency": "Find a publisher-authenticated active mode, venue, pair ordering, valid precisions and portfolio/state witness. An archived wide-spread three-leg window, causal own-maker fill evidence, complete hedge fill data and settlement would then permit a scored study."
+}

@@ -1,0 +1,638 @@
+{
+  "id": 4762,
+  "name": "Futures flip-and-double algo",
+  "status": "Pending · 796 weekly settlement and snapshots verified, sequential book still missing",
+  "source_sha256": "fc2225faba6f0edda82124c2553d88f1fb0521e9c49f5232c5524b35f19938b3",
+  "publisher": {
+    "url": "https://www.fmz.com/strategy/3648",
+    "sha256": "4da883fd1e3840882c706e7f2614da5c04f0af8c19e72621ca95e82b910de7e2",
+    "arguments": {
+      "Symbol": "this_week",
+      "MarginLevel": 10,
+      "OpType": "$$$__list__$$$做多|做空",
+      "OpAmount": 1,
+      "OpMode": "$$$__list__$$$吃单|挂单",
+      "MaxSpace": 0.5,
+      "SlidePrice": 0.1,
+      "StopProfit": 0.2,
+      "StopLoss": 0.1,
+      "ReverseRate": 2,
+      "MaxLoss": 10,
+      "ReverseMode": "$$$__list__$$$反仓|顺仓",
+      "MinStock": 0.01,
+      "SaveLocal": false,
+      "Interval": 1
+    },
+    "archived_first_list_indices": {
+      "OpType": 0,
+      "OpMode": 0,
+      "ReverseMode": 0
+    },
+    "annotation": "https://www.fmz.com/digest-topic/6215"
+  },
+  "official_rulebook": {
+    "url": "https://web.archive.org/web/20140829213820id_/https://796.com/help/futures.html",
+    "capture_utc": "2014-08-29T21:38:20Z",
+    "sha256": "a498cf646b9aaa84c1de63dc6d2b797c52321a414e92108a018a788182885cfb",
+    "product": "796 BTC weekly futures",
+    "margin_currency": "BTC",
+    "initial_margin_ratio": "0.1",
+    "opening_fee_in_archived_rule": 0,
+    "closing_fee_example_btc_per_btc_notional": "0.0003",
+    "trade_halt_utc_on_saturday": [
+      "02:00",
+      "02:05"
+    ],
+    "settlement": "Weekly at 02:00 UTC. Open positions settle at the benchmark and resting orders cancel.",
+    "payoff": "Long BTC P&L is (close price minus entry price) times BTC size divided by the previous-settlement price-band coefficient. Short reverses the sign.",
+    "historical_risk": "Venue last price triggers liquidation by a band-defined USD move. Orders may wait for counterparty. Settlement can debit winners for socialized loss."
+  },
+  "maturity": {
+    "expiration_utc": "2014-08-30T02:00:00Z",
+    "settlement": {
+      "date_hkt": "2014-08-30",
+      "price_usd": "507.85",
+      "volume_btc": "15662.42",
+      "system_loss_btc": "",
+      "net_winner_loss_share": "",
+      "loss_pool_balance_btc": ""
+    },
+    "previous_settlement": {
+      "date_hkt": "2014-08-23",
+      "price_usd": "507.40",
+      "volume_btc": "15570.26",
+      "system_loss_btc": "",
+      "net_winner_loss_share": "",
+      "loss_pool_balance_btc": ""
+    },
+    "coefficient": 600,
+    "reason": "August 29 ticker, book and trade captures fall after the prior weekly settlement and before documented August 30 halt."
+  },
+  "april_2015_candidate": {
+    "prior": {
+      "date_hkt": "2015-04-04",
+      "price_usd": "256.22",
+      "volume_btc": "9713.94",
+      "system_loss_btc": "",
+      "net_winner_loss_share": "",
+      "loss_pool_balance_btc": "338.26216737"
+    },
+    "end": {
+      "date_hkt": "2015-04-11",
+      "price_usd": "236.98",
+      "volume_btc": "7561.10",
+      "system_loss_btc": "",
+      "net_winner_loss_share": "",
+      "loss_pool_balance_btc": "339.38972238"
+    },
+    "rule_version_note": "Venue dates are observed. Precise later rule revisions were not inferred from the 2014 rule."
+  },
+  "settlement_table": {
+    "url": "https://web.archive.org/web/20160406014318id_/https://796.com/weeklyFutures/settle",
+    "capture_utc": "2016-04-06T01:43:18Z",
+    "sha256": "86d62b1e9eea9015ffe84237b1012b83ba6934e0100b5afdc3c8296b6442c057",
+    "rows": 124,
+    "first": "2013-11-23",
+    "last": "2016-04-02",
+    "recorded_weekday_counts": {
+      "saturday": 117,
+      "sunday": 7
+    },
+    "socialized_loss_example": {
+      "date_hkt": "2014-11-15",
+      "price_usd": "397.25",
+      "volume_btc": "46750.88",
+      "system_loss_btc": "-2020.3671387",
+      "net_winner_loss_share": "≈25.01%",
+      "loss_pool_balance_btc": ""
+    }
+  },
+  "official_api_reference": {
+    "url": "https://web.archive.org/web/20140705173231id_/https://796.com/other/apiV3.html",
+    "capture_utc": "2014-07-05T17:32:31Z",
+    "sha256": "e10eae86137c013e5547b3cdf2090b2a93ffe8526cf78243d76bbb84460f2606"
+  },
+  "api_captures": [
+    {
+      "ticker": {
+        "high": "511.69",
+        "low": "503.61",
+        "buy": "508.20",
+        "sell": "509.00",
+        "last": "508.20",
+        "vol": "29487.56"
+      },
+      "best_bid_price_and_btc": [
+        "508.20",
+        "8"
+      ],
+      "best_ask_price_and_btc": [
+        "508.91",
+        "2"
+      ],
+      "depth_levels": [
+        100,
+        100
+      ],
+      "signed_trades": 100,
+      "print_id_range": [
+        464418,
+        464517
+      ],
+      "earliest_print_utc": "2014-08-29T17:30:56Z",
+      "latest_print_utc": "2014-08-29T21:56:56Z",
+      "latest_print_before_depth_seconds": 888,
+      "ticker_before_depth_seconds": 208,
+      "archives": {
+        "ticker": {
+          "url": "https://web.archive.org/web/20140829220816id_/http://api.796.com/v3/futures/ticker.html?type=weekly",
+          "capture_utc": "2014-08-29T22:08:16Z",
+          "sha256": "9e279afb977ff9a9754aadc3b147e687767bc787585985f1397f42b28992a4e0"
+        },
+        "depth": {
+          "url": "https://web.archive.org/web/20140829221144id_/http://api.796.com/v3/futures/depth.html?type=weekly",
+          "capture_utc": "2014-08-29T22:11:44Z",
+          "sha256": "e03afabc75842b6993f1a8fccb618540316ec5eb576ffe0a6a89a602aa58c6e0"
+        },
+        "trades": {
+          "url": "https://web.archive.org/web/20140829220122id_/http://api.796.com/v3/futures/trades.html?type=weekly",
+          "capture_utc": "2014-08-29T22:01:22Z",
+          "sha256": "451553110ef8a943cc425de94d3157a7e8c2cd0d39fb870e766c7f1493b99225"
+        }
+      }
+    },
+    {
+      "ticker": {
+        "high": "265.21",
+        "low": "254.00",
+        "buy": "263.81",
+        "sell": "263.87",
+        "last": "263.87",
+        "vol": "18957.00"
+      },
+      "best_bid_price_and_btc": [
+        "263.81",
+        "1"
+      ],
+      "best_ask_price_and_btc": [
+        "263.86",
+        "0.11"
+      ],
+      "depth_levels": [
+        100,
+        69
+      ],
+      "signed_trades": 100,
+      "print_id_range": [
+        1858457,
+        1858556
+      ],
+      "earliest_print_utc": "2015-04-06T01:42:35Z",
+      "latest_print_utc": "2015-04-06T03:13:55Z",
+      "latest_print_before_depth_seconds": 408,
+      "ticker_before_depth_seconds": 118,
+      "archives": {
+        "ticker": {
+          "url": "https://web.archive.org/web/20150406031845id_/http://api.796.com/v3/futures/ticker.html?type=weekly",
+          "capture_utc": "2015-04-06T03:18:45Z",
+          "sha256": "6294ca2d337c3940e726d81400a0227dfc69e144e0d5f9793086bfb1643a196b"
+        },
+        "depth": {
+          "url": "https://web.archive.org/web/20150406032043id_/http://api.796.com/v3/futures/depth.html?type=weekly",
+          "capture_utc": "2015-04-06T03:20:43Z",
+          "sha256": "bfc551aca8288b515c8ff184d8e182849ee4f9a2ebc56fedb53b36978559afa9"
+        },
+        "trades": {
+          "url": "https://web.archive.org/web/20150406031359id_/http://api.796.com/v3/futures/trades.html?type=weekly",
+          "capture_utc": "2015-04-06T03:13:59Z",
+          "sha256": "8a6319bbd690aea50b21bb30e74c5fe90d0cb375de2ad0253ce3d6db5f91393c"
+        }
+      }
+    }
+  ],
+  "exact_market_pages": [
+    {
+      "source": {
+        "url": "https://web.archive.org/web/20140326180203id_/https://796.com/weeklyFutures/market",
+        "capture_utc": "2014-03-26T18:02:03Z",
+        "sha256": "c368d02bfc344d3f2491a3ba669acff089c186625cd0fd074dd66032c61fea25"
+      },
+      "depth_levels": [
+        100,
+        70
+      ],
+      "last_displayed_print": [
+        "01:05:29",
+        "584.10",
+        "1.40"
+      ],
+      "last_print_assuming_hkt": "2014-03-26T17:05:29Z",
+      "last_print_age_seconds_assuming_hkt": 3394,
+      "trade_rows": 100,
+      "best_bid_price_and_btc": [
+        "585.21",
+        "20.10"
+      ],
+      "best_ask_price_and_btc": [
+        "588.40",
+        "6.07"
+      ],
+      "signed": false
+    },
+    {
+      "source": {
+        "url": "https://web.archive.org/web/20140705161912id_/https://796.com/weeklyFutures/market",
+        "capture_utc": "2014-07-05T16:19:12Z",
+        "sha256": "2d0eeccf3bc27d99e64ed094d8b52bb8f29abcdabdd5063de8597b0f49198505"
+      },
+      "depth_levels": [
+        100,
+        100
+      ],
+      "last_displayed_print": [
+        "00:18:54",
+        "632.11",
+        "9.98"
+      ],
+      "last_print_assuming_hkt": "2014-07-05T16:18:54Z",
+      "last_print_age_seconds_assuming_hkt": 18,
+      "trade_rows": 100,
+      "best_bid_price_and_btc": [
+        "632.11",
+        "8.71"
+      ],
+      "best_ask_price_and_btc": [
+        "632.20",
+        "4.72"
+      ],
+      "signed": false
+    },
+    {
+      "source": {
+        "url": "https://web.archive.org/web/20150316231310id_/https://796.com/weeklyFutures/market",
+        "capture_utc": "2015-03-16T23:13:10Z",
+        "sha256": "503fce3a8020a218d21c509c0be9ee432b6f902ab939270178998444f7542de1"
+      },
+      "depth_levels": [
+        98,
+        88
+      ],
+      "last_displayed_print": [
+        "07:11:23",
+        "294.55",
+        "2.04"
+      ],
+      "last_print_assuming_hkt": "2015-03-16T23:11:23Z",
+      "last_print_age_seconds_assuming_hkt": 107,
+      "trade_rows": 100,
+      "best_bid_price_and_btc": [
+        "293.73",
+        "4.14"
+      ],
+      "best_ask_price_and_btc": [
+        "294.73",
+        "8.98"
+      ],
+      "signed": false
+    },
+    {
+      "source": {
+        "url": "https://web.archive.org/web/20151007024635id_/https://796.com/weeklyFutures/market",
+        "capture_utc": "2015-10-07T02:46:35Z",
+        "sha256": "95f6b3138cce511c9fd4668449bbfcf661545ffa35e12391b94c75fd2fdc26b1"
+      },
+      "depth_levels": [
+        100,
+        83
+      ],
+      "last_displayed_print": [
+        "10:45:23",
+        "251.92",
+        "0.20"
+      ],
+      "last_print_assuming_hkt": "2015-10-07T02:45:23Z",
+      "last_print_age_seconds_assuming_hkt": 72,
+      "trade_rows": 100,
+      "best_bid_price_and_btc": [
+        "251.91",
+        "2.00"
+      ],
+      "best_ask_price_and_btc": [
+        "251.92",
+        "0.90"
+      ],
+      "signed": false
+    }
+  ],
+  "archive_index": {
+    "available_callbacks": {
+      "v3-ticker": [
+        [
+          "urlkey",
+          "timestamp",
+          "original",
+          "mimetype",
+          "statuscode",
+          "digest",
+          "length"
+        ],
+        [
+          "com,796,api)/v3/futures/ticker.html?type=weekly",
+          "20140829220816",
+          "http://api.796.com/v3/futures/ticker.html?type=weekly",
+          "text/html",
+          "200",
+          "B2EV3H37UCI63BTUJCTJBVY3627JGL2S",
+          "446"
+        ],
+        [
+          "com,796,api)/v3/futures/ticker.html?type=weekly",
+          "20150406031845",
+          "http://api.796.com/v3/futures/ticker.html?type=weekly",
+          "text/html",
+          "200",
+          "7VFDDNJOSLSLVR4GTJBK5LMSI5TEMROD",
+          "445"
+        ]
+      ],
+      "v3-depth": [
+        [
+          "urlkey",
+          "timestamp",
+          "original",
+          "mimetype",
+          "statuscode",
+          "digest",
+          "length"
+        ],
+        [
+          "com,796,api)/v3/futures/depth.html?type=weekly",
+          "20140829221144",
+          "http://api.796.com/v3/futures/depth.html?type=weekly",
+          "text/html",
+          "200",
+          "LD7SHFXIPU7YVKMA5TPIH3VF34N4DCAY",
+          "1338"
+        ],
+        [
+          "com,796,api)/v3/futures/depth.html?type=weekly",
+          "20150406032043",
+          "http://api.796.com/v3/futures/depth.html?type=weekly",
+          "text/html",
+          "200",
+          "TPOVX6X6HBEERXR5PL3PFHDMWSMJBIHG",
+          "1222"
+        ]
+      ],
+      "v3-trades": [
+        [
+          "urlkey",
+          "timestamp",
+          "original",
+          "mimetype",
+          "statuscode",
+          "digest",
+          "length"
+        ],
+        [
+          "com,796,api)/v3/futures/trades.html?type=weekly",
+          "20140829220122",
+          "http://api.796.com/v3/futures/trades.html?type=weekly",
+          "text/html",
+          "200",
+          "3SCBURXYA3YML7WUGO5TK53I4L5JEU56",
+          "1430"
+        ],
+        [
+          "com,796,api)/v3/futures/trades.html?type=weekly",
+          "20150406031359",
+          "http://api.796.com/v3/futures/trades.html?type=weekly",
+          "text/html",
+          "200",
+          "3HGFGCS3BG7OO32S3XAN6D3HW3LAGTZY",
+          "1458"
+        ]
+      ],
+      "settlement": [
+        [
+          "urlkey",
+          "timestamp",
+          "original",
+          "mimetype",
+          "statuscode",
+          "digest",
+          "length"
+        ],
+        [
+          "com,796)/weeklyfutures/settle",
+          "20140829180519",
+          "https://796.com/weeklyFutures/settle",
+          "text/html",
+          "200",
+          "UWNCEYOOIMQNWOZY6PBLZDMNVYCUFBWO",
+          "7083"
+        ],
+        [
+          "com,796)/weeklyfutures/settle",
+          "20150316225845",
+          "https://796.com/weeklyFutures/settle",
+          "text/html",
+          "200",
+          "U2UOG6NSWDW2LH5Q6GNRYLFQM4JVCEG3",
+          "12283"
+        ],
+        [
+          "com,796)/weeklyfutures/settle",
+          "20150406061254",
+          "https://www.796.com/weeklyFutures/settle",
+          "text/html",
+          "200",
+          "FSO7MCLO45ZF4WCWSFI3M3KTL3A5QHWE",
+          "8055"
+        ],
+        [
+          "com,796)/weeklyfutures/settle",
+          "20160406014318",
+          "https://796.com/weeklyFutures/settle",
+          "text/html",
+          "200",
+          "OXDAJ25VJXW7AU76AWXVVBQIRWAYHTAZ",
+          "15390"
+        ],
+        [
+          "com,796)/weeklyfutures/settle",
+          "20161005202150",
+          "https://796.com/weeklyFutures/settle",
+          "text/html",
+          "200",
+          "YQVNGM4XOGYW2LG5VSF5KX2VUBUGHMCU",
+          "1215"
+        ],
+        [
+          "com,796)/weeklyfutures/settle",
+          "20170905154525",
+          "https://796.com/weeklyFutures/settle",
+          "text/html",
+          "200",
+          "JJGMNSRMXMDVV6KCSB3W3FNDV63G7X7S",
+          "1394"
+        ]
+      ],
+      "rules": [
+        [
+          "urlkey",
+          "timestamp",
+          "original",
+          "mimetype",
+          "statuscode",
+          "digest",
+          "length"
+        ],
+        [
+          "com,796)/help/futures.html",
+          "20140829213820",
+          "https://796.com/help/futures.html",
+          "text/html",
+          "200",
+          "AO3E5QZME7PNESIDR72SSRDDSM5227C4",
+          "12992"
+        ]
+      ],
+      "api-doc": [
+        [
+          "urlkey",
+          "timestamp",
+          "original",
+          "mimetype",
+          "statuscode",
+          "digest",
+          "length"
+        ],
+        [
+          "com,796)/other/apiv3.html",
+          "20140326181535",
+          "https://796.com/other/apiV3.html",
+          "text/html",
+          "200",
+          "UXIAVNCIHSYPHVRYWOKVVHNTMHLYTAPE",
+          "5031"
+        ],
+        [
+          "com,796)/other/apiv3.html",
+          "20140705173231",
+          "https://796.com/other/apiV3.html",
+          "text/html",
+          "200",
+          "2KKY4Q2GPJAREDSUBW7HERJXVKK3RILF",
+          "5522"
+        ],
+        [
+          "com,796)/other/apiv3.html",
+          "20150316234750",
+          "https://796.com/other/apiV3.html",
+          "text/html",
+          "200",
+          "YG3S66TYTKX6OBHHBKU2ENSAZG6MISPR",
+          "11123"
+        ],
+        [
+          "com,796)/other/apiv3.html",
+          "20151007062635",
+          "https://796.com/other/apiV3.html",
+          "text/html",
+          "200",
+          "C6F5V7UOGPRK7V5OK6EDF23PKGTPQRZA",
+          "11485"
+        ],
+        [
+          "com,796)/other/apiv3.html",
+          "20160324155431",
+          "https://796.com/other/apiV3.html",
+          "text/html",
+          "200",
+          "5X3SVXXIVOLNNYCJNS752UKA7QISJND4",
+          "11777"
+        ],
+        [
+          "com,796)/other/apiv3.html",
+          "20160515114609",
+          "https://796.com/other/apiV3.html",
+          "text/html",
+          "200",
+          "3I42H3S6NNFQ2MSVX7XZKYAYSCX5QBYJ",
+          "864"
+        ],
+        [
+          "com,796)/other/apiv3.html",
+          "20160730150517",
+          "http://www.796.com/other/apiV3.html",
+          "warc/revisit",
+          "-",
+          "3I42H3S6NNFQ2MSVX7XZKYAYSCX5QBYJ",
+          "648"
+        ]
+      ],
+      "ajax-weekly": []
+    },
+    "market_2014_2015": [
+      [
+        "com,796)/weeklyfutures/market",
+        "20140326180203",
+        "https://796.com/weeklyFutures/market",
+        "text/html",
+        "200",
+        "W3CUCD3VZER4YM42SBTBM6Z5L563HNSK",
+        "8338"
+      ],
+      [
+        "com,796)/weeklyfutures/market",
+        "20140705161912",
+        "https://796.com/weeklyFutures/market",
+        "text/html",
+        "200",
+        "SN6YETNIAMYQF7VEZMTKXH4K5GB2LB4Q",
+        "9098"
+      ],
+      [
+        "com,796)/weeklyfutures/market",
+        "20150316231310",
+        "https://796.com/weeklyFutures/market",
+        "text/html",
+        "200",
+        "MO2TONYPVKHBG6A6DPPJE4JKRPLJUDRB",
+        "13504"
+      ],
+      [
+        "com,796)/weeklyfutures/market",
+        "20151007024635",
+        "https://796.com/weeklyFutures/market",
+        "text/html",
+        "200",
+        "HDKJPA6TAWJQBKJTID7Z6YSKBK7TB6D7",
+        "13971"
+      ]
+    ],
+    "qualification": "The documented endpoint captures were checked. Unindexed files cannot be ruled out."
+  },
+  "period_order_illustration": {
+    "start_ask_usd": "508.91",
+    "shown_at_ask_btc": "2",
+    "source_taker_buy_limit_at_snapshot_usd": "509.01",
+    "source_default_size_btc": "1",
+    "executed": false,
+    "qualification": "This is an order instruction arithmetic check on one historical frame. Subsequent liquidity and last-trade behavior were unavailable."
+  },
+  "independent_period_example": {
+    "url": "https://blog.bitmex.com/wp-content/uploads/2015/04/Bitcoin-Analysis-Week-of-Nov-16-Arbitrage.pdf",
+    "qualification": "First-person unrelated 796 arbitrage order excerpts include short submission and partial exits. They do not establish the FMZ strategy fills."
+  },
+  "historical_trades": null,
+  "coverage": [
+    [
+      4762,
+      "Pending · 796 weekly settlement and snapshots verified, sequential book still missing",
+      "Recovered exact August 30, 2014 BTC weekly contract terms, dated settlements, four book pages and two signed 100-print API responses. Each returned print history predates the related book capture. Authored one-second order, cancel, fill and exit cycles still lack a synchronized post-entry 796 tape."
+    ]
+  ],
+  "results": []
+}
