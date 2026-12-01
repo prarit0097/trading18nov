@@ -1,0 +1,164 @@
+{
+  "coverage": [
+    [
+      5962,
+      "Pending · Publisher model rebuilt, no directional signal in exact closed-candle sample",
+      "Recovered Hummingbot QuantsLab producer and three-day public one-second BTC dataset. Rebuilt the published 500-tree model with independently checked legacy label semantics. The exact 1,000-bar producer/controller path emitted 240 neutral decisions. A broader causal screen of 83,172 feature rows also found no threshold crossing. Original saved weights/messages and a verified historical fill lifecycle remain unavailable."
+    ]
+  ],
+  "results": [],
+  "publisher": {
+    "controller_commit": "3351adad0a09f6a57a202219d3e52fe794672421",
+    "quants_lab_commit": "3ea4e095d6cff3f006e2bbf3688eb3d220e86df1",
+    "controller_first_public_rev": "369d9144bbfea9f3904b3cd5214e1ff90410240b",
+    "public_producer_path_history": [
+      {
+        "path": "app/research_notebooks/ai_livestream/prediction_service.py",
+        "url": "https://api.github.com/repos/hummingbot/quants-lab/commits?path=app%2Fresearch_notebooks%2Fai_livestream%2Fprediction_service.py&per_page=100",
+        "response_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "commits": []
+      },
+      {
+        "path": "research_notebooks/ai_livestream/prediction_service.py",
+        "url": "https://api.github.com/repos/hummingbot/quants-lab/commits?path=research_notebooks%2Fai_livestream%2Fprediction_service.py&per_page=100",
+        "response_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "commits": []
+      },
+      {
+        "path": "app/research_notebooks/eda_strategies/ai_livestream/prediction_service.py",
+        "url": "https://api.github.com/repos/hummingbot/quants-lab/commits?path=app%2Fresearch_notebooks%2Feda_strategies%2Fai_livestream%2Fprediction_service.py&per_page=100",
+        "response_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "commits": []
+      },
+      {
+        "path": "research_notebooks/eda_strategies/ai_livestream/prediction_service.py",
+        "url": "https://api.github.com/repos/hummingbot/quants-lab/commits?path=research_notebooks%2Feda_strategies%2Fai_livestream%2Fprediction_service.py&per_page=100",
+        "response_sha256": "0ff483d8a0062d109a86d4f6866ac69e180fe753518bc2b201dd1d37a358643b",
+        "commits": [
+          {
+            "sha": "944f3f181eac72b7362b72143a260dbbf84a334a",
+            "date": "2025-09-09T16:30:36Z",
+            "message": "(feat) final version of notebooks"
+          }
+        ]
+      }
+    ],
+    "official_livestream_part_2": "https://www.youtube.com/watch?v=DBRd4vvmo3o",
+    "training_source": "https://github.com/hummingbot/quants-lab/tree/3ea4e095d6cff3f006e2bbf3688eb3d220e86df1/research_notebooks/eda_strategies/ai_livestream/",
+    "data_archive_schema": "https://github.com/binance/binance-public-data",
+    "original_model_file_evidence": "No model or scaler artifact appears in the checked repository tree. The three-day notebook uses relative latest dates and its only captured download result shows a network failure. This test uses an alternate predeclared three-day archive and a later non-overlapping market day."
+  },
+  "method": {
+    "dates_reason": "Training on February 26–28 and using March 1 as the next separate day whose market books can be sampled from first-of-month archives. Date and thresholds were fixed before the forecasts.",
+    "label_check": "Exact compatibility-mode author loop matched 1,601 rows for labels, stop and target timestamps, closure, volatility and returns. The same unmodified loop under the installed default pandas copy-on-write left labels as strings. The full vectorized label calculation preserves the observed legacy numeric semantics.",
+    "fit": "Unchanged feature and random forest training cells after preparing the sealed frame. The publisher internal random split is confined to the three training dates. Separate historical day receives no fitting. The last 300 training rows use only observed closes within the fixed training input. No model weights were loaded from external artifacts.",
+    "inference": "The unmodified prediction method is given the previous 1,000 closed bars. The original controller callback sees the publisher probabilities at the closed-bar boundary, one event per second. Outbound broker is a local callback. The whole-day causal expanding-window check is a diagnostic because its EMA warmup can differ from fixed 1,000-bar windows.",
+    "exchange_scope": "Publisher prediction topic is BTC-USDT. The controller inherited defaults use WLD-USDT and the BTC callback scope is explicit. No executor fills, trading fees, drawdown or win rate are measured."
+  },
+  "validation": {
+    "certificate": {
+      "file": "round72-ai5962/ai5962-closed-candle-witness.json",
+      "sha256": "130f5698c560d6fac9c739314cf9f5d907e89db45f342adb61d937f8bb997d6e"
+    },
+    "manifest": "round72-ai5962/input-manifest.json",
+    "sample_max_probabilities": {
+      "short": 0.371422780255,
+      "neutral": 0.350377131386,
+      "long": 0.385124174235
+    },
+    "exact_test_utc_bounds": [
+      "2025-03-01T00:00:01+00:00",
+      "2025-03-01T00:04:00+00:00"
+    ],
+    "input_range_seconds_training": 259200,
+    "first_and_last_utc_training": [
+      "2025-02-26T00:00:00Z",
+      "2025-02-28T23:59:59Z"
+    ],
+    "data_checksums_by_day": {
+      "2025-02-26": "bcd9ad3ef86cf1a4903a5fb4df9ff8cc5122e80345ec8bbfa232e00938059621",
+      "2025-02-27": "fa8a1bca42284e44fab58a90ec6bfed5108493570c20a7b11bbed5155bad254d",
+      "2025-02-28": "6eec0222757cb76da914d4fd78e4cbd5dfb87489b7e49078e6a1702e26670164",
+      "2025-03-01": "c3097000dc560bcde608b903f915acaac85e86b3ba9f7826a83f748fde4eb3a9"
+    },
+    "literal_control_label_types": [
+      "str"
+    ],
+    "exact_label_witness_rows": 1601,
+    "feature_rows": 252881,
+    "n_fit": 126244,
+    "n_in_sample_holdout": 84164,
+    "classes": [
+      "short",
+      "neutral",
+      "long"
+    ],
+    "features": [
+      "quote_asset_volume",
+      "n_trades",
+      "target",
+      "BBL_20_2.0_2.0",
+      "BBM_20_2.0_2.0",
+      "BBU_20_2.0_2.0",
+      "BBB_20_2.0_2.0",
+      "BBP_20_2.0_2.0",
+      "BBL_50_2.0_2.0",
+      "BBM_50_2.0_2.0",
+      "BBU_50_2.0_2.0",
+      "BBB_50_2.0_2.0",
+      "BBP_50_2.0_2.0",
+      "MACD_12_26_9",
+      "MACDh_12_26_9",
+      "MACDs_12_26_9",
+      "MACD_8_21_5",
+      "MACDh_8_21_5",
+      "MACDs_8_21_5",
+      "RSI_14",
+      "RSI_21",
+      "SMA_20",
+      "SMA_50",
+      "EMA_20",
+      "EMA_50",
+      "ATRr_14",
+      "STOCHk_14_3_3",
+      "STOCHd_14_3_3",
+      "STOCHh_14_3_3",
+      "ADX_14",
+      "ADXR_14_2",
+      "DMP_14",
+      "DMN_14",
+      "open_ret",
+      "high_ret",
+      "low_ret",
+      "close_ret",
+      "buy_volume_ratio"
+    ],
+    "test_service_batches": 240,
+    "test_signals": {
+      "0": 240
+    },
+    "test_rows_without_volume": 1,
+    "dependency_versions": {
+      "pandas-ta": "0.4.71b0",
+      "pandas": "2.3.3",
+      "numpy": "2.2.6",
+      "scikit-learn": "1.7.0"
+    },
+    "expanding_pass": {
+      "day": "2025-03-01",
+      "causally_visible_feature_rows": 83172,
+      "candidates": {
+        "short": {
+          "expanding_pass_rows_over_threshold": 0,
+          "separate_contiguous_runs": 0,
+          "exact_trailing_confirmations_checked": []
+        },
+        "long": {
+          "expanding_pass_rows_over_threshold": 0,
+          "separate_contiguous_runs": 0,
+          "exact_trailing_confirmations_checked": []
+        }
+      }
+    }
+  }
+}

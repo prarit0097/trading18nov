@@ -1,0 +1,5 @@
+# Hummingbot #5979 ETH hedge overlay
+
+The pinned controller holds a configurable hedge ratio. The ten-minute witness uses its published paper-trade inventory seed, a 20 ETH spot balance and 100,000 USDT of collateral. The ratio is set to 1 at launch and 0 at exit. Recorded Binance USD-M quotes support both modeled market fills, while the funding receipt and published fee rate determine simulated costs. [Full evidence and workbook row](../nonpine-round72-hummingbot-hedge-asset-5979.json)
+
+Run `python stage_hedge5979.py <scratch-directory>` and `python verify_hedge5979.py --inputs <scratch-directory>` from this directory with the environment specified by the report. The verifier hashes the prior [Round 68](../round68-statarb5985/verify_statarb5985.py) and [Round 71](../round71-statarb5985/verify_r71_statarb5985.py) market and position checks. It compares the full report to the staged archive and native controller receipts, including zero residual hedge inventory. The underlying spot holding is valued from quotes at the report's timestamps and remains open in this model.

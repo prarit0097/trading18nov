@@ -1,0 +1,1473 @@
+{
+  "id": 642,
+  "title": "OKEX spot and expiry futures hedge",
+  "source": {
+    "publisher": "https://www.fmz.com/strategy/157269",
+    "author": "larry_super",
+    "canonical_source_sha256": "89881d651795063dcd41ddeb2289c588cc115fe679cb98878bf0b8ba5d29d4df",
+    "stable_2019_publisher_snapshots": [
+      {
+        "url": "https://web.archive.org/web/20190818113203id_/https://www.fmz.com/strategy/157269",
+        "response_sha256": "6dab0c6e5a8d1326d5593db6eff33dd5cb1edc5d6f2e4cb98b483ad288cc73ad",
+        "confirmed_canonical_source_sha256": "89881d651795063dcd41ddeb2289c588cc115fe679cb98878bf0b8ba5d29d4df"
+      },
+      {
+        "url": "https://web.archive.org/web/20191017205040id_/https://www.fmz.com/strategy/157269",
+        "response_sha256": "2fe6fce8775c5288fd73b7ded8074cbf65c8141786730ee2411445afb7407121",
+        "confirmed_canonical_source_sha256": "89881d651795063dcd41ddeb2289c588cc115fe679cb98878bf0b8ba5d29d4df"
+      }
+    ],
+    "settings": "Hardcoded this_week, 10x, 3-second loop, 10-second order wait, 1.5% entry and 0.1% convergence. The prose mentions other contract types. The frozen source binds this_week on every work call.",
+    "source_fx_url": "https://api.coinmarketcap.com/v2/ticker/825/",
+    "source_fx_field": "data.quotes.USD.price"
+  },
+  "quote_provenance": {
+    "exact_author_endpoint": "HTTP 403 HTML from this host. No archived exact single-ticker response at the checked endpoint or prefix.",
+    "legacy_public_prefix_check": {
+      "cmc-cdx-generic.json": {
+        "count": 11,
+        "hash": "067bfd2535cb2f12a52e7d57270d5d553b54fe1784523a41fd80c8c7a0c12091"
+      },
+      "cmc-cdx-listlimit.json": {
+        "count": 0,
+        "hash": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "cmc-cdx-single-v1.json": {
+        "count": 2,
+        "hash": "a833fbd0fc77f27cd1b47bede57151c3ce4b3a20eb98e225f4f3320f0c850e49"
+      },
+      "cmc-cdx-variant.json": {
+        "count": 0,
+        "hash": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      }
+    },
+    "genuine_legacy_publisher_ticker_records": [
+      {
+        "capture": "20190214135515",
+        "url": "https://web.archive.org/web/20190214135515id_/https://api.coinmarketcap.com/v2/ticker/",
+        "payload_sha256": "13ad1a87e30119c223c27f1a663b63881ab8d213009d197560e896334106dbc6",
+        "file": "v2-full-cmc-20190214135515.json",
+        "v2_tether": {
+          "id": 825,
+          "name": "Tether",
+          "symbol": "USDT",
+          "website_slug": "tether",
+          "rank": 7,
+          "circulating_supply": 2021459017.0,
+          "total_supply": 2580057493.0,
+          "max_supply": null,
+          "quotes": {
+            "USD": {
+              "price": 1.003867865,
+              "volume_24h": 4898271665.29846,
+              "market_cap": 2029277747.0,
+              "percent_change_1h": -0.17,
+              "percent_change_24h": 0.03,
+              "percent_change_7d": 0.31
+            }
+          },
+          "last_updated": 1550152449
+        },
+        "metadata": {
+          "timestamp": 1550151460,
+          "warning": "WARNING: This API is now deprecated and will be taken offline soon.  Please switch to the new CoinMarketCap API to avoid interruptions in service. (https://pro.coinmarketcap.com/migrate/)",
+          "num_cryptocurrencies": 2069,
+          "error": null
+        }
+      },
+      {
+        "capture": "20190328143223",
+        "url": "https://web.archive.org/web/20190328143223id_/https://api.coinmarketcap.com/v2/ticker/",
+        "payload_sha256": "e4abf8dfac3171086fd2221d1e0e8537d5d023cd6bd05714c01179b87aeea2f9",
+        "file": "v2-full-cmc-20190328143223.json",
+        "v2_tether": {
+          "id": 825,
+          "name": "Tether",
+          "symbol": "USDT",
+          "website_slug": "tether",
+          "rank": 8,
+          "circulating_supply": 2028143500.0,
+          "total_supply": 2580057493.0,
+          "max_supply": null,
+          "quotes": {
+            "USD": {
+              "price": 1.0157235636,
+              "volume_24h": 8936858805.68824,
+              "market_cap": 2060033143.0,
+              "percent_change_1h": 0.02,
+              "percent_change_24h": 0.21,
+              "percent_change_7d": 0.38
+            }
+          },
+          "last_updated": 1553783471
+        },
+        "metadata": {
+          "timestamp": 1553782359,
+          "warning": "WARNING: This API is now deprecated and will be taken offline soon.  Please switch to the new CoinMarketCap API to avoid interruptions in service. (https://pro.coinmarketcap.com/migrate/)",
+          "num_cryptocurrencies": 2132,
+          "error": null
+        }
+      },
+      {
+        "capture": "20190612153414",
+        "url": "https://web.archive.org/web/20190612153414id_/https://api.coinmarketcap.com/v2/ticker/",
+        "payload_sha256": "219e12e334b75eeee283fb01ee6e1723c6fac75cd90576162602c1ee5da0c3e2",
+        "file": "v2-full-cmc-20190612153414.json",
+        "v2_tether": {
+          "id": 825,
+          "name": "Tether",
+          "symbol": "USDT",
+          "website_slug": "tether",
+          "rank": 9,
+          "circulating_supply": 3309129264.0,
+          "total_supply": 3620057493.0,
+          "max_supply": null,
+          "quotes": {
+            "USD": {
+              "price": 1.0107665772,
+              "volume_24h": 18813058620.3299,
+              "market_cap": 3344757259.0,
+              "percent_change_1h": 0.5,
+              "percent_change_24h": 0.65,
+              "percent_change_7d": 0.8
+            }
+          },
+          "last_updated": 1560353594
+        },
+        "metadata": {
+          "timestamp": 1560353463,
+          "warning": "WARNING: This API is now deprecated and will be taken offline soon.  Please switch to the new CoinMarketCap API to avoid interruptions in service. (https://pro.coinmarketcap.com/migrate/)",
+          "num_cryptocurrencies": 2230,
+          "error": null
+        }
+      },
+      {
+        "capture": "20190912075444",
+        "url": "https://web.archive.org/web/20190912075444id_/https://api.coinmarketcap.com/v2/ticker/",
+        "payload_sha256": "1c7e7b5634a67561420b1b2151fc912d3510f9c65331cd03c3bda000eefe64d8",
+        "file": "v2-full-cmc-20190912075444.json",
+        "v2_tether": {
+          "id": 825,
+          "name": "Tether",
+          "symbol": "USDT",
+          "website_slug": "tether",
+          "rank": 6,
+          "circulating_supply": 4087570468.0,
+          "total_supply": 4180057493.0,
+          "max_supply": null,
+          "quotes": {
+            "USD": {
+              "price": 1.0030385027,
+              "volume_24h": 16656465714.5762,
+              "market_cap": 4099990562.0,
+              "percent_change_1h": -0.13,
+              "percent_change_24h": -0.0,
+              "percent_change_7d": 0.07
+            }
+          },
+          "last_updated": 1568274737
+        },
+        "metadata": {
+          "timestamp": 1568274393,
+          "warning": "WARNING: This API is now deprecated and will be taken offline soon.  Please switch to the new CoinMarketCap API to avoid interruptions in service. (https://pro.coinmarketcap.com/migrate/)",
+          "num_cryptocurrencies": 2359,
+          "error": null
+        }
+      },
+      {
+        "capture": "20191001001715",
+        "url": "https://web.archive.org/web/20191001001715id_/https://api.coinmarketcap.com/v2/ticker/",
+        "payload_sha256": "da60d621a93f1cc648f5530bd31a2e3e5b67478c8e48d2f3f6eeffe6e9bf521a",
+        "file": "v2-full-cmc-20191001001715.json",
+        "v2_tether": {
+          "id": 825,
+          "name": "Tether",
+          "symbol": "USDT",
+          "website_slug": "tether",
+          "rank": 4,
+          "circulating_supply": 4108044456.0,
+          "total_supply": 4207771504.0,
+          "max_supply": null,
+          "quotes": {
+            "USD": {
+              "price": 1.0041648564,
+              "volume_24h": 21186748183.1624,
+              "market_cap": 4125153871.0,
+              "percent_change_1h": 0.09,
+              "percent_change_24h": -0.09,
+              "percent_change_7d": 0.05
+            }
+          },
+          "last_updated": 1569888977
+        },
+        "metadata": {
+          "timestamp": 1569888576,
+          "warning": "WARNING: This API is now deprecated and will be taken offline soon.  Please switch to the new CoinMarketCap API to avoid interruptions in service. (https://pro.coinmarketcap.com/migrate/)",
+          "num_cryptocurrencies": 2390,
+          "error": null
+        }
+      },
+      {
+        "capture": "20191008232330",
+        "url": "https://web.archive.org/web/20191008232330id_/https://api.coinmarketcap.com/v2/ticker/",
+        "payload_sha256": "b525bb4e8b3ce9d075fc77ade93db6ee0a31227be07664e2304d3108ff5f5ed0",
+        "file": "v2-full-cmc-20191008232330.json",
+        "v2_tether": {
+          "id": 825,
+          "name": "Tether",
+          "symbol": "USDT",
+          "website_slug": "tether",
+          "rank": 5,
+          "circulating_supply": 4108044456.0,
+          "total_supply": 4207771504.0,
+          "max_supply": null,
+          "quotes": {
+            "USD": {
+              "price": 1.0058442644,
+              "volume_24h": 18681923922.3722,
+              "market_cap": 4132052954.0,
+              "percent_change_1h": 0.02,
+              "percent_change_24h": -0.16,
+              "percent_change_7d": -0.01
+            }
+          },
+          "last_updated": 1570576998
+        },
+        "metadata": {
+          "timestamp": 1570576528,
+          "warning": "WARNING: This API is now deprecated and will be taken offline soon.  Please switch to the new CoinMarketCap API to avoid interruptions in service. (https://pro.coinmarketcap.com/migrate/)",
+          "num_cryptocurrencies": 2392,
+          "error": null
+        }
+      },
+      {
+        "capture": "20191014041948",
+        "url": "https://web.archive.org/web/20191014041948id_/https://api.coinmarketcap.com/v2/ticker/",
+        "payload_sha256": "39f03857d8a74a609cd1b1ffdfb86c5acca54973813f12f1253b1392f619284f",
+        "file": "v2-full-cmc-20191014041948.json",
+        "v2_tether": {
+          "id": 825,
+          "name": "Tether",
+          "symbol": "USDT",
+          "website_slug": "tether",
+          "rank": 4,
+          "circulating_supply": 4108044456.0,
+          "total_supply": 4207771504.0,
+          "max_supply": null,
+          "quotes": {
+            "USD": {
+              "price": 1.0058635808,
+              "volume_24h": 16435335607.3911,
+              "market_cap": 4132132306.0,
+              "percent_change_1h": 0.04,
+              "percent_change_24h": 0.25,
+              "percent_change_7d": -0.29
+            }
+          },
+          "last_updated": 1571026578
+        },
+        "metadata": {
+          "timestamp": 1571026123,
+          "warning": "WARNING: This API is now deprecated and will be taken offline soon.  Please switch to the new CoinMarketCap API to avoid interruptions in service. (https://pro.coinmarketcap.com/migrate/)",
+          "num_cryptocurrencies": 2403,
+          "error": null
+        }
+      },
+      {
+        "capture": "20191213162834",
+        "url": "https://web.archive.org/web/20191213162834id_/https://api.coinmarketcap.com/v2/ticker/",
+        "payload_sha256": "db51573ae69c5e5d01c8c17a36c6b806232c6e7c420c29e32a5dcc91634349a9",
+        "file": "v2-full-cmc-20191213162834.json",
+        "v2_tether": {
+          "id": 825,
+          "name": "Tether",
+          "symbol": "USDT",
+          "website_slug": "tether",
+          "rank": 4,
+          "circulating_supply": 4108044456.0,
+          "total_supply": 4207771504.0,
+          "max_supply": null,
+          "quotes": {
+            "USD": {
+              "price": 1.0018007856,
+              "volume_24h": 19126878548.478,
+              "market_cap": 4115442164.0,
+              "percent_change_1h": 0.01,
+              "percent_change_24h": -0.19,
+              "percent_change_7d": -0.31
+            }
+          },
+          "last_updated": 1576254381
+        },
+        "metadata": {
+          "timestamp": 1576253753,
+          "warning": "WARNING: This API is now deprecated and will be taken offline soon.  Please switch to the new CoinMarketCap API to avoid interruptions in service. (https://pro.coinmarketcap.com/migrate/)",
+          "num_cryptocurrencies": 2374,
+          "error": null
+        }
+      }
+    ],
+    "new_unnamed_chart_route": "Two explicit historical requests returned the same 288 current timestamps. The 287 completed observations matched and the latest point moved between requests.",
+    "chart_first_utc": "2026-11-30T09:20:00+00:00",
+    "chart_last_utc": "2026-12-01T09:23:07+00:00",
+    "daily_author_provider_history": "The public historical daily endpoint honored the date range and exposed exact extrema times. These are later reported aggregates, used only as daily FX sensitivity bounds.",
+    "chronological_direct_proxy": "Two first-party Bitfinex USDt/USD physical trade tapes. It is a different price provider and is never represented as a historical CoinMarketCap response.",
+    "bitfinex_nontruncated_page_manifest": [
+      {
+        "start": 1741564800000,
+        "end": 1741586400000,
+        "file": "fx-1741564800000-1741586400000.json",
+        "url": "https://api-pub.bitfinex.com/v2/trades/tUSTUSD/hist?start=1741564800000&end=1741586399999&limit=10000&sort=1",
+        "sha256": "547c8890285bcf9554146ee1c0cbeef34b4ce6f2e94c42988a84ab8e37b4d6aa",
+        "n": 4917
+      },
+      {
+        "start": 1741586400000,
+        "end": 1741608000000,
+        "file": "fx-1741586400000-1741608000000.json",
+        "url": "https://api-pub.bitfinex.com/v2/trades/tUSTUSD/hist?start=1741586400000&end=1741607999999&limit=10000&sort=1",
+        "sha256": "96efbe19ad2102d050601fc37f80803d0e6c36516e8629b837fb9e581a7f4760",
+        "n": 5371
+      },
+      {
+        "start": 1741608000000,
+        "end": 1741629600000,
+        "file": "fx-1741608000000-1741629600000.json",
+        "url": "https://api-pub.bitfinex.com/v2/trades/tUSTUSD/hist?start=1741608000000&end=1741629599999&limit=10000&sort=1",
+        "sha256": "c5756c4cb641f7fe0362c0302ee485a9a21ab4ea1e449eef8fdae632b3570703",
+        "n": 9621
+      },
+      {
+        "start": 1741629600000,
+        "end": 1741640400000,
+        "file": "fx-1741629600000-1741640400000.json",
+        "url": "https://api-pub.bitfinex.com/v2/trades/tUSTUSD/hist?start=1741629600000&end=1741640399999&limit=10000&sort=1",
+        "sha256": "83fc1f186810755d770761cf3ba8ca48ce48c8df512e88b16754750ce8829f0f",
+        "n": 8345
+      },
+      {
+        "start": 1741640400000,
+        "end": 1741651200000,
+        "file": "fx-1741640400000-1741651200000.json",
+        "url": "https://api-pub.bitfinex.com/v2/trades/tUSTUSD/hist?start=1741640400000&end=1741651199999&limit=10000&sort=1",
+        "sha256": "d0a703d62ef0f5cc4b9d4570099d46c606f58d98210b297333d04e3f60e99318",
+        "n": 4480
+      },
+      {
+        "start": 1741651200000,
+        "end": 1741662000000,
+        "file": "fx-1741651200000-1741662000000.json",
+        "url": "https://api-pub.bitfinex.com/v2/trades/tUSTUSD/hist?start=1741651200000&end=1741661999999&limit=10000&sort=1",
+        "sha256": "c3a72984b25a9b0dae71071dbe1cb6676ad80d4ac18114bb1bd02c8487c31fae",
+        "n": 9212
+      },
+      {
+        "start": 1741662000000,
+        "end": 1741672800000,
+        "file": "fx-1741662000000-1741672800000.json",
+        "url": "https://api-pub.bitfinex.com/v2/trades/tUSTUSD/hist?start=1741662000000&end=1741672799999&limit=10000&sort=1",
+        "sha256": "72db06ecd648b56001d9479dbcfc90d4aaf033e8c172102312bf763b38bd1972",
+        "n": 3492
+      },
+      {
+        "start": 1741672800000,
+        "end": 1741694400000,
+        "file": "fx-1741672800000-1741694400000.json",
+        "url": "https://api-pub.bitfinex.com/v2/trades/tUSTUSD/hist?start=1741672800000&end=1741694399999&limit=10000&sort=1",
+        "sha256": "caaa0d696032c93fd3a5a14c7be5bc66fee0f6834b874217908446e6e649c4c3",
+        "n": 8937
+      },
+      {
+        "start": 1741694400000,
+        "end": 1741716000000,
+        "file": "fx-1741694400000-1741716000000.json",
+        "url": "https://api-pub.bitfinex.com/v2/trades/tUSTUSD/hist?start=1741694400000&end=1741715999999&limit=10000&sort=1",
+        "sha256": "08d5f80036cb998f87e692de1d00731224f723e34a4b2d1eb2a0cea7b2403bd0",
+        "n": 6788
+      },
+      {
+        "start": 1741716000000,
+        "end": 1741737600000,
+        "file": "fx-1741716000000-1741737600000.json",
+        "url": "https://api-pub.bitfinex.com/v2/trades/tUSTUSD/hist?start=1741716000000&end=1741737599999&limit=10000&sort=1",
+        "sha256": "92540d69a825368c29960ed1152574b3d3bcb58a2d439a17f81232eaf5a71aad",
+        "n": 6114
+      }
+    ],
+    "http_probe_urls": {
+      "cmc-Wayback-prefix.json": "https://web.archive.org/cdx/search/cdx?url=api.coinmarketcap.com%2Fv2%2Fticker%2F825%2A&output=json&filter=statuscode%3A200&collapse=digest",
+      "cmc-authored-availability.json": "https://archive.org/wayback/available?url=https%3A%2F%2Fapi.coinmarketcap.com%2Fv2%2Fticker%2F825%2F&timestamp=20190801",
+      "cmc-legacy.json": "https://api.coinmarketcap.com/v2/ticker/825/",
+      "cmc-guide-availability.json": "https://archive.org/wayback/available?url=pcclean.io%2F7w0e&timestamp=20190716",
+      "publisher-cdx.json": "https://web.archive.org/cdx/search/cdx?url=www.fmz.com%2Fstrategy%2F157269&output=json&filter=statuscode%3A200",
+      "eth-usdt-2025-03-10.zip": "https://static.okx.com/cdn/okex/traderecords/trades/daily/20250310/ETH-USDT-trades-2025-03-10.zip",
+      "eth-usdt-2025-03-11.zip": "https://static.okx.com/cdn/okex/traderecords/trades/daily/20250311/ETH-USDT-trades-2025-03-11.zip",
+      "cmc-chart-legacy.json": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/detail/chart?id=825&range=1D&timeStart=1564617600&timeEnd=1564704000&convertId=2781",
+      "cmc-ohlcv-legacy.json": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=825&convertId=2781&timeStart=1564617600&timeEnd=1564704000",
+      "cmc-chart-modern.json": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/detail/chart?id=825&range=1D&timeStart=1741564800&timeEnd=1741737600&convertId=2781",
+      "cmc-ohlcv-modern.json": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=825&convertId=2781&timeStart=1741564800&timeEnd=1741737600"
+    }
+  },
+  "actual_archived_market_study": {
+    "old_fx": {
+      "file": "bitfinex-tUSTUSD-20190801.json",
+      "sha256": "74d0658aac1785bc8da4be332e7117fbdd544378ac3bcb8405def1987166f4db",
+      "rows": 2508,
+      "first_observed_utc": "2019-08-01T00:02:27.643000+00:00",
+      "end_observed_utc": "2019-08-01T23:58:02.924000+00:00",
+      "signed_rows": 2508,
+      "min": 0.9996,
+      "max": 1.0025
+    },
+    "modern_fx": {
+      "file": "bitfinex-2025-chrono.json",
+      "sha256": "db405a00ea8e6be906bbbd2bf5821be9a54d974cd382402b4f913c9868afd9c7",
+      "rows": 67277,
+      "first_observed_utc": "2025-03-10T00:00:05.878000+00:00",
+      "end_observed_utc": "2025-03-11T23:59:58.387000+00:00",
+      "signed_rows": 67277,
+      "min": 1.0019,
+      "max": 1.0037
+    },
+    "calc": "The authored source uses spot last times fx, futures last, 1.5% divergence and 0.1% convergence. Alternative direct receipt records are visible only after native timestamps plus a stated 50 ms. Legacy venue rows use actual capture latency. Market freshness 30 s and FX 120 s are sensitivity ceilings.",
+    "source_fx_boundary": "CoinMarketCap later OHLC daily extrema are sensitivity constraints only. No alternative Bitfinex rate or current chart payload was passed to a live or scored source replay.",
+    "archives": [
+      {
+        "file": "bitfinex-tUSTUSD-20190801.json",
+        "sha256": "74d0658aac1785bc8da4be332e7117fbdd544378ac3bcb8405def1987166f4db",
+        "rows": 2508,
+        "first_observed_utc": "2019-08-01T00:02:27.643000+00:00",
+        "end_observed_utc": "2019-08-01T23:58:02.924000+00:00",
+        "signed_rows": 2508,
+        "min": 0.9996,
+        "max": 1.0025
+      },
+      {
+        "file": "bitfinex-2025-chrono.json",
+        "sha256": "db405a00ea8e6be906bbbd2bf5821be9a54d974cd382402b4f913c9868afd9c7",
+        "rows": 67277,
+        "first_observed_utc": "2025-03-10T00:00:05.878000+00:00",
+        "end_observed_utc": "2025-03-11T23:59:58.387000+00:00",
+        "signed_rows": 67277,
+        "min": 1.0019,
+        "max": 1.0037
+      },
+      {
+        "file": "BTC-USDT-trades.gz",
+        "sha256": "07124affa3ef5e2d3ae4df0d02c34afd802f21d59d5aceac5de3647a742a34f0",
+        "rows": 228510,
+        "first": "2019-08-01T00:00:02.736000+00:00",
+        "last": "2019-08-01T23:59:57.517000+00:00"
+      },
+      {
+        "file": "BTC-USD-190802-trades.gz",
+        "sha256": "d40c8877742ccb898f5a1bc2749604663634834c9a915190043afd51346daca2",
+        "rows": 95093,
+        "first": "2019-08-01T00:00:01.861000+00:00",
+        "last": "2019-08-01T23:59:40.360000+00:00"
+      },
+      {
+        "file": "ETH-USDT-trades.gz",
+        "sha256": "b33524e7d0131fbab31cf667c325ed2190063ec59f87dca5e9d94a6d9671d8b4",
+        "rows": 133480,
+        "first": "2019-08-01T00:00:02.736000+00:00",
+        "last": "2019-08-01T23:59:58.161000+00:00"
+      },
+      {
+        "file": "ETH-USD-190802-trades.gz",
+        "sha256": "3b8d013520cb3eac5f4aa6969e91982da7864179edcd5d6d56189ab6ccfdb3ac",
+        "rows": 44826,
+        "first": "2019-08-01T00:00:01.861000+00:00",
+        "last": "2019-08-01T23:59:36.639000+00:00"
+      },
+      {
+        "file": "eth-usdt-2025-03-10.zip",
+        "sha256": "d04638eb9a217de7a7d7f7f7642042492dca47cacb01fe5b52d2b4d13af5fa26",
+        "rows": 749346,
+        "first": "2025-03-09T16:00:00.669000+00:00",
+        "last": "2025-03-10T15:59:59.075000+00:00",
+        "product": "ETH-USDT"
+      },
+      {
+        "file": "eth-usdt-2025-03-11.zip",
+        "sha256": "0f3e1d8bf733d349a6305c05a18b94d4e42c71933373ad6522e37ed8eae89b8c",
+        "rows": 1150473,
+        "first": "2025-03-10T16:00:00.187000+00:00",
+        "last": "2025-03-11T15:59:59.253000+00:00",
+        "product": "ETH-USDT"
+      },
+      {
+        "file": "trade10.zip",
+        "sha256": "1341dd7ed3fcde795a13a700180aec0ff01d8497b82de94c3baed2e18ca5df2e",
+        "rows": 3905,
+        "first": "2025-03-09T16:01:41.461000+00:00",
+        "last": "2025-03-10T15:59:49.571000+00:00",
+        "product": "ETH-USD-250314"
+      },
+      {
+        "file": "trade11.zip",
+        "sha256": "78feef13bc488b1d28daaab935a1cf305f048ecbae2298b84f933c64193050c4",
+        "rows": 8388,
+        "first": "2025-03-10T16:00:41.691000+00:00",
+        "last": "2025-03-11T15:58:50.953000+00:00",
+        "product": "ETH-USD-250314"
+      }
+    ],
+    "cmc_exact_reported_high_low_events_retrospective": {
+      "1564617600000": {
+        "open": 1.0035545961,
+        "high": 1.0091895947,
+        "low": 0.9992781131,
+        "close": 1.0060683851,
+        "timeHigh": "2019-08-01T17:19:01.000Z",
+        "timeLow": "2019-08-01T17:56:00.000Z",
+        "timeOpen": "2019-08-01T00:00:00.000Z",
+        "timeClose": "2019-08-01T23:59:59.999Z"
+      },
+      "1564704000000": {
+        "open": 1.0061737406,
+        "high": 1.014184187,
+        "low": 1.0003665892,
+        "close": 1.0017479237,
+        "timeHigh": "2019-08-02T16:22:02.000Z",
+        "timeLow": "2019-08-02T23:48:00.000Z",
+        "timeOpen": "2019-08-02T00:00:00.000Z",
+        "timeClose": "2019-08-02T23:59:59.999Z"
+      },
+      "1741564800000": {
+        "open": 0.9997721282,
+        "high": 1.002020196,
+        "low": 0.9987080202,
+        "close": 0.9996802191,
+        "timeHigh": "2025-03-10T09:25:00.000Z",
+        "timeLow": "2025-03-10T21:13:00.000Z",
+        "timeOpen": "2025-03-10T00:00:00.000Z",
+        "timeClose": "2025-03-10T23:59:59.999Z"
+      },
+      "1741651200000": {
+        "open": 0.9997241982,
+        "high": 1.0024670073,
+        "low": 0.9987860381,
+        "close": 0.9997764722,
+        "timeHigh": "2025-03-11T13:29:00.000Z",
+        "timeLow": "2025-03-11T15:08:00.000Z",
+        "timeOpen": "2025-03-11T00:00:00.000Z",
+        "timeClose": "2025-03-11T23:59:59.999Z"
+      },
+      "1741737600000": {
+        "open": 0.9997478526,
+        "high": 1.0019814321,
+        "low": 0.9987832023,
+        "close": 0.9996868418,
+        "timeHigh": "2025-03-12T16:19:00.000Z",
+        "timeLow": "2025-03-12T12:31:00.000Z",
+        "timeOpen": "2025-03-12T00:00:00.000Z",
+        "timeClose": "2025-03-12T23:59:59.999Z"
+      }
+    },
+    "analysis": [
+      {
+        "date": "BTC 2019-08-01",
+        "actual_raw_poll_count": 28800,
+        "bitfinex_proxy_screen": {
+          "causal_no_age_cap": {
+            "usable_polls": 28750,
+            "futures_short_opportunities": 0,
+            "futures_long_opportunities": 0,
+            "hypothetical_convergence_polls": 17787,
+            "widest_premium": {
+              "time_utc": "2019-08-01T19:04:21+00:00",
+              "spot_last": 10223.0,
+              "futures_last": 10279.34,
+              "ages_ms_spot_future_fx": [
+                91.0,
+                13.0,
+                735.0
+              ],
+              "prices_seen_at_utc": [
+                "2019-08-01T19:04:20.909000+00:00",
+                "2019-08-01T19:04:20.987000+00:00",
+                "2019-08-01T19:04:20.265000+00:00"
+              ],
+              "bitfinex_fx": 1.0021,
+              "source_signed_basis_with_bitfinex": 0.0034039541124841755,
+              "premium_requires_actual_fx_strictly_below": 0.9906513324296755,
+              "discount_requires_actual_fx_strictly_above": 1.020823454229564,
+              "close_fx_interval_inclusive": [
+                1.0045065958203003,
+                1.0065176200361567
+              ],
+              "historical_provider_day_extrema": [
+                0.9992781131,
+                1.0091895947
+              ]
+            },
+            "widest_discount": {
+              "time_utc": "2019-08-01T18:35:48+00:00",
+              "spot_last": 10121.7,
+              "futures_last": 10128.1,
+              "ages_ms_spot_future_fx": [
+                116.0,
+                6926.0,
+                7632.0
+              ],
+              "prices_seen_at_utc": [
+                "2019-08-01T18:35:47.884000+00:00",
+                "2019-08-01T18:35:41.074000+00:00",
+                "2019-08-01T18:35:40.368000+00:00"
+              ],
+              "bitfinex_fx": 1.002,
+              "source_signed_basis_with_bitfinex": -0.001364965219584957,
+              "premium_requires_actual_fx_strictly_below": 0.9858446353201733,
+              "discount_requires_actual_fx_strictly_above": 1.0158703602537826,
+              "close_fx_interval_inclusive": [
+                0.9996326721777979,
+                1.0016339387887645
+              ],
+              "historical_provider_day_extrema": [
+                0.9992781131,
+                1.0091895947
+              ]
+            },
+            "first_futures_long_if_any": null,
+            "first_futures_short_if_any": null,
+            "conversion_outside_provider_later_extrema": 0
+          },
+          "fresh_sensitivity": {
+            "usable_polls": 11506,
+            "futures_short_opportunities": 0,
+            "futures_long_opportunities": 0,
+            "hypothetical_convergence_polls": 7857,
+            "widest_premium": {
+              "time_utc": "2019-08-01T19:04:21+00:00",
+              "spot_last": 10223.0,
+              "futures_last": 10279.34,
+              "ages_ms_spot_future_fx": [
+                91.0,
+                13.0,
+                735.0
+              ],
+              "prices_seen_at_utc": [
+                "2019-08-01T19:04:20.909000+00:00",
+                "2019-08-01T19:04:20.987000+00:00",
+                "2019-08-01T19:04:20.265000+00:00"
+              ],
+              "bitfinex_fx": 1.0021,
+              "source_signed_basis_with_bitfinex": 0.0034039541124841755,
+              "premium_requires_actual_fx_strictly_below": 0.9906513324296755,
+              "discount_requires_actual_fx_strictly_above": 1.020823454229564,
+              "close_fx_interval_inclusive": [
+                1.0045065958203003,
+                1.0065176200361567
+              ],
+              "historical_provider_day_extrema": [
+                0.9992781131,
+                1.0091895947
+              ]
+            },
+            "widest_discount": {
+              "time_utc": "2019-08-01T18:35:48+00:00",
+              "spot_last": 10121.7,
+              "futures_last": 10128.1,
+              "ages_ms_spot_future_fx": [
+                116.0,
+                6926.0,
+                7632.0
+              ],
+              "prices_seen_at_utc": [
+                "2019-08-01T18:35:47.884000+00:00",
+                "2019-08-01T18:35:41.074000+00:00",
+                "2019-08-01T18:35:40.368000+00:00"
+              ],
+              "bitfinex_fx": 1.002,
+              "source_signed_basis_with_bitfinex": -0.001364965219584957,
+              "premium_requires_actual_fx_strictly_below": 0.9858446353201733,
+              "discount_requires_actual_fx_strictly_above": 1.0158703602537826,
+              "close_fx_interval_inclusive": [
+                0.9996326721777979,
+                1.0016339387887645
+              ],
+              "historical_provider_day_extrema": [
+                0.9992781131,
+                1.0091895947
+              ]
+            },
+            "first_futures_long_if_any": null,
+            "first_futures_short_if_any": null,
+            "conversion_outside_provider_later_extrema": 0
+          }
+        },
+        "bitfinex_signal_poll_age_diagnostics": {
+          "all_bitfinex_proxy_signal_polls": 0,
+          "futures_last_older_than_30s": 0,
+          "spot_last_older_than_30s": 0,
+          "bitfinex_last_older_than_120s": 0,
+          "futures_last_age_min_seconds": null,
+          "futures_last_age_max_seconds": null
+        },
+        "coinmarketcap_daily_extrema_as_ex_post_sensitivity_only": {
+          "market_ages_le_30s_polls": 28431,
+          "possible_long_within_fx_day_range": 0,
+          "possible_short_within_fx_day_range": 0,
+          "robust_long_across_fx_day_range": 0,
+          "robust_short_across_fx_day_range": 0,
+          "robust_convergence_across_fx_day_range": 0,
+          "first_robust_discount": null,
+          "first_robust_premium": null,
+          "first_robust_close": null
+        }
+      },
+      {
+        "date": "ETH 2019-08-01",
+        "actual_raw_poll_count": 28800,
+        "bitfinex_proxy_screen": {
+          "causal_no_age_cap": {
+            "usable_polls": 28750,
+            "futures_short_opportunities": 0,
+            "futures_long_opportunities": 0,
+            "hypothetical_convergence_polls": 22396,
+            "widest_premium": {
+              "time_utc": "2019-08-01T09:26:12+00:00",
+              "spot_last": 212.35,
+              "futures_last": 212.764,
+              "ages_ms_spot_future_fx": [
+                410.0,
+                2320.0,
+                4047.0
+              ],
+              "prices_seen_at_utc": [
+                "2019-08-01T09:26:11.590000+00:00",
+                "2019-08-01T09:26:09.680000+00:00",
+                "2019-08-01T09:26:07.953000+00:00"
+              ],
+              "bitfinex_fx": 0.99971,
+              "source_signed_basis_with_bitfinex": 0.00224026116620224,
+              "premium_requires_actual_fx_strictly_below": 0.9871424743748415,
+              "discount_requires_actual_fx_strictly_above": 1.0172077274014861,
+              "close_fx_interval_inclusive": [
+                1.0009486628276363,
+                1.0029525640545185
+              ],
+              "historical_provider_day_extrema": [
+                0.9992781131,
+                1.0091895947
+              ]
+            },
+            "widest_discount": {
+              "time_utc": "2019-08-01T01:31:57+00:00",
+              "spot_last": 212.06,
+              "futures_last": 211.413,
+              "ages_ms_spot_future_fx": [
+                179.0,
+                184.0,
+                4269.0
+              ],
+              "prices_seen_at_utc": [
+                "2019-08-01T01:31:56.821000+00:00",
+                "2019-08-01T01:31:56.816000+00:00",
+                "2019-08-01T01:31:52.731000+00:00"
+              ],
+              "bitfinex_fx": 1.0012,
+              "source_signed_basis_with_bitfinex": -0.004245928181476066,
+              "premium_requires_actual_fx_strictly_below": 0.9822157405957698,
+              "discount_requires_actual_fx_strictly_above": 1.0121309408169608,
+              "close_fx_interval_inclusive": [
+                0.9959530236810253,
+                0.9979469236283346
+              ],
+              "historical_provider_day_extrema": [
+                0.9992781131,
+                1.0091895947
+              ]
+            },
+            "first_futures_long_if_any": null,
+            "first_futures_short_if_any": null,
+            "conversion_outside_provider_later_extrema": 0
+          },
+          "fresh_sensitivity": {
+            "usable_polls": 11039,
+            "futures_short_opportunities": 0,
+            "futures_long_opportunities": 0,
+            "hypothetical_convergence_polls": 7642,
+            "widest_premium": {
+              "time_utc": "2019-08-01T09:26:12+00:00",
+              "spot_last": 212.35,
+              "futures_last": 212.764,
+              "ages_ms_spot_future_fx": [
+                410.0,
+                2320.0,
+                4047.0
+              ],
+              "prices_seen_at_utc": [
+                "2019-08-01T09:26:11.590000+00:00",
+                "2019-08-01T09:26:09.680000+00:00",
+                "2019-08-01T09:26:07.953000+00:00"
+              ],
+              "bitfinex_fx": 0.99971,
+              "source_signed_basis_with_bitfinex": 0.00224026116620224,
+              "premium_requires_actual_fx_strictly_below": 0.9871424743748415,
+              "discount_requires_actual_fx_strictly_above": 1.0172077274014861,
+              "close_fx_interval_inclusive": [
+                1.0009486628276363,
+                1.0029525640545185
+              ],
+              "historical_provider_day_extrema": [
+                0.9992781131,
+                1.0091895947
+              ]
+            },
+            "widest_discount": {
+              "time_utc": "2019-08-01T01:31:57+00:00",
+              "spot_last": 212.06,
+              "futures_last": 211.413,
+              "ages_ms_spot_future_fx": [
+                179.0,
+                184.0,
+                4269.0
+              ],
+              "prices_seen_at_utc": [
+                "2019-08-01T01:31:56.821000+00:00",
+                "2019-08-01T01:31:56.816000+00:00",
+                "2019-08-01T01:31:52.731000+00:00"
+              ],
+              "bitfinex_fx": 1.0012,
+              "source_signed_basis_with_bitfinex": -0.004245928181476066,
+              "premium_requires_actual_fx_strictly_below": 0.9822157405957698,
+              "discount_requires_actual_fx_strictly_above": 1.0121309408169608,
+              "close_fx_interval_inclusive": [
+                0.9959530236810253,
+                0.9979469236283346
+              ],
+              "historical_provider_day_extrema": [
+                0.9992781131,
+                1.0091895947
+              ]
+            },
+            "first_futures_long_if_any": null,
+            "first_futures_short_if_any": null,
+            "conversion_outside_provider_later_extrema": 0
+          }
+        },
+        "bitfinex_signal_poll_age_diagnostics": {
+          "all_bitfinex_proxy_signal_polls": 0,
+          "futures_last_older_than_30s": 0,
+          "spot_last_older_than_30s": 0,
+          "bitfinex_last_older_than_120s": 0,
+          "futures_last_age_min_seconds": null,
+          "futures_last_age_max_seconds": null
+        },
+        "coinmarketcap_daily_extrema_as_ex_post_sensitivity_only": {
+          "market_ages_le_30s_polls": 27066,
+          "possible_long_within_fx_day_range": 0,
+          "possible_short_within_fx_day_range": 0,
+          "robust_long_across_fx_day_range": 0,
+          "robust_short_across_fx_day_range": 0,
+          "robust_convergence_across_fx_day_range": 0,
+          "first_robust_discount": null,
+          "first_robust_premium": null,
+          "first_robust_close": null
+        }
+      },
+      {
+        "date": "ETH 2025-03-10/11",
+        "actual_raw_poll_count": 48000,
+        "bitfinex_proxy_screen": {
+          "causal_no_age_cap": {
+            "usable_polls": 47998,
+            "futures_short_opportunities": 5,
+            "futures_long_opportunities": 10,
+            "hypothetical_convergence_polls": 6646,
+            "widest_premium": {
+              "time_utc": "2025-03-11T01:06:39+00:00",
+              "spot_last": 1774.23,
+              "futures_last": 1814.6,
+              "ages_ms_spot_future_fx": [
+                43.0,
+                412722.0,
+                465.0
+              ],
+              "prices_seen_at_utc": [
+                "2025-03-11T01:06:38.957000+00:00",
+                "2025-03-11T00:59:46.278000+00:00",
+                "2025-03-11T01:06:38.535000+00:00"
+              ],
+              "bitfinex_fx": 1.0036,
+              "source_signed_basis_with_bitfinex": 0.01908482714062565,
+              "premium_requires_actual_fx_strictly_below": 1.007638948293923,
+              "discount_requires_actual_fx_strictly_above": 1.038328459409474,
+              "close_fx_interval_inclusive": [
+                1.0217318007176144,
+                1.02377730982816
+              ],
+              "historical_provider_day_extrema": [
+                0.9987860381,
+                1.0024670073
+              ]
+            },
+            "widest_discount": {
+              "time_utc": "2025-03-11T00:06:54+00:00",
+              "spot_last": 1882.73,
+              "futures_last": 1858.42,
+              "ages_ms_spot_future_fx": [
+                39.0,
+                476276.0,
+                164.0
+              ],
+              "prices_seen_at_utc": [
+                "2025-03-11T00:06:53.961000+00:00",
+                "2025-03-10T23:58:57.724000+00:00",
+                "2025-03-11T00:06:53.836000+00:00"
+              ],
+              "bitfinex_fx": 1.0029,
+              "source_signed_basis_with_bitfinex": -0.01576637854697316,
+              "premium_requires_actual_fx_strictly_below": 0.9725003930593503,
+              "discount_requires_actual_fx_strictly_above": 1.0021196943708026,
+              "close_fx_interval_inclusive": [
+                0.9861017971580825,
+                0.9880759749301707
+              ],
+              "historical_provider_day_extrema": [
+                0.9987860381,
+                1.0024670073
+              ]
+            },
+            "first_futures_long_if_any": {
+              "time_utc": "2025-03-11T00:06:42+00:00",
+              "spot_last": 1882.1,
+              "futures_last": 1858.42,
+              "ages_ms_spot_future_fx": [
+                376.0,
+                464276.0,
+                3482.0
+              ],
+              "prices_seen_at_utc": [
+                "2025-03-11T00:06:41.624000+00:00",
+                "2025-03-10T23:58:57.724000+00:00",
+                "2025-03-11T00:06:38.518000+00:00"
+              ],
+              "bitfinex_fx": 1.0028,
+              "source_signed_basis_with_bitfinex": -0.015338742186560506,
+              "premium_requires_actual_fx_strictly_below": 0.972825920527406,
+              "discount_requires_actual_fx_strictly_above": 1.0024551363810326,
+              "close_fx_interval_inclusive": [
+                0.9864318774578592,
+                0.9884067160513684
+              ],
+              "historical_provider_day_extrema": [
+                0.9987860381,
+                1.0024670073
+              ]
+            },
+            "first_futures_short_if_any": {
+              "time_utc": "2025-03-11T01:06:33+00:00",
+              "spot_last": 1781.1,
+              "futures_last": 1814.6,
+              "ages_ms_spot_future_fx": [
+                9.0,
+                406722.0,
+                2674.0
+              ],
+              "prices_seen_at_utc": [
+                "2025-03-11T01:06:32.991000+00:00",
+                "2025-03-11T00:59:46.278000+00:00",
+                "2025-03-11T01:06:30.326000+00:00"
+              ],
+              "bitfinex_fx": 1.0036,
+              "source_signed_basis_with_bitfinex": 0.015154046857398296,
+              "premium_requires_actual_fx_strictly_below": 1.0037523166759459,
+              "discount_requires_actual_fx_strictly_above": 1.0343234532244518,
+              "close_fx_interval_inclusive": [
+                1.0177908106154696,
+                1.0198284298559408
+              ],
+              "historical_provider_day_extrema": [
+                0.9987860381,
+                1.0024670073
+              ]
+            },
+            "conversion_outside_provider_later_extrema": 41927,
+            "first_convergence_after_first_opportunity": {
+              "time_utc": "2025-03-11T00:10:03+00:00",
+              "spot_last": 1883.39,
+              "futures_last": 1887.12,
+              "ages_ms_spot_future_fx": [
+                535.0,
+                135887.0,
+                439.0
+              ],
+              "prices_seen_at_utc": [
+                "2025-03-11T00:10:02.465000+00:00",
+                "2025-03-11T00:07:47.113000+00:00",
+                "2025-03-11T00:10:02.561000+00:00"
+              ],
+              "bitfinex_fx": 1.0029,
+              "source_signed_basis_with_bitfinex": -0.0009168696938410825,
+              "premium_requires_actual_fx_strictly_below": 0.9871728782108835,
+              "discount_requires_actual_fx_strictly_above": 1.017239057242687,
+              "close_fx_interval_inclusive": [
+                1.0009794918921546,
+                1.0029834548388856
+              ],
+              "historical_provider_day_extrema": [
+                0.9987860381,
+                1.0024670073
+              ]
+            }
+          },
+          "fresh_sensitivity": {
+            "usable_polls": 9995,
+            "futures_short_opportunities": 0,
+            "futures_long_opportunities": 0,
+            "hypothetical_convergence_polls": 424,
+            "widest_premium": {
+              "time_utc": "2025-03-10T19:06:39+00:00",
+              "spot_last": 1833.59,
+              "futures_last": 1844.24,
+              "ages_ms_spot_future_fx": [
+                10.0,
+                26396.0,
+                1814.0
+              ],
+              "prices_seen_at_utc": [
+                "2025-03-10T19:06:38.990000+00:00",
+                "2025-03-10T19:06:12.604000+00:00",
+                "2025-03-10T19:06:37.186000+00:00"
+              ],
+              "bitfinex_fx": 1.0029,
+              "source_signed_basis_with_bitfinex": 0.0028998681326215525,
+              "premium_requires_actual_fx_strictly_below": 0.9909441160100552,
+              "discount_requires_actual_fx_strictly_above": 1.0211251550763512,
+              "close_fx_interval_inclusive": [
+                1.0048034742759302,
+                1.006815092843049
+              ],
+              "historical_provider_day_extrema": [
+                0.9987080202,
+                1.002020196
+              ]
+            },
+            "widest_discount": {
+              "time_utc": "2025-03-10T19:01:03+00:00",
+              "spot_last": 1844.25,
+              "futures_last": 1830.96,
+              "ages_ms_spot_future_fx": [
+                0.0,
+                25961.0,
+                252.0
+              ],
+              "prices_seen_at_utc": [
+                "2025-03-10T19:01:03+00:00",
+                "2025-03-10T19:00:37.039000+00:00",
+                "2025-03-10T19:01:02.748000+00:00"
+              ],
+              "bitfinex_fx": 1.0031,
+              "source_signed_basis_with_bitfinex": -0.010274330948601973,
+              "premium_requires_actual_fx_strictly_below": 0.9781219887935544,
+              "discount_requires_actual_fx_strictly_above": 1.0079125062187386,
+              "close_fx_interval_inclusive": [
+                0.9918020166088487,
+                0.9937876062316893
+              ],
+              "historical_provider_day_extrema": [
+                0.9987080202,
+                1.002020196
+              ]
+            },
+            "first_futures_long_if_any": null,
+            "first_futures_short_if_any": null,
+            "conversion_outside_provider_later_extrema": 8045
+          }
+        },
+        "bitfinex_signal_poll_age_diagnostics": {
+          "all_bitfinex_proxy_signal_polls": 15,
+          "futures_last_older_than_30s": 15,
+          "spot_last_older_than_30s": 0,
+          "bitfinex_last_older_than_120s": 0,
+          "futures_last_age_min_seconds": 406.722,
+          "futures_last_age_max_seconds": 497.276
+        },
+        "coinmarketcap_daily_extrema_as_ex_post_sensitivity_only": {
+          "market_ages_le_30s_polls": 10006,
+          "possible_long_within_fx_day_range": 0,
+          "possible_short_within_fx_day_range": 0,
+          "robust_long_across_fx_day_range": 0,
+          "robust_short_across_fx_day_range": 0,
+          "robust_convergence_across_fx_day_range": 0,
+          "first_robust_discount": null,
+          "first_robust_premium": null,
+          "first_robust_close": null
+        }
+      }
+    ]
+  },
+  "single_legacy_cmc_response_matched_with_causal_books_and_prints": {
+    "exact_market_point": {
+      "publisher_snapshot_format": "Legacy v2 full-ticker response. The USDT record is genuine and selected without changing price. Its field layout is bridged to the single-ticker shape only in the offline control.",
+      "provider_quote_visible_by_utc": "2019-10-01T00:17:15+00:00",
+      "provider_capture_us": 1569889035000000,
+      "provider_reported_last_update_utc": "2019-10-01T00:16:17+00:00",
+      "provider_metadata_time_utc": "2019-10-01T00:09:36+00:00",
+      "publisher_payload": {
+        "capture": "20191001001715",
+        "url": "https://web.archive.org/web/20191001001715id_/https://api.coinmarketcap.com/v2/ticker/",
+        "payload_sha256": "da60d621a93f1cc648f5530bd31a2e3e5b67478c8e48d2f3f6eeffe6e9bf521a",
+        "file": "v2-full-cmc-20191001001715.json",
+        "v2_tether": {
+          "id": 825,
+          "name": "Tether",
+          "symbol": "USDT",
+          "website_slug": "tether",
+          "rank": 4,
+          "circulating_supply": 4108044456.0,
+          "total_supply": 4207771504.0,
+          "max_supply": null,
+          "quotes": {
+            "USD": {
+              "price": 1.0041648564,
+              "volume_24h": 21186748183.1624,
+              "market_cap": 4125153871.0,
+              "percent_change_1h": 0.09,
+              "percent_change_24h": -0.09,
+              "percent_change_7d": 0.05
+            }
+          },
+          "last_updated": 1569888977
+        },
+        "metadata": {
+          "timestamp": 1569888576,
+          "warning": "WARNING: This API is now deprecated and will be taken offline soon.  Please switch to the new CoinMarketCap API to avoid interruptions in service. (https://pro.coinmarketcap.com/migrate/)",
+          "num_cryptocurrencies": 2390,
+          "error": null
+        }
+      },
+      "single_ticker_shaped_response_from_exact_record": {
+        "data": {
+          "id": 825,
+          "name": "Tether",
+          "symbol": "USDT",
+          "website_slug": "tether",
+          "rank": 4,
+          "circulating_supply": 4108044456.0,
+          "total_supply": 4207771504.0,
+          "max_supply": null,
+          "quotes": {
+            "USD": {
+              "price": 1.0041648564,
+              "volume_24h": 21186748183.1624,
+              "market_cap": 4125153871.0,
+              "percent_change_1h": 0.09,
+              "percent_change_24h": -0.09,
+              "percent_change_7d": 0.05
+            }
+          },
+          "last_updated": 1569888977
+        }
+      },
+      "native_market_verified_prior_only": [
+        {
+          "asset": "BTC",
+          "spot": {
+            "last": "8246.6",
+            "size": "0.051",
+            "side": "sell",
+            "trade_id": "2275201284",
+            "clock_seen_us": 1569889032366485,
+            "exchange_timestamp": "1569889032101000",
+            "source_archive_covers_past_observation": true
+          },
+          "future": {
+            "last": "8252.9",
+            "size": "69",
+            "side": "sell",
+            "trade_id": "3614509161807880",
+            "clock_seen_us": 1569889033133299,
+            "exchange_timestamp": "1569889032868000",
+            "source_archive_covers_past_observation": true
+          },
+          "spot_book": {
+            "bid": "8246.3",
+            "ask": "8246.4",
+            "bid_quantity": "0.08306185",
+            "ask_quantity": "6.51166289",
+            "clock_seen_us": 1569889034998731,
+            "source_archive_covers_past_observation": true
+          },
+          "future_book": {
+            "bid": "8252.79",
+            "ask": "8252.8",
+            "bid_quantity": "60",
+            "ask_quantity": "11",
+            "clock_seen_us": 1569889034812317,
+            "source_archive_covers_past_observation": true
+          },
+          "basis": "-0.0033867996616211670200911545",
+          "would_signal": false,
+          "expiry_utc": "2019-10-04T08:00:00Z"
+        },
+        {
+          "asset": "ETH",
+          "spot": {
+            "last": "180.01",
+            "size": "12",
+            "side": "sell",
+            "trade_id": "2383036131",
+            "clock_seen_us": 1569889033547724,
+            "exchange_timestamp": "1569889033305000",
+            "source_archive_covers_past_observation": true
+          },
+          "future": {
+            "last": "180.333",
+            "size": "455",
+            "side": "buy",
+            "trade_id": "3614508504612867",
+            "clock_seen_us": 1569889023106830,
+            "exchange_timestamp": "1569889022844000",
+            "source_archive_covers_past_observation": true
+          },
+          "spot_book": {
+            "bid": "180.01",
+            "ask": "180.02",
+            "bid_quantity": "4.584283",
+            "ask_quantity": "1",
+            "clock_seen_us": 1569889034976064,
+            "source_archive_covers_past_observation": true
+          },
+          "future_book": {
+            "bid": "180.224",
+            "ask": "180.345",
+            "bid_quantity": "163",
+            "ask_quantity": "11",
+            "clock_seen_us": 1569889034936683,
+            "source_archive_covers_past_observation": true
+          },
+          "basis": "-0.0023606797492136164147556351",
+          "would_signal": false,
+          "expiry_utc": "2019-10-04T08:00:00Z"
+        }
+      ],
+      "archive_provenance": [
+        {
+          "file": "oct1-BTC-USDT-book_snapshot_5.part.gz",
+          "url": "https://datasets.tardis.dev/v1/okex/book_snapshot_5/2019/10/01/BTC-USDT.csv.gz",
+          "size": 1048576,
+          "sha256": "845960abd40a626d643c5bad27ebf45f34b09cd552276462872bebb4d7823142",
+          "http_status": 206,
+          "content_range": [
+            "bytes 0-1048575/11614968"
+          ],
+          "product": "BTC-USDT",
+          "channel": "book_snapshot_5"
+        },
+        {
+          "file": "oct1-BTC-USDT-trades.part.gz",
+          "url": "https://datasets.tardis.dev/v1/okex/trades/2019/10/01/BTC-USDT.csv.gz",
+          "size": 1048576,
+          "sha256": "a2ef3c235950ebc238ab352ddd520e70ba223d497660477d497d085a45daae58",
+          "http_status": 206,
+          "content_range": [
+            "bytes 0-1048575/2219838"
+          ],
+          "product": "BTC-USDT",
+          "channel": "trades"
+        },
+        {
+          "file": "oct1-BTC-USD-191004-book_snapshot_5.part.gz",
+          "url": "https://datasets.tardis.dev/v1/okex-futures/book_snapshot_5/2019/10/01/BTC-USD-191004.csv.gz",
+          "size": 1048576,
+          "sha256": "d405bf314cd2eb03103b8ade154c40ecf170813ba252761e841fddd47fbdc77e",
+          "http_status": 206,
+          "content_range": [
+            "bytes 0-1048575/13746127"
+          ],
+          "product": "BTC-USD-191004",
+          "channel": "book_snapshot_5"
+        },
+        {
+          "file": "oct1-BTC-USD-191004-trades.part.gz",
+          "url": "https://datasets.tardis.dev/v1/okex-futures/trades/2019/10/01/BTC-USD-191004.csv.gz",
+          "size": 1048576,
+          "sha256": "3659efb4a64c525c130ee840bccd44b824e62becdc23a079c95aa3671f03df88",
+          "http_status": 206,
+          "content_range": [
+            "bytes 0-1048575/1600602"
+          ],
+          "product": "BTC-USD-191004",
+          "channel": "trades"
+        },
+        {
+          "file": "oct1-ETH-USDT-book_snapshot_5.part.gz",
+          "url": "https://datasets.tardis.dev/v1/okex/book_snapshot_5/2019/10/01/ETH-USDT.csv.gz",
+          "size": 1048576,
+          "sha256": "1aa324ba5bcc1a82b6d1ac1c7d869cc5f4776efca29c5e655500ce18878196ac",
+          "http_status": 206,
+          "content_range": [
+            "bytes 0-1048575/12539561"
+          ],
+          "product": "ETH-USDT",
+          "channel": "book_snapshot_5"
+        },
+        {
+          "file": "oct1-ETH-USDT-trades.part.gz",
+          "url": "https://datasets.tardis.dev/v1/okex/trades/2019/10/01/ETH-USDT.csv.gz",
+          "size": 1048576,
+          "sha256": "954f0cc89551450b6dc08197684c5e3ee8463a09b5a375c51b7191de78560a23",
+          "http_status": 206,
+          "content_range": [
+            "bytes 0-1048575/2466250"
+          ],
+          "product": "ETH-USDT",
+          "channel": "trades"
+        },
+        {
+          "file": "oct1-ETH-USD-191004-book_snapshot_5.part.gz",
+          "url": "https://datasets.tardis.dev/v1/okex-futures/book_snapshot_5/2019/10/01/ETH-USD-191004.csv.gz",
+          "size": 1048576,
+          "sha256": "957db23afa927f5fcd735227d69dcf2672b3eb53ed0315dff193dd0a2e1747d5",
+          "http_status": 206,
+          "content_range": [
+            "bytes 0-1048575/11950608"
+          ],
+          "product": "ETH-USD-191004",
+          "channel": "book_snapshot_5"
+        },
+        {
+          "file": "oct1-ETH-USD-191004-trades.part.gz",
+          "url": "https://datasets.tardis.dev/v1/okex-futures/trades/2019/10/01/ETH-USD-191004.csv.gz",
+          "size": 820078,
+          "sha256": "b9968e594116421fcbae3a48c8e1d5db6ada32f0f3d34caa6f2b257c40c12a5d",
+          "http_status": 206,
+          "content_range": [
+            "bytes 0-820077/820078"
+          ],
+          "product": "ETH-USD-191004",
+          "channel": "trades"
+        }
+      ],
+      "range_note": "Eight HTTP byte-range prefixes reconstructed causal trade and book states with confirmed coverage beyond the common launch timestamp. Later observations are excluded from the source input."
+    },
+    "unchanged_source_control": [
+      {
+        "asset": "BTC",
+        "basis": -0.003386799661621334,
+        "entry_gate": 0.015,
+        "quote": 1.0041648564,
+        "counts": "0/0/0",
+        "events": [
+          {
+            "key": "contract",
+            "value": "this_week"
+          },
+          {
+            "key": "leverage",
+            "value": 10
+          }
+        ]
+      },
+      {
+        "asset": "ETH",
+        "basis": -0.0023606797492136786,
+        "entry_gate": 0.015,
+        "quote": 1.0041648564,
+        "counts": "0/0/0",
+        "events": [
+          {
+            "key": "contract",
+            "value": "this_week"
+          },
+          {
+            "key": "leverage",
+            "value": 10
+          }
+        ]
+      }
+    ],
+    "boundary": "The archived full-ticker payload establishes one same-provider quote as observed by capture time. A shape-only bridge hands its unchanged Tether record to the original source. This does not recover continuous arrivals to the original single-endpoint request."
+  },
+  "same_script_offline_direction_controls": {
+    "two_replays_sha256": "f7ff66eb11a7975f55743dc139c9d502dc891c335cd1abca7ec90a1dcf690b05",
+    "premium_rejected_attempts_under_reference_direction_rules": 36,
+    "first_status_read_even_for_immediate_fill_ms": 12000,
+    "entry_leg_separation_ms": 15000,
+    "spot_exposure_eth_at_retry_bound_in_fixture": 0.5,
+    "order_side_table_reference": "https://www.fmz.com/syntax-guide/fun/futures/exchange.setdirection",
+    "actual_requests_in_permissive_trace": [
+      [
+        "Buy",
+        "sell"
+      ],
+      [
+        "Sell",
+        "closesell"
+      ]
+    ],
+    "actual_requests_in_valid_discount_trace": [
+      [
+        "Buy",
+        "buy"
+      ],
+      [
+        "Sell",
+        "closebuy"
+      ]
+    ],
+    "captured_endpoint_body_witness": "captured HTTP 403 body failed JSON.parse before market data",
+    "model_boundary": "Structural diagnostic uses synthetic quotes and accounts, immediate accepted fills, and a strict adapter test of the documented Buy/Sell pairs. It does not establish that every historical FMZ build rejected those calls or supply realized financial returns."
+  },
+  "remaining_dependency": "Recover a sequential CoinMarketCap quote tape covering a qualifying paired entry and calendar-compatible settlement on both spot and inverse futures legs. A premium replay must also prove how the original adapter dispatched the mismatched method/direction pair.",
+  "references": [
+    "https://www.fmz.com/strategy/157269",
+    "https://www.fmz.com/syntax-guide/fun/futures/exchange.setdirection",
+    "https://www.fmz.com/bbs-topic/4158",
+    "https://docs.bitfinex.com/reference/rest-public-trades",
+    "https://trading.bitfinex.com/t/tUSTUSD",
+    "https://www.okx.com/historical-data",
+    "https://coinmarketcap.com/api/documentation/guides/get-historical-price-data"
+  ],
+  "artifact_sha256": {
+    "642.md": "15796d64a8ac503d51cc215f13c64e8ac0201746b10817f1b7e3133625634f6f",
+    "job.json": "be412435aeed0b8cbef8f6a01949ec6d528392186212e3c9deeba14810159707",
+    "publisher.html": "bc6a1e1a683a496ed1f21b729ab7afad2e9e36970a858b4f557f800ca9c6e6ef",
+    "publisher-cdx.json": "ad65b84a8b061749d7319564f85596444d1f3abf22bf6b0aea3b9175e61e8d67",
+    "publisher-20190818.html": "6dab0c6e5a8d1326d5593db6eff33dd5cb1edc5d6f2e4cb98b483ad288cc73ad",
+    "publisher-20191017.html": "2fe6fce8775c5288fd73b7ded8074cbf65c8141786730ee2411445afb7407121",
+    "probe-urls.json": "cfa239cb032781d434283ad805c1c882de6fabe8967269dfc270a8a6fc7b3cfc",
+    "cmc-legacy.json": "9b30b1ee12ab6ebd7c8295504ff77d9209ffffbf3d10c1d3494ec35482a840e3",
+    "cmc-Wayback-prefix.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "cmc-authored-availability.json": "1a5a8574dd04cb65863eae13118bf7bd869c22a3174d611eaf7788ca282ef963",
+    "cmc-guide-availability.json": "e277da640eac6b8cad2e4afd368e12ab7fe6bb1d8cdccc853c3f04cebde9a881",
+    "cmc-chart-legacy.json": "f45b12f0d533bb9e035a206cbc5be88efcf64e6ce55fff700144704d517fccc1",
+    "cmc-chart-modern.json": "c922116fbd886cb7221227ecaddcdc2671eeafe454b4632afe60e73c59ce4d90",
+    "cmc-ohlcv-legacy.json": "ed88a2b3dc83c24c306cb4e69be73e165c23e1495bf8f8672e7a76729aa2857b",
+    "cmc-ohlcv-modern.json": "ca008eba11bfc543a027140a0a5a834a318b2247e2fa40968d84c7ec182504f3",
+    "bitfinex-fx-receipts.json": "0c36d71a327fd8eaed05d8ad437edeadd404450c6bb459c406b65ee3d036904d",
+    "get_bitfinex_fx.py": "3ab8a8dbeb458d571444647f364d8d6766b18edbad4a20b88d59896078bdfaed",
+    "bitfinex-2025-chrono-manifest.json": "1224c5443d7c20951f66fa1a8acb7f9ea714ee1e30e0166fa38a76e58bb215d8",
+    "bitfinex-2025-chrono.json": "db405a00ea8e6be906bbbd2bf5821be9a54d974cd382402b4f913c9868afd9c7",
+    "screen642.py": "9509eb4677f27615969c7dc349a60da3a4dc4e984123ea635a5ef34915563cf9",
+    "fx-gate-screen642.json": "491f343548d15701eff6534835222f76dd193115d78ea3d6afc07745972ba62b",
+    "verify_direction642.cjs": "c6e31307bcad6bd5768103ed7498776367749417e437678e4abcb8652feb8803",
+    "native642.json": "f7ff66eb11a7975f55743dc139c9d502dc891c335cd1abca7ec90a1dcf690b05",
+    "sandbox.ps1": "ac4c2ddfde33c1006aed4dcf0329303a11dcb51dd095fdbf04b9d8f1155aa2f9",
+    "recover_cmc_v2.py": "9bac08161e6dcbfbc2703304a588d8a7bf064186648666db5ab5b59704c6b9c9",
+    "cmc-exact-v2-legacy-tether.json": "fc6eab442d63fb5836eafa550ff87551fd5f0b9a91d7f1bd09ae342f1dff1b1a",
+    "get_oct1_market.py": "752835d6d926d4ff26895647bb07ecb0a626b5c5b8c5dd3b8519458ad9bc371c",
+    "exact-provider-oct1-market-manifest.json": "8d14cf8bc855823a25645c945580d49ef263532eca458b05bac56509ca447c81",
+    "join_exact_oct1.py": "752bc7cf4f91e636c0fc81634c1b0ed49ea086df102916731f5e5a9ff6380da8",
+    "exact-provider-oct1-case642.json": "a4a16ce9aba0df3776faf2496230d071955d48842dccc547e517234f5354b6c6"
+  },
+  "metrics": {
+    "closed_trades": null,
+    "wins": null,
+    "before_fees_pnl": null,
+    "after_fees_pnl": null,
+    "drawdown": null
+  },
+  "coverage": [
+    [
+      642,
+      "Pending · original CMC quote arrivals and paired settlement unavailable",
+      "Recovered eight legacy CMC v2 Tether quotes. The exact Oct 1, 2019 quote and causal weekly BTC/ETH books reproduce no source entry. Independent Bitfinex proxy and CMC daily bounds give no fresh 2019 or 2025 paired opportunity. The original premium code also uses mismatched FMZ methods and directions, proven alongside a 15-second serial entry-leg interval. Win rate, P&L and drawdown remain unmeasured."
+    ]
+  ],
+  "results": []
+}

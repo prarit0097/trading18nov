@@ -1,0 +1,5 @@
+# Curve #6184 observed vote rotation and liquidation
+
+The public Ethereum record covers a funded six-month voting escrow holding of 2 million CRV. Four gauges were voted in sequence, and the complete escrow principal was released. The treasury sold the mixed inventory through ten CoW fills. The workbook assigns the escrow tranche the least favorable verified fill prices and charges all 32 linked gas receipts. WETH rewards are valued at receipt. The stablecoin figures use USD parity. [Funded position and transaction links](../nonpine-round71-curve-gauge-6184.json) · [Workbook evidence](../nonpine-round71-curve-gauge-6184-workbook.json)
+
+Run `python verify_round71_curve_6184.py ..` from this directory. It recomputes both ends of the tranche allocation from the actual fill quantities, checks the gauge history, values the credited WETH from recorded oracle rounds, and reconciles the linked costs. The report documents the remaining uncertainty about exact per-tranche fills, the discretionary selection rule and drawdown during the six-month lock.

@@ -1,0 +1,381 @@
+{
+  "accounting": {
+    "closed_perpetual_hedge": {
+      "before_trading_fees_usdt": "13.4802958587640720",
+      "closed_equity_drawdown_fraction_of_allocated_collateral": "0.00031890904141235928",
+      "closed_equity_drawdown_usdt": "31.8909041412359280",
+      "funding_usdt": "0.6802958587640720",
+      "gross_price_only_usdt": "12.80",
+      "marked_intratrade_drawdown_usdt": "64.3071041412359280",
+      "net_usdt": "-31.8909041412359280",
+      "trading_fees_usdt": "45.371200"
+    },
+    "model_hedged_inventory": {
+      "initial_virtual_capital_spot_mark_plus_collateral_usdt": "145398.144566500",
+      "number_of_one_second_marks": 603,
+      "portfolio_before_trading_fees_mark_change_usdt": "4.1645958587640720",
+      "portfolio_before_trading_fees_marked_drawdown_usdt": "8.3732831412359280",
+      "portfolio_mark_change_usdt": "-41.2066041412359280",
+      "portfolio_marked_drawdown_usdt": "52.2992171412359280",
+      "quote_max_sample_receipt_age_us": {
+        "fx": 1661144,
+        "perp": 645424,
+        "spot": 6664633
+      },
+      "scope": "Underlying value marked on independent spot and FX quotes. Active short marks use the best observed offer and a hypothetical close fee. Execution capacity is verified at the modeled fills only. Actual modeled close uses retained source-admissible quote and settled funding."
+    },
+    "underlying_spot_inventory": {
+      "end_mark_eth_value_usdt": "45388.828866500",
+      "modeled_mark_change_usdt": "-9.315700000",
+      "ownership_assumption_eth": "20",
+      "scope": "ETH inventory stays held. Marks use ETH-USDC mid \u00d7 USDC-USDT mid. No spot entry, spot sale, spot fee or acquisition basis is attributed.",
+      "standalone_marked_drawdown_usdt": "32.339965000",
+      "start_mark_eth_value_usdt": "45398.144566500"
+    }
+  },
+  "commit": "3351adad0a09f6a57a202219d3e52fe794672421",
+  "coverage": [
+    [
+      5979,
+      "Tested \u00b7 Paper-inventory ETH hedge overlay",
+      "Pinned controller defaults to zero hedge. The explicitly adapted ETH scenario uses the pinned 20 ETH and 100,000 USDT public paper seed, a fixed 1\u21920 ratio schedule, source-admitted Binance USD-M market route and observed matching book size. One modeled perpetual hedge closed and source HEDGE bookkeeping reconciled flat. Price, funding and trading fees are accounted for. The underlying spot holding stays open and appears only in separate mark-based metrics."
+    ]
+  ],
+  "dependency_sha256": {
+    "r68": "2fce81e57bd216898f4d69cdf3f65cbcdce8eb5250539b4b334731554af2628c",
+    "r71": "a79a10f229ebc0bf9c518e214a77582d8cd575772dc1aa4858daca0cc32119f9"
+  },
+  "documented_ratio_fields": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/controllers/generic/hedge_asset.py",
+  "funding_and_margin": {
+    "conservative_equity_at_high_mark_and_both_fees": "99932.682774892600",
+    "exact_trade_fee_rate": "0.0005",
+    "fee_reference": "https://www.binance.com/en/support/faq/detail/360033544231",
+    "funding_record": {
+      "fundingRate": "0.00001499",
+      "fundingTime": 1793520000003,
+      "markPrice": "2269.16563964",
+      "rateType": "Regular",
+      "symbol": "ETHUSDT"
+    },
+    "funding_reference": "https://www.binance.com/en/support/faq/detail/360033525031",
+    "mark_price_range_usdt": [
+      "2268.23000000",
+      "2269.97588537"
+    ],
+    "market_mark_window_minutes": 11,
+    "max_observed_absolute_notional_usdt": "45399.51770740",
+    "modeled_funding_payment_usdt": "0.6802958587640720",
+    "scope": "Fully covered model with enough cash to cover an adverse mark move, both fees and entire observed notional. Historical maintenance-margin settings and account identity are unspecified."
+  },
+  "launch_selection": "Nov 1 synchronized archive. Fixed window starts five minutes before 08:00 UTC and ends five minutes after 08:00 UTC, independent of price outcomes and funding sign.",
+  "lifecycle": {
+    "both_market_order_models_use_named_short_bucket": true,
+    "close_budget_check_notional_and_full_cover_usdt": [
+      "45364.700",
+      "45387.3823500"
+    ],
+    "close_matching_futures_wire_fields": {
+      "newClientOrderId": "offline-hedge-close",
+      "positionSide": "SHORT",
+      "quantity": "20.000",
+      "side": "BUY",
+      "symbol": "ETHUSDT",
+      "type": "MARKET"
+    },
+    "closed": {
+      "assumed_ack_us": 1793520301250000,
+      "first_received_quote_after_ack": {
+        "ask": "2268.24",
+        "ask_size": "110.246",
+        "bid": "2268.23",
+        "bid_size": "160.982",
+        "exchange": "1793520301305000",
+        "received": "1793520301306511"
+      },
+      "id": "offline-hedge-close",
+      "last_observed_quote_at_ack": {
+        "ask": "2268.24",
+        "ask_size": "110.246",
+        "bid": "2268.23",
+        "bid_size": "160.973",
+        "exchange": "1793520301197000",
+        "received": "1793520301198684"
+      },
+      "modeled_execution_us": 1793520301306511,
+      "modeled_execution_utc": "2026-11-01T08:05:01.306511+00:00",
+      "modeled_price": "2268.24",
+      "quantity": "20",
+      "requested_at": "2026-11-01T08:05:00+00:00",
+      "size_post_ack": "110.246",
+      "size_pre_ack": "110.246",
+      "submission_us": 1793520301000000,
+      "trading_fee": "22.682400"
+    },
+    "config": {
+      "asset_to_hedge": "ETH",
+      "controller_name": "hedge_asset",
+      "controller_type": "generic",
+      "cooldown_time": 10.0,
+      "hedge_connector_name": "binance_perpetual",
+      "hedge_ratio": "1",
+      "hedge_trading_pair": "ETH-USDT",
+      "id": "r72-ethereum-hedge",
+      "leverage": 20,
+      "min_notional_size": 10.0,
+      "position_mode": "HEDGE",
+      "spot_connector_name": "binance",
+      "total_amount_quote": "0"
+    },
+    "default_config": {
+      "asset_to_hedge": "SOL",
+      "controller_name": "hedge_asset",
+      "controller_type": "generic",
+      "cooldown_time": 10.0,
+      "hedge_connector_name": "binance_perpetual",
+      "hedge_ratio": "0",
+      "hedge_trading_pair": "SOL-USDT",
+      "id": "pinned-default-control",
+      "leverage": 20,
+      "min_notional_size": 10.0,
+      "position_mode": "HEDGE",
+      "spot_connector_name": "binance",
+      "total_amount_quote": "0"
+    },
+    "default_positive_inventory_generated_actions": 0,
+    "fixed_configuration_at_phase_entrance": {
+      "at": "2026-11-01T07:55:00+00:00",
+      "hedge_ratio": "1"
+    },
+    "fixed_configuration_at_phase_exit": {
+      "at": "2026-11-01T08:05:00+00:00",
+      "hedge_ratio": "0"
+    },
+    "inventory_held_eth": "20",
+    "market_registration": [
+      [
+        "binance",
+        "ETH-USDC"
+      ],
+      [
+        "binance_perpetual",
+        "ETH-USDT"
+      ]
+    ],
+    "native_cumulative_fee_usdt": "45.371200",
+    "native_hold_bucket_count": 1,
+    "native_hold_orders": [
+      "offline-hedge-close",
+      "offline-hedge-open"
+    ],
+    "native_realized_market_price_pnl_usdt": "12.80",
+    "native_residual_size_eth": "0",
+    "open_budget_check_notional_and_full_cover_usdt": [
+      "45377.700",
+      "45400.3888500"
+    ],
+    "open_matching_futures_wire_fields": {
+      "newClientOrderId": "offline-hedge-open",
+      "positionSide": "SHORT",
+      "quantity": "20.000",
+      "side": "SELL",
+      "symbol": "ETHUSDT",
+      "type": "MARKET"
+    },
+    "opened": {
+      "assumed_ack_us": 1793519701250000,
+      "first_received_quote_after_ack": {
+        "ask": "2268.89",
+        "ask_size": "30.736",
+        "bid": "2268.88",
+        "bid_size": "162.113",
+        "exchange": "1793519701251000",
+        "received": "1793519701252421"
+      },
+      "id": "offline-hedge-open",
+      "last_observed_quote_at_ack": {
+        "ask": "2268.89",
+        "ask_size": "34.509",
+        "bid": "2268.88",
+        "bid_size": "162.065",
+        "exchange": "1793519701225000",
+        "received": "1793519701226511"
+      },
+      "modeled_execution_us": 1793519701252421,
+      "modeled_execution_utc": "2026-11-01T07:55:01.252421+00:00",
+      "modeled_price": "2268.88",
+      "quantity": "20",
+      "requested_at": "2026-11-01T07:55:00+00:00",
+      "size_post_ack": "162.113",
+      "size_pre_ack": "162.065",
+      "submission_us": 1793519701000000,
+      "trading_fee": "22.688800"
+    },
+    "unchanged_target_1s_checks": 598
+  },
+  "metric_basis": [
+    "Workbook gross is the modeled short price P&L. After-fees applies two 0.05% taker fees, and net adds the signed funding receipt. The quoted bid/ask already carries spread expense.",
+    "Only the fully closed perpetual overlay counts as a tested trade. The ETH spot allocation is marked, with no terminal spot trade. Portfolio marked results and hedge-only realized results carry distinct scopes.",
+    "Workbook closed drawdown is normalized to the explicit 100,000 USDT modeled derivatives collateral. Intratrade and combined portfolio marked drawdown appear only in detailed evidence.",
+    "One second executor dispatch and 250ms acknowledgment are fixed scenario timings. Both market sides checked displayed capacity immediately before and after the assumed acknowledgment. Modeled execution uses the first received quote after it. Market price/size and ratio schedules do not identify actual account trades."
+  ],
+  "pinned_generic_config_defaults": {
+    "ETH": 20,
+    "USDT": 100000
+  },
+  "public_market_files": {
+    "ETHUSDC-spot-quotes.csv.gz": {
+      "sha256": "8bbb7771bb233bdc229967b481570d4d10b5872f5a731d66509f4b6fcdcefda5",
+      "url": "https://datasets.tardis.dev/v1/binance/quotes/2026/11/01/ETHUSDC.csv.gz"
+    },
+    "ETHUSDT-funding.json": {
+      "sha256": "537ad8d20c1f2ca42c30d50faa13fb285fd4312a31a18ae4706922e4f19bb1a1",
+      "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=ETHUSDT&startTime=1793491200000&endTime=1793577599999"
+    },
+    "ETHUSDT-fundingRate-2026-11.zip": {
+      "sha256": "6ae184c75e02e5f3e58daa7d540d83a1dcbd56cc029d89070dc03830b2bc51bd",
+      "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2026-11.zip"
+    },
+    "ETHUSDT-mark-2026-11-01.zip": {
+      "sha256": "64668a030e1bbe2c8a6a0661a0d668c41cbfb3e63490a98144c8337b76be40bb",
+      "url": "https://data.binance.vision/data/futures/um/daily/markPriceKlines/ETHUSDT/1m/ETHUSDT-1m-2026-11-01.zip"
+    },
+    "ETHUSDT-quotes.csv.gz": {
+      "sha256": "798bbed224a71fef1e4ece89d2c5255d6cd0526efd43c01d1f55b3b4a26cec7b",
+      "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2026/11/01/ETHUSDT.csv.gz"
+    },
+    "USDCUSDT-spot-quotes.csv.gz": {
+      "sha256": "c83107efc4a28dd5c4a7a1c7f370abb410f2870f083b2a6fcb96936b9896d63c",
+      "url": "https://datasets.tardis.dev/v1/binance/quotes/2026/11/01/USDCUSDT.csv.gz"
+    },
+    "binance-futures-rules-20261031.json": {
+      "sha256": "eb5f3908625ff68bc938190e627eecef60dd7f6f07ae31b9550db62a10c94eb1",
+      "url": "https://web.archive.org/web/20261031014945id_/https://fapi.binance.com/fapi/v1/exchangeInfo"
+    }
+  },
+  "pydantic_version": "2.12.5",
+  "results": [
+    {
+      "after_fees": -32.5712,
+      "archive_interval": "Binance USD-M BBO and funding",
+      "currency": "USDT",
+      "execution": 0.0,
+      "exit": "Source controller manual ratio reset to 0",
+      "fee_dd": 32.5712,
+      "fee_wins": 0,
+      "fees": 45.3712,
+      "funding": 0.680295858764072,
+      "gross": 12.8,
+      "gross_dd": 0.0,
+      "gross_wins": 1,
+      "group": "Hummingbot \u00b7 Paper-inventory hedge overlay",
+      "id": 5979,
+      "interval": "10m fixed hedge cycle",
+      "market": "ETHUSDT perp",
+      "net": -31.89090414123593,
+      "net_dd": 31.89090414123593,
+      "net_dd_pct": 0.0003189090414123593,
+      "net_wins": 0,
+      "period": "2026-11-01",
+      "trades": 1,
+      "unsettled": 0
+    }
+  ],
+  "sizing_basis": "ETH and USDT balances are publicly visible pinned generic paper account defaults. The model dedicates ETH to underlying inventory and the USDT seed to derivative collateral. Those are scenario balances and separate from any actual Hummingbot account.",
+  "source_files": {
+    "backtesting_data_provider.py": {
+      "sha256": "e1060d4bc0d32621aa7d58f87f37a649a609fe7dff9ed997bc4038533b9478e7",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/backtesting/backtesting_data_provider.py"
+    },
+    "backtesting_engine_base.py": {
+      "sha256": "850265b79f666c0df3e66ed4677b7156d81c413813b4559c8b526260abcfa308",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/backtesting/backtesting_engine_base.py"
+    },
+    "binance_perpetual_derivative.py": {
+      "sha256": "38aa4dd903f184c1cfeeb2c43114964494975d45cd77b383a7bab9b391876edd",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/connector/derivative/binance_perpetual/binance_perpetual_derivative.py"
+    },
+    "client_config.py": {
+      "sha256": "30021373812e03931b936f94492273285e562e52c8834c2448e240e154f8e4e0",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/client/config/config_data_types.py"
+    },
+    "client_config_map.py": {
+      "sha256": "57bc9d6cedfc4c9ba0f2af7684786712c6895596ef1a670fc9176da5a5dc598d",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/client/config/client_config_map.py"
+    },
+    "connector_base.pyx": {
+      "sha256": "81a8b6af73c59f524630c6784a9d7855d8474be8c6172fd605df0aa311c65010",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/connector/connector_base.pyx"
+    },
+    "controller_base.py": {
+      "sha256": "1ea9e474c8495373bba65ca8e1918e506a512548c6fd58ca5a2d3081e69b7ee2",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/controllers/controller_base.py"
+    },
+    "exchange_py_base.py": {
+      "sha256": "f566952170cce7dd3305d7e5f218d32c512bba4adba52b7c2b82e021d59501e9",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/connector/exchange_py_base.py"
+    },
+    "executor_data.py": {
+      "sha256": "9f9c60a70e25e7dee4288bbfcef43a228ffe7e2ae544fd19943e5df4b09a3b1a",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/executors/data_types.py"
+    },
+    "executor_orchestrator.py": {
+      "sha256": "bc026ea13f71e8ef02e96a8c93818269a6c7788cad309c72630cc23ca6796d6c",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/executors/executor_orchestrator.py"
+    },
+    "executors_model.py": {
+      "sha256": "bb567313b858df2f908f7570199ff661b3f353d51fa6692ec40476ddeda584d6",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/models/executors.py"
+    },
+    "hedge_asset.py": {
+      "sha256": "6a5e54a6cae2c9a9db4565dcf557c72d720c08f30a9f30b0c2d17c55045e23c9",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/controllers/generic/hedge_asset.py"
+    },
+    "market_data_provider.py": {
+      "sha256": "cb827515faee62eca460c8596f9195f5c889503f18ec0236d505df3a8db9dfba",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/data_feed/market_data_provider.py"
+    },
+    "order_data.py": {
+      "sha256": "ff62fbd7c774754ba872d9692129f06e473821638277d850d80480f1cd67b409",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/executors/order_executor/data_types.py"
+    },
+    "order_executor.py": {
+      "sha256": "7ba680564d3b68edf78f8d80a885d599598035c7c6748abd9a37c89c293a4b09",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/executors/order_executor/order_executor.py"
+    },
+    "perpetual_derivative_py_base.py": {
+      "sha256": "330ce8b40deb1f6d7e08b5515a37ec737ea247650b870406ed4d4e0b98e5fa2e",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/connector/perpetual_derivative_py_base.py"
+    },
+    "position_data.py": {
+      "sha256": "54f4b904726db51de8ce7e0221f4c09e46b780aeb0b1dac15f7465fa246a563f",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/executors/position_executor/data_types.py"
+    },
+    "position_executor.py": {
+      "sha256": "09aef3092e616822568272e2b75181267913240398779f4cf57791cddae60c09",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/executors/position_executor/position_executor.py"
+    },
+    "stat_arb.py": {
+      "sha256": "8f2d70b2cb39a20a2d4ba6cffff6442adcb3578ef79023ce970eb1da08645aa3",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/controllers/generic/stat_arb.py"
+    },
+    "trade_common.py": {
+      "sha256": "b06a787e9ca30d07d9a319a1daa8bcdced727d5be84cacef32893c76e07b680b",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/core/data_type/common.py"
+    },
+    "validation.py": {
+      "sha256": "31ca6612070fdd46816625a93458e1a5e11709ce5a47c7f289f1bcc19999e09b",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/executors/validation.py"
+    }
+  },
+  "strategy_id": 5979,
+  "unscored_controller_and_connector_guards": {
+    "controller_gap_usdt": "11.343675",
+    "controller_min_notional_usdt": "10",
+    "controller_proposals_with_zero_available_collateral": 1,
+    "detail": "OrderExecutor/venue preflight controls constrain actual admission. The zero-collateral fixture stops at controller proposal and supplies no execution result.",
+    "gate_fixture": "A 0.005 ETH inventory uses the recorded futures mid at the 07:55 decision. This is a request-admission control only.",
+    "native_candle_engine_error": "'HedgeAssetConfig' object has no attribute 'connector_name'",
+    "venue_min_notional_usdt": "20",
+    "venue_rejection": "Order notional 11.34365 is lower than minimum notional size 20 for the pair ETH-USDT. The order will not be created."
+  }
+}

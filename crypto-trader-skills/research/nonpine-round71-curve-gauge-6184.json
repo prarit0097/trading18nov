@@ -1,0 +1,903 @@
+{
+  "coverage": [
+    [
+      6184,
+      "Tested · funded Curve gauge rotation with closed liquidity and bounded cash attribution",
+      "Observed original six-month 2M-CRV vote escrow, four executed full gauge allocations, actual incentive credits, complete redemption and ten on-chain liquidation fills within a shared Treasury sale. The conservative allocation assigns the rotated tranche the cheapest verified fill units, excluding residual quotes and sibling Convex yield. The original account's decision rule remains undisclosed."
+    ]
+  ],
+  "results": [
+    {
+      "id": 6184,
+      "group": "Curve gauge rotation · 2M CRV escrow",
+      "period": "2023-08-01 to 2024-02-01 UTC",
+      "market": "Curve veCRV / CoW (USD par)",
+      "quote_currency": "USD stablecoin par",
+      "exit": "Escrow redeemed. Shared CoW sale.",
+      "interval": "Four gauge allocations. Conservative tranche cash and WETH at receipt. Closed outcome drawdown.",
+      "trades": 1,
+      "unsettled": 0,
+      "gross_wins": 1,
+      "fee_wins": 1,
+      "net_wins": 1,
+      "gross": 75860.8092650963,
+      "fees": 388.7519545426355,
+      "after_fees": 75472.05731055366,
+      "net": 75472.05731055366,
+      "funding": 0,
+      "execution": 0,
+      "gross_dd": 0,
+      "fee_dd": 0,
+      "net_dd": 0,
+      "net_dd_pct": 0,
+      "realized_gross": 74774.45921554214,
+      "realized_after_fees": 74385.70726099951,
+      "realized_net": 74385.70726099951
+    }
+  ],
+  "scope": "Actually funded and closed Curve vote rotation. Treasury purchased 2.5M CRV OTC and assigned 2M to native escrow. The distinct 500k sibling allocation went into cvxCRV. Treasury later liquidated the combined returned balance.",
+  "dates": {
+    "otc_start": "2023-08-01T10:32:11+00:00",
+    "curve_lock_enter": "2023-08-02T11:46:59+00:00",
+    "unlock": "2024-02-01T03:26:47+00:00",
+    "last_cow_fill": "2024-02-01T04:43:47+00:00"
+  },
+  "transfer_identities": {
+    "strategy_voter": "0x13b56e09ee4ae07753f54f1d8f4c1c8be5607859",
+    "funding_treasury": "0x6d5a7597896a703fe8c85775b23395a48f971305",
+    "crv_seller": "0x7a16ff8270133f063aab6c9977183d9e72835428",
+    "escrow": "0x5f3b5dfeb7b28cdbd7faba78963ee202a494e2a2",
+    "classic_platform": "0x0000000895cb182e6f983eb4d8b4e0aa0b31ae4c"
+  },
+  "principal": {
+    "locked_and_redeemed_crv": 2000000,
+    "entry_cost_usdc": 400000,
+    "entry_cost_usdt": 400000,
+    "treasury_sale_total_crv": "2518690.433424200384369815",
+    "treasury_sale_total_usdc": "665630.232286",
+    "treasury_sale_total_usdt": "439180.781742",
+    "liquidation_cash_lower_allocation_usd": "874040.2147245421468514530076204126579703000804",
+    "liquidation_cash_upper_allocation_usd": "881174.0340587651265151019369205849282497993277",
+    "liquidation_pro_rata_blend_usd": "877290.0387968612371104208460402657146655879322",
+    "method": "Stable denominations accounted at nominal par. OTC tranche used the source price of the common purchase. Treasury sold the commingled CRV across ten witnessed settled fills. Assigning the 2M CRV slice the cheapest actual filled units defines the reported conservative attribution. The highest-priced assignment gives the upper bound. Market proceeds for the direct escrow slice are available as a bounded allocation rather than an individually labeled fill.",
+    "witnesses": [
+      {
+        "tx": "0x5a8e14924898bf1b6596b880910a2d527a3e02d31a7716c41518a41661fb123a",
+        "block": 19131043,
+        "crv_sold_wei": 303738086684840076873963,
+        "asset": "USDC",
+        "net_stable_atoms": 135137476522,
+        "explorer": "https://etherscan.io/tx/0x5a8e14924898bf1b6596b880910a2d527a3e02d31a7716c41518a41661fb123a"
+      },
+      {
+        "tx": "0xb3052fdb87a21b39aaeedbce5ac14825c6826353055c2559278f6f580da6d368",
+        "block": 19131050,
+        "crv_sold_wei": 200000000000000000000000,
+        "asset": "USDT",
+        "net_stable_atoms": 88803021594,
+        "explorer": "https://etherscan.io/tx/0xb3052fdb87a21b39aaeedbce5ac14825c6826353055c2559278f6f580da6d368"
+      },
+      {
+        "tx": "0x4a2e856b91fe2abc76150945c6d3e3e46d0537bdb8b491775095b62c0fc482ad",
+        "block": 19131102,
+        "crv_sold_wei": 303738086684840076873963,
+        "asset": "USDC",
+        "net_stable_atoms": 135134521328,
+        "explorer": "https://etherscan.io/tx/0x4a2e856b91fe2abc76150945c6d3e3e46d0537bdb8b491775095b62c0fc482ad"
+      },
+      {
+        "tx": "0x76170d11a927d8b40b223e9377eb78b7b61287bcbcc856ca736113e7f305b736",
+        "block": 19131108,
+        "crv_sold_wei": 200000000000000000000000,
+        "asset": "USDT",
+        "net_stable_atoms": 87891603169,
+        "explorer": "https://etherscan.io/tx/0x76170d11a927d8b40b223e9377eb78b7b61287bcbcc856ca736113e7f305b736"
+      },
+      {
+        "tx": "0x1325bbd3183ec82345b6aafe0fded841e59b707211a399b0047156d27248f7a1",
+        "block": 19131163,
+        "crv_sold_wei": 303738086684840076873963,
+        "asset": "USDC",
+        "net_stable_atoms": 131784301678,
+        "explorer": "https://etherscan.io/tx/0x1325bbd3183ec82345b6aafe0fded841e59b707211a399b0047156d27248f7a1"
+      },
+      {
+        "tx": "0xa511bc49e615479d13a9795b6c5091ca376d92bcff38122b26ef9130449c9312",
+        "block": 19131167,
+        "crv_sold_wei": 200000000000000000000000,
+        "asset": "USDT",
+        "net_stable_atoms": 87474379669,
+        "explorer": "https://etherscan.io/tx/0xa511bc49e615479d13a9795b6c5091ca376d92bcff38122b26ef9130449c9312"
+      },
+      {
+        "tx": "0x993c2cdf706d0462712fc22b773c2d15ed105475b0ff77358053be7980e24e15",
+        "block": 19131222,
+        "crv_sold_wei": 303738086684840076873963,
+        "asset": "USDC",
+        "net_stable_atoms": 130374573472,
+        "explorer": "https://etherscan.io/tx/0x993c2cdf706d0462712fc22b773c2d15ed105475b0ff77358053be7980e24e15"
+      },
+      {
+        "tx": "0x9767eb4df6d251695cfb42d6ce833db828ef5446545138f20cf67f494f7a477e",
+        "block": 19131226,
+        "crv_sold_wei": 200000000000000000000000,
+        "asset": "USDT",
+        "net_stable_atoms": 86832946710,
+        "explorer": "https://etherscan.io/tx/0x9767eb4df6d251695cfb42d6ce833db828ef5446545138f20cf67f494f7a477e"
+      },
+      {
+        "tx": "0x807c7f63b1a11b761683c9956f1a8e7c1f8d26d57c9f34a9da8e38854340e344",
+        "block": 19131283,
+        "crv_sold_wei": 303738086684840076873963,
+        "asset": "USDC",
+        "net_stable_atoms": 133199359286,
+        "explorer": "https://etherscan.io/tx/0x807c7f63b1a11b761683c9956f1a8e7c1f8d26d57c9f34a9da8e38854340e344"
+      },
+      {
+        "tx": "0x153ac00b254b72f3dd2c948ecfface43fda61e9526251472710ea59bd44e8f77",
+        "block": 19131291,
+        "crv_sold_wei": 200000000000000000000000,
+        "asset": "USDT",
+        "net_stable_atoms": 88178830600,
+        "explorer": "https://etherscan.io/tx/0x153ac00b254b72f3dd2c948ecfface43fda61e9526251472710ea59bd44e8f77"
+      }
+    ]
+  },
+  "vote_actions": [
+    {
+      "tx": "0xf61b5c126a37c75ffc2f560017eb36f19f94a493478e5d92280ec5f588cf3b36",
+      "at": "2023-08-02T11:54:47+00:00",
+      "gauge": "0x60d3d7ebbc44dc810a743703184f062d00e6db7e",
+      "basis_points": 10000,
+      "outcome": "success"
+    },
+    {
+      "tx": "0x11abbd2db273dce9d4ec5e7f0d3338e9826b2956327ecc96b8220b469e6e5580",
+      "at": "2023-08-14T02:36:59+00:00",
+      "outcome": "reverted"
+    },
+    {
+      "tx": "0x1870a962495561432fb137aaf36bc8073b2661582fa56855eb361fb773486104",
+      "at": "2023-08-14T08:07:47+00:00",
+      "outcome": "reverted"
+    },
+    {
+      "tx": "0x8eb88e8154253a7ca5ada21864341a0c6db25d4c8058ab8617da32ccbd2c6f35",
+      "at": "2023-08-14T08:08:35+00:00",
+      "gauge": "0x60d3d7ebbc44dc810a743703184f062d00e6db7e",
+      "basis_points": 0,
+      "outcome": "success"
+    },
+    {
+      "tx": "0x07f072d5036bfb0d32581ad5ba3f8d2418522965c831baa3e510e3095bd2e2af",
+      "at": "2023-08-14T08:09:11+00:00",
+      "gauge": "0x4e6bb6b7447b7b2aa268c16ab87f4bb48bf57939",
+      "basis_points": 10000,
+      "outcome": "success"
+    },
+    {
+      "tx": "0x83a59e3f282be18cbe3f8857543b5efff60ce70ffdcec914eb6574826c610804",
+      "at": "2023-08-15T06:17:23+00:00",
+      "outcome": "reverted"
+    },
+    {
+      "tx": "0xbd1167455ecd0c9aa6fabc30bdae09f96034bfbb80d87cec7a5932287271dc3d",
+      "at": "2023-08-28T06:33:11+00:00",
+      "gauge": "0x4e6bb6b7447b7b2aa268c16ab87f4bb48bf57939",
+      "basis_points": 0,
+      "outcome": "success"
+    },
+    {
+      "tx": "0xc447b7d00d83e2a9aefdca368c7ef7166bf5a4f3f4d17c9501377c11cc521269",
+      "at": "2023-08-28T06:34:23+00:00",
+      "gauge": "0xea7368019a686320927298cda56e389a23a9bc63",
+      "basis_points": 10000,
+      "outcome": "success"
+    },
+    {
+      "tx": "0x7e09df455a85b31ec7ed131820eb20a0b623b0448da0b1b6f98af2413b1c8537",
+      "at": "2023-11-21T05:09:47+00:00",
+      "gauge": "0xea7368019a686320927298cda56e389a23a9bc63",
+      "basis_points": 0,
+      "outcome": "success"
+    },
+    {
+      "tx": "0x2e64fb1d6f338fe69ba1670193cb4889707174c792fbdc86408e2ad509ba3045",
+      "at": "2023-11-21T05:11:59+00:00",
+      "gauge": "0x9ced5fc96f6f28530bbbbbf34c3634de50b682b7",
+      "basis_points": 10000,
+      "outcome": "success"
+    }
+  ],
+  "classic_claims": [
+    {
+      "tx": "0x68e2c6bac38959cacf5ce6ea9f0305af583bd6ad229f20d4b819af993de44d87",
+      "token": "0x5a98fcbea516cf06857215779fd812ca3bef1b32",
+      "raw_credit": 413291133215524761865,
+      "raw_protocol_fee": 17220463883980198411,
+      "epoch_s": 1691020800
+    },
+    {
+      "tx": "0x2eb292f1ff9f39fcc343895166633773737138b862b745bd2cb6bd9c04c30a0f",
+      "token": "0xd533a949740bb3306d119cc777fa900ba034cd52",
+      "raw_credit": 1030650171916218954787,
+      "raw_protocol_fee": 42943757163175789782,
+      "epoch_s": 1692230400
+    },
+    {
+      "tx": "0x1d002e15156c358dc86f2449803dd8cb316281f85dfffc650d043570f73b7c25",
+      "token": "0xd533a949740bb3306d119cc777fa900ba034cd52",
+      "raw_credit": 1108620061807894972396,
+      "raw_protocol_fee": 46192502575328957183,
+      "epoch_s": 1692835200
+    }
+  ],
+  "eligible_cash_reward_credits": {
+    "classic_ldo_sale_usdc": 100,
+    "same_escrow_fee_redemption_usdt": "634.244491",
+    "known_marked_weth_reward_USD": "1086.350049554147476780176608246609922248957727",
+    "crv_reward_share_of_shared_CRV_To_WETH_trade_in_WETH": "0.5580700943474136077072281912327214935828579574",
+    "LDO_reward_trade_WETH": "0.050713065408324161",
+    "WETH_marks": [
+      {
+        "asset": "CRV",
+        "weth": "0.5580700943474136077072281912327214935828579574374792178553841313",
+        "mark": {
+          "tx": "0x30d17d72257fd5a5e456ff125f871126b3d9cfc178b78967f002d95430eb4530",
+          "block": 18440590,
+          "timestamp": 1698398195,
+          "round": [
+            110680464442257316652,
+            178446140000,
+            1698396947,
+            1698396947,
+            110680464442257316652
+          ],
+          "usd": "1784.4614"
+        },
+        "usd_mark": "995.8545418573177727882912082466099222489577267300245775651237645"
+      },
+      {
+        "asset": "LDO",
+        "weth": "0.050713065408324161",
+        "mark": {
+          "tx": "0x45a80d443f9e3beb107c3f5449c31a7c7811e5c45f2e3638d86467b13710ead4",
+          "block": 18440681,
+          "timestamp": 1698399287,
+          "round": [
+            110680464442257316652,
+            178446140000,
+            1698396947,
+            1698396947,
+            110680464442257316652
+          ],
+          "usd": "1784.4614"
+        },
+        "usd_mark": "90.4955076968297039918854"
+      }
+    ],
+    "valuation": "Credits in WETH were observed on-chain. Their USD values are settlement-time Chainlink marks using state before each execution. This report does not treat those WETH proceeds as USDC sales.",
+    "omissions": "Scope omits the sibling Convex credits, additional 3CRV claims processed in a mixed withdrawal, LDO converted to crvFRAX or other stablecoins and later routed onward, and any unobserved off-chain economics. Win rate describes one selected case. Retaining an existing vote, changing votes and remaining unlocked cannot be compared causally with this sample."
+  },
+  "fees": {
+    "owner_side_execution_gas_receipts": 32,
+    "owner_side_execution_gas_ETH": "0.206127891207011824",
+    "owner_side_execution_gas_USD": "388.751954542635495354354868",
+    "witnesses": [
+      {
+        "transaction_hash": "0x639f31ab217bb6d579a7e0b9882bde7da156fd41c82be2d642e261c1cd62c3f9",
+        "payer": "0x13ab2941254ae3c22dfa6e6a83a3ff8c090dd6bd",
+        "block": 17819572,
+        "gas_used": 99923,
+        "gas_price_wei": 27000000000,
+        "gas_wei": 2697921000000000,
+        "quote_usd": "4.94445283749",
+        "eth_usd_round": [
+          110680464442257313778,
+          183269000000,
+          1690883735,
+          1690883735,
+          110680464442257313778
+        ],
+        "event_utc": "2023-08-01T10:32:11+00:00",
+        "gas_for_reverted_tx": false
+      },
+      {
+        "transaction_hash": "0xb60410b8e41757d8077fd8f65f757571003de75713bd9dd4664367e7c1dad740",
+        "payer": "0x13ab2941254ae3c22dfa6e6a83a3ff8c090dd6bd",
+        "block": 17819580,
+        "gas_used": 97531,
+        "gas_price_wei": 26000000000,
+        "gas_wei": 2535806000000000,
+        "quote_usd": "4.64734629814",
+        "eth_usd_round": [
+          110680464442257313778,
+          183269000000,
+          1690883735,
+          1690883735,
+          110680464442257313778
+        ],
+        "event_utc": "2023-08-01T10:33:47+00:00",
+        "gas_for_reverted_tx": false
+      },
+      {
+        "transaction_hash": "0xe393db25b25443b74fac2d417353dc82f7118d0a7a7538823d9d0a0f4b40180d",
+        "payer": "0x13ab2941254ae3c22dfa6e6a83a3ff8c090dd6bd",
+        "block": 17826983,
+        "gas_used": 80847,
+        "gas_price_wei": 17000000000,
+        "gas_wei": 1374399000000000,
+        "quote_usd": "2.55236889492",
+        "eth_usd_round": [
+          110680464442257313813,
+          185708000000,
+          1690973747,
+          1690973747,
+          110680464442257313813
+        ],
+        "event_utc": "2023-08-02T11:21:47+00:00",
+        "gas_for_reverted_tx": false
+      },
+      {
+        "transaction_hash": "0xa52f655786b3bf56f8359b095f484b3147c05d53c9bba13d1557dac0dc65eec8",
+        "payer": "0x13b56e09ee4ae07753f54f1d8f4c1c8be5607859",
+        "block": 17827107,
+        "gas_used": 324964,
+        "gas_price_wei": 22000000000,
+        "gas_wei": 7149208000000000,
+        "quote_usd": "13.27665119264",
+        "eth_usd_round": [
+          110680464442257313813,
+          185708000000,
+          1690973747,
+          1690973747,
+          110680464442257313813
+        ],
+        "event_utc": "2023-08-02T11:46:59+00:00",
+        "gas_for_reverted_tx": false
+      },
+      {
+        "transaction_hash": "0xa9bb60ae0dea12dd57dcd52de7449571c6a4a1ebd6506ab9171b0f6c6cd2a914",
+        "payer": "0x13b56e09ee4ae07753f54f1d8f4c1c8be5607859",
+        "block": 17827110,
+        "gas_used": 48640,
+        "gas_price_wei": 24000000000,
+        "gas_wei": 1167360000000000,
+        "quote_usd": "2.1678809088",
+        "eth_usd_round": [
+          110680464442257313813,
+          185708000000,
+          1690973747,
+          1690973747,
+          110680464442257313813
+        ],
+        "event_utc": "2023-08-02T11:47:35+00:00",
+        "gas_for_reverted_tx": true
+      },
+      {
+        "transaction_hash": "0xf61b5c126a37c75ffc2f560017eb36f19f94a493478e5d92280ec5f588cf3b36",
+        "payer": "0x13b56e09ee4ae07753f54f1d8f4c1c8be5607859",
+        "block": 17827145,
+        "gas_used": 389161,
+        "gas_price_wei": 26915475367,
+        "gas_wei": 10474453309297087,
+        "quote_usd": "19.45189775162943432596",
+        "eth_usd_round": [
+          110680464442257313813,
+          185708000000,
+          1690973747,
+          1690973747,
+          110680464442257313813
+        ],
+        "event_utc": "2023-08-02T11:54:47+00:00",
+        "gas_for_reverted_tx": false
+      },
+      {
+        "transaction_hash": "0x68e2c6bac38959cacf5ce6ea9f0305af583bd6ad229f20d4b819af993de44d87",
+        "payer": "0x13b56e09ee4ae07753f54f1d8f4c1c8be5607859",
+        "block": 17870859,
+        "gas_used": 227148,
+        "gas_price_wei": 31000000000,
+        "gas_wei": 7041588000000000,
+        "quote_usd": "12.92470527919668",
+        "eth_usd_round": [
+          110680464442257313984,
+          183548161000,
+          1691502923,
+          1691502923,
+          110680464442257313984
+        ],
+        "event_utc": "2023-08-08T14:39:59+00:00",
+        "gas_for_reverted_tx": false
+      },
+      {
+        "transaction_hash": "0x11abbd2db273dce9d4ec5e7f0d3338e9826b2956327ecc96b8220b469e6e5580",
+        "payer": "0x13b56e09ee4ae07753f54f1d8f4c1c8be5607859",
+        "block": 17910151,
+        "gas_used": 54654,
+        "gas_price_wei": 51302929624,
+        "gas_wei": 2803910315670096,
+        "quote_usd": "5.1547090047189360534096",
+        "eth_usd_round": [
+          110680464442257314137,
+          183840010000,
+          1691978147,
+          1691978147,
+          110680464442257314137
+        ],
+        "event_utc": "2023-08-14T02:36:59+00:00",
+        "gas_for_reverted_tx": true
+      },
+      {
+        "transaction_hash": "0x1870a962495561432fb137aaf36bc8073b2661582fa56855eb361fb773486104",
+        "payer": "0x13b56e09ee4ae07753f54f1d8f4c1c8be5607859",
+        "block": 17911789,
+        "gas_used": 54654,
+        "gas_price_wei": 24270097601,
+        "gas_wei": 1326457914285054,
+        "quote_usd": "2.451248695594100914663977",
+        "eth_usd_round": [
+          110680464442257314146,
+          184796567550,
+          1692000059,
+          1692000059,
+          110680464442257314146
+        ],
+        "event_utc": "2023-08-14T08:07:47+00:00",
+        "gas_for_reverted_tx": true
+      },
+      {
+        "transaction_hash": "0x8eb88e8154253a7ca5ada21864341a0c6db25d4c8058ab8617da32ccbd2c6f35",
+        "payer": "0x13b56e09ee4ae07753f54f1d8f4c1c8be5607859",
+        "block": 17911793,
+        "gas_used": 265388,
+        "gas_price_wei": 22944195904,
+        "gas_wei": 6089114262570752,
+        "quote_usd": "11.252474151428244086222976",
+        "eth_usd_round": [
+          110680464442257314146,
+          184796567550,
+          1692000059,
+          1692000059,
+          110680464442257314146
+        ],
+        "event_utc": "2023-08-14T08:08:35+00:00",
+        "gas_for_reverted_tx": false
+      },
+      {
+        "transaction_hash": "0x07f072d5036bfb0d32581ad5ba3f8d2418522965c831baa3e510e3095bd2e2af",
+        "payer": "0x13b56e09ee4ae07753f54f1d8f4c1c8be5607859",
+        "block": 17911796,
+        "gas_used": 389173,
+        "gas_price_wei": 22987437870,
+        "gas_wei": 8946090158181510,
+        "quote_usd": "16.532067542247795978760005",
+        "eth_usd_round": [
+          110680464442257314146,
+          184796567550,
+          1692000059,
+          1692000059,
+          110680464442257314146
+        ],
+        "event_utc": "2023-08-14T08:09:11+00:00",
+        "gas_for_reverted_tx": false
+      },
+      {
+        "transaction_hash": "0x83a59e3f282be18cbe3f8857543b5efff60ce70ffdcec914eb6574826c610804",
+        "payer": "0x13b56e09ee4ae07753f54f1d8f4c1c8be5607859",
+        "block": 17918400,
+        "gas_used": 39770,
+        "gas_price_wei": 18000000000,
+        "gas_wei": 715860000000000,
+        "quote_usd": "1.3167457254",
+        "eth_usd_round": [
+          110680464442257314168,
+          183939000000,
+          1692078935,
+          1692078935,
+          110680464442257314168
+        ],
+        "event_utc": "2023-08-15T06:17:23+00:00",
+        "gas_for_reverted_tx": true
+      },
+      {
+        "transaction_hash": "0x2eb292f1ff9f39fcc343895166633773737138b862b745bd2cb6bd9c04c30a0f",
+        "payer": "0x13b56e09ee4ae07753f54f1d8f4c1c8be5607859",
+        "block": 17931188,
+        "gas_used": 546875,
+        "gas_price_wei": 39552090843,
+        "gas_wei": 21630049679765625,
+        "quote_usd": "38.753984651914588546875",
+        "eth_usd_round": [
+          110680464442257314220,
+          179167340000,
+          1692233735,
+          1692233735,
+          110680464442257314220
+        ],
+        "event_utc": "2023-08-17T01:13:11+00:00",
+        "gas_for_reverted_tx": false
+      },
+      {
+        "transaction_hash": "0x1d002e15156c358dc86f2449803dd8cb316281f85dfffc650d043570f73b7c25",
+        "payer": "0x13b56e09ee4ae07753f54f1d8f4c1c8be5607859",
+        "block": 17982898,
+        "gas_used": 99170,
+        "gas_price_wei": 19874666886,
+        "gas_wei": 1970970715084620,
+        "quote_usd": "3.300186072746041914906",
+        "eth_usd_round": [
+          110680464442257314513,
+          167439630000,
+          1692856547,
+          1692856547,
+          110680464442257314513
+        ],
+        "event_utc": "2023-08-24T06:52:59+00:00",
+        "gas_for_reverted_tx": false
+      },
+      {
+        "transaction_hash": "0xbd1167455ecd0c9aa6fabc30bdae09f96034bfbb80d87cec7a5932287271dc3d",
+        "payer": "0x13b56e09ee4ae07753f54f1d8f4c1c8be5607859",
+        "block": 18011377,
+        "gas_used": 265400,
+        "gas_price_wei": 18933742334,
+        "gas_wei": 5025015215443600,
+        "quote_usd": "8.251545224682252412088",
+        "eth_usd_round": [
+          110680464442257314633,
+          164209358000,
+          1693202147,
+          1693202147,
+          110680464442257314633
+        ],
+        "event_utc": "2023-08-28T06:33:11+00:00",
+        "gas_for_reverted_tx": false
+      },
+      {
+        "transaction_hash": "0xc447b7d00d83e2a9aefdca368c7ef7166bf5a4f3f4d17c9501377c11cc521269",
+        "payer": "0x13b56e09ee4ae07753f54f1d8f4c1c8be5607859",
+        "block": 18011383,
+        "gas_used": 423373,
+        "gas_price_wei": 18000000000,
+        "gas_wei": 7620714000000000,
+        "quote_usd": "12.51392553441612",
+        "eth_usd_round": [
+          110680464442257314633,
+          164209358000,
+          1693202147,
+          1693202147,
+          110680464442257314633
+        ],
+        "event_utc": "2023-08-28T06:34:23+00:00",
+        "gas_for_reverted_tx": false
+      },
+      {
+        "transaction_hash": "0x7e09df455a85b31ec7ed131820eb20a0b623b0448da0b1b6f98af2413b1c8537",
+        "payer": "0x13b56e09ee4ae07753f54f1d8f4c1c8be5607859",
+        "block": 18617968,
+        "gas_used": 421337,
+        "gas_price_wei": 35854002865,
+        "gas_wei": 15106618005130505,
+        "quote_usd": "30.44542472899986586185",
+        "eth_usd_round": [
+          110680464442257317726,
+          201537000000,
+          1700542547,
+          1700542547,
+          110680464442257317726
+        ],
+        "event_utc": "2023-11-21T05:09:47+00:00",
+        "gas_for_reverted_tx": false
+      },
+      {
+        "transaction_hash": "0x2e64fb1d6f338fe69ba1670193cb4889707174c792fbdc86408e2ad509ba3045",
+        "payer": "0x13b56e09ee4ae07753f54f1d8f4c1c8be5607859",
+        "block": 18617978,
+        "gas_used": 443749,
+        "gas_price_wei": 36609476216,
+        "gas_wei": 16245418461373784,
+        "quote_usd": "32.74052900449888306008",
+        "eth_usd_round": [
+          110680464442257317726,
+          201537000000,
+          1700542547,
+          1700542547,
+          110680464442257317726
+        ],
+        "event_utc": "2023-11-21T05:11:59+00:00",
+        "gas_for_reverted_tx": false
+      },
+      {
+        "transaction_hash": "0x146be920b0d0e2a7c5c747f1911d23a248e21cf8d7018449916bd9d0da8e8564",
+        "payer": "0x13b56e09ee4ae07753f54f1d8f4c1c8be5607859",
+        "block": 19130908,
+        "gas_used": 213167,
+        "gas_price_wei": 21686539412,
+        "gas_wei": 4622854546837804,
+        "quote_usd": "10.42236643422387126588788",
+        "eth_usd_round": [
+          110680464442257320895,
+          225453047000,
+          1706756147,
+          1706756147,
+          110680464442257320895
+        ],
+        "event_utc": "2024-02-01T03:26:47+00:00",
+        "gas_for_reverted_tx": false
+      },
+      {
+        "transaction_hash": "0x5e6588c381f86449ff557b20fea96b6336bb39baa8f5a14db2cfca806fbab2c1",
+        "payer": "0x13b56e09ee4ae07753f54f1d8f4c1c8be5607859",
+        "block": 18440179,
+        "gas_used": 374365,
+        "gas_price_wei": 37306422946,
+        "gas_wei": 13966219026179290,
+        "quote_usd": "24.9428292076146411826",
+        "eth_usd_round": [
+          110680464442257316648,
+          178594000000,
+          1698392471,
+          1698392471,
+          110680464442257316648
+        ],
+        "event_utc": "2023-10-27T07:53:35+00:00",
+        "gas_for_reverted_tx": false
+      },
+      {
+        "transaction_hash": "0x490dfc3c1810a12bad0c5a81554c1541afcfc415a1eb787576ab2cd1fd737468",
+        "payer": "0x13b56e09ee4ae07753f54f1d8f4c1c8be5607859",
+        "block": 18440180,
+        "gas_used": 483264,
+        "gas_price_wei": 37753598157,
+        "gas_wei": 18244954859744448,
+        "quote_usd": "32.58439468221199946112",
+        "eth_usd_round": [
+          110680464442257316648,
+          178594000000,
+          1698392471,
+          1698392471,
+          110680464442257316648
+        ],
+        "event_utc": "2023-10-27T07:53:47+00:00",
+        "gas_for_reverted_tx": false
+      },
+      {
+        "transaction_hash": "0x5d1643a95a480966815f5c841bab8a667185dab0e23c4101dc163a9a6e8f9861",
+        "payer": "0x13b56e09ee4ae07753f54f1d8f4c1c8be5607859",
+        "block": 19130870,
+        "gas_used": 368283,
+        "gas_price_wei": 24797617714,
+        "gas_wei": 9132541044565062,
+        "quote_usd": "20.58959205349756017643914",
+        "eth_usd_round": [
+          110680464442257320895,
+          225453047000,
+          1706756147,
+          1706756147,
+          110680464442257320895
+        ],
+        "event_utc": "2024-02-01T03:18:35+00:00",
+        "gas_for_reverted_tx": false
+      },
+      {
+        "transaction_hash": "0x7053c972c8020e6b54b445cd6d1d86b91b0f32bd9630ef0d984a0d15a42cf1a3",
+        "payer": "0x13b56e09ee4ae07753f54f1d8f4c1c8be5607859",
+        "block": 17827116,
+        "gas_used": 169899,
+        "gas_price_wei": 23000000000,
+        "gas_wei": 3907677000000000,
+        "quote_usd": "7.25686880316",
+        "eth_usd_round": [
+          110680464442257313813,
+          185708000000,
+          1690973747,
+          1690973747,
+          110680464442257313813
+        ],
+        "event_utc": "2023-08-02T11:48:47+00:00",
+        "gas_for_reverted_tx": false
+      },
+      {
+        "transaction_hash": "0x0229ed12f49c8cec0781bca4b2eb1318f7500925d484c85466d2183b97799971",
+        "payer": "0x13b56e09ee4ae07753f54f1d8f4c1c8be5607859",
+        "block": 19130987,
+        "gas_used": 46573,
+        "gas_price_wei": 21488205540,
+        "gas_wei": 1000770196614420,
+        "quote_usd": "2.2562669017351007313774",
+        "eth_usd_round": [
+          110680464442257320895,
+          225453047000,
+          1706756147,
+          1706756147,
+          110680464442257320895
+        ],
+        "event_utc": "2024-02-01T03:42:47+00:00",
+        "gas_for_reverted_tx": false
+      },
+      {
+        "transaction_hash": "0x9a79dceae7db5be36b2d18d0f6104af9cc9bc822d8e3a998994b3109e5ace495",
+        "payer": "0x13b56e09ee4ae07753f54f1d8f4c1c8be5607859",
+        "block": 18440179,
+        "gas_used": 189762,
+        "gas_price_wei": 37306422946,
+        "gas_wei": 7079341431078852,
+        "quote_usd": "12.64327903542096494088",
+        "eth_usd_round": [
+          110680464442257316648,
+          178594000000,
+          1698392471,
+          1698392471,
+          110680464442257316648
+        ],
+        "event_utc": "2023-10-27T07:53:35+00:00",
+        "gas_for_reverted_tx": false
+      },
+      {
+        "transaction_hash": "0x90a89c643d97424a8ce5545404d0d9c216d4f8764be63a01edf2d0433a6f56fa",
+        "payer": "0x13b56e09ee4ae07753f54f1d8f4c1c8be5607859",
+        "block": 19130900,
+        "gas_used": 171368,
+        "gas_price_wei": 22156360937,
+        "gas_wei": 3796891261051816,
+        "quote_usd": "8.56020703931804342083352",
+        "eth_usd_round": [
+          110680464442257320895,
+          225453047000,
+          1706756147,
+          1706756147,
+          110680464442257320895
+        ],
+        "event_utc": "2024-02-01T03:24:59+00:00",
+        "gas_for_reverted_tx": false
+      },
+      {
+        "transaction_hash": "0xc6cf2265085f94fdb60124f8c2a4a93a7958a3935cf0a19b008c76542e00de2f",
+        "payer": "0x13b56e09ee4ae07753f54f1d8f4c1c8be5607859",
+        "block": 18440589,
+        "gas_used": 138744,
+        "gas_price_wei": 20694090171,
+        "gas_wei": 2871180846685224,
+        "quote_usd": "5.1235113933291001783536",
+        "eth_usd_round": [
+          110680464442257316652,
+          178446140000,
+          1698396947,
+          1698396947,
+          110680464442257316652
+        ],
+        "event_utc": "2023-10-27T09:16:23+00:00",
+        "gas_for_reverted_tx": false
+      },
+      {
+        "transaction_hash": "0xbe6f073a054978a27b61e5057566bb84cd0ba9ce090d56efcfd461b1f45bf54a",
+        "payer": "0x13b56e09ee4ae07753f54f1d8f4c1c8be5607859",
+        "block": 19130909,
+        "gas_used": 150542,
+        "gas_price_wei": 24359163558,
+        "gas_wei": 3667077200348436,
+        "quote_usd": "8.26753728402784357884492",
+        "eth_usd_round": [
+          110680464442257320895,
+          225453047000,
+          1706756147,
+          1706756147,
+          110680464442257320895
+        ],
+        "event_utc": "2024-02-01T03:27:11+00:00",
+        "gas_for_reverted_tx": false
+      },
+      {
+        "transaction_hash": "0x37ab44289ef940a107db3d991e20e25cb7fcabe77ae4eb657ecc3ca1f7a9298d",
+        "payer": "0x13b56e09ee4ae07753f54f1d8f4c1c8be5607859",
+        "block": 17925611,
+        "gas_used": 660222,
+        "gas_price_wei": 22959984422,
+        "gas_wei": 15158686835061684,
+        "quote_usd": "27.61321552561671419124",
+        "eth_usd_round": [
+          110680464442257314195,
+          182161000000,
+          1692165323,
+          1692165323,
+          110680464442257314195
+        ],
+        "event_utc": "2023-08-16T06:29:35+00:00",
+        "gas_for_reverted_tx": false
+      },
+      {
+        "transaction_hash": "0xf73e56c815d3af40f560ec450d0bebe4b5095dedbf17f2107532f897ecab4ecb",
+        "payer": "0x13b56e09ee4ae07753f54f1d8f4c1c8be5607859",
+        "block": 19130978,
+        "gas_used": 40372,
+        "gas_price_wei": 20334701866,
+        "gas_wei": 820952583734152,
+        "quote_usd": "1.85086261445387206361144",
+        "eth_usd_round": [
+          110680464442257320895,
+          225453047000,
+          1706756147,
+          1706756147,
+          110680464442257320895
+        ],
+        "event_utc": "2024-02-01T03:40:59+00:00",
+        "gas_for_reverted_tx": false
+      },
+      {
+        "transaction_hash": "0x41a283dd9b41766d9efbfe0866408bbe4cf33f40fcfcfeb41c1f4ad413565b80",
+        "payer": "0x13b56e09ee4ae07753f54f1d8f4c1c8be5607859",
+        "block": 19130981,
+        "gas_used": 41309,
+        "gas_price_wei": 22185536767,
+        "gas_wei": 916462338308003,
+        "quote_usd": "2.06619226632284100835141",
+        "eth_usd_round": [
+          110680464442257320895,
+          225453047000,
+          1706756147,
+          1706756147,
+          110680464442257320895
+        ],
+        "event_utc": "2024-02-01T03:41:35+00:00",
+        "gas_for_reverted_tx": false
+      },
+      {
+        "transaction_hash": "0x03bf124911df1109839260328789781dfa11a89318046e42fd51d2766a20ddd1",
+        "payer": "0x13b56e09ee4ae07753f54f1d8f4c1c8be5607859",
+        "block": 17827105,
+        "gas_used": 46424,
+        "gas_price_wei": 22000000000,
+        "gas_wei": 1021328000000000,
+        "quote_usd": "1.89668780224",
+        "eth_usd_round": [
+          110680464442257313813,
+          185708000000,
+          1690973747,
+          1690973747,
+          110680464442257313813
+        ],
+        "event_utc": "2023-08-02T11:46:35+00:00",
+        "gas_for_reverted_tx": false
+      }
+    ],
+    "method": "Charge all 32 directly linked owner or treasury-agent gas receipts observed in the archive, including reverted vote and lock attempts. This conservatively includes certain sibling or combined routing operations. Seller delivery and CoW solver transaction gas were external. Swap costs and Classic platform cuts are already included in received amounts."
+  },
+  "findings": {
+    "stable_plus_onchain_allocated_cash_after_gas_scope_usd": "74385.70726099951135609865275241265797030008040",
+    "same_value_including_marked_WETH_scope_usd": "75472.05731055365883287882936065926789254903812",
+    "incremental_classic_reward_USD_before_cost_scope_without_escrow_fee_revenue": "1186.350049554147476780176608246609922248957727",
+    "portfolio_fee_revenue_separate_from_vote_incentives": "634.244491 USDT",
+    "drawdown": "Closed lower-bound cashflow outcome versus initial capital, both post-financing. No in-position portfolio NAV series."
+  },
+  "sources": {
+    "curve_incentives": "https://docs.curve.finance/protocol/gauge/incentives/",
+    "curve_escrow": "https://docs.curve.finance/developer/curve_dao/voting-escrow/admin-controls",
+    "classic_protocol": "https://classic.votemarket.org/whitepaper.pdf",
+    "cow_fills": "https://github.com/cowprotocol/contracts/blob/main/src/contracts/GPv2Settlement.sol",
+    "historical_eth_price": "https://data.chain.link/feeds/ethereum/mainnet/eth-usd"
+  },
+  "public_tx_links": {
+    "entry_usdc": "https://etherscan.io/tx/0x639f31ab217bb6d579a7e0b9882bde7da156fd41c82be2d642e261c1cd62c3f9",
+    "entry_usdt": "https://etherscan.io/tx/0xb60410b8e41757d8077fd8f65f757571003de75713bd9dd4664367e7c1dad740",
+    "purchased_coin": "https://etherscan.io/tx/0x95bd332aa95da9019a3dc91219aab01fe88c149a6fa819cdbc6231ee93ed04d0",
+    "custody_to_lock_account": "https://etherscan.io/tx/0xe393db25b25443b74fac2d417353dc82f7118d0a7a7538823d9d0a0f4b40180d",
+    "escrow_deposit": "https://etherscan.io/tx/0xa52f655786b3bf56f8359b095f484b3147c05d53c9bba13d1557dac0dc65eec8",
+    "escrow_redeem": "https://etherscan.io/tx/0x146be920b0d0e2a7c5c747f1911d23a248e21cf8d7018449916bd9d0da8e8564",
+    "funds_back_to_treasury": "https://etherscan.io/tx/0x0229ed12f49c8cec0781bca4b2eb1318f7500925d484c85466d2183b97799971",
+    "sibling_asset_swap": "https://etherscan.io/tx/0x7053c972c8020e6b54b445cd6d1d86b91b0f32bd9630ef0d984a0d15a42cf1a3"
+  },
+  "collection": {
+    "prior_classic_wallets": 546,
+    "prior_twice_campaigned_wallets": 395,
+    "closed_escrow_lifecycles_matched_to_multiple_gauges": 125,
+    "audited_receipt_pairs": 49,
+    "raw_local_audit_hashes": {
+      "curve-cream-linked-transfer-ledger6184.json": "5648125b59680c53aec1f66f74e6d429615fe940272b258e0a3545637039f752",
+      "cream-archive-receipts6184.json": "01b923c160a3b20125d4ba5aa8b4226c7ff62f1300dfcecc90a0f34f8e6db89c",
+      "funded-multi-gauge-lifecycles6184.json": "bcbaf44da8b9cd9e4cd278e11f119ac30298dc26d7c3b56c54d4843bfb3420db",
+      "curve-reward-output-price-witness6184.json": "c7e33c4343ac9d88d35e02d800fa2a943d48bb1548c4921dcc988cda3bef99ba",
+      "connected-curve-lot-secondary-tokens6184.json": "a898c71c7e0e0ba52620c4e7dd9c65c636a403d9ea9bed3b4818e8687b9a96b9"
+    }
+  }
+}
