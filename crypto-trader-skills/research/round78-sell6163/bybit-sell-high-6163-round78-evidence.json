@@ -1,0 +1,331 @@
+{
+  "strategy_id": 6163,
+  "strategy": "Bybit Dual Asset Sell High",
+  "status": "Pending",
+  "scope": "Observed two historical MNT settlement-price records and their inferred settlement branch, one linked-amount witness and conditional terminal economics. Prior dated BTC active-order diagnostic kept separate. No scored BTC or ETH settlement.",
+  "sources": {
+    "issuer_current_guide": {
+      "url": "https://www.bybit.com/en/help-center/article/How-to-Get-Started-With-Dual-Asset",
+      "updated": "2026-09-17T10:02:23",
+      "sha256": "0c82fcd82ac1e0d0f12d391cb3fb9d91bc37e339c2df01789e4ccea6b8285d36"
+    },
+    "issuer_desktop_mnt_history_asset": {
+      "url": "https://testnet.bybit.com/common-static/cht-static/help-center-svc/article/c6e33c3d2c20f3de2079198dbfec86d3.png",
+      "sha256": "7fa8356bf6b922814660f0722e434ee24054d47584a488103089b5d6563f2bf2"
+    },
+    "issuer_app_full_march_rate_asset": {
+      "url": "https://testnet.bybit.com/common-static/cht-static/help-center-svc/article/e2ee5d0978215fed81f5bfb44deb5dfb.png",
+      "sha256": "bbbec0157bc55c8e3bd963ba7450d2f2174fef90fd1829292e8045b665ed6d7b"
+    },
+    "issuer_current_terms": {
+      "url": "https://www.bybit.com/common-static/compliance/legal/BYBIT/bf25b3dc46f6202a02c4f14b54682151.pdf",
+      "effective_date": "2026-07-22",
+      "sha256": "2fc8cb63eb8277a4b6b3d3a07c0bf3fdb7fd7859d799bb64d9429792cf690ecf",
+      "clause_1_6": "Terms apply retroactively to previously held or settled products while preserving outcomes including fees disclosed under the earlier contemporaneous product terms.",
+      "clause_7": "Bybit states no current separate subscription or redemption charge, and permits change with disclosure on the product page.",
+      "fee_scope": "Current policy and the prior week's same-expiry estimate support the explicitly zero-deduction scenario. An earlier ticket-specific deduction or exceptional adjustment is unobserved."
+    },
+    "issuer_current_earn_product": "https://www.bybit.com/en/earn/dual-asset-mining/",
+    "issuer_fee_and_apr_terms_scope": "July 22 2026 terms disclose no current separate subscription or redemption fee, with the pre-effective outcomes preserved. Earlier booked fees remain unobserved. The payout matching exercise uses the eight-hour, stated-rate, zero-deduction case.",
+    "archived_faq": {
+      "url": "https://web.archive.org/web/20260414214041id_/https://www.bybit.com/en/help-center/article/Dual-Asset-Mining-FAQ",
+      "report_date": "2026-04-10",
+      "sha256": "75d5a3dd9e86bd338c7a39ba0c38ef7778f7d65943aba7cd8ce04fa27d7b8acc",
+      "finding": "Describes 07:30ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“08:00 UTC Bybit spot reference. Does not document a March-specific MNT accrual duration."
+    },
+    "archived_intro": {
+      "url": "https://web.archive.org/web/20260607230809id_/https://www.bybit.com/en/help-center/article/Introduction-to-Dual-Asset",
+      "report_date": "2024-09-24",
+      "sha256": "510666f1d3a8c8fbddcfdb5b9a3658e7e999c0776bad639180181f15cfce0bd5"
+    },
+    "prior_btc_active_order_image": {
+      "url": "https://www.bybithelp.com/en-US/servlet/rtaImage?eid=ka0J1000000L8k6&feoid=00N5g00000dTTNB&refid=0EM5g00000666Lc",
+      "sha256": "fb958863b26ffd0ce936e9466d150297dcd7440a1e23deed2776394aa8830085"
+    }
+  },
+  "production_mnt_settlement_candidacy": [
+    {
+      "day": "2026-02-27",
+      "spot_archive_url": "https://public.bybit.com/spot/MNTUSDT/MNTUSDT_2026-02-27.csv.gz",
+      "spot_archive_sha256": "90067eabdd1f6378c60fcdad824977bf027b31bc92c92ce71c2dcadbf3183339",
+      "market_api_url": "https://api.bybit.com/v5/market/kline?category=spot&symbol=MNTUSDT&interval=1&start=1772177340000&end=1772179259999&limit=100",
+      "captured_response_sha256": "35441a3eb1d3189e617ee3fadd7733ecc3cc0b0fad2bcd8f2f70dd0e498efd4b",
+      "oracle_window_utc": [
+        "2026-02-27T07:30:00Z",
+        "2026-02-27T08:00:00Z"
+      ],
+      "closed_klines": 30,
+      "boundary_minutes_checked": 2,
+      "candle_open_different_from_first_print_and_equal_to_previous_close": 8,
+      "candle_close_matches_a_different_trade_at_the_final_print_millisecond": 0,
+      "raw_spot": {
+        "trade_count": 3312,
+        "low": "0.6359",
+        "high": "0.644",
+        "print_mean": "0.6394686896135265700483091787",
+        "print_vwap": "0.6394040974143768073368983758",
+        "base_volume": "739938.83",
+        "quote_volume": "473119.919738"
+      }
+    },
+    {
+      "day": "2026-02-28",
+      "spot_archive_url": "https://public.bybit.com/spot/MNTUSDT/MNTUSDT_2026-02-28.csv.gz",
+      "spot_archive_sha256": "33eb4c86cd8bfc7c9d4529b257217ab705c485ea7d3b08da21ac8647575d4ff4",
+      "market_api_url": "https://api.bybit.com/v5/market/kline?category=spot&symbol=MNTUSDT&interval=1&start=1772263740000&end=1772265659999&limit=100",
+      "captured_response_sha256": "d3f66fdd6fb61732c2d9109944425e82861b7381836bd9c60df034bb44be5a38",
+      "oracle_window_utc": [
+        "2026-02-28T07:30:00Z",
+        "2026-02-28T08:00:00Z"
+      ],
+      "closed_klines": 30,
+      "boundary_minutes_checked": 2,
+      "candle_open_different_from_first_print_and_equal_to_previous_close": 14,
+      "candle_close_matches_a_different_trade_at_the_final_print_millisecond": 1,
+      "raw_spot": {
+        "trade_count": 2834,
+        "low": "0.6159",
+        "high": "0.6218",
+        "print_mean": "0.6191259350741002117148906140",
+        "print_vwap": "0.6193167940373956668892197321",
+        "base_volume": "770153.40",
+        "quote_volume": "476968.934605"
+      }
+    },
+    {
+      "day": "2026-03-01",
+      "spot_archive_url": "https://public.bybit.com/spot/MNTUSDT/MNTUSDT_2026-03-01.csv.gz",
+      "spot_archive_sha256": "740c4971e1874c15d0d6b8f48f7f513c637f3fc1af89ab568fcdbe080c7cb045",
+      "market_api_url": "https://api.bybit.com/v5/market/kline?category=spot&symbol=MNTUSDT&interval=1&start=1772350140000&end=1772352059999&limit=100",
+      "captured_response_sha256": "750051fe7828b2d2fd39564c0f7866ef7550b7958b272e1844ce74f67476a259",
+      "oracle_window_utc": [
+        "2026-03-01T07:30:00Z",
+        "2026-03-01T08:00:00Z"
+      ],
+      "closed_klines": 30,
+      "boundary_minutes_checked": 2,
+      "candle_open_different_from_first_print_and_equal_to_previous_close": 19,
+      "candle_close_matches_a_different_trade_at_the_final_print_millisecond": 0,
+      "raw_spot": {
+        "trade_count": 1102,
+        "low": "0.6405",
+        "high": "0.6433",
+        "print_mean": "0.6425089836660617059891107078",
+        "print_vwap": "0.6424657231890846076784709348",
+        "base_volume": "200030.19",
+        "quote_volume": "128512.540678"
+      }
+    },
+    {
+      "day": "2026-03-02",
+      "spot_archive_url": "https://public.bybit.com/spot/MNTUSDT/MNTUSDT_2026-03-02.csv.gz",
+      "spot_archive_sha256": "0d76e7c01faeb1a5325fd222b137ae3a2b8fe348ee7f4b598a988740f79cac76",
+      "market_api_url": "https://api.bybit.com/v5/market/kline?category=spot&symbol=MNTUSDT&interval=1&start=1772436540000&end=1772438459999&limit=100",
+      "captured_response_sha256": "5e0e16964c6815da453613f394945eb240011f244aaad02c1bf49ae1926e5256",
+      "oracle_window_utc": [
+        "2026-03-02T07:30:00Z",
+        "2026-03-02T08:00:00Z"
+      ],
+      "closed_klines": 30,
+      "boundary_minutes_checked": 2,
+      "candle_open_different_from_first_print_and_equal_to_previous_close": 10,
+      "candle_close_matches_a_different_trade_at_the_final_print_millisecond": 1,
+      "raw_spot": {
+        "trade_count": 1528,
+        "low": "0.6262",
+        "high": "0.6292",
+        "print_mean": "0.6274329842931937172774869110",
+        "print_vwap": "0.6277358039353204155172156407",
+        "base_volume": "442780.21",
+        "quote_volume": "277948.991091"
+      }
+    },
+    {
+      "day": "2026-03-03",
+      "spot_archive_url": "https://public.bybit.com/spot/MNTUSDT/MNTUSDT_2026-03-03.csv.gz",
+      "spot_archive_sha256": "db593b11281579dd74ab38e158238ac5af9e4cb27406386e55cc392abcb27d73",
+      "market_api_url": "https://api.bybit.com/v5/market/kline?category=spot&symbol=MNTUSDT&interval=1&start=1772522940000&end=1772524859999&limit=100",
+      "captured_response_sha256": "4b8f956fe091e1997814bfc94422f9c3b53c6da146e06bddcc40e2a1a4c13165",
+      "oracle_window_utc": [
+        "2026-03-03T07:30:00Z",
+        "2026-03-03T08:00:00Z"
+      ],
+      "closed_klines": 30,
+      "boundary_minutes_checked": 2,
+      "candle_open_different_from_first_print_and_equal_to_previous_close": 9,
+      "candle_close_matches_a_different_trade_at_the_final_print_millisecond": 0,
+      "raw_spot": {
+        "trade_count": 1823,
+        "low": "0.6652",
+        "high": "0.669",
+        "print_mean": "0.6669176631925397696105320900",
+        "print_vwap": "0.6670003496826829034382128879",
+        "base_volume": "279865.16",
+        "quote_volume": "186670.159584"
+      }
+    },
+    {
+      "day": "2026-03-04",
+      "spot_archive_url": "https://public.bybit.com/spot/MNTUSDT/MNTUSDT_2026-03-04.csv.gz",
+      "spot_archive_sha256": "0506f4d01542b3d1f3e77ebf4c464ead971991f8d030a8c4bcfe6d99172719d2",
+      "market_api_url": "https://api.bybit.com/v5/market/kline?category=spot&symbol=MNTUSDT&interval=1&start=1772609340000&end=1772611259999&limit=100",
+      "captured_response_sha256": "23b60374a5e507756b39f78d6a0654f6e2ba1eca53fe3b7e59deda8ddd5bbfdd",
+      "oracle_window_utc": [
+        "2026-03-04T07:30:00Z",
+        "2026-03-04T08:00:00Z"
+      ],
+      "closed_klines": 30,
+      "boundary_minutes_checked": 2,
+      "candle_open_different_from_first_print_and_equal_to_previous_close": 19,
+      "candle_close_matches_a_different_trade_at_the_final_print_millisecond": 0,
+      "raw_spot": {
+        "trade_count": 2124,
+        "low": "0.6793",
+        "high": "0.6841",
+        "print_mean": "0.6816048964218455743879472693",
+        "print_vwap": "0.6818303793858059541599465741",
+        "base_volume": "452783.94",
+        "quote_volume": "308721.845590"
+      }
+    }
+  ],
+  "dated_2026_mnt_sell_high_conversion_case": {
+    "order_display_time_utc": "2026-03-02T12:10:58Z",
+    "settlement_day_market_crosscheck": "2026-03-03",
+    "expected_reference_close_utc": "2026-03-03T08:00:00Z",
+    "displayed_principal_mnt": "898.662940",
+    "displayed_target_usdt_per_mnt": "0.6500",
+    "displayed_apr_pct": "40.2300",
+    "displayed_duration": "<1 Day",
+    "displayed_settlement_price": "0.6669",
+    "displayed_destination": "Funding",
+    "conversion_branch": "USDT",
+    "observed_next_subscription": {
+      "time_utc": "2026-03-03T08:23:17Z",
+      "direction": "Buy Low",
+      "principal_usdt": "584.3455",
+      "strike_usdt_per_mnt": "0.6400",
+      "apr_pct": "77.11",
+      "settlement_price_usdt_per_mnt": "0.6813"
+    },
+    "conditional_cashflow": {
+      "strike_conversion_principal_usdt": "584.1309110000",
+      "eight_hour_simple_coupon_usdt": "0.2146080963427397260273972603",
+      "eight_hour_maturity_usdt": "584.3455190963427397260273973",
+      "eight_hour_maturity_with_apr_rounding_sensitivity_usdt": [
+        "584.3454657510540639269406393",
+        "584.3455724416314155251141553"
+      ],
+      "one_day_maturity_usdt": "584.7747352890282191780821918",
+      "next_principal_minus_modeled_eight_hour_maturity_usdt": "-0.0000190963427397260273973",
+      "hours_implied_if_next_principal_equals_the_entire_previous_payout": [
+        "7.996430439018632942131761302",
+        "8.002146553065249416052383940"
+      ],
+      "held_mnt_marked_at_published_settlement_usdt": "599.3183146860",
+      "gain_vs_holding_usdt": "-14.9727955896572602739726027",
+      "return_vs_holding_fraction": "-0.0249830436059707869369008518",
+      "one_day_upper_maturity_edge_vs_holding_usdt": "-14.5435793969717808219178082",
+      "opening_venue_trade_minute": {
+        "minute_utc": "2026-03-02T12:10:00Z",
+        "trade_count": 12,
+        "low": "0.6284",
+        "high": "0.6285",
+        "print_mean": "0.62845",
+        "print_vwap": "0.6284565875036056050078690748",
+        "base_volume": "1976.09",
+        "quote_volume": "1241.886778"
+      },
+      "modeled_terminal_gain_over_opening_spot_inventory_mark_usdt_range": [
+        "19.5358613063427397260273973",
+        "19.6257276003427397260273973"
+      ],
+      "booked_usdt_proceeds": null,
+      "booked_separate_fee_usdt": null
+    },
+    "causal_scope": "Timing and amount are consistent with an eight-hour Sell High result redeployed in the next Buy Low row. A direct funding ledger, authenticated account environment and cash source or linkage to that following subscription are unavailable."
+  },
+  "dated_2026_mnt_sell_high_nonconversion_case": {
+    "order_display_time_utc": "2026-02-27T08:20:15Z",
+    "settlement_day_market_crosscheck": "2026-02-28",
+    "expected_reference_close_utc": "2026-02-28T08:00:00Z",
+    "displayed_principal_mnt": "896.473410",
+    "displayed_target_usdt_per_mnt": "0.6600",
+    "displayed_duration": "<1 Day",
+    "displayed_settlement_price": "0.6186",
+    "displayed_destination": "Funding",
+    "vip_only_marker": true,
+    "conversion_branch": "MNT",
+    "full_apr_pct": null,
+    "mark_of_subscribed_principal_at_published_settlement_usdt": "554.5584514260",
+    "opening_venue_trade_minute": {
+      "minute_utc": "2026-02-27T08:20:00Z",
+      "trade_count": 34,
+      "low": "0.6403",
+      "high": "0.6407",
+      "print_mean": "0.6405058823529411764705882353",
+      "print_vwap": "0.6405487189804934469021048706",
+      "base_volume": "4746.61",
+      "quote_volume": "3040.434955"
+    },
+    "change_in_principal_mark_without_coupon_usdt_bounds": [
+      "-19.8120623610",
+      "-19.4534729970"
+    ],
+    "booked_mnt_proceeds": null,
+    "scope_limit": "APR is cropped. Independent prints verify the nearby reference branch, but neither the exact official price sampling nor any payout amount is derived."
+  },
+  "earlier_exact_btc_variant_existing_round66": {
+    "displayed_order_utc_to_minute": "2023-12-11T08:41:00Z",
+    "displayed_settlement_utc_to_minute": "2023-12-15T07:59:00Z",
+    "order_principal_btc": "0.00015000",
+    "order_apr_pct": "89.1900",
+    "order_strike_usdt": "42500",
+    "order_term_days": 3,
+    "published_initial_estimate_btc": "0.00015109",
+    "auto_reinvest": false,
+    "settlement_asset_in_venue_market_model": "USDT",
+    "raw_production_spot_window_trade_count": 1942,
+    "raw_spot_window_low_high": [
+      "42616.15",
+      "42702.99"
+    ],
+    "source_url": "https://public.bybit.com/spot/BTCUSDT/BTCUSDT_2023-12-15.csv.gz",
+    "source_sha256": "096b1c2f0fe68ee3216e6af52def3ca12da60179780ef15948ea375ee5cd9e43",
+    "formula_after_conversion_gross_usdt": "6.421733116438356164383561643",
+    "hold_inventory_mark_usdt_range": [
+      "6.3924225000",
+      "6.4054485000"
+    ],
+    "modeled_edge_vs_holding_usdt_before_unverified_costs_range": [
+      "0.016284616438356164383561643",
+      "0.029310616438356164383561643"
+    ],
+    "published_payout": null
+  },
+  "other_reviewed_source_leads": [
+    {
+      "url": "https://www.bybit.kz/en-KAZ/learn/bybit-earn/what-is-bybit-dual-asset-mining",
+      "result": "Localized older page shows the already catalogued three-day BTC Sell High active row with timestamps redacted and no settlement."
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=fSLQi0MyVUc&t=1110s",
+      "result": "Public walkthrough storyboard shows a quote/earnings draft during the Sell High example. The available public frames do not provide a reliably legible settlement receipt."
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=puxq5gFo8ro",
+      "result": "Public tutorial explains spot scenarios and shows quote rows. No attributable completed Sell High receipt was recovered from the sampled storyboard."
+    },
+    {
+      "url": "https://www.reddit.com/r/Bybit/comments/pw6n83",
+      "result": "An older generation of the product is described with a different ETH reference and 10:00 UTC clock. A textual user amount without a complete expiring order cannot calibrate the modern Sell High model."
+    }
+  ],
+  "limitations": [
+    "The terminal branch is inferred from the issuer-published settlement prices and documented strike mechanics. The production spot ranges are independent checks, and the exact exchange oracle's sampling is unpublished.",
+    "The current support artwork comes from a testnet public media host. Matching dated production spot quotes and later same-currency subscription are useful corroboration, and the account environment and private cash ledger remain unverified.",
+    "MNT settlement observations provide distinct dates and both economic branches. They do not close the requested BTC or ETH settled evidence gap.",
+    "The implied duration corroborates current 8/24 documentation under the specific matching hypothesis. The statement of next principal alone cannot establish precise realized payout, costs or reinvestment linkage.",
+    "There are no closed verified strategy-trade metrics, no capital-path drawdown and no probability estimate in this report."
+  ]
+}

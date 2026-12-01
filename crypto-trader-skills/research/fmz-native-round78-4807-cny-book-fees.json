@@ -1,0 +1,371 @@
+{
+  "schema": "fmz_cross_venue_spot_single_leg_archive_and_route_proof_v1",
+  "coverage": [
+    [
+      4807,
+      "Pending - matched Huobi and OKCoin CNY depth/legs",
+      "Recovered an official Huobi 150-level BTC-CNY snapshot at 2017-09-14 17:23:23.500 UTC, separately corroborated top, and 60 signed prints. The original source needs companion OKCoin CNY depth and account state on the causal polling clock to submit a pair. Public exact route queries lacked matching OKCoin evidence. Two-way source gating, asynchronous acknowledgement and dated fee economics were tested only as diagnostics."
+    ]
+  ],
+  "results": [],
+  "metrics": {
+    "scored_trades": null,
+    "win_rate": null,
+    "gross_pnl": null,
+    "net_pnl": null,
+    "drawdown": null
+  },
+  "source": {
+    "publisher": "https://www.fmz.com/strategy/30573",
+    "pinned_file_sha256": "ad0bc27bd7f17da91b102207736ded174081ddccd08b749997f70094242df436",
+    "javascript_sha256": "49011090fefe430b2c37c522b7637b4af8849c1d482a6e6f864a5342f8607434",
+    "params_from_round57_publisher_verification": {
+      "jizhun": 1,
+      "fanwei": 5,
+      "maxliang": 0.5,
+      "xianbijia": 6000,
+      "lirun": 1,
+      "zhanghushu": 12
+    },
+    "market_mapping": "The author names Huobi and OKCoin spot in the source and sets a 6,000 price calibration. BTC-CNY uses independently confirmed historic China spot instruments; no hardcoded quote or venue IDs in the strategy.",
+    "created_display": "2017-01-06 15:57:55",
+    "edited_display": "2017-01-26 22:10:43"
+  },
+  "public_huobi_one_leg": {
+    "market": "Huobi BTC-CNY spot",
+    "captures": {
+      "book": {
+        "replay_url": "https://web.archive.org/web/20170914172325id_/https://api.huobi.com/staticmarket/depth_btc_json.js",
+        "capture_utc": "20170914172325",
+        "sha256": "9208c5802203e0cc5cb4ab648a8a22c5a4302cb72b5e9b4d3140bbe62365420e",
+        "archive_cdx_sha1_base32": "MWMRXLILFKAOPDCPDRNWHRFBCFV6D6IE",
+        "decoded_payload_sha1_base32": "SLOVRLO6YW66T6HKNFQZZTNY2FOX44AH",
+        "decoded_matches_archive_cdx_digest": false
+      },
+      "detail": {
+        "replay_url": "https://web.archive.org/web/20170914172324id_/https://api.huobi.com/staticmarket/detail_btc_json.js",
+        "capture_utc": "20170914172324",
+        "sha256": "c6094313ab01a3f959d1bce60abb1fab14126ba00650b188735b91a06b5ad0b1",
+        "archive_cdx_sha1_base32": "HLYIV7L4CQZ2G6P5DDVNYCUAOPJFJPVI",
+        "decoded_payload_sha1_base32": "HLYIV7L4CQZ2G6P5DDVNYCUAOPJFJPVI",
+        "decoded_matches_archive_cdx_digest": true
+      },
+      "top": {
+        "replay_url": "https://web.archive.org/web/20170914172327id_/https://api.huobi.com/staticmarket/ticker_btc_json.js",
+        "capture_utc": "20170914172327",
+        "sha256": "83cd547da2317de7f6f1ae9f13506e4a333c46156d9a3a70abf467f252fdcca0",
+        "archive_cdx_sha1_base32": "WRI4ZA7ZW2IMIAHYWNHM5L4L2MJWCXDJ",
+        "decoded_payload_sha1_base32": "WRI4ZA7ZW2IMIAHYWNHM5L4L2MJWCXDJ",
+        "decoded_matches_archive_cdx_digest": true
+      }
+    },
+    "book_exchange_utc": "2017-09-14T17:23:23.500+00:00",
+    "levels_each_side": 150,
+    "best_bid_cny_btc": [
+      "20770.000000",
+      "0.135000"
+    ],
+    "best_ask_cny_btc": [
+      "20770.900000",
+      "0.100000"
+    ],
+    "source_Huobi_only_size_limits_btc": {
+      "sell_at_best_bid": "0.13",
+      "buy_at_best_ask": "0.10"
+    },
+    "trades": {
+      "record_count": 60,
+      "side_counts": {
+        "buy": 27,
+        "sell": 33
+      },
+      "total_quantity_btc": "2.6635",
+      "oldest_trade_utc": "2017-09-14T17:22:39.000+00:00",
+      "latest_trade_utc": "2017-09-14T17:23:19.000+00:00",
+      "latest_trade_ms_before_book": 4500
+    },
+    "ticker_exchange_utc": "2017-09-14T17:23:19.000+00:00"
+  },
+  "public_OKCoin_recovery": {
+    "exact_indexes": {
+      "ok-book-cn-cdx": {
+        "status": 200,
+        "url": "https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Fwww.okcoin.cn%2Fapi%2Fv1%2Fdepth.do%3Fsymbol%3Dbtc_cny&output=json&matchType=exact&from=2016&to=2018&limit=150",
+        "content_type": "application/json",
+        "bytes": 3,
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "head_hex": "5b5d0a",
+        "capture_rows": 0,
+        "first": []
+      },
+      "ok-book-cn-http-cdx": {
+        "status": 200,
+        "url": "https://web.archive.org/cdx/search/cdx?url=http%3A%2F%2Fwww.okcoin.cn%2Fapi%2Fv1%2Fdepth.do%3Fsymbol%3Dbtc_cny&output=json&matchType=exact&from=2016&to=2018&limit=150",
+        "content_type": "application/json",
+        "bytes": 3,
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "head_hex": "5b5d0a",
+        "capture_rows": 0,
+        "first": []
+      },
+      "ok-book-global-cdx": {
+        "status": 200,
+        "url": "https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Fwww.okcoin.com%2Fapi%2Fv1%2Fdepth.do%3Fsymbol%3Dbtc_cny&output=json&matchType=exact&from=2016&to=2018&limit=150",
+        "content_type": "application/json",
+        "bytes": 3,
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "head_hex": "5b5d0a",
+        "capture_rows": 0,
+        "first": []
+      },
+      "ok-book-global-5-cdx": {
+        "status": 200,
+        "url": "https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Fwww.okcoin.com%2Fapi%2Fv1%2Fdepth.do%3Fsymbol%3Dbtc_cny%26size%3D5&output=json&matchType=exact&from=2016&to=2018&limit=150",
+        "content_type": "application/json",
+        "bytes": 3,
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "head_hex": "5b5d0a",
+        "capture_rows": 0,
+        "first": []
+      },
+      "ok-trade-cn-cdx": {
+        "status": 200,
+        "url": "https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Fwww.okcoin.cn%2Fapi%2Fv1%2Ftrades.do%3Fsymbol%3Dbtc_cny&output=json&matchType=exact&from=2016&to=2018&limit=150",
+        "content_type": "application/json",
+        "bytes": 3,
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "head_hex": "5b5d0a",
+        "capture_rows": 0,
+        "first": []
+      },
+      "ok-trade-global-cdx": {
+        "status": 200,
+        "url": "https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Fwww.okcoin.com%2Fapi%2Fv1%2Ftrades.do%3Fsymbol%3Dbtc_cny&output=json&matchType=exact&from=2016&to=2018&limit=150",
+        "content_type": "application/json",
+        "bytes": 3,
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "head_hex": "5b5d0a",
+        "capture_rows": 0,
+        "first": []
+      }
+    },
+    "additional_prefix_indexes": [
+      {
+        "name": "www.okcoin.cn-depth",
+        "status": 200,
+        "url": "https://web.archive.org/cdx/search/cdx?url=http%3A%2F%2Fwww.okcoin.cn%2Fapi%2Fv1%2Fdepth.do&matchType=prefix&from=2016&to=2018&output=json&limit=100",
+        "content_type": "application/json",
+        "bytes": 3,
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "summary": [],
+        "rows": 0
+      },
+      {
+        "name": "www.okcoin.cn-trades",
+        "error": "ReadTimeout",
+        "url": "https://web.archive.org/cdx/search/cdx"
+      },
+      {
+        "name": "okcoin.cn-depth",
+        "error": "ReadTimeout",
+        "url": "https://web.archive.org/cdx/search/cdx"
+      },
+      {
+        "name": "okcoin.cn-trades",
+        "error": "ReadTimeout",
+        "url": "https://web.archive.org/cdx/search/cdx"
+      },
+      {
+        "name": "api.okcoin.cn-depth",
+        "error": "ReadTimeout",
+        "url": "https://web.archive.org/cdx/search/cdx"
+      },
+      {
+        "name": "api.okcoin.cn-trades",
+        "error": "ReadTimeout",
+        "url": "https://web.archive.org/cdx/search/cdx"
+      },
+      {
+        "name": "www.okcoin.com-depth",
+        "error": "ReadTimeout",
+        "url": "https://web.archive.org/cdx/search/cdx"
+      },
+      {
+        "name": "www.okcoin.com-trades",
+        "error": "ConnectTimeout",
+        "url": "https://web.archive.org/cdx/search/cdx"
+      },
+      {
+        "name": "okcoin.com-depth",
+        "error": "ConnectTimeout",
+        "url": "https://web.archive.org/cdx/search/cdx"
+      },
+      {
+        "name": "okcoin.com-trades",
+        "error": "ConnectTimeout",
+        "url": "https://web.archive.org/cdx/search/cdx"
+      },
+      {
+        "name": "api.okcoin.com-depth",
+        "error": "ConnectTimeout",
+        "url": "https://web.archive.org/cdx/search/cdx"
+      },
+      {
+        "name": "api.okcoin.com-trades",
+        "error": "ConnectTimeout",
+        "url": "https://web.archive.org/cdx/search/cdx"
+      },
+      {
+        "name": "www.okcoin.net.cn-depth",
+        "error": "ConnectTimeout",
+        "url": "https://web.archive.org/cdx/search/cdx"
+      },
+      {
+        "name": "www.okcoin.net.cn-trades",
+        "error": "ConnectTimeout",
+        "url": "https://web.archive.org/cdx/search/cdx"
+      },
+      {
+        "name": "bc-okcoin-cdx",
+        "error": "ConnectTimeout",
+        "url": "https://web.archive.org/cdx/search/cdx"
+      },
+      {
+        "name": "bc-huobi-cdx",
+        "error": "ConnectTimeout",
+        "url": "https://web.archive.org/cdx/search/cdx"
+      },
+      {
+        "name": "bc-index-cdx",
+        "error": "ConnectTimeout",
+        "url": "https://web.archive.org/cdx/search/cdx"
+      }
+    ],
+    "bitcoincharts_catalog": {
+      "bc-huobi-live": {
+        "error": "ConnectTimeout",
+        "url": "https://api.bitcoincharts.com/v1/csv/huobiCNY.csv.gz"
+      },
+      "bc-huobi-available": {
+        "status": 200,
+        "url": "https://archive.org/wayback/available?url=https%3A%2F%2Fapi.bitcoincharts.com%2Fv1%2Fcsv%2FhuobiCNY.csv.gz&timestamp=20171031",
+        "content_type": "application/json",
+        "bytes": 114,
+        "sha256": "ce686ba07a099646dac71fec308bf9d595b55190172257fea3478f1530323b53",
+        "head_hex": "7b2275726c223a20",
+        "availability": {}
+      },
+      "bc-okcoin-live": {
+        "error": "ConnectTimeout",
+        "url": "https://api.bitcoincharts.com/v1/csv/okcoinCNY.csv.gz"
+      },
+      "bc-okcoin-available": {
+        "status": 200,
+        "url": "https://archive.org/wayback/available?url=https%3A%2F%2Fapi.bitcoincharts.com%2Fv1%2Fcsv%2FokcoinCNY.csv.gz&timestamp=20171031",
+        "content_type": "application/json",
+        "bytes": 298,
+        "sha256": "c5fa8179affc8196f60a4875f7414f63f8bb4dbf1c3a8998b464fc8369b0e81f",
+        "head_hex": "7b2275726c223a20",
+        "availability": {
+          "closest": {
+            "status": "200",
+            "available": true,
+            "url": "http://web.archive.org/web/20161229012451/http://api.bitcoincharts.com/v1/csv/okcoinCNY.csv.gz",
+            "timestamp": "20161229012451"
+          }
+        }
+      },
+      "bc-bitstamp-live": {
+        "error": "ConnectTimeout",
+        "url": "https://api.bitcoincharts.com/v1/csv/bitstampUSD.csv.gz"
+      },
+      "bc-bitstamp-available": {
+        "status": 200,
+        "url": "https://archive.org/wayback/available?url=https%3A%2F%2Fapi.bitcoincharts.com%2Fv1%2Fcsv%2FbitstampUSD.csv.gz&timestamp=20171031",
+        "content_type": "application/json",
+        "bytes": 302,
+        "sha256": "2dde852102b3ba0768ce2d4118e225d19edcdb8e670ada299c4187aae410a658",
+        "head_hex": "7b2275726c223a20",
+        "availability": {
+          "closest": {
+            "status": "200",
+            "available": true,
+            "url": "http://web.archive.org/web/20180123025347/http://api.bitcoincharts.com/v1/csv/bitstampUSD.csv.gz",
+            "timestamp": "20180123025347"
+          }
+        }
+      }
+    },
+    "interpretation": "Exact evidenced OKCoin endpoints had no CDX capture in 2016–2018. The main China depth prefix query returned zero; timeouts on other prefix queries are indeterminate. The Bitcoincharts OKCoin capture is dated 2016-12-29, before publication, and identifies a trade-only endpoint. It did not yield a contemporaneous executable book.",
+    "additional_false_matches": {
+      "daily_authentic_venue_archive": "https://github.com/speculatecat/BitcoinPriceHistoryInChina",
+      "paper_repository_readme_only": "https://doi.org/10.3886/E116459V1",
+      "university_only_2017_quote_trades": "https://www.cryptodatawarehouse.org/pages/early-crypto-markets-data.html",
+      "research_access": "https://www.cryptodatawarehouse.org/pages/faq.html"
+    }
+  },
+  "source_two_way_gate_and_limits": {
+    "market_conditions": "Nonnegative inventory and cash, positive finite price and positive fraction denominators. Both books uncrossed, matched sizes only for limit economics.",
+    "notation": "H_b/H_a are Huobi bid/ask and O_b/O_a are OKCoin bid/ask. cH/cO are base inventory; qH/qO are CNY cash. Let A=min(cH,qO/O_a), C=min(cO,qH/H_b), A2=min(cH,qO/O_b), C2=min(cO,qH/H_a).",
+    "same_poll_proof": "A2≥A and C2≤C. hbx=C/(A+C), hby=A2/(A2+C2), so hbx+hby≥1. At defaults cps_sell=1+5hbx and cps_buy=5−5hby; cps_buy−cps_sell≤−1 CNY. A simultaneous double trigger would require cps_sell≤H_b−O_a≤H_a−O_b≤cps_buy. Ordinary same-book observations cannot trigger both directions. This does not disallow one paired hedge from a single branch.",
+    "separate_poll_qualification": "A reverse inventory-resetting hedge needs another valid snapshot and actual carried inventory. Even if both legs are fully filled, fixed gross quantity can differ across venues due to the original frozen-balance deductions.",
+    "paired_equal_fill_exact_order_limit_gross": {
+      "huobi_sell": "cps_sell−0.50+ε in [0.50,5.52) CNY/BTC",
+      "huobi_buy": "−cps_buy−0.50+ε in [−5.50,−0.48) CNY/BTC",
+      "epsilon": "0≤ε<0.02 CNY/BTC from applying _N truncation to two decimal places to the positive slippage amount on each leg. Bounds are decimal algebra apart from floating point rounding tolerance.",
+      "cycle_upper_bound_CNY_per_BTC_at_each_pair_exact_limit_price": 5.04,
+      "limit_interpretation": "Conditional economics if matched quantities fill exactly at both authored limit prices. Actual liquidity at better prices can produce different economics."
+    },
+    "january_fee_benchmark": {
+      "conditions": "Historical benchmark uses the documented January per-side rate. Base-denominated buy and CNY-denominated sell fees follow contemporary accounts of exchange notices. Figures are conditional on those fee assets and a matched BTC pair.",
+      "fee_rate_each_leg": "0.002",
+      "matched_BTC_break_even_sale_minus_buy_CNY_at_6000_buy_price": "24.072192481154694157854788",
+      "base_shortfall_at_equal_gross_0_5_BTC_each_leg": "0.0010",
+      "derivation": "Buying 1/(1−f) BTC delivers 1 BTC. Selling 1 BTC returns P_sell × (1−f) CNY. Pair break-even requires P_sell ≥ P_buy/(1−f)^2.",
+      "applicability": "The SEC-filed 2017 issuer disclosure establishes the rate introduction. Separate September reporting corroborates Huobi 0.2%. The exact contemporaneous OKCoin account-rate proof, accepted order fee assets and paid amounts at the archived September instant remain unavailable."
+    }
+  },
+  "source_runtime_clock": {
+    "proof_kind": "Bounded deterministic fixture exercising untouched source. No account or historical fills were inferred. Milliseconds describe the fixture only.",
+    "read_order": [
+      "Initial synchronous Huobi and OKCoin depths",
+      "Both GetAccount requests and results",
+      "Huobi open orders",
+      "Both depth requests and results",
+      "Huobi order Go followed by synchronous OKCoin order"
+    ],
+    "cadence_fixture": {
+      "first_account_request_ms": 0,
+      "poll_1_depth_launch_ms": 145,
+      "poll_1_both_order_calls_ms": 265,
+      "rejected_direct_confirmation_ms": 435,
+      "tail_sleep_ms": 210,
+      "poll_2_account_launch_ms": 645,
+      "order_ack_wait_reads": 0
+    },
+    "freshness_and_partial_execution": "The original subtracts the depth-through-processing duration from 500 ms. Earlier account and open-order time lies outside that 500 ms. Early depth-response and unchanged-book continues skip tail sleep. A valid changed amount resets the duplicate counter even if the mock book timestamp is a day out of sync. The source read neither timestamp. Polls 20/21/22 sent two, zero, and two order intents respectively under the repeated fixture. A negative synchronous OKCoin acknowledgement did not cause the source to check or cancel the prior asynchronous Huobi order."
+  },
+  "remaining_requirements": "Obtain continuous, synchronized historical Huobi and OKCoin China BTC-CNY book/size/print data, configured initial venue inventory and per-venue historical fees, and a recorded or supported paired-execution and inventory reconciliation model. The verified isolated book cannot determine a cross-venue opportunity, fills or closed P&L.",
+  "references": {
+    "huobi_legacy_api_specs": "https://github.com/caoyezhouh/huobi/wiki/REST-Candlestick-Chart",
+    "okcoin_2017_connector": "https://pkg.go.dev/github.com/alexruzin/gocryptotrader@v0.0.0-20171123033546-cf2d4bb325d0/exchanges/okcoin",
+    "fmz_precision": "https://www.fmz.com/bbs-topic/5447",
+    "fmz_matching": "https://www.fmz.com/user-guide/backtesting-system/backtest-modes-and-order-matching",
+    "january_sec_filing": "https://www.sec.gov/Archives/edgar/data/1588489/000119312517095754/d157414ds1a.htm",
+    "january_fee_assets_announcement_transcription": "https://www.nbd.com.cn/articles/2017-01-23/1072154.html",
+    "september_huobi_rate_reporting": "https://www.yicaiglobal.com/news/bitcoin-climbs-more-than-6-on-chinese-exchanges"
+  },
+  "reproduction": {
+    "commands": [
+      "python verify_4807_market.py scratch --fetch",
+      "node verify_4807_clock.cjs scratch"
+    ],
+    "replayed_market_proof_sha256": "35ca01d1d7a3463802a1eae854cf095053b7351ded5f49fbaaee9605819fedca",
+    "source_clock_proof_sha256": "1ec4af6c8bd2f5c22bf8f84784c4ed79fe76aa95e27c4397dc52f501e0e0ae56",
+    "limit": "Original captures and source were staged locally for verification, with compact trace receipts and public links in this report.",
+    "published_script_sha256": {
+      "verify_4807_market.py": "c37378202ef733601fae067cfd332d4c3f9ef21f297b84b21d8860835942f009",
+      "verify_4807_clock.cjs": "ebdc1b7545e4f54176f4a1006d791288f1452a5330fcf870a9d4a32a298945b2"
+    }
+  }
+}

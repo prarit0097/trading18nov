@@ -1,0 +1,410 @@
+{
+  "schema": "nonpine-verified-native-evidence-v1",
+  "coverage": [
+    [
+      5982,
+      "Tested \u00b7 BTC maker entry and native executor take-profit",
+      "Original PMMister and PositionExecutor behavior with explicit numeric inputs and the prior admissible 200-USDT budget. A signed Binance BTC open/TP pair completes and is scored. ETH opens but transitions to POSITION_HOLD; no ETH close metric. Original omitted configuration is still invalid and 100-USDT level admission remains rejected."
+    ]
+  ],
+  "results": [
+    {
+      "id": 5982,
+      "group": "Hummingbot V2 PMMister / Binance BTC budget alternate",
+      "market": "Binance BTC-USDT spot",
+      "quote_currency": "USDT",
+      "period": "2026-11-01 01:52:46\u201301:54:14 UTC",
+      "exit": "Original maker take-profit closes the fee-adjusted 0.00011 BTC connector lot before the position-hold deadline.",
+      "interval": "1 s controller/executor clock, 25 ms modeled placement and cancellation",
+      "trades": 1,
+      "unsettled": 0,
+      "gross_wins": 1,
+      "fee_wins": 0,
+      "net_wins": 0,
+      "gross": 0.0008536,
+      "fees": 0.017100015057657656,
+      "after_fees": -0.016246415057657657,
+      "net": -0.016246415057657657,
+      "execution": 0,
+      "funding": 0,
+      "gross_dd": 0.0,
+      "fee_dd": 0.016246415057657657,
+      "net_dd": 0.016246415057657657,
+      "net_dd_pct": 8.123207528828828e-05,
+      "realized_gross": 0.0008536,
+      "realized_after_fees": -0.016246415057657657,
+      "realized_net": -0.016246415057657657
+    }
+  ],
+  "source_commit": "3351adad0a09f6a57a202219d3e52fe794672421",
+  "original_R65_receipt": {
+    "filename": "nonpine-round65-hummingbot-pmmister-5982.json",
+    "sha256": "099c493e71f1dcd01b861e662f2c0564d215f8a794353b9a88536dbe10077507",
+    "coverage": [
+      [
+        5982,
+        "Pending \u00b7 PMMister default config and Binance spot admission proven",
+        "The exact controller fails when it evaluates omitted allocation weights. Explicit numeric-equivalent settings budget 5 USDT per level. All 172,798 flat-state BTC/ETH decisions using Binance books and bracketed spot filters were rejected by the original connector as below minimum notional after quantization. The candle simulator accepts a synthetic example of the same rejected order. Historical viable configuration, fills, and P&L remain unavailable."
+      ]
+    ]
+  },
+  "immutable_sources": {
+    "pmm_mister.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/controllers/generic/pmm_mister.py",
+      "sha256": "aa531b172e5ee0933a3110eb399c39e5a54cbcb7503a1d9febd78bdc6d568da3"
+    },
+    "utils_common.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/utils/common.py",
+      "sha256": "878e6598793af9406ee6817c6950d1fbed0b2fd59aef1f44a04e3a8f45d81b00"
+    },
+    "trade_common.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/core/data_type/common.py",
+      "sha256": "b06a787e9ca30d07d9a319a1daa8bcdced727d5be84cacef32893c76e07b680b"
+    },
+    "position_executor.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/executors/position_executor/position_executor.py",
+      "sha256": "09aef3092e616822568272e2b75181267913240398779f4cf57791cddae60c09"
+    },
+    "position_data_types.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/executors/position_executor/data_types.py",
+      "sha256": "54f4b904726db51de8ce7e0221f4c09e46b780aeb0b1dac15f7465fa246a563f"
+    },
+    "position_executor_simulator.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/backtesting/executors_simulator/position_executor_simulator.py",
+      "sha256": "3084ae202f3a5ac77b9ffa5384736874e15251789f4ef1e0a4c9bf3882a64e69"
+    },
+    "controller_base.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/controllers/controller_base.py",
+      "sha256": "1ea9e474c8495373bba65ca8e1918e506a512548c6fd58ca5a2d3081e69b7ee2"
+    },
+    "client_config.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/client/config/config_data_types.py",
+      "sha256": "30021373812e03931b936f94492273285e562e52c8834c2448e240e154f8e4e0"
+    },
+    "binance_exchange.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/connector/exchange/binance/binance_exchange.py",
+      "sha256": "6a88ef4dfbe2dc53f3cf7f465b76454daa7626fc81822147928cb4f21e5d41f7"
+    },
+    "exchange_py_base.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/connector/exchange_py_base.py",
+      "sha256": "f566952170cce7dd3305d7e5f218d32c512bba4adba52b7c2b82e021d59501e9"
+    },
+    "connector_base.pyx": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/connector/connector_base.pyx",
+      "sha256": "81a8b6af73c59f524630c6784a9d7855d8474be8c6172fd605df0aa311c65010"
+    }
+  },
+  "archive_filters": {
+    "archive-20261027.json": {
+      "url": "https://web.archive.org/web/20261027043505id_/https://api.binance.com/api/v3/exchangeInfo",
+      "sha256": "90355786536a76470afefd3e6017f7395adda81d64f42099ac0690ec23b74e2f",
+      "server_time": "2026-10-27T04:35:05.830000+00:00",
+      "symbol_count": 3736,
+      "filter_evidence": {
+        "BTCUSDT": {
+          "PRICE_FILTER": {
+            "filterType": "PRICE_FILTER",
+            "minPrice": "0.01000000",
+            "maxPrice": "1000000.00000000",
+            "tickSize": "0.01000000"
+          },
+          "LOT_SIZE": {
+            "filterType": "LOT_SIZE",
+            "minQty": "0.00001000",
+            "maxQty": "9000.00000000",
+            "stepSize": "0.00001000"
+          },
+          "NOTIONAL": {
+            "filterType": "NOTIONAL",
+            "minNotional": "5.00000000",
+            "applyMinToMarket": true,
+            "maxNotional": "9000000.00000000",
+            "applyMaxToMarket": false,
+            "avgPriceMins": 5
+          }
+        },
+        "ETHUSDT": {
+          "PRICE_FILTER": {
+            "filterType": "PRICE_FILTER",
+            "minPrice": "0.01000000",
+            "maxPrice": "1000000.00000000",
+            "tickSize": "0.01000000"
+          },
+          "LOT_SIZE": {
+            "filterType": "LOT_SIZE",
+            "minQty": "0.00010000",
+            "maxQty": "9000.00000000",
+            "stepSize": "0.00010000"
+          },
+          "NOTIONAL": {
+            "filterType": "NOTIONAL",
+            "minNotional": "5.00000000",
+            "applyMinToMarket": true,
+            "maxNotional": "9000000.00000000",
+            "applyMaxToMarket": false,
+            "avgPriceMins": 5
+          }
+        }
+      }
+    },
+    "archive-20261116.json": {
+      "url": "https://web.archive.org/web/20261116023608id_/https://data-api.binance.vision/api/v3/exchangeInfo",
+      "sha256": "4bf70a6933a53f961aaf901a31f142f6d4a8b2c0f19f1a906ffb5fec1b5445a3",
+      "server_time": "2026-11-16T02:36:08.047000+00:00",
+      "symbol_count": 3742,
+      "filter_evidence": {
+        "BTCUSDT": {
+          "PRICE_FILTER": {
+            "filterType": "PRICE_FILTER",
+            "minPrice": "0.01000000",
+            "maxPrice": "1000000.00000000",
+            "tickSize": "0.01000000"
+          },
+          "LOT_SIZE": {
+            "filterType": "LOT_SIZE",
+            "minQty": "0.00001000",
+            "maxQty": "9000.00000000",
+            "stepSize": "0.00001000"
+          },
+          "NOTIONAL": {
+            "filterType": "NOTIONAL",
+            "minNotional": "5.00000000",
+            "applyMinToMarket": true,
+            "maxNotional": "9000000.00000000",
+            "applyMaxToMarket": false,
+            "avgPriceMins": 5
+          }
+        },
+        "ETHUSDT": {
+          "PRICE_FILTER": {
+            "filterType": "PRICE_FILTER",
+            "minPrice": "0.01000000",
+            "maxPrice": "1000000.00000000",
+            "tickSize": "0.01000000"
+          },
+          "LOT_SIZE": {
+            "filterType": "LOT_SIZE",
+            "minQty": "0.00010000",
+            "maxQty": "9000.00000000",
+            "stepSize": "0.00010000"
+          },
+          "NOTIONAL": {
+            "filterType": "NOTIONAL",
+            "minNotional": "5.00000000",
+            "applyMinToMarket": true,
+            "maxNotional": "9000000.00000000",
+            "applyMaxToMarket": false,
+            "avgPriceMins": 5
+          }
+        }
+      }
+    }
+  },
+  "historical_scope": {
+    "default_obstruction": "The preserved Round 65 report reproduced omitted string fields causing a TypeError. Providing numerically equivalent inputs still produces a nominal 5 USDT order under inherited 100 USDT total, below the exchange min-notional after quantity rounding. This run neither changes nor generalizes that result.",
+    "admissible_fixture": "Specify the same original levels and numeric-equivalent explicit string inputs that trigger normalization. Use the prior documented 2\u00d7 control, 200 USDT total spot quote and no initial base. The nominal level budget is 10 USDT. Binance BTC-USDT is authored. Apply the same configuration to ETH-USDT only to check supported BTC/ETH historical behavior.",
+    "preserved_decisions": "Maintains 10% portfolio allocation, 0.05% spread per maker side, LONG direction, 30 s refresh and original drift tolerance, 60 s cooldown, 120 s effectivization, maker open and maker 0.01% take-profit. Global TP/SL and per-position time limit remain as source defaults. The leverage field has no spot budget effect.",
+    "admission": "Exact controller methods and validated executor configurations call pinned exchange order-create and Decimal quantizer methods in a fixture. Archival exchangeInfo captures bracket the market date with identical BTC and ETH filters. Both new levels and BTC TP pass the native lot/min-notional rules.",
+    "clock": "One-second UTC default controller and executor updates, causal capture receipt for decision snapshots, modeled 25 ms placement/cancellation lag. Public native top of book before placement checks both post-only limits. Exact live producer scheduling, network acknowledgments, hidden queue, and private fill allocation are unmeasured.",
+    "BTC_boundary": "Chronological launch at 00:00:01 UTC and stop after the first source-terminated paid TP. The selected bid was 77,684.58 for 0.00012 BTC, and the source take-profit ask was 77,692.34 for 0.00011 BTC after subtracting base-denominated fees and flooring. Two signed trades strictly through their respective limits support sufficient modeled fills 70.500 seconds apart. Both were independently matched to Binance\u2019s official archive checksum and native raw trade stream.",
+    "ETH_boundary": "On the same date, with the same timing and 200-USDT budget, two signed seller fills complete the maker buy of 0.0044 ETH. The source cancels its TP at the position effectivization gate and holds the entry. This establishes eligibility and its hold branch, with no realized ETH close result.",
+    "fee_and_profit": "Binance standard spot maker schema at 10 bps for each leg with no assumed discounts. Entry model fee is deducted from BTC and exit fee from USDT. The fee-adjusted lot closes 0.00011 BTC. The workbook allocates opening cost per net acquired unit to that lot. The source standalone fee total counts the full entry, including the part accounted in residual inventory, and is preserved in the proof.",
+    "residual": "0.00000988 BTC remains below one configured Binance BTC lot. Residual P&L is separately marked from causal BBO. Closed drawdown measures only the matched TP cycle against its 200-USDT fixture seed. No claim of representative strategy performance or acquisition at the simulated private IDs."
+  },
+  "proof": {
+    "source_repeat_sha": "5189c854bc357c3c96c2c881df54429088dda3bd8be9a250d3132a8e0790c6e3",
+    "source_exit": {
+      "status": "TAKE_PROFIT",
+      "time_us": 1793498054000000,
+      "executor": "sim-executor-212",
+      "closed_base": "0.00011000",
+      "modeled_source_gross": "0.0008535999999999999999999999998",
+      "modeled_source_fees": "0.0178683070000000000"
+    },
+    "signed_price_and_quantity": [
+      {
+        "native_trade": {
+          "e": "trade",
+          "E": 1793497982715742,
+          "s": "BTCUSDT",
+          "t": 6809336813,
+          "p": "77684.24000000",
+          "q": "0.00035000",
+          "T": 1793497982715431,
+          "m": true,
+          "M": true
+        },
+        "capture_utc": "2026-11-01T01:53:02.7179220Z",
+        "modeled_fill_qty": "0.00012000",
+        "source_limit": "77684.58000000",
+        "native_before_placement": {
+          "ts": "1793497952914257",
+          "bid": "77723.44",
+          "ask": "77723.45",
+          "wire_depth_sequence": {
+            "received": "2026-11-01T01:52:32.9160791Z",
+            "U": 102150817586,
+            "u": 102150817589
+          }
+        }
+      },
+      {
+        "native_trade": {
+          "e": "trade",
+          "E": 1793498053215704,
+          "s": "BTCUSDT",
+          "t": 6809338183,
+          "p": "77692.58000000",
+          "q": "0.00643000",
+          "T": 1793498053215146,
+          "m": false,
+          "M": true
+        },
+        "capture_utc": "2026-11-01T01:54:13.2179287Z",
+        "modeled_fill_qty": "0.00011000",
+        "source_limit": "77692.34000000",
+        "native_before_placement": {
+          "ts": "1793497983014397",
+          "bid": "77684",
+          "ask": "77684.01",
+          "wire_depth_sequence": {
+            "received": "2026-11-01T01:53:03.0162552Z",
+            "U": 102150828713,
+            "u": 102150828748
+          }
+        }
+      }
+    ],
+    "maker_acquired_net_btc": "0.00011988000",
+    "paired_qty_btc": "0.00011000",
+    "residual_btc": "0.00000988000",
+    "realized_matched": {
+      "gross_usdt": "0.0008536000000000",
+      "fees_usdt": "0.01710001505765765765765765740",
+      "net_usdt": "-0.01624641505765765765765765740"
+    },
+    "marked_inventory": {
+      "residual_mid": "77690.005",
+      "residual_pnl_usdt": "-0.0007146929423423423423423423192",
+      "combined_net_usdt": "-0.0169611080000000000"
+    },
+    "full_executor_fee_including_residual_cost_usdt": "0.0178683070000000000",
+    "native_book_sha": "2eca55e968d4faece255b1a01d58820413ae2055d1edf6681e8e166601e27e91",
+    "raw_native_sha": "ebcb74c5ee2eac40bb814111aae856afd366bafa42ae1f996933ea183884d153",
+    "official_trade_zip_sha": "4b8107a0a8c1ede41720871ed3d852833e7bfdafe0e04a3f2180e99a1396560e",
+    "eth_scope_pending": {
+      "terminal": {
+        "status": "POSITION_HOLD",
+        "time_us": 1793492041000000
+      },
+      "opening_fills": 2,
+      "priced_exit": false
+    }
+  },
+  "ETH_model_only": {
+    "terminal": {
+      "status": "POSITION_HOLD",
+      "time_us": 1793492041000000
+    },
+    "wallet": {
+      "USDT": "190.0761520000000000",
+      "ETH": "0.00439560000"
+    },
+    "opening_qty": "0.00440000",
+    "orders_and_cancels": [
+      {
+        "kind": "canceled",
+        "id": "sim-order-22",
+        "time_us": 1793491890025000
+      },
+      {
+        "kind": "accepted order",
+        "id": "sim-order-23",
+        "executor": "sim-executor-23",
+        "is_buy": true,
+        "accepted_us": 1793491891025000,
+        "price": "2255.42000000",
+        "amount": "0.00440000"
+      },
+      {
+        "kind": "accepted order",
+        "id": "sim-order-24",
+        "executor": "sim-executor-23",
+        "is_buy": false,
+        "accepted_us": 1793491919025000,
+        "price": "2255.64000000",
+        "amount": "0.00430000"
+      },
+      {
+        "kind": "canceled",
+        "id": "sim-order-24",
+        "time_us": 1793492039025000
+      },
+      {
+        "kind": "accepted order",
+        "id": "sim-order-25",
+        "executor": "sim-executor-24",
+        "is_buy": true,
+        "accepted_us": 1793492040025000,
+        "price": "2254.40000000",
+        "amount": "0.00440000"
+      }
+    ]
+  },
+  "archives": {
+    "BTC_refs": {
+      "quotes": {
+        "sha256": "9ce90899c3c354c6dadaf0bb6410a041f3c56cc8cff6c5669c34ac5fc1f072f6",
+        "url": "https://datasets.tardis.dev/v1/binance/quotes/2026/11/01/BTCUSDT.csv.gz"
+      },
+      "trades": {
+        "sha256": "a43c4a03695f6883a2cfc9e5f9aef1b0e0565f491643490903e0e82b786a0180",
+        "url": "https://datasets.tardis.dev/v1/binance/trades/2026/11/01/BTCUSDT.csv.gz"
+      },
+      "book5": {
+        "sha256": "2eca55e968d4faece255b1a01d58820413ae2055d1edf6681e8e166601e27e91",
+        "url": "https://datasets.tardis.dev/v1/binance/book_snapshot_5/2026/11/01/BTCUSDT.csv.gz"
+      },
+      "exchange_owned_zip": {
+        "sha256": "4b8107a0a8c1ede41720871ed3d852833e7bfdafe0e04a3f2180e99a1396560e",
+        "url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2026-11-01.zip"
+      },
+      "native_wire": {
+        "sha256": "ebcb74c5ee2eac40bb814111aae856afd366bafa42ae1f996933ea183884d153",
+        "url": "https://api.tardis.dev/v1/data-feeds/binance?from=2026-11-01&offset=112&sliceSize=10&filters=%5B%7B%22channel%22%3A%22trade%22%2C%22symbols%22%3A%5B%22btcusdt%22%5D%7D%2C%7B%22channel%22%3A%22depth%22%2C%22symbols%22%3A%5B%22btcusdt%22%5D%7D%5D",
+        "request_header": "Accept-Encoding: gzip"
+      }
+    },
+    "ETH_refs": {
+      "quotes": {
+        "sha256": "e1107e13034ea47afdb7c28327ba8d4d17f2031d9b757e31676406a4f66b6fe8",
+        "url": "https://datasets.tardis.dev/v1/binance/quotes/2026/11/01/ETHUSDT.csv.gz"
+      },
+      "trades": {
+        "sha256": "c3b7ad8b80b71828ba89dff249aa22ad4658119ff763aa00efee713eec62775b",
+        "url": "https://datasets.tardis.dev/v1/binance/trades/2026/11/01/ETHUSDT.csv.gz"
+      }
+    }
+  },
+  "reproduction": {
+    "file_sha256": {
+      "replay5982.py": "eaec5a8652fafabe42c6ecfc919a882a97340586ecbc2dbd7225363679c8c6e8",
+      "verify5982.py": "686b0cf8808ae5b531685d511769000dcdaeb3b3c31cd2f898e44302e94eb536",
+      "report5982.py": "4da56b17de206c43babeb111fe3da7ab89ea71cdbd97339dd25589aadcbf9906",
+      "BTC-source5982.json": "5189c854bc357c3c96c2c881df54429088dda3bd8be9a250d3132a8e0790c6e3",
+      "BTC-source5982-repeat.json": "5189c854bc357c3c96c2c881df54429088dda3bd8be9a250d3132a8e0790c6e3",
+      "ETH-source5982.json": "3346a3529580fdc196577c64d24467e2e6980263e9621e9f5fd34e5220896779",
+      "verified5982.json": "3b3b0f5900a6d2026b922be19558d53c82fbc5b4108a1d78386c7c21c1a80beb",
+      "verified5982-repeat.json": "3b3b0f5900a6d2026b922be19558d53c82fbc5b4108a1d78386c7c21c1a80beb",
+      "executors_info.py": "58cd3d600fc9cf4922e0a16b526014f87ba3ca7f43d2c131cc42e0df968fc64a"
+    },
+    "commands": [
+      "py -3.13 replay5982.py BTC",
+      "py -3.13 replay5982.py BTC BTC-source5982-repeat.json",
+      "py -3.13 replay5982.py ETH",
+      "py -3.13 verify5982.py",
+      "py -3.13 verify5982.py verified5982-repeat.json",
+      "py -3.13 report5982.py"
+    ]
+  }
+}

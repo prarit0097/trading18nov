@@ -1,0 +1,3140 @@
+{
+  "id": 5985,
+  "status": "Tested within one alternate closed BTC and ETH perpetual maker cohort",
+  "upstream_commit": "3351adad0a09f6a57a202219d3e52fe794672421",
+  "source_links": {
+    "controller": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/controllers/generic/stat_arb.py",
+    "controller_update_api": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/controllers/controller_base.py",
+    "position_executor": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/executors/position_executor/position_executor.py",
+    "first_party_market_archive": "https://github.com/binance/binance-public-data",
+    "parallel_public_binance_feed": "https://docs.tardis.dev/historical-data-details/binance-futures",
+    "fee_assumption": "https://www.binance.com/en-AU/support/faq/detail/360033544231"
+  },
+  "previous_evidence": {
+    "round68": "Published default SOL/POPCAT versus alternate BTC/ETH configuration. The default 10 USDT size cannot satisfy BTC/ETH admission in sampled venue rules.",
+    "round71": "The November 1 valid stake allowed one isolated paired entry but no paired maker closure within the original 10-second refresh and 30-second hold. HEDGE source has a separate unmatched hold-to-OrderExecutor reconciliation path."
+  },
+  "tested_settings": {
+    "id": "late-archive-rules-pinned",
+    "total_amount_quote": "158",
+    "controller_type": "generic",
+    "controller_name": "stat_arb",
+    "connector_pair_dominant": {
+      "connector_name": "binance_perpetual",
+      "trading_pair": "BTC-USDT"
+    },
+    "connector_pair_hedge": {
+      "connector_name": "binance_perpetual",
+      "trading_pair": "ETH-USDT"
+    },
+    "interval": "1m",
+    "lookback_period": 300,
+    "entry_threshold": "2.0",
+    "take_profit": "0.0008",
+    "tp_global": "0.01",
+    "sl_global": "0.05",
+    "min_amount_quote": "79",
+    "quoter_spread": "0.0001",
+    "quoter_cooldown": 120,
+    "quoter_refresh": 30,
+    "max_orders_placed_per_side": 2,
+    "max_orders_filled_per_side": 2,
+    "max_position_deviation": "0.1",
+    "pos_hedge_ratio": "1.0",
+    "leverage": 20,
+    "position_mode": "HEDGE"
+  },
+  "source_parameter_differences": {
+    "market_pair": "BTC and ETH Binance USD-M perpetuals replacing SOL and POPCAT",
+    "venue_admission": "79 USDT each; determined by pinned October 31 public perpetual rules and first eligible September closed-bar cutoff. Same-date private admission remains unverified.",
+    "refresh_seconds": {
+      "source_default": 10,
+      "replay": 30
+    },
+    "hold_seconds": {
+      "source_default": 30,
+      "replay": 120
+    },
+    "controller_api_clock_seconds": {
+      "source_default": 1,
+      "replay": 60,
+      "reason": "Align action arbitration with the unchanged one-minute candle feature."
+    },
+    "position_executor_clock_seconds": 1,
+    "order_and_cancel_receipt_delay_ms": 250
+  },
+  "selection": {
+    "rule": "Screen chronologically for complete signed printed capacity on both legs, then test every screen candidate in timestamp order through the full source arbitration. Use the first causally complete four-order cycle, independent of fee P&L. Minute probes start flat and overlap, so denominators describe probes rather than unique executed strategy trades.",
+    "november_1": {
+      "signal_probes": 102,
+      "counts": [
+        {
+          "entered_leg_count": 0,
+          "exited_leg_count": 0,
+          "count": 48
+        },
+        {
+          "entered_leg_count": 1,
+          "exited_leg_count": 0,
+          "count": 46
+        },
+        {
+          "entered_leg_count": 1,
+          "exited_leg_count": 1,
+          "count": 4
+        },
+        {
+          "entered_leg_count": 2,
+          "exited_leg_count": 0,
+          "count": 4
+        }
+      ],
+      "paired_capacity_candidates": 0
+    },
+    "september_1": {
+      "signal_probes": 174,
+      "counts": [
+        {
+          "entered_leg_count": 0,
+          "exited_leg_count": 0,
+          "count": 24
+        },
+        {
+          "entered_leg_count": 1,
+          "exited_leg_count": 0,
+          "count": 78
+        },
+        {
+          "entered_leg_count": 1,
+          "exited_leg_count": 1,
+          "count": 26
+        },
+        {
+          "entered_leg_count": 2,
+          "exited_leg_count": 0,
+          "count": 15
+        },
+        {
+          "entered_leg_count": 2,
+          "exited_leg_count": 1,
+          "count": 28
+        },
+        {
+          "entered_leg_count": 2,
+          "exited_leg_count": 2,
+          "count": 3
+        }
+      ],
+      "paired_capacity_candidates": 3,
+      "venue_admission_sizing": {
+        "BTC-USDT": {
+          "mid": "78695.95",
+          "known_us": 1788238799993662,
+          "required_quote_ceiling_usdt": "79"
+        },
+        "ETH-USDT": {
+          "mid": "2468.935",
+          "known_us": 1788238799897696,
+          "required_quote_ceiling_usdt": "23"
+        }
+      }
+    },
+    "all_source_candidate_runs": {
+      "default_1s": [
+        {
+          "candidate": {
+            "timestamp": 1788267900,
+            "signal": -1,
+            "z": "-2.2756767280571246",
+            "legs": [
+              {
+                "side": "SELL",
+                "pair": "BTC-USDT",
+                "entry_limit": "77822.80",
+                "quantity": "0.001",
+                "allowed": true,
+                "entry": {
+                  "local_receipt_us": 1788267912606467,
+                  "exchange_us": 1788267912373000,
+                  "aggressor": "buy",
+                  "print_price": "77823",
+                  "print_size": "0.001",
+                  "trade_id": 8039875085
+                },
+                "entry_ack": 1788267901250000,
+                "tp_price": "77760.50",
+                "tp_ack": 1788267913250000,
+                "exit": {
+                  "local_receipt_us": 1788268002437729,
+                  "exchange_us": 1788268002430000,
+                  "aggressor": "sell",
+                  "print_price": "77760.3",
+                  "print_size": "0.001",
+                  "trade_id": 8039880916
+                }
+              },
+              {
+                "side": "BUY",
+                "pair": "ETH-USDT",
+                "entry_limit": "2439.91",
+                "quantity": "0.032",
+                "allowed": true,
+                "entry": {
+                  "local_receipt_us": 1788267902096564,
+                  "exchange_us": 1788267902091000,
+                  "aggressor": "sell",
+                  "print_price": "2439.89",
+                  "print_size": "0.081",
+                  "trade_id": 8663085805
+                },
+                "entry_ack": 1788267901250000,
+                "tp_price": "2441.86",
+                "tp_ack": 1788267903250000,
+                "exit": {
+                  "local_receipt_us": 1788267926451456,
+                  "exchange_us": 1788267926448000,
+                  "aggressor": "buy",
+                  "print_price": "2441.87",
+                  "print_size": "3",
+                  "trade_id": 8663089078
+                }
+              }
+            ]
+          },
+          "terminal": {
+            "status": "3s causal quote freshness failed",
+            "pair": "BTC-USDT",
+            "at_us": 1788268013000000,
+            "age_us": 3001427
+          },
+          "matched_instrument_positions": {},
+          "fills": []
+        },
+        {
+          "candidate": {
+            "timestamp": 1788270300,
+            "signal": -1,
+            "z": "-2.3992096447328852",
+            "legs": [
+              {
+                "side": "SELL",
+                "pair": "BTC-USDT",
+                "entry_limit": "77891.60",
+                "quantity": "0.001",
+                "allowed": true,
+                "entry": {
+                  "local_receipt_us": 1788270310424481,
+                  "exchange_us": 1788270310420000,
+                  "aggressor": "buy",
+                  "print_price": "77891.7",
+                  "print_size": "0.01",
+                  "trade_id": 8040123490
+                },
+                "entry_ack": 1788270301250000,
+                "tp_price": "77829.20",
+                "tp_ack": 1788270311250000,
+                "exit": {
+                  "local_receipt_us": 1788270338636068,
+                  "exchange_us": 1788270338633000,
+                  "aggressor": "sell",
+                  "print_price": "77829.1",
+                  "print_size": "0.001",
+                  "trade_id": 8040127112
+                }
+              },
+              {
+                "side": "BUY",
+                "pair": "ETH-USDT",
+                "entry_limit": "2441.04",
+                "quantity": "0.032",
+                "allowed": true,
+                "entry": {
+                  "local_receipt_us": 1788270303342027,
+                  "exchange_us": 1788270303339000,
+                  "aggressor": "sell",
+                  "print_price": "2441.01",
+                  "print_size": "0.032",
+                  "trade_id": 8663394059
+                },
+                "entry_ack": 1788270301250000,
+                "tp_price": "2442.99",
+                "tp_ack": 1788270304250000,
+                "exit": {
+                  "local_receipt_us": 1788270318771461,
+                  "exchange_us": 1788270318769000,
+                  "aggressor": "buy",
+                  "print_price": "2443",
+                  "print_size": "0.032",
+                  "trade_id": 8663396366
+                }
+              }
+            ]
+          },
+          "terminal": null,
+          "matched_instrument_positions": {
+            "BTC-USDT:BUY": "0",
+            "BTC-USDT:SELL": "0.003",
+            "ETH-USDT:BUY": "0.096",
+            "ETH-USDT:SELL": "0"
+          },
+          "orders": [
+            {
+              "type": "admitted",
+              "id": "order-1",
+              "executor": "executor-1",
+              "pair": "BTC-USDT",
+              "side": "SELL",
+              "position_action": "OPEN",
+              "quantity": "0.001",
+              "price": "77891.60",
+              "requested_us": 1788270301000000,
+              "modeled_ack_us": 1788270301250000,
+              "receipt_bbo": [
+                1788270301230009,
+                "77884.1",
+                "77884.2",
+                "1.051",
+                "2.813"
+              ]
+            },
+            {
+              "type": "admitted",
+              "id": "order-2",
+              "executor": "executor-2",
+              "pair": "ETH-USDT",
+              "side": "BUY",
+              "position_action": "OPEN",
+              "quantity": "0.032",
+              "price": "2441.04",
+              "requested_us": 1788270301000000,
+              "modeled_ack_us": 1788270301250000,
+              "receipt_bbo": [
+                1788270301240873,
+                "2441.5",
+                "2441.51",
+                "31.536",
+                "55.821"
+              ]
+            },
+            {
+              "type": "admitted",
+              "id": "order-3",
+              "executor": "executor-3",
+              "pair": "BTC-USDT",
+              "side": "SELL",
+              "position_action": "OPEN",
+              "quantity": "0.001",
+              "price": "77899.40",
+              "requested_us": 1788270302000000,
+              "modeled_ack_us": 1788270302250000,
+              "receipt_bbo": [
+                1788270302185751,
+                "77884.1",
+                "77884.2",
+                "3.968",
+                "0.582"
+              ]
+            },
+            {
+              "type": "admitted",
+              "id": "order-4",
+              "executor": "executor-4",
+              "pair": "ETH-USDT",
+              "side": "BUY",
+              "position_action": "OPEN",
+              "quantity": "0.032",
+              "price": "2440.79",
+              "requested_us": 1788270302000000,
+              "modeled_ack_us": 1788270302250000,
+              "receipt_bbo": [
+                1788270302192690,
+                "2441.71",
+                "2441.72",
+                "50.286",
+                "92.443"
+              ]
+            },
+            {
+              "type": "admitted",
+              "id": "order-5",
+              "executor": "executor-2",
+              "pair": "ETH-USDT",
+              "side": "SELL",
+              "position_action": "CLOSE",
+              "quantity": "0.032",
+              "price": "2442.99",
+              "requested_us": 1788270304000000,
+              "modeled_ack_us": 1788270304250000,
+              "receipt_bbo": [
+                1788270304241611,
+                "2440.44",
+                "2440.45",
+                "207.609",
+                "37.455"
+              ]
+            },
+            {
+              "type": "admitted",
+              "id": "order-6",
+              "executor": "executor-4",
+              "pair": "ETH-USDT",
+              "side": "SELL",
+              "position_action": "CLOSE",
+              "quantity": "0.032",
+              "price": "2442.74",
+              "requested_us": 1788270304000000,
+              "modeled_ack_us": 1788270304250000,
+              "receipt_bbo": [
+                1788270304241611,
+                "2440.44",
+                "2440.45",
+                "207.609",
+                "37.455"
+              ]
+            },
+            {
+              "type": "admitted",
+              "id": "order-7",
+              "executor": "executor-1",
+              "pair": "BTC-USDT",
+              "side": "BUY",
+              "position_action": "CLOSE",
+              "quantity": "0.001",
+              "price": "77829.20",
+              "requested_us": 1788270311000000,
+              "modeled_ack_us": 1788270311250000,
+              "receipt_bbo": [
+                1788270311242212,
+                "77900.9",
+                "77901",
+                "1.159",
+                "9.975"
+              ]
+            },
+            {
+              "type": "admitted",
+              "id": "order-8",
+              "executor": "executor-3",
+              "pair": "BTC-USDT",
+              "side": "BUY",
+              "position_action": "CLOSE",
+              "quantity": "0.001",
+              "price": "77837.00",
+              "requested_us": 1788270311000000,
+              "modeled_ack_us": 1788270311250000,
+              "receipt_bbo": [
+                1788270311242212,
+                "77900.9",
+                "77901",
+                "1.159",
+                "9.975"
+              ]
+            },
+            {
+              "type": "admitted",
+              "id": "order-9",
+              "executor": "executor-5",
+              "pair": "ETH-USDT",
+              "side": "BUY",
+              "position_action": "OPEN",
+              "quantity": "0.032",
+              "price": "2441.76",
+              "requested_us": 1788270320000000,
+              "modeled_ack_us": 1788270320250000,
+              "receipt_bbo": [
+                1788270320236790,
+                "2441.76",
+                "2441.77",
+                "121.485",
+                "36.814"
+              ]
+            },
+            {
+              "type": "admitted",
+              "id": "order-10",
+              "executor": "executor-5",
+              "pair": "ETH-USDT",
+              "side": "SELL",
+              "position_action": "CLOSE",
+              "quantity": "0.032",
+              "price": "2443.71",
+              "requested_us": 1788270321000000,
+              "modeled_ack_us": 1788270321250000,
+              "receipt_bbo": [
+                1788270321242764,
+                "2441.75",
+                "2441.76",
+                "6.214",
+                "395.274"
+              ]
+            },
+            {
+              "type": "admitted",
+              "id": "order-11",
+              "executor": "executor-6",
+              "pair": "ETH-USDT",
+              "side": "BUY",
+              "position_action": "OPEN",
+              "quantity": "0.032",
+              "price": "2441.75",
+              "requested_us": 1788270321000000,
+              "modeled_ack_us": 1788270321250000,
+              "receipt_bbo": [
+                1788270321242764,
+                "2441.75",
+                "2441.76",
+                "6.214",
+                "395.274"
+              ]
+            },
+            {
+              "type": "admitted",
+              "id": "order-12",
+              "executor": "executor-6",
+              "pair": "ETH-USDT",
+              "side": "SELL",
+              "position_action": "CLOSE",
+              "quantity": "0.032",
+              "price": "2443.70",
+              "requested_us": 1788270322000000,
+              "modeled_ack_us": 1788270322250000,
+              "receipt_bbo": [
+                1788270322240773,
+                "2441.42",
+                "2441.43",
+                "101.213",
+                "139.061"
+              ]
+            },
+            {
+              "type": "post-only rejection",
+              "time_us": 1788270322000000,
+              "pair": "ETH-USDT",
+              "side": "BUY",
+              "amount": "0.032",
+              "price": "2441.58"
+            },
+            {
+              "type": "admitted",
+              "id": "order-14",
+              "executor": "executor-7",
+              "pair": "ETH-USDT",
+              "side": "BUY",
+              "position_action": "OPEN",
+              "quantity": "0.032",
+              "price": "2441.42",
+              "requested_us": 1788270323000000,
+              "modeled_ack_us": 1788270323250000,
+              "receipt_bbo": [
+                1788270323238873,
+                "2441.5",
+                "2441.51",
+                "372.007",
+                "2.386"
+              ]
+            },
+            {
+              "type": "admitted",
+              "id": "order-15",
+              "executor": "executor-7",
+              "pair": "ETH-USDT",
+              "side": "SELL",
+              "position_action": "CLOSE",
+              "quantity": "0.032",
+              "price": "2443.37",
+              "requested_us": 1788270335000000,
+              "modeled_ack_us": 1788270335250000,
+              "receipt_bbo": [
+                1788270335202733,
+                "2441.66",
+                "2441.67",
+                "65.855",
+                "78.065"
+              ]
+            },
+            {
+              "type": "admitted",
+              "id": "order-16",
+              "executor": "executor-8",
+              "pair": "BTC-USDT",
+              "side": "SELL",
+              "position_action": "OPEN",
+              "quantity": "0.001",
+              "price": "77837.10",
+              "requested_us": 1788270339000000,
+              "modeled_ack_us": 1788270339250000,
+              "receipt_bbo": [
+                1788270339233973,
+                "77827.6",
+                "77827.7",
+                "2.619",
+                "5.622"
+              ]
+            },
+            {
+              "type": "admitted",
+              "id": "order-17",
+              "executor": "executor-9",
+              "pair": "BTC-USDT",
+              "side": "SELL",
+              "position_action": "OPEN",
+              "quantity": "0.001",
+              "price": "77844.90",
+              "requested_us": 1788270340000000,
+              "modeled_ack_us": 1788270340250000,
+              "receipt_bbo": [
+                1788270340247871,
+                "77819.9",
+                "77820",
+                "2.433",
+                "6.052"
+              ]
+            },
+            {
+              "type": "admitted",
+              "id": "order-18",
+              "executor": "executor-8",
+              "pair": "BTC-USDT",
+              "side": "BUY",
+              "position_action": "CLOSE",
+              "quantity": "0.001",
+              "price": "77774.80",
+              "requested_us": 1788270346000000,
+              "modeled_ack_us": 1788270346250000,
+              "receipt_bbo": [
+                1788270346217872,
+                "77836.9",
+                "77837",
+                "2.941",
+                "2.922"
+              ]
+            },
+            {
+              "type": "admitted",
+              "id": "order-19",
+              "executor": "executor-10",
+              "pair": "BTC-USDT",
+              "side": "SELL",
+              "position_action": "OPEN",
+              "quantity": "0.001",
+              "price": "77852.70",
+              "requested_us": 1788270347000000,
+              "modeled_ack_us": 1788270347250000,
+              "receipt_bbo": [
+                1788270347244243,
+                "77851.4",
+                "77851.5",
+                "5.514",
+                "2.376"
+              ]
+            },
+            {
+              "type": "admitted",
+              "id": "order-20",
+              "executor": "executor-9",
+              "pair": "BTC-USDT",
+              "side": "BUY",
+              "position_action": "CLOSE",
+              "quantity": "0.001",
+              "price": "77782.60",
+              "requested_us": 1788270348000000,
+              "modeled_ack_us": 1788270348250000,
+              "receipt_bbo": [
+                1788270348241666,
+                "77867.3",
+                "77867.4",
+                "8.193",
+                "1.05"
+              ]
+            },
+            {
+              "type": "admitted",
+              "id": "order-21",
+              "executor": "executor-10",
+              "pair": "BTC-USDT",
+              "side": "BUY",
+              "position_action": "CLOSE",
+              "quantity": "0.001",
+              "price": "77790.40",
+              "requested_us": 1788270348000000,
+              "modeled_ack_us": 1788270348250000,
+              "receipt_bbo": [
+                1788270348241666,
+                "77867.3",
+                "77867.4",
+                "8.193",
+                "1.05"
+              ]
+            }
+          ],
+          "fills": [
+            {
+              "order": "order-2",
+              "owner": "executor-2",
+              "pair": "ETH-USDT",
+              "side": "BUY",
+              "position_action": "OPEN",
+              "price": "2441.04",
+              "qty": "0.01",
+              "public_print": [
+                1788270303342026,
+                1788270303339000,
+                "sell",
+                "2441.03",
+                "0.01",
+                8663394057
+              ]
+            },
+            {
+              "order": "order-2",
+              "owner": "executor-2",
+              "pair": "ETH-USDT",
+              "side": "BUY",
+              "position_action": "OPEN",
+              "price": "2441.04",
+              "qty": "0.01",
+              "public_print": [
+                1788270303342027,
+                1788270303339000,
+                "sell",
+                "2441.02",
+                "0.01",
+                8663394058
+              ]
+            },
+            {
+              "order": "order-2",
+              "owner": "executor-2",
+              "pair": "ETH-USDT",
+              "side": "BUY",
+              "position_action": "OPEN",
+              "price": "2441.04",
+              "qty": "0.012",
+              "public_print": [
+                1788270303342027,
+                1788270303339000,
+                "sell",
+                "2441.01",
+                "0.032",
+                8663394059
+              ]
+            },
+            {
+              "order": "order-4",
+              "owner": "executor-4",
+              "pair": "ETH-USDT",
+              "side": "BUY",
+              "position_action": "OPEN",
+              "price": "2440.79",
+              "qty": "0.007",
+              "public_print": [
+                1788270303844785,
+                1788270303842000,
+                "sell",
+                "2440.78",
+                "0.007",
+                8663394174
+              ]
+            },
+            {
+              "order": "order-4",
+              "owner": "executor-4",
+              "pair": "ETH-USDT",
+              "side": "BUY",
+              "position_action": "OPEN",
+              "price": "2440.79",
+              "qty": "0.002",
+              "public_print": [
+                1788270303845073,
+                1788270303842000,
+                "sell",
+                "2440.78",
+                "0.002",
+                8663394175
+              ]
+            },
+            {
+              "order": "order-4",
+              "owner": "executor-4",
+              "pair": "ETH-USDT",
+              "side": "BUY",
+              "position_action": "OPEN",
+              "price": "2440.79",
+              "qty": "0.013",
+              "public_print": [
+                1788270303845075,
+                1788270303842000,
+                "sell",
+                "2440.78",
+                "0.013",
+                8663394176
+              ]
+            },
+            {
+              "order": "order-4",
+              "owner": "executor-4",
+              "pair": "ETH-USDT",
+              "side": "BUY",
+              "position_action": "OPEN",
+              "price": "2440.79",
+              "qty": "0.009",
+              "public_print": [
+                1788270303845075,
+                1788270303842000,
+                "sell",
+                "2440.78",
+                "0.009",
+                8663394177
+              ]
+            },
+            {
+              "order": "order-4",
+              "owner": "executor-4",
+              "pair": "ETH-USDT",
+              "side": "BUY",
+              "position_action": "OPEN",
+              "price": "2440.79",
+              "qty": "0.001",
+              "public_print": [
+                1788270303845076,
+                1788270303842000,
+                "sell",
+                "2440.77",
+                "0.01",
+                8663394178
+              ]
+            },
+            {
+              "order": "order-1",
+              "owner": "executor-1",
+              "pair": "BTC-USDT",
+              "side": "SELL",
+              "position_action": "OPEN",
+              "price": "77891.60",
+              "qty": "0.001",
+              "public_print": [
+                1788270310424481,
+                1788270310420000,
+                "buy",
+                "77891.7",
+                "0.01",
+                8040123490
+              ]
+            },
+            {
+              "order": "order-3",
+              "owner": "executor-3",
+              "pair": "BTC-USDT",
+              "side": "SELL",
+              "position_action": "OPEN",
+              "price": "77899.40",
+              "qty": "0.001",
+              "public_print": [
+                1788270310541088,
+                1788270310538000,
+                "buy",
+                "77899.5",
+                "0.001",
+                8040123573
+              ]
+            },
+            {
+              "order": "order-6",
+              "owner": "executor-4",
+              "pair": "ETH-USDT",
+              "side": "SELL",
+              "position_action": "CLOSE",
+              "price": "2442.74",
+              "qty": "0.009",
+              "public_print": [
+                1788270318657690,
+                1788270318652000,
+                "buy",
+                "2442.75",
+                "0.009",
+                8663396263
+              ]
+            },
+            {
+              "order": "order-6",
+              "owner": "executor-4",
+              "pair": "ETH-USDT",
+              "side": "SELL",
+              "position_action": "CLOSE",
+              "price": "2442.74",
+              "qty": "0.009",
+              "public_print": [
+                1788270318657691,
+                1788270318652000,
+                "buy",
+                "2442.75",
+                "0.009",
+                8663396264
+              ]
+            },
+            {
+              "order": "order-6",
+              "owner": "executor-4",
+              "pair": "ETH-USDT",
+              "side": "SELL",
+              "position_action": "CLOSE",
+              "price": "2442.74",
+              "qty": "0.009",
+              "public_print": [
+                1788270318657691,
+                1788270318652000,
+                "buy",
+                "2442.75",
+                "0.009",
+                8663396265
+              ]
+            },
+            {
+              "order": "order-6",
+              "owner": "executor-4",
+              "pair": "ETH-USDT",
+              "side": "SELL",
+              "position_action": "CLOSE",
+              "price": "2442.74",
+              "qty": "0.005",
+              "public_print": [
+                1788270318657691,
+                1788270318652000,
+                "buy",
+                "2442.75",
+                "0.009",
+                8663396266
+              ]
+            },
+            {
+              "order": "order-5",
+              "owner": "executor-2",
+              "pair": "ETH-USDT",
+              "side": "SELL",
+              "position_action": "CLOSE",
+              "price": "2442.99",
+              "qty": "0.016",
+              "public_print": [
+                1788270318771460,
+                1788270318769000,
+                "buy",
+                "2443",
+                "0.016",
+                8663396365
+              ]
+            },
+            {
+              "order": "order-5",
+              "owner": "executor-2",
+              "pair": "ETH-USDT",
+              "side": "SELL",
+              "position_action": "CLOSE",
+              "price": "2442.99",
+              "qty": "0.016",
+              "public_print": [
+                1788270318771461,
+                1788270318769000,
+                "buy",
+                "2443",
+                "0.032",
+                8663396366
+              ]
+            },
+            {
+              "order": "order-9",
+              "owner": "executor-5",
+              "pair": "ETH-USDT",
+              "side": "BUY",
+              "position_action": "OPEN",
+              "price": "2441.76",
+              "qty": "0.032",
+              "public_print": [
+                1788270320990208,
+                1788270320987000,
+                "sell",
+                "2441.75",
+                "0.24",
+                8663397007
+              ]
+            },
+            {
+              "order": "order-11",
+              "owner": "executor-6",
+              "pair": "ETH-USDT",
+              "side": "BUY",
+              "position_action": "OPEN",
+              "price": "2441.75",
+              "qty": "0.015",
+              "public_print": [
+                1788270321650331,
+                1788270321647000,
+                "sell",
+                "2441.74",
+                "0.015",
+                8663397036
+              ]
+            },
+            {
+              "order": "order-11",
+              "owner": "executor-6",
+              "pair": "ETH-USDT",
+              "side": "BUY",
+              "position_action": "OPEN",
+              "price": "2441.75",
+              "qty": "0.01",
+              "public_print": [
+                1788270321650332,
+                1788270321647000,
+                "sell",
+                "2441.73",
+                "0.01",
+                8663397037
+              ]
+            },
+            {
+              "order": "order-11",
+              "owner": "executor-6",
+              "pair": "ETH-USDT",
+              "side": "BUY",
+              "position_action": "OPEN",
+              "price": "2441.75",
+              "qty": "0.007",
+              "public_print": [
+                1788270321650333,
+                1788270321647000,
+                "sell",
+                "2441.72",
+                "0.009",
+                8663397038
+              ]
+            },
+            {
+              "order": "order-14",
+              "owner": "executor-7",
+              "pair": "ETH-USDT",
+              "side": "BUY",
+              "position_action": "OPEN",
+              "price": "2441.42",
+              "qty": "0.01",
+              "public_print": [
+                1788270334852131,
+                1788270334848000,
+                "sell",
+                "2441.41",
+                "0.01",
+                8663398268
+              ]
+            },
+            {
+              "order": "order-14",
+              "owner": "executor-7",
+              "pair": "ETH-USDT",
+              "side": "BUY",
+              "position_action": "OPEN",
+              "price": "2441.42",
+              "qty": "0.009",
+              "public_print": [
+                1788270334852132,
+                1788270334848000,
+                "sell",
+                "2441.41",
+                "0.009",
+                8663398269
+              ]
+            },
+            {
+              "order": "order-14",
+              "owner": "executor-7",
+              "pair": "ETH-USDT",
+              "side": "BUY",
+              "position_action": "OPEN",
+              "price": "2441.42",
+              "qty": "0.01",
+              "public_print": [
+                1788270334852132,
+                1788270334848000,
+                "sell",
+                "2441.4",
+                "0.01",
+                8663398270
+              ]
+            },
+            {
+              "order": "order-14",
+              "owner": "executor-7",
+              "pair": "ETH-USDT",
+              "side": "BUY",
+              "position_action": "OPEN",
+              "price": "2441.42",
+              "qty": "0.003",
+              "public_print": [
+                1788270334852132,
+                1788270334848000,
+                "sell",
+                "2441.4",
+                "0.009",
+                8663398271
+              ]
+            },
+            {
+              "order": "order-8",
+              "owner": "executor-3",
+              "pair": "BTC-USDT",
+              "side": "BUY",
+              "position_action": "CLOSE",
+              "price": "77837.00",
+              "qty": "0.001",
+              "public_print": [
+                1788270337755907,
+                1788270337752000,
+                "sell",
+                "77836.8",
+                "0.001",
+                8040127001
+              ]
+            },
+            {
+              "order": "order-7",
+              "owner": "executor-1",
+              "pair": "BTC-USDT",
+              "side": "BUY",
+              "position_action": "CLOSE",
+              "price": "77829.20",
+              "qty": "0.001",
+              "public_print": [
+                1788270338636068,
+                1788270338633000,
+                "sell",
+                "77829.1",
+                "0.001",
+                8040127112
+              ]
+            },
+            {
+              "order": "order-16",
+              "owner": "executor-8",
+              "pair": "BTC-USDT",
+              "side": "SELL",
+              "position_action": "OPEN",
+              "price": "77837.10",
+              "qty": "0.001",
+              "public_print": [
+                1788270345312799,
+                1788270345308000,
+                "buy",
+                "77837.3",
+                "0.001",
+                8040127866
+              ]
+            },
+            {
+              "order": "order-17",
+              "owner": "executor-9",
+              "pair": "BTC-USDT",
+              "side": "SELL",
+              "position_action": "OPEN",
+              "price": "77844.90",
+              "qty": "0.001",
+              "public_print": [
+                1788270347112881,
+                1788270347106000,
+                "buy",
+                "77845",
+                "0.001",
+                8040128050
+              ]
+            },
+            {
+              "order": "order-19",
+              "owner": "executor-10",
+              "pair": "BTC-USDT",
+              "side": "SELL",
+              "position_action": "OPEN",
+              "price": "77852.70",
+              "qty": "0.001",
+              "public_print": [
+                1788270347497768,
+                1788270347495000,
+                "buy",
+                "77853",
+                "0.001",
+                8040128238
+              ]
+            }
+          ],
+          "connector_mode_calls": [
+            "HEDGE",
+            "HEDGE"
+          ],
+          "connector_leverage_calls": [
+            [
+              "BTC-USDT",
+              20
+            ],
+            [
+              "ETH-USDT",
+              20
+            ]
+          ]
+        },
+        {
+          "candidate": {
+            "timestamp": 1788285540,
+            "signal": -1,
+            "z": "-2.342046363073917",
+            "legs": [
+              {
+                "side": "SELL",
+                "pair": "BTC-USDT",
+                "entry_limit": "77281.30",
+                "quantity": "0.001",
+                "allowed": true,
+                "entry": {
+                  "local_receipt_us": 1788285543188177,
+                  "exchange_us": 1788285543183000,
+                  "aggressor": "buy",
+                  "print_price": "77281.9",
+                  "print_size": "0.002",
+                  "trade_id": 8041011785
+                },
+                "entry_ack": 1788285541250000,
+                "tp_price": "77219.40",
+                "tp_ack": 1788285544250000,
+                "exit": {
+                  "local_receipt_us": 1788285570074371,
+                  "exchange_us": 1788285570059000,
+                  "aggressor": "sell",
+                  "print_price": "77219.3",
+                  "print_size": "0.001",
+                  "trade_id": 8041015335
+                }
+              },
+              {
+                "side": "BUY",
+                "pair": "ETH-USDT",
+                "entry_limit": "2419.07",
+                "quantity": "0.032",
+                "allowed": true,
+                "entry": {
+                  "local_receipt_us": 1788285552176583,
+                  "exchange_us": 1788285552155000,
+                  "aggressor": "sell",
+                  "print_price": "2419.02",
+                  "print_size": "1.653",
+                  "trade_id": 8664599213
+                },
+                "entry_ack": 1788285541250000,
+                "tp_price": "2421.00",
+                "tp_ack": 1788285553250000,
+                "exit": {
+                  "local_receipt_us": 1788285625244045,
+                  "exchange_us": 1788285625238000,
+                  "aggressor": "buy",
+                  "print_price": "2421.01",
+                  "print_size": "0.292",
+                  "trade_id": 8664618428
+                }
+              }
+            ]
+          },
+          "terminal": null,
+          "matched_instrument_positions": {
+            "BTC-USDT:BUY": "0",
+            "BTC-USDT:SELL": "0.003",
+            "ETH-USDT:BUY": "0.096",
+            "ETH-USDT:SELL": "0"
+          },
+          "orders": [
+            {
+              "type": "admitted",
+              "id": "order-1",
+              "executor": "executor-1",
+              "pair": "BTC-USDT",
+              "side": "SELL",
+              "position_action": "OPEN",
+              "quantity": "0.001",
+              "price": "77281.30",
+              "requested_us": 1788285541000000,
+              "modeled_ack_us": 1788285541250000,
+              "receipt_bbo": [
+                1788285541225972,
+                "77281.2",
+                "77281.3",
+                "13.567",
+                "0.146"
+              ]
+            },
+            {
+              "type": "admitted",
+              "id": "order-2",
+              "executor": "executor-2",
+              "pair": "ETH-USDT",
+              "side": "BUY",
+              "position_action": "OPEN",
+              "quantity": "0.032",
+              "price": "2419.07",
+              "requested_us": 1788285541000000,
+              "modeled_ack_us": 1788285541250000,
+              "receipt_bbo": [
+                1788285541245842,
+                "2420.11",
+                "2420.12",
+                "242.277",
+                "1.596"
+              ]
+            },
+            {
+              "type": "admitted",
+              "id": "order-3",
+              "executor": "executor-3",
+              "pair": "BTC-USDT",
+              "side": "SELL",
+              "position_action": "OPEN",
+              "quantity": "0.001",
+              "price": "77282.30",
+              "requested_us": 1788285542000000,
+              "modeled_ack_us": 1788285542250000,
+              "receipt_bbo": [
+                1788285542224138,
+                "77272.2",
+                "77272.3",
+                "8.484",
+                "1.195"
+              ]
+            },
+            {
+              "type": "admitted",
+              "id": "order-4",
+              "executor": "executor-4",
+              "pair": "ETH-USDT",
+              "side": "BUY",
+              "position_action": "OPEN",
+              "quantity": "0.032",
+              "price": "2418.83",
+              "requested_us": 1788285542000000,
+              "modeled_ack_us": 1788285542250000,
+              "receipt_bbo": [
+                1788285542247717,
+                "2420",
+                "2420.01",
+                "158.888",
+                "6.746"
+              ]
+            },
+            {
+              "type": "admitted",
+              "id": "order-5",
+              "executor": "executor-1",
+              "pair": "BTC-USDT",
+              "side": "BUY",
+              "position_action": "CLOSE",
+              "quantity": "0.001",
+              "price": "77219.40",
+              "requested_us": 1788285544000000,
+              "modeled_ack_us": 1788285544250000,
+              "receipt_bbo": [
+                1788285544170324,
+                "77282.5",
+                "77282.6",
+                "23.227",
+                "0.536"
+              ]
+            },
+            {
+              "type": "admitted",
+              "id": "order-6",
+              "executor": "executor-3",
+              "pair": "BTC-USDT",
+              "side": "BUY",
+              "position_action": "CLOSE",
+              "quantity": "0.001",
+              "price": "77220.40",
+              "requested_us": 1788285544000000,
+              "modeled_ack_us": 1788285544250000,
+              "receipt_bbo": [
+                1788285544170324,
+                "77282.5",
+                "77282.6",
+                "23.227",
+                "0.536"
+              ]
+            },
+            {
+              "type": "admitted",
+              "id": "order-7",
+              "executor": "executor-2",
+              "pair": "ETH-USDT",
+              "side": "SELL",
+              "position_action": "CLOSE",
+              "quantity": "0.032",
+              "price": "2421.00",
+              "requested_us": 1788285553000000,
+              "modeled_ack_us": 1788285553250000,
+              "receipt_bbo": [
+                1788285553239667,
+                "2419",
+                "2419.01",
+                "1102.696",
+                "76.353"
+              ]
+            },
+            {
+              "type": "admitted",
+              "id": "order-8",
+              "executor": "executor-5",
+              "pair": "ETH-USDT",
+              "side": "BUY",
+              "position_action": "OPEN",
+              "quantity": "0.032",
+              "price": "2418.58",
+              "requested_us": 1788285554000000,
+              "modeled_ack_us": 1788285554250000,
+              "receipt_bbo": [
+                1788285554243530,
+                "2419",
+                "2419.01",
+                "1058.413",
+                "89.183"
+              ]
+            },
+            {
+              "type": "admitted",
+              "id": "order-9",
+              "executor": "executor-4",
+              "pair": "ETH-USDT",
+              "side": "SELL",
+              "position_action": "CLOSE",
+              "quantity": "0.032",
+              "price": "2420.76",
+              "requested_us": 1788285557000000,
+              "modeled_ack_us": 1788285557250000,
+              "receipt_bbo": [
+                1788285557243672,
+                "2418.47",
+                "2418.48",
+                "388.61",
+                "93.021"
+              ]
+            },
+            {
+              "type": "admitted",
+              "id": "order-10",
+              "executor": "executor-5",
+              "pair": "ETH-USDT",
+              "side": "SELL",
+              "position_action": "CLOSE",
+              "quantity": "0.032",
+              "price": "2420.51",
+              "requested_us": 1788285557000000,
+              "modeled_ack_us": 1788285557250000,
+              "receipt_bbo": [
+                1788285557243672,
+                "2418.47",
+                "2418.48",
+                "388.61",
+                "93.021"
+              ]
+            },
+            {
+              "type": "admitted",
+              "id": "order-11",
+              "executor": "executor-6",
+              "pair": "BTC-USDT",
+              "side": "SELL",
+              "position_action": "OPEN",
+              "quantity": "0.001",
+              "price": "77239.40",
+              "requested_us": 1788285572000000,
+              "modeled_ack_us": 1788285572250000,
+              "receipt_bbo": [
+                1788285572247957,
+                "77231",
+                "77231.1",
+                "10.893",
+                "2.541"
+              ]
+            },
+            {
+              "type": "admitted",
+              "id": "order-12",
+              "executor": "executor-7",
+              "pair": "BTC-USDT",
+              "side": "SELL",
+              "position_action": "OPEN",
+              "quantity": "0.001",
+              "price": "77247.10",
+              "requested_us": 1788285573000000,
+              "modeled_ack_us": 1788285573250000,
+              "receipt_bbo": [
+                1788285573241878,
+                "77234.9",
+                "77235",
+                "26.059",
+                "1.143"
+              ]
+            },
+            {
+              "type": "admitted",
+              "id": "order-13",
+              "executor": "executor-6",
+              "pair": "BTC-USDT",
+              "side": "BUY",
+              "position_action": "CLOSE",
+              "quantity": "0.001",
+              "price": "77177.60",
+              "requested_us": 1788285600000000,
+              "modeled_ack_us": 1788285600250000,
+              "receipt_bbo": [
+                1788285600237325,
+                "77251.2",
+                "77251.3",
+                "12.391",
+                "3.745"
+              ]
+            },
+            {
+              "type": "admitted",
+              "id": "order-14",
+              "executor": "executor-7",
+              "pair": "BTC-USDT",
+              "side": "BUY",
+              "position_action": "CLOSE",
+              "quantity": "0.001",
+              "price": "77185.30",
+              "requested_us": 1788285601000000,
+              "modeled_ack_us": 1788285601250000,
+              "receipt_bbo": [
+                1788285601232395,
+                "77251.9",
+                "77252",
+                "21.623",
+                "10.55"
+              ]
+            },
+            {
+              "type": "admitted",
+              "id": "order-15",
+              "executor": "executor-8",
+              "pair": "BTC-USDT",
+              "side": "SELL",
+              "position_action": "OPEN",
+              "quantity": "0.001",
+              "price": "77254.90",
+              "requested_us": 1788285601000000,
+              "modeled_ack_us": 1788285601250000,
+              "receipt_bbo": [
+                1788285601232395,
+                "77251.9",
+                "77252",
+                "21.623",
+                "10.55"
+              ]
+            },
+            {
+              "type": "admitted",
+              "id": "order-16",
+              "executor": "executor-8",
+              "pair": "BTC-USDT",
+              "side": "BUY",
+              "position_action": "CLOSE",
+              "quantity": "0.001",
+              "price": "77193.00",
+              "requested_us": 1788285603000000,
+              "modeled_ack_us": 1788285603250000,
+              "receipt_bbo": [
+                1788285603240146,
+                "77259.2",
+                "77259.3",
+                "23.167",
+                "0.798"
+              ]
+            },
+            {
+              "type": "admitted",
+              "id": "order-17",
+              "executor": "executor-9",
+              "pair": "ETH-USDT",
+              "side": "BUY",
+              "position_action": "OPEN",
+              "quantity": "0.032",
+              "price": "2420.79",
+              "requested_us": 1788285627000000,
+              "modeled_ack_us": 1788285627250000,
+              "receipt_bbo": [
+                1788285627234562,
+                "2420.92",
+                "2420.93",
+                "0.019",
+                "257.093"
+              ]
+            },
+            {
+              "type": "admitted",
+              "id": "order-18",
+              "executor": "executor-9",
+              "pair": "ETH-USDT",
+              "side": "SELL",
+              "position_action": "CLOSE",
+              "quantity": "0.032",
+              "price": "2422.72",
+              "requested_us": 1788285628000000,
+              "modeled_ack_us": 1788285628250000,
+              "receipt_bbo": [
+                1788285628239958,
+                "2420.69",
+                "2420.7",
+                "84.935",
+                "57.837"
+              ]
+            },
+            {
+              "type": "admitted",
+              "id": "order-19",
+              "executor": "executor-10",
+              "pair": "ETH-USDT",
+              "side": "BUY",
+              "position_action": "OPEN",
+              "quantity": "0.032",
+              "price": "2420.55",
+              "requested_us": 1788285628000000,
+              "modeled_ack_us": 1788285628250000,
+              "receipt_bbo": [
+                1788285628239958,
+                "2420.69",
+                "2420.7",
+                "84.935",
+                "57.837"
+              ]
+            },
+            {
+              "type": "admitted",
+              "id": "order-20",
+              "executor": "executor-11",
+              "pair": "ETH-USDT",
+              "side": "BUY",
+              "position_action": "OPEN",
+              "quantity": "0.032",
+              "price": "2420.30",
+              "requested_us": 1788285629000000,
+              "modeled_ack_us": 1788285629250000,
+              "receipt_bbo": [
+                1788285629247642,
+                "2420.57",
+                "2420.58",
+                "54.521",
+                "180.703"
+              ]
+            },
+            {
+              "type": "admitted",
+              "id": "order-21",
+              "executor": "executor-10",
+              "pair": "ETH-USDT",
+              "side": "SELL",
+              "position_action": "CLOSE",
+              "quantity": "0.032",
+              "price": "2422.48",
+              "requested_us": 1788285631000000,
+              "modeled_ack_us": 1788285631250000,
+              "receipt_bbo": [
+                1788285631247846,
+                "2420",
+                "2420.01",
+                "159.614",
+                "83.953"
+              ]
+            },
+            {
+              "type": "admitted",
+              "id": "order-22",
+              "executor": "executor-11",
+              "pair": "ETH-USDT",
+              "side": "SELL",
+              "position_action": "CLOSE",
+              "quantity": "0.032",
+              "price": "2422.23",
+              "requested_us": 1788285631000000,
+              "modeled_ack_us": 1788285631250000,
+              "receipt_bbo": [
+                1788285631247846,
+                "2420",
+                "2420.01",
+                "159.614",
+                "83.953"
+              ]
+            }
+          ],
+          "fills": [
+            {
+              "order": "order-1",
+              "owner": "executor-1",
+              "pair": "BTC-USDT",
+              "side": "SELL",
+              "position_action": "OPEN",
+              "price": "77281.30",
+              "qty": "0.001",
+              "public_print": [
+                1788285543188177,
+                1788285543183000,
+                "buy",
+                "77281.9",
+                "0.002",
+                8041011785
+              ]
+            },
+            {
+              "order": "order-3",
+              "owner": "executor-3",
+              "pair": "BTC-USDT",
+              "side": "SELL",
+              "position_action": "OPEN",
+              "price": "77282.30",
+              "qty": "0.001",
+              "public_print": [
+                1788285543188178,
+                1788285543184000,
+                "buy",
+                "77282.4",
+                "0.002",
+                8041011789
+              ]
+            },
+            {
+              "order": "order-2",
+              "owner": "executor-2",
+              "pair": "ETH-USDT",
+              "side": "BUY",
+              "position_action": "OPEN",
+              "price": "2419.07",
+              "qty": "0.001",
+              "public_print": [
+                1788285552176496,
+                1788285552155000,
+                "sell",
+                "2419.06",
+                "0.001",
+                8664599188
+              ]
+            },
+            {
+              "order": "order-2",
+              "owner": "executor-2",
+              "pair": "ETH-USDT",
+              "side": "BUY",
+              "position_action": "OPEN",
+              "price": "2419.07",
+              "qty": "0.001",
+              "public_print": [
+                1788285552176496,
+                1788285552155000,
+                "sell",
+                "2419.06",
+                "0.001",
+                8664599189
+              ]
+            },
+            {
+              "order": "order-2",
+              "owner": "executor-2",
+              "pair": "ETH-USDT",
+              "side": "BUY",
+              "position_action": "OPEN",
+              "price": "2419.07",
+              "qty": "0.009",
+              "public_print": [
+                1788285552176497,
+                1788285552155000,
+                "sell",
+                "2419.05",
+                "0.009",
+                8664599190
+              ]
+            },
+            {
+              "order": "order-2",
+              "owner": "executor-2",
+              "pair": "ETH-USDT",
+              "side": "BUY",
+              "position_action": "OPEN",
+              "price": "2419.07",
+              "qty": "0.01",
+              "public_print": [
+                1788285552176498,
+                1788285552155000,
+                "sell",
+                "2419.05",
+                "0.01",
+                8664599191
+              ]
+            },
+            {
+              "order": "order-2",
+              "owner": "executor-2",
+              "pair": "ETH-USDT",
+              "side": "BUY",
+              "position_action": "OPEN",
+              "price": "2419.07",
+              "qty": "0.01",
+              "public_print": [
+                1788285552176500,
+                1788285552155000,
+                "sell",
+                "2419.05",
+                "0.01",
+                8664599192
+              ]
+            },
+            {
+              "order": "order-2",
+              "owner": "executor-2",
+              "pair": "ETH-USDT",
+              "side": "BUY",
+              "position_action": "OPEN",
+              "price": "2419.07",
+              "qty": "0.001",
+              "public_print": [
+                1788285552176577,
+                1788285552155000,
+                "sell",
+                "2419.05",
+                "0.009",
+                8664599193
+              ]
+            },
+            {
+              "order": "order-4",
+              "owner": "executor-4",
+              "pair": "ETH-USDT",
+              "side": "BUY",
+              "position_action": "OPEN",
+              "price": "2418.83",
+              "qty": "0.01",
+              "public_print": [
+                1788285556436571,
+                1788285556434000,
+                "sell",
+                "2418.82",
+                "0.01",
+                8664599621
+              ]
+            },
+            {
+              "order": "order-4",
+              "owner": "executor-4",
+              "pair": "ETH-USDT",
+              "side": "BUY",
+              "position_action": "OPEN",
+              "price": "2418.83",
+              "qty": "0.012",
+              "public_print": [
+                1788285556436572,
+                1788285556434000,
+                "sell",
+                "2418.82",
+                "0.012",
+                8664599622
+              ]
+            },
+            {
+              "order": "order-4",
+              "owner": "executor-4",
+              "pair": "ETH-USDT",
+              "side": "BUY",
+              "position_action": "OPEN",
+              "price": "2418.83",
+              "qty": "0.001",
+              "public_print": [
+                1788285556436572,
+                1788285556434000,
+                "sell",
+                "2418.82",
+                "0.001",
+                8664599623
+              ]
+            },
+            {
+              "order": "order-4",
+              "owner": "executor-4",
+              "pair": "ETH-USDT",
+              "side": "BUY",
+              "position_action": "OPEN",
+              "price": "2418.83",
+              "qty": "0.009",
+              "public_print": [
+                1788285556436573,
+                1788285556434000,
+                "sell",
+                "2418.82",
+                "0.009",
+                8664599624
+              ]
+            },
+            {
+              "order": "order-8",
+              "owner": "executor-5",
+              "pair": "ETH-USDT",
+              "side": "BUY",
+              "position_action": "OPEN",
+              "price": "2418.58",
+              "qty": "0.032",
+              "public_print": [
+                1788285556438253,
+                1788285556435000,
+                "sell",
+                "2418.57",
+                "0.328",
+                8664599811
+              ]
+            },
+            {
+              "order": "order-6",
+              "owner": "executor-3",
+              "pair": "BTC-USDT",
+              "side": "BUY",
+              "position_action": "CLOSE",
+              "price": "77220.40",
+              "qty": "0.001",
+              "public_print": [
+                1788285570068636,
+                1788285570057000,
+                "sell",
+                "77220.1",
+                "0.04",
+                8041015306
+              ]
+            },
+            {
+              "order": "order-5",
+              "owner": "executor-1",
+              "pair": "BTC-USDT",
+              "side": "BUY",
+              "position_action": "CLOSE",
+              "price": "77219.40",
+              "qty": "0.001",
+              "public_print": [
+                1788285570074371,
+                1788285570059000,
+                "sell",
+                "77219.3",
+                "0.001",
+                8041015335
+              ]
+            },
+            {
+              "order": "order-11",
+              "owner": "executor-6",
+              "pair": "BTC-USDT",
+              "side": "SELL",
+              "position_action": "OPEN",
+              "price": "77239.40",
+              "qty": "0.001",
+              "public_print": [
+                1788285599254067,
+                1788285599252000,
+                "buy",
+                "77239.5",
+                "0.002",
+                8041017435
+              ]
+            },
+            {
+              "order": "order-12",
+              "owner": "executor-7",
+              "pair": "BTC-USDT",
+              "side": "SELL",
+              "position_action": "OPEN",
+              "price": "77247.10",
+              "qty": "0.001",
+              "public_print": [
+                1788285600164798,
+                1788285600160000,
+                "buy",
+                "77247.2",
+                "0.023",
+                8041017606
+              ]
+            },
+            {
+              "order": "order-15",
+              "owner": "executor-8",
+              "pair": "BTC-USDT",
+              "side": "SELL",
+              "position_action": "OPEN",
+              "price": "77254.90",
+              "qty": "0.001",
+              "public_print": [
+                1788285602558405,
+                1788285602555000,
+                "buy",
+                "77255",
+                "0.002",
+                8041017920
+              ]
+            },
+            {
+              "order": "order-10",
+              "owner": "executor-5",
+              "pair": "ETH-USDT",
+              "side": "SELL",
+              "position_action": "CLOSE",
+              "price": "2420.51",
+              "qty": "0.032",
+              "public_print": [
+                1788285623114287,
+                1788285623112000,
+                "buy",
+                "2420.52",
+                "0.05",
+                8664617964
+              ]
+            },
+            {
+              "order": "order-9",
+              "owner": "executor-4",
+              "pair": "ETH-USDT",
+              "side": "SELL",
+              "position_action": "CLOSE",
+              "price": "2420.76",
+              "qty": "0.01",
+              "public_print": [
+                1788285625209591,
+                1788285625204000,
+                "buy",
+                "2420.77",
+                "0.01",
+                8664618329
+              ]
+            },
+            {
+              "order": "order-9",
+              "owner": "executor-4",
+              "pair": "ETH-USDT",
+              "side": "SELL",
+              "position_action": "CLOSE",
+              "price": "2420.76",
+              "qty": "0.009",
+              "public_print": [
+                1788285625209591,
+                1788285625204000,
+                "buy",
+                "2420.79",
+                "0.009",
+                8664618330
+              ]
+            },
+            {
+              "order": "order-9",
+              "owner": "executor-4",
+              "pair": "ETH-USDT",
+              "side": "SELL",
+              "position_action": "CLOSE",
+              "price": "2420.76",
+              "qty": "0.013",
+              "public_print": [
+                1788285625209592,
+                1788285625204000,
+                "buy",
+                "2420.79",
+                "0.527",
+                8664618331
+              ]
+            },
+            {
+              "order": "order-7",
+              "owner": "executor-2",
+              "pair": "ETH-USDT",
+              "side": "SELL",
+              "position_action": "CLOSE",
+              "price": "2421.00",
+              "qty": "0.032",
+              "public_print": [
+                1788285625244045,
+                1788285625238000,
+                "buy",
+                "2421.01",
+                "0.292",
+                8664618428
+              ]
+            },
+            {
+              "order": "order-17",
+              "owner": "executor-9",
+              "pair": "ETH-USDT",
+              "side": "BUY",
+              "position_action": "OPEN",
+              "price": "2420.79",
+              "qty": "0.032",
+              "public_print": [
+                1788285627322847,
+                1788285627319000,
+                "sell",
+                "2420.69",
+                "0.143",
+                8664618613
+              ]
+            },
+            {
+              "order": "order-19",
+              "owner": "executor-10",
+              "pair": "ETH-USDT",
+              "side": "BUY",
+              "position_action": "OPEN",
+              "price": "2420.55",
+              "qty": "0.032",
+              "public_print": [
+                1788285630528353,
+                1788285630526000,
+                "sell",
+                "2420.54",
+                "1.24",
+                8664618794
+              ]
+            },
+            {
+              "order": "order-20",
+              "owner": "executor-11",
+              "pair": "ETH-USDT",
+              "side": "BUY",
+              "position_action": "OPEN",
+              "price": "2420.30",
+              "qty": "0.01",
+              "public_print": [
+                1788285630530558,
+                1788285630526000,
+                "sell",
+                "2420.29",
+                "0.01",
+                8664618913
+              ]
+            },
+            {
+              "order": "order-20",
+              "owner": "executor-11",
+              "pair": "ETH-USDT",
+              "side": "BUY",
+              "position_action": "OPEN",
+              "price": "2420.30",
+              "qty": "0.022",
+              "public_print": [
+                1788285630530558,
+                1788285630526000,
+                "sell",
+                "2420.29",
+                "0.14",
+                8664618914
+              ]
+            }
+          ],
+          "connector_mode_calls": [
+            "HEDGE",
+            "HEDGE"
+          ],
+          "connector_leverage_calls": [
+            [
+              "BTC-USDT",
+              20
+            ],
+            [
+              "ETH-USDT",
+              20
+            ]
+          ]
+        }
+      ],
+      "alternate_60s": [
+        {
+          "candidate": {
+            "timestamp": 1788267900,
+            "signal": -1,
+            "z": "-2.2756767280571246",
+            "legs": [
+              {
+                "side": "SELL",
+                "pair": "BTC-USDT",
+                "entry_limit": "77822.80",
+                "quantity": "0.001",
+                "allowed": true,
+                "entry": {
+                  "local_receipt_us": 1788267912606467,
+                  "exchange_us": 1788267912373000,
+                  "aggressor": "buy",
+                  "print_price": "77823",
+                  "print_size": "0.001",
+                  "trade_id": 8039875085
+                },
+                "entry_ack": 1788267901250000,
+                "tp_price": "77760.50",
+                "tp_ack": 1788267913250000,
+                "exit": {
+                  "local_receipt_us": 1788268002437729,
+                  "exchange_us": 1788268002430000,
+                  "aggressor": "sell",
+                  "print_price": "77760.3",
+                  "print_size": "0.001",
+                  "trade_id": 8039880916
+                }
+              },
+              {
+                "side": "BUY",
+                "pair": "ETH-USDT",
+                "entry_limit": "2439.91",
+                "quantity": "0.032",
+                "allowed": true,
+                "entry": {
+                  "local_receipt_us": 1788267902096564,
+                  "exchange_us": 1788267902091000,
+                  "aggressor": "sell",
+                  "print_price": "2439.89",
+                  "print_size": "0.081",
+                  "trade_id": 8663085805
+                },
+                "entry_ack": 1788267901250000,
+                "tp_price": "2441.86",
+                "tp_ack": 1788267903250000,
+                "exit": {
+                  "local_receipt_us": 1788267926451456,
+                  "exchange_us": 1788267926448000,
+                  "aggressor": "buy",
+                  "print_price": "2441.87",
+                  "print_size": "3",
+                  "trade_id": 8663089078
+                }
+              }
+            ]
+          },
+          "terminal": {
+            "status": "3s causal quote freshness failed",
+            "pair": "BTC-USDT",
+            "at_us": 1788268013000000,
+            "age_us": 3001427
+          },
+          "matched_instrument_positions": {},
+          "fills": []
+        },
+        {
+          "candidate": {
+            "timestamp": 1788270300,
+            "signal": -1,
+            "z": "-2.3992096447328852",
+            "legs": [
+              {
+                "side": "SELL",
+                "pair": "BTC-USDT",
+                "entry_limit": "77891.60",
+                "quantity": "0.001",
+                "allowed": true,
+                "entry": {
+                  "local_receipt_us": 1788270310424481,
+                  "exchange_us": 1788270310420000,
+                  "aggressor": "buy",
+                  "print_price": "77891.7",
+                  "print_size": "0.01",
+                  "trade_id": 8040123490
+                },
+                "entry_ack": 1788270301250000,
+                "tp_price": "77829.20",
+                "tp_ack": 1788270311250000,
+                "exit": {
+                  "local_receipt_us": 1788270338636068,
+                  "exchange_us": 1788270338633000,
+                  "aggressor": "sell",
+                  "print_price": "77829.1",
+                  "print_size": "0.001",
+                  "trade_id": 8040127112
+                }
+              },
+              {
+                "side": "BUY",
+                "pair": "ETH-USDT",
+                "entry_limit": "2441.04",
+                "quantity": "0.032",
+                "allowed": true,
+                "entry": {
+                  "local_receipt_us": 1788270303342027,
+                  "exchange_us": 1788270303339000,
+                  "aggressor": "sell",
+                  "print_price": "2441.01",
+                  "print_size": "0.032",
+                  "trade_id": 8663394059
+                },
+                "entry_ack": 1788270301250000,
+                "tp_price": "2442.99",
+                "tp_ack": 1788270304250000,
+                "exit": {
+                  "local_receipt_us": 1788270318771461,
+                  "exchange_us": 1788270318769000,
+                  "aggressor": "buy",
+                  "print_price": "2443",
+                  "print_size": "0.032",
+                  "trade_id": 8663396366
+                }
+              }
+            ]
+          },
+          "terminal": {
+            "status": "Paired venue-model positions flat",
+            "time": 1788270339,
+            "sources": [
+              [
+                "executor-1",
+                "BTC-USDT",
+                "SELL"
+              ],
+              [
+                "executor-2",
+                "ETH-USDT",
+                "BUY"
+              ]
+            ]
+          },
+          "matched_instrument_positions": {
+            "BTC-USDT:BUY": "0",
+            "BTC-USDT:SELL": "0.000",
+            "ETH-USDT:BUY": "0.000",
+            "ETH-USDT:SELL": "0"
+          },
+          "orders": [
+            {
+              "type": "admitted",
+              "id": "order-1",
+              "executor": "executor-1",
+              "pair": "BTC-USDT",
+              "side": "SELL",
+              "position_action": "OPEN",
+              "quantity": "0.001",
+              "price": "77891.60",
+              "requested_us": 1788270301000000,
+              "modeled_ack_us": 1788270301250000,
+              "receipt_bbo": [
+                1788270301230009,
+                "77884.1",
+                "77884.2",
+                "1.051",
+                "2.813"
+              ]
+            },
+            {
+              "type": "admitted",
+              "id": "order-2",
+              "executor": "executor-2",
+              "pair": "ETH-USDT",
+              "side": "BUY",
+              "position_action": "OPEN",
+              "quantity": "0.032",
+              "price": "2441.04",
+              "requested_us": 1788270301000000,
+              "modeled_ack_us": 1788270301250000,
+              "receipt_bbo": [
+                1788270301240873,
+                "2441.5",
+                "2441.51",
+                "31.536",
+                "55.821"
+              ]
+            },
+            {
+              "type": "admitted",
+              "id": "order-3",
+              "executor": "executor-2",
+              "pair": "ETH-USDT",
+              "side": "SELL",
+              "position_action": "CLOSE",
+              "quantity": "0.032",
+              "price": "2442.99",
+              "requested_us": 1788270304000000,
+              "modeled_ack_us": 1788270304250000,
+              "receipt_bbo": [
+                1788270304241611,
+                "2440.44",
+                "2440.45",
+                "207.609",
+                "37.455"
+              ]
+            },
+            {
+              "type": "admitted",
+              "id": "order-4",
+              "executor": "executor-1",
+              "pair": "BTC-USDT",
+              "side": "BUY",
+              "position_action": "CLOSE",
+              "quantity": "0.001",
+              "price": "77829.20",
+              "requested_us": 1788270311000000,
+              "modeled_ack_us": 1788270311250000,
+              "receipt_bbo": [
+                1788270311242212,
+                "77900.9",
+                "77901",
+                "1.159",
+                "9.975"
+              ]
+            }
+          ],
+          "fills": [
+            {
+              "order": "order-2",
+              "owner": "executor-2",
+              "pair": "ETH-USDT",
+              "side": "BUY",
+              "position_action": "OPEN",
+              "price": "2441.04",
+              "qty": "0.01",
+              "public_print": [
+                1788270303342026,
+                1788270303339000,
+                "sell",
+                "2441.03",
+                "0.01",
+                8663394057
+              ]
+            },
+            {
+              "order": "order-2",
+              "owner": "executor-2",
+              "pair": "ETH-USDT",
+              "side": "BUY",
+              "position_action": "OPEN",
+              "price": "2441.04",
+              "qty": "0.01",
+              "public_print": [
+                1788270303342027,
+                1788270303339000,
+                "sell",
+                "2441.02",
+                "0.01",
+                8663394058
+              ]
+            },
+            {
+              "order": "order-2",
+              "owner": "executor-2",
+              "pair": "ETH-USDT",
+              "side": "BUY",
+              "position_action": "OPEN",
+              "price": "2441.04",
+              "qty": "0.012",
+              "public_print": [
+                1788270303342027,
+                1788270303339000,
+                "sell",
+                "2441.01",
+                "0.032",
+                8663394059
+              ]
+            },
+            {
+              "order": "order-1",
+              "owner": "executor-1",
+              "pair": "BTC-USDT",
+              "side": "SELL",
+              "position_action": "OPEN",
+              "price": "77891.60",
+              "qty": "0.001",
+              "public_print": [
+                1788270310424481,
+                1788270310420000,
+                "buy",
+                "77891.7",
+                "0.01",
+                8040123490
+              ]
+            },
+            {
+              "order": "order-3",
+              "owner": "executor-2",
+              "pair": "ETH-USDT",
+              "side": "SELL",
+              "position_action": "CLOSE",
+              "price": "2442.99",
+              "qty": "0.016",
+              "public_print": [
+                1788270318771460,
+                1788270318769000,
+                "buy",
+                "2443",
+                "0.016",
+                8663396365
+              ]
+            },
+            {
+              "order": "order-3",
+              "owner": "executor-2",
+              "pair": "ETH-USDT",
+              "side": "SELL",
+              "position_action": "CLOSE",
+              "price": "2442.99",
+              "qty": "0.016",
+              "public_print": [
+                1788270318771461,
+                1788270318769000,
+                "buy",
+                "2443",
+                "0.032",
+                8663396366
+              ]
+            },
+            {
+              "order": "order-4",
+              "owner": "executor-1",
+              "pair": "BTC-USDT",
+              "side": "BUY",
+              "position_action": "CLOSE",
+              "price": "77829.20",
+              "qty": "0.001",
+              "public_print": [
+                1788270338636068,
+                1788270338633000,
+                "sell",
+                "77829.1",
+                "0.001",
+                8040127112
+              ]
+            }
+          ],
+          "connector_mode_calls": [
+            "HEDGE",
+            "HEDGE"
+          ],
+          "connector_leverage_calls": [
+            [
+              "BTC-USDT",
+              20
+            ],
+            [
+              "ETH-USDT",
+              20
+            ]
+          ]
+        },
+        {
+          "candidate": {
+            "timestamp": 1788285540,
+            "signal": -1,
+            "z": "-2.342046363073917",
+            "legs": [
+              {
+                "side": "SELL",
+                "pair": "BTC-USDT",
+                "entry_limit": "77281.30",
+                "quantity": "0.001",
+                "allowed": true,
+                "entry": {
+                  "local_receipt_us": 1788285543188177,
+                  "exchange_us": 1788285543183000,
+                  "aggressor": "buy",
+                  "print_price": "77281.9",
+                  "print_size": "0.002",
+                  "trade_id": 8041011785
+                },
+                "entry_ack": 1788285541250000,
+                "tp_price": "77219.40",
+                "tp_ack": 1788285544250000,
+                "exit": {
+                  "local_receipt_us": 1788285570074371,
+                  "exchange_us": 1788285570059000,
+                  "aggressor": "sell",
+                  "print_price": "77219.3",
+                  "print_size": "0.001",
+                  "trade_id": 8041015335
+                }
+              },
+              {
+                "side": "BUY",
+                "pair": "ETH-USDT",
+                "entry_limit": "2419.07",
+                "quantity": "0.032",
+                "allowed": true,
+                "entry": {
+                  "local_receipt_us": 1788285552176583,
+                  "exchange_us": 1788285552155000,
+                  "aggressor": "sell",
+                  "print_price": "2419.02",
+                  "print_size": "1.653",
+                  "trade_id": 8664599213
+                },
+                "entry_ack": 1788285541250000,
+                "tp_price": "2421.00",
+                "tp_ack": 1788285553250000,
+                "exit": {
+                  "local_receipt_us": 1788285625244045,
+                  "exchange_us": 1788285625238000,
+                  "aggressor": "buy",
+                  "print_price": "2421.01",
+                  "print_size": "0.292",
+                  "trade_id": 8664618428
+                }
+              }
+            ]
+          },
+          "terminal": null,
+          "matched_instrument_positions": {
+            "BTC-USDT:BUY": "0",
+            "BTC-USDT:SELL": "0.001",
+            "ETH-USDT:BUY": "0.000",
+            "ETH-USDT:SELL": "0"
+          },
+          "orders": [
+            {
+              "type": "admitted",
+              "id": "order-1",
+              "executor": "executor-1",
+              "pair": "BTC-USDT",
+              "side": "SELL",
+              "position_action": "OPEN",
+              "quantity": "0.001",
+              "price": "77281.30",
+              "requested_us": 1788285541000000,
+              "modeled_ack_us": 1788285541250000,
+              "receipt_bbo": [
+                1788285541225972,
+                "77281.2",
+                "77281.3",
+                "13.567",
+                "0.146"
+              ]
+            },
+            {
+              "type": "admitted",
+              "id": "order-2",
+              "executor": "executor-2",
+              "pair": "ETH-USDT",
+              "side": "BUY",
+              "position_action": "OPEN",
+              "quantity": "0.032",
+              "price": "2419.07",
+              "requested_us": 1788285541000000,
+              "modeled_ack_us": 1788285541250000,
+              "receipt_bbo": [
+                1788285541245842,
+                "2420.11",
+                "2420.12",
+                "242.277",
+                "1.596"
+              ]
+            },
+            {
+              "type": "admitted",
+              "id": "order-3",
+              "executor": "executor-1",
+              "pair": "BTC-USDT",
+              "side": "BUY",
+              "position_action": "CLOSE",
+              "quantity": "0.001",
+              "price": "77219.40",
+              "requested_us": 1788285544000000,
+              "modeled_ack_us": 1788285544250000,
+              "receipt_bbo": [
+                1788285544170324,
+                "77282.5",
+                "77282.6",
+                "23.227",
+                "0.536"
+              ]
+            },
+            {
+              "type": "admitted",
+              "id": "order-4",
+              "executor": "executor-2",
+              "pair": "ETH-USDT",
+              "side": "SELL",
+              "position_action": "CLOSE",
+              "quantity": "0.032",
+              "price": "2421.00",
+              "requested_us": 1788285553000000,
+              "modeled_ack_us": 1788285553250000,
+              "receipt_bbo": [
+                1788285553239667,
+                "2419",
+                "2419.01",
+                "1102.696",
+                "76.353"
+              ]
+            },
+            {
+              "type": "admitted",
+              "id": "order-5",
+              "executor": "executor-3",
+              "pair": "BTC-USDT",
+              "side": "SELL",
+              "position_action": "OPEN",
+              "quantity": "0.001",
+              "price": "77252.00",
+              "requested_us": 1788285601000000,
+              "modeled_ack_us": 1788285601250000,
+              "receipt_bbo": [
+                1788285601232395,
+                "77251.9",
+                "77252",
+                "21.623",
+                "10.55"
+              ]
+            },
+            {
+              "type": "admitted",
+              "id": "order-6",
+              "executor": "executor-4",
+              "pair": "ETH-USDT",
+              "side": "BUY",
+              "position_action": "OPEN",
+              "quantity": "0.032",
+              "price": "2417.05",
+              "requested_us": 1788285601000000,
+              "modeled_ack_us": 1788285601250000,
+              "receipt_bbo": [
+                1788285601249914,
+                "2418.12",
+                "2418.13",
+                "245.479",
+                "23.75"
+              ]
+            },
+            {
+              "type": "admitted",
+              "id": "order-7",
+              "executor": "executor-3",
+              "pair": "BTC-USDT",
+              "side": "BUY",
+              "position_action": "CLOSE",
+              "quantity": "0.001",
+              "price": "77190.10",
+              "requested_us": 1788285603000000,
+              "modeled_ack_us": 1788285603250000,
+              "receipt_bbo": [
+                1788285603240146,
+                "77259.2",
+                "77259.3",
+                "23.167",
+                "0.798"
+              ]
+            },
+            {
+              "type": "admitted",
+              "id": "order-8",
+              "executor": "executor-5",
+              "pair": "BTC-USDT",
+              "side": "SELL",
+              "position_action": "OPEN",
+              "quantity": "0.001",
+              "price": "77243.40",
+              "requested_us": 1788285661000000,
+              "modeled_ack_us": 1788285661250000,
+              "receipt_bbo": [
+                1788285661232037,
+                "77227.8",
+                "77227.9",
+                "14.46",
+                "8.14"
+              ]
+            },
+            {
+              "type": "admitted",
+              "id": "order-9",
+              "executor": "executor-6",
+              "pair": "ETH-USDT",
+              "side": "BUY",
+              "position_action": "OPEN",
+              "quantity": "0.032",
+              "price": "2416.81",
+              "requested_us": 1788285661000000,
+              "modeled_ack_us": 1788285661250000,
+              "receipt_bbo": [
+                1788285661233628,
+                "2417.47",
+                "2417.48",
+                "60.399",
+                "157.684"
+              ]
+            }
+          ],
+          "fills": [
+            {
+              "order": "order-1",
+              "owner": "executor-1",
+              "pair": "BTC-USDT",
+              "side": "SELL",
+              "position_action": "OPEN",
+              "price": "77281.30",
+              "qty": "0.001",
+              "public_print": [
+                1788285543188177,
+                1788285543183000,
+                "buy",
+                "77281.9",
+                "0.002",
+                8041011785
+              ]
+            },
+            {
+              "order": "order-2",
+              "owner": "executor-2",
+              "pair": "ETH-USDT",
+              "side": "BUY",
+              "position_action": "OPEN",
+              "price": "2419.07",
+              "qty": "0.001",
+              "public_print": [
+                1788285552176496,
+                1788285552155000,
+                "sell",
+                "2419.06",
+                "0.001",
+                8664599188
+              ]
+            },
+            {
+              "order": "order-2",
+              "owner": "executor-2",
+              "pair": "ETH-USDT",
+              "side": "BUY",
+              "position_action": "OPEN",
+              "price": "2419.07",
+              "qty": "0.001",
+              "public_print": [
+                1788285552176496,
+                1788285552155000,
+                "sell",
+                "2419.06",
+                "0.001",
+                8664599189
+              ]
+            },
+            {
+              "order": "order-2",
+              "owner": "executor-2",
+              "pair": "ETH-USDT",
+              "side": "BUY",
+              "position_action": "OPEN",
+              "price": "2419.07",
+              "qty": "0.009",
+              "public_print": [
+                1788285552176497,
+                1788285552155000,
+                "sell",
+                "2419.05",
+                "0.009",
+                8664599190
+              ]
+            },
+            {
+              "order": "order-2",
+              "owner": "executor-2",
+              "pair": "ETH-USDT",
+              "side": "BUY",
+              "position_action": "OPEN",
+              "price": "2419.07",
+              "qty": "0.01",
+              "public_print": [
+                1788285552176498,
+                1788285552155000,
+                "sell",
+                "2419.05",
+                "0.01",
+                8664599191
+              ]
+            },
+            {
+              "order": "order-2",
+              "owner": "executor-2",
+              "pair": "ETH-USDT",
+              "side": "BUY",
+              "position_action": "OPEN",
+              "price": "2419.07",
+              "qty": "0.01",
+              "public_print": [
+                1788285552176500,
+                1788285552155000,
+                "sell",
+                "2419.05",
+                "0.01",
+                8664599192
+              ]
+            },
+            {
+              "order": "order-2",
+              "owner": "executor-2",
+              "pair": "ETH-USDT",
+              "side": "BUY",
+              "position_action": "OPEN",
+              "price": "2419.07",
+              "qty": "0.001",
+              "public_print": [
+                1788285552176577,
+                1788285552155000,
+                "sell",
+                "2419.05",
+                "0.009",
+                8664599193
+              ]
+            },
+            {
+              "order": "order-3",
+              "owner": "executor-1",
+              "pair": "BTC-USDT",
+              "side": "BUY",
+              "position_action": "CLOSE",
+              "price": "77219.40",
+              "qty": "0.001",
+              "public_print": [
+                1788285570074371,
+                1788285570059000,
+                "sell",
+                "77219.3",
+                "0.001",
+                8041015335
+              ]
+            },
+            {
+              "order": "order-5",
+              "owner": "executor-3",
+              "pair": "BTC-USDT",
+              "side": "SELL",
+              "position_action": "OPEN",
+              "price": "77252.00",
+              "qty": "0.001",
+              "public_print": [
+                1788285602545214,
+                1788285602541000,
+                "buy",
+                "77252.1",
+                "0.001",
+                8041017891
+              ]
+            },
+            {
+              "order": "order-4",
+              "owner": "executor-2",
+              "pair": "ETH-USDT",
+              "side": "SELL",
+              "position_action": "CLOSE",
+              "price": "2421.00",
+              "qty": "0.032",
+              "public_print": [
+                1788285625244045,
+                1788285625238000,
+                "buy",
+                "2421.01",
+                "0.292",
+                8664618428
+              ]
+            }
+          ],
+          "connector_mode_calls": [
+            "HEDGE",
+            "HEDGE"
+          ],
+          "connector_leverage_calls": [
+            [
+              "BTC-USDT",
+              20
+            ],
+            [
+              "ETH-USDT",
+              20
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "settled_scope": {
+    "date": "2026-09-01",
+    "starting_signal": "2026-09-01T13:45:00+00:00",
+    "fully_settled": "2026-09-01T13:45:39+00:00",
+    "closed_cohorts": 1,
+    "gross": "0.12480",
+    "fees": "0.062401952",
+    "after_fees": "0.062398048",
+    "net": "0.062398048",
+    "funding": "0",
+    "execution": "0",
+    "closed_equity_max_drawdown_usdt": "0",
+    "assumed_maker_fee_rate": "0.0002",
+    "legs": [
+      {
+        "market": "BTC-USDT",
+        "side": "SELL",
+        "quantity": "0.001",
+        "entry": "77891.60",
+        "exit": "77829.20",
+        "gross_usdt": "0.06240",
+        "maker_fees_usdt": "0.031144160",
+        "funding_usdt": "0",
+        "net_usdt": "0.031255840"
+      },
+      {
+        "market": "ETH-USDT",
+        "side": "BUY",
+        "quantity": "0.032",
+        "entry": "2441.04",
+        "exit": "2442.99",
+        "gross_usdt": "0.06240",
+        "maker_fees_usdt": "0.031257792",
+        "funding_usdt": "0",
+        "net_usdt": "0.031142208"
+      }
+    ]
+  },
+  "matched_native_aggregate_trade_packets": {
+    "BTCUSDT/8040123490": {
+      "agg_trade_id": "3435713157",
+      "price": "77891.7",
+      "quantity": "0.01",
+      "first_trade_id": "8040123490",
+      "last_trade_id": "8040123490",
+      "transact_time": "1788270310420",
+      "is_buyer_maker": "false"
+    },
+    "BTCUSDT/8040127112": {
+      "agg_trade_id": "3435714677",
+      "price": "77829.1",
+      "quantity": "0.001",
+      "first_trade_id": "8040127112",
+      "last_trade_id": "8040127112",
+      "transact_time": "1788270338633",
+      "is_buyer_maker": "true"
+    },
+    "ETHUSDT/8663394057": {
+      "agg_trade_id": "3070151848",
+      "price": "2441.03",
+      "quantity": "0.01",
+      "first_trade_id": "8663394057",
+      "last_trade_id": "8663394057",
+      "transact_time": "1788270303339",
+      "is_buyer_maker": "true"
+    },
+    "ETHUSDT/8663394058": {
+      "agg_trade_id": "3070151849",
+      "price": "2441.02",
+      "quantity": "0.01",
+      "first_trade_id": "8663394058",
+      "last_trade_id": "8663394058",
+      "transact_time": "1788270303339",
+      "is_buyer_maker": "true"
+    },
+    "ETHUSDT/8663394059": {
+      "agg_trade_id": "3070151850",
+      "price": "2441.01",
+      "quantity": "0.112",
+      "first_trade_id": "8663394059",
+      "last_trade_id": "8663394060",
+      "transact_time": "1788270303339",
+      "is_buyer_maker": "true"
+    },
+    "ETHUSDT/8663396365": {
+      "agg_trade_id": "3070152447",
+      "price": "2443.0",
+      "quantity": "3.92",
+      "first_trade_id": "8663396365",
+      "last_trade_id": "8663396377",
+      "transact_time": "1788270318769",
+      "is_buyer_maker": "false"
+    },
+    "ETHUSDT/8663396366": {
+      "agg_trade_id": "3070152447",
+      "price": "2443.0",
+      "quantity": "3.92",
+      "first_trade_id": "8663396365",
+      "last_trade_id": "8663396377",
+      "transact_time": "1788270318769",
+      "is_buyer_maker": "false"
+    }
+  },
+  "venue_funding_receipts": {
+    "BTCUSDT": {
+      "previous_event": {
+        "calc_time": "1788249600000",
+        "funding_interval_hours": "8",
+        "last_funding_rate": "0.00010000"
+      },
+      "next_event": {
+        "calc_time": "1788278400000",
+        "funding_interval_hours": "8",
+        "last_funding_rate": "0.00003844"
+      },
+      "total_applied": "0"
+    },
+    "ETHUSDT": {
+      "previous_event": {
+        "calc_time": "1788249600000",
+        "funding_interval_hours": "8",
+        "last_funding_rate": "0.00008569"
+      },
+      "next_event": {
+        "calc_time": "1788278400000",
+        "funding_interval_hours": "8",
+        "last_funding_rate": "0.00001100"
+      },
+      "total_applied": "0"
+    }
+  },
+  "archive_inputs": {
+    "BTCUSDT-1m-2026-09-01.zip": {
+      "sha256": "a856e033ceee252f4e3a262a7262a3f60a8f97138794b5fce4ec15d9c66b480e",
+      "size_bytes": 61867,
+      "url": "https://data.binance.vision/data/futures/um/daily/1m/BTCUSDT/BTCUSDT-1m-2026-09-01.zip"
+    },
+    "BTCUSDT-aggTrades-2026-09-01.zip": {
+      "sha256": "8ee2432189e091f8df2181a7bf894f6458cf4c24ffcb0de904e7bbb80f0245ba",
+      "size_bytes": 16134016,
+      "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2026-09-01.zip"
+    },
+    "BTCUSDT-fundingRate-2026-09.zip": {
+      "sha256": "913cd31b8f924a06717a2fac17f3df6132c24ccded209eb3e4ae7d83e1b247f2",
+      "size_bytes": 924,
+      "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2026-09.zip"
+    },
+    "2026-09-01-BTCUSDT-quotes.csv.gz": {
+      "sha256": "9ba4b4763cf5ad96f501815764eefdfb840ae97bbed6f2c7d019e303da4cd4c8",
+      "size_bytes": 24635179,
+      "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2026/09/01/BTCUSDT.csv.gz"
+    },
+    "2026-09-01-BTCUSDT-trades.csv.gz": {
+      "sha256": "2686d38f10b30df1dd0d3058fe0efda5fc89e6f427b57d1e3c231ceda3ee4430",
+      "size_bytes": 27906263,
+      "url": "https://datasets.tardis.dev/v1/binance-futures/trades/2026/09/01/BTCUSDT.csv.gz"
+    },
+    "ETHUSDT-1m-2026-09-01.zip": {
+      "sha256": "bf3175f813a99a1f397abed4a9f496c5f18321eb89c2b00f5bc41be478284673",
+      "size_bytes": 63292,
+      "url": "https://data.binance.vision/data/futures/um/daily/1m/ETHUSDT/ETHUSDT-1m-2026-09-01.zip"
+    },
+    "ETHUSDT-aggTrades-2026-09-01.zip": {
+      "sha256": "3c3440d01bf6dac778c803393cc8c592ab2e4be568c2fb7b6f1aab09d741c1aa",
+      "size_bytes": 15222094,
+      "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2026-09-01.zip"
+    },
+    "ETHUSDT-fundingRate-2026-09.zip": {
+      "sha256": "d1916b9181cf3507ad5a6522ac6587cd84a424941f1a2132ab887f768b5dd4de",
+      "size_bytes": 931,
+      "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2026-09.zip"
+    },
+    "2026-09-01-ETHUSDT-quotes.csv.gz": {
+      "sha256": "b997a8d9d2aa93bb2f427f0a06232816082c1a48804f23e404524e0b88693ed3",
+      "size_bytes": 29367897,
+      "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2026/09/01/ETHUSDT.csv.gz"
+    },
+    "2026-09-01-ETHUSDT-trades.csv.gz": {
+      "sha256": "ab99308c5e79a637ec69ab942a78ac7aec385f3f4173dedc2b6cd78c28700234",
+      "size_bytes": 37867579,
+      "url": "https://datasets.tardis.dev/v1/binance-futures/trades/2026/09/01/ETHUSDT.csv.gz"
+    }
+  },
+  "input_code_and_receipt_sha256": {
+    "screen5985.py": "0cd634ed834d1d934f23bbb6810ea79cd206898ddc913e0e407ae110ecaf9b57",
+    "replay5985.py": "43d692cf02f62fb2e115d59f3e972ab6cd6ea544dcee68bfff1685b0f31c32ab",
+    "verify5985.py": "a09db80c184f0d9f00a84c40b5ef9edb8c276df419fef268c40ff6137d9e9318",
+    "screen5985.json": "ee7956ade90f530b3f48cdbadc9dbccc856660fa302246018e6d77cdce839ed0",
+    "2026-09-01-screen5985.json": "a3cf75529e9c96d3c5381f26e4dee4aeab3ddb36dd406a93bef71db09c2bfeca",
+    "source-action5985.json": "ba866b68bdd5a0e93c2cd4659f27a0697ac93fdc21cbcbfd30c578ceaaf2fd83",
+    "bar-action5985.json": "b9fa26fbe07a7b46b7e6e6c934ab237510d947ec5b79d9888345d23318c8a341",
+    "replay-slices5985.json": "08de5fa7496113b5e2e550f7bf8440f015c8d3b880da59dde37a585ebf30aafc"
+  },
+  "limitations": [
+    "A selected single closed cohort, with one win in one tested cohort. Win rate, overall returns, and drawdown for an always-running portfolio or for the published defaults are unmeasured.",
+    "Only a closed-equity drawdown is measured. No marked-to-market drawdown, liquidation, queue rank reconstruction, private maker fee tier, or paper/live execution attestations are available.",
+    "Post-only BBO at the modeled receipt and contemporaneous strict through-limit, correctly signed public print capacity witness the hypothetical fills at their configured limits. The counterfactual order queue is still modeled.",
+    "The source-defined market/position-hold close path is outside the scored cohort. The previously replicated HEDGE hold-to-OrderExecutor discrepancy remains.",
+    "The published minimum and the causal 1-second-controller comparison are preserved in prior evidence and candidate disposition. There is no tested strategy qualification."
+  ]
+}
