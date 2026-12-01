@@ -1,0 +1,721 @@
+{
+  "schema_version": 1,
+  "strategy_id": 2823,
+  "title": "FMZ #2823 publisher trade windows, funding bounds and higher-timeframe clock",
+  "coverage": [
+    [
+      2823,
+      "Pending - native BTC holding periods and funding bounds verified, 4D signal clock differs",
+      "The FMZ figure contains four completed position campaigns and a fifth long open. Signed public funding bounded over those charted dates is compatible with the reported unexplained −299.600514 USDT cash component. The published Pine version explicitly added lookahead_on to a deprecated PineCoders wrapper. Across 75 controls per market, none isolates the five native BTC entry dates or resolves native fills and partial exits."
+    ]
+  ],
+  "results": [],
+  "metrics": {
+    "win_rate": null,
+    "gross_pnl": null,
+    "net_pnl": null,
+    "drawdown": null
+  },
+  "source_lineage": {
+    "catalogued_sha256": "61940c7b13cc82627c6f5da3063ad9c4233e6280ef0e688265b49d805ef2fee0",
+    "fmz_publisher": "https://www.fmz.com/strategy/430974",
+    "author_credit_from_source": "@CITIAlgo",
+    "code_title": "CITI Trends A with RSI Candles",
+    "upstream_complete_copy_recovered": false,
+    "cited_mtf_framework": {
+      "url": "https://www.tradingview.com/script/90mqACUV-MTF-Selection-Framework-PineCoders-FAQ/",
+      "sha256": "235454e566def949a1b9197d2ec8c23d3c6e1270a0c5761e10c9f160c7428cd3"
+    },
+    "upstream_barmerge_helper": {
+      "url": "https://www.tradingview.com/script/00jFIl5w-security-revisited-PineCoders/",
+      "sha256": "ffe7311f1a9f410ced22e8f7551cd05bca8e9f71770278e306f1e79512280b29",
+      "comparison": "PineCoders public FAQ shows the earlier wrapper relying on default lookahead_off. FMZ copy explicitly applies lookahead_on with an unshifted source for historical bars and one outside chart-bar shift. PineCoders deprecated their own earlier form. This is verified helper lineage, and does not prove the full CITIAlgo snapshot or original run settings."
+    }
+  },
+  "original_publisher_provenance": {
+    "image_url": "https://www.fmz.com/upload/asset/18285e488624cd6f8d5.png",
+    "image_sha256": "e8604221a1763c7c169c2f0fbb1e2573fbe7e8cefd1d74e14870b4a60fa6b77e",
+    "prior_round85_report_sha256": "d02fd2ce98ea4743a664772405009004bd0330dad681152430284ef68b92d917",
+    "native_snapshot": {
+      "venue_market": "Futures_Binance BTC_USDT swap",
+      "saved_start_local": "2023-01-01 00:00:00",
+      "saved_end_local": "2023-11-02 00:00:00",
+      "saved_signal_period": "1d",
+      "saved_base_period": "1h",
+      "initial_assets_usdt": "50000",
+      "display_current_free_usdt": "44694.3",
+      "display_free_difference_usdt": "-5305.6",
+      "display_closed_position_pnl_usdt": "-3600.033486",
+      "display_open_position_pnl_usdt": "1999.329136",
+      "display_current_margin_usdt": "1391.1370064",
+      "display_commission_usdt": "13.22532464",
+      "display_estimated_returns_usdt": "-1913.5301886550005",
+      "display_log_count": 39,
+      "display_trade_count": 12,
+      "display_earnings_total_return_pct": "-3.827",
+      "display_earnings_max_drawdown_pct": "10.304",
+      "display_earnings_annualized_return_pct": "-4.580",
+      "display_earnings_sharpe": "-0.051",
+      "display_earnings_volatility_pct": "1.484",
+      "visible_components_before_commission_usdt": "-1600.704350",
+      "visible_components_after_commission_usdt": "-1613.92967464",
+      "unattributed_estimate_minus_visible_components_after_commission_usdt": "-299.6005140150005",
+      "limitations": "Screenshot amounts are publisher-native simulator readings. The trade counter has no per-trade win ledger, capital usage ends with exposure, and the displayed drawdown is its earnings-chart figure. No position liquidation or undocumented funding attribution is added."
+    },
+    "independently_bound_terminal_clock": {
+      "cutoff_utc": "2023-11-01T16:00:00+00:00",
+      "cutoff_local": "2023-11-02T00:00:00+08:00",
+      "native_last_asset_update_local": "2023-11-01T08:00:00",
+      "matched_partial_open_utc": "2023-11-01T00:00:00+00:00",
+      "one_hour_bars": 16,
+      "matching_prefix_candidates_across_49_hourly_opens_and_24_lengths": [
+        [
+          "2023-11-01T00:00:00+00:00",
+          16
+        ]
+      ],
+      "fields": [
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume_base_btc"
+      ],
+      "archive_partial": [
+        "34651.40",
+        "35249",
+        "34076",
+        "34296.90",
+        "262065.077"
+      ],
+      "native_chart_display": [
+        "34651.4",
+        "35249",
+        "34076",
+        "34296.9",
+        "262065.00"
+      ],
+      "archive_full_day": [
+        "34651.40",
+        "35734",
+        "34076",
+        "35437.40",
+        "469214.787"
+      ],
+      "notes": "OHLC match exactly. Native displayed volume equals whole-BTC truncation of the archived partial-day base volume. This determines the terminal market prefix independently of the native position's valuation clock."
+    }
+  },
+  "native_dates_and_cash_models": {
+    "publisher_image_sha256": "e8604221a1763c7c169c2f0fbb1e2573fbe7e8cefd1d74e14870b4a60fa6b77e",
+    "native_cohorts": [
+      {
+        "campaign": "Long 1",
+        "direction": "long",
+        "quantity_from_label": ".541",
+        "entry_date_bucket_utc": "2023-03-21",
+        "entry_x": "259.5",
+        "entry_color_histogram": {
+          "256": 1,
+          "257": 2,
+          "258": 3,
+          "259": 14,
+          "260": 14,
+          "261": 3,
+          "262": 2,
+          "263": 1
+        },
+        "close_date_bucket_utc": "2023-05-12",
+        "close_marker_day_utc": "2023-05-12",
+        "close_x": "571.5",
+        "close_color_histogram": {
+          "569": 7,
+          "570": 7,
+          "571": 16,
+          "572": 16,
+          "573": 5,
+          "574": 4,
+          "575": 3,
+          "576": 2
+        }
+      },
+      {
+        "campaign": "Short 1",
+        "direction": "short",
+        "quantity_from_label": ".574",
+        "entry_date_bucket_utc": "2023-06-13",
+        "entry_x": "763.5",
+        "entry_color_histogram": {
+          "760": 1,
+          "761": 2,
+          "762": 3,
+          "763": 14,
+          "764": 14,
+          "765": 3,
+          "766": 2,
+          "767": 1
+        },
+        "close_date_bucket_utc": "2023-06-21",
+        "close_marker_day_utc": "2023-06-20",
+        "close_x": "805.5",
+        "close_color_histogram": {
+          "804": 3,
+          "805": 14,
+          "806": 14,
+          "807": 3,
+          "808": 3,
+          "809": 3,
+          "810": 2,
+          "811": 2
+        }
+      },
+      {
+        "campaign": "Long 2",
+        "direction": "long",
+        "quantity_from_label": ".476",
+        "entry_date_bucket_utc": "2023-06-25",
+        "entry_x": "835.5",
+        "entry_color_histogram": {
+          "832": 1,
+          "833": 2,
+          "834": 3,
+          "835": 14,
+          "836": 14,
+          "837": 3,
+          "838": 2,
+          "839": 1
+        },
+        "close_date_bucket_utc": "2023-08-17",
+        "close_marker_day_utc": "2023-08-17",
+        "close_x": "1153.5",
+        "close_color_histogram": {
+          "1149": 5,
+          "1150": 6,
+          "1151": 7,
+          "1152": 7,
+          "1153": 16,
+          "1154": 16,
+          "1155": 5,
+          "1156": 4,
+          "1157": 3,
+          "1158": 2
+        }
+      },
+      {
+        "campaign": "Short 2",
+        "direction": "short",
+        "quantity_from_label": ".552",
+        "entry_date_bucket_utc": "2023-09-13",
+        "entry_x": "1315.5",
+        "entry_color_histogram": {
+          "1312": 1,
+          "1313": 2,
+          "1314": 3,
+          "1315": 14,
+          "1316": 14,
+          "1317": 3,
+          "1318": 2,
+          "1319": 1
+        },
+        "close_date_bucket_utc": "2023-10-02",
+        "close_marker_day_utc": "2023-10-02",
+        "close_x": "1429.5",
+        "close_color_histogram": {
+          "1427": 7,
+          "1428": 7,
+          "1429": 16,
+          "1430": 16,
+          "1431": 5,
+          "1432": 4,
+          "1433": 3,
+          "1434": 2,
+          "1435": 2
+        }
+      },
+      {
+        "campaign": "Long 3",
+        "direction": "long",
+        "quantity_from_label": ".464",
+        "entry_date_bucket_utc": "2023-10-23",
+        "entry_x": "1555.5",
+        "entry_color_histogram": {
+          "1552": 1,
+          "1553": 2,
+          "1554": 3,
+          "1555": 14,
+          "1556": 14,
+          "1557": 3,
+          "1558": 2,
+          "1559": 1
+        }
+      }
+    ],
+    "exact_lower_exposure_bands": {
+      "long_runs": [
+        [
+          472,
+          753
+        ],
+        [
+          999,
+          1286
+        ],
+        [
+          1658,
+          1698
+        ]
+      ],
+      "short_runs": [
+        [
+          932,
+          974
+        ],
+        [
+          1437,
+          1539
+        ]
+      ],
+      "first_short_visible_quantity_step": {
+        "step_x_interval": [
+          941,
+          943
+        ],
+        "candidate_utc_bucket": "2023-06-15"
+      }
+    },
+    "funding_sensitivity": [
+      {
+        "short1_step_fraction_at_june15_boundary": "0",
+        "net_funding_min": "-312.9762424594408625648",
+        "net_funding_max": "-290.3216356905186524739",
+        "native_residual_fit": true,
+        "net_funding_nominal": "-302.9811674337022336549",
+        "campaign_funding": [
+          {
+            "name": "Long 1",
+            "cash_min": "-115.1028003551115431318",
+            "cash_max": "-112.0806105020932895839",
+            "cash_nominal_estimate": "-113.5683160553131838037",
+            "events_range": [
+              153,
+              159
+            ],
+            "timing_cases": 16
+          },
+          {
+            "name": "Short 1",
+            "cash_min": "13.2092598115069887162",
+            "cash_max": "19.7086645601076347760",
+            "cash_nominal_estimate": "16.5854212133196179124",
+            "events_range": [
+              21,
+              27
+            ],
+            "timing_cases": 16
+          },
+          {
+            "name": "Long 2",
+            "cash_min": "-171.3277306895696545836",
+            "cash_max": "-162.8222210350732981964",
+            "cash_nominal_estimate": "-167.2299629751852928036",
+            "events_range": [
+              156,
+              162
+            ],
+            "timing_cases": 16
+          },
+          {
+            "name": "Short 2",
+            "cash_min": "4.1041261111894744344",
+            "cash_max": "6.0953476035738845304",
+            "cash_nominal_estimate": "5.0738874721749770400",
+            "events_range": [
+              54,
+              60
+            ],
+            "timing_cases": 16
+          },
+          {
+            "name": "Long 3",
+            "cash_min": "-43.8590973374561280000",
+            "cash_max": "-41.2228163170335840000",
+            "cash_nominal_estimate": "-43.8421970886983520000",
+            "events_range": [
+              26,
+              29
+            ],
+            "timing_cases": 4
+          }
+        ]
+      },
+      {
+        "short1_step_fraction_at_june15_boundary": "0.05",
+        "net_funding_min": "-313.571117747521713860150",
+        "net_funding_max": "-291.072768321971634212700",
+        "native_residual_fit": true,
+        "net_funding_nominal": "-303.576218911133812025180",
+        "campaign_funding": [
+          {
+            "name": "Long 1",
+            "cash_min": "-115.1028003551115431318",
+            "cash_max": "-112.0806105020932895839",
+            "cash_nominal_estimate": "-113.5683160553131838037",
+            "events_range": [
+              153,
+              159
+            ],
+            "timing_cases": 16
+          },
+          {
+            "name": "Short 1",
+            "cash_min": "12.614384523426137420850",
+            "cash_max": "18.957531928654653037200",
+            "cash_nominal_estimate": "15.990369735888039542120",
+            "events_range": [
+              21,
+              27
+            ],
+            "timing_cases": 16
+          },
+          {
+            "name": "Long 2",
+            "cash_min": "-171.3277306895696545836",
+            "cash_max": "-162.8222210350732981964",
+            "cash_nominal_estimate": "-167.2299629751852928036",
+            "events_range": [
+              156,
+              162
+            ],
+            "timing_cases": 16
+          },
+          {
+            "name": "Short 2",
+            "cash_min": "4.1041261111894744344",
+            "cash_max": "6.0953476035738845304",
+            "cash_nominal_estimate": "5.0738874721749770400",
+            "events_range": [
+              54,
+              60
+            ],
+            "timing_cases": 16
+          },
+          {
+            "name": "Long 3",
+            "cash_min": "-43.8590973374561280000",
+            "cash_max": "-41.2228163170335840000",
+            "cash_nominal_estimate": "-43.8421970886983520000",
+            "events_range": [
+              26,
+              29
+            ],
+            "timing_cases": 4
+          }
+        ]
+      },
+      {
+        "short1_step_fraction_at_june15_boundary": "0.0975",
+        "net_funding_min": "-314.13624927119852259073250",
+        "net_funding_max": "-291.78634432185196686456000",
+        "native_residual_fit": true,
+        "net_funding_nominal": "-304.14151781469381147694600",
+        "campaign_funding": [
+          {
+            "name": "Long 1",
+            "cash_min": "-115.1028003551115431318",
+            "cash_max": "-112.0806105020932895839",
+            "cash_nominal_estimate": "-113.5683160553131838037",
+            "events_range": [
+              153,
+              159
+            ],
+            "timing_cases": 16
+          },
+          {
+            "name": "Short 1",
+            "cash_min": "12.04925299974932869026750",
+            "cash_max": "18.24395592877432038534000",
+            "cash_nominal_estimate": "15.42507083232804009035400",
+            "events_range": [
+              21,
+              27
+            ],
+            "timing_cases": 16
+          },
+          {
+            "name": "Long 2",
+            "cash_min": "-171.3277306895696545836",
+            "cash_max": "-162.8222210350732981964",
+            "cash_nominal_estimate": "-167.2299629751852928036",
+            "events_range": [
+              156,
+              162
+            ],
+            "timing_cases": 16
+          },
+          {
+            "name": "Short 2",
+            "cash_min": "4.1041261111894744344",
+            "cash_max": "6.0953476035738845304",
+            "cash_nominal_estimate": "5.0738874721749770400",
+            "events_range": [
+              54,
+              60
+            ],
+            "timing_cases": 16
+          },
+          {
+            "name": "Long 3",
+            "cash_min": "-43.8590973374561280000",
+            "cash_max": "-41.2228163170335840000",
+            "cash_nominal_estimate": "-43.8421970886983520000",
+            "events_range": [
+              26,
+              29
+            ],
+            "timing_cases": 4
+          }
+        ]
+      },
+      {
+        "short1_step_fraction_at_june15_boundary": "0.142625",
+        "net_funding_min": "-314.6731242186914908847858750",
+        "net_funding_max": "-292.4642415217382828838270000",
+        "native_residual_fit": true,
+        "net_funding_nominal": "-304.6785517730758109561237000",
+        "campaign_funding": [
+          {
+            "name": "Long 1",
+            "cash_min": "-115.1028003551115431318",
+            "cash_max": "-112.0806105020932895839",
+            "cash_nominal_estimate": "-113.5683160553131838037",
+            "events_range": [
+              153,
+              159
+            ],
+            "timing_cases": 16
+          },
+          {
+            "name": "Short 1",
+            "cash_min": "11.5123780522563603962141250",
+            "cash_max": "17.5660587288880043660730000",
+            "cash_nominal_estimate": "14.8880368739460406111763000",
+            "events_range": [
+              21,
+              27
+            ],
+            "timing_cases": 16
+          },
+          {
+            "name": "Long 2",
+            "cash_min": "-171.3277306895696545836",
+            "cash_max": "-162.8222210350732981964",
+            "cash_nominal_estimate": "-167.2299629751852928036",
+            "events_range": [
+              156,
+              162
+            ],
+            "timing_cases": 16
+          },
+          {
+            "name": "Short 2",
+            "cash_min": "4.1041261111894744344",
+            "cash_max": "6.0953476035738845304",
+            "cash_nominal_estimate": "5.0738874721749770400",
+            "events_range": [
+              54,
+              60
+            ],
+            "timing_cases": 16
+          },
+          {
+            "name": "Long 3",
+            "cash_min": "-43.8590973374561280000",
+            "cash_max": "-41.2228163170335840000",
+            "cash_nominal_estimate": "-43.8421970886983520000",
+            "events_range": [
+              26,
+              29
+            ],
+            "timing_cases": 4
+          }
+        ]
+      }
+    ],
+    "native_cash_residual": "-299.6005140150005",
+    "last_position": {
+      "printed_quantity_base_btc": "0.464",
+      "conditional_open_notional_at_10x": "13911.3700640",
+      "conditional_fill_price": "29981.4010",
+      "verified_oct23_first_hour_open": "29981.40",
+      "conditional_open_pnl_valuation_price": "34290.3000",
+      "historical_matching_hour_utc": "2023-10-31T16:00:00.000+00:00",
+      "screenshot_current_free_usdt": "44694.3",
+      "rough_free_balance_from_visible_components": "44696.0036689449995",
+      "scope": "Formula requires the printed amount and a 10x initial-margin value. The terminal asset row and chart use different native sampling or accounting state. Price identities are conditional, not an exact ledger."
+    },
+    "archives": {
+      "BTCUSDT-fundingRate-2023-03.zip": {
+        "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2023-03.zip",
+        "sha256": "ab022adff9b853d2f33cf80154e77c770f57c3392f0bbc36564b2e2cdbd0e872"
+      },
+      "mark-BTCUSDT-1m-2023-03.zip": {
+        "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1m/BTCUSDT-1m-2023-03.zip",
+        "sha256": "1debe8c9ac4d0e21ffb0715157bdb543577eff49ce0adf88793572ea48e4da65"
+      },
+      "BTCUSDT-fundingRate-2023-04.zip": {
+        "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2023-04.zip",
+        "sha256": "2931039d26818edc65d4faefba84945fd1ba52989dd58fb127dc3cd7a12c7fbf"
+      },
+      "mark-BTCUSDT-1m-2023-04.zip": {
+        "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1m/BTCUSDT-1m-2023-04.zip",
+        "sha256": "f5a84258e4f0f62715f0c671b4807cee77ae21c7f2a42a45238728567762db00"
+      },
+      "BTCUSDT-fundingRate-2023-05.zip": {
+        "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2023-05.zip",
+        "sha256": "5d026fece46df86293054c8c56c2c8de575d30161b82979b11831831217a246e"
+      },
+      "mark-BTCUSDT-1m-2023-05.zip": {
+        "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1m/BTCUSDT-1m-2023-05.zip",
+        "sha256": "fa5ad18ee67b48ffde94a57c674900a7129c1f5078a3d82c02f4cd8ec3411e42"
+      },
+      "BTCUSDT-fundingRate-2023-06.zip": {
+        "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2023-06.zip",
+        "sha256": "3ffdde6f1dc9c3c065d77ae43f3ba64d19d4cb76512d4bc1d541933d4fb2e6f7"
+      },
+      "mark-BTCUSDT-1m-2023-06.zip": {
+        "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1m/BTCUSDT-1m-2023-06.zip",
+        "sha256": "9e888715d55dc099083916b35e386f5d1002a1daedc62c5ac489b789f709cc28"
+      },
+      "BTCUSDT-fundingRate-2023-07.zip": {
+        "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2023-07.zip",
+        "sha256": "0304baed9fd407293a8a8040b30a1b68bd344803b630d33530375b421733a930"
+      },
+      "mark-BTCUSDT-1m-2023-07.zip": {
+        "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1m/BTCUSDT-1m-2023-07.zip",
+        "sha256": "0335045b48bb1409cafe0a2f01fb78f11537e7ac54ccc386bd674b1a5b0c857d"
+      },
+      "BTCUSDT-fundingRate-2023-08.zip": {
+        "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2023-08.zip",
+        "sha256": "516a8f50631c6ede6a9642f6d1590b6a22c33ba09935501d2ace8dc1396501fd"
+      },
+      "mark-BTCUSDT-1m-2023-08.zip": {
+        "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1m/BTCUSDT-1m-2023-08.zip",
+        "sha256": "f1724cafea417a0c5915d060428bf51ee1f5dd7c7db1b22dedbaf1649775f69d"
+      },
+      "BTCUSDT-fundingRate-2023-09.zip": {
+        "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2023-09.zip",
+        "sha256": "3fd9df6fd1eef33cf5fe625c27012359bc6d64a68c109305d7b44a0354f533c2"
+      },
+      "mark-BTCUSDT-1m-2023-09.zip": {
+        "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1m/BTCUSDT-1m-2023-09.zip",
+        "sha256": "230cfd0e4356a816a4190428509ae938c47598985a39a55bc8f6149280304bc9"
+      },
+      "BTCUSDT-fundingRate-2023-10.zip": {
+        "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2023-10.zip",
+        "sha256": "03105cc140150bffca834bcccbddc6cfee245e079d2df1759653243bd6e92448"
+      },
+      "mark-BTCUSDT-1m-2023-10.zip": {
+        "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1m/BTCUSDT-1m-2023-10.zip",
+        "sha256": "515848caafbd72c51e60fada274af8fff339f74fb80fa9ca22e28e2837e2aaee"
+      },
+      "BTCUSDT-fundingRate-2023-11.zip": {
+        "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2023-11.zip",
+        "sha256": "8015d2997f8d5e757ff3707ee87800ca30a74da0129daa747b64117f07bcc186"
+      },
+      "mark-BTCUSDT-1m-2023-11.zip": {
+        "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1m/BTCUSDT-1m-2023-11.zip",
+        "sha256": "15297e53a960de47f6880ad76f895b9c59573a546d1017c0c288b10434b2b01c"
+      },
+      "BTCUSDT-1h-2023-10.zip": {
+        "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-10.zip",
+        "sha256": "bbf0ef273c80f696ed9eb129a257812162487486692f124b9631ec38a924f6ae"
+      }
+    }
+  },
+  "funding_scope": "Use the screenshot label quantities for all exposure bands. Choose exchange assessment inclusion based on unknown entry and close timestamps within each daily bucket, and bound mark prices with adjacent official one-minute bars. For the visibly reduced first short, consider no reduction and one to three 5%-of-remaining reductions applied at the June 15 proxy boundary. This set of scenarios establishes compatibility with signed funding, without identifying exact debit, position quantities, posting time or fill costs.",
+  "signal_research": {
+    "summary": {
+      "BTC": {
+        "historical-wrapper": {
+          "tests": 36,
+          "entry_count_range": [
+            4,
+            5
+          ],
+          "max_matching_btc_publisher_dates_exact": 3
+        },
+        "previous-confirmed-htf": {
+          "tests": 36,
+          "entry_count_range": [
+            4,
+            5
+          ],
+          "max_matching_btc_publisher_dates_exact": 1
+        },
+        "authored Fixed TF D": [
+          {
+            "seed": "2022-12-01",
+            "entry_intents": 13,
+            "market_close_intents": 13
+          },
+          {
+            "seed": "2022-12-15",
+            "entry_intents": 13,
+            "market_close_intents": 12
+          },
+          {
+            "seed": "2023-01-01",
+            "entry_intents": 13,
+            "market_close_intents": 12
+          }
+        ]
+      },
+      "ETH": {
+        "historical-wrapper": {
+          "tests": 36,
+          "entry_count_range": [
+            3,
+            4
+          ],
+          "max_matching_btc_publisher_dates_exact": null
+        },
+        "previous-confirmed-htf": {
+          "tests": 36,
+          "entry_count_range": [
+            3,
+            4
+          ],
+          "max_matching_btc_publisher_dates_exact": null
+        },
+        "authored Fixed TF D": [
+          {
+            "seed": "2022-12-01",
+            "entry_intents": 12,
+            "market_close_intents": 11
+          },
+          {
+            "seed": "2022-12-15",
+            "entry_intents": 11,
+            "market_close_intents": 10
+          },
+          {
+            "seed": "2023-01-01",
+            "entry_intents": 11,
+            "market_close_intents": 10
+          }
+        ]
+      }
+    },
+    "evidence_sha256": "5790f6a7e464d736bf9179b6dd8a7298a5fefcf0222edb4d0c9c18a323c82d08",
+    "design": "Native source arithmetic mapped to declared alternative same-market barmerge/RSI contexts using confirmed daily archive input. No engine emulation is attributed to the publisher. 4D historical-wrapper projects all completed 4D values as history did except one chart-day [1] delay; causal uses previous 4D throughout host day. Daily fixed diagnostic uses earlier full UTC day, source option Fixed TF / D. No broker fills assumed. Native comparator uses raster date buckets for BTC and is incidental for ETH.",
+    "limitation": "Neither tested order-intent clock is the original FMZ engine. These tests do not resolve the nested expression runtime merged series, live-versus-history state, repeated partial order amendments, or execution on the exact next lower-level tick. The documented fixed D option is causal under the declared one-day delay, pending separate lifecycle validation."
+  },
+  "close_policy_source": "Default target is 1% on 5% of position and hard stop is disabled. Both directions reuse exit1 and exit2 IDs. The figure shows 12 trade events and one residual long. Its short band contains a quantity step, but it does not supply an order/partial/transfer/funding ledger that can prove the identity of individual events.",
+  "remaining_requirement": "Obtain original complete host source, settings and trace of requested timeframe data, all orders, charges and equity to score the original native run. Alternatively validate a separately documented causal fixed-D configuration with a source-faithful broker and real price-time evidence, and label it independently.",
+  "references": [
+    "https://www.pinecoders.com/faq_and_code/",
+    "https://www.tradingview.com/pine-script-docs/v5/concepts/other-timeframes-and-data/",
+    "https://www.fmz.com/doc/9293",
+    "https://www.fmz.com/user-guide/backtesting-system/backtest-configuration-and-saving",
+    "https://data.binance.vision/?prefix=data/futures/um/monthly/"
+  ]
+}

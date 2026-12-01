@@ -212,3 +212,12 @@ round88-*/*.json -text !eol diff whitespace=cr-at-eol
 round88-*/*.py -text !eol diff whitespace=cr-at-eol
 remaining-backtests-round88.md text eol=lf
 remaining-backtest-round88-coverage.json text eol=lf
+
+# Keep the Round 89 evidence and verifier bytes reproducible.
+round89-*/** text eol=lf
+round89-*/*.json -text !eol diff whitespace=cr-at-eol
+round89-*/*.py -text !eol diff whitespace=cr-at-eol
+round89-5004/model_5004_r89.py whitespace=cr-at-eol,-blank-at-eof
+round89-*/*.mjs -text !eol diff whitespace=cr-at-eol
+remaining-backtests-round89.md text eol=lf
+remaining-backtest-round89-coverage.json text eol=lf
