@@ -1,0 +1,7 @@
+# FMEX #358 and #359 source history checks
+
+The December 2019 source revisions were published in GitHub's January 2020 export. The exact market-making strategy #358 used top bid and ask prices, while exact sorting strategy #359 used an 11-level ranking helper. The later sources are also recorded so their runtime blockers stay visible. [Archive history and deterministic receipts](../fmz-native-round70-358-359-fmex-vintage-evidence.json)
+
+Save the two January 2020 Markdown files from `source_history` as `276639d2f093ece1c8d933c9368b87985cbf2fdb.md` and `359-276639d2f093ece1c8d933c9368b87985cbf2fdb.md` in a scratch directory. Save `public_quote_source` as `cpp-article.html`, `matching_article_mirror` as `cpp-mirror.html`, `capture_client_source` as `cpp-ws-source.cpp`, and `fmex_adapter_source` as `fcoin_swap.go`. Copy `replay358.cjs` and the local `node.exe` runtime to that same directory.
+
+Use the [offline AppContainer runner](../round69-bybit1101/sandbox.ps1) with the scratch directory as `-Root` and `replay358.cjs` as `-Script`. Repeat with two separate receipt paths passed through `-Argument`. The reports compare the published quote order across article versions, verify the source hashes and assert expected order requests. The first control uses published top quotes in their displayed session order with an assumed host poll clock. The second uses hypothetical deeper levels. No fill or settlement data is inferred from these controls.

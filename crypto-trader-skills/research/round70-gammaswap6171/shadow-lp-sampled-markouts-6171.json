@@ -1,0 +1,237 @@
+{
+  "schema": "Publication-sized historical shadow marks with observed loan action and explicitly counterfactual Aerodrome placement",
+  "preregistered_inclusion": "All four unrebalanced fully repaid straddles from the prior first-eight-loan evidence.",
+  "published_rule": "Borrow and supply equal marked USD notionals. Use dated transaction cash flows as observed on GammaSwap, and overlay an unstaked proportional LP counterfactual at the immediately preceding block.",
+  "hedge_math": "Aerodrome proportional mint and burn formulas in integer WETH and USDC units. Aero index increases times held shares add modeled swap fee accrual. Borrow interest is embedded in the real loan close, so the approximate origin/carry cost is shown separately and never deducted twice.",
+  "sources": {
+    "gamma_rule": "https://academy.gammaswap.com/chapter-4-how-to-hedge-il-full-range",
+    "aerodrome_math": "https://github.com/aerodrome-finance/contracts/blob/main/contracts/Pool.sol",
+    "source_prior_gamma_fills_sha256": "f6e7974b14bbdb9acd1d3903abf0d5b6c6da3f2c169a0b3bef181691cc10fd74",
+    "synchronized_aero_archive_state_sha256": "db87bd15fab301671ee4f3f8ad97c4ba01ea196ed32fa195e023d5577f445ce3"
+  },
+  "limitations": [
+    "There was no claimable or observed custody of these synthetic LP shares. This is a price-taking shadow replay with hypothetical deposit and redemption, not a verified account or assurance of execution.",
+    "Prior block pool price values cash amounts in USDC at both GammaSwap times. No conversion trades occurred. Pricing across AMMs and counterfactual LP entry quote are separately exposed.",
+    "Additional liquidity dilution, transfer and permission gas, synthetic LP mint/burn/claim gas and external swaps are excluded. Two actual Gamma transaction fees are marked with their own block-adjacent pool state.",
+    "Unstaked LP Fee index amounts are modeled claimable payouts. AERO or gauge emissions and staking APR are excluded.",
+    "Overlapping paths are not independent. Only two snapshots per path are modeled, so no intra-trade drawdown or strategy win rate is claimed."
+  ],
+  "observations": [
+    {
+      "loan_number": 2,
+      "scope_utc": [
+        "2025-02-20T04:04:25+00:00",
+        "2025-03-30T15:12:41+00:00"
+      ],
+      "opening_and_exit_gamma_tx": [
+        "0x14eab997051951795deb70f45c9976aa71cf84c013e8975802d65bede9a7819b",
+        "0xc2059182b913849a3c303579b1cda49e0c9334fa4edfce3afa03d8d5775a6902"
+      ],
+      "matched_prior_block_heights": [
+        26617458,
+        28279106
+      ],
+      "counterfactual_lp_share_units_raw": 18773398440310,
+      "token_order": [
+        "WETH",
+        "USDC"
+      ],
+      "synthetic_deposited_raw": [
+        365249482722572451,
+        999181864
+      ],
+      "synthetic_unwind_raw": [
+        448506469172150080,
+        813773921
+      ],
+      "synthetic_fee_raw": [
+        5567111889823030,
+        11452954
+      ],
+      "book_value_USDC": {
+        "entry_aero_mark_usdc_per_weth": "2735.6147296705847562075446455536",
+        "entry_deltaswap_mark_usdc_per_weth": "2741.2320447466898283753303887848",
+        "exit_aero_mark_usdc_per_weth": "1814.4084360216143179127139128393",
+        "borrow_notional_projected_at_entry_aero_mark_usdc": "1998.3637298808619083911509745105",
+        "lp_notional_matched_usdc": "1998.3637289404309530516788161765",
+        "short_of_match_usdc": "9.4043095533947215833407857379024E-7",
+        "shadow_lp_fraction_previous_pool_supply": "0.000076750594375870803138225051185898",
+        "capital_lp_and_collateral_usdc": "2048.3637289404309530516788161765",
+        "entry_actual_gamma_collateral_usdc": "50",
+        "realized_loan_leg_before_direct_gas_usdc": "19.816644102867147816011962957034",
+        "observed_lp_unwind_minus_mint_usdc": "-370.81588666421375023100826236390",
+        "estimated_origin_plus_carry_proportional_liquidity_invariant_usdc": "14.813406461948232119752003526154",
+        "observed_index_lp_fee_income_usdc": "21.553968777171137505323364520495",
+        "actual_gamma_two_receipts_gas_quote_value_usdc": "0.011676053388495558993707181588794",
+        "terminal_pnl_excluding_aero_income_and_all_gas_but_after_repaid_loan_carry_usdc": "-350.99924256134660241499629940687",
+        "terminal_pnl_after_aero_fee_income_and_actual_gamma_gas_before_external_lp_gas_usdc": "-329.45694983756396046866664206796",
+        "terminal_hodl_value_of_same_raw_token_funding_usdc": "1711.8936067043663211526166245496",
+        "terminal_value_after_gamma_gas_before_external_lp_gas_usdc": "1718.9067791028669925830121741085",
+        "hedged_ending_surplus_vs_holding_same_raw_tokens_usdc": "7.0131723985006714303955495588582",
+        "unhedged_lp_payout_minus_hodl_before_swap_fee_income_usdc": "-34.345764428149118331946070737082"
+      }
+    },
+    {
+      "loan_number": 4,
+      "scope_utc": [
+        "2025-02-21T19:26:53+00:00",
+        "2025-02-24T01:44:43+00:00"
+      ],
+      "opening_and_exit_gamma_tx": [
+        "0xa54f341d6f335fe4c9f7e9f2cadf0e71d7132e3bddac7286dcfc0acc5dcfcd09",
+        "0x7f0b99e74f354964c4f83b742614dc4baca9167d775e02da26371d5bdf5c361a"
+      ],
+      "matched_prior_block_heights": [
+        26688332,
+        26786067
+      ],
+      "counterfactual_lp_share_units_raw": 469426423374045,
+      "token_order": [
+        "WETH",
+        "USDC"
+      ],
+      "synthetic_deposited_raw": [
+        9280990380728025007,
+        24586113645
+      ],
+      "synthetic_unwind_raw": [
+        9035481814537482480,
+        25254179263
+      ],
+      "synthetic_fee_raw": [
+        2090389661828340,
+        7765122
+      ],
+      "book_value_USDC": {
+        "entry_aero_mark_usdc_per_weth": "2649.0829789144451879067444658816",
+        "entry_deltaswap_mark_usdc_per_weth": "2651.3153939901005392550848404609",
+        "exit_aero_mark_usdc_per_weth": "2795.0008401992137291333072847589",
+        "borrow_notional_projected_at_entry_aero_mark_usdc": "49172.227290110614574118282436989",
+        "lp_notional_matched_usdc": "49172.227290055307286267557535292",
+        "short_of_match_usdc": "5.5307287850724901697478533740258E-8",
+        "shadow_lp_fraction_previous_pool_supply": "0.0021892261493929622772465973666956",
+        "capital_lp_and_collateral_usdc": "50207.773990055307286267557535292",
+        "entry_actual_gamma_collateral_usdc": "1035.5467",
+        "realized_loan_leg_before_direct_gas_usdc": "-4.0836561545026905525700401831087",
+        "observed_lp_unwind_minus_mint_usdc": "1336.1312361816724836079195070058",
+        "estimated_origin_plus_carry_proportional_liquidity_invariant_usdc": "20.178166270255115787876402118135",
+        "observed_index_lp_fee_income_usdc": "13.607762861153960555680136739186",
+        "actual_gamma_two_receipts_gas_quote_value_usdc": "0.022227562781535501213588851746058",
+        "terminal_pnl_excluding_aero_income_and_all_gas_but_after_repaid_loan_carry_usdc": "1332.0475800271697930553494668227",
+        "terminal_pnl_after_aero_fee_income_and_actual_gamma_gas_before_external_lp_gas_usdc": "1345.6331153255422181098160147101",
+        "terminal_hodl_value_of_same_raw_token_funding_usdc": "51562.036257015650409901189103978",
+        "terminal_value_after_gamma_gas_before_external_lp_gas_usdc": "51553.407105380849504377373550002",
+        "hedged_ending_surplus_vs_holding_same_raw_tokens_usdc": "-8.6291516348009055238155539763443",
+        "unhedged_lp_payout_minus_hodl_before_swap_fee_income_usdc": "-18.131030778670640025712061680676"
+      }
+    },
+    {
+      "loan_number": 6,
+      "scope_utc": [
+        "2025-02-23T03:02:53+00:00",
+        "2025-04-21T01:57:39+00:00"
+      ],
+      "opening_and_exit_gamma_tx": [
+        "0xfa7dc02a07b1315ca7b20c67c8aecb9739daf2df34ecf6e042e8d15355d92ac9",
+        "0xb74143bc3c7638d501c3381cf1438a88ec913629e51d4677724c318ab7edb2d1"
+      ],
+      "matched_prior_block_heights": [
+        26745212,
+        29205655
+      ],
+      "counterfactual_lp_share_units_raw": 8638252555598,
+      "token_order": [
+        "WETH",
+        "USDC"
+      ],
+      "synthetic_deposited_raw": [
+        167436379208223201,
+        461478373
+      ],
+      "synthetic_unwind_raw": [
+        218114708623178129,
+        354340605
+      ],
+      "synthetic_fee_raw": [
+        4051469937602859,
+        7454398
+      ],
+      "book_value_USDC": {
+        "entry_aero_mark_usdc_per_weth": "2756.1416223192071691471111591271",
+        "entry_deltaswap_mark_usdc_per_weth": "2757.8004067078118869514484921449",
+        "exit_aero_mark_usdc_per_weth": "1624.5608019997731964351940283356",
+        "borrow_notional_projected_at_entry_aero_mark_usdc": "922.95674765241252583084796013287",
+        "lp_notional_matched_usdc": "922.95674682620626156147117133669",
+        "short_of_match_usdc": "8.2620626426937678879618124845148E-7",
+        "shadow_lp_fraction_previous_pool_supply": "0.000040962685069516715127152647983694",
+        "capital_lp_and_collateral_usdc": "971.95674682620626156147117133669",
+        "entry_actual_gamma_collateral_usdc": "49",
+        "realized_loan_leg_before_direct_gas_usdc": "11.02338",
+        "observed_lp_unwind_minus_mint_usdc": "-214.27553585738915371782406594410",
+        "estimated_origin_plus_carry_proportional_liquidity_invariant_usdc": "13.662061998379033423352347577242",
+        "observed_index_lp_fee_income_usdc": "14.036257251110071686708365443993",
+        "actual_gamma_two_receipts_gas_quote_value_usdc": "0.011771230573926889788523349480196",
+        "terminal_pnl_excluding_aero_income_and_all_gas_but_after_repaid_loan_carry_usdc": "-203.25215585738915371782406594410",
+        "terminal_pnl_after_aero_fee_income_and_actual_gamma_gas_before_external_lp_gas_usdc": "-189.22766983685300892090422384959",
+        "terminal_hodl_value_of_same_raw_token_funding_usdc": "782.48895149044923324388457250267",
+        "terminal_value_after_gamma_gas_before_external_lp_gas_usdc": "782.72907698935325264056694748710",
+        "hedged_ending_surplus_vs_holding_same_raw_tokens_usdc": "0.24012549890401939668237498443338",
+        "unhedged_lp_payout_minus_hodl_before_swap_fee_income_usdc": "-24.807740521632125400237467110080"
+      }
+    },
+    {
+      "loan_number": 7,
+      "scope_utc": [
+        "2025-02-23T03:11:13+00:00",
+        "2025-04-21T01:56:41+00:00"
+      ],
+      "opening_and_exit_gamma_tx": [
+        "0x14fe3d49cd53020df572001cd0271061c8f5231a1c7824ba3f4e13c9293759e7",
+        "0x6f51035b1272a939284bb347735af35172b49720344306cdafa4e5f2bd3dcc7b"
+      ],
+      "matched_prior_block_heights": [
+        26745462,
+        29205626
+      ],
+      "counterfactual_lp_share_units_raw": 8447412258316,
+      "token_order": [
+        "WETH",
+        "USDC"
+      ],
+      "synthetic_deposited_raw": [
+        163831382240933728,
+        451024014
+      ],
+      "synthetic_unwind_raw": [
+        213295831612197032,
+        346512649
+      ],
+      "synthetic_fee_raw": [
+        3961679314129142,
+        7289712
+      ],
+      "book_value_USDC": {
+        "entry_aero_mark_usdc_per_weth": "2752.9769247633026416249866628434",
+        "entry_deltaswap_mark_usdc_per_weth": "2755.2415433865786224094498834854",
+        "exit_aero_mark_usdc_per_weth": "1624.5636249314670223160368481337",
+        "borrow_notional_projected_at_entry_aero_mark_usdc": "902.04802972273377856124355767707",
+        "lp_notional_matched_usdc": "902.04802886136688824287031374416",
+        "short_of_match_usdc": "8.6136689031837324393290620279372E-7",
+        "shadow_lp_fraction_previous_pool_supply": "0.000040057718359430251041558172996940",
+        "capital_lp_and_collateral_usdc": "950.04802886136688824287031374416",
+        "entry_actual_gamma_collateral_usdc": "48",
+        "realized_loan_leg_before_direct_gas_usdc": "10.693621",
+        "observed_lp_unwind_minus_mint_usdc": "-209.02273047468428219067037512711",
+        "estimated_origin_plus_carry_proportional_liquidity_invariant_usdc": "13.359978419076899259725565721666",
+        "observed_index_lp_fee_income_usdc": "13.725712107377646965633519065909",
+        "actual_gamma_two_receipts_gas_quote_value_usdc": "0.011217352746583891845112425909071",
+        "terminal_pnl_excluding_aero_income_and_all_gas_but_after_repaid_loan_carry_usdc": "-198.32910947468428219067037512711",
+        "terminal_pnl_after_aero_fee_income_and_actual_gamma_gas_before_external_lp_gas_usdc": "-184.61461472005321911688196848711",
+        "terminal_hodl_value_of_same_raw_token_funding_usdc": "765.17851821086406808139325178833",
+        "terminal_value_after_gamma_gas_before_external_lp_gas_usdc": "765.43341414131366912598834525705",
+        "hedged_ending_surplus_vs_holding_same_raw_tokens_usdc": "0.25489593044960104459509346872384",
+        "unhedged_lp_payout_minus_hodl_before_swap_fee_income_usdc": "-24.153219824181462029193313171276"
+      }
+    }
+  ]
+}

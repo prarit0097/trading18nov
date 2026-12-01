@@ -1,0 +1,190 @@
+{
+  "schema": "Dated on-chain portfolio matching, other custody limitations, and bounded counterfactual marks",
+  "coverage": [
+    [
+      6171,
+      "Pending · Near-matched real overlap and four historical shadow LP replays",
+      "The exact Base GammaPool census found 449 loans through block 64,534,000. Among 446 published-manager loans from 141 opening NFT owners, 438 held zero canonical Aerodrome LP/gauge shares at the creation boundaries and eight overlapped. The closest observed straddle covered a $117.83 stake with $119.43 borrowed, then liquidated while the LP stayed staked and a second uneven loan had overlapped. Four fully repaid loans were combined with counterfactual equal-notional LP marks and observed swap fee accrual. LP execution/gas and verified fully closed strategy cash flows remain unobserved."
+    ]
+  ],
+  "results": [],
+  "sources": {
+    "issuer_recipe": "https://academy.gammaswap.com/chapter-4-how-to-hedge-il-full-range",
+    "gamma_loan_semantics": "https://github.com/gammaswap/v1-core/blob/2312d0e528042c506de8e93db246b45245ebf8e8/contracts/base/GammaPool.sol",
+    "gamma_liquidation_mode": "https://github.com/gammaswap/v1-core/blob/2312d0e528042c506de8e93db246b45245ebf8e8/contracts/interfaces/strategies/events/IStrategyEvents.sol",
+    "aerodrome_lp_math": "https://github.com/aerodrome-finance/contracts/blob/1ba30815bba620f7e9faa34769ffd00c214c9b82/contracts/Pool.sol",
+    "base_explorer": {
+      "gauge_stake": "https://basescan.org/tx/0xa801c1af51e4f9c99ad8b1d0c5c33c2ce1558543b9a7683887408c2ce88ef2e5",
+      "canonical_straddle_open": "https://basescan.org/tx/0x22ed6f24b59a396eca28d541d88bfc7712eb36e212e6d26e2efc123a09a4fc80",
+      "canonical_straddle_liquidation": "https://basescan.org/tx/0x36cdf3e46500a0a4d4871079ba089d84cb5e817551e1ba945349f88dce1cf5d0",
+      "directional_overlapping_open": "https://basescan.org/tx/0x6be0a991882a4a294b37157366c71026c6a9ca3e2c7ce502d054afe8d52e30f9",
+      "directional_overlapping_repay": "https://basescan.org/tx/0x6b1ed01776c57bf5779a1ea547f831585f6e03b2fd0c27a13fd6a7a9e2b5e482"
+    }
+  },
+  "chain": "Base mainnet",
+  "cutoff_block": 64534000,
+  "census": {
+    "loans": 449,
+    "position_manager_loans": 446,
+    "different_nft_holders": 141,
+    "exact_direct_or_official_gauge_overlaps": 8,
+    "non_position_manager": [
+      333,
+      448,
+      449
+    ],
+    "position_manager_zero_direct_or_gauge_opening_inventory": 438,
+    "positive_openings": [
+      {
+        "number": 12,
+        "time_utc": "2025-02-27T02:06:17+00:00",
+        "source_ratio_raw": [
+          368094620917102480000,
+          1293693473313
+        ],
+        "aero_lp_held_value_usdc": "37.43762572343717283722975957",
+        "borrow_value_usdc": "100.6520786729754589889818818",
+        "lp_to_borrow_ratio": "0.3719508450995257359220812623"
+      },
+      {
+        "number": 13,
+        "time_utc": "2025-02-27T02:10:25+00:00",
+        "source_ratio_raw": [
+          552141931374340020000,
+          862462463418
+        ],
+        "aero_lp_held_value_usdc": "37.43704713797662867340304376",
+        "borrow_value_usdc": "109.8013555149876887404448445",
+        "lp_to_borrow_ratio": "0.3409525042964204450438966629"
+      },
+      {
+        "number": 14,
+        "time_utc": "2025-02-27T02:12:15+00:00",
+        "source_ratio_raw": [],
+        "aero_lp_held_value_usdc": "37.43704713797662867340304376",
+        "borrow_value_usdc": "199.0917305807051754136358402",
+        "lp_to_borrow_ratio": "0.1880391869053591510651346615"
+      },
+      {
+        "number": 57,
+        "time_utc": "2025-03-25T21:57:03+00:00",
+        "source_ratio_raw": [],
+        "aero_lp_held_value_usdc": "4.083094053016394371879484456E-8",
+        "borrow_value_usdc": "1234.415347021255916954642513",
+        "lp_to_borrow_ratio": "3.307714913678957896466181896E-11"
+      },
+      {
+        "number": 259,
+        "time_utc": "2025-07-15T03:58:51+00:00",
+        "source_ratio_raw": [],
+        "aero_lp_held_value_usdc": "117.8257475747111592186159753",
+        "borrow_value_usdc": "119.4308197242830746462286097",
+        "lp_to_borrow_ratio": "0.9865606536631217077938409243"
+      },
+      {
+        "number": 268,
+        "time_utc": "2025-07-16T07:17:13+00:00",
+        "source_ratio_raw": null,
+        "aero_lp_held_value_usdc": "122.0492342247617973231082354",
+        "borrow_value_usdc": "988.6757987024283300937833147",
+        "lp_to_borrow_ratio": "0.1234471748827505985085542687"
+      },
+      {
+        "number": 367,
+        "time_utc": "2025-07-31T02:43:49+00:00",
+        "source_ratio_raw": [
+          25104779720647400,
+          91857199
+        ],
+        "aero_lp_held_value_usdc": "47.98484962406156910567279472",
+        "borrow_value_usdc": "183.7537286675970745719248276",
+        "lp_to_borrow_ratio": "0.2611367397657774081992489796"
+      },
+      {
+        "number": 368,
+        "time_utc": "2025-07-31T02:44:47+00:00",
+        "source_ratio_raw": [],
+        "aero_lp_held_value_usdc": "48.01566701916614625143356612",
+        "borrow_value_usdc": "182.7117858758255606716703475",
+        "lp_to_borrow_ratio": "0.2627945799391316544511208848"
+      }
+    ],
+    "procedure": "bracket each historical getLoanCount increment, ABI decode all getLoans token IDs, match each to the published manager's deterministic token-ID rule, then query historical NFT owner and direct/gauge balances before and after creation. Exact candidate holdings and receipts were independently re-read. Other holdings, vault owners, mid-loan LP starts and independent wallets are outside this direct custody screen."
+  },
+  "closest_actual": {
+    "loan_id": 259,
+    "gauge_stake_utc": "2025-07-15T03:54:53+00:00",
+    "straddle_entry_utc": "2025-07-15T03:58:51+00:00",
+    "stake_seconds_before_straddle": 238,
+    "coverage_fraction_at_entry": "0.9865606536631217077938409243",
+    "borrow_entry_notional_usdc": "119.4308197242830746462286097",
+    "stake_entry_notional_usdc": "117.8257475747111592186159753",
+    "borrow_entry_actual_collateral_usdc": "3",
+    "lp_share_raw_at_entry_and_liquidation": 1066829651255,
+    "state_at_exit": "Third-party liquidation with no WETH or USDC wallet payment in the liquidation receipt. LP still staked and about 1.45569 AERO was claimable.",
+    "liquidation_utc": "2025-08-12T07:13:13+00:00",
+    "liquidation_owner_token_transfers_raw": [
+      0,
+      0
+    ],
+    "external_liquidator_gas_wei": 2086703549802,
+    "lp_reward_claimable_at_liquidation_wei": 1455691025795094680,
+    "overlapping_loan_number": 268,
+    "overlapping_loan_entry_utc": "2025-07-16T07:17:13+00:00",
+    "overlapping_loan_close_utc": "2025-07-18T16:56:41+00:00",
+    "overlapping_loan_relative_coverage": "0.1234471748827505985085542687",
+    "allocation_gap": "The same gauge shares coexisted while two hedges were active. Timing and near-equal notional support an overlap witness. No separately earmarked amount, fully closed gauge withdrawal, or complete independently allocated portfolio cash flows are established."
+  },
+  "shadow_portfolio_marks": {
+    "two_provider_archive_comparison_complete": true,
+    "observations": [
+      {
+        "loan": 2,
+        "window": [
+          "2025-02-20T04:04:25+00:00",
+          "2025-03-30T15:12:41+00:00"
+        ],
+        "same_inventory_hodl_surplus_usdc": "7.0131723985006714303955495588582",
+        "terminal_capital_pnl_before_hypothetical_lp_gas_usdc": "-329.45694983756396046866664206796"
+      },
+      {
+        "loan": 4,
+        "window": [
+          "2025-02-21T19:26:53+00:00",
+          "2025-02-24T01:44:43+00:00"
+        ],
+        "same_inventory_hodl_surplus_usdc": "-8.6291516348009055238155539763443",
+        "terminal_capital_pnl_before_hypothetical_lp_gas_usdc": "1345.6331153255422181098160147101"
+      },
+      {
+        "loan": 6,
+        "window": [
+          "2025-02-23T03:02:53+00:00",
+          "2025-04-21T01:57:39+00:00"
+        ],
+        "same_inventory_hodl_surplus_usdc": "0.24012549890401939668237498443338",
+        "terminal_capital_pnl_before_hypothetical_lp_gas_usdc": "-189.22766983685300892090422384959"
+      },
+      {
+        "loan": 7,
+        "window": [
+          "2025-02-23T03:11:13+00:00",
+          "2025-04-21T01:56:41+00:00"
+        ],
+        "same_inventory_hodl_surplus_usdc": "0.25489593044960104459509346872384",
+        "terminal_capital_pnl_before_hypothetical_lp_gas_usdc": "-184.61461472005321911688196848711"
+      }
+    ],
+    "limits": "Independent 1:1 notional book overlays with actual historical GammaSwap wallet cash flows and two actual GammaSwap gas receipts. LP uses observed reserve, share and fee-index endpoints. LP transactions, price impact, approval and LP gas are assumed/excluded. Distinct inferences versus HODL, not account outcomes, and overlapping price history has no statistical win rate. No intrapath drawdown."
+  },
+  "evidence_files": {
+    "loan-census-change-blocks.json": "15d187462ec10bb004f3478bea2c2a8c4250e8e5c64cdb1703a1be0f34ba9c26",
+    "loan-census-ownership-6171.json": "b85bfe15ca7374d7a6320b1ab1845152a8ed56a6823230f235c7231642358f47",
+    "positive-ownership-cases-6171.json": "b28786ad1e9d0e42a98cc257129f21b6c1bf5a0a440979a3171db25edfe46db7",
+    "unknown-loans-6171.json": "51ff099839257fb70d6f3c0bc7869146b76f74ff138ef7f9392004ef5f9b5f6d",
+    "candidate-259-chain-boundaries-6171.json": "4d7d62f842d61b92d4db2b42c94aa57c2eda32b506368c689d28c8fc9d73f7f4",
+    "candidate-259-chain-ledger-6171.json": "2d3e5ef0b6be49e37a5fd4282d003c98f472664d54182dd8ee06dfef67c3c7b4",
+    "shadow-lp-synchronized-archive-6171.json": "db87bd15fab301671ee4f3f8ad97c4ba01ea196ed32fa195e023d5577f445ce3",
+    "shadow-lp-sampled-markouts-6171.json": "a2e659b49dfe7bb3294f7cd03e1e3b4d8bfcc5b6b329af7e9a7af4ab1ba338ec"
+  }
+}

@@ -1,0 +1,310 @@
+{
+  "id": 635,
+  "title": "OKCoin conditional futures order with stop-loss",
+  "status": "Tested · supplemental-margin USD alternate, one weekly ETH close",
+  "original_scope": {
+    "status": "Pending · original RMB arrival, effective exchange conversion, and fills",
+    "source_author": "Zero",
+    "source_url": "https://www.fmz.com/strategy/2169",
+    "source_markdown_sha256": "e76ab9be383b1b0bf8b38f30ddb7580bb9756521272408f4daa74fdeeb5726a0",
+    "source_js_sha256": "b55f7053808f3e7000834e8683063a2502617f32a618d38866ea619c438c14f9",
+    "source_default_args": {
+      "CType": 0,
+      "ContractType": 0,
+      "OpType": 0,
+      "MLevel": 0,
+      "TriggerType": 0,
+      "TriggerPrice": 2000,
+      "OrderPrice": 2005,
+      "OrderAmount": 1,
+      "StopLossTrigger": 1800,
+      "StopOrderPrice": 1790,
+      "LoopInterval": 300
+    },
+    "original_currency_probe": {
+      "official_reference_rate_date": "2015-05-15",
+      "observed_reference_cny_per_usd": "6.2051",
+      "weekly_book_utc": "2015-05-16T01:35:29+00:00",
+      "weekly_book_sha256": "dea377c75d744190f987226ad7243ae447f97bdc2eb11d1b0302ef00f71404e3",
+      "usd_bid": "238.25",
+      "usd_ask": "238.28",
+      "indicative_cny_book_bid_using_prior_business_day_h10": "1478.365075",
+      "indicative_cny_book_ask_using_prior_business_day_h10": "1478.551228",
+      "usd_last_required_under_same_reference": "322.3155146572980290406278706",
+      "remaining_gap": "Book snapshot has no last trade. H.10 is an official prior-business-day reference, with no link to the author’s live FMZ conversion feed.",
+      "h10_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXCHUS&cosd=2015-05-14&coed=2015-05-18",
+      "h10_archive_sha": "63ff43bcd183aaeed134bc3d60c0770ea6d5fc0e65e799e5cf68194c78cf3ef1",
+      "book_capture": "https://web.archive.org/web/20150516013529/https://www.okcoin.com/api/v1/future_depth.do?symbol=btc_usd&contract_type=this_week"
+    },
+    "original_win_rate": null,
+    "original_gross_pnl": null,
+    "original_net_pnl": null,
+    "original_drawdown": null
+  },
+  "alternate_scope": {
+    "market": "ETH-USD-250314",
+    "this_week_delivery_utc": "2025-03-14T08:00:00Z",
+    "start_utc": "2025-03-10T00:00:10+00:00",
+    "source_return_utc": "2025-03-11T00:50:56.300000+00:00",
+    "scope_maximum_utc": "2025-03-11T01:00:00+00:00",
+    "currency": "Published USD selector only change to source settings, affirming SetRate(1) and dollar-order units",
+    "source_args_used": {
+      "CType": 1,
+      "ContractType": 0,
+      "OpType": 0,
+      "MLevel": 0,
+      "TriggerType": 0,
+      "TriggerPrice": 2000,
+      "OrderPrice": 2005,
+      "OrderAmount": 1,
+      "StopLossTrigger": 1800,
+      "StopOrderPrice": 1790,
+      "LoopInterval": 300
+    },
+    "settlement_unit": "ETH",
+    "face_usd": 10,
+    "requested_venue_leverage": 10,
+    "stated_initial_wallet_eth": 0.02,
+    "stated_external_margin_add_eth": 0.005,
+    "timing_of_external_collateral": "A research-only manual isolated margin adjustment is modeled five seconds after the resting entry fills. This event is outside the authored script. No additional transaction was executed on an exchange.",
+    "margin_mechanics": "The 10x requested leverage is observed in the unchanged code. First fill starts with face/entry/10 initial margin. The external contribution increases the isolated position margin and leaves account equity unchanged.",
+    "funding_applied_eth": 0,
+    "settlement_event": "Position opened after 08:00 UTC March 10 and closed before 08:00 UTC March 11. Inverse weekly futures have no perpetual funding. No Friday expiry or daily settlement occurs within the hold.",
+    "venue_fees": {
+      "maker": 0.0002,
+      "taker": 0.0005,
+      "reference": "https://www.okx.com/en-us/help/how-to-calculate-the-contract-transaction-fee"
+    },
+    "market_data_limitations": "Daily official prints and 400-level snapshots/increments contain exchange timestamps; original channel receipt delays are absent. The replay applies three fixed delay assumptions. Order matching consumes verified posted level size at arrival or a later through-price opposite-side print for an existing resting limit.",
+    "equity_marks": "Running equity uses same-contract last traded prices. Exact expired-instrument mark-history route returned 51001 despite succeeding for the separate ETH perpetual control."
+  },
+  "original_source_execution_boundaries": {
+    "entry_completion": "The original waits for its entry status to become CLOSED, with no explicit timeout or canceled-state path.",
+    "stop_completion": "The original sends its stop limit and logs completion once it receives an ID or exhausts up to two requests. It does not confirm the order is filled. The alternate uses independently reconstructed L2 evidence for an immediately marketable sell.",
+    "timestamps_for_last_price": "Entry trigger is strict Last > 2000 in the USD example. Stop trigger includes equality at Last <= 1800."
+  },
+  "nominal_no_topup_risk": {
+    "estimated_current_2pct_tier_liquidation_level_usd": 1860.0931818181818,
+    "zero_maintenance_10x_bankruptcy_mark_usd": 1822.7272727272727,
+    "supplemented_2pct_tier_estimate_usd": 973.1759809750297,
+    "first_last_trade_below_current_tier_line_utc": "2025-03-10T18:53:40.082000+00:00",
+    "first_last_trade_below_current_tier_line_usd": 1857.72,
+    "first_last_trade_below_current_tier_line_trade_id": 38500,
+    "conclusion": "The authored stop is below the maintenance-line estimate with ordinary 10x isolated margin. Actual dated weekly mark and liquidation account fills are unavailable, so the literal 10x scenario has no scored close.",
+    "historical_validation_boundary": "The maintenance-rate API response is a current ETH-USD tier lens. The zero-maintenance bankruptcy boundary independently demonstrates the gap to the drafted stop, without presuming the old market’s exact tier."
+  },
+  "provenance": {
+    "trades": [
+      {
+        "name": "trade10.zip",
+        "url": "https://static.okx.com/cdn/okex/traderecords/trades/daily/20250310/ETH-USD-futureschain-trades-2025-03-10.zip",
+        "sha256": "1341dd7ed3fcde795a13a700180aec0ff01d8497b82de94c3baed2e18ca5df2e",
+        "member": "ETH-USD-futureschain-trades-2025-03-10.csv",
+        "n_signed_market_rows": 3905,
+        "first_utc": "2025-03-09T16:01:41.461000+00:00",
+        "last_utc": "2025-03-10T15:59:49.571000+00:00"
+      },
+      {
+        "name": "trade11.zip",
+        "url": "https://static.okx.com/cdn/okex/traderecords/trades/daily/20250311/ETH-USD-futureschain-trades-2025-03-11.zip",
+        "sha256": "78feef13bc488b1d28daaab935a1cf305f048ecbae2298b84f933c64193050c4",
+        "member": "ETH-USD-futureschain-trades-2025-03-11.csv",
+        "n_signed_market_rows": 8388,
+        "first_utc": "2025-03-10T16:00:41.691000+00:00",
+        "last_utc": "2025-03-11T15:58:50.953000+00:00"
+      }
+    ],
+    "books": [
+      {
+        "url": "https://static.okx.com/cdn/okx/match/orderbook/L2/400lv/daily/20250310/ETH-USD-futureschain-L2orderbook-400lv-2025-03-10.tar.gz",
+        "local": "orderbooks10.tar.gz",
+        "file_sha256": "c993bff0eeb97589112720c6b3d6bb35a98aac4754386f4deb5c03a409cffbf3",
+        "complete_bytes": 427793648,
+        "exact_instrument_member": "ETH-USD-250314-L2orderbook-400lv-2025-03-10.data",
+        "member_bytes": 540668965,
+        "n_reconstructed_update_rows_before_cut": 1905361,
+        "n_snapshots": 886,
+        "official_catalog_group": {
+          "dateTs": "1741564800000",
+          "filename": "ETH-USD-futureschain-L2orderbook-400lv-2025-03-10.tar.gz",
+          "sizeMB": "407.98",
+          "url": "https://static.okx.com/cdn/okx/match/orderbook/L2/400lv/daily/20250310/ETH-USD-futureschain-L2orderbook-400lv-2025-03-10.tar.gz"
+        }
+      },
+      {
+        "url": "https://static.okx.com/cdn/okx/match/orderbook/L2/400lv/daily/20250311/ETH-USD-futureschain-L2orderbook-400lv-2025-03-11.tar.gz",
+        "local": "orderbooks11.tar.gz",
+        "file_sha256": "c52dd806f69561402646bcff2f2a8cacd0217178feaf7cfb63434c1bc30e7965",
+        "complete_bytes": 438187969,
+        "exact_instrument_member": "ETH-USD-250314-L2orderbook-400lv-2025-03-11.data",
+        "member_bytes": 552247557,
+        "n_reconstructed_update_rows_before_cut": 184545,
+        "n_snapshots": 52,
+        "official_catalog_group": {
+          "dateTs": "1741651200000",
+          "filename": "ETH-USD-futureschain-L2orderbook-400lv-2025-03-11.tar.gz",
+          "sizeMB": "417.89",
+          "url": "https://static.okx.com/cdn/okx/match/orderbook/L2/400lv/daily/20250311/ETH-USD-futureschain-L2orderbook-400lv-2025-03-11.tar.gz"
+        }
+      }
+    ]
+  },
+  "verification": {
+    "id": 635,
+    "exact_two_sandbox_replay_hash": "1f98f0e54b75e30969ba5effd422e800c0e691299b1524749ce8ea49debc7c64",
+    "native_signed_trade_rows_total": 12293,
+    "native_signed_trade_rows_through_test": 5722,
+    "checked_two_independent_official_raw_book_member_reads": true,
+    "checked_limit_fill_receipts_and_decimal_inverse_accounting": true,
+    "conditional_results": [
+      {
+        "latency_ms": 25,
+        "closed": 1,
+        "win_gross": 0,
+        "win_net": 0,
+        "gross_eth": -0.0005841513088889497,
+        "fee_eth": 3.783347474893353e-06,
+        "net_eth": -0.0005879346563638431,
+        "open_fill_ms": 1741617941820,
+        "exit_fill_ms": 1741654256325,
+        "drawdown_closed_eth": 0.0005879346563638431,
+        "drawdown_last_trade_marked_eth": 0.000672507537885529,
+        "drawdown_last_trade_marked_pct": 0.033483785881463925,
+        "current_tier_10x_est_liq_usd": 1860.0931818181818,
+        "unfunded_10x_zero_maintenance_bankruptcy_usd": 1822.7272727272727,
+        "supplemented_current_tier_est_liq_usd": 973.1759809750297
+      },
+      {
+        "latency_ms": 50,
+        "closed": 1,
+        "win_gross": 0,
+        "win_net": 0,
+        "gross_eth": -0.0005841513088889497,
+        "fee_eth": 3.783347474893353e-06,
+        "net_eth": -0.0005879346563638431,
+        "open_fill_ms": 1741617941820,
+        "exit_fill_ms": 1741654256300,
+        "drawdown_closed_eth": 0.0005879346563638431,
+        "drawdown_last_trade_marked_eth": 0.000672507537885529,
+        "drawdown_last_trade_marked_pct": 0.033483785881463925,
+        "current_tier_10x_est_liq_usd": 1860.0931818181818,
+        "unfunded_10x_zero_maintenance_bankruptcy_usd": 1822.7272727272727,
+        "supplemented_current_tier_est_liq_usd": 973.1759809750297
+      },
+      {
+        "latency_ms": 150,
+        "closed": 1,
+        "win_gross": 0,
+        "win_net": 0,
+        "gross_eth": -0.0005834994685986983,
+        "fee_eth": 3.783021554748227e-06,
+        "net_eth": -0.0005872824901534464,
+        "open_fill_ms": 1741617941820,
+        "exit_fill_ms": 1741654256500,
+        "drawdown_closed_eth": 0.0005872824901534464,
+        "drawdown_last_trade_marked_eth": 0.0006718553716751325,
+        "drawdown_last_trade_marked_pct": 0.03345131487925523,
+        "current_tier_10x_est_liq_usd": 1860.0931818181818,
+        "unfunded_10x_zero_maintenance_bankruptcy_usd": 1822.7272727272727,
+        "supplemented_current_tier_est_liq_usd": 973.1759809750297
+      }
+    ]
+  },
+  "primary_50ms": [
+    "One conditional closed cohort, zero profitable after fees",
+    {
+      "side": "buy",
+      "requested_limit_usd": 2005,
+      "size_contracts": 1,
+      "intent_utc": "2025-03-10T00:00:10.100000+00:00",
+      "simulated_acceptance_utc": "2025-03-10T00:00:10.150000+00:00",
+      "fill_utc": "2025-03-10T14:45:41.820000+00:00",
+      "fill_at_usd": 2005,
+      "fee_eth": 9.97506234413965e-07,
+      "reason": "strict subsequent opposite-side print through resting limit",
+      "verifying_public_witness": [
+        1741617941820,
+        36918,
+        -1,
+        200000,
+        2
+      ],
+      "book_at_acceptance": [
+        "2025-03-10T00:00:10.088000+00:00",
+        2022.23,
+        2023.4,
+        6,
+        12
+      ],
+      "triggering_last_trade": [
+        1741564804450,
+        34992,
+        -1,
+        202170,
+        6
+      ]
+    },
+    {
+      "side": "closebuy",
+      "requested_limit_usd": 1790,
+      "size_contracts": 1,
+      "intent_utc": "2025-03-11T00:50:56.250000+00:00",
+      "simulated_acceptance_utc": "2025-03-11T00:50:56.300000+00:00",
+      "fill_utc": "2025-03-11T00:50:56.300000+00:00",
+      "fill_at_usd": 1794.79,
+      "fee_eth": 2.7858412404793878e-06,
+      "reason": "marketable closing sell at observed bid",
+      "verifying_public_witness": [
+        1741654256298,
+        179479,
+        179657,
+        2,
+        100
+      ],
+      "book_at_acceptance": [
+        "2025-03-11T00:50:56.298000+00:00",
+        1794.79,
+        1796.57,
+        2,
+        100
+      ],
+      "triggering_last_trade": [
+        1741654255892,
+        40063,
+        -1,
+        179659,
+        2
+      ]
+    }
+  ],
+  "references": [
+    "https://www.fmz.com/strategy/2169",
+    "https://www.fmz.com/syntax-guide/fun/exchange/exchange.setrate",
+    "https://www.okx.com/historical-data",
+    "https://www.okx.com/docs-v5/en/#public-data-rest-api-get-historical-market-data",
+    "https://www.okx.com/en-us/help/expiry-futures",
+    "https://www.okx.com/en-us/help/expiry-futures-daily-settlement-mechanism",
+    "https://www.okx.com/en-us/help/how-to-calculate-the-contract-transaction-fee",
+    "https://www.okx.com/en-gb/help/how-to-add-a-deposit-for-leverage-trading",
+    "https://www.okx.com/en-eu/help/frequently-issues-of-contracts-for-compulsory-liquidation",
+    "https://fred.stlouisfed.org/series/DEXCHUS"
+  ],
+  "repro_artifacts_sha256": {
+    "635.md": "e76ab9be383b1b0bf8b38f30ddb7580bb9756521272408f4daa74fdeeb5726a0",
+    "publisher-arguments.json": "22e7599066a5acbc9c7d3e0e61047bcb700eb36cd2973b22fcbea6eea50e360d",
+    "module4-eea.okx.com.json": "addb22b572bb9db60fa85bf41014484659827bc7ad28288dccc17f6de219e17a",
+    "module4-us.okx.com.json": "1163d175a3580ffe0c27bf102e7d6daf0e1072b0faf5910e93e98de4c2260ce3",
+    "living-contracts.json": "ebcc554871e68ad6b2906c8374ec437117cc3654570b96ff95409b54b54b6f23",
+    "maintenance-tiers.json": "768954b498ec78118cbee592a34ce825c05c3a470a5db6eabb69d63395e0b4a9",
+    "mark-direct.json": "230e2c076484f09587d279fd86ac17dce541f4acec83ffd9d40e60daf729f491",
+    "mark-direct-control.json": "6652f6ec36a2231d27733c99d2058b0b65cc273f24c41da35e18a25616b8d7f4",
+    "fed-2015-usdcny.csv": "63ff43bcd183aaeed134bc3d60c0770ea6d5fc0e65e799e5cf68194c78cf3ef1",
+    "input635.json.gz": "5da681cf9fbfe45b49aff35625bd22993fc0eed865f5c28822094fa4738bfa62",
+    "stage635.py": "65f4f1dc122708ae949c15c0ebdf188bd15e9ed406d8e241209455604a97eacc",
+    "replay635.cjs": "15a5ee43402bcf3911852276431da5a061989c5ce59d4558e8addb7bfed253c9",
+    "verify635.py": "e9e633b96292c10786dcfd22f30998bbf2cc9f35a65c9826ceba84cf29117278",
+    "verified635.json": "d73441f7304416f3ed01bf0ef29482e4c6f08a8cd27e2e059543f8809245430c",
+    "run635.json.gz": "1f98f0e54b75e30969ba5effd422e800c0e691299b1524749ce8ea49debc7c64",
+    "sandbox.ps1": "ac4c2ddfde33c1006aed4dcf0329303a11dcb51dd095fdbf04b9d8f1155aa2f9"
+  }
+}

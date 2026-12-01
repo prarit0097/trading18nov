@@ -1,0 +1,665 @@
+{
+  "coverage": [
+    [
+      831,
+      "Pending \u00b7 CoinEx ETH/BCH archived trades require access; matching book unverified",
+      "Found exact public Kaiko reference evidence for CoinEx spot ETHBCH, spanning the 2019 strategy publication. The trade endpoint requires authentication on both the candidate and an active-pair control; CoinEx public archive checks supplied no trade file for either lane. Matching dated bid/ask tape and complete executable order lifecycles remain unverified."
+    ]
+  ],
+  "direct_venue_context": {
+    "announcement_scope": "CoinEx Team announcement identifies an ETH/BCH margin market on the publication date. Kaiko independently identifies the exact spot instrument. The announcement establishes instrument availability and indicates no specific author account or observed strategy fills.",
+    "coincident_2019_07_16_addition": "https://www.reddit.com/r/Coinex/comments/ce6fjw/july_16_adding_bch_market_margin/",
+    "exchange_api_market_orientation": "https://docs.coinex.com/api/v1/spot/",
+    "official_archive": "https://www.coinex.com/en/markets/history"
+  },
+  "prior_evidence": "research/fmz-round57-831-bch-market.json",
+  "provider_access_assessment": {
+    "clock_and_taker_side": "The public Kaiko catalogue timestamps describe the first and last observed trade. The trade files would need per-print exchange timestamps, side and size and corresponding bid/ask clock alignment; this catalogue does not provide those fields for individual observations. HitBTC and other reported ETH/BCH venue histories remain separately scoped.",
+    "clock_schema_references": {
+      "coinex_v1_market_deals_and_depth": "https://docs.coinex.com/api/v1/spot/",
+      "coinex_v2_depth_clock": "https://docs.coinex.com/api/v2/spot/market/http/list-market-depth",
+      "coinex_v2_taker_side": "https://docs.coinex.com/api/v2/zh/spot/market/http/list-market-deals",
+      "kaiko_utc_millisecond_clock": "https://docs.kaiko.com/rest-api/general/getting-started/api-output/timestamp",
+      "mapping": "CoinEx v1 deals identifies the print via id, date_ms and buy/sell type. CoinEx v2 specifically defines side as taker direction and created_at as milliseconds, with L1/L2 depth updated_at also in milliseconds. Kaiko UTC millisecond timestamps use their separate provider schema. No per-print or bid/ask timestamps were acquired for pairwise comparison."
+    },
+    "coinex_archive_note": "Same selected public frontend route and GET argument contract for both candidate and a working catalogue control on two official domains. HTTP 200 for an error-shaped body establishes the probe result only.",
+    "coinex_checks": {
+      "coinex-archive-www.coinex.com-BTCUSDT-2026-10-KLINE": {
+        "decoded_bytes": 60,
+        "decoded_sha256": "c92095cdbb525f4b604ecf1ad545b7a859ffd1b80846c546c939c4388a6d3bb1",
+        "http_status": 200,
+        "public_response_summary": {
+          "code": 233,
+          "message": "market not found: {}"
+        },
+        "returned_file_url": false,
+        "url": "https://www.coinex.com/res/system/historical-data?market_type=SPOT&type=KLINE&market=BTCUSDT&start_time=1790812800&kline_type=DEAL_PRICE&kline_interval=MINUTE"
+      },
+      "coinex-archive-www.coinex.com-BTCUSDT-2026-10-TRADE_HISTORY": {
+        "decoded_bytes": 60,
+        "decoded_sha256": "c92095cdbb525f4b604ecf1ad545b7a859ffd1b80846c546c939c4388a6d3bb1",
+        "http_status": 200,
+        "public_response_summary": {
+          "code": 233,
+          "message": "market not found: {}"
+        },
+        "returned_file_url": false,
+        "url": "https://www.coinex.com/res/system/historical-data?market_type=SPOT&type=TRADE_HISTORY&market=BTCUSDT&start_time=1790812800"
+      },
+      "coinex-archive-www.coinex.com-ETHBCH-2019-07-KLINE": {
+        "decoded_bytes": 55,
+        "decoded_sha256": "6721a34ef87d32bd2fbacb418706306bed5039c99687fa2c765c2cb5bbc75771",
+        "http_status": 200,
+        "public_response_summary": {
+          "code": 2,
+          "message": "Invalid Parameter"
+        },
+        "returned_file_url": false,
+        "url": "https://www.coinex.com/res/system/historical-data?market_type=SPOT&type=KLINE&market=ETHBCH&start_time=1561939200&kline_type=DEAL_PRICE&kline_interval=MINUTE"
+      },
+      "coinex-archive-www.coinex.com-ETHBCH-2019-07-TRADE_HISTORY": {
+        "decoded_bytes": 55,
+        "decoded_sha256": "6721a34ef87d32bd2fbacb418706306bed5039c99687fa2c765c2cb5bbc75771",
+        "http_status": 200,
+        "public_response_summary": {
+          "code": 2,
+          "message": "Invalid Parameter"
+        },
+        "returned_file_url": false,
+        "url": "https://www.coinex.com/res/system/historical-data?market_type=SPOT&type=TRADE_HISTORY&market=ETHBCH&start_time=1561939200"
+      },
+      "coinex-archive-www.coinex.com-ETHBCH-2020-12-KLINE": {
+        "decoded_bytes": 60,
+        "decoded_sha256": "c92095cdbb525f4b604ecf1ad545b7a859ffd1b80846c546c939c4388a6d3bb1",
+        "http_status": 200,
+        "public_response_summary": {
+          "code": 233,
+          "message": "market not found: {}"
+        },
+        "returned_file_url": false,
+        "url": "https://www.coinex.com/res/system/historical-data?market_type=SPOT&type=KLINE&market=ETHBCH&start_time=1606780800&kline_type=DEAL_PRICE&kline_interval=MINUTE"
+      },
+      "coinex-archive-www.coinex.com-ETHBCH-2020-12-TRADE_HISTORY": {
+        "decoded_bytes": 60,
+        "decoded_sha256": "c92095cdbb525f4b604ecf1ad545b7a859ffd1b80846c546c939c4388a6d3bb1",
+        "http_status": 200,
+        "public_response_summary": {
+          "code": 233,
+          "message": "market not found: {}"
+        },
+        "returned_file_url": false,
+        "url": "https://www.coinex.com/res/system/historical-data?market_type=SPOT&type=TRADE_HISTORY&market=ETHBCH&start_time=1606780800"
+      },
+      "coinex-archive-www.coinex.network-BTCUSDT-2026-10-KLINE": {
+        "decoded_bytes": 60,
+        "decoded_sha256": "c92095cdbb525f4b604ecf1ad545b7a859ffd1b80846c546c939c4388a6d3bb1",
+        "http_status": 200,
+        "public_response_summary": {
+          "code": 233,
+          "message": "market not found: {}"
+        },
+        "returned_file_url": false,
+        "url": "https://www.coinex.network/res/system/historical-data?market_type=SPOT&type=KLINE&market=BTCUSDT&start_time=1790812800&kline_type=DEAL_PRICE&kline_interval=MINUTE"
+      },
+      "coinex-archive-www.coinex.network-BTCUSDT-2026-10-TRADE_HISTORY": {
+        "decoded_bytes": 60,
+        "decoded_sha256": "c92095cdbb525f4b604ecf1ad545b7a859ffd1b80846c546c939c4388a6d3bb1",
+        "http_status": 200,
+        "public_response_summary": {
+          "code": 233,
+          "message": "market not found: {}"
+        },
+        "returned_file_url": false,
+        "url": "https://www.coinex.network/res/system/historical-data?market_type=SPOT&type=TRADE_HISTORY&market=BTCUSDT&start_time=1790812800"
+      },
+      "coinex-archive-www.coinex.network-ETHBCH-2019-07-KLINE": {
+        "decoded_bytes": 55,
+        "decoded_sha256": "6721a34ef87d32bd2fbacb418706306bed5039c99687fa2c765c2cb5bbc75771",
+        "http_status": 200,
+        "public_response_summary": {
+          "code": 2,
+          "message": "Invalid Parameter"
+        },
+        "returned_file_url": false,
+        "url": "https://www.coinex.network/res/system/historical-data?market_type=SPOT&type=KLINE&market=ETHBCH&start_time=1561939200&kline_type=DEAL_PRICE&kline_interval=MINUTE"
+      },
+      "coinex-archive-www.coinex.network-ETHBCH-2019-07-TRADE_HISTORY": {
+        "decoded_bytes": 55,
+        "decoded_sha256": "6721a34ef87d32bd2fbacb418706306bed5039c99687fa2c765c2cb5bbc75771",
+        "http_status": 200,
+        "public_response_summary": {
+          "code": 2,
+          "message": "Invalid Parameter"
+        },
+        "returned_file_url": false,
+        "url": "https://www.coinex.network/res/system/historical-data?market_type=SPOT&type=TRADE_HISTORY&market=ETHBCH&start_time=1561939200"
+      },
+      "coinex-archive-www.coinex.network-ETHBCH-2020-12-KLINE": {
+        "decoded_bytes": 60,
+        "decoded_sha256": "c92095cdbb525f4b604ecf1ad545b7a859ffd1b80846c546c939c4388a6d3bb1",
+        "http_status": 200,
+        "public_response_summary": {
+          "code": 233,
+          "message": "market not found: {}"
+        },
+        "returned_file_url": false,
+        "url": "https://www.coinex.network/res/system/historical-data?market_type=SPOT&type=KLINE&market=ETHBCH&start_time=1606780800&kline_type=DEAL_PRICE&kline_interval=MINUTE"
+      },
+      "coinex-archive-www.coinex.network-ETHBCH-2020-12-TRADE_HISTORY": {
+        "decoded_bytes": 60,
+        "decoded_sha256": "c92095cdbb525f4b604ecf1ad545b7a859ffd1b80846c546c939c4388a6d3bb1",
+        "http_status": 200,
+        "public_response_summary": {
+          "code": 233,
+          "message": "market not found: {}"
+        },
+        "returned_file_url": false,
+        "url": "https://www.coinex.network/res/system/historical-data?market_type=SPOT&type=TRADE_HISTORY&market=ETHBCH&start_time=1606780800"
+      },
+      "coinex-public-v2-BTCUSDT": {
+        "decoded_bytes": 162,
+        "decoded_sha256": "258c66556e2e065b0d04f6ae39a98fcf182e3e584cd0b7bdb20d0a395796347b",
+        "http_status": 503,
+        "url": "https://api.coinex.com/v2/spot/deals?market=BTCUSDT&limit=5"
+      },
+      "coinex-public-v2-ETHBCH": {
+        "decoded_bytes": 162,
+        "decoded_sha256": "258c66556e2e065b0d04f6ae39a98fcf182e3e584cd0b7bdb20d0a395796347b",
+        "http_status": 503,
+        "url": "https://api.coinex.com/v2/spot/deals?market=ETHBCH&limit=5"
+      }
+    },
+    "hitbtc_checks": {
+      "hitbtc-book-ETHBCH": {
+        "decoded_bytes": 146,
+        "decoded_sha256": "32f2fa940d4b4fe19aca1e53a24e5aac29c57b7c5ee78588325b87f1b649c864",
+        "http_status": 403,
+        "url": "https://api.hitbtc.com/api/3/public/orderbook/ETHBCH?limit=1"
+      },
+      "hitbtc-book-ETHBTC": {
+        "decoded_bytes": 146,
+        "decoded_sha256": "32f2fa940d4b4fe19aca1e53a24e5aac29c57b7c5ee78588325b87f1b649c864",
+        "http_status": 403,
+        "url": "https://api.hitbtc.com/api/3/public/orderbook/ETHBTC?limit=1"
+      },
+      "hitbtc-print-ETHBCH": {
+        "decoded_bytes": 146,
+        "decoded_sha256": "32f2fa940d4b4fe19aca1e53a24e5aac29c57b7c5ee78588325b87f1b649c864",
+        "http_status": 403,
+        "url": "https://api.hitbtc.com/api/3/public/trades/ETHBCH?sort=ASC&limit=5&from=2019-09-01T00%3A00%3A00Z&till=2019-09-01T01%3A00%3A00Z"
+      },
+      "hitbtc-print-ETHBTC": {
+        "decoded_bytes": 146,
+        "decoded_sha256": "32f2fa940d4b4fe19aca1e53a24e5aac29c57b7c5ee78588325b87f1b649c864",
+        "http_status": 403,
+        "url": "https://api.hitbtc.com/api/3/public/trades/ETHBTC?sort=ASC&limit=5&from=2019-09-01T00%3A00%3A00Z&till=2019-09-01T01%3A00%3A00Z"
+      }
+    },
+    "kaiko_reference_product": "https://docs.kaiko.com/coverage/instrument-explorer",
+    "kaiko_tick_and_book_product": "https://www.kaiko.com/products/l1-l2-data",
+    "kaiko_tick_checks": {
+      "kaiko-print-v2-btc-usdt": {
+        "decoded_bytes": 88,
+        "decoded_sha256": "3b3e560d6fc9d1cc402bc719c74e1f5f8e6cf59356eaec3aedb6b55a680b990d",
+        "http_status": 403,
+        "public_response_summary": {
+          "err": "rpc error: code = Unauthenticated desc = Please provide authentication details"
+        },
+        "url": "https://us.market-api.kaiko.io/v2/data/trades.v1/exchanges/cnex/spot/btc-usdt/trades?start_time=2019-07-16T00%3A00%3A00.000Z&end_time=2019-07-16T00%3A05%3A00.000Z&page_size=10"
+      },
+      "kaiko-print-v2-eth-bch": {
+        "decoded_bytes": 88,
+        "decoded_sha256": "3b3e560d6fc9d1cc402bc719c74e1f5f8e6cf59356eaec3aedb6b55a680b990d",
+        "http_status": 403,
+        "public_response_summary": {
+          "err": "rpc error: code = Unauthenticated desc = Please provide authentication details"
+        },
+        "url": "https://us.market-api.kaiko.io/v2/data/trades.v1/exchanges/cnex/spot/eth-bch/trades?start_time=2019-07-16T00%3A00%3A00.000Z&end_time=2019-07-16T00%3A05%3A00.000Z&page_size=10"
+      },
+      "kaiko-print-v3-btc-usdt": {
+        "decoded_bytes": 88,
+        "decoded_sha256": "3b3e560d6fc9d1cc402bc719c74e1f5f8e6cf59356eaec3aedb6b55a680b990d",
+        "http_status": 403,
+        "public_response_summary": {
+          "err": "rpc error: code = Unauthenticated desc = Please provide authentication details"
+        },
+        "url": "https://us.market-api.kaiko.io/v3/data/trades.v1/exchanges/cnex/spot/btc-usdt/trades?start_time=2019-07-16T00%3A00%3A00.000Z&end_time=2019-07-16T00%3A05%3A00.000Z&page_size=10"
+      },
+      "kaiko-print-v3-eth-bch": {
+        "decoded_bytes": 88,
+        "decoded_sha256": "3b3e560d6fc9d1cc402bc719c74e1f5f8e6cf59356eaec3aedb6b55a680b990d",
+        "http_status": 403,
+        "public_response_summary": {
+          "err": "rpc error: code = Unauthenticated desc = Please provide authentication details"
+        },
+        "url": "https://us.market-api.kaiko.io/v3/data/trades.v1/exchanges/cnex/spot/eth-bch/trades?start_time=2019-07-16T00%3A00%3A00.000Z&end_time=2019-07-16T00%3A05%3A00.000Z&page_size=10"
+      }
+    }
+  },
+  "public_reference_data": {
+    "bitcoin_bch_scope": "Exact direct base BTC / quote BCH query across the current Kaiko instrument catalogue. This is a coverage observation.",
+    "bitcoin_bch_spot_catalogue_count": 0,
+    "exact_coinex_ethbch": {
+      "base_asset": "eth",
+      "class": "spot",
+      "code": "eth-bch",
+      "exchange_code": "cnex",
+      "exchange_pair_code": "ETHBCH",
+      "kaiko_legacy_exchange_slug": "cx",
+      "kaiko_legacy_symbol": "ethbch",
+      "metadata": null,
+      "quote_asset": "bch",
+      "trade_compressed_size": 0,
+      "trade_count": 11113398,
+      "trade_end_time": "2023-05-09T07:56:12.428Z",
+      "trade_end_timestamp": 1683618972428,
+      "trade_expiry_timestamp": null,
+      "trade_start_time": "2019-04-08T02:46:04.29Z",
+      "trade_start_timestamp": 1554691564290
+    },
+    "exchange": {
+      "code": "cnex",
+      "kaiko_legacy_slug": "cx",
+      "name": "CoinEx"
+    },
+    "other_ethbch_venues": [
+      {
+        "base_asset": "eth",
+        "class": "spot",
+        "code": "eth-bch",
+        "exchange_code": "sxha",
+        "exchange_pair_code": "ETH/BCH",
+        "kaiko_legacy_exchange_slug": "ha",
+        "kaiko_legacy_symbol": "ethbch",
+        "metadata": {
+          "instrument_figi": "KKG00000NFT8",
+          "pair_figi": "KKG00000M3B5"
+        },
+        "quote_asset": "bch",
+        "trade_compressed_size": 0,
+        "trade_count": 32453,
+        "trade_end_time": "2024-01-15T23:30:48Z",
+        "trade_end_timestamp": 1705361448000,
+        "trade_expiry_timestamp": null,
+        "trade_start_time": "2019-03-21T14:25:07Z",
+        "trade_start_timestamp": 1553178307000
+      },
+      {
+        "base_asset": "eth",
+        "class": "spot",
+        "code": "eth-bch",
+        "exchange_code": "hitb",
+        "exchange_pair_code": "ETHBCH",
+        "kaiko_legacy_exchange_slug": "hi",
+        "kaiko_legacy_symbol": "ethbch",
+        "metadata": null,
+        "quote_asset": "bch",
+        "trade_compressed_size": 0,
+        "trade_count": 1614,
+        "trade_end_time": "2019-10-01T13:52:42.633Z",
+        "trade_end_timestamp": 1569937962633,
+        "trade_expiry_timestamp": null,
+        "trade_start_time": "2019-08-30T17:44:32.331Z",
+        "trade_start_timestamp": 1567187072331
+      }
+    ],
+    "same_venue_active_pair_control": {
+      "base_asset": "btc",
+      "class": "spot",
+      "code": "btc-usdt",
+      "exchange_code": "cnex",
+      "exchange_pair_code": "BTCUSDT",
+      "kaiko_legacy_exchange_slug": "cx",
+      "kaiko_legacy_symbol": "btcusdt",
+      "metadata": {
+        "instrument_figi": "KKG000004JN7",
+        "pair_figi": "KKG000000SC3"
+      },
+      "quote_asset": "usdt",
+      "trade_compressed_size": 0,
+      "trade_count": 109641942,
+      "trade_end_time": "2026-09-29T02:21:19.042Z",
+      "trade_end_timestamp": 1790648479042,
+      "trade_expiry_timestamp": null,
+      "trade_start_time": "2019-04-09T10:38:23.887Z",
+      "trade_start_timestamp": 1554806303887
+    },
+    "same_venue_reverse_pair_control": {
+      "base_asset": "bch",
+      "class": "spot",
+      "code": "bch-btc",
+      "exchange_code": "cnex",
+      "exchange_pair_code": "BCHBTC",
+      "kaiko_legacy_exchange_slug": "cx",
+      "kaiko_legacy_symbol": "bchbtc",
+      "metadata": null,
+      "quote_asset": "btc",
+      "trade_compressed_size": 0,
+      "trade_count": 16795935,
+      "trade_end_time": "2026-09-29T02:04:21.879Z",
+      "trade_end_timestamp": 1790647461879,
+      "trade_expiry_timestamp": null,
+      "trade_start_time": "2019-04-09T05:51:23.119Z",
+      "trade_start_timestamp": 1554789083119
+    },
+    "tardis_checked_exchange_count": 74,
+    "tardis_hitbtc_sources": [
+      {
+        "availableChannels": [
+          "updateTrades",
+          "snapshotOrderbook",
+          "updateOrderbook",
+          "snapshotTrades"
+        ],
+        "availableSince": "2019-11-19T00:00:00.000Z",
+        "enabled": true,
+        "id": "hitbtc",
+        "name": "HitBTC (high caps)",
+        "supportsDatasets": true
+      }
+    ]
+  },
+  "receipt_index": {
+    "coinex-archive-www.coinex.com-BTCUSDT-2026-10-KLINE": {
+      "decoded_bytes": 60,
+      "decoded_sha256": "c92095cdbb525f4b604ecf1ad545b7a859ffd1b80846c546c939c4388a6d3bb1",
+      "http_status": 200,
+      "public_response_summary": {
+        "code": 233,
+        "message": "market not found: {}"
+      },
+      "returned_file_url": false,
+      "url": "https://www.coinex.com/res/system/historical-data?market_type=SPOT&type=KLINE&market=BTCUSDT&start_time=1790812800&kline_type=DEAL_PRICE&kline_interval=MINUTE"
+    },
+    "coinex-archive-www.coinex.com-BTCUSDT-2026-10-TRADE_HISTORY": {
+      "decoded_bytes": 60,
+      "decoded_sha256": "c92095cdbb525f4b604ecf1ad545b7a859ffd1b80846c546c939c4388a6d3bb1",
+      "http_status": 200,
+      "public_response_summary": {
+        "code": 233,
+        "message": "market not found: {}"
+      },
+      "returned_file_url": false,
+      "url": "https://www.coinex.com/res/system/historical-data?market_type=SPOT&type=TRADE_HISTORY&market=BTCUSDT&start_time=1790812800"
+    },
+    "coinex-archive-www.coinex.com-ETHBCH-2019-07-KLINE": {
+      "decoded_bytes": 55,
+      "decoded_sha256": "6721a34ef87d32bd2fbacb418706306bed5039c99687fa2c765c2cb5bbc75771",
+      "http_status": 200,
+      "public_response_summary": {
+        "code": 2,
+        "message": "Invalid Parameter"
+      },
+      "returned_file_url": false,
+      "url": "https://www.coinex.com/res/system/historical-data?market_type=SPOT&type=KLINE&market=ETHBCH&start_time=1561939200&kline_type=DEAL_PRICE&kline_interval=MINUTE"
+    },
+    "coinex-archive-www.coinex.com-ETHBCH-2019-07-TRADE_HISTORY": {
+      "decoded_bytes": 55,
+      "decoded_sha256": "6721a34ef87d32bd2fbacb418706306bed5039c99687fa2c765c2cb5bbc75771",
+      "http_status": 200,
+      "public_response_summary": {
+        "code": 2,
+        "message": "Invalid Parameter"
+      },
+      "returned_file_url": false,
+      "url": "https://www.coinex.com/res/system/historical-data?market_type=SPOT&type=TRADE_HISTORY&market=ETHBCH&start_time=1561939200"
+    },
+    "coinex-archive-www.coinex.com-ETHBCH-2020-12-KLINE": {
+      "decoded_bytes": 60,
+      "decoded_sha256": "c92095cdbb525f4b604ecf1ad545b7a859ffd1b80846c546c939c4388a6d3bb1",
+      "http_status": 200,
+      "public_response_summary": {
+        "code": 233,
+        "message": "market not found: {}"
+      },
+      "returned_file_url": false,
+      "url": "https://www.coinex.com/res/system/historical-data?market_type=SPOT&type=KLINE&market=ETHBCH&start_time=1606780800&kline_type=DEAL_PRICE&kline_interval=MINUTE"
+    },
+    "coinex-archive-www.coinex.com-ETHBCH-2020-12-TRADE_HISTORY": {
+      "decoded_bytes": 60,
+      "decoded_sha256": "c92095cdbb525f4b604ecf1ad545b7a859ffd1b80846c546c939c4388a6d3bb1",
+      "http_status": 200,
+      "public_response_summary": {
+        "code": 233,
+        "message": "market not found: {}"
+      },
+      "returned_file_url": false,
+      "url": "https://www.coinex.com/res/system/historical-data?market_type=SPOT&type=TRADE_HISTORY&market=ETHBCH&start_time=1606780800"
+    },
+    "coinex-archive-www.coinex.network-BTCUSDT-2026-10-KLINE": {
+      "decoded_bytes": 60,
+      "decoded_sha256": "c92095cdbb525f4b604ecf1ad545b7a859ffd1b80846c546c939c4388a6d3bb1",
+      "http_status": 200,
+      "public_response_summary": {
+        "code": 233,
+        "message": "market not found: {}"
+      },
+      "returned_file_url": false,
+      "url": "https://www.coinex.network/res/system/historical-data?market_type=SPOT&type=KLINE&market=BTCUSDT&start_time=1790812800&kline_type=DEAL_PRICE&kline_interval=MINUTE"
+    },
+    "coinex-archive-www.coinex.network-BTCUSDT-2026-10-TRADE_HISTORY": {
+      "decoded_bytes": 60,
+      "decoded_sha256": "c92095cdbb525f4b604ecf1ad545b7a859ffd1b80846c546c939c4388a6d3bb1",
+      "http_status": 200,
+      "public_response_summary": {
+        "code": 233,
+        "message": "market not found: {}"
+      },
+      "returned_file_url": false,
+      "url": "https://www.coinex.network/res/system/historical-data?market_type=SPOT&type=TRADE_HISTORY&market=BTCUSDT&start_time=1790812800"
+    },
+    "coinex-archive-www.coinex.network-ETHBCH-2019-07-KLINE": {
+      "decoded_bytes": 55,
+      "decoded_sha256": "6721a34ef87d32bd2fbacb418706306bed5039c99687fa2c765c2cb5bbc75771",
+      "http_status": 200,
+      "public_response_summary": {
+        "code": 2,
+        "message": "Invalid Parameter"
+      },
+      "returned_file_url": false,
+      "url": "https://www.coinex.network/res/system/historical-data?market_type=SPOT&type=KLINE&market=ETHBCH&start_time=1561939200&kline_type=DEAL_PRICE&kline_interval=MINUTE"
+    },
+    "coinex-archive-www.coinex.network-ETHBCH-2019-07-TRADE_HISTORY": {
+      "decoded_bytes": 55,
+      "decoded_sha256": "6721a34ef87d32bd2fbacb418706306bed5039c99687fa2c765c2cb5bbc75771",
+      "http_status": 200,
+      "public_response_summary": {
+        "code": 2,
+        "message": "Invalid Parameter"
+      },
+      "returned_file_url": false,
+      "url": "https://www.coinex.network/res/system/historical-data?market_type=SPOT&type=TRADE_HISTORY&market=ETHBCH&start_time=1561939200"
+    },
+    "coinex-archive-www.coinex.network-ETHBCH-2020-12-KLINE": {
+      "decoded_bytes": 60,
+      "decoded_sha256": "c92095cdbb525f4b604ecf1ad545b7a859ffd1b80846c546c939c4388a6d3bb1",
+      "http_status": 200,
+      "public_response_summary": {
+        "code": 233,
+        "message": "market not found: {}"
+      },
+      "returned_file_url": false,
+      "url": "https://www.coinex.network/res/system/historical-data?market_type=SPOT&type=KLINE&market=ETHBCH&start_time=1606780800&kline_type=DEAL_PRICE&kline_interval=MINUTE"
+    },
+    "coinex-archive-www.coinex.network-ETHBCH-2020-12-TRADE_HISTORY": {
+      "decoded_bytes": 60,
+      "decoded_sha256": "c92095cdbb525f4b604ecf1ad545b7a859ffd1b80846c546c939c4388a6d3bb1",
+      "http_status": 200,
+      "public_response_summary": {
+        "code": 233,
+        "message": "market not found: {}"
+      },
+      "returned_file_url": false,
+      "url": "https://www.coinex.network/res/system/historical-data?market_type=SPOT&type=TRADE_HISTORY&market=ETHBCH&start_time=1606780800"
+    },
+    "coinex-public-v2-BTCUSDT": {
+      "decoded_bytes": 162,
+      "decoded_sha256": "258c66556e2e065b0d04f6ae39a98fcf182e3e584cd0b7bdb20d0a395796347b",
+      "http_status": 503,
+      "url": "https://api.coinex.com/v2/spot/deals?market=BTCUSDT&limit=5"
+    },
+    "coinex-public-v2-ETHBCH": {
+      "decoded_bytes": 162,
+      "decoded_sha256": "258c66556e2e065b0d04f6ae39a98fcf182e3e584cd0b7bdb20d0a395796347b",
+      "http_status": 503,
+      "url": "https://api.coinex.com/v2/spot/deals?market=ETHBCH&limit=5"
+    },
+    "coinex-site-public-frontend": {
+      "decoded_bytes": 31630,
+      "decoded_sha256": "5a4b7ad0356702bfbf1f03e4bacf5e9c6745a9070f08eb09aed724b799f11c2a",
+      "http_status": 200,
+      "url": "https://www.coinex.com/_nuxt3/Ccdh5Oba00.js"
+    },
+    "hitbtc-book-ETHBCH": {
+      "decoded_bytes": 146,
+      "decoded_sha256": "32f2fa940d4b4fe19aca1e53a24e5aac29c57b7c5ee78588325b87f1b649c864",
+      "http_status": 403,
+      "url": "https://api.hitbtc.com/api/3/public/orderbook/ETHBCH?limit=1"
+    },
+    "hitbtc-book-ETHBTC": {
+      "decoded_bytes": 146,
+      "decoded_sha256": "32f2fa940d4b4fe19aca1e53a24e5aac29c57b7c5ee78588325b87f1b649c864",
+      "http_status": 403,
+      "url": "https://api.hitbtc.com/api/3/public/orderbook/ETHBTC?limit=1"
+    },
+    "hitbtc-print-ETHBCH": {
+      "decoded_bytes": 146,
+      "decoded_sha256": "32f2fa940d4b4fe19aca1e53a24e5aac29c57b7c5ee78588325b87f1b649c864",
+      "http_status": 403,
+      "url": "https://api.hitbtc.com/api/3/public/trades/ETHBCH?sort=ASC&limit=5&from=2019-09-01T00%3A00%3A00Z&till=2019-09-01T01%3A00%3A00Z"
+    },
+    "hitbtc-print-ETHBTC": {
+      "decoded_bytes": 146,
+      "decoded_sha256": "32f2fa940d4b4fe19aca1e53a24e5aac29c57b7c5ee78588325b87f1b649c864",
+      "http_status": 403,
+      "url": "https://api.hitbtc.com/api/3/public/trades/ETHBTC?sort=ASC&limit=5&from=2019-09-01T00%3A00%3A00Z&till=2019-09-01T01%3A00%3A00Z"
+    },
+    "kaiko-bch-btc": {
+      "decoded_bytes": 22010,
+      "decoded_sha256": "471e8383e2b4c3663e375fbc1188f8a482c4a6ad1a1bf553420b5cb7addcb01b",
+      "http_status": 200,
+      "public_response_summary": {},
+      "returned_rows": 50,
+      "url": "https://instruments.kaiko.com/api/v1/instruments?limit=200&offset=0&include_total=false&base_asset=bch&quote_asset=btc&class=spot"
+    },
+    "kaiko-btc-bch": {
+      "decoded_bytes": 86,
+      "decoded_sha256": "e575b2040beed715dfe64fa5067c58c556ae61127acc894e0852f84e3d64a496",
+      "http_status": 200,
+      "public_response_summary": {},
+      "returned_rows": 0,
+      "url": "https://instruments.kaiko.com/api/v1/instruments?limit=200&offset=0&include_total=false&base_asset=btc&quote_asset=bch&class=spot"
+    },
+    "kaiko-btc-usdt": {
+      "decoded_bytes": 31390,
+      "decoded_sha256": "49a429d4dcef1feea2a62ac602eb8605e439be2d83ce2b816cccdb51477a0a38",
+      "http_status": 200,
+      "public_response_summary": {},
+      "returned_rows": 66,
+      "url": "https://instruments.kaiko.com/api/v1/instruments?limit=200&offset=0&include_total=false&base_asset=btc&quote_asset=usdt&class=spot"
+    },
+    "kaiko-eth-bch": {
+      "decoded_bytes": 1477,
+      "decoded_sha256": "3232de2d572af144f6bac35582d127ea7336a2687da8b68b54d52c746e9eaa7e",
+      "http_status": 200,
+      "public_response_summary": {},
+      "returned_rows": 3,
+      "url": "https://instruments.kaiko.com/api/v1/instruments?limit=200&offset=0&include_total=false&base_asset=eth&quote_asset=bch&class=spot"
+    },
+    "kaiko-exchanges": {
+      "decoded_bytes": 6138,
+      "decoded_sha256": "b82360639b9dcb512481ca99f1caacf003fa2a1890ec8c224288a47d73411797",
+      "http_status": 200,
+      "public_response_summary": {},
+      "returned_rows": 100,
+      "url": "https://instruments.kaiko.com/api/v1/exchanges"
+    },
+    "kaiko-print-v2-btc-usdt": {
+      "decoded_bytes": 88,
+      "decoded_sha256": "3b3e560d6fc9d1cc402bc719c74e1f5f8e6cf59356eaec3aedb6b55a680b990d",
+      "http_status": 403,
+      "public_response_summary": {
+        "err": "rpc error: code = Unauthenticated desc = Please provide authentication details"
+      },
+      "url": "https://us.market-api.kaiko.io/v2/data/trades.v1/exchanges/cnex/spot/btc-usdt/trades?start_time=2019-07-16T00%3A00%3A00.000Z&end_time=2019-07-16T00%3A05%3A00.000Z&page_size=10"
+    },
+    "kaiko-print-v2-eth-bch": {
+      "decoded_bytes": 88,
+      "decoded_sha256": "3b3e560d6fc9d1cc402bc719c74e1f5f8e6cf59356eaec3aedb6b55a680b990d",
+      "http_status": 403,
+      "public_response_summary": {
+        "err": "rpc error: code = Unauthenticated desc = Please provide authentication details"
+      },
+      "url": "https://us.market-api.kaiko.io/v2/data/trades.v1/exchanges/cnex/spot/eth-bch/trades?start_time=2019-07-16T00%3A00%3A00.000Z&end_time=2019-07-16T00%3A05%3A00.000Z&page_size=10"
+    },
+    "kaiko-print-v3-btc-usdt": {
+      "decoded_bytes": 88,
+      "decoded_sha256": "3b3e560d6fc9d1cc402bc719c74e1f5f8e6cf59356eaec3aedb6b55a680b990d",
+      "http_status": 403,
+      "public_response_summary": {
+        "err": "rpc error: code = Unauthenticated desc = Please provide authentication details"
+      },
+      "url": "https://us.market-api.kaiko.io/v3/data/trades.v1/exchanges/cnex/spot/btc-usdt/trades?start_time=2019-07-16T00%3A00%3A00.000Z&end_time=2019-07-16T00%3A05%3A00.000Z&page_size=10"
+    },
+    "kaiko-print-v3-eth-bch": {
+      "decoded_bytes": 88,
+      "decoded_sha256": "3b3e560d6fc9d1cc402bc719c74e1f5f8e6cf59356eaec3aedb6b55a680b990d",
+      "http_status": 403,
+      "public_response_summary": {
+        "err": "rpc error: code = Unauthenticated desc = Please provide authentication details"
+      },
+      "url": "https://us.market-api.kaiko.io/v3/data/trades.v1/exchanges/cnex/spot/eth-bch/trades?start_time=2019-07-16T00%3A00%3A00.000Z&end_time=2019-07-16T00%3A05%3A00.000Z&page_size=10"
+    },
+    "original": {
+      "decoded_bytes": 13547,
+      "decoded_sha256": "6e961cda6ce0aff8ebce453c43fb5be201d0602ad68b5265c22be06fa242e27f",
+      "http_status": 200,
+      "url": "https://raw.githubusercontent.com/fmzquant/strategies/7853bb2bf262c4567ac238d3552d97f0e50cb801/RSI%E7%BB%9F%E8%AE%A1%E5%A5%97%E5%88%A9%E7%AD%96%E7%95%A5.md"
+    },
+    "source-linked-parameter-note": {
+      "decoded_bytes": 1616,
+      "decoded_sha256": "743127f6b5a3f2eb63eed8c0e80176cef9fc872a3a6d73e05eb012507c5cc9ca",
+      "http_status": 404,
+      "url": "https://www.pcclean.io/8cut"
+    },
+    "tardis-exchanges": {
+      "decoded_bytes": 20841,
+      "decoded_sha256": "3c49d51ea6d4804b849fa651d9443f3ca69d54a865a9aa3f60895fda7096245d",
+      "http_status": 200,
+      "returned_rows": 74,
+      "url": "https://api.tardis.dev/v1/exchanges"
+    },
+    "wayback-author-url-no-www": {
+      "decoded_bytes": 85,
+      "decoded_sha256": "ad589e0e2282c528e3a4506290430c1e30af0acdb044627184a1b121250b9f5c",
+      "http_status": 200,
+      "public_response_summary": {
+        "archived_snapshots": {}
+      },
+      "url": "https://archive.org/wayback/available?url=https%3A%2F%2Fpcclean.io%2F8cut&timestamp=20200801"
+    },
+    "wayback-coinex-ethbch-deals": {
+      "decoded_bytes": 124,
+      "decoded_sha256": "8994d06617d8348d98ad4dd0dc2218c76a9c90e19666406bb9863a6d040d2e22",
+      "http_status": 200,
+      "public_response_summary": {
+        "archived_snapshots": {}
+      },
+      "url": "https://archive.org/wayback/available?url=https%3A%2F%2Fapi.coinex.com%2Fv1%2Fmarket%2Fdeals%3Fmarket%3DETHBCH%26limit%3D100&timestamp=20200801"
+    }
+  },
+  "remaining": "A usable no-subscription same-venue ETH/BCH trade and order-book window, market rules and timing selected from a supported source configuration, plus the historical model for timeouts, terminal partial fills and fees. A commercial metadata record, reversed BCH/BTC, and synthetic BCH cross prices supply no completed-trade P&L.",
+  "results": [],
+  "schema": "fmz_archived_market_data_access_v1",
+  "source": {
+    "author": "quant777",
+    "author_config_note": "The source exposes exact BTC_BCH and ETH_BCH gates and uses FMZ-configured GetRecords interval. Published prose allows multiple exchanges. The linked parameter page produced no recoverable authored venue or timeframe in the checked results.",
+    "code_payload_sha256": "fe44700e0efdff4e39e12f25c0999564a3b99e4f7f4041dbfe2061ab53e292ed",
+    "observable_execution_path": "GetDepth, GetTicker, GetRecords, account-aware size, limit submission at ticker last, order status, cancellation after its 120s wait and residual close requirements. Midpoint calculation is unused.",
+    "pinned_source": "https://raw.githubusercontent.com/fmzquant/strategies/7853bb2bf262c4567ac238d3552d97f0e50cb801/RSI%E7%BB%9F%E8%AE%A1%E5%A5%97%E5%88%A9%E7%AD%96%E7%95%A5.md",
+    "published": "2019-07-16",
+    "publisher": "https://www.fmz.com/strategy/157366",
+    "source_sha256": "6e961cda6ce0aff8ebce453c43fb5be201d0602ad68b5265c22be06fa242e27f"
+  },
+  "strategy_id": 831
+}
