@@ -1,0 +1,5 @@
+# Hummingbot #5992 original V1 cross-exchange market maker
+
+The selected BTC spot replay uses the original V1 maker order, protected LIMIT hedge and completion callbacks. It uses the published configurable markets and a 0.25% minimum profitability setting, selected as the tested 18 bp fee model plus 7 bp. The broader 0.50% check had no qualifying maker fill over three days. The selected replay uses an OKX native aggregated trade and conservative Binance native depth. [Detailed evidence and source hashes](../nonpine-round75-hummingbot-xemm-v1-5992.json)
+
+Stage the exact Hummingbot files and public copies of the event feeds in scratch using the report's sources and manifests. Run `python replay5992.py <day> <threshold-percent>` for the reported screen dates, then run `python settlement5992.py 2026-09-01-0.25-screen5992.json`. Run `python verify_closure5992.py verified-closure5992.json` and repeat with `verified-closure5992-repeat.json`. Run `python report5992.py` to generate the report. Published runner hashes document formatting normalization. The single cycle uses modeled latency and does not imply verified execution inside an exchange depth interval.

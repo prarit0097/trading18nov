@@ -1,0 +1,18 @@
+# Remaining strategy backtests, round 75
+
+Three strategies gained scored historical scopes. One case gained a verified source and market-data diagnosis. Of the original 785 cases, **407 have tested scopes, 302 have documented exclusions and 76 remain pending**. The original workbook gained four result rows, including one acknowledgment sensitivity, and has 5,759 tested catalogue entries.
+
+## Tested scopes
+
+- **#5984, Hummingbot Quantum Grid Allocator.** A width-column name alias resolves a startup error in the pinned library interface. The source's configurable 50% ETH allocation selects a buy grid, retaining the published sizing and limit rules. With a 250 ms acknowledgment model, 25 closed lots returned **+0.105868 USDT before fees** and **−0.263065874 USDT after fees**. Closed drawdown was 0.1745% on 150.7373 USDT allocated. A 1-second acknowledgment model closed 20 lots for −0.202499686 USDT after fees. Neither model had an after-fee winner. Both retained 20 lots totaling 0.0743 ETH at the source's grid limit. Binance receipts corroborate the signed trade sizes and prices in both models. The ETH rows track those holdings as unsettled. The original SOL deployment remains unverified. [Evidence and reproduction](round75-quantum5984/README.md)
+- **#6171, GammaSwap full-range LP hedge.** The observed WETH/USDC LP and straddle opened at 98.656% matching size. The hedge liquidated and the LP was later fully redeemed. Received flows including the AERO claim yielded **−3.1450 USDC before gas** and **−3.3442 USDC after actual gas**. Closed drawdown was 2.766% on 120.9030 USDC funded. Uncollected balances were worth an estimated 1.8262 USDC at the report marks, giving an indicative loss of 1.5180 USDC before additional collection gas. The observed hedge is a single near-match. The report tracks a second directional loan separately. [Evidence and verifier](round75-lp6171/README.md)
+
+- **#5992, Hummingbot V1 cross-exchange market maker.** The BTC configuration uses the original protected LIMIT hedge. Three archive days at the 0.50% threshold yielded no candidate. One separate 0.25% parameter case yielded a completed 0.0001 BTC hedge. A signed OKX maker-side witness and conservative Binance event-grid liquidity support the modeled fills. Gross P&L was +0.002002 USDT and modeled fees of 0.013960066 USDT made the **net P&L −0.011958066 USDT**. The one closed cycle lost that amount. The executed hedge logic differs from the Round 74 V2 strategy and the two studies share a market day. [Evidence and reproduction](round75-xemm5992/README.md)
+
+## Pending scope with new evidence
+
+**#4547, Ghost Trend.** June's all-active 51-contract diagnostics identify three BTC and one ETH leader observations at 15 minutes and zero at one hour. Later official candles for delisted SCUSDT are flat with zero trades. The 408 candle archives and four candidate aggregate-trade time/price checks identify the role of the source interval. The published timeframe, order-book depth and native account behavior remain missing. [Evidence and reproduction](round75-ghost4547/README.md)
+
+## Verification
+
+The [coverage audit](remaining-backtest-round75-coverage.json) includes all 79 initial cases and four changed dispositions. Both ETH grid replay receipts reproduced byte for byte and their official archive checks support all 130 modeled fills across both acknowledgment scenarios. The GammaSwap verifier independently recomputed the two cash-flow paths and 13 underlying actor-cost receipts. The V1 cross-exchange model reproduced the original completion callbacks and fee ledger. The Ghost Trend verifier repeated from freshly staged archives. The repository suite passed 342 tests and 89 subtests. Both Delta Demo entry holds were present.

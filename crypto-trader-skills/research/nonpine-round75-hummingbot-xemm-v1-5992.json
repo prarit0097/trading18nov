@@ -1,0 +1,504 @@
+{
+  "schema": "nonpine-verified-native-evidence-v1",
+  "source_revision": "3351adad0a09f6a57a202219d3e52fe794672421",
+  "sources": {
+    "start.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy/cross_exchange_market_making/start.py",
+      "sha256": "f31448bcaf8c2974aebf7bf4d9b5ec5b0be3211a2f5dd28977bf4da544002a59"
+    },
+    "cross_exchange_market_making.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy/cross_exchange_market_making/cross_exchange_market_making.py",
+      "sha256": "034ed0010c942346b3974fd02d75f459f0a98f5df9659465fb677da2e551430e"
+    },
+    "config.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy/cross_exchange_market_making/cross_exchange_market_making_config_map_pydantic.py",
+      "sha256": "bafc5b0f2d4d424577f31ad4b28a4ea8d2ca921f3365dee3fd2d29131c9ed384"
+    },
+    "order_book.pyx": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/core/data_type/order_book.pyx",
+      "sha256": "d5e35de6d80f944d3a7ef548879f666bd06c681549f8ab64005f90914a5654fe"
+    },
+    "test_strategy.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/test/hummingbot/strategy/cross_exchange_market_making/test_cross_exchange_market_making.py",
+      "sha256": "40bd118d063ec017173576c7208b5a2fb7193d8505978962b6272bbbd009da69"
+    },
+    "trading_config_base.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/client/config/strategy_config_data_types.py",
+      "sha256": "b3f6fb8dc007f4e48aec3060bccce8c705da072cffae9987060f3767723c3d57"
+    }
+  },
+  "required_fields": {
+    "maker_market": "Required by base maker/taker configure schema.",
+    "taker_market": "Required by strategy configure schema.",
+    "maker_market_trading_pair": "Required by base maker/taker configure schema.",
+    "taker_market_trading_pair": "Required by base maker/taker configure schema.",
+    "min_profitability": "Required. Original pinned unit test explicitly uses 0.5 to mean 0.50 percent.",
+    "order_amount": "Required. A positive amount overrides portfolio-derived sizing. An explicit 0 uses the configured ratio."
+  },
+  "preserved_switches": {
+    "refresh_mode": "active",
+    "adjust_order_enabled": true,
+    "anti_hysteresis_duration_seconds": 60,
+    "top_depth_tolerance": 0,
+    "order_size_taker_balance_factor_percent": 99.5,
+    "order_size_taker_volume_factor_percent": 25,
+    "order_size_portfolio_ratio_limit_percent": 16.67,
+    "slippage_buffer_percent": 5,
+    "conversion_rate_mode": "oracle with fixed unity for identical CEX assets"
+  },
+  "experiment": {
+    "instrument": "OKX BTC-USDT spot for passive maker and Binance BTCUSDT spot for hedge.",
+    "order_amount_btc": 0.0001,
+    "balances_each": {
+      "BTC": 0.001,
+      "USDT": 100
+    },
+    "required_thresholds_percent": [
+      "0.50",
+      "0.25"
+    ],
+    "candidate_selection": "First start with both books available each day, one-second control, unchanged sizing and refresh. 0.50 percent is sourced from the upstream unit test. 0.25 percent is the sole alternate, set as 18 bps modeled CEX fees plus 7 bps gross buffer. Neither a closed P&L nor future trade outcomes are used to choose the threshold.",
+    "hold_and_cancel": "One live bid and one live ask. Original control recalculates gross hedge profitability. It also checks balances and uses sampled maker top quotes and a 60 s anti-hysteresis timer for drift. The CEX keep/cancel profitability price test does not subtract both trading commissions.",
+    "fill_model": "A strict opposite-aggressor print through an active post-only maker order of sufficient quantity is required. Maker rejection and cancellation are modeled from recorded depth and fixed 25 ms send delays. Equal-price queue/touch effects remain unverified. The first native Binance top-five event after the minimum order delay supplies the bounded hedge event. The replay uses an independently confirmed limit-compatible level with enough quantity, within another 150 ms.",
+    "v1_difference": "A maker fill callback, which may be partial, starts a tracked hedge LIMIT sized from unhedged fill records and current venue balances. Failed/canceled/expired taker orders can retry. V2 XEMM multiple-level MARKET hedge and multi-executor controls are a different implementation.",
+    "execution_context": "AST-loaded immutable decision, placement and callback methods use offline venue/calendar/ledger drivers. No production or demo account calls. The author default active mode is executed. The supplied BTC configuration and balances define an alternate historical fixture."
+  },
+  "replay_scripts_sha256": {
+    "replay5992.py": "c01cbd12161616f0ec72ba0d4cc582a672694fa0cba5f9b83eb1a3e0284d9479",
+    "settlement5992.py": "3bd237d6a8c119bb2b45d27b975c59a10a071512e8baefd052a912b1176d6be9",
+    "verify_closure5992.py": "68dced28ce68f43f2073cd860fa2b69e6aac04a160b4dd1f009d01a11c5e5cbf",
+    "report5992.py": "b95cf9cb4e4556390ac52c37be396fcac443868262ee0889e9a45a1071de18f0"
+  },
+  "scope_results": [
+    {
+      "date": "2026-09-01",
+      "threshold_percent": "0.25",
+      "source_control": [
+        "2026-09-01T00:00:02.000+00:00",
+        "2026-09-01T13:06:49.000+00:00"
+      ],
+      "counts": {
+        "maker through witnesses": 2,
+        "small through prints not modeled": 1
+      },
+      "orders": 4996,
+      "cancellations": 4993,
+      "post_only_rejections": 0,
+      "candidate_observed": true,
+      "output_sha256": "905fc6eaa83a5f53ce74fb2cafd4c18b53934bc43625c02cc9cb929ff05617d6",
+      "archive_provenance": {
+        "okx-book": {
+          "sha256": "1014bcfa03d1aa1fb10fe62a988dbbda483df81d8ec9d83aa9eb3b4bc59208d7",
+          "file": "2026-09-01-okx-book.csv.gz",
+          "url": "https://datasets.tardis.dev/v1/okex/book_snapshot_5/2026/09/01/BTC-USDT.csv.gz"
+        },
+        "okx-trades": {
+          "sha256": "cf898ea7204974518a78df0fdd5dd891f1a748e5228bc00ccd55eb3abf96bd27",
+          "file": "2026-09-01-okx-trades.csv.gz",
+          "url": "https://datasets.tardis.dev/v1/okex/trades/2026/09/01/BTC-USDT.csv.gz"
+        },
+        "binance-book": {
+          "sha256": "de493d9134bfc224c6b201f310042aa472839a13db95517cc76b302050e0bb14",
+          "file": "2026-09-01-binance-book25.csv.gz",
+          "url": "https://datasets.tardis.dev/v1/binance/book_snapshot_25/2026/09/01/BTCUSDT.csv.gz"
+        }
+      }
+    },
+    {
+      "date": "2026-09-01",
+      "threshold_percent": "0.50",
+      "source_control": [
+        "2026-09-01T00:00:02.000+00:00",
+        "2026-09-01T23:59:58.000+00:00"
+      ],
+      "counts": {},
+      "orders": 9918,
+      "cancellations": 9916,
+      "post_only_rejections": 0,
+      "candidate_observed": false,
+      "output_sha256": "f185aea144871a3828066cce0839184ad20c9039832fee25d44482966f5de98f",
+      "archive_provenance": {
+        "okx-book": {
+          "sha256": "1014bcfa03d1aa1fb10fe62a988dbbda483df81d8ec9d83aa9eb3b4bc59208d7",
+          "file": "2026-09-01-okx-book.csv.gz",
+          "url": "https://datasets.tardis.dev/v1/okex/book_snapshot_5/2026/09/01/BTC-USDT.csv.gz"
+        },
+        "okx-trades": {
+          "sha256": "cf898ea7204974518a78df0fdd5dd891f1a748e5228bc00ccd55eb3abf96bd27",
+          "file": "2026-09-01-okx-trades.csv.gz",
+          "url": "https://datasets.tardis.dev/v1/okex/trades/2026/09/01/BTC-USDT.csv.gz"
+        },
+        "binance-book": {
+          "sha256": "de493d9134bfc224c6b201f310042aa472839a13db95517cc76b302050e0bb14",
+          "file": "2026-09-01-binance-book25.csv.gz",
+          "url": "https://datasets.tardis.dev/v1/binance/book_snapshot_25/2026/09/01/BTCUSDT.csv.gz"
+        }
+      }
+    },
+    {
+      "date": "2026-10-01",
+      "threshold_percent": "0.25",
+      "source_control": [
+        "2026-10-01T00:00:02.000+00:00",
+        "2026-10-01T23:59:58.000+00:00"
+      ],
+      "counts": {},
+      "orders": 9347,
+      "cancellations": 9345,
+      "post_only_rejections": 0,
+      "candidate_observed": false,
+      "output_sha256": "4d9f7865608ae59372c17f7347e5d7a5e27164d78da0c09b67f3f663f079ae28",
+      "archive_provenance": {
+        "okx-book": {
+          "sha256": "d01bf4f2b2499d0e07d44d82d6ca3515ad71e2e61b6b66bf83e4e8fe089f4f49",
+          "file": "2026-10-01-okx-book.csv.gz",
+          "url": "https://datasets.tardis.dev/v1/okex/book_snapshot_5/2026/10/01/BTC-USDT.csv.gz"
+        },
+        "okx-trades": {
+          "sha256": "d7c413d94979b7c1e23e5b5e3b530c825530d3f0b321527ae00d358cf3820dce",
+          "file": "2026-10-01-okx-trades.csv.gz",
+          "url": "https://datasets.tardis.dev/v1/okex/trades/2026/10/01/BTC-USDT.csv.gz"
+        },
+        "binance-book": {
+          "sha256": "c7217f425f4b86536d2bf8583e3ee18f81c5df1b3d2dacb75131a73fefb86d95",
+          "file": "2026-10-01-binance-book25.csv.gz",
+          "url": "https://datasets.tardis.dev/v1/binance/book_snapshot_25/2026/10/01/BTCUSDT.csv.gz"
+        }
+      }
+    },
+    {
+      "date": "2026-10-01",
+      "threshold_percent": "0.50",
+      "source_control": [
+        "2026-10-01T00:00:02.000+00:00",
+        "2026-10-01T23:59:58.000+00:00"
+      ],
+      "counts": {},
+      "orders": 9348,
+      "cancellations": 9346,
+      "post_only_rejections": 0,
+      "candidate_observed": false,
+      "output_sha256": "2c2a27607b406fc22abc3afb6a0d8d6a0acaca451a4964618668ff76ddb1fed0",
+      "archive_provenance": {
+        "okx-book": {
+          "sha256": "d01bf4f2b2499d0e07d44d82d6ca3515ad71e2e61b6b66bf83e4e8fe089f4f49",
+          "file": "2026-10-01-okx-book.csv.gz",
+          "url": "https://datasets.tardis.dev/v1/okex/book_snapshot_5/2026/10/01/BTC-USDT.csv.gz"
+        },
+        "okx-trades": {
+          "sha256": "d7c413d94979b7c1e23e5b5e3b530c825530d3f0b321527ae00d358cf3820dce",
+          "file": "2026-10-01-okx-trades.csv.gz",
+          "url": "https://datasets.tardis.dev/v1/okex/trades/2026/10/01/BTC-USDT.csv.gz"
+        },
+        "binance-book": {
+          "sha256": "c7217f425f4b86536d2bf8583e3ee18f81c5df1b3d2dacb75131a73fefb86d95",
+          "file": "2026-10-01-binance-book25.csv.gz",
+          "url": "https://datasets.tardis.dev/v1/binance/book_snapshot_25/2026/10/01/BTCUSDT.csv.gz"
+        }
+      }
+    },
+    {
+      "date": "2026-11-01",
+      "threshold_percent": "0.25",
+      "source_control": [
+        "2026-11-01T00:00:01.000+00:00",
+        "2026-11-01T23:59:58.000+00:00"
+      ],
+      "counts": {},
+      "orders": 4913,
+      "cancellations": 4911,
+      "post_only_rejections": 0,
+      "candidate_observed": false,
+      "output_sha256": "da1a8f2003fe129d16cb7e76f1559900d4696a0158d8a97275a9b2d2a5590956",
+      "archive_provenance": {
+        "okx-book": {
+          "sha256": "a06ae4e948e7ac1d20dd68abe3caa43dcea875eddad1b524d243131b679b1980",
+          "file": "okx-book.csv.gz",
+          "url": "https://datasets.tardis.dev/v1/okex/book_snapshot_5/2026/11/01/BTC-USDT.csv.gz"
+        },
+        "okx-trades": {
+          "sha256": "3b6f435d1111c2b52fa9c43c1012853ebf4d2cfe4ff5e407d6ab031dd15d9c55",
+          "file": "okx-trades.csv.gz",
+          "url": "https://datasets.tardis.dev/v1/okex/trades/2026/11/01/BTC-USDT.csv.gz"
+        },
+        "binance-book": {
+          "sha256": "2eca55e968d4faece255b1a01d58820413ae2055d1edf6681e8e166601e27e91",
+          "file": "binance-book.csv.gz",
+          "url": "https://datasets.tardis.dev/v1/binance/book_snapshot_5/2026/11/01/BTCUSDT.csv.gz"
+        }
+      }
+    },
+    {
+      "date": "2026-11-01",
+      "threshold_percent": "0.50",
+      "source_control": [
+        "2026-11-01T00:00:01.000+00:00",
+        "2026-11-01T23:59:58.000+00:00"
+      ],
+      "counts": {},
+      "orders": 4925,
+      "cancellations": 4923,
+      "post_only_rejections": 0,
+      "candidate_observed": false,
+      "output_sha256": "e5076a086499a524eac973267b5b98bcbfeda24013ec25620a7b2ddb7c30781a",
+      "archive_provenance": {
+        "okx-book": {
+          "sha256": "a06ae4e948e7ac1d20dd68abe3caa43dcea875eddad1b524d243131b679b1980",
+          "file": "okx-book.csv.gz",
+          "url": "https://datasets.tardis.dev/v1/okex/book_snapshot_5/2026/11/01/BTC-USDT.csv.gz"
+        },
+        "okx-trades": {
+          "sha256": "3b6f435d1111c2b52fa9c43c1012853ebf4d2cfe4ff5e407d6ab031dd15d9c55",
+          "file": "okx-trades.csv.gz",
+          "url": "https://datasets.tardis.dev/v1/okex/trades/2026/11/01/BTC-USDT.csv.gz"
+        },
+        "binance-book": {
+          "sha256": "2eca55e968d4faece255b1a01d58820413ae2055d1edf6681e8e166601e27e91",
+          "file": "binance-book.csv.gz",
+          "url": "https://datasets.tardis.dev/v1/binance/book_snapshot_5/2026/11/01/BTCUSDT.csv.gz"
+        }
+      }
+    }
+  ],
+  "coverage": [
+    [
+      5992,
+      "Tested · V1 BTC spot post-only and buffered LIMIT close",
+      "Pinned v1 controls with source-supported BTC spot fixture, model queue-through and event-grid execution. The original LIMIT hedge and completion callback settle one verified paired economic cohort. No original deployment attested."
+    ]
+  ],
+  "results": [
+    {
+      "id": 5992,
+      "group": "Hummingbot v1 XEMM / BTC liquidity and LIMIT hedge alternate",
+      "market": "OKX BTC-USDT spot maker + Binance BTCUSDT spot taker",
+      "quote_currency": "USDT",
+      "period": "2026-09-01T00:00:02.000+00:00 to 2026-09-01T13:06:49.754+00:00",
+      "exit": "Maker through-print triggers original V1 capped LIMIT, and original completion callback clears the paired hedge.",
+      "interval": "1s source control, 25ms model submit plus bounded native event grid",
+      "trades": 1,
+      "unsettled": 0,
+      "gross_wins": 1,
+      "fee_wins": 0,
+      "net_wins": 0,
+      "gross": 0.002002,
+      "fees": 0.013960066,
+      "after_fees": -0.011958066,
+      "net": -0.011958066,
+      "execution": 0,
+      "funding": 0,
+      "gross_dd": 0.0,
+      "fee_dd": 0.011958066,
+      "net_dd": 0.011958066,
+      "net_dd_pct": 3.367619327628858e-05,
+      "realized_gross": 0.002002,
+      "realized_after_fees": -0.011958066,
+      "realized_net": -0.011958066
+    }
+  ],
+  "exact_scope_settlement": {
+    "candidate": "2026-09-01-0.25-screen5992.json",
+    "bound_event_grid": true,
+    "order_id": "sim-4996",
+    "base_amount": "0.00010000",
+    "held_side": "maker_buy",
+    "maker_price": "77544.8",
+    "archived_binance_fill_event_us": 1788268009754152,
+    "earliest_hedge_fill_us": 1788268009737935,
+    "maker_single_taker_order_print": {
+      "instId": "BTC-USDT",
+      "tradeId": "1051852084",
+      "px": "77544.4",
+      "sz": "0.00012726",
+      "side": "sell",
+      "ts": "1788268009694",
+      "count": "2",
+      "source": "0",
+      "seqId": 80638767392,
+      "raw_archive_sha256": "86bf1f96dd38bf0cfe8920c157dd1f474813c7d8110e61e96f9ecc705eef0fd5",
+      "receipt": "2026-09-01T13:06:49.7129356Z",
+      "modeled_source_event_us": 1788268009712935
+    },
+    "binance_raw": {
+      "filename": "native-binance-quote786.jsonl.gz",
+      "sha256": "f04706610522aab6e8599d503c22229dc974d096fc2f2d5799d285a5d8cea224",
+      "url": "https://api.tardis.dev/v1/data-feeds/binance?from=2026-09-01&offset=786&sliceSize=10&filters=%5B%7B%22channel%22%3A%22depth%22%2C%22symbols%22%3A%5B%22btcusdt%22%5D%7D%2C%7B%22channel%22%3A%22bookTicker%22%2C%22symbols%22%3A%5B%22btcusdt%22%5D%7D%5D",
+      "depth": {
+        "exchange_time_us": 1788268009754152,
+        "receipt_wall_time": "2026-09-01T13:06:50.2870531Z",
+        "first_seq": 99512314011,
+        "last_seq": 99512315395
+      },
+      "terminal_bookticker_same_sequence_batch": {
+        "first_seen": "2026-09-01T13:06:50.2871263Z",
+        "u": 99512315394,
+        "s": "BTCUSDT",
+        "b": "77565.20000000",
+        "B": "0.00060000",
+        "a": "77589.76000000",
+        "A": "0.53342000"
+      }
+    },
+    "binance_snapshot": {
+      "exchange": "binance",
+      "symbol": "BTCUSDT",
+      "timestamp": "1788268009754152",
+      "local_timestamp": "1788268010287053",
+      "asks[0].price": "77589.76",
+      "asks[0].amount": "0.53342",
+      "bids[0].price": "77565.04",
+      "bids[0].amount": "0.0001",
+      "asks[1].price": "77590.15",
+      "asks[1].amount": "0.4",
+      "bids[1].price": "77565.03",
+      "bids[1].amount": "0.00007",
+      "asks[2].price": "77590.51",
+      "asks[2].amount": "0.4",
+      "bids[2].price": "77564.82",
+      "bids[2].amount": "1.24068",
+      "asks[3].price": "77590.88",
+      "asks[3].amount": "0.4",
+      "bids[3].price": "77564.42",
+      "bids[3].amount": "0.00007",
+      "asks[4].price": "77591.27",
+      "asks[4].amount": "0.4",
+      "bids[4].price": "77563.58",
+      "bids[4].amount": "0.00029"
+    },
+    "binance_snapshot_archive": {
+      "file": "2026-09-01-binance-book.csv.gz",
+      "sha256": "b0aaf4f9398ca76569cf3879c2bc997a10fc1fe3b9551ff91e550d709ebad7d4"
+    },
+    "taker_limit": "73767.50",
+    "taker_fill_rows": [
+      {
+        "price": "77564.82",
+        "size": "0.00010",
+        "direct_confirmed_size": "1.24068000",
+        "last_native_change_us": 1788268009663278,
+        "last_native_change_seq": 99512314010,
+        "last_native_change_receipt": "2026-09-01T13:06:50.2619730Z"
+      }
+    ],
+    "gross_usdt": "0.002002000",
+    "fees_usdt": "0.0139600660000",
+    "net_usdt": "-0.0119580660000",
+    "maker_fill_witness": [
+      1788268009710122,
+      1788268009694000,
+      1788268009710122,
+      "1051852084",
+      "sell",
+      "77544.4",
+      "0.00011709"
+    ],
+    "scope": "The protected V1 hedge LIMIT is crossed against the first captured venue event after a 25 ms delay from the native aggregated trade receipt. The best full-size price independently retained from raw depth changes inside the reconstructed top five is used conservatively. Better normalized bid liquidity lacks an independently matched raw price update in the segment. Exact inside-batch private fills are unmeasured."
+  },
+  "source_closure": {
+    "scored_case": "2026-09-01-0.25-screen5992.json",
+    "settlement_verified": true,
+    "native_maker_receipt_us": 1788268009712935,
+    "taker_accepted_earliest_us": 1788268009737935,
+    "modeled_native_taker_fill_us": 1788268009754152,
+    "source_callback_join_cleared": true,
+    "duplicate_maker_event_ignored": true,
+    "same_quote_used_at_both_capture_receipts": true,
+    "matched_base_qty": "0.00010000",
+    "ending_combined_gross_base_change": "0",
+    "maker_fee_base_btc": "8.0000E-8",
+    "realized_quote_change_after_taker_fee_before_btc_fee_valuation": "-0.0057544820",
+    "possible_opposite_maker_limit_baseline": [
+      {
+        "client_order_id": "sim-4991",
+        "trading_pair": "BTC-USDT",
+        "base_currency": "BTC",
+        "quote_currency": "USDT",
+        "is_buy": false,
+        "quantity": "0.00010000",
+        "price": "78093.1",
+        "filled_quantity": "0",
+        "venue": "okx",
+        "order_type": "limit_maker",
+        "decision": 1788267986000000,
+        "accepted": 1788267986025000,
+        "cancel": null,
+        "complete": false,
+        "rejected": false,
+        "order_view_book": [
+          1788267986006990,
+          1788267986003000,
+          1788267986006990,
+          [
+            [
+              "77900.0",
+              "0.35541712"
+            ],
+            [
+              "77902.1",
+              "0.00001289"
+            ],
+            [
+              "77903.5",
+              "0.14"
+            ],
+            [
+              "77903.6",
+              "0.12874706"
+            ],
+            [
+              "77904.9",
+              "0.14"
+            ]
+          ],
+          [
+            [
+              "77899.9",
+              "0.13320921"
+            ],
+            [
+              "77898.0",
+              "0.13501013"
+            ],
+            [
+              "77897.9",
+              "0.012"
+            ],
+            [
+              "77897.8",
+              "0.0000102"
+            ],
+            [
+              "77894.0",
+              "0.34652103"
+            ]
+          ]
+        ]
+      }
+    ],
+    "settlement_sha256": "1ae241c27ca088031fa6fdc17b987c7705ff606dc7fe9ab728b6dc6267a6d1b3"
+  },
+  "repeat_binary_equal_sha256": "df68a70fa47e89498ec0645f357395f2e2b6386c2c62e9ab3d4eb739d0b90048",
+  "execution_boundaries": {
+    "native_maker_trade": "Raw spot trade 1051852084 aggregated two same-taker same-price fills at 77,544.40 and 0.00012726 BTC combined. It covers the whole hypothetical maker 0.0001 BTC at a better price, so no earlier separately confirmed partial fill is inferred from the same native publication. One modeled fill callback dispatches one hedge.",
+    "native_binance_price": "The first venue top-five event is sent after the simulated minimum 25 ms. The raw delta confirms 1.24068 BTC at 77,564.82 still present within the published reconstructed top five. The higher normalized top bid 77,565.04 has exactly the required size but is unconfirmed in the same raw price-change range. The report consistently uses the lower evidenced price for gross.",
+    "bounded_result": "One settled trade cohort. The strategy would continue and its still-open opposite maker order has no observed fill by the boundary. This case says nothing about an actual original deployment, queue rank, or private sub-batch fill timing.",
+    "fees_basis": "8 bps at OKX maker and 10 bps at Binance taker from the pinned connector defaults. Equal gross BTC quantities settle across preseeded venues. The modeled maker fee reduces base by 0.00000008 BTC and is valued at that fill. Closed-equity drawdown isolates the settled hedge from changes in preseeded BTC wallet market value."
+  },
+  "primary_references": {
+    "upstream_v1_config": "https://hummingbot.org/strategies/v1-strategies/cross-exchange-market-making/",
+    "exchange_matched_trade_aggregation": "https://www.okx.com/docs-v5/en/#order-book-trading-market-data-ws-trades-channel",
+    "venue_native_depth": "https://docs.tardis.dev/historical-data-details/binance",
+    "raw_okx_capture": "https://api.tardis.dev/v1/data-feeds/okex?from=2026-09-01&offset=786&sliceSize=10&filters=%5B%7B%22channel%22%3A%22trades%22%2C%22symbols%22%3A%5B%22BTC-USDT%22%5D%7D%5D",
+    "exchange_okx_instrument": "https://my.okx.com/api/v5/public/instruments?instType=SPOT&instId=BTC-USDT",
+    "exchange_binance_instrument": "https://api.binance.com/api/v3/exchangeInfo?symbol=BTCUSDT",
+    "okx_fees": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/connector/exchange/okx/okx_utils.py",
+    "binance_fees": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/connector/exchange/binance/binance_utils.py"
+  },
+  "published_script_sha256": {
+    "replay5992.py": "c01cbd12161616f0ec72ba0d4cc582a672694fa0cba5f9b83eb1a3e0284d9479",
+    "settlement5992.py": "3bd237d6a8c119bb2b45d27b975c59a10a071512e8baefd052a912b1176d6be9",
+    "verify_closure5992.py": "68dced28ce68f43f2073cd860fa2b69e6aac04a160b4dd1f009d01a11c5e5cbf",
+    "report5992.py": "b95cf9cb4e4556390ac52c37be396fcac443868262ee0889e9a45a1071de18f0"
+  },
+  "original_report_sha256": "687b7b332d32a09e992036f3dc3dc8502f677832404e8428bc46a22174b10c97"
+}

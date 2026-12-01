@@ -1,0 +1,73 @@
+{
+  "id": 6171,
+  "name": "GammaSwap full-range liquidity provision / impermanent-loss hedge",
+  "classification": "One observed near-matched Base WETH/USDC LP and GammaSwap straddle lifecycle. The actual straddle liquidated and the fully redeemed LP spent its remaining time unhedged.",
+  "period": "2025-07-15 to 2026-08-30 UTC",
+  "strategy_basis": "GammaSwap Chapter 4 specifies equal notional for a full-range LP and the matching straddle. The independently witnessed opening was near-equal at 98.656065% coverage. The actor's personal intent is unknown.",
+  "sources": {
+    "author_hedge_recipe": "https://academy.gammaswap.com/chapter-4-how-to-hedge-il-full-range",
+    "aerodrome_fullrange_pool": "https://github.com/aerodrome-finance/contracts/blob/1ba30815bba620f7e9faa34769ffd00c214c9b82/contracts/Pool.sol",
+    "aerodrome_gauge_reward_index": "https://github.com/aerodrome-finance/contracts/blob/1ba30815bba620f7e9faa34769ffd00c214c9b82/contracts/gauges/Gauge.sol",
+    "gammaswap_loan_native_transitions": "https://github.com/gammaswap/v1-core/blob/2312d0e528042c506de8e93db246b45245ebf8e8/contracts/interfaces/strategies/events/IStrategyEvents.sol",
+    "base_fee_rule": "https://docs.base.org/specifications/transactions/network-fees",
+    "transaction_lookup": "https://basescan.org/tx/",
+    "raw_first_round_scope_file": "nonpine-round69-gammaswap-il-6171.json"
+  },
+  "closed_outcome_primary_same_actor_LP_and_loan_259": {
+    "entry_marked_capital_usdc": "120.9030379999999994382809646461645",
+    "token_flows_excl_aero_before_explicit_gas_usdc": "-12.77201736367488052051989109138363",
+    "claimed_aero_receipt_usdc_mark": "9.627061185241720519135658801311675",
+    "reported_gross_before_gas_usdc": "-3.144956178433160001384232290071954",
+    "owner_gas_fee_usdc": "0.1992274040928732262051756184187788",
+    "total_owner_fee_wei": 68150605905076,
+    "reported_net_from_paid_flows_usdc": "-3.344183582526033227589407908490733",
+    "aero_mark_usdc": "0.4854282055262287937042263357437769",
+    "indicative_quote_mark_on_unpaid_residuals": "1.826202597754962945560603504263765",
+    "indicative_mark_total_including_uncollected_assets_before_new_claim_gas_usdc": "-1.517980984771070282028804404226968",
+    "realized_raw_token_debit_credit_weth_equivalent_usdc_and_aero": [
+      1979360135282304,
+      -7886009,
+      19832100969092840309
+    ],
+    "nominal_no_rotation_passive_holding_surplus_usdc": "6.410716169625301338370713724154847",
+    "closed_drawdown_gross_amount_usdc": "3.144956178433160001384232290071954",
+    "closed_drawdown_quote_usdc": "3.344183582526033227589407908490733",
+    "closed_drawdown_fraction_of_initial_capital": "0.02766004591651396917856259508183537",
+    "owner_cost_transaction_count": 10
+  },
+  "same_wallet_directional_loan_268_included_sensitivity": {
+    "entry_marked_capital_usdc": "170.9030379999999994382809646461645",
+    "token_flows_excl_aero_before_explicit_gas_usdc": "5.360813636325119479480108908616371",
+    "claimed_aero_receipt_usdc_mark": "9.627061185241720519135658801311675",
+    "reported_gross_before_gas_usdc": "14.98787482156683999861576770992805",
+    "owner_gas_fee_usdc": "0.7029083964670758793815889879435682",
+    "total_owner_fee_wei": 216566854258467,
+    "reported_net_from_paid_flows_usdc": "14.28496642509976411923417872198448",
+    "aero_mark_usdc": "0.4854282055262287937042263357437769",
+    "indicative_quote_mark_on_unpaid_residuals": "1.826202597754962945560603504263765",
+    "indicative_mark_total_including_uncollected_assets_before_new_claim_gas_usdc": "16.11116902285472706479478222624824",
+    "realized_raw_token_debit_credit_weth_equivalent_usdc_and_aero": [
+      1979360135282304,
+      10246822,
+      19832100969092840309
+    ],
+    "nominal_no_rotation_passive_holding_surplus_usdc": null,
+    "closed_drawdown_gross_amount_usdc": "0",
+    "closed_drawdown_quote_usdc": "0",
+    "closed_drawdown_fraction_of_initial_capital": "0",
+    "owner_cost_transaction_count": 13
+  },
+  "report_conventions": [
+    "The posted pool reserves as of the block preceding each cash event mark WETH receipts/debits and native gas. AERO cash distributions were tokens, marked with the well-capitalized volatile AERO/USDC pool before the claim. No sale or stable conversion is imputed.",
+    "Gross already captures actual hedge collateral realized at liquidation, and it includes the AERO token payout. Net deducts all ten directly attributable actor gas payments, including four scoped approvals. Liquidator-paid gas is tracked outside actor costs. Exit cash excludes any outstanding claimable assets listed in raw atoms.",
+    "The drawdown is a one-observation closed-equity drawdown against entry capital with terminal net. It does not estimate peak-to-trough loss on intervening days, and one losing observation supplies no reliable win probability.",
+    "Gamma debt reached zero on Aug 12, 2025 while the LP stayed staked, and the author-suggested hedge stopped operating then. The follow-up 2026 LP withdrawal makes this a complete observable cashflow lifecycle, with the uncollected collateral and rewards shown separately.",
+    "A concurrent directional loan is explicitly excluded from the primary straddle cashflows. Its own approval, collateral and full repayment receipts are separate, and the included-or-excluded comparison quantifies the decision. The sensitivity assumes the additional 50 USDC was funded from inception and idle until deployment.",
+    "The uncollected balances scenario marks those assets at the LP terminal sample plus the prior reward claim reference before further claim gas, and does not add them as verified payouts.",
+    "Prior four equal-notional LP overlays are separate counterfactuals and are kept out of the verified outcome count."
+  ],
+  "evidence": {
+    "path": "gamma-lp-near-match-6171-compact.json",
+    "sha256": "ebf88bb21ad1c50dd23b33d65d01e8eb380ab7850adbce7855895f32d236dca8"
+  }
+}
