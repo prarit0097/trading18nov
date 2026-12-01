@@ -1,0 +1,232 @@
+{
+  "schema": "fmz_exact_javascript_tape_replay_v1",
+  "coverage": [
+    [
+      30,
+      "Tested - authored dual-venue BTCUSDT order replay",
+      "The unchanged published spot source ran on a preselected shared Binance and Huobi day with independent in-order quote, order-book and signed trade tapes. The host modeled both limits, reserves, partial fills and asynchronous API boundaries. No author venue/date was archived. Results describe this compatible historical scenario only."
+    ]
+  ],
+  "results": [
+    {
+      "id": 30,
+      "group": "Authored FMZ spot / recorded same-quote dual venue",
+      "period": "2021-09-01 00:00 to 2021-09-02 00:00 UTC",
+      "market": "Binance and Huobi spot BTCUSDT",
+      "interval": "300 ms polling, archived quotes and L2, causal signed trade tape",
+      "exit": "Both 0.02 BTC limits fully filled within the paired order group",
+      "quote_currency": "USDT",
+      "trades": 1401,
+      "unsettled": 0,
+      "gross": 367.0048215429,
+      "fees": 4033.616688285374,
+      "after_fees": -3666.6118667424744,
+      "execution": 0,
+      "funding": 0,
+      "net": -3666.6118667424744,
+      "gross_wins": 1401,
+      "fee_wins": 5,
+      "net_wins": 5,
+      "gross_dd": 0.0,
+      "fee_dd": 3666.6118667424744,
+      "net_dd": 3666.6118667424744,
+      "net_dd_pct": 0.01888103511952041
+    }
+  ],
+  "author": {
+    "page": "https://www.fmz.com/strategy/113278",
+    "published_markdown": "https://raw.githubusercontent.com/fmzquant/strategies/7853bb2bf262c4567ac238d3552d97f0e50cb801/50%E8%A1%8C%E5%A4%9A%E5%B9%B3%E5%8F%B0%E5%AF%B9%E5%86%B2%E7%AD%96%E7%95%A5%E6%95%99%E5%AD%A6.md",
+    "pinned_markdown_sha256": "1356004ea51f7bea71a9aa5fb98a8650041b96324740638719a152df177f0fb1",
+    "author_html_sha256": "73bcef14fa00e822691b57b8d5cc75def48059ad108336c189708265001f4f5f",
+    "source_sha256": "0bdce854cc0a8c8dcf2c5392d4b9bb129b7aa2802f48c3ea8cce90da7be66ab1",
+    "numeric_defaults": {
+      "_HedgePrice": 10,
+      "_HedgeAmount": 0.02,
+      "_CurrencyPrecision": 2,
+      "_BaseCurrencyPrecision": 2
+    },
+    "missing_preset": "No site or source venue, date, pair or starting balances were fixed. The exact source uses distinct exchange names and spot Stocks/Balance fields."
+  },
+  "scope": {
+    "date_selection": "Preselected 2021-09-01 UTC full public sample day before inspecting performance, as both named venues recorded the same BTCUSDT pair.",
+    "starting_state": "Per venue 1 BTC and 50,000 USDT. Separate reservations and fee-inclusive checks. Source retains its cached account behavior.",
+    "price_clock": "Both BBOs use only rows received by each 300ms poll in Tardis local capture time. The order path is sequential with zero added client latency and uses causal L2 on each venue. No time beyond the selected UTC day enters this outcome.",
+    "execution": "The pinned thresholds and order size are unchanged. The shared midpoint limit is truncated to two decimal places as in live FMZ. Marketable amounts consume observed L2 inside the limit and each level revision can be consumed only once. Remaining orders persist, and subsequent opposite-aggressor strict-through signed prints are allocated once in price/time order. Trades at equality alone provide no fill. Archive quantities are conservatively truncated to eight BTC decimals. Huobi archive prints below one satoshi contribute no modeled liquidity and are logged with their exact IDs. No forced end-of-day exits.",
+    "costs": "Modeled flat quote fees of 10 bps on Binance and 20 bps on Huobi for both resting and crossing executions. Fees use exact integer cash arithmetic. No VIP, rebates, transferred assets or publication-date venue fills were assumed.",
+    "settlement": "A completed observation has both 0.02 BTC legs filled. Net uses complete pairs only. Unsettled groups, all execution charges and terminal mark are reported separately. Max realized drawdown follows closed-pair timestamps and is scaled by initial seed value at the first usable pair of mids. The audit also computes fee-aware marked drawdown at each quote poll using both wallets and venue mids versus holding the original inventory unchanged.",
+    "limitations": "No explicit matching-engine queue rank or venue-bound transmission delay is known for a hypothetical order. Recorded provider arrival clocks are the causal ordering under this replay assumption. The provider documents possible brief Huobi depth uncertainty while a missing sequence is resynchronized. The six normalized tapes lack matching-engine queue ranks and raw sequence IDs. Economic estimates are for this one historical scenario only.",
+    "platform_sources": [
+      "https://www.fmz.com/syntax-guide/fun/exchange/exchange.setprecision",
+      "https://www.fmz.com/syntax-guide/fun/threads/exchange.go"
+    ],
+    "market_sources": [
+      "https://docs.tardis.dev/faq/order-books#how-can-i-reconstruct-full-order-book-state-from-incremental_book_l2-csv-dataset",
+      "https://docs.tardis.dev/historical-data-details/binance",
+      "https://docs.tardis.dev/historical-data-details/huobi.md"
+    ],
+    "fee_context": [
+      "https://www.binance.com/en/support/announcement/detail/75e7ec0fd096403f9733e0e2688feb8b",
+      "https://square.htx.com/huobi-global-lowers-fees-for-institutional-high-volume-traders/"
+    ]
+  },
+  "audit": {
+    "source": "0bdce854cc0a8c8dcf2c5392d4b9bb129b7aa2802f48c3ea8cce90da7be66ab1",
+    "replay": "ca36f4dd52ef5cb90de865967010d73fc96cb814e3a01ae664e1cf4f89a2127e",
+    "verifier": "c03aa2bd790adccd82456bcb46f1863195e8c74e5211f91927282b1758fb5b66",
+    "fills": 3500,
+    "orders": 2802,
+    "rejections": 0,
+    "open_ids": [
+      [],
+      []
+    ],
+    "wallets": [
+      {
+        "cash": "19021430941475000000",
+        "coins": 198000000,
+        "cashHeld": "0",
+        "coinsHeld": 0
+      },
+      {
+        "cash": "944312450391100258000",
+        "coins": 2000000,
+        "cashHeld": "0",
+        "coinsHeld": 0
+      }
+    ],
+    "reference_start_equity_usdt": "194195.490",
+    "passive_inventory_relative_mtm_drawdown_usdt": "3682.2624667424742",
+    "passive_inventory_relative_mtm_drawdown_capture_us": 1630540715700000,
+    "scores": {
+      "rows": 1401,
+      "gross_cash_atoms": 3670048215429000000,
+      "fee_cash_atoms": 40336166882853742000,
+      "net_cash_atoms": -36666118667424742000,
+      "gross_wins": 1401,
+      "net_wins": 5,
+      "gross_dd_atoms": 0,
+      "net_dd_atoms": 36666118667424742000,
+      "unresolved": [],
+      "ending_base_delta_atoms": 0,
+      "all_trade_fees_atoms": 40336166882853742000,
+      "end_total_cash_delta_atoms": -36666118667424742000
+    },
+    "raw_tape_checks": {
+      "raw_input_hashes_verified": 6,
+      "raw_ticker_polls_verified": [
+        288000,
+        288000
+      ],
+      "raw_l2_crossing_fill_witnesses_verified": [
+        1576,
+        1685
+      ],
+      "raw_signed_trade_ids_used_and_verified": [
+        43,
+        161
+      ],
+      "verifier_sha256": "03d1cec6ec4f0f678efb3ffebb2483c3b41e23b5bca6c0e92d01a7ef9d3f8a2d",
+      "replay_sha256": "ca36f4dd52ef5cb90de865967010d73fc96cb814e3a01ae664e1cf4f89a2127e"
+    },
+    "source_scans_300ms": 288000,
+    "qualified_bbo_scans": 8930,
+    "by_fill_kind": {
+      "crossing-l2": 3261,
+      "resting-through": 239
+    },
+    "end_passive_inventory_relative_mark_usdt": -3674.716466742474,
+    "all_fees_usdt": 4033.616688285374,
+    "end_total_cash_delta_usdt": -3666.6118667424744,
+    "end_net_base_delta_btc": 0.0
+  },
+  "market_inputs": {
+    "binance": {
+      "quotes": {
+        "file": "binance-quotes.csv.gz",
+        "sha256": "ed242a7cbee3e72d8c6439da5686e179c24bbe37aed5a5f20eae61f1cce95554",
+        "url": "https://datasets.tardis.dev/v1/binance/quotes/2021/09/01/BTCUSDT.csv.gz",
+        "count": 697316,
+        "exchange_timestamp_after_local": 0
+      },
+      "book": {
+        "file": "binance-book.csv.gz",
+        "sha256": "167f095b0c98a69c85651d1a991c9e2df97c65bccf161b28a62cbd17c4d441e6",
+        "url": "https://datasets.tardis.dev/v1/binance/incremental_book_L2/2021/09/01/BTCUSDT.csv.gz",
+        "rows": 13756679,
+        "snapshot_groups": 1,
+        "qualified_book_snapshots": 8930
+      },
+      "trades": {
+        "file": "binance-trades.csv.gz",
+        "sha256": "4d22ba3f506223439ca03d8fcd81bcc95494b1c152e0ecf21cda18799830f8c2",
+        "url": "https://datasets.tardis.dev/v1/binance/trades/2021/09/01/BTCUSDT.csv.gz",
+        "rows": 1280384,
+        "subatomic_prints_excluded": 0,
+        "subatomic_print_ids": []
+      }
+    },
+    "huobi": {
+      "quotes": {
+        "file": "huobi-quotes.csv.gz",
+        "sha256": "6a324ef0421889ebe36eb45ba370949786fe6bc42747a8fd4ce94010951cbda3",
+        "url": "https://datasets.tardis.dev/v1/huobi/quotes/2021/09/01/BTCUSDT.csv.gz",
+        "count": 600592,
+        "exchange_timestamp_after_local": 0
+      },
+      "book": {
+        "file": "huobi-book.csv.gz",
+        "sha256": "049ea77a5600c4085e16e293a8f99f658b28c91d57bc54c3817a9b983bb4a231",
+        "url": "https://datasets.tardis.dev/v1/huobi/incremental_book_L2/2021/09/01/BTCUSDT.csv.gz",
+        "rows": 47555070,
+        "snapshot_groups": 63,
+        "qualified_book_snapshots": 8930
+      },
+      "trades": {
+        "file": "huobi-trades.csv.gz",
+        "sha256": "0c2ff0c78a0e4553e5817ad30efd9db3944a83868a40859d1e8d9f6840755968",
+        "url": "https://datasets.tardis.dev/v1/huobi/trades/2021/09/01/BTCUSDT.csv.gz",
+        "rows": 459825,
+        "subatomic_prints_excluded": 22,
+        "subatomic_print_ids": [
+          "102520735961",
+          "102520788699",
+          "102520789807",
+          "102520789979",
+          "102520791415",
+          "102520792937",
+          "102520815006",
+          "102520859193",
+          "102520868315",
+          "102520872956",
+          "102520968652",
+          "102520970959",
+          "102520971764",
+          "102520971768",
+          "102520990672",
+          "102521019289",
+          "102521019294",
+          "102521063179",
+          "102521074171",
+          "102521088463",
+          "102521156106",
+          "102521158859"
+        ]
+      }
+    }
+  },
+  "reproduction": {
+    "stage": "Retrieve author HTML and six recorded files matching the listed paths and hashes, then run stage30.py with the scratch directory.",
+    "replay": "Use sandbox.ps1 with the supplied VM host, target replay30.cjs and output replay-first.json. Repeat into replay-repeat.json under the same no-network scratch restriction.",
+    "audit": "python verify30.py <scratch> reconstructs every authored decision, maker/taker fill, capital reservation and closed pair in a separate Python implementation, then compares every result to both primary receipts.",
+    "raw_audit": "python verify30_raw.py <scratch> checks six raw file hashes, all ticker polls and each executed L2 and signed trade witness directly against the provider CSVs.",
+    "sha256": {
+      "stage30.py": "de1bbda3a3e8636526e358e3497d240c48411a6a55a16a113491732eba674336",
+      "replay30.cjs": "a912a3f600976d204439cf47d7e2b1a05c8e6ec4f50ab78750dab7f1f907ed74",
+      "verify30.py": "c03aa2bd790adccd82456bcb46f1863195e8c74e5211f91927282b1758fb5b66",
+      "verify30_raw.py": "03d1cec6ec4f0f678efb3ffebb2483c3b41e23b5bca6c0e92d01a7ef9d3f8a2d",
+      "report30.py": "b77d8d8fdae3b1cc56e2046caa32935d93b7d4049e40881b5dede70ef56202fd",
+      "verified30.json": "62ae5ca9e2d2e3c5da5939594393a3331c51df522a8a446db94311be7bfce058",
+      "verified30-raw.json": "58d1b8ecd799462afd3cef202de2d5756cd1d4c247f06dd50e5b786d187b4522"
+    }
+  }
+}

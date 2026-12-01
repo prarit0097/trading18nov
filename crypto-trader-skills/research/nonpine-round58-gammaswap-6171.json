@@ -1,0 +1,56 @@
+{
+  "schema": "Verified historical components with combined strategy unresolved",
+  "coverage": [
+    [
+      6171,
+      "Pending · GammaSwap straddle and Aerodrome LP verified separately",
+      "Decoded the first eight WETH/USDC GammaSwap loans, including four zero-ratio straddles with full terminal repayments, and two complete Aerodrome Basic Volatile LP round trips. The identified borrow owners had zero direct exact-pool LP shares and zero official gauge shares immediately before each opening and each of the six checked terminal exits. The two isolated LP owners differ from all eight borrowers. No matched capital, sized and held concurrently with the hedge, or same-portfolio settlement has been identified."
+    ]
+  ],
+  "results": [],
+  "strategy_source": "https://academy.gammaswap.com/chapter-4-how-to-hedge-il-full-range",
+  "recipe": "Pair an Aerodrome Basic Volatile WETH/USDC full-range liquidity position with an equal-notional, canonical no-rebalance GammaSwap straddle in WETH/USDC. Select an LTV with an adequate time buffer. The publisher gives worked example rates and a time-to-liquidation estimate rather than historical fees or specific executed transaction hashes.",
+  "network": "Base mainnet",
+  "assessed_loan_numbers": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "canonical_straddle_numbers": [
+    2,
+    4,
+    6,
+    7
+  ],
+  "internally_rebalanced_numbers": [
+    3,
+    5
+  ],
+  "externally_rebalanced_numbers": [
+    1,
+    8
+  ],
+  "counts": {
+    "loan_openings": 8,
+    "loan_closing_repayments": 6,
+    "isolated_lp_round_trips": 2,
+    "matching_portfolios": 0,
+    "dual_provider_receipts": 18
+  },
+  "first_last_canonical_straddle_event_utc": [
+    "2025-02-20T04:04:25+00:00",
+    "2025-04-21T01:57:39+00:00"
+  ],
+  "fee_scope": "The sidecar records Base L2 gas plus L1 receipt fees for the observed actions and actual per-loan borrow or settlement invariants. Earlier authorization gas and later Aerodrome fee claims were outside the measured direct receipts. Aerodrome fee amounts shown in the sidecar are historical claimable balances and are excluded from paid cash flows. The optional component valuation uses an indicative pre-exit Aerodrome WETH/USDC reserve ratio. Combined strategy win rate, P&L and drawdown require a matched portfolio and are unset.",
+  "remaining_scope": "Find a verifiable overlapping LP share balance tied to an equal-notional compatible GammaSwap loan owner or common verifiable custody, bind same-portfolio entry, financing, fees/rebalances and both eventual exits. Direct ownership in the bounded sample does not exclude third-party vault custody, other wallets or later positions.",
+  "evidence": {
+    "file": "gammaswap-6171-component-evidence.json",
+    "sha256": "f6e7974b14bbdb9acd1d3903abf0d5b6c6da3f2c169a0b3bef181691cc10fd74",
+    "verifier": "verify_gammaswap6171.py"
+  }
+}

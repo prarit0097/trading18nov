@@ -1,0 +1,301 @@
+{
+  "coverage": [
+    [
+      1313,
+      "Tested · recorded 41.8% spot rebalancing and cancel paths",
+      "Unchanged source and numeric publisher defaults ran on raw BTC and ETH spot depth and prints. A separate order and wallet replay verified tick-sensitive admissions, immediate cancellation, all fills and realized results. Adapter rounding assumptions are explicit."
+    ]
+  ],
+  "results": [
+    {
+      "id": 1313,
+      "group": "FMZ 0.418 spot allocation / tick-respecting requests",
+      "period": "2025-04-29 04:00 to 2025-05-02 23:58 UTC",
+      "market": "Bybit BTCUSDT spot",
+      "currency": "USDT",
+      "exit": "Closed FIFO allocation reductions, including canceled partial reductions",
+      "interval": "1m latest public trade and full causal limit book",
+      "trades": 0,
+      "unsettled": 0,
+      "gross": 0.0,
+      "fees": 0.0,
+      "after_fees": 0.0,
+      "net": 0.0,
+      "execution": 0.0,
+      "funding": 0.0,
+      "gross_wins": 0,
+      "fee_wins": 0,
+      "net_wins": 0,
+      "gross_dd": 0.0,
+      "fee_dd": 0.0,
+      "net_dd": 0.0,
+      "net_dd_pct": 0.0
+    },
+    {
+      "id": 1313,
+      "group": "FMZ 0.418 spot allocation / adapter floors the price",
+      "period": "2025-04-29 04:00 to 2025-05-02 23:58 UTC",
+      "market": "Bybit BTCUSDT spot",
+      "currency": "USDT",
+      "exit": "Closed FIFO allocation reductions, including canceled partial reductions",
+      "interval": "1m latest public trade and full causal limit book",
+      "trades": 3,
+      "unsettled": 0,
+      "gross": -146.6166603,
+      "fees": 563.499063501,
+      "after_fees": -710.115723801,
+      "net": -710.115723801,
+      "execution": 0.0,
+      "funding": 0.0,
+      "gross_wins": 0,
+      "fee_wins": 0,
+      "net_wins": 0,
+      "gross_dd": 146.6166603,
+      "fee_dd": 710.115723801,
+      "net_dd": 710.115723801,
+      "net_dd_pct": 0.001656704087615099
+    },
+    {
+      "id": 1313,
+      "group": "FMZ 0.418 spot allocation / tick-respecting requests",
+      "period": "2025-04-29 04:00 to 2025-05-02 23:58 UTC",
+      "market": "Bybit ETHUSDT spot",
+      "currency": "USDT",
+      "exit": "Closed FIFO allocation reductions, including canceled partial reductions",
+      "interval": "1m latest public trade and full causal limit book",
+      "trades": 1251,
+      "unsettled": 1258,
+      "gross": 139.6949494,
+      "fees": 48.0588715168,
+      "after_fees": 91.6360778832,
+      "net": 91.6360778832,
+      "execution": 0.0,
+      "funding": 0.0,
+      "gross_wins": 940,
+      "fee_wins": 856,
+      "net_wins": 856,
+      "gross_dd": 42.1561935,
+      "fee_dd": 54.830858866,
+      "net_dd": 54.830858866,
+      "net_dd_pct": 0.0009584440493845288
+    }
+  ],
+  "cases": [
+    {
+      "symbol": "BTCUSDT",
+      "mode": "tick-respecting requests",
+      "orders": 5518,
+      "orders_with_fills": 0,
+      "fill_slices": 0,
+      "partial_canceled_orders_with_unrecorded_inventory_in_source": 0,
+      "rejections": {
+        "off observed price lattice": 5518
+      },
+      "marked_gross": "8740.0",
+      "marked_after_fees": "8740.0",
+      "marked_after_fee_drawdown": "9634.4",
+      "all_fees_usdt": "0",
+      "actual_quote_usdt": "50000",
+      "actual_base": "4",
+      "source_quote_usdt": "50000.0",
+      "source_base": "4.0",
+      "source_logged_profit_usdt": "8740",
+      "price_increment_on_tape": 0.1
+    },
+    {
+      "symbol": "BTCUSDT",
+      "mode": "adapter floors the price",
+      "orders": 5518,
+      "orders_with_fills": 3,
+      "fill_slices": 5,
+      "partial_canceled_orders_with_unrecorded_inventory_in_source": 3,
+      "rejections": {
+        "insufficient available modeled balance": 5515
+      },
+      "marked_gross": "2086.3397197000",
+      "marked_after_fees": "1522.8406561990",
+      "marked_after_fee_drawdown": "2461.4639528000",
+      "all_fees_usdt": "563.4990635010",
+      "actual_quote_usdt": "331186.0326869990",
+      "actual_base": "1.021948",
+      "source_quote_usdt": "50000.0",
+      "source_base": "4.0",
+      "source_logged_profit_usdt": "8740",
+      "price_increment_on_tape": 0.1
+    },
+    {
+      "symbol": "ETHUSDT",
+      "mode": "tick-respecting requests",
+      "orders": 5518,
+      "orders_with_fills": 2509,
+      "fill_slices": 2512,
+      "partial_canceled_orders_with_unrecorded_inventory_in_source": 7,
+      "rejections": {
+        "modeled minimum notional": 2380
+      },
+      "marked_gross": "551.4327672000",
+      "marked_after_fees": "456.0351998724",
+      "marked_after_fee_drawdown": "1345.9101089934",
+      "all_fees_usdt": "95.3975673276",
+      "actual_quote_usdt": "33583.1494766724",
+      "actual_base": "13.07064",
+      "source_quote_usdt": "33613.759357500094",
+      "source_base": "13.105829999999969",
+      "source_logged_profit_usdt": "551.4784329000395",
+      "price_increment_on_tape": 0.01
+    }
+  ],
+  "markets": [
+    {
+      "symbol": "BTCUSDT",
+      "start": 1745899200000,
+      "end": 1746230280000,
+      "interval": 60000,
+      "quote_lattice": 0.1,
+      "depth_inputs": [
+        {
+          "name": "2025-04-29_BTCUSDT_ob200.data.zip",
+          "records": 376875,
+          "snapshots": 2,
+          "sha256": "d01a9fbfe89d06dfd163c39256820f613f744ccbcb1857209ff165355182d327",
+          "first_ms": 1745895573947,
+          "last_ms": 1745971200947
+        },
+        {
+          "name": "2025-04-30_BTCUSDT_ob200.data.zip",
+          "records": 430706,
+          "snapshots": 2,
+          "sha256": "98c3d85fa22d062a578fe07f62964174042e26977a118de11a5e0ef09eb00d2b",
+          "first_ms": 1745971200947,
+          "last_ms": 1746057600947
+        },
+        {
+          "name": "2025-05-01_BTCUSDT_ob200.data.zip",
+          "records": 431274,
+          "snapshots": 2,
+          "sha256": "27e7d1a7005ef8d28e9c77285d2ea3544f3eb6a0b1f056cb90a59e29f99e6401",
+          "first_ms": 1746057600947,
+          "last_ms": 1746144000948
+        },
+        {
+          "name": "2025-05-02_BTCUSDT_ob200.data.zip",
+          "records": 431126,
+          "snapshots": 2,
+          "sha256": "208f38969450c69eae6025fc8d6191eecfbc1aa34d433e3bb5ce14150e7d483c",
+          "first_ms": 1746144000948,
+          "last_ms": 1746230400948
+        }
+      ],
+      "print_inputs": [
+        {
+          "name": "BTCUSDT_2025-04-29.csv.gz",
+          "records": 799121,
+          "sha256": "a679e1a001b046f29ca143c089167f6439362c07ee88813f6795618f92b78eb5"
+        },
+        {
+          "name": "BTCUSDT_2025-04-30.csv.gz",
+          "records": 775163,
+          "sha256": "950240e4798f83f029cbd4b507a8a782702645fbb2c3259bbb2fbc42717dfe24"
+        },
+        {
+          "name": "BTCUSDT_2025-05-01.csv.gz",
+          "records": 796323,
+          "sha256": "f4c95126b35e303d69dbd8d0aaa36f298c41cb097563b0d4b28c297cad491fd3"
+        },
+        {
+          "name": "BTCUSDT_2025-05-02.csv.gz",
+          "records": 872891,
+          "sha256": "d513d58b371c00d1668b1f7dfc5caad7c1982ec5ebb3889e1186bccfe2b224c7"
+        }
+      ],
+      "max_trade_age_ms": 19240,
+      "max_depth_age_ms": 253,
+      "sample_count": 5518,
+      "sha256": "dd114ee07357df0dd1afddf84c1450a3592f28949bc4b06d40011b914ab88647",
+      "independently_verified_depth_polls": 5518
+    },
+    {
+      "symbol": "ETHUSDT",
+      "start": 1745899200000,
+      "end": 1746230280000,
+      "interval": 60000,
+      "quote_lattice": 0.01,
+      "depth_inputs": [
+        {
+          "name": "2025-04-29_ETHUSDT_ob200.data.zip",
+          "records": 375198,
+          "snapshots": 2,
+          "sha256": "360c8f33f84b9660059d4a2baff1a70bf2d71405b19982f2c098f42eaf185909",
+          "first_ms": 1745895574159,
+          "last_ms": 1745971201159
+        },
+        {
+          "name": "2025-04-30_ETHUSDT_ob200.data.zip",
+          "records": 427931,
+          "snapshots": 2,
+          "sha256": "53d1fc08ec8ee4ba0b31e45049f675c78ed7ff128219e7c0200d4b4c98d13262",
+          "first_ms": 1745971201159,
+          "last_ms": 1746057601159
+        },
+        {
+          "name": "2025-05-01_ETHUSDT_ob200.data.zip",
+          "records": 427741,
+          "snapshots": 2,
+          "sha256": "db532e5290a60aae993e0cfa5de26451c29077e6e301565418670d252230a995",
+          "first_ms": 1746057601159,
+          "last_ms": 1746144001159
+        },
+        {
+          "name": "2025-05-02_ETHUSDT_ob200.data.zip",
+          "records": 427466,
+          "snapshots": 2,
+          "sha256": "7303d9226875b6f02d01e71bb743010ba7d3cbf52d5be976303a5b1cc5762458",
+          "first_ms": 1746144001159,
+          "last_ms": 1746230401159
+        }
+      ],
+      "print_inputs": [
+        {
+          "name": "ETHUSDT_2025-04-29.csv.gz",
+          "records": 483859,
+          "sha256": "b17980b7e8317d2c38414d5f85459c8c9173ff9b1770b37d1c7bc60335a5039e"
+        },
+        {
+          "name": "ETHUSDT_2025-04-30.csv.gz",
+          "records": 467618,
+          "sha256": "effe3fc0e85b41b827b417fa44a5c9bb9972f6784ab5b93ad86d08472e1f833c"
+        },
+        {
+          "name": "ETHUSDT_2025-05-01.csv.gz",
+          "records": 472373,
+          "sha256": "9686fd2b705a25583803500cfdabb92d51b615cd93638e5517db4c152fb62106"
+        },
+        {
+          "name": "ETHUSDT_2025-05-02.csv.gz",
+          "records": 395353,
+          "sha256": "2a23610b0cadeeb93c29a9c390cb02343bf06952b209c268473f41fe231e8be7"
+        }
+      ],
+      "max_trade_age_ms": 24381,
+      "max_depth_age_ms": 641,
+      "sample_count": 5518,
+      "sha256": "3be80492a05c7b84bdeccfbffe0007eb7a410a40f3b36790e9930dfadbaf394f",
+      "independently_verified_depth_polls": 5518
+    }
+  ],
+  "proof": {
+    "document_sha256": "efc92e109ad9ef2971a923be81ced1906e2f02563aa92e636a7c8dacaf297c56",
+    "source_sha256": "84a36989660de992987a0b4d503b594e2568e5ee3143e4b20ab4c3c792b399b3",
+    "worker_sha256": "ed3ca698815b6fe9a9724e5cd57d08b6888a410feda85a3a19658d7efb3d0fa6",
+    "publisher_parameters_sha256": "1eabfc92ab1cd9192e0476d828b3c6cb1e478645ed82bab55d56329c8845d8b7",
+    "receipt_sha256": "8ac05ae103019873722cb6cd7e90c4782e6a361a6659fbb315e10763b40c7f37",
+    "stager_sha256": "0193065d3029022c958ddeb2c78ff5630ca739b8170f92aea1b5fd9ca650523d",
+    "verifier_sha256": "f1321d7a8308d45e7fcfa74c1b7cefa65c3ae5a0f630fb77af085b261b336ceb"
+  },
+  "scope": "Publisher left date, instrument and starting wallet unspecified. Alternative archived Bybit spot scopes use seeded inventory and cash, actual latest trade and admission books, exchange-model 5 USDT minimum and 0.20% quote fees. The zero-latency host lets source cancellation remove every unmatched remainder immediately. One model requires published requests to align to the observed price lattice. The tick-floor adapter is a sensitivity for instruments whose observed tick exceeds the source slide. FIFO initially values seeded inventory at first source-marked price. Marked P&L separately reprices all held inventory. The strategy logging balances omit canceled partial fills and exchange fees.",
+  "source": {
+    "publisher": "https://www.fmz.com/strategy/10744",
+    "order_codes": "https://www.fmz.com/syntax-guide/var/order_state",
+    "order_fields": "https://www.fmz.com/syntax-guide/struct/order"
+  }
+}
