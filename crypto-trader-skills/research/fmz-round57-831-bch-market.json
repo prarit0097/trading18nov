@@ -1,0 +1,232 @@
+{
+  "schema": "fmz_archived_market_eligibility_diagnostic_v1",
+  "coverage": [
+    [
+      831,
+      "Pending · BCH-quoted venue tape and order lifecycle",
+      "Unmodified source accepts BTC_BCH and ETH_BCH but suppresses the same entry on USDT and reversed BCH_BTC markets. A dated CoinEx API capture verifies ETHBCH and the distinct BCHBTC market. No direct timestamped BCH-quoted quote/aggressor tape and matching historical venue configuration were recovered."
+    ]
+  ],
+  "results": [],
+  "source": {
+    "author": "quant777",
+    "published": "2019-07-16",
+    "author_page": "https://www.fmz.com/strategy/157366",
+    "pinned_document": "https://raw.githubusercontent.com/fmzquant/strategies/7853bb2bf262c4567ac238d3552d97f0e50cb801/RSI%E7%BB%9F%E8%AE%A1%E5%A5%97%E5%88%A9%E7%AD%96%E7%95%A5.md",
+    "document_sha256": "6e961cda6ce0aff8ebce453c43fb5be201d0602ad68b5265c22be06fa242e27f",
+    "source_sha256": "fe44700e0efdff4e39e12f25c0999564a3b99e4f7f4041dbfe2061ab53e292ed",
+    "implemented_markets": [
+      "BTC_BCH",
+      "ETH_BCH",
+      "XRP_BCH",
+      "EOS_BCH",
+      "LTC_BCH",
+      "DASH_BCH",
+      "CET_BCH"
+    ],
+    "lifecycle": {
+      "units": "1 BCH treasury assumption and per-exchange account balance",
+      "signal": "RSI(6) rising by >1 with prior RSI <=65, then ATR(20)-based size capped by available quote",
+      "max_adds_including_entry": 4,
+      "order_rule": "GetDepth is required at runtime, but the computed midpoint is unused. Sends limits at ticker Last.",
+      "order_wait_ms": 120000,
+      "close_rule": "When stop or RSI>=60 fires, try limit sell, query execution, cancel an open remainder and market-sell a remaining amount above the pair minimum.",
+      "ledger": "The hardcoded 0.0005 is informational approximate P&L, not proof of venue charges.",
+      "clock": "GetRecords uses configured timeframe. No historical market/session preset is supplied."
+    }
+  },
+  "source_decision_control": {
+    "document_sha256": "6e961cda6ce0aff8ebce453c43fb5be201d0602ad68b5265c22be06fa242e27f",
+    "source_sha256": "fe44700e0efdff4e39e12f25c0999564a3b99e4f7f4041dbfe2061ab53e292ed",
+    "checks": [
+      {
+        "currency": "BTC_BCH",
+        "depth_reads": 1,
+        "order_intents": [
+          {
+            "side": "buy",
+            "price": 30,
+            "quantity": 0.03166667
+          }
+        ]
+      },
+      {
+        "currency": "ETH_BCH",
+        "depth_reads": 1,
+        "order_intents": [
+          {
+            "side": "buy",
+            "price": 30,
+            "quantity": 0.03166667
+          }
+        ]
+      },
+      {
+        "currency": "BTC_USDT",
+        "depth_reads": 1,
+        "order_intents": []
+      },
+      {
+        "currency": "ETH_USDT",
+        "depth_reads": 1,
+        "order_intents": []
+      },
+      {
+        "currency": "BCH_BTC",
+        "depth_reads": 1,
+        "order_intents": []
+      }
+    ],
+    "scope": "Positive-signal synthetic branch control. No venue requests, fills, executions, positions, or performance."
+  },
+  "direct_market_metadata": {
+    "venue": "CoinEx",
+    "capture_time": "2020-12-20T08:35:48Z",
+    "capture_page": "https://github.com/ccxt/ccxt/issues/8137",
+    "capture_sha256": "cf9cc10bed4c3d0ccc329ddd20ef40881b5a6345bd262943d2bc5d622a61c7c0",
+    "public_api": "https://docs.coinex.com/api/v1/spot/",
+    "capture_scope": "Published first-hand v1 market/info response snapshot, just the selected market fields. Historical strategy venue, fees, or date cannot be assigned from this capture.",
+    "markets": {
+      "BTCBCH": null,
+      "ETHBCH": {
+        "name": "ETHBCH",
+        "min_amount": "0.005",
+        "maker_fee_rate": "0.002",
+        "taker_fee_rate": "0.002",
+        "pricing_name": "BCH",
+        "pricing_decimal": 8,
+        "trading_name": "ETH",
+        "trading_decimal": 8
+      },
+      "BCHBTC": {
+        "name": "BCHBTC",
+        "min_amount": "0.005",
+        "maker_fee_rate": "0.002",
+        "taker_fee_rate": "0.002",
+        "pricing_name": "BTC",
+        "pricing_decimal": 8,
+        "trading_name": "BCH",
+        "trading_decimal": 8
+      },
+      "CETBCH": {
+        "name": "CETBCH",
+        "min_amount": "500",
+        "maker_fee_rate": "0.002",
+        "taker_fee_rate": "0.002",
+        "pricing_name": "BCH",
+        "pricing_decimal": 8,
+        "trading_name": "CET",
+        "trading_decimal": 8
+      }
+    }
+  },
+  "data_checks": {
+    "market_history_page": "https://www.coinex.com/en/markets/history",
+    "market_history_frontend_version": "https://www.coinex.com/_nuxt3/Ccdh5Oba00.js",
+    "fmz_published_data_scope": "https://www.fmz.com/user-guide/backtesting-system/supported-languages-and-exchanges",
+    "matched_fmz_queries": [
+      {
+        "key": "fmz:CoinEx:BTC_BCH:60000",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=CoinEx&depth=5&trades=0&custom=0&period=60000&symbol=BTC_BCH&to=1563238800&from=1563235200",
+        "http_status": 500,
+        "bytes": 25,
+        "sha256": "edf7a1fba4f716065f1db811d5bdd87c76a55c0fd81b9760b698e1f48246f9a2"
+      },
+      {
+        "key": "fmz:CoinEx:BTC_BCH:1000",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=CoinEx&depth=5&trades=1&custom=0&period=1000&symbol=BTC_BCH&to=1563238800&from=1563235200",
+        "http_status": 500,
+        "bytes": 25,
+        "sha256": "edf7a1fba4f716065f1db811d5bdd87c76a55c0fd81b9760b698e1f48246f9a2"
+      },
+      {
+        "key": "fmz:CoinEx:ETH_BCH:60000",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=CoinEx&depth=5&trades=0&custom=0&period=60000&symbol=ETH_BCH&to=1563238800&from=1563235200",
+        "http_status": 500,
+        "bytes": 25,
+        "sha256": "9128d9bf8e104b590053353aef3ba6dd531a5c5feb67818fc874056531b18115"
+      },
+      {
+        "key": "fmz:CoinEx:ETH_BCH:1000",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=CoinEx&depth=5&trades=1&custom=0&period=1000&symbol=ETH_BCH&to=1563238800&from=1563235200",
+        "http_status": 500,
+        "bytes": 25,
+        "sha256": "9128d9bf8e104b590053353aef3ba6dd531a5c5feb67818fc874056531b18115"
+      },
+      {
+        "key": "fmz:Coinex:BTC_BCH:60000",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Coinex&depth=5&trades=0&custom=0&period=60000&symbol=BTC_BCH&to=1563238800&from=1563235200",
+        "http_status": 500,
+        "bytes": 25,
+        "sha256": "edf7a1fba4f716065f1db811d5bdd87c76a55c0fd81b9760b698e1f48246f9a2"
+      },
+      {
+        "key": "fmz:Coinex:ETH_BCH:60000",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Coinex&depth=5&trades=0&custom=0&period=60000&symbol=ETH_BCH&to=1563238800&from=1563235200",
+        "http_status": 500,
+        "bytes": 25,
+        "sha256": "9128d9bf8e104b590053353aef3ba6dd531a5c5feb67818fc874056531b18115"
+      },
+      {
+        "key": "fmz:coinex:BTC_BCH:60000",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=coinex&depth=5&trades=0&custom=0&period=60000&symbol=BTC_BCH&to=1563238800&from=1563235200",
+        "http_status": 500,
+        "bytes": 25,
+        "sha256": "edf7a1fba4f716065f1db811d5bdd87c76a55c0fd81b9760b698e1f48246f9a2"
+      },
+      {
+        "key": "fmz:coinex:ETH_BCH:60000",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=coinex&depth=5&trades=0&custom=0&period=60000&symbol=ETH_BCH&to=1563238800&from=1563235200",
+        "http_status": 500,
+        "bytes": 25,
+        "sha256": "9128d9bf8e104b590053353aef3ba6dd531a5c5feb67818fc874056531b18115"
+      }
+    ],
+    "working_fmz_bar_control": {
+      "key": "fmz:Binance:BTC_USDT:60000",
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Binance&depth=5&trades=0&custom=0&period=60000&symbol=BTC_USDT&to=1563238800&from=1563235200",
+      "http_status": 200,
+      "bytes": 3788,
+      "sha256": "1d9f40f0411d165e01db0e2e1a64ea50b3c306d29c6969ad39c83a1c4f29b22c",
+      "schema": [
+        "time",
+        "open",
+        "high",
+        "low",
+        "close",
+        "vol"
+      ],
+      "data_count": 61,
+      "first": [
+        1563235200000,
+        1083378,
+        1085062,
+        1080192,
+        1085062,
+        9013067
+      ],
+      "last": [
+        1563238800000,
+        1090904,
+        1093300,
+        1090900,
+        1092514,
+        3480644
+      ]
+    },
+    "archive_probe_receipt": {
+      "file": "probe-receipt.json",
+      "sha256": "d1cec36fa37f6e94eafb4ae9069414e070dd1a3d71a6a8f1bccb02f7332da932",
+      "requests": 47
+    },
+    "limits": "CoinEx archive requests returned no downloadable file even for BTCUSDT controls. No individual archive absence is established by those results. The unauthenticated third-party hourly controls returned 401."
+  },
+  "reproduce": {
+    "market_probes": "python probe831.py probe-receipt.json",
+    "decision_control": "node decision831.cjs 831.md decisions-first.json; node decision831.cjs 831.md decisions-repeat.json",
+    "report": "python report831.py <scratch-directory> after saving the CCXT issue API response as ccxt-8137.json",
+    "decision_verifier_sha256": "d45feee0d2e540acc2012af5c0c16796bbba921432ba34b9da78763637c9fec2",
+    "decision_receipt_sha256": "bb8e56e26c1d12c8199ca05ec8ae98f3f5796c149ea8fe345ce9516397ae575a",
+    "market_probe_verifier_sha256": "034960cb4b15721a4716564ec1c35c1f9a14364364d2c6fbf768731d1f487a31"
+  }
+}

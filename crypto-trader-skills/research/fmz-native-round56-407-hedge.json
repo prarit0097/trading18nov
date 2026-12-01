@@ -1,0 +1,290 @@
+{
+  "schema": "FMZ recorded two-market hedge replay",
+  "coverage": [
+    [
+      407,
+      "Tested · default chart mode and recorded SMA spot rotation",
+      "The unchanged BOLL default plotted and sent no orders. The exact alternative SMA branch with the published FMZ spot library completed one matched BTC/ETH rotation on archived Bybit books and signed prints, with one sub-minimum ETH residual. Publisher deployment settings were unavailable and modeled scope is explicit."
+    ]
+  ],
+  "results": [
+    {
+      "id": 407,
+      "group": "Original FMZ hedge / BOLL default",
+      "period": "2025-04-29 04:00 to 2025-05-02 23:58 UTC",
+      "market": "Bybit BTCUSDT and ETHUSDT spot",
+      "currency": "USDT",
+      "interval": "500ms causal paired BBO, source hour accumulator",
+      "exit": "Published BOLL mode plots the ratio without trading",
+      "trades": 0,
+      "unsettled": 0,
+      "gross": 0.0,
+      "fees": 0.0,
+      "after_fees": 0.0,
+      "net": 0.0,
+      "execution": 0,
+      "funding": 0.0,
+      "gross_wins": 0,
+      "fee_wins": 0,
+      "net_wins": 0,
+      "gross_dd": 0.0,
+      "fee_dd": 0.0,
+      "net_dd": 0.0,
+      "net_dd_pct": 0.0
+    },
+    {
+      "id": 407,
+      "group": "Original FMZ hedge / SMA alternative",
+      "period": "2025-04-29 04:00 to 2025-05-02 23:58 UTC",
+      "market": "Bybit BTCUSDT and ETHUSDT spot",
+      "currency": "USDT",
+      "interval": "500ms causal paired BBO, source hour accumulator",
+      "exit": "Source opposite SMA crossover / matched BTC and ETH legs",
+      "trades": 1,
+      "unsettled": 1,
+      "gross": -7.4789169,
+      "fees": 71.4301925682,
+      "after_fees": -78.9091094682,
+      "net": -78.9091094682,
+      "execution": 0,
+      "funding": 0.0,
+      "gross_wins": 0,
+      "fee_wins": 0,
+      "net_wins": 0,
+      "gross_dd": 7.4789169,
+      "fee_dd": 78.9091094682,
+      "net_dd": 78.9091094682,
+      "net_dd_pct": 0.0006211815332650952
+    }
+  ],
+  "scope": {
+    "publisher": "https://www.fmz.com/strategy/48536",
+    "template": "https://www.fmz.com/bbs-topic/483",
+    "model": "Alternate historical Bybit spot market, two wallets funded with 50,000 USDT each, 15 ETH seed, immediate order admission using archived BBO size, 500ms retries, 5 units max per order, no limit slide, modeled 0.20% quote fee per fill. Remainders persist until original library cancel and can fill strictly through their limit from observed signed non-RPI trades. No private queue ranks were observed.",
+    "observable": "The author only identifies BTC/ETH and the mode; venue, initial inventory and original library config are unspecified. Closed P&L allocates fees by matched leg size; retained ETH inventory is 0.00003 ETH below seed. Drawdown is measured at the closed rotation relative to starting two-wallet value.",
+    "accumulator": "The source resets divisor to one and sum to zero after each hourly roll. The first partial-hour observation is divided by two, which accounts for the sharp fast/slow changes at the recorded exit. Exact source behavior was retained."
+  },
+  "admissions": [
+    {
+      "id": 1,
+      "start": 1746165600500,
+      "asset": 1,
+      "amount": 5,
+      "indicators": {
+        "sma_10": [
+          52.28497240443212,
+          52.32564305636396
+        ],
+        "sma_60": [
+          52.3094972495841,
+          52.31914798301326
+        ]
+      },
+      "end": 1746165606000,
+      "outcome": {
+        "price": 1827.353,
+        "amount": 5
+      }
+    },
+    {
+      "id": 2,
+      "start": 1746165606000,
+      "asset": 0,
+      "amount": 0.09,
+      "indicators": {
+        "sma_10": [
+          52.28497240443212,
+          52.32564305636396
+        ],
+        "sma_60": [
+          52.3094972495841,
+          52.31914798301326
+        ]
+      },
+      "end": 1746165607000,
+      "outcome": {
+        "price": 96872.7577,
+        "amount": 0.09
+      }
+    },
+    {
+      "id": 3,
+      "start": 1746169201000,
+      "asset": 1,
+      "amount": 5,
+      "indicators": {
+        "sma_10": [
+          52.32292393811622,
+          49.73789651295843
+        ],
+        "sma_60": [
+          52.31869479663863,
+          51.889253023314424
+        ]
+      },
+      "end": 1746169203500,
+      "outcome": {
+        "price": 1835.6923,
+        "amount": 5
+      }
+    },
+    {
+      "id": 4,
+      "start": 1746169203500,
+      "asset": 0,
+      "amount": 0.09,
+      "indicators": {
+        "sma_10": [
+          52.32292393811622,
+          49.73789651295843
+        ],
+        "sma_60": [
+          52.31869479663863,
+          51.889253023314424
+        ]
+      },
+      "end": 1746169204500,
+      "outcome": {
+        "price": 96459.8933,
+        "amount": 0.09
+      }
+    }
+  ],
+  "verification": {
+    "tapes": [
+      {
+        "symbol": "BTCUSDT",
+        "start": 1745899200000,
+        "end_exclusive": 1746230280000,
+        "interval_ms": 500,
+        "archives": [
+          {
+            "file": "2025-04-29_BTCUSDT_ob200.data.zip",
+            "sha256": "d01a9fbfe89d06dfd163c39256820f613f744ccbcb1857209ff165355182d327",
+            "messages": 376875,
+            "snapshots": 2,
+            "duplicate_boundary_snapshot": 0,
+            "first_ms": 1745895573947,
+            "last_ms": 1745971200947
+          },
+          {
+            "file": "2025-04-30_BTCUSDT_ob200.data.zip",
+            "sha256": "98c3d85fa22d062a578fe07f62964174042e26977a118de11a5e0ef09eb00d2b",
+            "messages": 430706,
+            "snapshots": 2,
+            "duplicate_boundary_snapshot": 1,
+            "first_ms": 1745971200947,
+            "last_ms": 1746057600947
+          },
+          {
+            "file": "2025-05-01_BTCUSDT_ob200.data.zip",
+            "sha256": "27e7d1a7005ef8d28e9c77285d2ea3544f3eb6a0b1f056cb90a59e29f99e6401",
+            "messages": 431274,
+            "snapshots": 2,
+            "duplicate_boundary_snapshot": 1,
+            "first_ms": 1746057600947,
+            "last_ms": 1746144000948
+          },
+          {
+            "file": "2025-05-02_BTCUSDT_ob200.data.zip",
+            "sha256": "208f38969450c69eae6025fc8d6191eecfbc1aa34d433e3bb5ce14150e7d483c",
+            "messages": 431126,
+            "snapshots": 2,
+            "duplicate_boundary_snapshot": 1,
+            "first_ms": 1746144000948,
+            "last_ms": 1746230400948
+          }
+        ],
+        "age_ms": {
+          "median": 152,
+          "p99": 153,
+          "max": 753,
+          "above_2000": 0
+        },
+        "samples": 662160,
+        "sha256": "c391ac09c6228eea8e67e08d4b9ca6ea8943f219b32d51f775659b7f63bb118b"
+      },
+      {
+        "symbol": "ETHUSDT",
+        "start": 1745899200000,
+        "end_exclusive": 1746230280000,
+        "interval_ms": 500,
+        "archives": [
+          {
+            "file": "2025-04-29_ETHUSDT_ob200.data.zip",
+            "sha256": "360c8f33f84b9660059d4a2baff1a70bf2d71405b19982f2c098f42eaf185909",
+            "messages": 375198,
+            "snapshots": 2,
+            "duplicate_boundary_snapshot": 0,
+            "first_ms": 1745895574159,
+            "last_ms": 1745971201159
+          },
+          {
+            "file": "2025-04-30_ETHUSDT_ob200.data.zip",
+            "sha256": "53d1fc08ec8ee4ba0b31e45049f675c78ed7ff128219e7c0200d4b4c98d13262",
+            "messages": 427931,
+            "snapshots": 2,
+            "duplicate_boundary_snapshot": 1,
+            "first_ms": 1745971201159,
+            "last_ms": 1746057601159
+          },
+          {
+            "file": "2025-05-01_ETHUSDT_ob200.data.zip",
+            "sha256": "db532e5290a60aae993e0cfa5de26451c29077e6e301565418670d252230a995",
+            "messages": 427741,
+            "snapshots": 2,
+            "duplicate_boundary_snapshot": 1,
+            "first_ms": 1746057601159,
+            "last_ms": 1746144001159
+          },
+          {
+            "file": "2025-05-02_ETHUSDT_ob200.data.zip",
+            "sha256": "7303d9226875b6f02d01e71bb743010ba7d3cbf52d5be976303a5b1cc5762458",
+            "messages": 427466,
+            "snapshots": 2,
+            "duplicate_boundary_snapshot": 1,
+            "first_ms": 1746144001159,
+            "last_ms": 1746230401159
+          }
+        ],
+        "age_ms": {
+          "median": 140,
+          "p99": 141,
+          "max": 1141,
+          "above_2000": 0
+        },
+        "samples": 662160,
+        "sha256": "2e1a8f6c7d190853ed8121ebc419b6a66b96e633fc5d861a82961a8429e26f16"
+      }
+    ],
+    "signed_sha256": [
+      "d513d58b371c00d1668b1f7dfc5caad7c1982ec5ebb3889e1186bccfe2b224c7",
+      "2a23610b0cadeeb93c29a9c390cb02343bf06952b209c268473f41fe231e8be7"
+    ],
+    "signed_counts": [
+      872891,
+      395353
+    ],
+    "engine_sha256": "10759660cb8d8979176908703326e8e2a83d9f25edc31e11e0b22330f7d3b483",
+    "source_sha256": "0d9b4c91e5410418aba1a3f8c1900eb7d4e17b2a152276b1953a0c78286dbd65",
+    "document_sha256": "1ee3bc330a6eea366b2e89bf0652c13b395f19331bc915301c11245ead444397",
+    "worker_sha256": "55411751a426e2801f26bf417cd134dcd0323b8ba954cca855a5d6dde299e0c0",
+    "host_sha256": "2182f3d10e04e0746a02a26a883657b65d89de8ec2cdb95a25f72c583499e34a",
+    "template_sha256": "645145f2317682c13bfadf50dd35d095f7f2ccd73782e01a3d0787ec771f20e3",
+    "receipt_sha256": "15085648851d87b593d3701314ec0b8776e93e6e2d7a548c4ae6c2172a57e4e6",
+    "stager_sha256": "865b0886ce47d87f6d46fcb4ee494163da0b6d1b5789c6297d5e78c862f71507",
+    "verifier_sha256": "a8e8229ae7918132331c8dc5d943f64b7727604eafdce7191f2221a0870aafb6",
+    "raw_order_books": 8,
+    "raw_maker_prints": 12,
+    "fill_slices": 20,
+    "final_cash_usdt": [
+      "49962.842132",
+      "49958.3035822646"
+    ],
+    "final_base": [
+      "0.00",
+      "14.99997"
+    ],
+    "clock_start": "2025-04-29T04:00:00+00:00"
+  }
+}

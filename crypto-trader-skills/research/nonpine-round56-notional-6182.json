@@ -1,0 +1,155 @@
+{
+  "coverage": [
+    [
+      6182,
+      "Protocol history and rules needed",
+      "Actual ETH/ezETH Notional collateral, fixed borrowing, share mint and complete redemption were reconstructed for May 7?15, 2024. Renzo Season 2 confirms this Balancer/Aura pool was eligible. The historical Notional worker emits effective exposure but no campaign credits or REZ conversion attributable to the exact position. The point-inclusive result remains unresolved."
+    ]
+  ],
+  "results": [],
+  "exact_case": {
+    "chain_id": 1,
+    "vault": "0x914255c0c289aea36e378ebb5e28293b5ed278ca",
+    "notional_proxy": "0x6e7058c91f85e0f6db4fc9da2ca41241f5e4263f",
+    "quote": "ETH",
+    "balancer_pool_id": "0x596192bb6e41802428ac943d2f1476c1af25cc0e000000000000000000000659",
+    "entry_tx": "0xe772cf8351aec787df0f123842b52c7de5566e18e0b0be9bf30b35a65208e335",
+    "entry_at_utc": "2024-05-07T16:34:23+00:00",
+    "entry_height": 19819411,
+    "exit_tx": "0x39c16c87c2c4b75f5edf73d7f682c7dec32713e411af893f8a4d178056d22832",
+    "exit_at_utc": "2024-05-15T17:18:59+00:00",
+    "exit_height": 19876828,
+    "maturity_unix": 1718496000,
+    "fixed_face_debt_1e8": 2462840791,
+    "raw_shares": 2955557464,
+    "position_snapshots": {
+      "19819410": {
+        "debt_1e8": 0,
+        "maturity_unix": 0,
+        "shares_raw": 0,
+        "account": "0x84fb91bf7c2934d6dc76d94a920f91518803ec04",
+        "temp_cash_balance": 0,
+        "last_update_unix": 0
+      },
+      "19819411": {
+        "debt_1e8": -2462840791,
+        "maturity_unix": 1718496000,
+        "shares_raw": 2955557464,
+        "account": "0x84fb91bf7c2934d6dc76d94a920f91518803ec04",
+        "temp_cash_balance": 0,
+        "last_update_unix": 1715099663
+      },
+      "19876827": {
+        "debt_1e8": -2462840791,
+        "maturity_unix": 1718496000,
+        "shares_raw": 2955557464,
+        "account": "0x84fb91bf7c2934d6dc76d94a920f91518803ec04",
+        "temp_cash_balance": 0,
+        "last_update_unix": 1715099663
+      },
+      "19876828": {
+        "debt_1e8": 0,
+        "maturity_unix": 0,
+        "shares_raw": 0,
+        "account": "0x84fb91bf7c2934d6dc76d94a920f91518803ec04",
+        "temp_cash_balance": 0,
+        "last_update_unix": 1715099663
+      }
+    },
+    "cashflows_wei": {
+      "entry_wallet_deposit": 5000000000000000000,
+      "entered_pool": 29124474420000000000,
+      "net_borrow_proceeds": 24124474420000000000,
+      "exit_pool": 29214632885599407084,
+      "debt_repaid": 24250467640000000000,
+      "wallet_redemption_receipt": 4964165245599407084,
+      "pool_net_change_before_financing_and_gas": 90158465599407084,
+      "realized_gross_financing_cash_cost": 125993220000000000,
+      "cash_pnl_after_embedded_swap_and_financing_costs_before_gas": -35834754400592916,
+      "opening_gas": 8948440596988152,
+      "closing_gas": 8732157695602432,
+      "cash_pnl_after_gas_without_points": -53515352693183500
+    },
+    "cashflows_eth": {
+      "entry_wallet_deposit": "5.000000000000000000",
+      "entered_pool": "29.124474420000000000",
+      "net_borrow_proceeds": "24.124474420000000000",
+      "exit_pool": "29.214632885599407084",
+      "debt_repaid": "24.250467640000000000",
+      "wallet_redemption_receipt": "4.964165245599407084",
+      "pool_net_change_before_financing_and_gas": "0.090158465599407084",
+      "realized_gross_financing_cash_cost": "0.125993220000000000",
+      "cash_pnl_after_embedded_swap_and_financing_costs_before_gas": "-0.035834754400592916",
+      "opening_gas": "0.008948440596988152",
+      "closing_gas": "0.008732157695602432",
+      "cash_pnl_after_gas_without_points": "-0.053515352693183500"
+    },
+    "trace_paths": {
+      "deposit": [],
+      "entry_collateral_and_borrow_proceeds": [
+        0,
+        0,
+        7
+      ],
+      "entry_pool": [
+        0,
+        0,
+        9,
+        0,
+        1
+      ],
+      "exit_pool": [
+        0,
+        0,
+        3,
+        0,
+        2,
+        3
+      ],
+      "exit_redeem": [
+        0,
+        0,
+        3,
+        0,
+        4
+      ],
+      "exit_repayment": [
+        0,
+        0,
+        3,
+        0,
+        5
+      ]
+    },
+    "note": "Cashflow sample for evidence. Pool swaps and financing are embedded actual executions. No points-inclusive P&L, win rate or drawdown is reported. A one-position loss before rewards cannot establish the sign of returns after rewards."
+  },
+  "campaign": {
+    "season": "Renzo ezPoints Season 2",
+    "official_period": "2024-04-26 through 2024-07-26",
+    "official_pool_multiplier": 4,
+    "announced_campaign_allocation_rez": 500000000,
+    "eligibility": "Official pool linkage and points multiplier are established, not this account's qualifying allocated points. The verified historical Notional points-worker computes effective wallet balance for the exact pool by pro-rating account shares into pool token exposure at a given block. The source and indexed ERC-20 transfer lookup disclose no actual Renzo credit, snapshot attribution or attributable conversion for this specific leveraged position.",
+    "claim_link_test": "Official legacy claim homepage lookup failed DNS on this host. The Ethereum REZ transfer index for the exact participant returned zero rows. These are scoped access results and are not evidence of zero point earnings or zero redemption across the whole program.",
+    "remaining_requirements": [
+      "Authoritative Season 2 historical user point snapshots or position-attributed source data for this exact vault",
+      "Verified claim, distribution or ineligibility tied to the matched leveraged position, distinguished from other routes to rewards",
+      "Realized reward cash value or an explicitly historical conversion mark with associated costs"
+    ]
+  },
+  "sources": {
+    "original_strategy": "https://docs.notional.finance/notional-v3/product-guides/leveraged-points-farming",
+    "historical_vault_governance": "https://forum.notional.finance/t/nip-73-increase-max-capacity-on-eth-ezeth-leveraged-vault-mainnet/181",
+    "campaign_and_same_pool": "https://docs.renzoprotocol.com/docs/status-campaigns/renzo-ezpoints-closed/season-2",
+    "rez_token": "https://docs.renzoprotocol.com/docs/rez/tokenomics",
+    "archived_active_worker_april": "https://github.com/notional-finance/notional-monorepo/blob/5c6e2e6fa8f515b1559172a583abc2a7326b4eef/apps/points/src/calculate-points.ts",
+    "archived_active_worker_may": "https://github.com/notional-finance/notional-monorepo/blob/48cbbefde806a90328a316b9715cbcf3e0b32cb6/apps/points/src/calculate-points.ts",
+    "current_worker": "https://github.com/notional-finance/notional-monorepo/blob/cff15de4b098d101b2a023732efd242496c42888/apps/points/src/calculate-points.ts",
+    "vault_actions": "https://github.com/notional-finance/contracts-v3/blob/ae20d99ebfb0b14cf7b08421722b85849fb11edf/contracts/external/actions/VaultAccountAction.sol",
+    "position_tuple": "https://github.com/notional-finance/contracts-v3/blob/ae20d99ebfb0b14cf7b08421722b85849fb11edf/contracts/global/Types.sol#L667-L677",
+    "opening_receipt": "https://etherscan.io/tx/0xe772cf8351aec787df0f123842b52c7de5566e18e0b0be9bf30b35a65208e335",
+    "closing_receipt": "https://etherscan.io/tx/0x39c16c87c2c4b75f5edf73d7f682c7dec32713e411af893f8a4d178056d22832",
+    "eth_rez_transfer_probe": "https://eth.blockscout.com/api/v2/addresses/0x84fb91bf7c2934d6dc76d94a920f91518803ec04/token-transfers?type=ERC-20&token=0x3b50805453023a91a8bf641e279401a0b23fa6f9",
+    "archive_rpc": "https://docs-demo.quiknode.pro/",
+    "exit_receipt_cross_check_rpc": "https://1rpc.io/eth"
+  }
+}

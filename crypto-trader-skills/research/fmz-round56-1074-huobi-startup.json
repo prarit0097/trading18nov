@@ -1,0 +1,202 @@
+{
+  "id": 1074,
+  "name": "WR-突破马丁",
+  "classification": "Excluded · archived venue fails source startup",
+  "reason": "The saved three-market Huobi configuration reaches the source’s unsupported-venue branch. It skips the only instrument-metadata initialization and raises a NameError on its first BTC iteration before submitting or changing an order. Fixing this would require a new venue adapter or a separately authorized Binance deployment.",
+  "metrics": null,
+  "source": {
+    "url": "https://raw.githubusercontent.com/fmzquant/strategies/7853bb2bf262c4567ac238d3552d97f0e50cb801/WR-%E7%AA%81%E7%A0%B4%E9%A9%AC%E4%B8%81.md",
+    "published_page": "https://www.fmz.com/strategy/301145",
+    "page_probe": "HTTP 403 locally, 404 through web fetch",
+    "revision": "7853bb2bf262c4567ac238d3552d97f0e50cb801",
+    "file": "1074.md",
+    "sha256": "8caf41985183415a917199dafc9059c1468970148cfb66311edfefa456c026fb",
+    "script_sha256": "87c6afcc74835ce447451c81cc98919842debdd756d22a738954fd15b9259bce",
+    "preset_markdown_lines": [
+      38,
+      43
+    ],
+    "binance_only_init_markdown_lines": [
+      198,
+      222
+    ],
+    "unguarded_main_init_markdown_line": 239,
+    "startup_failure_markdown_line": 392
+  },
+  "preset": {
+    "dates_as_written": [
+      "2021-03-19 05:00:00",
+      "2021-03-21 00:00:00"
+    ],
+    "chart_and_base": "15m",
+    "markets": [
+      {
+        "eid": "Futures_HuobiDM",
+        "currency": "BTC_USD"
+      },
+      {
+        "eid": "Futures_HuobiDM",
+        "currency": "ETH_USD",
+        "stocks": 300
+      },
+      {
+        "eid": "Futures_HuobiDM",
+        "currency": "EOS_USD",
+        "stocks": 5000
+      }
+    ],
+    "parameters": {
+      "period": 15,
+      "marginLevel": 20,
+      "baseAmount": 10,
+      "WRperiod": 14,
+      "zhiy": 100,
+      "zhis": 100,
+      "autoMoveStocks": false,
+      "maxBuc": 10
+    },
+    "archived_unused_arg": {
+      "openConMode": null
+    }
+  },
+  "native": {
+    "engine_source": "https://github.com/fmzquant/backtest_python/tree/b6cd4d12f15d88c48d3b416510ca9e48d2e46da7",
+    "engine": {
+      "file": "official_fmz_python.py",
+      "sha256": "836dcbb307e38d64cb99c7de53733e07c4fa8319fc1d3be9e48583929e1e1208"
+    },
+    "backend": {
+      "file": "depends/backtest_py_windows_64bit.so",
+      "sha256": "504c312b9b4b410e84c9812298964becc7ae669f253fa0790480330661b212c0"
+    },
+    "sandbox_launcher": {
+      "file": "nonpine_sandbox.ps1",
+      "sha256": "c8c2ed862cf0f65d7c4d53a3926608eb2b8eb5c37861c944fbf04def9eaf5396"
+    },
+    "verifier": {
+      "file": "native1074.py",
+      "sha256": "0227d8f369c98c8623f7fc5eb09735417a34219f5edbfab9f4a4bed10c454485"
+    },
+    "cold_feed_receipt": {
+      "file": "native1074-first.json",
+      "sha256": "3c0cab9499064d6815c6341824b9024d6e0b1e6cdbd47a31b65737ede5769f44"
+    },
+    "audited_receipt": {
+      "file": "native1074-audited.json",
+      "sha256": "7d63ffd27c12762b69ac073bb10bdf5bd8f15df0f17169d3d70e514e3cf4a32c"
+    },
+    "matching_repeat_receipt": {
+      "file": "native1074.json",
+      "sha256": "7d63ffd27c12762b69ac073bb10bdf5bd8f15df0f17169d3d70e514e3cf4a32c"
+    },
+    "error": "name 'allCoinData' is not defined",
+    "calls": [
+      [
+        "BTC_USD",
+        "GetAccount",
+        {
+          "Balance": 10000.0,
+          "FrozenBalance": 0.0,
+          "Stocks": 3.0,
+          "FrozenStocks": 0.0,
+          "Equity": 10000.0,
+          "UPnL": 0.0
+        }
+      ],
+      [
+        "BTC_USD",
+        "GetRecords",
+        201
+      ],
+      [
+        "BTC_USD",
+        "GetPosition",
+        []
+      ]
+    ],
+    "logs": [
+      [
+        "正在初始化..."
+      ],
+      [
+        "暂不支持该交易所"
+      ]
+    ],
+    "runtime_names": [
+      "Futures_HuobiDM",
+      "Futures_HuobiDM",
+      "Futures_HuobiDM"
+    ],
+    "reproduction": "Stage archived 1074.md, the named official Python SDK and matching Windows backend, portable Python at python/python.exe, existing no-network launcher and the BTC probe body in one scratch directory. Run .\\nonpine_sandbox.ps1 -Root <scratch> -Script native1074.py -TimeoutSeconds 23 from PowerShell. Verify native1074.json contains NameError on Python source line 355, exactly the three recorded BTC reads and no order/mode calls. Feed callback reads pinned local market data only. A warm cache can avoid the public-feed callback while producing the same strategy failure."
+  },
+  "official_market_probes": [
+    {
+      "symbol": "BTC_USD.swap",
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Futures_HTX&depth=5&trades=0&custom=0&period=900000&symbol=BTC_USD.swap&from=1615852800&to=1616371200",
+      "status": 200,
+      "file": "Futures_HTX-BTC_USD.swap.json",
+      "sha256": "924100cb316b43710262fb9c5b79387ef8a7b55449a9f39f191483407a683d3b",
+      "bars": 577,
+      "bar_ms": 900000,
+      "start_ms": 1615852800000,
+      "end_ms_inclusive": 1616371200000,
+      "margin_currency": "BTC",
+      "tick_size": 0.1,
+      "usd_contract_multiplier": 100,
+      "used_in_startup_test": true
+    },
+    {
+      "symbol": "ETH_USD.swap",
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Futures_HTX&depth=5&trades=0&custom=0&period=900000&symbol=ETH_USD.swap&from=1615852800&to=1616371200",
+      "status": 200,
+      "file": "Futures_HTX-ETH_USD.swap.json",
+      "sha256": "2e192627f00f899096c5cab0e617da68f49bea9605f5e868f065b639e8478df3",
+      "bars": 577,
+      "bar_ms": 900000,
+      "start_ms": 1615852800000,
+      "end_ms_inclusive": 1616371200000,
+      "margin_currency": "ETH",
+      "tick_size": 0.01,
+      "usd_contract_multiplier": 10,
+      "used_in_startup_test": false
+    }
+  ],
+  "other_market_caveats": [
+    "Old history EID Futures_HuobiDM returned HTTP 500 for all three symbols. Official Futures_HTX alias returned HTTP 500 for EOS_USD.swap. Only the data feeder alias was mapped. The three simulated exchange objects retained their archived names and settings.",
+    "Tardis March 1 free controls returned HTTP 206 for BTC/ETH/EOS, while March 19 requests for ETH/EOS without authentication returned HTTP 401. March 1 samples are outside the saved period.",
+    "SDK defaults in the receipt are current pinned local engine defaults, including balance 10000 and BTC stocks 3, and are not evidence of the 2021 web editor defaults. The native diagnostic interprets the text timestamps in UTC because the archive has no zone. The fault triggers before a historical trade.",
+    "The executable source was unchanged. Python ast confirms talib is never referenced; an empty import stub suppresses that incidental package dependency. Official venue documentation reports integer order/position contract amounts and inverse collateral; a wrapped Binance feed or wallet would be a different simulation."
+  ],
+  "documentation": {
+    "exchange_aliases": "https://www.fmz.com/user-guide/backtesting-system/supported-languages-and-exchanges",
+    "exchange_and_contract_spec": "https://www.fmz.com/syntax-guide/exchanges/cex/htx",
+    "wallet_and_simulation": "https://www.fmz.com/user-guide/backtesting-system/overview-and-starting-a-backtest",
+    "tardis_access": "https://docs.tardis.dev/downloadable-csv-files/api"
+  },
+  "supporting_scratch_evidence": [
+    {
+      "file": "repro1074.py",
+      "sha256": "56549823911d36ad15e26d85a4dbf514fdf4f7f3ae2fada0648cecd0d2e59c4b"
+    },
+    {
+      "file": "data-probes.json",
+      "sha256": "795272bea9d5ba2a08e9f540bfe958b1ad1c8cf06d3f11123fe45dbb7f0b73a4"
+    }
+  ],
+  "coverage": [
+    [
+      1074,
+      "Excluded · archived venue fails source startup",
+      "The saved three-market Huobi configuration reaches the source’s unsupported-venue branch. It skips the only instrument-metadata initialization and raises a NameError on its first BTC iteration before submitting or changing an order. Fixing this would require a new venue adapter or a separately authorized Binance deployment."
+    ]
+  ],
+  "results": [],
+  "independent_offline_verifier": {
+    "file": "verify_r56_1074_huobi_startup.py",
+    "sha256": "75708b2a1907694f03df1b4e92d9f8bd7bb9a8f0d392eaf7a4b79e0c48c965b7",
+    "command": "python verify_r56_1074_huobi_startup.py <pinned source document> <BTC market probe body>",
+    "result": "Two deterministic runs with pinned BTC market data matched the native pre-order NameError at archived line 392 and the BTC-only reads.",
+    "candle_data_sha256": "73f0f175e1856099fe21bca147b5c77231ffbe4f07d56dfb01aa6aecf574eedf",
+    "candle_hash_scope": "Canonical data array. FMZ changes response timing metadata on each retrieval."
+  }
+}

@@ -1,0 +1,373 @@
+{
+  "id": 1102,
+  "name": "bybit反向合约动态网格特异网格",
+  "classification": "Pending · Bybit inverse deployment state and PostOnly fills",
+  "reason": "Author confirms a Bybit inverse contract and publishes BTC defaults. The original launch wallet and inverse position, market date, timestamps and fills are unavailable. With an identical recorded Bybit quote and initial short, different plausible wallets gave markedly different first orders. Simulated PostOnly fills cannot recover the archived author result.",
+  "metrics": null,
+  "source": {
+    "revision": "7853bb2bf262c4567ac238d3552d97f0e50cb801",
+    "file": "1102.md",
+    "sha256": "4cfa2c92bdaf900a845976e63fb4c91824b223a2f7850cabd85d4a70cd237b7b",
+    "script_sha256": "593c25732c09dbef781c33d234a379c18fe3cf73ec8ae1e2c3b0102bce53c249",
+    "raw_url": "https://raw.githubusercontent.com/fmzquant/strategies/7853bb2bf262c4567ac238d3552d97f0e50cb801/bybit%E5%8F%8D%E5%90%91%E5%90%88%E7%BA%A6%E5%8A%A8%E6%80%81%E7%BD%91%E6%A0%BC%E7%89%B9%E5%BC%82%E7%BD%91%E6%A0%BC.md"
+  },
+  "author": {
+    "page": "https://www.fmz.com/strategy/365406",
+    "page_sha256": "b88562a23d937be6f6f2c5544b3159e8716ad6f7af78b3dd779fe4e0c5eb7f4c",
+    "same_source_after_trailing_whitespace": true,
+    "arguments": {
+      "GridPercentage": 0.05,
+      "StartPositionRate": 0.3,
+      "EndPositionRate": 0.7,
+      "StartPrice": 24000,
+      "EndPrice": 60000,
+      "MinOrderCoinSize": 0.001,
+      "CoinSymbol": "BTC",
+      "MinOrderAmount": 5,
+      "Reset": false
+    },
+    "manual_contains_author_link": "https://www.fmz.com/m/robot/254414",
+    "manual_independent_checks": {
+      "BTC|ETH": true,
+      "StartPrice-EndPrice": true,
+      "GridPercentage": true,
+      "MinOrderAmount": true
+    },
+    "date_as_displayed": "2022-05-24 17:38:11"
+  },
+  "authored_example_visibility": {
+    "result": "Both normal target routes render 400: permission to access content denied. Same fresh no-login browser rendered the documented public control successfully. No further access attempted.",
+    "routes": [
+      {
+        "url": "https://www.fmz.com/m/robot/254414",
+        "http_status": 200,
+        "title": "",
+        "body_sha256": "41ee4b4bab77c914e9d01a5eb4a51d8ef359baf96935d5b1f6c6239e3ccf47ef"
+      },
+      {
+        "url": "https://www.fmz.com/robot/254414",
+        "http_status": 200,
+        "title": "",
+        "body_sha256": "41ee4b4bab77c914e9d01a5eb4a51d8ef359baf96935d5b1f6c6239e3ccf47ef"
+      },
+      {
+        "url": "https://www.fmz.com/robot/674839",
+        "http_status": 200,
+        "title": "Robot - D-Man V3 FMZ Rust | FMZ",
+        "body_sha256": "43d05310603f3f1e1f20bcbc08777ad3e83bb1c0da6c8babe12e9d0e5aadd78f"
+      }
+    ]
+  },
+  "source_contract": {
+    "market": "Bybit BTCUSD inverse perpetual, default CoinSymbol=BTC. ETH inverse is configurable. No series preload or saved calendar window.",
+    "market_inputs": "Uses legacy raw /v2/public/tickers bid and ask truncated separately with parseInt. Polls every 3000 ms.",
+    "state": "With empty _G(transactionalData), the source cancels pre-existing orders, reads actual signed position, entry price and coin wallet, and initializes its performance ledger from those inputs. Positive-initTime saved state avoids reset and changes initial metrics. First order decisions still use contemporaneous wallet/position. The only interaction is resetTransaction and Reset defaults false.",
+    "orders": "Raw private /v2 calls create PostOnly limit orders and read status. The source only credits Filled responses to its own ledger and cancels the surviving sibling after one order leaves the open set. Order/cancellation race and fees can change P&L.",
+    "not_recovered": [
+      "original start/end and market sample binding",
+      "starting BTC wallet and signed position and entry price",
+      "persisted grid ledger and order state",
+      "historical adapter payloads, fill queue, fees/rebates, funding and order acknowledgements"
+    ],
+    "markdown_line_refs": {
+      "args": [
+        16,
+        26
+      ],
+      "raw_inputs_and_orders": [
+        169,
+        251
+      ],
+      "state_and_reset": [
+        355,
+        414
+      ],
+      "fill_lifecycle_and_sizing": [
+        461,
+        533
+      ],
+      "command_and_cadence": [
+        586,
+        607
+      ]
+    }
+  },
+  "recorded_bbo": {
+    "first": {
+      "exchange": "bybit",
+      "symbol": "BTCUSD",
+      "timestamp": "1654041598661928",
+      "local_timestamp": "1654041600173745",
+      "ask_amount": "160700",
+      "ask_price": "31756.5",
+      "bid_price": "31756",
+      "bid_amount": "545439"
+    },
+    "last": {
+      "exchange": "bybit",
+      "symbol": "BTCUSD",
+      "timestamp": "1654042955922368",
+      "local_timestamp": "1654042955959860",
+      "ask_amount": "753729",
+      "ask_price": "31686",
+      "bid_price": "31685.5",
+      "bid_amount": "6727"
+    },
+    "observations": [
+      {
+        "exchange": "bybit",
+        "symbol": "BTCUSD",
+        "timestamp": "1654041600901849",
+        "local_timestamp": "1654041600939539",
+        "ask_amount": "260509",
+        "ask_price": "31756.5",
+        "bid_price": "31756",
+        "bid_amount": "456991",
+        "decision_ms": 1654041601000,
+        "utc": "2022-06-01T00:00:01+00:00"
+      },
+      {
+        "exchange": "bybit",
+        "symbol": "BTCUSD",
+        "timestamp": "1654041603841623",
+        "local_timestamp": "1654041603879278",
+        "ask_amount": "235643",
+        "ask_price": "31756.5",
+        "bid_price": "31756",
+        "bid_amount": "477887",
+        "decision_ms": 1654041604000,
+        "utc": "2022-06-01T00:00:04+00:00"
+      }
+    ],
+    "url": "https://datasets.tardis.dev/v1/bybit/quotes/2022/06/01/BTCUSD.csv.gz",
+    "filename": "quotes-2022-06-01-256KiB.part.gz",
+    "bytes": 262144,
+    "sha256": "612c8219631a01a2f6abd340450b808aec417e0832fce1176cad8684486df17d",
+    "parsed_rows": 20650
+  },
+  "published_date_trade_presence_control": {
+    "first": {
+      "timestamp": "1653350400",
+      "symbol": "BTCUSD",
+      "side": "Sell",
+      "size": "113",
+      "price": "29049.50",
+      "tickDirection": "MinusTick",
+      "trdMatchID": "3de1502b-f46b-5e3a-9cbd-75c0327b2ce3",
+      "grossValue": "388991.20466789446",
+      "homeNotional": "113",
+      "foreignNotional": "0.0038899120466789447"
+    },
+    "last": {
+      "timestamp": "1653351127",
+      "symbol": "BTCUSD",
+      "side": "Sell",
+      "size": "25",
+      "price": "29125.00",
+      "tickDirection": "ZeroMinusTick",
+      "trdMatchID": "d21dc5f4-6773-53a5-a2de-d163cc3f1568",
+      "grossValue": "85836.90987124463",
+      "homeNotional": "25",
+      "foreignNotional": "0.0008583690987124463"
+    },
+    "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2022-05-24.csv.gz",
+    "filename": "trades-2022-05-24.part.gz",
+    "bytes": 131072,
+    "sha256": "7cdc0607db356d3d42511afca79e8cb8afaa054d9d8c78dbc5a87a0e4f1bd815",
+    "parsed_rows": 2946
+  },
+  "native_abi": {
+    "pair": "BTC_USD",
+    "nativeTicker": {
+      "Time": 1654041600000,
+      "Symbol": "BTC_USD.swap",
+      "Open": 31756.5,
+      "High": 31756.6,
+      "Low": 31756.4,
+      "Sell": 31756.6,
+      "Buy": 31756.4,
+      "Last": 31756.5,
+      "Volume": 0,
+      "OpenInterest": 0
+    },
+    "nativeFeeds": [
+      {
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&symbol=BTC_USD.swap&eid=Futures_Bybit&depth=5&trades=0&custom=0&period=60000&from=1653981600&to=1654041660",
+        "bars": 1002
+      }
+    ],
+    "position": {
+      "error": "EOF"
+    },
+    "wallet": {
+      "error": "EOF"
+    },
+    "ticker": {
+      "error": "EOF"
+    }
+  },
+  "engine_sha256": "10759660cb8d8979176908703326e8e2a83d9f25edc31e11e0b22330f7d3b483",
+  "diagnostic_cases": [
+    {
+      "setup": "cold / collateral 0.12 BTC, 1500 USD short",
+      "initial_assets_usd": 3774.1393548387096,
+      "ledger_writes": 1,
+      "requests": [
+        {
+          "symbol": "BTCUSD",
+          "side": "Buy",
+          "order_type": "Limit",
+          "qty": "42",
+          "price": "31750",
+          "time_in_force": "PostOnly"
+        },
+        {
+          "symbol": "BTCUSD",
+          "side": "Sell",
+          "order_type": "Limit",
+          "qty": "5",
+          "price": "32444",
+          "time_in_force": "PostOnly"
+        }
+      ]
+    },
+    {
+      "setup": "cold / collateral 0.24 BTC, 1500 USD short",
+      "initial_assets_usd": 7584.859354838709,
+      "ledger_writes": 1,
+      "requests": [
+        {
+          "symbol": "BTCUSD",
+          "side": "Sell",
+          "order_type": "Limit",
+          "qty": "1429",
+          "price": "31761",
+          "time_in_force": "PostOnly"
+        }
+      ]
+    },
+    {
+      "setup": "cold / collateral 0.12 BTC, flat response at zero entry",
+      "initial_assets_usd": null,
+      "ledger_writes": 1,
+      "requests": []
+    },
+    {
+      "setup": "persisted ledger / same collateral and position as first",
+      "initial_assets_usd": 3100,
+      "ledger_writes": 0,
+      "requests": [
+        {
+          "symbol": "BTCUSD",
+          "side": "Buy",
+          "order_type": "Limit",
+          "qty": "42",
+          "price": "31750",
+          "time_in_force": "PostOnly"
+        },
+        {
+          "symbol": "BTCUSD",
+          "side": "Sell",
+          "order_type": "Limit",
+          "qty": "5",
+          "price": "32444",
+          "time_in_force": "PostOnly"
+        }
+      ]
+    }
+  ],
+  "diagnostic_limits": [
+    "Bybit June 1 observed BBO is the newest row available on the local receipt timeline at each decision. It differs from the May 24 publication-date trades and is used solely to compare state at one quote. The Bybit trade tape and FMZ one-minute feed are kept distinct.",
+    "The captured private API responses and diagnostic account states are hypothetical. Raw POST calls only recorded requests and did not create orders. The synthetic native quote proves ordinary historical ticker support, while its three raw GET calls returned EOF in the verified isolated engine. Neither native nor state diagnostic is a backtest result.",
+    "The zero entry-price case is conditional. No original flat Bybit private response was recovered."
+  ],
+  "documentation": {
+    "native_raw_io_limit": "https://www.fmz.com/bbs-topic/9091",
+    "no_interactive_backtest_commands": "https://www.fmz.com/user-guide/backtesting-system/overview-and-starting-a-backtest",
+    "bybit_inverse_units": "https://www.bybit.com/en/contract-rules?type=futureInverse",
+    "platform_symbol": "https://www.fmz.com/syntax-guide/exchanges/cex/bybit",
+    "public_robot_control_reference": "https://www.fmz.com/bbs-topic/11075"
+  },
+  "fmz_historical_probe_inputs": [
+    {
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&eid=Futures_Bybit&event=feed&depth=20&trades=0&custom=0&period=60000&symbol=BTC_USD.swap&from=1653955200&to=1654042200",
+      "name": "swap-60000.json",
+      "rows": 1451,
+      "sha256": "545ade89610b6969517e2eb5f1b868fd77a4b0ed35592bcc357ff86b0bed2482"
+    },
+    {
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&eid=Futures_Bybit&event=feed&depth=20&trades=0&custom=0&period=60000&symbol=BTC_USD.funding&from=1653955200&to=1654042200",
+      "name": "funding-60000.json",
+      "rows": 4,
+      "sha256": "7255444554ba5de04f37293665d9cd54add7165574ba68f9cddc12fa4843c3a4"
+    },
+    {
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&eid=Futures_Bybit&event=feed&depth=20&trades=0&custom=0&period=28800000&symbol=BTC_USD.funding&from=1653955200&to=1654042200",
+      "name": "funding-28800000.json",
+      "rows": 4,
+      "sha256": "8f118580a05bf43383991d77e4b97637a461c04758abaec32b37c37f19bc207f"
+    },
+    {
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&eid=Futures_Bybit&event=feed&depth=20&trades=0&custom=0&period=60000&symbol=BTC_USD.index&from=1653955200&to=1654042200",
+      "name": "index-60000.json",
+      "rows": 1451,
+      "sha256": "9ecea6bdc99c830a3bc2c12160e5bd410efe98c97abf610133f4aebf7af49fc3"
+    }
+  ],
+  "reproduction": "In the offline scratch directory, run stage1102.py and verify-author1102.py against pinned copies, then sandbox.ps1 -Root <scratch> -Script record1102.cjs -Argument repeat -TimeoutSeconds 18 with the pinned FMZ WASM and staged native feed files. Compare the structured JSON receipts by SHA-256. No exchange credentials or connected account are required.",
+  "artifacts": [
+    {
+      "file": "stage1102.py",
+      "sha256": "8b8d7fad4522e822a7f9de057b289de6a5f5dde7c9a3c4e57d5fc70b9419f23f"
+    },
+    {
+      "file": "job1102.json",
+      "sha256": "c7f2daa855d7f972307d12763906c8e05733c756873e1c10944ff8e59fe76517"
+    },
+    {
+      "file": "verify-author1102.py",
+      "sha256": "97e6ede28c029df7dfca65241cfa2546699cea8f1063670339c7018675948c5a"
+    },
+    {
+      "file": "author-evidence.json",
+      "sha256": "4f3ff1e1ebaa1fc6856f1c5b78748a00c599ee92aee3ac89893f68b32d53ca58"
+    },
+    {
+      "file": "robot-route-probes.json",
+      "sha256": "ecd8a8fc5278b9c612824305aeb8b20f3623bc0479ded23250da994af0e283af"
+    },
+    {
+      "file": "prior-robot-visible-excerpt.txt",
+      "sha256": "8f86eb29598db6ab6e10717d5c5277841d25fcbb51a168db7adc9bb4e0bcca68"
+    },
+    {
+      "file": "feed1102.py",
+      "sha256": "c3407824339b718b824c85cb690419f7d1cc35df7b2483614d791e39e5cdc36f"
+    },
+    {
+      "file": "record1102.cjs",
+      "sha256": "5be95391bea8fc71ed2c7a0f08932e533e07c1d9a236fc20667f8b1d1d83d4d9"
+    },
+    {
+      "file": "receiptnative.json",
+      "sha256": "2bed50b9dac1cbe5752576b99c8dec7088687db21fb3fbc3c1a7e792542064d3"
+    },
+    {
+      "file": "receiptrepeat.json",
+      "sha256": "2bed50b9dac1cbe5752576b99c8dec7088687db21fb3fbc3c1a7e792542064d3"
+    }
+  ],
+  "coverage": [
+    [
+      1102,
+      "Pending · Bybit inverse deployment state and PostOnly fills",
+      "Author confirms a Bybit inverse contract and publishes BTC defaults. The original launch wallet and inverse position, market date, timestamps and fills are unavailable. With an identical recorded Bybit quote and initial short, different plausible wallets gave markedly different first orders. Simulated PostOnly fills cannot recover the archived author result."
+    ]
+  ],
+  "results": [],
+  "regeneration": {
+    "already_verified_receipt_sha256": "2bed50b9dac1cbe5752576b99c8dec7088687db21fb3fbc3c1a7e792542064d3",
+    "method": "Two fresh offline AppContainer runs match the previous receipts byte for byte. Public author HTML was retrieved anew and the source and historical quotes were verified again.",
+    "prior_authored_example_visibility": "Restored the browser observation metadata and visible denial from the prior public tool events. The reported HTTP 200 applies to the page shell. The 400 is the rendered page denial, not the HTTP status."
+  }
+}

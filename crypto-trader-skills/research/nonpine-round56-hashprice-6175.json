@@ -1,0 +1,76 @@
+{
+  "coverage": [
+    [
+      6175,
+      "Protocol history and rules needed",
+      "Luxor reported a last-traded May 2023 one-month USD NDF at $78.00/PH/s/day and published a $82.23 same-month hashprice average. The 31-day normalized gross seller difference against that rounded reference is -$131.13 per 1 PH/s. Three dated June OTC NDF prints also survive. Exact size, fee, collateral terms and settlement cashflows remain unverified."
+    ]
+  ],
+  "results": [],
+  "market": "Luxor OTC non-deliverable USD Bitcoin hashprice forward",
+  "may_2023": {
+    "observed_trade_rate": "78.00",
+    "rate_units": "USD/(PH/s)/day",
+    "report_cutoff_utc": "2023-05-01T00:00:00Z",
+    "execution_time": null,
+    "actual_size_ph_per_sec": null,
+    "specific_fees": null,
+    "actual_settlement_cashflow": null,
+    "standard_month_start_inclusive": "2023-05-01",
+    "standard_month_end_exclusive": "2023-06-01",
+    "reported_rounded_monthly_index_average": "82.23",
+    "normalized_size_ph_per_sec": 1,
+    "normalized_calendar_days": 31,
+    "normalized_seller_gross_benchmark_difference_usd": "-131.13",
+    "normalized_buyer_gross_benchmark_difference_usd": "131.13",
+    "note": "The observed last-traded price is reported by the venue. The May benchmark is a rounded calendar-month average, not a confirmed matched account settlement. The 1 PH/s calendar-month exposure normalizes the benchmark comparison."
+  },
+  "april_crosscheck": {
+    "monthly_index_benchmark": "77.87",
+    "venue_reported_settlement": "77.87",
+    "note": "Reported agreement at the displayed precision for April corroborates the index series. The May figure is still qualified as the published monthly average. The April +6.67% versus last trade lacks a directly printed April execution quote in this PDF."
+  },
+  "june_bespoke_trades": {
+    "units": "USD/(PH/s)/day",
+    "trades": [
+      {
+        "trade_date": "2023-06-22",
+        "tenor_days": 83,
+        "traded_rate": "70.00"
+      },
+      {
+        "trade_date": "2023-06-22",
+        "tenor_days": 60,
+        "traded_rate": "73.65"
+      },
+      {
+        "trade_date": "2023-06-23",
+        "tenor_days": 69,
+        "traded_rate": "72.50"
+      }
+    ],
+    "note": "These are disclosed executed OTC prints in a rehosted Luxor report excerpt. The documents do not identify exact bespoke start/end dates, size, fees or matched settlement."
+  },
+  "limits": {
+    "modern_lookbacks": "The venue identifies most published forward cells as bid/ask midpoints and highlights realized settlement index cells separately.",
+    "contract_api": "The exact contract endpoint documents authorization. Its sample JSON is illustrative.",
+    "exact_daily_ledger": "The venue publishes 15-second NDF data as a paid tier. The indexed May 1 PDF was available through web results. A direct workstation DNS lookup for the legacy host failed.",
+    "dated_terms": "The currently advertised 35% USD and 18% BTC initial margin are current venue rules. Dated fees, margin requirements and cash flows for the 2023 sample would be needed to compare net results, win rate and drawdown."
+  },
+  "sources": {
+    "dated_traded_ndf": "https://blog.derivatives.luxor.tech/content/files/2023/05/Weekly-Hashrate-Market-Update--01-May-23-.pdf#page=1",
+    "dated_hashprice_month": "https://hashrateindex.com/blog/hashrate-index-roundup-june-4-2023/",
+    "bespoke_trade_excerpt": "https://storage.ghost.io/c/86/20/8620e4fb-6e20-45b2-bf14-543739d9e0d3/content/images/2023/06/luxor_derivatives_ndfs.png",
+    "excerpt_context": "https://blog.rigly.io/newsletter-epoch-395/",
+    "product": "https://docs.luxor.tech/platform/derivatives/luxor-contract-and-market-details/luxors-nondeliverable-bitcoin-hashrate-forward",
+    "collateral": "https://docs.luxor.tech/platform/derivatives/luxor-contract-and-market-details/margin-requirements-policies-and-procedures",
+    "order_book": "https://docs.luxor.tech/platform/derivatives/getting-started/order-book",
+    "authenticated_contract_details": "https://docs.luxor.tech/platform/api/derivatives/get-contract-details",
+    "premium_settlement": "https://docs.luxor.tech/hashrateindex/hashrateindexpremium",
+    "modern_midpoint_definition": "https://hashrateindex.com/blog/luxor-hashrate-lookback-series-june-2026/"
+  },
+  "file_sha256": {
+    "luxor-june4-2023-roundup.source": "e74c38e948094917055326d6c0763789eaeb40c8f3f1fb657a1a4f5176415c28",
+    "luxor-june23-2023-weekly-excerpt.png": "111c5194515e048b09bd30b075a11fd3516c22f16a3dfb74a4de23033cecd70a"
+  }
+}

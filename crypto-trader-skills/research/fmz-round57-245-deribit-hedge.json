@@ -1,0 +1,471 @@
+{
+  "schema": "FMZ published Deribit testnet evidence and isolated decision check",
+  "coverage": [
+    [
+      245,
+      "Pending · original Deribit account delta, commands and fills",
+      "The published teaching example uses Deribit testnet by default. Three submitted hedge orders and one later marked option snapshot survive. The logged orders imply an effective threshold below the published default. The original command, account-delta and fill or settlement timeline are missing, and the screenshots do not establish a shared Deribit subaccount."
+    ]
+  ],
+  "results": [],
+  "proof": {
+    "raw_source": "https://github.com/fmzquant/strategies/blob/7853bb2bf262c4567ac238d3552d97f0e50cb801/Deribit%E6%9C%9F%E6%9D%83Delta%E5%8A%A8%E6%80%81%E5%AF%B9%E5%86%B2%E7%AD%96%E7%95%A5%E6%95%99%E5%AD%A6.md",
+    "raw_sha256": "bb35f9fe6b680d8df2497d738d831c35c1cf48098052159556f9a12a290f1810",
+    "javascript_sha256": "695f26e5380d2810ee4485e1e117785876bb1ee442525c548e0656e33b0891a3",
+    "verifier_sha256": "389e8170d0fafd28af1f5cfdb71fa6c7157fb7478af4a3eb960d2d4797bb3826"
+  },
+  "sources": {
+    "author": "https://www.fmz.com/strategy/265090",
+    "tutorial": "https://www.fmz.com/bbs-topic/6726",
+    "delta_semantics": "https://docs.deribit.com/api-reference/account-management/private-get_account_summary",
+    "rounding_semantics": "https://www.fmz.com/bbs-topic/5447",
+    "public_market_archive": "https://docs.tardis.dev/historical-data-details/deribit",
+    "screenshots": [
+      {
+        "url": "https://www.fmz.com/upload/asset/16c49f761a23fc53aa69.png",
+        "sha256": "8e6af4dbb255451ba537355632a15ad9914501eb31d8441eb97224d3f24fbcfe"
+      },
+      {
+        "url": "https://www.fmz.com/upload/asset/16806ec80698979af056.png",
+        "sha256": "a7f2c95844cec5463d5c36d1ee85f6a90150f4a0982b0ade7199fbcd9f4bab4e"
+      },
+      {
+        "url": "https://www.fmz.com/upload/asset/162429aeab6320f7423f.png",
+        "sha256": "0a912609d43cee246343ca92a61d5cc976ea4a5b23f88675c5c59b82948e540d"
+      }
+    ]
+  },
+  "observed": {
+    "archived_defaults": {
+      "isTestNet": true,
+      "testNetBase": "https://test.deribit.com",
+      "hedgeDeltaStep": 1,
+      "isResetLog": true,
+      "command_default": {
+        "setContractType": "",
+        "buyOption": "",
+        "sellOption": "",
+        "setHedgeDeltaStep": 1
+      }
+    },
+    "source_display_timezone": null,
+    "position_snapshot": {
+      "displayed_time": "2021-03-29 10:09:46",
+      "sum_delta": -0.0008,
+      "perpetual_bbo": {
+        "instrument_name": "BTC-PERPETUAL",
+        "bid_price": 55240,
+        "ask_price": 55240.5
+      },
+      "option_position": {
+        "instrument_name": "BTC-25JUN21-12000-C",
+        "mark_price": 0.7939897,
+        "direction": "buy",
+        "size": 0.1,
+        "delta": 0.09963,
+        "index_price": 55194.08,
+        "average_price": 0.8155,
+        "settlement_price": 0.78763886,
+        "average_price_usd": 46067.8,
+        "total_profit_loss": -0.00215103
+      }
+    },
+    "hedge_log": [
+      {
+        "displayed_time": "2021-03-28 02:22:54",
+        "reported_delta": 0.0023,
+        "side": "sell",
+        "market_order_usd": 120
+      },
+      {
+        "displayed_time": "2021-03-28 04:23:46",
+        "reported_delta": -0.0021,
+        "side": "buy",
+        "market_order_usd": 110
+      },
+      {
+        "displayed_time": "2021-03-28 04:50:38",
+        "reported_delta": 0.0021,
+        "side": "sell",
+        "market_order_usd": 120
+      }
+    ],
+    "unrelated_archived_source_comment": "BTC-25JUN21-28000-P is a separate API formatting example and does not identify the option held in the author screenshot."
+  },
+  "decision_control": {
+    "meaning": "Node VM executes unchanged archived JavaScript with capability-free recorded/synthetic host functions, with no network, credentials, orders, fills, P&L or statistic. March 29 screenshot feeds a single snapshot. Observation March 28 order logs have no synchronized BBO and are not reconstructed using the March 29 quote.",
+    "runs": [
+      {
+        "label": "Published snapshot plus archived settings",
+        "delta": -0.0008,
+        "command": null,
+        "status": [
+          [
+            "2021-03-29 10:09:46",
+            "sumDelta:",
+            -0.0008,
+            " PERPETUAL:{\"bid1\":55240,\"ask1\":55240.5,\"symbol\":\"BTC-PERPETUAL\"}"
+          ]
+        ],
+        "calls": [
+          [
+            "LogReset"
+          ],
+          [
+            "option",
+            "SetBase"
+          ],
+          [
+            "future",
+            "SetBase"
+          ],
+          [
+            "HttpQuery",
+            "option"
+          ],
+          [
+            "HttpQuery",
+            "future"
+          ],
+          [
+            "option",
+            "IO:get_positions"
+          ],
+          [
+            "future",
+            "IO:get_positions"
+          ],
+          [
+            "GetCommand",
+            null
+          ],
+          [
+            "option",
+            "SetCurrency"
+          ],
+          [
+            "option",
+            "GetAccount"
+          ],
+          [
+            "Sleep",
+            10000
+          ]
+        ],
+        "intents": []
+      },
+      {
+        "label": "Published logged +0.0023 delta plus archived settings, later quote",
+        "delta": 0.0023,
+        "command": null,
+        "status": [
+          [
+            "2021-03-29 10:09:46",
+            "sumDelta:",
+            0.0023,
+            " PERPETUAL:{\"bid1\":55240,\"ask1\":55240.5,\"symbol\":\"BTC-PERPETUAL\"}"
+          ]
+        ],
+        "calls": [
+          [
+            "LogReset"
+          ],
+          [
+            "option",
+            "SetBase"
+          ],
+          [
+            "future",
+            "SetBase"
+          ],
+          [
+            "HttpQuery",
+            "option"
+          ],
+          [
+            "HttpQuery",
+            "future"
+          ],
+          [
+            "option",
+            "IO:get_positions"
+          ],
+          [
+            "future",
+            "IO:get_positions"
+          ],
+          [
+            "GetCommand",
+            null
+          ],
+          [
+            "option",
+            "SetCurrency"
+          ],
+          [
+            "option",
+            "GetAccount"
+          ],
+          [
+            "Sleep",
+            10000
+          ]
+        ],
+        "intents": []
+      },
+      {
+        "label": "Constructed threshold control, published snapshot quote",
+        "delta": 0.0023,
+        "command": "setHedgeDeltaStep:0.002",
+        "status": [
+          [
+            "2021-03-29 10:09:46",
+            "sumDelta:",
+            0.0023,
+            " PERPETUAL:{\"bid1\":55240,\"ask1\":55240.5,\"symbol\":\"BTC-PERPETUAL\"}"
+          ]
+        ],
+        "calls": [
+          [
+            "LogReset"
+          ],
+          [
+            "option",
+            "SetBase"
+          ],
+          [
+            "future",
+            "SetBase"
+          ],
+          [
+            "HttpQuery",
+            "option"
+          ],
+          [
+            "HttpQuery",
+            "future"
+          ],
+          [
+            "option",
+            "IO:get_positions"
+          ],
+          [
+            "future",
+            "IO:get_positions"
+          ],
+          [
+            "GetCommand",
+            "setHedgeDeltaStep:0.002"
+          ],
+          [
+            "option",
+            "SetCurrency"
+          ],
+          [
+            "option",
+            "GetAccount"
+          ],
+          [
+            "Sleep",
+            10000
+          ]
+        ],
+        "intents": [
+          {
+            "slot": "future",
+            "instrument": "BTC-PERPETUAL",
+            "direction": "sell",
+            "kind": "sell",
+            "price": -1,
+            "amount": 120
+          }
+        ]
+      },
+      {
+        "label": "Constructed threshold control, published snapshot quote",
+        "delta": -0.0021,
+        "command": "setHedgeDeltaStep:0.002",
+        "status": [
+          [
+            "2021-03-29 10:09:46",
+            "sumDelta:",
+            -0.0021,
+            " PERPETUAL:{\"bid1\":55240,\"ask1\":55240.5,\"symbol\":\"BTC-PERPETUAL\"}"
+          ]
+        ],
+        "calls": [
+          [
+            "LogReset"
+          ],
+          [
+            "option",
+            "SetBase"
+          ],
+          [
+            "future",
+            "SetBase"
+          ],
+          [
+            "HttpQuery",
+            "option"
+          ],
+          [
+            "HttpQuery",
+            "future"
+          ],
+          [
+            "option",
+            "IO:get_positions"
+          ],
+          [
+            "future",
+            "IO:get_positions"
+          ],
+          [
+            "GetCommand",
+            "setHedgeDeltaStep:0.002"
+          ],
+          [
+            "option",
+            "SetCurrency"
+          ],
+          [
+            "option",
+            "GetAccount"
+          ],
+          [
+            "Sleep",
+            10000
+          ]
+        ],
+        "intents": [
+          {
+            "slot": "future",
+            "instrument": "BTC-PERPETUAL",
+            "direction": "buy",
+            "kind": "buy",
+            "price": -1,
+            "amount": 110
+          }
+        ]
+      },
+      {
+        "label": "Constructed strict boundary, published snapshot quote",
+        "delta": 0.0021,
+        "command": "setHedgeDeltaStep:0.0021",
+        "status": [
+          [
+            "2021-03-29 10:09:46",
+            "sumDelta:",
+            0.0021,
+            " PERPETUAL:{\"bid1\":55240,\"ask1\":55240.5,\"symbol\":\"BTC-PERPETUAL\"}"
+          ]
+        ],
+        "calls": [
+          [
+            "LogReset"
+          ],
+          [
+            "option",
+            "SetBase"
+          ],
+          [
+            "future",
+            "SetBase"
+          ],
+          [
+            "HttpQuery",
+            "option"
+          ],
+          [
+            "HttpQuery",
+            "future"
+          ],
+          [
+            "option",
+            "IO:get_positions"
+          ],
+          [
+            "future",
+            "IO:get_positions"
+          ],
+          [
+            "GetCommand",
+            "setHedgeDeltaStep:0.0021"
+          ],
+          [
+            "option",
+            "SetCurrency"
+          ],
+          [
+            "option",
+            "GetAccount"
+          ],
+          [
+            "Sleep",
+            10000
+          ]
+        ],
+        "intents": []
+      },
+      {
+        "label": "Constructed unavailable private account control",
+        "delta": 0.0023,
+        "command": "setHedgeDeltaStep:0.002",
+        "status": [],
+        "calls": [
+          [
+            "LogReset"
+          ],
+          [
+            "option",
+            "SetBase"
+          ],
+          [
+            "future",
+            "SetBase"
+          ],
+          [
+            "HttpQuery",
+            "option"
+          ],
+          [
+            "HttpQuery",
+            "future"
+          ],
+          [
+            "option",
+            "IO:get_positions"
+          ],
+          [
+            "future",
+            "IO:get_positions"
+          ],
+          [
+            "GetCommand",
+            "setHedgeDeltaStep:0.002"
+          ],
+          [
+            "option",
+            "SetCurrency"
+          ],
+          [
+            "option",
+            "GetAccount"
+          ],
+          [
+            "Sleep",
+            5000
+          ]
+        ],
+        "intents": []
+      }
+    ]
+  },
+  "blockers": [
+    "The author identified Deribit testnet and explicitly disclaimed ordinary historical backtesting of the published connector-dependent script.",
+    "The two FMZ exchange object labels do not identify Deribit account or subaccount IDs.",
+    "The first object reads authenticated BTC account delta_total, including price-adjusted option delta and futures BTC positions as documented today. Screenshot position delta alone cannot recover the actual full account response or 2021 hedge path.",
+    "The reported March 28 hedge actions are submissions. The UTC timestamp mapping, threshold overrides, account positions, earlier option orders and cashflows, synchronized testnet quotes, hedge fills, funding, fees and exit or settlement receipts are missing."
+  ]
+}

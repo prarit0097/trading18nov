@@ -1,0 +1,663 @@
+{
+  "id": 1101,
+  "name": "bybit-swap永续加仓策略",
+  "classification": "Pending · original Bybit session and nonvirtual execution lifecycle",
+  "reason": "Published pictures reveal 1-minute examples but omit venue/contract, timezone, account, clock, and fill receipts. The nearest recovered Bybit market series does not reproduce the chart pattern or order markers. The exact source bypasses the documented 13-bar cleanup and commands in virtual mode. A faithful closed-trade result still needs the identified original market session and executable transaction evidence.",
+  "metrics": null,
+  "source": {
+    "revision": "7853bb2bf262c4567ac238d3552d97f0e50cb801",
+    "file": "1101.md",
+    "sha256": "53812ea83f1f067032be2110c2989d8f4d9b91b17b94fdac0918cf8d42e562cf",
+    "javascript_sha256": "9cab3994c5fc171d692e601595d51bb6f31c376c9540d9fe50ac86ef574550ea",
+    "url": "https://raw.githubusercontent.com/fmzquant/strategies/7853bb2bf262c4567ac238d3552d97f0e50cb801/bybit-swap%E6%B0%B8%E7%BB%AD%E5%8A%A0%E4%BB%93%E7%AD%96%E7%95%A5.md",
+    "author": "https://www.fmz.com/strategy/205469",
+    "author_page_sha256": "f608100704b90128ed87901a056040bef16b0ac9192a6baec1dba3e5580868fc",
+    "author_source_match": true,
+    "archive_modified": "2021-01-08 19:20:42",
+    "author_created": "2020-05-07 22:20:01"
+  },
+  "author_defaults": {
+    "arguments": {
+      "fastMaPeriod": 5,
+      "slowMaPeriod": 10,
+      "interval": 1000,
+      "direction": "$$$__list__$$$做多|做空",
+      "marginLevel": 0,
+      "contractType": "swap",
+      "amount": 500,
+      "closeAmount": 1000,
+      "maxHoldAmount": 5000,
+      "baseUrl": "https://api.bybit.com",
+      "runNBars": 13,
+      "isCleanPosition": true,
+      "enableCommand": true,
+      "isTaker": true,
+      "maxSameDirKNum": 3,
+      "maxOppositeDirKNum": 2,
+      "isShock": false,
+      "$$$__cmd__$$$继续": "__button__",
+      "$$$__cmd__$$$停止": "__button__",
+      "$$$__cmd__$$$切换策略行情": "$$$__list__$$$震荡|趋势"
+    },
+    "direction": "The displayed first choice is long, represented by numeric 0 in the archived truth condition.",
+    "margin_level": "Author stored 0, consistent with cross-margin comments. Archived rendered table says false."
+  },
+  "source_behavior": {
+    "signal": "At a new chart bar, uses previous closed candle relative to MA5/MA10 and the close five bars prior. Uses the connected account position, adds 500 contracts by default, closes 1000 on the third same-direction candle and can double an addition after two opposite candles. Cap=5000. Default uses market orders.",
+    "setup": "Source does not choose product/timeframe. It uses exchange object 0, active contracting=swap and Bybit base URL. Text describes daily or weekly concept, while author screenshots include minute examples. Older notes still mention FMEX/OKEx.",
+    "life": "Exact main guards runLife with !IsVirtual(). In nonvirtual control, after 13 new bars runLife cancels outstanding orders and closes held amount, then waits for commands by default. Native virtual run has no authored cleanup or command transition. init() is defined but never invoked.",
+    "line_refs": {
+      "args": [
+        107,
+        134
+      ],
+      "bar_signal": [
+        391,
+        511
+      ],
+      "life": [
+        513,
+        535
+      ],
+      "nonvirtual_guard": 607,
+      "unused_init": [
+        268,
+        283
+      ]
+    }
+  },
+  "author_screenshots": [
+    {
+      "file": "author-1.jpg",
+      "sha256": "ec08a898c52cf5d67d371f24d465e76a153989a5b0da7465f3a370158ce43be9",
+      "url": "https://wx1.sinaimg.cn/mw1024/c5775633ly1gbsjvtrgnhj20m80dmmxy.jpg",
+      "visible_example": "Feb 3, 2020, minute labels. STR 17:28 and EXT 17:40, OL/CL in between. No visible exchange, symbol or clock zone."
+    },
+    {
+      "file": "author-2.jpg",
+      "sha256": "2aa815cd989e9daf1f17248772dc52f63e1e50c59b69e132ef7d38fe317467a2",
+      "url": "https://wx1.sinaimg.cn/mw1024/c5775633ly1gbsjvty48uj21hc0u077o.jpg",
+      "visible_example": "Feb 11, 2020, minute labels and 21 annotated entries / six reductions. Labels are order intent, not a fee/fill receipt."
+    },
+    {
+      "file": "author-3.jpg",
+      "sha256": "ac7aa67ab8253ed4a95c58b7a7426cedbb8cafcbfead04507cbbe8a69823ce7e",
+      "url": "https://wx2.sinaimg.cn/mw1024/c5775633ly1gbsjvu4iipj20lr0h775f.jpg",
+      "visible_example": "Minute labels with start/exit, without visible date or instrument."
+    }
+  ],
+  "author_image_price_screen": {
+    "price_estimates_usd": [
+      9333.5,
+      9335.1,
+      9336.4,
+      9337.7,
+      9336.4,
+      9338.2,
+      9339.6,
+      9341.1,
+      9342.3,
+      9342.7,
+      9344.7,
+      9343.2,
+      9343.2
+    ],
+    "method": "Screen only. Approximate closes were read from plotted candle bodies and y-axis labels, omitting an assumed timezone. Rank every complete 13-minute window over tested Feb 3 candidate markets by close RMSE. This cannot establish identity.",
+    "top_candidate_windows": [
+      {
+        "market": "Futures_Bybit BTC_USD.swap",
+        "best_minute_utc": "2020-02-03T11:28:00+00:00",
+        "rmse_usd": 1.508438,
+        "nearest_closes": [
+          9332.5,
+          9335.0,
+          9333.0,
+          9336.5,
+          9337.0,
+          9336.5,
+          9337.5,
+          9340.5,
+          9341.0,
+          9342.5,
+          9342.5,
+          9342.5,
+          9342.5
+        ]
+      },
+      {
+        "market": "Futures_Binance BTC_USDT.swap",
+        "best_minute_utc": "2020-02-03T13:13:00+00:00",
+        "rmse_usd": 2.356823,
+        "nearest_closes": [
+          9336.7,
+          9335.0,
+          9337.0,
+          9337.7,
+          9333.8,
+          9338.6,
+          9338.2,
+          9338.6,
+          9337.5,
+          9347.0,
+          9344.5,
+          9342.5,
+          9345.3
+        ]
+      },
+      {
+        "market": "Futures_OKX BTC_USD.swap",
+        "best_minute_utc": "2020-02-03T09:11:00+00:00",
+        "rmse_usd": 3.232765,
+        "nearest_closes": [
+          9338.6,
+          9333.3,
+          9335.4,
+          9341.6,
+          9335.8,
+          9337.6,
+          9341.1,
+          9340.4,
+          9342.3,
+          9340.5,
+          9340.6,
+          9338.4,
+          9336.7
+        ]
+      },
+      {
+        "market": "OKX BTC_USDT",
+        "best_minute_utc": "2020-02-03T14:24:00+00:00",
+        "rmse_usd": 3.895362,
+        "nearest_closes": [
+          9327.5,
+          9328.4,
+          9335.1,
+          9341.1,
+          9339.9,
+          9344.8,
+          9341.3,
+          9343.4,
+          9344.3,
+          9345.9,
+          9345.5,
+          9338.9,
+          9345.6
+        ]
+      },
+      {
+        "market": "Binance BTC_USDT",
+        "best_minute_utc": "2020-02-03T13:15:00+00:00",
+        "rmse_usd": 4.414088,
+        "nearest_closes": [
+          9333.65,
+          9334.04,
+          9330.0,
+          9333.95,
+          9335.14,
+          9333.83,
+          9332.16,
+          9342.0,
+          9340.7,
+          9338.61,
+          9341.44,
+          9336.63,
+          9336.33
+        ]
+      },
+      {
+        "market": "Futures_OKX BTC_USDT.swap",
+        "best_minute_utc": "2020-02-03T14:19:00+00:00",
+        "rmse_usd": 4.47609,
+        "nearest_closes": [
+          9336.9,
+          9336.1,
+          9336.8,
+          9334.7,
+          9334.0,
+          9334.1,
+          9335.8,
+          9341.9,
+          9348.9,
+          9349.9,
+          9350.0,
+          9348.8,
+          9350.0
+        ]
+      }
+    ]
+  },
+  "market_data_probes": {
+    "bar_sources": [
+      {
+        "day": "2020-02-03",
+        "eid": "Futures_Bybit",
+        "symbol": "BTC_USD.swap",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&eid=Futures_Bybit&event=feed&depth=20&trades=0&custom=0&period=60000&symbol=BTC_USD.swap&from=1580688000&to=1580774400",
+        "file": "2020-02-03-Futures_Bybit-BTC_USD.swap.json",
+        "rows": 1441,
+        "sha256": "d00eedf858fbb6f3dc1e14b50048dfee630b86d1a377fa582f2bacf05d849bcf"
+      },
+      {
+        "day": "2020-02-03",
+        "eid": "Futures_OKX",
+        "symbol": "BTC_USD.swap",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&eid=Futures_OKX&event=feed&depth=20&trades=0&custom=0&period=60000&symbol=BTC_USD.swap&from=1580688000&to=1580774400",
+        "file": "2020-02-03-Futures_OKX-BTC_USD.swap.json",
+        "rows": 1441,
+        "sha256": "fa9875c9a0a0da091d521facc0e2c95732f5eb99b68757518841c6aa97d02da6"
+      },
+      {
+        "day": "2020-02-03",
+        "eid": "Futures_OKCoin",
+        "symbol": "BTC_USD.swap",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&eid=Futures_OKCoin&event=feed&depth=20&trades=0&custom=0&period=60000&symbol=BTC_USD.swap&from=1580688000&to=1580774400",
+        "error": "HTTP Error 500: Internal Server Error"
+      },
+      {
+        "day": "2020-02-03",
+        "eid": "Futures_FMex",
+        "symbol": "BTC_USD.swap",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&eid=Futures_FMex&event=feed&depth=20&trades=0&custom=0&period=60000&symbol=BTC_USD.swap&from=1580688000&to=1580774400",
+        "error": "HTTP Error 500: Internal Server Error"
+      },
+      {
+        "day": "2020-02-03",
+        "eid": "Futures_BitMEX",
+        "symbol": "BTC_USD.swap",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&eid=Futures_BitMEX&event=feed&depth=20&trades=0&custom=0&period=60000&symbol=BTC_USD.swap&from=1580688000&to=1580774400",
+        "error": "HTTP Error 500: Internal Server Error"
+      },
+      {
+        "day": "2020-02-03",
+        "eid": "Futures_Binance",
+        "symbol": "BTC_USDT.swap",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&eid=Futures_Binance&event=feed&depth=20&trades=0&custom=0&period=60000&symbol=BTC_USDT.swap&from=1580688000&to=1580774400",
+        "file": "2020-02-03-Futures_Binance-BTC_USDT.swap.json",
+        "rows": 1441,
+        "sha256": "c33ba3b7ed991155818fa45cf20bd20d07adf438fc18c523371e4a63a6e2c260"
+      },
+      {
+        "day": "2020-02-03",
+        "eid": "Binance",
+        "symbol": "BTC_USDT",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&eid=Binance&event=feed&depth=20&trades=0&custom=0&period=60000&symbol=BTC_USDT&from=1580688000&to=1580774400",
+        "file": "2020-02-03-Binance-BTC_USDT.json",
+        "rows": 1441,
+        "sha256": "2b9adf85c6156d91e924e08a6de9ebf19210b0b9674f8ff4746d2699dd1d36af"
+      },
+      {
+        "day": "2020-02-03",
+        "eid": "HTX",
+        "symbol": "BTC_USDT",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&eid=HTX&event=feed&depth=20&trades=0&custom=0&period=60000&symbol=BTC_USDT&from=1580688000&to=1580774400",
+        "file": "2020-02-03-HTX-BTC_USDT.json",
+        "rows": 0,
+        "sha256": "6b6f6df2527eac218c6952586bd09b25ce657d541da7e63f5cf247b64fe67a2e"
+      },
+      {
+        "day": "2020-02-03",
+        "eid": "OKX",
+        "symbol": "BTC_USDT",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&eid=OKX&event=feed&depth=20&trades=0&custom=0&period=60000&symbol=BTC_USDT&from=1580688000&to=1580774400",
+        "file": "2020-02-03-OKX-BTC_USDT.json",
+        "rows": 1441,
+        "sha256": "b56553e034035a6b1b7ed2c52ce939434150eb25fe80f086198db31d5d5b38cc"
+      },
+      {
+        "day": "2020-02-03",
+        "eid": "Futures_Bybit",
+        "symbol": "BTC_USDT.swap",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&eid=Futures_Bybit&event=feed&depth=20&trades=0&custom=0&period=60000&symbol=BTC_USDT.swap&from=1580688000&to=1580774400",
+        "file": "2020-02-03-Futures_Bybit-BTC_USDT.swap.json",
+        "rows": 0,
+        "sha256": "21366ddf0a1bb9fe4f73bd7fe5866667386a391b4257032e58d5d5cfb1271d4d"
+      },
+      {
+        "day": "2020-02-03",
+        "eid": "Futures_OKX",
+        "symbol": "BTC_USDT.swap",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&eid=Futures_OKX&event=feed&depth=20&trades=0&custom=0&period=60000&symbol=BTC_USDT.swap&from=1580688000&to=1580774400",
+        "file": "2020-02-03-Futures_OKX-BTC_USDT.swap.json",
+        "rows": 1441,
+        "sha256": "d06f7e41c7bcef01cac4faf8f6ae7526fe71e2d6f18370011824c1db93b453ce"
+      },
+      {
+        "day": "2020-02-11",
+        "eid": "Futures_Bybit",
+        "symbol": "BTC_USD.swap",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&eid=Futures_Bybit&event=feed&depth=20&trades=0&custom=0&period=60000&symbol=BTC_USD.swap&from=1581379200&to=1581465600",
+        "file": "2020-02-11-Futures_Bybit-BTC_USD.swap.json",
+        "rows": 1441,
+        "sha256": "f152441d24ecc554fcdb951d47d29f01976e3300864aad1bcfb4c0efee32c9b4"
+      },
+      {
+        "day": "2020-02-11",
+        "eid": "Futures_OKX",
+        "symbol": "BTC_USD.swap",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&eid=Futures_OKX&event=feed&depth=20&trades=0&custom=0&period=60000&symbol=BTC_USD.swap&from=1581379200&to=1581465600",
+        "file": "2020-02-11-Futures_OKX-BTC_USD.swap.json",
+        "rows": 1441,
+        "sha256": "dee50d73906ed43902e84826fb7d0b57757c88fc3658250b4d3ed2adba3e5306"
+      },
+      {
+        "day": "2020-02-11",
+        "eid": "Futures_OKCoin",
+        "symbol": "BTC_USD.swap",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&eid=Futures_OKCoin&event=feed&depth=20&trades=0&custom=0&period=60000&symbol=BTC_USD.swap&from=1581379200&to=1581465600",
+        "error": "HTTP Error 500: Internal Server Error"
+      },
+      {
+        "day": "2020-02-11",
+        "eid": "Futures_FMex",
+        "symbol": "BTC_USD.swap",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&eid=Futures_FMex&event=feed&depth=20&trades=0&custom=0&period=60000&symbol=BTC_USD.swap&from=1581379200&to=1581465600",
+        "error": "HTTP Error 500: Internal Server Error"
+      },
+      {
+        "day": "2020-02-11",
+        "eid": "Futures_BitMEX",
+        "symbol": "BTC_USD.swap",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&eid=Futures_BitMEX&event=feed&depth=20&trades=0&custom=0&period=60000&symbol=BTC_USD.swap&from=1581379200&to=1581465600",
+        "error": "HTTP Error 500: Internal Server Error"
+      },
+      {
+        "day": "2020-02-11",
+        "eid": "Futures_Binance",
+        "symbol": "BTC_USDT.swap",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&eid=Futures_Binance&event=feed&depth=20&trades=0&custom=0&period=60000&symbol=BTC_USDT.swap&from=1581379200&to=1581465600",
+        "file": "2020-02-11-Futures_Binance-BTC_USDT.swap.json",
+        "rows": 1441,
+        "sha256": "dc9db58200ea2c3fdd920d2b0c241c66f02ba869c7db6f38898933f8b66e0b26"
+      },
+      {
+        "day": "2020-02-11",
+        "eid": "Binance",
+        "symbol": "BTC_USDT",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&eid=Binance&event=feed&depth=20&trades=0&custom=0&period=60000&symbol=BTC_USDT&from=1581379200&to=1581465600",
+        "file": "2020-02-11-Binance-BTC_USDT.json",
+        "rows": 1441,
+        "sha256": "636350835ca815fb6681e060bec5a19c9bb0ff78c5599616e973caba0448742f"
+      },
+      {
+        "day": "2020-02-11",
+        "eid": "HTX",
+        "symbol": "BTC_USDT",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&eid=HTX&event=feed&depth=20&trades=0&custom=0&period=60000&symbol=BTC_USDT&from=1581379200&to=1581465600",
+        "file": "2020-02-11-HTX-BTC_USDT.json",
+        "rows": 0,
+        "sha256": "cc1912a07837e2112220a249fc2bfe5dcb6c168f3c3d7c1079f7d880961b42f7"
+      },
+      {
+        "day": "2020-02-11",
+        "eid": "OKX",
+        "symbol": "BTC_USDT",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&eid=OKX&event=feed&depth=20&trades=0&custom=0&period=60000&symbol=BTC_USDT&from=1581379200&to=1581465600",
+        "file": "2020-02-11-OKX-BTC_USDT.json",
+        "rows": 1441,
+        "sha256": "e8f1cdf0effe1a25016225c7c2f4016ed83bd4e6e6d333c1313fecdc9d637d40"
+      },
+      {
+        "day": "2020-02-11",
+        "eid": "Futures_Bybit",
+        "symbol": "BTC_USDT.swap",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&eid=Futures_Bybit&event=feed&depth=20&trades=0&custom=0&period=60000&symbol=BTC_USDT.swap&from=1581379200&to=1581465600",
+        "file": "2020-02-11-Futures_Bybit-BTC_USDT.swap.json",
+        "rows": 0,
+        "sha256": "b050c89deedf86ab090d4101b140bc71fde6cb8087367b7cf42ed13a888bec63"
+      },
+      {
+        "day": "2020-02-11",
+        "eid": "Futures_OKX",
+        "symbol": "BTC_USDT.swap",
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&eid=Futures_OKX&event=feed&depth=20&trades=0&custom=0&period=60000&symbol=BTC_USDT.swap&from=1581379200&to=1581465600",
+        "file": "2020-02-11-Futures_OKX-BTC_USDT.swap.json",
+        "rows": 1441,
+        "sha256": "c5e2708f7556ef8481d61ca263cb2f7a64c9924724d60b011ba6814294c27294"
+      }
+    ],
+    "bybit_public_trade_samples": [
+      {
+        "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2020-02-03.csv.gz",
+        "file": "bybit-BTCUSD-2020-02-03.csv.gz",
+        "sha256": "e638a55d462a09c1781b3ea23524df20200d202d95952cd73602d2a52a95250c",
+        "rows": 137557,
+        "first_utc": "2020-02-03T00:00:02.324938+00:00",
+        "last_utc": "2020-02-03T23:59:59.572034+00:00",
+        "trades_in_decision_control_scope": 1787
+      },
+      {
+        "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2020-02-11.csv.gz",
+        "file": "bybit-BTCUSD-2020-02-11.csv.gz",
+        "sha256": "fbc2efcf346fbde70d319aa8710a4c56ac90d0238938033864af50c31479a74a",
+        "rows": 182619,
+        "first_utc": "2020-02-11T00:00:01.462777+00:00",
+        "last_utc": "2020-02-11T23:59:54.944870+00:00",
+        "trades_in_decision_control_scope": 0
+      }
+    ],
+    "fmz_1s_depth_and_trade_probes": [
+      {
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Futures_Bybit&depth=5&trades=1&custom=0&period=1000&symbol=BTC_USD.swap&from=1580722020&to=1580722980",
+        "error": "HTTP Error 500: Internal Server Error"
+      },
+      {
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Futures_Bybit&depth=5&trades=1&custom=0&period=1000&symbol=BTC_USD.swap&from=1580729220&to=1580730180",
+        "error": "HTTP Error 500: Internal Server Error"
+      },
+      {
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Futures_Bybit&depth=5&trades=1&custom=0&period=1000&symbol=BTC_USD.swap&from=1580750820&to=1580751780",
+        "error": "HTTP Error 500: Internal Server Error"
+      },
+      {
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Futures_Bybit&depth=5&trades=1&custom=0&period=1000&symbol=BTC_USD.swap&from=1581399600&to=1581405300",
+        "error": "HTTP Error 500: Internal Server Error"
+      }
+    ]
+  },
+  "decision_only_control": {
+    "start": "2020-02-03T11:27:00Z",
+    "end_exclusive": "2020-02-03T11:43:00Z",
+    "preload_minutes": 20,
+    "market": "Bybit BTCUSD inverse perpetual minute candles, Bybit-sourced FMZ archive",
+    "model": "isolated unchanged authored JS, recorded market bars with hypothetical fills solely to test decision and lifecycle branches",
+    "virtual": {
+      "bar_count": 15,
+      "start_time_variable": null,
+      "assumed_ending_position_contracts": 4500,
+      "termination": "diagnostic cutoff",
+      "request_count": 15,
+      "chart_flags": [
+        {
+          "utc": "2020-02-03T11:28:00Z",
+          "flag": "STR"
+        },
+        {
+          "utc": "2020-02-03T11:28:00Z",
+          "flag": "OL"
+        },
+        {
+          "utc": "2020-02-03T11:29:00Z",
+          "flag": "OL"
+        },
+        {
+          "utc": "2020-02-03T11:30:00Z",
+          "flag": "CL"
+        },
+        {
+          "utc": "2020-02-03T11:31:00Z",
+          "flag": "OL"
+        },
+        {
+          "utc": "2020-02-03T11:32:00Z",
+          "flag": "OL"
+        },
+        {
+          "utc": "2020-02-03T11:33:00Z",
+          "flag": "OL"
+        },
+        {
+          "utc": "2020-02-03T11:34:00Z",
+          "flag": "OL"
+        },
+        {
+          "utc": "2020-02-03T11:35:00Z",
+          "flag": "OL"
+        },
+        {
+          "utc": "2020-02-03T11:36:00Z",
+          "flag": "OL"
+        },
+        {
+          "utc": "2020-02-03T11:37:00Z",
+          "flag": "CL"
+        },
+        {
+          "utc": "2020-02-03T11:38:00Z",
+          "flag": "OL"
+        },
+        {
+          "utc": "2020-02-03T11:39:00Z",
+          "flag": "OL"
+        },
+        {
+          "utc": "2020-02-03T11:40:00Z",
+          "flag": "OL"
+        },
+        {
+          "utc": "2020-02-03T11:41:00Z",
+          "flag": "OL"
+        },
+        {
+          "utc": "2020-02-03T11:42:00Z",
+          "flag": "OL"
+        }
+      ],
+      "cleanup_and_interaction": []
+    },
+    "nonvirtual_flag_control": {
+      "bar_count": 13,
+      "start_time_variable": null,
+      "assumed_ending_position_contracts": 0,
+      "termination": "return",
+      "request_count": 14,
+      "chart_flags": [
+        {
+          "utc": "2020-02-03T11:28:00Z",
+          "flag": "STR"
+        },
+        {
+          "utc": "2020-02-03T11:28:00Z",
+          "flag": "OL"
+        },
+        {
+          "utc": "2020-02-03T11:29:00Z",
+          "flag": "OL"
+        },
+        {
+          "utc": "2020-02-03T11:30:00Z",
+          "flag": "CL"
+        },
+        {
+          "utc": "2020-02-03T11:31:00Z",
+          "flag": "OL"
+        },
+        {
+          "utc": "2020-02-03T11:32:00Z",
+          "flag": "OL"
+        },
+        {
+          "utc": "2020-02-03T11:33:00Z",
+          "flag": "OL"
+        },
+        {
+          "utc": "2020-02-03T11:34:00Z",
+          "flag": "OL"
+        },
+        {
+          "utc": "2020-02-03T11:35:00Z",
+          "flag": "OL"
+        },
+        {
+          "utc": "2020-02-03T11:36:00Z",
+          "flag": "OL"
+        },
+        {
+          "utc": "2020-02-03T11:37:00Z",
+          "flag": "CL"
+        },
+        {
+          "utc": "2020-02-03T11:38:00Z",
+          "flag": "OL"
+        },
+        {
+          "utc": "2020-02-03T11:39:00Z",
+          "flag": "OL"
+        },
+        {
+          "utc": "2020-02-03T11:40:00Z",
+          "flag": "OL"
+        },
+        {
+          "utc": "2020-02-03T11:40:00Z",
+          "flag": "EXT"
+        }
+      ],
+      "cleanup_and_interaction": [
+        "read orders",
+        "scripted stop command"
+      ]
+    },
+    "caveats": [
+      "Start was chosen from closest visible price-pattern search, not recovered original execution time.",
+      "Both branches used an initially flat synthetic inventory and honored every submitted size without actual prices. The nonvirtual test received a scripted stop after the 13-bar cleanup. No actual exchange orders or trade P&L were calculated.",
+      "Chart plotting hooks only record marker intent. Indicator math is ordinary SMA on causal records. Candle data cannot determine executable bid/ask prices, fees, funding, liquidation or broker acceptance."
+    ]
+  },
+  "reproduce": "Stage the pinned Markdown, author HTML/images, and official FMZ candles with stage1101.py. Run node decision1101.cjs first and node decision1101.cjs repeat. Compare the two receipts byte-for-byte, then use summarize1101.py to verify against the matching inputs. The VM exposes only synthetic execution stubs.",
+  "artifacts": [
+    {
+      "file": "stage1101.py",
+      "sha256": "a12aede410f747c233c34be1dc6476413700640ee639601a5376af729635e831"
+    },
+    {
+      "file": "decision1101.cjs",
+      "sha256": "35b532be49c202913f09d1341af7e2ac3acab2a5ad271b924c9518a5aa74ade0"
+    },
+    {
+      "file": "control-first.json",
+      "sha256": "7cd5730ed114dab591f3c95b8da0bc8b265458adb0d3a18e0e6f1bcc9cf0dfe8"
+    },
+    {
+      "file": "control-repeat.json",
+      "sha256": "7cd5730ed114dab591f3c95b8da0bc8b265458adb0d3a18e0e6f1bcc9cf0dfe8"
+    },
+    {
+      "file": "bar-probes.json",
+      "sha256": "a8807ebd8de9ac0d7b01c957f1450455830a349789df2bb51770ee9fbe146491"
+    },
+    {
+      "file": "real-tick-probes.json",
+      "sha256": "679d7fcab7a017104721507dadec16ed2542d90d236405a65a9a83b6f9e13c5a"
+    },
+    {
+      "file": "fingerprint1101.py",
+      "sha256": "19c5e05fa8f9f23d99fad5c3aefa2e2f421cdc9c859fc8b11d52b0e598f23f23"
+    }
+  ],
+  "coverage": [
+    [
+      1101,
+      "Pending · original Bybit session and nonvirtual execution lifecycle",
+      "Published pictures reveal 1-minute examples but omit venue/contract, timezone, account, clock, and fill receipts. The nearest recovered Bybit market series does not reproduce the chart pattern or order markers. The exact source bypasses the documented 13-bar cleanup and commands in virtual mode. A faithful closed-trade result still needs the identified original market session and executable transaction evidence."
+    ]
+  ],
+  "results": [],
+  "regeneration": {
+    "method": "Recovered the prior staged scripts, refetched the author HTML, image and record inputs, and repeated the exact-source branch diagnostic in a Node VM with explicit host stubs.",
+    "regenerated_receipt_sha256": "7cd5730ed114dab591f3c95b8da0bc8b265458adb0d3a18e0e6f1bcc9cf0dfe8",
+    "prior_report_sha256": "d8ae7ced6675865c41e770ed4e78257b4c4f360bb48f0185299802a6e6864fca",
+    "prior_receipt_sha256": "f083fd5fdf48b7bea191ec5450fc230c3f6191d0e46076c4fe1cdab08f9b571b",
+    "regenerated_unwrapped_report_sha256": "6409722fa288cb9cff847b73576d52fa73c7c6de64434594661a3e0b6ffa6706",
+    "comparison": "Verified the same 15/13 lifecycle outcomes. Regenerated hashes differ from the prior work. No byte-identity claim across recovery."
+  }
+}

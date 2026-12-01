@@ -1,0 +1,587 @@
+{
+  "schema": "FMZ #180 exact authored JavaScript and dated Bybit inverse BTCUSD archival scenarios",
+  "coverage": [
+    [
+      180,
+      "Tested · archived Bybit inverse BTCUSD source replay",
+      "The unchanged source and author defaults run in a documented 1000-record research preload. March closes one position on observed L2 and July correctly stays flat on raw packet ordering. The matched 200-record controls stay flat. The historical deployment clock and legacy live cache remain unverified."
+    ]
+  ],
+  "results": [
+    {
+      "id": 180,
+      "group": "1000-record authored-source research replay",
+      "period": "2021-03-01 00:00–07:30 UTC",
+      "market": "Bybit BTCUSD inverse perpetual / BitMEX XBTUSD liquidation signals",
+      "interval": "1m accumulating VWAP, 1000 initial 1m records, 600ms polling",
+      "exit": "Authored stop and full-position trailing market exit, modeled L2 fills",
+      "quote_currency": "BTC",
+      "gross": 1.2101080997609104e-07,
+      "fees": 9.754006719842789e-08,
+      "after_fees": 2.347074277766315e-08,
+      "net": 2.347074277766315e-08,
+      "gross_dd": 0,
+      "fee_dd": 0,
+      "net_dd": 0,
+      "net_dd_pct": 0,
+      "gross_wins": 1,
+      "fee_wins": 1,
+      "net_wins": 1,
+      "trades": 1,
+      "unsettled": 0,
+      "execution": 0,
+      "funding": 0,
+      "marked_drawdown_btc": 7.464220273590075e-07,
+      "sampled_marked_drawdown_btc": 7.464220272979105e-07,
+      "closed_trade_drawdown_btc": 0,
+      "after_fee_win_rate": 1.0,
+      "net_profit_per_closed_order_btc": 2.347074277766315e-08,
+      "preload_records": 1000,
+      "is_control": false,
+      "market_fills": 4
+    },
+    {
+      "id": 180,
+      "group": "1000-record authored-source research replay",
+      "period": "2021-07-01 06:40–07:20 UTC",
+      "market": "Bybit BTCUSD inverse perpetual / BitMEX XBTUSD liquidation signals",
+      "interval": "1m accumulating VWAP, 1000 initial 1m records, 600ms polling",
+      "exit": "Authored stop and full-position trailing market exit, modeled L2 fills",
+      "quote_currency": "BTC",
+      "gross": 0,
+      "fees": 0,
+      "after_fees": 0,
+      "net": 0,
+      "gross_dd": 0,
+      "fee_dd": 0,
+      "net_dd": 0,
+      "net_dd_pct": 0,
+      "gross_wins": 0,
+      "fee_wins": 0,
+      "net_wins": 0,
+      "trades": 0,
+      "unsettled": 0,
+      "execution": 0,
+      "funding": 0,
+      "marked_drawdown_btc": 0.0,
+      "sampled_marked_drawdown_btc": 0,
+      "closed_trade_drawdown_btc": 0,
+      "after_fee_win_rate": null,
+      "net_profit_per_closed_order_btc": null,
+      "preload_records": 1000,
+      "is_control": false,
+      "market_fills": 0
+    },
+    {
+      "id": 180,
+      "group": "200-record no-fill control",
+      "period": "2021-03-01 00:00–07:30 UTC",
+      "market": "Bybit BTCUSD inverse perpetual / BitMEX XBTUSD liquidation signals",
+      "interval": "1m accumulating VWAP, 200 initial 1m records, 600ms polling",
+      "exit": "Authored stop and full-position trailing market exit, modeled L2 fills",
+      "quote_currency": "BTC",
+      "gross": 0,
+      "fees": 0,
+      "after_fees": 0,
+      "net": 0,
+      "gross_dd": 0,
+      "fee_dd": 0,
+      "net_dd": 0,
+      "net_dd_pct": 0,
+      "gross_wins": 0,
+      "fee_wins": 0,
+      "net_wins": 0,
+      "trades": 0,
+      "unsettled": 0,
+      "execution": 0,
+      "funding": 0,
+      "marked_drawdown_btc": 0,
+      "sampled_marked_drawdown_btc": 0,
+      "closed_trade_drawdown_btc": 0,
+      "after_fee_win_rate": null,
+      "net_profit_per_closed_order_btc": null,
+      "preload_records": 200,
+      "is_control": true,
+      "market_fills": 0
+    },
+    {
+      "id": 180,
+      "group": "200-record no-fill control",
+      "period": "2021-07-01 06:40–07:20 UTC",
+      "market": "Bybit BTCUSD inverse perpetual / BitMEX XBTUSD liquidation signals",
+      "interval": "1m accumulating VWAP, 200 initial 1m records, 600ms polling",
+      "exit": "Authored stop and full-position trailing market exit, modeled L2 fills",
+      "quote_currency": "BTC",
+      "gross": 0,
+      "fees": 0,
+      "after_fees": 0,
+      "net": 0,
+      "gross_dd": 0,
+      "fee_dd": 0,
+      "net_dd": 0,
+      "net_dd_pct": 0,
+      "gross_wins": 0,
+      "fee_wins": 0,
+      "net_wins": 0,
+      "trades": 0,
+      "unsettled": 0,
+      "execution": 0,
+      "funding": 0,
+      "marked_drawdown_btc": 0,
+      "sampled_marked_drawdown_btc": 0,
+      "closed_trade_drawdown_btc": 0,
+      "after_fee_win_rate": null,
+      "net_profit_per_closed_order_btc": null,
+      "preload_records": 200,
+      "is_control": true,
+      "market_fills": 0
+    }
+  ],
+  "scope": {
+    "author": "https://www.fmz.com/strategy/182656",
+    "revision": "7853bb2bf262c4567ac238d3552d97f0e50cb801",
+    "published_numeric_args": {
+      "start_balance": 0,
+      "long_qty": 1,
+      "short_qty": 1,
+      "maxPosition": 500000,
+      "take_profit": 45,
+      "trailing_profit": 1,
+      "stop_loss": 9,
+      "long_vwap_offset": 2.5,
+      "short_vwap_offset": 2.5,
+      "GG": 3,
+      "stop_step": 3600
+    },
+    "historical_fmz_records": "https://www.fmz.com/bbs-topic/5447",
+    "fmz_bybit_host": "https://www.fmz.com/syntax-guide/exchanges/cex/bybit",
+    "fifo_doc": "https://www.fmz.com/syntax-guide/struct/otherstruct/dial-return",
+    "bitmex_archive": "https://docs.tardis.dev/historical-data-details/bitmex",
+    "bybit_archive": "https://docs.tardis.dev/historical-data-details/bybit",
+    "primary_warmup_archive": "https://public.bybit.com/trading/BTCUSD/",
+    "bybit_historical_taker_fees": "https://www.bybit.com/en/learn/strategies/how-to-trade-bitcoin",
+    "one_way_inverse_accounting": "https://www.bybit.com/en/learn/bybit-guide/close-a-trade",
+    "scenario_assumptions": "Author defaults with source preserved. Initially flat one-way account, separate 1 BTC research collateral, exact 600 ms ideal-response polling, unrounded BTC, Bybit inverse 1 USD contracts and 0.075% taker fee each side. No within-scope funding after a position opens. The two dates were event-selected and provide no out-of-sample profitability estimate.",
+    "comparison": "Identical dated archives for paired 1000/200 preloads, with accumulating genuine 1m records and original one-row splice after 1440. All results are conditional on the stated archival host rather than a restored author deployment.",
+    "drawdown_measurements": "Workbook gross_dd, fee_dd and net_dd are closed-position equity curves with initial zero profit. The separately reported marked drawdown uses every archived causal derivative mark with trading fees and open inventory. Ratios use 1 BTC research collateral.",
+    "execution_cost_field": "Recorded market fills use the actual bid or ask and displayed capacity, so spread/crossing is already reflected in realized prices. Zero means no additional execution haircut."
+  },
+  "case_audits": {
+    "march_1000": {
+      "receipt_sha256": "aae8a120b81aec3c5d21c492757885379433a8ea41f60fd6adb3b97f40691416",
+      "input_sha256": "3c12e3b76b0b780b04b4373ce88900d142fd5767dd6fae7b5e85919b44667830",
+      "summary": {
+        "day": "2021-03-01",
+        "preload": 1000,
+        "start": 1614556800000000,
+        "end": 1614583800000000,
+        "controls": {
+          "margin": 3,
+          "contract": "swap",
+          "delay": 100
+        },
+        "messagesObserved": 124,
+        "messagesRead": 124,
+        "maxQueue": 3,
+        "dropped": 0,
+        "sleep": {
+          "600": 45000
+        },
+        "maximumSize": 3,
+        "minimumFreeMargin": 0.9999775007266434,
+        "fills": 4,
+        "closed": 1,
+        "netWins": 1,
+        "gross": 1.2101080997609104e-07,
+        "fees": 9.754006719842789e-08,
+        "net": 2.347074277766315e-08,
+        "closedDrawdown": 0,
+        "markedDrawdown": 7.464220272979105e-07,
+        "endWallet": 1.000000023470743,
+        "endMarkedEquity": 1.000000023470743,
+        "endingPosition": 0,
+        "endingEntryValue": 0,
+        "endingEntryFee": 0
+      },
+      "independent_1m_vwap_checks": 45000,
+      "raw_l2_verified_order_times": 4,
+      "bbo_with_absent_or_unequal_quote": 0,
+      "raw_fifo_first_element_size_candidates": [
+        [
+          15,
+          "Buy",
+          290140,
+          45826.5,
+          44491.704046126,
+          "sell"
+        ],
+        [
+          24,
+          "Buy",
+          781507,
+          46258.5,
+          44510.180271116515,
+          "sell"
+        ],
+        [
+          45,
+          "Buy",
+          315343,
+          46452.0,
+          44547.32084400702,
+          "sell"
+        ],
+        [
+          115,
+          "Sell",
+          278201,
+          45818.5,
+          44925.42299395494,
+          null
+        ]
+      ],
+      "funding_timestamps": [
+        1614556800000000,
+        1614585600000000
+      ],
+      "closed_ledger_exact_decimal": [
+        [
+          "4",
+          "3",
+          "1.2101080997607384332961309E-7",
+          "9.754006719842786390935387064E-8",
+          "2.347074277764597942025921936E-8"
+        ]
+      ],
+      "all_fill_fees_exact_btc": "9.754006719842786390935387063E-8",
+      "raw_mark_audit": {
+        "source": "2021-03-01-replay-input-extended.json.gz",
+        "execution": "2021-03-01-1000-extended.json.gz",
+        "verified_600ms_mark_snapshots": 45001,
+        "raw_mark_events_during_scope": 111063,
+        "continuous_raw_mark_drawdown_btc": "7.464220273590075030652E-7",
+        "final_equity_btc": "1.000000023470742777645979420"
+      },
+      "first_hour_prefix_exact": true,
+      "modeled_market_fills_confirmed_against_archive": [
+        {
+          "utc": "2021-03-01T00:16:24.600000Z",
+          "side": "sell",
+          "quantity": 1,
+          "price": 45827.5
+        },
+        {
+          "utc": "2021-03-01T00:18:04.200000Z",
+          "side": "sell",
+          "quantity": 1,
+          "price": 46258.5
+        },
+        {
+          "utc": "2021-03-01T00:30:41.400000Z",
+          "side": "sell",
+          "quantity": 1,
+          "price": 46452
+        },
+        {
+          "utc": "2021-03-01T01:13:53.400000Z",
+          "side": "buy",
+          "quantity": 3,
+          "price": 46092,
+          "exit": "authored trailing"
+        }
+      ]
+    },
+    "march_200": {
+      "receipt_sha256": "f6d76d9fabdc4c0064dedd01beaa16c678fe85dd2bb1b3e17da4f9346a5da441",
+      "input_sha256": "3c12e3b76b0b780b04b4373ce88900d142fd5767dd6fae7b5e85919b44667830",
+      "summary": {
+        "day": "2021-03-01",
+        "preload": 200,
+        "start": 1614556800000000,
+        "end": 1614583800000000,
+        "controls": {
+          "margin": 3,
+          "contract": "swap",
+          "delay": 100
+        },
+        "messagesObserved": 124,
+        "messagesRead": 124,
+        "maxQueue": 3,
+        "dropped": 0,
+        "sleep": {
+          "600": 45000
+        },
+        "maximumSize": 0,
+        "minimumFreeMargin": 1,
+        "fills": 0,
+        "closed": 0,
+        "netWins": 0,
+        "gross": 0,
+        "fees": 0,
+        "net": 0,
+        "closedDrawdown": 0,
+        "markedDrawdown": 0,
+        "endWallet": 1,
+        "endMarkedEquity": 1,
+        "endingPosition": 0,
+        "endingEntryValue": 0,
+        "endingEntryFee": 0
+      },
+      "independent_1m_vwap_checks": 45000,
+      "raw_l2_verified_order_times": 0,
+      "bbo_with_absent_or_unequal_quote": 0,
+      "raw_fifo_first_element_size_candidates": [
+        [
+          15,
+          "Buy",
+          290140,
+          45826.5,
+          45294.16967268527,
+          null
+        ],
+        [
+          24,
+          "Buy",
+          781507,
+          46258.5,
+          45334.445282647626,
+          null
+        ],
+        [
+          45,
+          "Buy",
+          315343,
+          46452.0,
+          45414.21120660426,
+          null
+        ],
+        [
+          115,
+          "Sell",
+          278201,
+          45818.5,
+          45909.231740382565,
+          null
+        ]
+      ],
+      "funding_timestamps": [
+        1614556800000000,
+        1614585600000000
+      ],
+      "closed_ledger_exact_decimal": [],
+      "all_fill_fees_exact_btc": "0"
+    },
+    "july_1000": {
+      "receipt_sha256": "4535c72c4b8a8c91a79a9818b543ba051b3a97605ab919465cd063886253c2cb",
+      "input_sha256": "f58003b23b32504d592b9c6dfbd1b1179b3e4e61314907bb2935fce202d95b45",
+      "summary": {
+        "day": "2021-07-01",
+        "preload": 1000,
+        "start": 1625121600000000,
+        "end": 1625124000000000,
+        "controls": {
+          "margin": 3,
+          "contract": "swap",
+          "delay": 100
+        },
+        "messagesObserved": 113,
+        "messagesRead": 113,
+        "maxQueue": 10,
+        "dropped": 0,
+        "sleep": {
+          "600": 4000
+        },
+        "maximumSize": 0,
+        "minimumFreeMargin": 1,
+        "fills": 0,
+        "closed": 0,
+        "netWins": 0,
+        "gross": 0,
+        "fees": 0,
+        "net": 0,
+        "closedDrawdown": 0,
+        "markedDrawdown": 0,
+        "endWallet": 1,
+        "endMarkedEquity": 1,
+        "endingPosition": 0,
+        "endingEntryValue": 0,
+        "endingEntryFee": 0
+      },
+      "independent_1m_vwap_checks": 4000,
+      "raw_l2_verified_order_times": 0,
+      "bbo_with_absent_or_unequal_quote": 0,
+      "raw_fifo_first_element_size_candidates": [],
+      "funding_timestamps": [
+        1625097600000000,
+        1625126400000000
+      ],
+      "closed_ledger_exact_decimal": [],
+      "all_fill_fees_exact_btc": "0",
+      "raw_mark_audit": {
+        "source": "2021-07-01-replay-input.json.gz",
+        "execution": "2021-07-01-1000-first.json.gz",
+        "verified_600ms_mark_snapshots": 4001,
+        "raw_mark_events_during_scope": 11795,
+        "continuous_raw_mark_drawdown_btc": "0",
+        "final_equity_btc": "1"
+      }
+    },
+    "july_200": {
+      "receipt_sha256": "e09e7e0b9ea180e5e4f8d1a92b961da3c5896b694008024087305ff92f437322",
+      "input_sha256": "f58003b23b32504d592b9c6dfbd1b1179b3e4e61314907bb2935fce202d95b45",
+      "summary": {
+        "day": "2021-07-01",
+        "preload": 200,
+        "start": 1625121600000000,
+        "end": 1625124000000000,
+        "controls": {
+          "margin": 3,
+          "contract": "swap",
+          "delay": 100
+        },
+        "messagesObserved": 113,
+        "messagesRead": 113,
+        "maxQueue": 10,
+        "dropped": 0,
+        "sleep": {
+          "600": 4000
+        },
+        "maximumSize": 0,
+        "minimumFreeMargin": 1,
+        "fills": 0,
+        "closed": 0,
+        "netWins": 0,
+        "gross": 0,
+        "fees": 0,
+        "net": 0,
+        "closedDrawdown": 0,
+        "markedDrawdown": 0,
+        "endWallet": 1,
+        "endMarkedEquity": 1,
+        "endingPosition": 0,
+        "endingEntryValue": 0,
+        "endingEntryFee": 0
+      },
+      "independent_1m_vwap_checks": 4000,
+      "raw_l2_verified_order_times": 0,
+      "bbo_with_absent_or_unequal_quote": 0,
+      "raw_fifo_first_element_size_candidates": [],
+      "funding_timestamps": [
+        1625097600000000,
+        1625126400000000
+      ],
+      "closed_ledger_exact_decimal": [],
+      "all_fill_fees_exact_btc": "0"
+    },
+    "july_blocked_raw_insert": {
+      "utc": "2021-07-01T06:46:06.7948137Z",
+      "action": "insert",
+      "symbol": "XBTUSD",
+      "side": "Sell",
+      "first_leavesQty": 24200,
+      "second_leavesQty": 320400,
+      "source_min_threshold_exclusive": 250000,
+      "source_action": "No order because the source reads only data[0]."
+    }
+  },
+  "proof": {
+    "source_url": "https://www.fmz.com/strategy/182656",
+    "pinned_document_sha256": "4388cd1afba9fe17d77470bc9d334f4e8be9166a4fc82142c89f650803908b00",
+    "public_author_html_sha256": "b68b44066fd08d9ec9711fee02d1a511e810fa7e7e6adf4ccca172034c200eaf",
+    "source_sha256": "954aecd6016427fd26444704adcebf0af697c4c30893f8fab86754409f405fc2",
+    "author_metadata_sha256": "494927339c743c0be6c3ff1c99cfa8888d27e623a9a001d836dd0d1e6d84e3d4",
+    "node_sha256": "ac51903c4c111815d52280b1fdcc8da067cbb37e2fe1a765097b85c3292c8582",
+    "isolated_worker_sha256": "50476c62df63feb7918853e837885319888d88de7a56aff77e1e5dd5760b38bf",
+    "short_isolated_worker_sha256": "3cf1ad623ec4f1df786b24ea30fc075fa357d34628dd8944d1ddd91c2d2a18a0",
+    "stage_sha256": "90680f269927895a1b7997adb51f508d27dadc3ecbec254d428b894342b28cdc",
+    "verify_sha256": "3814d3b8bb34cc4cce9ad5b3077dfa8ab8d4331a8bbfbf1a0a37c40c2b67efa3",
+    "verify_marks_sha256": "02cbafe83e2d4fa9eca8d76e026de25a2d20a984b4a2905e4ccabf7a1f913fac",
+    "isolation_probe_sha256": "b42008b3d793aceb53d2c9e71dd3941e05822bd1d01dc700757be930c361fb9b",
+    "isolation_probe": {
+      "privateRead": "ERR_ACCESS_DENIED",
+      "network": "EACCES",
+      "node": "v24.18.1"
+    },
+    "archive_manifest_sha256": "54693ecd38b5752de4fb46d9bc784748749a9bad678c24e9c63716bb94bfe60a",
+    "bitmex_scope_manifest_sha256": "f65874c57472a87670ddf467d5c5d95b5ffc36e1a4067fa0552f94080f5435f9",
+    "bitmex_extension_manifest_sha256": "eff120c39a14fed50450d2f6d2feea5ceb187068337a8deb5de74c43a77af17f",
+    "bybit_sources": [
+      {
+        "name": "2021-02-28-bybit-official-trades.csv.gz",
+        "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2021-02-28.csv.gz",
+        "bytes": 47670273,
+        "sha256": "15e6b143ac2b89324003a7a23d2d70afea87b9c0f1eac3e38894f9ec40a3dcb0"
+      },
+      {
+        "name": "2021-03-01-bybit-trades.csv.gz",
+        "url": "https://datasets.tardis.dev/v1/bybit/trades/2021/03/01/BTCUSD.csv.gz",
+        "bytes": 33168441,
+        "sha256": "104e3b3f7bfc7c6c953df994b315228c3f25e66639ff0abb7f97172a027a5d8d"
+      },
+      {
+        "name": "2021-03-01-bybit-incremental_book_L2.csv.gz",
+        "url": "https://datasets.tardis.dev/v1/bybit/incremental_book_L2/2021/03/01/BTCUSD.csv.gz",
+        "bytes": 80796340,
+        "sha256": "1bb3a759bb228e79948e16438cc4d2b09e66dc1bd934c69ba005e917470ed818"
+      },
+      {
+        "name": "2021-03-01-bybit-derivative_ticker.csv.gz",
+        "url": "https://datasets.tardis.dev/v1/bybit/derivative_ticker/2021/03/01/BTCUSD.csv.gz",
+        "bytes": 6581939,
+        "sha256": "783ab8302217fe45e91a83ac36d4db6db0aeb152bb5458b5021b707bfd3a2aca"
+      },
+      {
+        "name": "2021-03-01-bybit-quotes.csv.gz",
+        "url": "https://datasets.tardis.dev/v1/bybit/quotes/2021/03/01/BTCUSD.csv.gz",
+        "bytes": 28211973,
+        "sha256": "a5a282b7cc400498ee7e16c754186d054dc5aae9f26b4d8b62e1233d876654f2"
+      },
+      {
+        "name": "2021-06-30-bybit-official-trades.csv.gz",
+        "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2021-06-30.csv.gz",
+        "bytes": 31147326,
+        "sha256": "a6b5fe53e4d1f201b1eb2f6a627d7c583330a88be296f3610a20afd02203ccc6"
+      },
+      {
+        "name": "2021-07-01-bybit-trades.csv.gz",
+        "url": "https://datasets.tardis.dev/v1/bybit/trades/2021/07/01/BTCUSD.csv.gz",
+        "bytes": 22331426,
+        "sha256": "bb556fc60326e023d24c73d478c6a7996a6562f554869d1651a53b8e42b7c53f"
+      },
+      {
+        "name": "2021-07-01-bybit-incremental_book_L2.csv.gz",
+        "url": "https://datasets.tardis.dev/v1/bybit/incremental_book_L2/2021/07/01/BTCUSD.csv.gz",
+        "bytes": 63705173,
+        "sha256": "60ca019bce8469acd409bc9ed8a251cb9b313b10381437866aa5d6ef355f6c7a"
+      },
+      {
+        "name": "2021-07-01-bybit-derivative_ticker.csv.gz",
+        "url": "https://datasets.tardis.dev/v1/bybit/derivative_ticker/2021/07/01/BTCUSD.csv.gz",
+        "bytes": 4428745,
+        "sha256": "0e04f676ee220b854b0d558ade343f3ac515a5e4d1be0b06474b2ff543b1a96c"
+      },
+      {
+        "name": "2021-07-01-bybit-quotes.csv.gz",
+        "url": "https://datasets.tardis.dev/v1/bybit/quotes/2021/07/01/BTCUSD.csv.gz",
+        "bytes": 20947912,
+        "sha256": "d2c8bbf160c5b7f6a0562688f030ac5f461b6bca1f8ea8cb7919306f0582b016"
+      }
+    ],
+    "raw_mark_audit_sha256": "7a03ccaf9a1c5b7e971f75afbee1ffcbe8ba3169a30577ee906822d7463498cd",
+    "raw_order_and_ledger_audit_sha256": "69f01b0a5da1f74446115122f26a4ddb88ceccd043b7db2a09a6eb1d2af6706a",
+    "first_hour_and_july_audit_sha256": "e9b90682c69947d8b437ef7b2dd5d8fb36252cfc0ee928193f8658cb54115db3",
+    "first_hour_prefix_audit_sha256": "a580464792ff32bdfcf82c010fbd0469e9ff964ce984fab3d2e237ddf541645a",
+    "raw_july_grouped_insert_minute_sha256": "e262abb18409924b5384ec11416226290871581eb8e1a62f6d5dabce777c95a8",
+    "short_scope_repeat_hashes": {
+      "sandbox/2021-03-01-1000-repeat.json.gz": "df97f6ea33845e0c73726844cca9ba24be6bd6fd9ea190615154f79efccf6f36",
+      "sandbox/2021-03-01-200-repeat.json.gz": "0380b3cffbeb54b4e0af1c00ead8f374e43b47f73e8b826184dcb8a10e4e4e67",
+      "sandbox/2021-07-01-1000-repeat.json.gz": "4535c72c4b8a8c91a79a9818b543ba051b3a97605ab919465cd063886253c2cb",
+      "sandbox/2021-07-01-200-repeat.json.gz": "e09e7e0b9ea180e5e4f8d1a92b961da3c5896b694008024087305ff92f437322"
+    },
+    "extended_case_receipts": {
+      "sandbox/2021-03-01-replay-input-extended.json.gz": "3c12e3b76b0b780b04b4373ce88900d142fd5767dd6fae7b5e85919b44667830",
+      "sandbox/2021-03-01-1000-extended.json.gz": "aae8a120b81aec3c5d21c492757885379433a8ea41f60fd6adb3b97f40691416",
+      "sandbox/2021-03-01-200-extended.json.gz": "f6d76d9fabdc4c0064dedd01beaa16c678fe85dd2bb1b3e17da4f9346a5da441"
+    }
+  }
+}

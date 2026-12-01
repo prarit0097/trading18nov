@@ -1,0 +1,399 @@
+{
+  "coverage": [
+    [
+      6179,
+      "Tested | Polymarket actual negative-risk basket conversions",
+      "Two actual all-NO baskets with five BTC price-range siblings. Each entry receipt shows the wallet cash outflow and zero exchange fee. Each mask-31 conversion consumes every share and returns USDC.e. Safe signers and native gas show one owner-paid conversion and the other externally paid. Both cases lost after costs."
+    ]
+  ],
+  "results": [
+    {
+      "id": 6179,
+      "period": "2025-06-04 through 2025-06-06",
+      "group": "Polymarket | Negative risk identical all-NO basket",
+      "market": "BTC range event (USDC.e settlement)",
+      "currency": "USDC.e",
+      "order_family": "Observed all-sibling NO acquisition and atomic conversion",
+      "archive_interval": "Polygon transaction receipts, state snapshots and log order",
+      "interval": "Polygon fills and conversion events",
+      "exit": "Complete collateral release",
+      "trades": 2,
+      "unsettled": 0,
+      "gross": -0.144,
+      "after_fees": -0.144,
+      "net": -0.14676893506737743,
+      "fees": 0.0,
+      "execution": 0.002768935067377413,
+      "gross_wins": 0,
+      "fee_wins": 0,
+      "net_wins": 0,
+      "gross_dd": 0.144,
+      "fee_dd": 0.144,
+      "net_dd": 0.14676893506737743,
+      "net_dd_pct": 0.001357127323475556
+    }
+  ],
+  "settings": {
+    "event_slug": "bitcoin-price-on-june-6",
+    "gamma_event_id": "25534",
+    "event_neg_risk_market_id": "0xb1a04a18ccb09f487a276bdad38c06e2e8bf5e578cd26794eee80f06685c7a00",
+    "outcome_count": 5,
+    "chain_id": 137,
+    "amount_decimals": 6,
+    "adapter_fee_bips": 0,
+    "adapter": "0xd91e80cf2e7be2e162c6513ced06f1dd0da35296",
+    "exchange": "0xc5d563a36ae78145c45a50134d48a1215220f80a",
+    "conditional_tokens": "0x4d97dcd97ec945f40cf65f87097ace5ea0476045",
+    "usdc_e": "0x2791bca1f2de4661ed88a30c99a7a9449aa84174",
+    "burn_recipient": "0xa5ef39c3d3e10d0b270233af41cac69796b12966",
+    "conversion_search_total": 2,
+    "all_no_conversions_in_search": 2,
+    "selection": "Take each holder with exactly one conversion for this event over the complete retrieved event log set and where its mask is 31. Both eligible actors had clean receipt and state ancestry. Selection did not use the P&L.",
+    "valuation": "All receipts are actual fills in block/log order. Outcome market data maps sibling tokens and verifies the category. The acquisition strategy does not rely on a price series or synchronized quotes. Full mask burns all five NO positions and releases 4 USDC.e per share in each leg so no position survives to event resolution.",
+    "fee": "Ten buy fill receipts encode zero fee. The on-chain MarketPrepared event hardcodes zero conversion fee for this market. Proxy Safe owner and pure token transfers identify which costs affected each position. Fees paid by different on-chain senders with no Safe refund are preserved separately. Off-chain costs are outside the receipt scope.",
+    "gas_mark": "Only the conversion gas from the verified Safe owner is attributed to strategy cashflows. The recorded POL spend is divided into USDC.e using Chainlink MATIC/USD and USDC/USD observed as of the prior Polygon block. This is an estimate for a bridged USDC.e denomination and ignores bridge basis. The other conversion caller differs from the sole Safe owner and received no refund from the Safe.",
+    "drawdown": "Closed-basket sequence drawdown only because both observed closes lost. The percentage is relative to sum of the actual accrued USDC.e entry costs plus marked owner gas across the two cases. It is not the participant Safe balance drawdown. The two observed outcomes from one event do not measure predictive strategy-wide win rate."
+  },
+  "siblings": [
+    {
+      "yes_position_id": "106794381377685877519626442113251011198662821044065273401013882878914661743626",
+      "no_position_id": "31761133602102383052012058230749054076123623448481959735709892266407091999312",
+      "condition_id": "0xa03be073fe47ad14ec9441f9cf23562393bc8b5c92bc83ea65473ddaf58c4359",
+      "question_id": "0xb1a04a18ccb09f487a276bdad38c06e2e8bf5e578cd26794eee80f06685c7a00",
+      "question_index": 0,
+      "market_label": "<102k",
+      "resolved_yes": false
+    },
+    {
+      "yes_position_id": "7920457965870065526612926501022953167405632642750344790076993800025563549676",
+      "no_position_id": "73162428386111176634978422389059836500753826232718756224294740936685180227390",
+      "condition_id": "0x222cb94eb2247f725cd6af320d7733a9e4c2c77caf87604585c688ee30f62cfa",
+      "question_id": "0xb1a04a18ccb09f487a276bdad38c06e2e8bf5e578cd26794eee80f06685c7a01",
+      "question_index": 1,
+      "market_label": "102-104k",
+      "resolved_yes": false
+    },
+    {
+      "yes_position_id": "87820343085615886159981499264181590869604995614035561163652181587426471321270",
+      "no_position_id": "72939425945598924524023799410819727393857017802792399952873793144333453758365",
+      "condition_id": "0x25e0bfa819a128277106f7b284b4b1330c7b60f210269b75f458233cf1beac1e",
+      "question_id": "0xb1a04a18ccb09f487a276bdad38c06e2e8bf5e578cd26794eee80f06685c7a02",
+      "question_index": 2,
+      "market_label": "104-106k",
+      "resolved_yes": true
+    },
+    {
+      "yes_position_id": "37500489953666078944505904653169553871573952301442944780429727103271092996161",
+      "no_position_id": "10465203939764681080164202733464293000190724444438097616134697838977730886495",
+      "condition_id": "0x58bf76643c4658e4b3149c934906c395d1a3e32a1c97e8816c1e07c1f67e7baa",
+      "question_id": "0xb1a04a18ccb09f487a276bdad38c06e2e8bf5e578cd26794eee80f06685c7a03",
+      "question_index": 3,
+      "market_label": "106-108k",
+      "resolved_yes": false
+    },
+    {
+      "yes_position_id": "40962328249440358591311987654238862563605777279118770067581129296921401784585",
+      "no_position_id": "33127881040896480081712347227522442010603476123467489675548535117295170793838",
+      "condition_id": "0xff8fd2fac740599d1117b4a9076157d245385c1163743efd2e8a459ed9415fac",
+      "question_id": "0xb1a04a18ccb09f487a276bdad38c06e2e8bf5e578cd26794eee80f06685c7a04",
+      "question_index": 4,
+      "market_label": ">108k",
+      "resolved_yes": false
+    }
+  ],
+  "observed_cases": [
+    {
+      "wallet": "0x3ba951ec1e749e483d9c0568d976663ea1939c5b",
+      "controller": "0x175a8fb11fff3a3182519d9661549f31fa4ee409",
+      "first_fill_at": "2025-06-04T03:31:46+00:00",
+      "conversion_at": "2025-06-04T03:32:48+00:00",
+      "first_block": 72338119,
+      "conversion_block": 72338148,
+      "conversion_tx": "0xa56d00aa5fba85b3f63d57e0f55d39077014b7f8cf71d19b73ae316d653a11b7",
+      "conversion_bitmask": 31,
+      "size_each_no_position_atoms": 5000000,
+      "funding_paid_usdce_atoms": 20100000,
+      "conversion_received_usdce_atoms": 20000000,
+      "observed_venue_fees_usdce_atoms": 0,
+      "cash_pnl_usdce": "-0.100000",
+      "owner_paid_conversion_network_gas_pol": "0.012747850000000000",
+      "other_payer_conversion_network_gas_pol": "0E-18",
+      "other_payers_entry_network_gas_pol": "0.053397849319078728",
+      "conversion_network_gas_payer": "0x175a8fb11fff3a3182519d9661549f31fa4ee409",
+      "safe_refund_atoms": 0,
+      "marked_owner_gas_usdce": "0.002768935067377412637782769901",
+      "net_after_marked_owner_gas_usdce": "-0.1027689350673774126377827699",
+      "balances": {
+        "72338118": {
+          "7920457965870065526612926501022953167405632642750344790076993800025563549676": 0,
+          "10465203939764681080164202733464293000190724444438097616134697838977730886495": 0,
+          "31761133602102383052012058230749054076123623448481959735709892266407091999312": 0,
+          "33127881040896480081712347227522442010603476123467489675548535117295170793838": 0,
+          "37500489953666078944505904653169553871573952301442944780429727103271092996161": 0,
+          "40962328249440358591311987654238862563605777279118770067581129296921401784585": 0,
+          "72939425945598924524023799410819727393857017802792399952873793144333453758365": 0,
+          "73162428386111176634978422389059836500753826232718756224294740936685180227390": 0,
+          "87820343085615886159981499264181590869604995614035561163652181587426471321270": 0,
+          "106794381377685877519626442113251011198662821044065273401013882878914661743626": 0
+        },
+        "72338147": {
+          "7920457965870065526612926501022953167405632642750344790076993800025563549676": 0,
+          "10465203939764681080164202733464293000190724444438097616134697838977730886495": 5000000,
+          "31761133602102383052012058230749054076123623448481959735709892266407091999312": 5000000,
+          "33127881040896480081712347227522442010603476123467489675548535117295170793838": 5000000,
+          "37500489953666078944505904653169553871573952301442944780429727103271092996161": 0,
+          "40962328249440358591311987654238862563605777279118770067581129296921401784585": 0,
+          "72939425945598924524023799410819727393857017802792399952873793144333453758365": 5000000,
+          "73162428386111176634978422389059836500753826232718756224294740936685180227390": 5000000,
+          "87820343085615886159981499264181590869604995614035561163652181587426471321270": 0,
+          "106794381377685877519626442113251011198662821044065273401013882878914661743626": 0
+        },
+        "72338148": {
+          "7920457965870065526612926501022953167405632642750344790076993800025563549676": 0,
+          "10465203939764681080164202733464293000190724444438097616134697838977730886495": 0,
+          "31761133602102383052012058230749054076123623448481959735709892266407091999312": 0,
+          "33127881040896480081712347227522442010603476123467489675548535117295170793838": 0,
+          "37500489953666078944505904653169553871573952301442944780429727103271092996161": 0,
+          "40962328249440358591311987654238862563605777279118770067581129296921401784585": 0,
+          "72939425945598924524023799410819727393857017802792399952873793144333453758365": 0,
+          "73162428386111176634978422389059836500753826232718756224294740936685180227390": 0,
+          "87820343085615886159981499264181590869604995614035561163652181587426471321270": 0,
+          "106794381377685877519626442113251011198662821044065273401013882878914661743626": 0
+        }
+      },
+      "fills": [
+        {
+          "tx": "0xd88d9049cb519cb0c58bdd20809122ab3f0852313d8dc220bcb0f75f49b9e0b0",
+          "block": 72338119,
+          "token_id": "31761133602102383052012058230749054076123623448481959735709892266407091999312",
+          "size_atoms": 5000000,
+          "cash_paid_atoms": 4400000,
+          "fee_atoms": 0,
+          "confirmed_order_hash": "0x4c71c9e5ffe8359b0f4a545d044c08194b84bb5ce3f241ffcbf7607b583a2fc5",
+          "network_gas_wei": 7078047100922976,
+          "network_gas_paid_by": "0x5b6e4ef2952398983ccee7e1efa0ff0d3cf7b12a"
+        },
+        {
+          "tx": "0x9342e26bed519b47b7e918477c02054d38089fd7e230686bcc5aa5b494c35a80",
+          "block": 72338136,
+          "token_id": "72939425945598924524023799410819727393857017802792399952873793144333453758365",
+          "size_atoms": 5000000,
+          "cash_paid_atoms": 3750000,
+          "fee_atoms": 0,
+          "confirmed_order_hash": "0x306583bd4a4b87d91e1e79865817d53b6bfd5dca9b6b4ecb430f7a93b889b540",
+          "network_gas_wei": 6889558686246489,
+          "network_gas_paid_by": "0xae5d7147ed7c1c312cd2762613442ee0f2c3124d"
+        },
+        {
+          "tx": "0x10e3f43b0ebf1e715eafbeaa8c45c6aa39dff78eef15a13fbc3eb116319fc072",
+          "block": 72338136,
+          "token_id": "33127881040896480081712347227522442010603476123467489675548535117295170793838",
+          "size_atoms": 5000000,
+          "cash_paid_atoms": 3950000,
+          "fee_atoms": 0,
+          "confirmed_order_hash": "0x0fc097a5fe9dfca350b8d6ae25f9a0c697cff49785de8b755ea2c08749d8e5fc",
+          "network_gas_wei": 13589600300945757,
+          "network_gas_paid_by": "0xd2add5493c7987995a472dbf90513d6d8f0d2367"
+        },
+        {
+          "tx": "0x66d6bd9f436942745b098ffbfecd3052e0006589a71d94055eda90631a7cf308",
+          "block": 72338136,
+          "token_id": "10465203939764681080164202733464293000190724444438097616134697838977730886495",
+          "size_atoms": 5000000,
+          "cash_paid_atoms": 3800000,
+          "fee_atoms": 0,
+          "confirmed_order_hash": "0x16786db23b1a05bd4176847d34b53232c5eb5ad71fe9647ebef6d7027229358a",
+          "network_gas_wei": 12887810545216332,
+          "network_gas_paid_by": "0x6648e365a1b072797ee871d45691aead31b9d016"
+        },
+        {
+          "tx": "0x7b0c5c5274c58995e32f1af68b7f3787877fcd8fd6ad2761ec0287bad0fd4820",
+          "block": 72338136,
+          "token_id": "73162428386111176634978422389059836500753826232718756224294740936685180227390",
+          "size_atoms": 5000000,
+          "cash_paid_atoms": 4200000,
+          "fee_atoms": 0,
+          "confirmed_order_hash": "0x202e232e5f90311a9e2056714480c022a7666439f7bb8f18c8fca1a24c2802b7",
+          "network_gas_wei": 12952832685747174,
+          "network_gas_paid_by": "0x921df990acadf9a89d283b7e761ceac3311ea9ea"
+        }
+      ]
+    },
+    {
+      "wallet": "0x3f7aee8f1fafcd873343105b24f83f3f98a9248e",
+      "controller": "0xfff991e8ebfbc6a3f75022eea63f49e7d4c0e297",
+      "first_fill_at": "2025-06-06T05:58:10+00:00",
+      "conversion_at": "2025-06-06T06:10:02+00:00",
+      "first_block": 72422671,
+      "conversion_block": 72423006,
+      "conversion_tx": "0x6c61c606015d7cccde01abe850c314dda95352e5a125102c0d898a9bc3fc756b",
+      "conversion_bitmask": 31,
+      "size_each_no_position_atoms": 22000000,
+      "funding_paid_usdce_atoms": 88044000,
+      "conversion_received_usdce_atoms": 88000000,
+      "observed_venue_fees_usdce_atoms": 0,
+      "cash_pnl_usdce": "-0.044000",
+      "owner_paid_conversion_network_gas_pol": "0E-18",
+      "other_payer_conversion_network_gas_pol": "0.007817655158846819",
+      "other_payers_entry_network_gas_pol": "0.058130082084656169",
+      "conversion_network_gas_payer": "0x02a86f51aa7b8b1c17c30364748d5ae4a0727e23",
+      "safe_refund_atoms": 0,
+      "marked_owner_gas_usdce": "0",
+      "net_after_marked_owner_gas_usdce": "-0.044000",
+      "balances": {
+        "72422670": {
+          "7920457965870065526612926501022953167405632642750344790076993800025563549676": 0,
+          "10465203939764681080164202733464293000190724444438097616134697838977730886495": 0,
+          "31761133602102383052012058230749054076123623448481959735709892266407091999312": 0,
+          "33127881040896480081712347227522442010603476123467489675548535117295170793838": 0,
+          "37500489953666078944505904653169553871573952301442944780429727103271092996161": 0,
+          "40962328249440358591311987654238862563605777279118770067581129296921401784585": 0,
+          "72939425945598924524023799410819727393857017802792399952873793144333453758365": 0,
+          "73162428386111176634978422389059836500753826232718756224294740936685180227390": 0,
+          "87820343085615886159981499264181590869604995614035561163652181587426471321270": 0,
+          "106794381377685877519626442113251011198662821044065273401013882878914661743626": 0
+        },
+        "72423005": {
+          "7920457965870065526612926501022953167405632642750344790076993800025563549676": 0,
+          "10465203939764681080164202733464293000190724444438097616134697838977730886495": 22000000,
+          "31761133602102383052012058230749054076123623448481959735709892266407091999312": 22000000,
+          "33127881040896480081712347227522442010603476123467489675548535117295170793838": 22000000,
+          "37500489953666078944505904653169553871573952301442944780429727103271092996161": 0,
+          "40962328249440358591311987654238862563605777279118770067581129296921401784585": 0,
+          "72939425945598924524023799410819727393857017802792399952873793144333453758365": 22000000,
+          "73162428386111176634978422389059836500753826232718756224294740936685180227390": 22000000,
+          "87820343085615886159981499264181590869604995614035561163652181587426471321270": 0,
+          "106794381377685877519626442113251011198662821044065273401013882878914661743626": 0
+        },
+        "72423006": {
+          "7920457965870065526612926501022953167405632642750344790076993800025563549676": 0,
+          "10465203939764681080164202733464293000190724444438097616134697838977730886495": 0,
+          "31761133602102383052012058230749054076123623448481959735709892266407091999312": 0,
+          "33127881040896480081712347227522442010603476123467489675548535117295170793838": 0,
+          "37500489953666078944505904653169553871573952301442944780429727103271092996161": 0,
+          "40962328249440358591311987654238862563605777279118770067581129296921401784585": 0,
+          "72939425945598924524023799410819727393857017802792399952873793144333453758365": 0,
+          "73162428386111176634978422389059836500753826232718756224294740936685180227390": 0,
+          "87820343085615886159981499264181590869604995614035561163652181587426471321270": 0,
+          "106794381377685877519626442113251011198662821044065273401013882878914661743626": 0
+        }
+      },
+      "fills": [
+        {
+          "tx": "0xc2b10a3950112bd67d251a2964ea194cc3000b71fb347cad1747ab26f8e8789f",
+          "block": 72422671,
+          "token_id": "73162428386111176634978422389059836500753826232718756224294740936685180227390",
+          "size_atoms": 22000000,
+          "cash_paid_atoms": 11440000,
+          "fee_atoms": 0,
+          "confirmed_order_hash": "0x1641f54df8bafb81d4b179c15a9f87a1e1519ada8b74b87831545001c17ab8a3",
+          "network_gas_wei": 14011762996092420,
+          "network_gas_paid_by": "0x19a130e5ec3167d53a5a36f59f48a46d48457425"
+        },
+        {
+          "tx": "0x1ff6a1d54bdfcb54ed6ba16e2700876d7d08bde63ebd8037b581a9470cbda4f8",
+          "block": 72422671,
+          "token_id": "72939425945598924524023799410819727393857017802792399952873793144333453758365",
+          "size_atoms": 22000000,
+          "cash_paid_atoms": 17380000,
+          "fee_atoms": 0,
+          "confirmed_order_hash": "0xce943480b65e3af76033d287754c370396962e40cfabf15f7d8694e6feecd3b0",
+          "network_gas_wei": 13888859305308702,
+          "network_gas_paid_by": "0x4bdb16a35fc5fdc4a8701bc5b688d254e99027c0"
+        },
+        {
+          "tx": "0x75c5f5f7ad3e239048b6b59b72626f6a1e715d0795d37e99cd6de2d8f2c5c94f",
+          "block": 72422671,
+          "token_id": "31761133602102383052012058230749054076123623448481959735709892266407091999312",
+          "size_atoms": 22000000,
+          "cash_paid_atoms": 15620000,
+          "fee_atoms": 0,
+          "confirmed_order_hash": "0xbe82011374ca619b45921587e7bbaeecd38190678154002ff806f5411235d616",
+          "network_gas_wei": 8614392056088780,
+          "network_gas_paid_by": "0x7210dd22a1461e6f44701d3d97f4a9f452b144e1"
+        },
+        {
+          "tx": "0xb7ecdebb5d2152c8eb3df4106dcfc158068aa21344adb198aa6ef8aee60df255",
+          "block": 72422671,
+          "token_id": "33127881040896480081712347227522442010603476123467489675548535117295170793838",
+          "size_atoms": 22000000,
+          "cash_paid_atoms": 21956000,
+          "fee_atoms": 0,
+          "confirmed_order_hash": "0xb6faa9ac2d7b3f0c9bd0e09093d1d6e638c5007ff350af371fec32dbd77c51ef",
+          "network_gas_wei": 8079943470171963,
+          "network_gas_paid_by": "0xae5d7147ed7c1c312cd2762613442ee0f2c3124d"
+        },
+        {
+          "tx": "0xf9c82efccc4daf472d983287dd75a9b19df7046524e97de9576f86851ed14b70",
+          "block": 72422993,
+          "token_id": "10465203939764681080164202733464293000190724444438097616134697838977730886495",
+          "size_atoms": 22000000,
+          "cash_paid_atoms": 21648000,
+          "fee_atoms": 0,
+          "confirmed_order_hash": "0x1ce244466b7d3a74844dec1627bde1b3e98e7f2083b90a088ba98dc39333d42b",
+          "network_gas_wei": 13535124256994304,
+          "network_gas_paid_by": "0xd2add5493c7987995a472dbf90513d6d8f0d2367"
+        }
+      ]
+    }
+  ],
+  "gas_oracle_evidence": {
+    "block_used": 72338147,
+    "paid_poly_raw": 12747850000000000,
+    "pol": {
+      "feed": "0xab594600376ec9fd91f8e885dadf0ce036862de0",
+      "description": "MATIC / USD",
+      "round": 55340232221131847478,
+      "answer": 21717073,
+      "started_at": 1749007960,
+      "updated_at": 1749007966,
+      "answered_in_round": 55340232221131847478,
+      "scale": 8,
+      "age_seconds": 0
+    },
+    "usdc": {
+      "feed": "0xfe4a8cc5b5b2366c1b58bea3858e81843581b2f7",
+      "description": "USDC / USD",
+      "round": 55340232221131325153,
+      "answer": 99982839,
+      "started_at": 1749007960,
+      "updated_at": 1749007966,
+      "answered_in_round": 55340232221131325153,
+      "scale": 8,
+      "age_seconds": 0
+    },
+    "marked_usdcoin": "0.002768935067377412637782769901"
+  },
+  "sources": {
+    "event": "https://polymarket.com/event/bitcoin-price-on-june-6",
+    "gamma_public_event": "https://gamma-api.polymarket.com/events?slug=bitcoin-price-on-june-6",
+    "venue_negative_risk": "https://docs.polymarket.com/concepts/negative-risk",
+    "adapter_contract_source": "https://github.com/Polymarket/neg-risk-ctf-adapter/blob/main/src/NegRiskAdapter.sol",
+    "protocol_conversion_accounting": "https://github.com/Polymarket/neg-risk-ctf-adapter/blob/main/docs/NegRiskAdapter.md",
+    "market_prepared": "https://polygonscan.com/tx/0xc34ae2248133bc4d428badeb0e8f935e051cf88aded294659270ed6776bff537",
+    "receipt_viewer_urls": {
+      "0xd88d9049cb519cb0c58bdd20809122ab3f0852313d8dc220bcb0f75f49b9e0b0": "https://polygonscan.com/tx/0xd88d9049cb519cb0c58bdd20809122ab3f0852313d8dc220bcb0f75f49b9e0b0",
+      "0x9342e26bed519b47b7e918477c02054d38089fd7e230686bcc5aa5b494c35a80": "https://polygonscan.com/tx/0x9342e26bed519b47b7e918477c02054d38089fd7e230686bcc5aa5b494c35a80",
+      "0x10e3f43b0ebf1e715eafbeaa8c45c6aa39dff78eef15a13fbc3eb116319fc072": "https://polygonscan.com/tx/0x10e3f43b0ebf1e715eafbeaa8c45c6aa39dff78eef15a13fbc3eb116319fc072",
+      "0x66d6bd9f436942745b098ffbfecd3052e0006589a71d94055eda90631a7cf308": "https://polygonscan.com/tx/0x66d6bd9f436942745b098ffbfecd3052e0006589a71d94055eda90631a7cf308",
+      "0x7b0c5c5274c58995e32f1af68b7f3787877fcd8fd6ad2761ec0287bad0fd4820": "https://polygonscan.com/tx/0x7b0c5c5274c58995e32f1af68b7f3787877fcd8fd6ad2761ec0287bad0fd4820",
+      "0xa56d00aa5fba85b3f63d57e0f55d39077014b7f8cf71d19b73ae316d653a11b7": "https://polygonscan.com/tx/0xa56d00aa5fba85b3f63d57e0f55d39077014b7f8cf71d19b73ae316d653a11b7",
+      "0xc2b10a3950112bd67d251a2964ea194cc3000b71fb347cad1747ab26f8e8789f": "https://polygonscan.com/tx/0xc2b10a3950112bd67d251a2964ea194cc3000b71fb347cad1747ab26f8e8789f",
+      "0x1ff6a1d54bdfcb54ed6ba16e2700876d7d08bde63ebd8037b581a9470cbda4f8": "https://polygonscan.com/tx/0x1ff6a1d54bdfcb54ed6ba16e2700876d7d08bde63ebd8037b581a9470cbda4f8",
+      "0x75c5f5f7ad3e239048b6b59b72626f6a1e715d0795d37e99cd6de2d8f2c5c94f": "https://polygonscan.com/tx/0x75c5f5f7ad3e239048b6b59b72626f6a1e715d0795d37e99cd6de2d8f2c5c94f",
+      "0xb7ecdebb5d2152c8eb3df4106dcfc158068aa21344adb198aa6ef8aee60df255": "https://polygonscan.com/tx/0xb7ecdebb5d2152c8eb3df4106dcfc158068aa21344adb198aa6ef8aee60df255",
+      "0xf9c82efccc4daf472d983287dd75a9b19df7046524e97de9576f86851ed14b70": "https://polygonscan.com/tx/0xf9c82efccc4daf472d983287dd75a9b19df7046524e97de9576f86851ed14b70",
+      "0x6c61c606015d7cccde01abe850c314dda95352e5a125102c0d898a9bc3fc756b": "https://polygonscan.com/tx/0x6c61c606015d7cccde01abe850c314dda95352e5a125102c0d898a9bc3fc756b",
+      "0xc34ae2248133bc4d428badeb0e8f935e051cf88aded294659270ed6776bff537": "https://polygonscan.com/tx/0xc34ae2248133bc4d428badeb0e8f935e051cf88aded294659270ed6776bff537"
+    },
+    "archive_rpc": "https://polygon.gateway.tenderly.co",
+    "oracle_feed_directory": "https://reference-data-directory.vercel.app/feeds-matic-mainnet.json",
+    "safe_receipt_and_inventory": "Data retrieved using public Polygon RPC calls."
+  },
+  "file_sha256": {
+    "gamma-bitcoin-price-on-june-6.json": "f9b47dcbf59fb05f9deed88ea25a0f3e408aed329abb015299aa888e2702e41f",
+    "probe-0x0-latest.json": "918abf3a0a0793492a6532cf5b96f0f76af288d18c2315c7143bcb7024d62859",
+    "marketpreparations.json": "4e0b36403362ffa83be8dbf3682678b629bc10338fab8333be7d1909e4e9c223",
+    "owner-gas-oracle-proof.json": "b2422b51062fb69c054aad1adce4ea34360ce5e1f513ee7932c5b297c10b3c65"
+  }
+}
