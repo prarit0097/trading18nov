@@ -1,0 +1,210 @@
+{
+  "coverage": [
+    [
+      1389,
+      "Excluded · published FMZ program has no Huobi adapter binding",
+      "The exact pinned and current versions have no Exchange constructor or adapter import and fail before reading market data. A separate constructor alias still fails at the missing period setter. Testing a corrected exchange and contract binding would require changes to this published edition."
+    ],
+    [
+      1391,
+      "Excluded · published FMZ program has no Huobi adapter binding",
+      "The exact pinned and current versions have no Exchange constructor or adapter import and fail before reading market data. A separate constructor alias still fails at the missing period setter. Testing a corrected exchange and contract binding would require changes to this published edition."
+    ],
+    [
+      1850,
+      "Excluded · published sell branch fails after a filled buy",
+      "The unchanged source fails before placing a sell when its recorded buy is marked filled. A diagnostic initial balance only exposes a second undefined variable. The original default no-fill run and the recorded positive-fill control have no closed performance."
+    ],
+    [
+      4416,
+      "Excluded · published grid has two unbound entry parameters",
+      "Two old exports and the current pinned author code lack target and target_price in both source and parameter defaults. The native strategy stops at the first market check. The separately published #4415 parameters do not apply to this version."
+    ]
+  ],
+  "results": [],
+  "sources": {
+    "1389": {
+      "pinned_url": "https://github.com/fmzquant/strategies/blob/7853bb2bf262c4567ac238d3552d97f0e50cb801/%E5%88%86%E4%BA%AB-%E8%B5%8C%E5%BE%92%E7%AD%96%E7%95%A5-%E9%A9%AC%E4%B8%81%E7%AD%96%E7%95%A5.md",
+      "document_sha256": "3ee3ab19003fe2f9b6484b2366887f516e420a8e5818c38621c33607156116e0",
+      "body_sha256": "cc3d049e187a3e53ef1895cd15afbfec0eed0c2bca1c360c8b08ee92c467d8cc",
+      "publisher_url": "https://www.fmz.com/strategy/410114",
+      "publisher_sha256": "8a77087ff5468f6351c7492fe384e45ac01bc83fff87ae0ee6e574fba5fb8855",
+      "parameters": {}
+    },
+    "1391": {
+      "pinned_url": "https://github.com/fmzquant/strategies/blob/7853bb2bf262c4567ac238d3552d97f0e50cb801/%E5%88%86%E4%BA%ABRSI%E8%B6%85%E4%B9%B0%E8%B6%85%E5%8D%96%E7%AD%96%E7%95%A5.md",
+      "document_sha256": "d295efbab79a9fe668d96b64f0b1146ce03432c7ecc6138033780afcdd771d26",
+      "body_sha256": "78d320f311b8686725be883eb7cca61f6d8730b4fb7d3a3b24253f5229911954",
+      "publisher_url": "https://www.fmz.com/strategy/410112",
+      "publisher_sha256": "17920c83b2bc45cee9f3b85c5749c94e2ca6973b457bd2958f46f5d4e2c1975d",
+      "parameters": {}
+    },
+    "1850": {
+      "pinned_url": "https://github.com/fmzquant/strategies/blob/7853bb2bf262c4567ac238d3552d97f0e50cb801/%E5%8D%95%E8%BE%B9%E7%BD%91%E6%A0%BC.md",
+      "document_sha256": "a1c7efd9413ee9ec89737734b0a77206785fbb3af60af2f4f2b1462dbef4c6ab",
+      "body_sha256": "584c56273821b239e57860dad6be8c87ab646e14651093fdb06feab8569e938c",
+      "publisher_url": "https://www.fmz.com/strategy/88472",
+      "publisher_sha256": "0655b4b5b5a15df291c049f75902ee2886483fe99837cf0aa9c0db6faa845ea9",
+      "parameters": {
+        "buyjingdu": 2,
+        "buymount": 3,
+        "buypersent": 1,
+        "buylimit": 0.01,
+        "reffertime": 3000,
+        "moneybt": 100,
+        "startpricex": 0,
+        "liruncha": 0.1
+      }
+    },
+    "4416": {
+      "pinned_url": "https://github.com/fmzquant/strategies/blob/7853bb2bf262c4567ac238d3552d97f0e50cb801/%E5%B8%81%E5%AE%89%E5%90%88%E7%BA%A6%E7%BD%91%E6%A0%BC-%E5%9F%BA%E7%A1%80%E7%89%88%E6%9C%AC-001.md",
+      "document_sha256": "75b0b0ee2982efac29bc3cdfcecb387fb5d48b733dfde98e927a3dbed2d7b234",
+      "body_sha256": "e251cafbbce8017dda22bc7a665384a491de503e593ab7c3a6a748f66a97f9d2",
+      "publisher_url": "https://www.fmz.com/strategy/322060",
+      "publisher_sha256": "43ec6cb2f21bb9d49d341468affb4901f124c5369aa7dd9a32688191d7664749",
+      "parameters": {
+        "value": 150,
+        "pct": 0.01,
+        "Show": true,
+        "Interval": 2,
+        "LogInterval": 600
+      }
+    }
+  },
+  "checks": {
+    "1389": {
+      "default": {
+        "failure_type": "NameError",
+        "cause": "name 'Exchange' is not defined",
+        "calls": []
+      },
+      "constructor_alias_diagnostic": {
+        "failure_type": "AttributeError",
+        "cause": "'types.SimpleNamespace' object has no attribute 'SetPeriod'",
+        "calls": [
+          [
+            "set contract",
+            "huobip/btc_usdt"
+          ]
+        ]
+      },
+      "prior_contract_unit_evidence_sha256": "b183ddf2eeda0b22cbdf05f62629986e9bf17ca081010a11e8ea7c3faa9164c2"
+    },
+    "1391": {
+      "default": {
+        "failure_type": "NameError",
+        "cause": "name 'Exchange' is not defined",
+        "calls": []
+      },
+      "constructor_alias_diagnostic": {
+        "failure_type": "AttributeError",
+        "cause": "'types.SimpleNamespace' object has no attribute 'SetPeriod'",
+        "calls": [
+          [
+            "set contract",
+            "huobip/btc_usdt"
+          ]
+        ]
+      },
+      "prior_contract_unit_evidence_sha256": "b183ddf2eeda0b22cbdf05f62629986e9bf17ca081010a11e8ea7c3faa9164c2"
+    },
+    "1850": {
+      "recorded_witness_report": "fmz-native-round59-1850-postfill-diagnostic.json",
+      "recorded_witness_sha256": "c19df8d6d7ad6a7d4c5312368ab4c137683f156745d952651ebb7d3cc33be25f",
+      "receipt_sha256": "b44e4dc3257fa61f4b8a9f08a3d2951ee75916b93cd6011d3eef002021957505",
+      "checks": [
+        {
+          "supplied_balance_for_diagnostic_only": false,
+          "calls": [
+            [
+              "buy",
+              9617.07,
+              0.01039817740746402
+            ],
+            [
+              "closed",
+              9617.06,
+              0.01
+            ]
+          ],
+          "failure": "ReferenceError: leftStocks is not defined"
+        },
+        {
+          "supplied_balance_for_diagnostic_only": true,
+          "calls": [
+            [
+              "buy",
+              9617.07,
+              0.01039817740746402
+            ],
+            [
+              "closed",
+              9617.06,
+              0.01
+            ]
+          ],
+          "failure": "ReferenceError: orderList is not defined"
+        }
+      ],
+      "bid_in_this_fixture": "Best ask minus one tick, unused by explicit start-price route."
+    },
+    "4416": {
+      "prior_publisher_and_archive_reconciliation": {
+        "published_source": "https://www.fmz.com/strategy/322060",
+        "publisher_snapshot_sha256": "43ec6cb2f21bb9d49d341468affb4901f124c5369aa7dd9a32688191d7664749",
+        "published_source_sha256": "e251cafbbce8017dda22bc7a665384a491de503e593ab7c3a6a748f66a97f9d2",
+        "args": {
+          "value": 150,
+          "pct": 0.01,
+          "Show": true,
+          "Interval": 2,
+          "LogInterval": 600
+        },
+        "archive_exports": [
+          {
+            "source": "https://github.com/fmzquant/strategies/blob/1d48e31bb824f2c47186b1ecbca183a8ce2c1846/%E5%B8%81%E5%AE%89%E5%90%88%E7%BA%A6%E7%BD%91%E6%A0%BC-%E5%9F%BA%E7%A1%80%E7%89%88%E6%9C%AC-001.md",
+            "published_utc": "2023-04-18T15:12:35Z",
+            "document_sha256": "a2dd82fdc0ea73efbc308c070c242ddf20b29108d77561cec451822a70c88fe6",
+            "source_hash_matches_current": true
+          },
+          {
+            "source": "https://github.com/fmzquant/strategies/blob/c8182b234935139452bb0fc259bd4c19ffc7b580/%E5%B8%81%E5%AE%89%E5%90%88%E7%BA%A6%E7%BD%91%E6%A0%BC-%E5%9F%BA%E7%A1%80%E7%89%88%E6%9C%AC-001.md",
+            "published_utc": "2023-07-14T10:39:48Z",
+            "document_sha256": "75b0b0ee2982efac29bc3cdfcecb387fb5d48b733dfde98e927a3dbed2d7b234",
+            "source_hash_matches_current": true
+          }
+        ],
+        "unbound_reads": [
+          {
+            "name": "target",
+            "normalized_python_line": 183
+          },
+          {
+            "name": "target_price",
+            "normalized_python_line": 184
+          }
+        ],
+        "whole_unit_grid_sizing": [
+          "Trade('BUY', _N(buy_price, 5), _N(value / buy_price, 0))",
+          "Trade('SELL', _N(sell_price, 5), _N(value / sell_price, 0))"
+        ],
+        "flat_zero_size_condition": "At the published defaults and flat, both quantities truncate to zero when the grid anchor exceeds 150/0.99 USDT. This is static arithmetic, independent of the unbound target."
+      },
+      "last_verified_source_callbacks": [
+        "orders",
+        "public_fixture",
+        "account",
+        "position",
+        "ticker"
+      ],
+      "receipt_sha256": "97b08a41d883f8b932353e11d08d03ae7e7751a6d645052b56e0ffe851755c04",
+      "prior_scope_report_sha256": "c68eb8000e5410566ff5c1457c8f7f1e4f1bded96d040aa3be25d42d8b07c817"
+    }
+  },
+  "reference": [
+    "https://www.fmz.com/user-guide/writing-strategies/programming-languages/python",
+    "https://www.fmz.com/user-guide/strategy-parameters",
+    "https://www.fmz.com/syntax-guide/exchanges/cex/htx"
+  ],
+  "scope": "Exact public editions only. No missing parameters, adapter or execution code was supplied in a scored run."
+}

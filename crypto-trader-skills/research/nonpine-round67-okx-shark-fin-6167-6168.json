@@ -1,0 +1,291 @@
+{
+  "scope": "Complete public November 10–17, 2023 BTC/ETH USDT Shark Fin settlement exhibit, one observed maturity cohort. All four displayed confirmed products included.",
+  "classification": "Historical offer-to-confirmed-settlement terminal replay using captured original venue product and settlement screens published contemporaneously by a third party. The screen is evidence of reported confirmed settlement. Private signed account credit authentication is unavailable.",
+  "coverage": [
+    [
+      6167,
+      "Tested · dated OKX BTC/ETH bullish Shark Fin observed maturity",
+      "Matched November 9 posted terms to two confirmed November 17 settlement amounts. Both 400 USDT bullish tickets paid the 6% APR floor and together earned 0.92054794 USDT after zero documented subscription fees. One shared maturity, historical marks and signed credit export unavailable."
+    ],
+    [
+      6168,
+      "Tested · dated OKX BTC/ETH bearish Shark Fin observed maturity",
+      "Matched November 9 posted terms to two confirmed November 17 settlement amounts. Both 400 USDT bearish tickets paid above the 6% APR floor and together earned 1.67281509 USDT after zero documented subscription fees. One shared maturity, historical marks and signed credit export unavailable."
+    ]
+  ],
+  "sources": {
+    "historical_offer": {
+      "url": "https://t.me/enjoymyhobby/67732",
+      "post_utc": "2023-11-09T12:07:52Z",
+      "image_sha256": "eedaeca363f04227480588ae04c9c7c56b67986fd3849b312d247f6fb71b3796"
+    },
+    "historical_receipt": {
+      "url": "https://t.me/enjoymyhobby/68029?single",
+      "context": "https://t.me/enjoymyhobby/68028",
+      "post_utc": "2023-11-17T11:53:37Z",
+      "image_sha256": "4d9b02d0101004386f73d9825d2da023c1f27c6a9c85c7cedc78642ffca98cae"
+    },
+    "excluded_unfinished_preview": {
+      "url": "https://t.me/enjoymyhobby/68028",
+      "image_sha256": "98ec147896508a43aee8dc948de3644e744eafca8339c409f2741c337257a089",
+      "reason": "Different ticket size and still labeled Settling. No confirmed receipts from this screen are included."
+    },
+    "issuer_2023_market_launch": "https://www.globenewswire.com/news-release/2023/02/08/2604272/0/en/OKX-Introduces-Shark-Fin-Product-to-Allow-Users-to-Earn-USDT-Regardless-of-Market-Movements.html",
+    "issuer_2023_payout_schedule": "https://www.globenewswire.com/news-release/2023/05/28/2677474/0/en/Flash-News-OKX-Updates-its-Shark-Fin-Structured-Product.html",
+    "issuer_2024_payoff_examples": {
+      "url": "https://web.archive.org/web/20240706043901id_/https://www.okx.com/help/shark-fin-faq",
+      "capture_sha256": "d9ddb2ce443193f7f39ee33891f0adabcfb3467ca2299edfe59159634fdf38d1"
+    },
+    "issuer_later_product_terms": "https://www.okx.com/en-gb/help/okx-sharkfin-product-terms",
+    "issuer_product_retirement": "https://www.okx.com/en-us/help/okx-will-discontinue-shark-fin-products-soon",
+    "issuer_history_page_archive": {
+      "url": "https://web.archive.org/web/20250615032035id_/https://www.okx.com/earn/shark-fin/history",
+      "capture_sha256": "dcefcd21c4f812806f3d2452715708d53b1528d059fd0bb02f63955e190c16fa",
+      "finding": "SSR shell has an empty product-list payload. Missing archive data does not imply no historical products."
+    },
+    "issuer_public_index_api_documentation": "https://www.okx.com/docs-v5/en/#rest-api-market-data-get-index-candlesticks-history"
+  },
+  "date_matching": {
+    "subscription_window_start_established_using_issuer_thursday_schedule_utc": "2023-11-09T12:00:00Z",
+    "subscription_window_end_established_using_issuer_24_hour_schedule_utc": "2023-11-10T12:00:00Z",
+    "receipt_subscription_time_precision": "Displayed minute, 21:06 to 21:08 on 2023-11-09 local. UTC+9 is consistent with this Korean publication and the offer time. No order-ID timestamps are invented.",
+    "term_dates_encoded_in_native_ids": [
+      "2023-11-10",
+      "2023-11-17"
+    ],
+    "scheduled_payout_utc": "2023-11-17T08:30:00Z",
+    "settlement_index_window_scope": "07:30–08:00 UTC is the later published Shark Fin calculation methodology. Historical index windows here support market context only. The 2023 term sheet, exact pair selection, settlement observations and absolute barriers are unavailable."
+  },
+  "payoff_rules": {
+    "formula": "profit = subscribed USDT × annual percentage rate (decimal) × 7 / 365",
+    "official_fee_treatment": "Issuer documentation specifies no subscription, trading or processing fees for Shark Fin orders. Amounts are same-currency USDT. No spot execution, borrowing, funding, or separate internal fee is applied.",
+    "interpolation": "Bull yield rises from low to high in range. Bear yield falls from high to low in range. Outside the applicable range the basic rate applies in either direction. The computation uses the observed settlement amount directly because the offer screenshot does not expose the 2023 exact lower/upper price barriers, low in-range APR or settlement index print.",
+    "rounding": "The exact eight-decimal receipt is authoritative for this reconstruction. The two-decimal displayed rate loses precision, so assert the implied rate rounds to the displayed rate and check theoretical bounds.",
+    "drawdown_definition": "Cashflow-only high-water mark after the initial subscription principal is recognized as held. Only the one simultaneous maturity event is valued and it returned every principal plus positive yields. Closed drawdown is 0. This dataset provides no pre-expiry position value or drawdown."
+  },
+  "index_market_context": [
+    {
+      "index": "BTC-USDT",
+      "date": "2023-11-10",
+      "range UTC": "07:30:00 through the 08:00:00 bar open",
+      "input_sha256": "c45bf778348d9a66dc50addf09914d43594ea94dfcc8d6f044fbab4a8a4385e5",
+      "source": "https://tr.okx.com/api/v5/market/history-index-candles?instId=BTC-USDT&bar=1m&after=1699603260000&before=1699601340000&limit=40",
+      "market_candle_count": 30,
+      "inclusive_boundary_count": 1,
+      "first_open": "36523.4",
+      "end_boundary_open": "36440.6",
+      "absolute_index_observation_low": "36431.7",
+      "absolute_index_observation_high": "36565.8"
+    },
+    {
+      "index": "ETH-USDT",
+      "date": "2023-11-10",
+      "range UTC": "07:30:00 through the 08:00:00 bar open",
+      "input_sha256": "99539fb0066c0d6d979415e2e110df10029991ec2f03b5b781769ff03424d0b1",
+      "source": "https://tr.okx.com/api/v5/market/history-index-candles?instId=ETH-USDT&bar=1m&after=1699603260000&before=1699601340000&limit=40",
+      "market_candle_count": 30,
+      "inclusive_boundary_count": 1,
+      "first_open": "2100.99",
+      "end_boundary_open": "2101.74",
+      "absolute_index_observation_low": "2100.85",
+      "absolute_index_observation_high": "2108.19"
+    },
+    {
+      "index": "BTC-USD",
+      "date": "2023-11-10",
+      "range UTC": "07:30:00 through the 08:00:00 bar open",
+      "input_sha256": "66b8b55ea909c7ea12e2df9ad9f23b7612bd6eb2090bbae094f70aa9efe927c8",
+      "source": "https://tr.okx.com/api/v5/market/history-index-candles?instId=BTC-USD&bar=1m&after=1699603260000&before=1699601340000&limit=40",
+      "market_candle_count": 30,
+      "inclusive_boundary_count": 1,
+      "first_open": "36523.4",
+      "end_boundary_open": "36446.1",
+      "absolute_index_observation_low": "36441.1",
+      "absolute_index_observation_high": "36563.5"
+    },
+    {
+      "index": "ETH-USD",
+      "date": "2023-11-10",
+      "range UTC": "07:30:00 through the 08:00:00 bar open",
+      "input_sha256": "1054f87ec4fa3abbe720b11ef230eade52447bed9602a9d66293a584c4d070eb",
+      "source": "https://tr.okx.com/api/v5/market/history-index-candles?instId=ETH-USD&bar=1m&after=1699603260000&before=1699601340000&limit=40",
+      "market_candle_count": 30,
+      "inclusive_boundary_count": 1,
+      "first_open": "2101.11",
+      "end_boundary_open": "2101.87",
+      "absolute_index_observation_low": "2101",
+      "absolute_index_observation_high": "2107.52"
+    },
+    {
+      "index": "BTC-USDT",
+      "date": "2023-11-17",
+      "range UTC": "07:30:00 through the 08:00:00 bar open",
+      "input_sha256": "65ce6af01e28ae18728bbb81da5cc58fba96617abec2640cad6b59ad05aff626",
+      "source": "https://tr.okx.com/api/v5/market/history-index-candles?instId=BTC-USDT&bar=1m&after=1700208060000&before=1700206140000&limit=40",
+      "market_candle_count": 30,
+      "inclusive_boundary_count": 1,
+      "first_open": "36256.6",
+      "end_boundary_open": "36239.9",
+      "absolute_index_observation_low": "36210.4",
+      "absolute_index_observation_high": "36301.1"
+    },
+    {
+      "index": "ETH-USDT",
+      "date": "2023-11-17",
+      "range UTC": "07:30:00 through the 08:00:00 bar open",
+      "input_sha256": "aec2d17f971183800a92ab87b0fff0cc65b075ba37bcfc388ab75153341ab320",
+      "source": "https://tr.okx.com/api/v5/market/history-index-candles?instId=ETH-USDT&bar=1m&after=1700208060000&before=1700206140000&limit=40",
+      "market_candle_count": 30,
+      "inclusive_boundary_count": 1,
+      "first_open": "1976.32",
+      "end_boundary_open": "1969.98",
+      "absolute_index_observation_low": "1967.84",
+      "absolute_index_observation_high": "1977.13"
+    },
+    {
+      "index": "BTC-USD",
+      "date": "2023-11-17",
+      "range UTC": "07:30:00 through the 08:00:00 bar open",
+      "input_sha256": "866040593ad453fc3a109e3d34a1f5a26088236825477f0cbebc7b9153a8cce8",
+      "source": "https://tr.okx.com/api/v5/market/history-index-candles?instId=BTC-USD&bar=1m&after=1700208060000&before=1700206140000&limit=40",
+      "market_candle_count": 30,
+      "inclusive_boundary_count": 1,
+      "first_open": "36263.5",
+      "end_boundary_open": "36247.3",
+      "absolute_index_observation_low": "36227.7",
+      "absolute_index_observation_high": "36308.3"
+    },
+    {
+      "index": "ETH-USD",
+      "date": "2023-11-17",
+      "range UTC": "07:30:00 through the 08:00:00 bar open",
+      "input_sha256": "822dc9d8aa6b5b9a24b27c11854047109eec885fb84b0965bea8e695564b56a0",
+      "source": "https://tr.okx.com/api/v5/market/history-index-candles?instId=ETH-USD&bar=1m&after=1700208060000&before=1700206140000&limit=40",
+      "market_candle_count": 30,
+      "inclusive_boundary_count": 1,
+      "first_open": "1976.57",
+      "end_boundary_open": "1970.05",
+      "absolute_index_observation_low": "1968.36",
+      "absolute_index_observation_high": "1977.34"
+    }
+  ],
+  "transactions": [
+    {
+      "strategy_id": 6167,
+      "product_id": "Bullish-USDT-BTC-231110-231117",
+      "direction": "Bullish",
+      "asset": "BTC",
+      "offer_apr_floor_pct": "6.00",
+      "offer_apr_ceiling_pct": "13.80",
+      "confirmed_apr_display_pct": "6.00",
+      "apr_implied_by_cashflow_pct": "5.999999966071428571428571429",
+      "terminal_principal_usdt": "400",
+      "gross_and_net_profit_usdt": "0.46027397",
+      "total_confirmed_settlement_usdt": "400.46027397",
+      "offer_yield_floor_unrounded_usdt": "0.4602739726027397260273972603",
+      "offer_yield_cap_unrounded_usdt": "1.058630136986301369863013699",
+      "effective_holding_return_fraction": "0.001150684925",
+      "issuer_subscription_and_processing_fee_usdt": "0",
+      "payout_verification": "Confirmed APR and settlement amount shown in the published OKX settlement table, with no separate signed funding-credit export.",
+      "return_branch": "Advertised floor payout to receipt precision"
+    },
+    {
+      "strategy_id": 6167,
+      "product_id": "Bullish-USDT-ETH-231110-231117",
+      "direction": "Bullish",
+      "asset": "ETH",
+      "offer_apr_floor_pct": "6.00",
+      "offer_apr_ceiling_pct": "14.90",
+      "confirmed_apr_display_pct": "6.00",
+      "apr_implied_by_cashflow_pct": "5.999999966071428571428571429",
+      "terminal_principal_usdt": "400",
+      "gross_and_net_profit_usdt": "0.46027397",
+      "total_confirmed_settlement_usdt": "400.46027397",
+      "offer_yield_floor_unrounded_usdt": "0.4602739726027397260273972603",
+      "offer_yield_cap_unrounded_usdt": "1.143013698630136986301369863",
+      "effective_holding_return_fraction": "0.001150684925",
+      "issuer_subscription_and_processing_fee_usdt": "0",
+      "payout_verification": "Confirmed APR and settlement amount shown in the published OKX settlement table, with no separate signed funding-credit export.",
+      "return_branch": "Advertised floor payout to receipt precision"
+    },
+    {
+      "strategy_id": 6168,
+      "product_id": "Bearish-USDT-BTC-231110-231117",
+      "direction": "Bearish",
+      "asset": "BTC",
+      "offer_apr_floor_pct": "6.00",
+      "offer_apr_ceiling_pct": "13.80",
+      "confirmed_apr_display_pct": "7.31",
+      "apr_implied_by_cashflow_pct": "7.312677623214285714285714286",
+      "terminal_principal_usdt": "400",
+      "gross_and_net_profit_usdt": "0.56097253",
+      "total_confirmed_settlement_usdt": "400.56097253",
+      "offer_yield_floor_unrounded_usdt": "0.4602739726027397260273972603",
+      "offer_yield_cap_unrounded_usdt": "1.058630136986301369863013699",
+      "effective_holding_return_fraction": "0.001402431325",
+      "issuer_subscription_and_processing_fee_usdt": "0",
+      "payout_verification": "Confirmed APR and settlement amount shown in the published OKX settlement table, with no separate signed funding-credit export.",
+      "return_branch": "Yield above advertised floor, consistent with a within-range enhanced APR under documented payoff"
+    },
+    {
+      "strategy_id": 6168,
+      "product_id": "Bearish-USDT-ETH-231110-231117",
+      "direction": "Bearish",
+      "asset": "ETH",
+      "offer_apr_floor_pct": "6.00",
+      "offer_apr_ceiling_pct": "15.00",
+      "confirmed_apr_display_pct": "14.49",
+      "apr_implied_by_cashflow_pct": "14.49366194285714285714285714",
+      "terminal_principal_usdt": "400",
+      "gross_and_net_profit_usdt": "1.11184256",
+      "total_confirmed_settlement_usdt": "401.11184256",
+      "offer_yield_floor_unrounded_usdt": "0.4602739726027397260273972603",
+      "offer_yield_cap_unrounded_usdt": "1.150684931506849315068493151",
+      "effective_holding_return_fraction": "0.0027796064",
+      "issuer_subscription_and_processing_fee_usdt": "0",
+      "payout_verification": "Confirmed APR and settlement amount shown in the published OKX settlement table, with no separate signed funding-credit export.",
+      "return_branch": "Yield above advertised floor, consistent with a within-range enhanced APR under documented payoff"
+    }
+  ],
+  "strategy_totals": {
+    "6167": {
+      "trades": 2,
+      "profitable_settlements": 2,
+      "settlements_at_advertised_floor": 2,
+      "term": "7 days",
+      "USDT_principal": "800",
+      "USDT_profit": "0.92054794",
+      "USDT_gross_and_net_closed_cashflow_DD": "0",
+      "holding_return_fraction": "0.001150684925",
+      "independent_maturity_cohorts": 1,
+      "pre_expiry_marks_and_drawdown": null,
+      "population_win_probability": null
+    },
+    "6168": {
+      "trades": 2,
+      "profitable_settlements": 2,
+      "settlements_at_advertised_floor": 0,
+      "term": "7 days",
+      "USDT_principal": "800",
+      "USDT_profit": "1.67281509",
+      "USDT_gross_and_net_closed_cashflow_DD": "0",
+      "holding_return_fraction": "0.0020910188625",
+      "independent_maturity_cohorts": 1,
+      "pre_expiry_marks_and_drawdown": null,
+      "population_win_probability": null
+    }
+  },
+  "portfolio_totals": {
+    "one_correlated_maturity_cohort": true,
+    "closed_tickets": 4,
+    "observed_net_positive_closed_tickets": 4,
+    "subscribed_USDT": "1600",
+    "net_profit_USDT": "2.59336303",
+    "confirmed_settlement_USDT": "1602.59336303",
+    "net_holding_return_fraction": "0.00162085189375",
+    "hold_opportunity_cost_and_usdt_usd_exchange_rate_adjustment": "Excluded from native USDT product P&L.",
+    "pre_expiry_drawdown": null,
+    "estimated_win_probability": null
+  },
+  "remaining_limits": "No exact 2023 barrier term sheet, direct signed funding credit, or representative multi-period offer series. This dataset supports observed payoff result rows only and cannot estimate profitability or select a direction for future offers. The product was discontinued in July 2025."
+}
