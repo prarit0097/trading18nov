@@ -1,0 +1,51 @@
+{
+  "strategy_id": 4925,
+  "coverage": [
+    [
+      4925,
+      "Pending ? full December replay closed no inventory increment",
+      "Unchanged BTC/ETH source at a 0.25 percentage-point deadband completed 43,170 polls. Recorded depth supported the first conditional BTC sale. Causal quotes supported two ETH buys. The strategy never emitted a BTC buy or ETH sell, so no increment closed."
+    ]
+  ],
+  "results": [],
+  "replay_sha256": "d0f28f1f8d45154a258bf2f3d1a1f86d803cf8c34727c11279296c23193f8289",
+  "first_depth_receipt_sha256": "51394043e77ea7c20d9c01ba64a0f9fbc0fd7c79e34b28738fa507ab4cec9035",
+  "source_sha256": "57d89c3870303002ea4a70f4af9ca251aaf28e15f0b88bf953da9da7b17b93ad",
+  "verified_eth_quotes": [
+    {
+      "exchange": "binance",
+      "symbol": "ETHUSDT",
+      "timestamp": "1669852860070000",
+      "local_timestamp": "1669852860076405",
+      "ask_amount": "37.9744",
+      "ask_price": "1295.33",
+      "bid_price": "1295.32",
+      "bid_amount": "24.4709"
+    },
+    {
+      "exchange": "binance",
+      "symbol": "ETHUSDT",
+      "timestamp": "1669902380023000",
+      "local_timestamp": "1669902380033307",
+      "ask_amount": "10.1591",
+      "ask_price": "1273.69",
+      "bid_price": "1273.61",
+      "bid_amount": "0.6"
+    }
+  ],
+  "fees": {
+    "BTC_USDT": "0",
+    "BTC_USDT_historical_fee_source": "https://www.binance.com/en/support/announcement/detail/10435147c55d4a40b64fcbf43cb46329",
+    "ETH_USDT_assumed_taker_rate": "0.001",
+    "total_ETH_paid_in_model": "0.0001361",
+    "total_USDT_equivalent_at_fills": "0.175855121"
+  },
+  "net_base_differences_from_opening_wallet": {
+    "BTC": "-0.00873",
+    "ETH": "0.1359639"
+  },
+  "retained_cash_usdt": "1974.0795787000000000",
+  "funding": "Binance spot only. No futures or funding leg.",
+  "closure": "No opposing source orders per symbol through the regular replay end.",
+  "scope": "Conditional fills against local-receipt public depth and quotes. December exchangeInfo and the five-minute PERCENT_PRICE guard remain unproved. The 0.1% ETH fee is the standard model assumption."
+}

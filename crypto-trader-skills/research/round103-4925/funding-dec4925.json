@@ -1,0 +1,142 @@
+{
+  "date_utc": "2022-12-01",
+  "exact_source_replay": {
+    "elapsed_polls": 0,
+    "final_bch_gate": null,
+    "latency_us": 100000,
+    "opening_bid_ask_mids": {
+      "BTC": "17175.09",
+      "ETH": "1295.325"
+    },
+    "opening_holdings": {
+      "BTC": "0.2416290103865540151463544005",
+      "ETH": "2.972227047266130121784108235"
+    },
+    "opening_mark_usdt": "10000.00000000000000000000000",
+    "original_order_calls": [
+      {
+        "amount": "0.00873",
+        "asset": "BTC",
+        "book_event_us": 1669852860070000,
+        "book_receive_us": 1669852860075914,
+        "decision_us": 1669852860000000,
+        "displayed_price": "17174.67",
+        "displayed_qty": "0.00026",
+        "limit": "16659.65",
+        "seek_us": 1669852860100000,
+        "side": "SELL",
+        "state": "unresolved_resting_or_deeper_fill"
+      }
+    ],
+    "retained_cash_usdt": "2000",
+    "retained_holdings": {
+      "BTC": "0.2416290103865540151463544005",
+      "ETH": "2.972227047266130121784108235"
+    },
+    "sampled_mid_mark_max_dd_pct": "0",
+    "sampled_mid_mark_max_dd_usdt": "0",
+    "source_first_profit_number": null,
+    "starting_cash": "2000",
+    "stop": {
+      "arguments": [],
+      "reason": "UnresolvedFill",
+      "timestamp_us": 1669852860000000
+    },
+    "terminal_unrealized_mark_usdt": "10000.00000000000000000000000"
+  },
+  "funding": "The pinned source trades Binance spot only. This replay has no futures or funding leg.",
+  "initial_marked_wallet_usdt": {
+    "BTC": 4150,
+    "ETH": 3850,
+    "USDT": 2000
+  },
+  "metadata": {
+    "evidence_sha256": "b5bae911189fe85495d3b73d86e5f19f5432cc13357d0217aa898f6af3428784",
+    "legacy_v1_capture": "https://web.archive.org/web/20220124072845id_/https://api.binance.com/api/v1/exchangeInfo",
+    "limits": {
+      "BTC": {
+        "LOT_SIZE": {
+          "filterType": "LOT_SIZE",
+          "maxQty": "9000.00000000",
+          "minQty": "0.00001000",
+          "stepSize": "0.00001000"
+        },
+        "MIN_NOTIONAL": {
+          "applyToMarket": true,
+          "avgPriceMins": 5,
+          "filterType": "MIN_NOTIONAL",
+          "minNotional": "10.00000000"
+        },
+        "PRICE_FILTER": {
+          "filterType": "PRICE_FILTER",
+          "maxPrice": "1000000.00000000",
+          "minPrice": "0.01000000",
+          "tickSize": "0.01000000"
+        }
+      },
+      "ETH": {
+        "LOT_SIZE": {
+          "filterType": "LOT_SIZE",
+          "maxQty": "9000.00000000",
+          "minQty": "0.00010000",
+          "stepSize": "0.00010000"
+        },
+        "MIN_NOTIONAL": {
+          "applyToMarket": true,
+          "avgPriceMins": 5,
+          "filterType": "MIN_NOTIONAL",
+          "minNotional": "10.00000000"
+        },
+        "PRICE_FILTER": {
+          "filterType": "PRICE_FILTER",
+          "maxPrice": "1000000.00000000",
+          "minPrice": "0.01000000",
+          "tickSize": "0.01000000"
+        }
+      }
+    },
+    "november_v3_capture": "https://web.archive.org/web/20211121030201id_/https://api.binance.com/api/v3/exchangeInfo"
+  },
+  "modeled_closed_incremental_matches": [],
+  "preregistration_sha256": "ac41d4cd77bd98a40ce3de4a7fea0bcab9402ffbcc7873f501f3554e41e73493",
+  "prior_harness_sha256": "0b53347b1d3c72aadd04cde7f6923f27648a165864463138e95dc6ea835c315a",
+  "published_argument_changes": {
+    "delta": 0.0025,
+    "init_fund": 10000,
+    "percent": "0.4,0.4",
+    "symbols": "BTC,ETH"
+  },
+  "quote_receipts": {
+    "BTC": {
+      "bytes": 12303692,
+      "equal_event_receive_rows": 4,
+      "first_receive_us": 1669852802290695,
+      "last_receive_us": 1669939199933705,
+      "rows": 746155,
+      "sha256": "32f50f0ae9edfbe1166f84a58d38a76a652555e073a2538a8d30c09865c62d12",
+      "url": "https://datasets.tardis.dev/v1/binance/quotes/2022/12/01/BTCUSDT.csv.gz"
+    },
+    "ETH": {
+      "bytes": 7551406,
+      "equal_event_receive_rows": 4,
+      "first_receive_us": 1669852802274833,
+      "last_receive_us": 1669939199832297,
+      "rows": 496136,
+      "sha256": "b150e0e43043d2244f658978d1241d768f1e16e316dc1b700575ba9debba3ace",
+      "url": "https://datasets.tardis.dev/v1/binance/quotes/2022/12/01/ETHUSDT.csv.gz"
+    }
+  },
+  "results": [],
+  "scope": [
+    "The only complete untested staged 2022 month-start pair was fixed by receipt metadata. Pinned strategy and the prior 0.25 percentage point replay settings carry forward.",
+    "The January and November rule witnesses carry the date boundary shown in the report. Matching June exchangeInfo and the five-minute PERCENT_PRICE guard are not proved here.",
+    "The difference ledger starts from zero by coin and uses only opposite native modeled fills. BTC or ETH already held in the opening wallet has no modeled entry price from a strategy order.",
+    "The model charges spot trade fees in the asset received. Matched amounts use units after base-denominated buying fees. Unmatched inventory remains open."
+  ],
+  "source_sha256": "57d89c3870303002ea4a70f4af9ca251aaf28e15f0b88bf953da9da7b17b93ad",
+  "strategy_id": 4925,
+  "unmatched_incremental_inventory": {
+    "BTC": [],
+    "ETH": []
+  }
+}
