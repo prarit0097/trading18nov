@@ -1,0 +1,309 @@
+{
+  "coverage": [
+    [
+      5987,
+      "Tested · ETH perpetual D-Man with explicit 2,000 USDT budget",
+      "Pinned controller and DCA executor closed two ETH ladders in the fixed 1-second delay model. Three maker prints cross-check with Binance aggregate IDs. At 250 ms the same market exit failed the first-level depth model. Raw defaults, production deployment and robustness remain unverified."
+    ]
+  ],
+  "results": [
+    {
+      "id": 5987,
+      "group": "Hummingbot V2 / D-Man ETH ladder",
+      "market": "Binance ETHUSDT perpetual",
+      "period": "2026-02-01 23:05 UTC, 45-minute replay",
+      "exit": "Native take profit",
+      "interval": "1 s fixed transport",
+      "archive_interval": "Event stream",
+      "order_family": "Maker ladder + market",
+      "repairs": "Explicit equivalent values and 2,000 USDT budget",
+      "quote_currency": "USDT",
+      "trades": 2,
+      "unsettled": 0,
+      "gross_wins": 2,
+      "fee_wins": 2,
+      "net_wins": 2,
+      "gross": 2.62561,
+      "fees": 0.090368723,
+      "after_fees": 2.535241277,
+      "net": 2.535241277,
+      "funding": 0,
+      "execution": 0,
+      "gross_dd": 0.0,
+      "fee_dd": 0.0,
+      "net_dd": 0.0,
+      "net_dd_pct": 0.0,
+      "realized_gross": 2.62561,
+      "realized_after_fees": 2.535241277,
+      "realized_net": 2.535241277
+    }
+  ],
+  "scope": "Public market replay with explicit equivalent configuration, isolated 2,000 USDT quote budget, and 5,000 USDT modeled starting capital. Market orders use the first witnessed level only.",
+  "limitations": [
+    "One selected high-movement ETH window, from the preexisting Round 76 candidate screen.",
+    "Rung fills require a strict historical trade through the limit with unallocated signed volume.",
+    "The model uses event receipt clocks and a fixed latency. It does not infer real private queue position.",
+    "The venue rules fixture was archived after the replay date. Trading fees are modeled.",
+    "No residual ETH position in the scored run. Sixteen unfilled working orders are reported separately.",
+    "Raw authored defaults and original WLD deployment remain untested."
+  ],
+  "source_prerequisite": "../nonpine-round76-hummingbot-dman-maker-5987.json",
+  "venue_rules_archive_sha256": "eb5f3908625ff68bc938190e627eecef60dd7f6f07ae31b9550db62a10c94eb1",
+  "binance_agg_trades_sha256": "721c5787abbf9a4f7a09f50e771ae88d1bdec721ec19f980ece3992e978959d1",
+  "binance_agg_trades_archive": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2026-02-01.zip",
+  "binance_agg_trades_matched": {
+    "7348829284": {
+      "agg_trade_id": "2755488775",
+      "price": "2249.1",
+      "quantity": "0.091",
+      "first_trade_id": "7348829281",
+      "last_trade_id": "7348829287",
+      "transact_time": "1769987234395",
+      "is_buyer_maker": "true"
+    },
+    "7348983672": {
+      "agg_trade_id": "2755553562",
+      "price": "2226.39",
+      "quantity": "0.074",
+      "first_trade_id": "7348983667",
+      "last_trade_id": "7348983672",
+      "transact_time": "1769987383397",
+      "is_buyer_maker": "true"
+    },
+    "7348983676": {
+      "agg_trade_id": "2755553564",
+      "price": "2226.36",
+      "quantity": "7.074",
+      "first_trade_id": "7348983676",
+      "last_trade_id": "7348983684",
+      "transact_time": "1769987383397",
+      "is_buyer_maker": "true"
+    }
+  },
+  "replay_sha256": "87e049c7777a2f88b59e3f5df62d1c7ea4e9bf314d7ec0d9349e5542707dc578",
+  "replay": {
+    "market_input": {
+      "quotes": {
+        "original": "eth-feb-quotes.csv.gz",
+        "original_sha256": "5d9cd370c8806c46029c4efc92024d378d6014e1c3cc2581fa3900651c4dc441",
+        "selected": 50754,
+        "window_sha256": "b479a5b00f56422d8b0cebdaa6c99ccebcd7b60fe6bb37cfdf5c82e560ac77b8"
+      },
+      "trades": {
+        "original": "eth-feb-trades.csv.gz",
+        "original_sha256": "34e33d88b177b1ebb9003a332716d5c16dbcfe48af15db5a688845ebb1ec4faf",
+        "selected": 1570265,
+        "window_sha256": "93fac29ab54f63f5128204d9b20e3c00569ab56a2a1ad2c6c801fa513d2c9b47"
+      },
+      "book_snapshot_5": {
+        "original": "eth-feb-book_snapshot_5.csv.gz",
+        "original_sha256": "5b0771e284d65117f84fec3781fd220caf98374df27715c202f1b19fbcde90e7",
+        "selected": 51142,
+        "window_sha256": "87380ca99021b915bc5054f9635e4bbb2c2ecc4caaa4b9fd62ef9bc267e6f7b2"
+      },
+      "derivative_ticker": {
+        "original": "eth-feb-derivative_ticker.csv.gz",
+        "original_sha256": "5b692432e974a41a2be9a8cc283c23455d1abc28a6e17a0cd84c70f8125be592",
+        "selected": 4370,
+        "window_sha256": "53b18b116f873f6b6d67a19e9c6a6a9a5f7909ba81d217946d6443914ad5a8e5"
+      }
+    },
+    "results": [
+      {
+        "fixed_delay_us": 250000,
+        "scope": "insufficient first-level depth",
+        "witness": {
+          "order_side": "SELL",
+          "order_action": "CLOSE",
+          "order_amount_eth": "0.043",
+          "first_level_available_eth": "0.011",
+          "first_level_price": "2280.11",
+          "book_exchange_us": 1769988852251000,
+          "book_receipt_us": 1769988852255688,
+          "source_level": "buy_0",
+          "maker_fills_before_depth_failure": [
+            {
+              "side": "BUY",
+              "action": "OPEN",
+              "amount_eth": "0.014",
+              "witness": {
+                "type": "strict_signed_print",
+                "exchange_us": 1769987234395000,
+                "receipt_us": 1769987234404091,
+                "id": "7348829284",
+                "price": "2249.1",
+                "amount": "0.015",
+                "side": "sell",
+                "allocated_from": "0.015"
+              }
+            },
+            {
+              "side": "BUY",
+              "action": "OPEN",
+              "amount_eth": "0.014",
+              "witness": {
+                "type": "strict_signed_print",
+                "exchange_us": 1769987383397000,
+                "receipt_us": 1769987383401175,
+                "id": "7348983672",
+                "price": "2226.39",
+                "amount": "0.022",
+                "side": "sell",
+                "allocated_from": "0.022"
+              }
+            },
+            {
+              "side": "BUY",
+              "action": "OPEN",
+              "amount_eth": "0.029",
+              "witness": {
+                "type": "strict_signed_print",
+                "exchange_us": 1769987383397000,
+                "receipt_us": 1769987383401186,
+                "id": "7348983676",
+                "price": "2226.36",
+                "amount": "0.082",
+                "side": "sell",
+                "allocated_from": "0.082"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "fixed_delay_us": 1000000,
+        "launch_mid": "2294.785",
+        "closed": [
+          {
+            "level": "buy_1",
+            "side": "BUY",
+            "begin_s": 1769987100.0,
+            "end_s": 1769988825.0,
+            "close_type": "TAKE_PROFIT",
+            "base_qty": "0.014",
+            "gross": "0.62972",
+            "fees": "0.022133580",
+            "net": "0.607586420",
+            "fills": [
+              {
+                "action": "OPEN",
+                "side": "BUY",
+                "order_id": "offline-2",
+                "price": "2226.40",
+                "amount": "0.014",
+                "fee": "0.006233920",
+                "filled_us": 1769987383401175,
+                "eligible_from_us": 1769987102000000,
+                "receipt": {
+                  "type": "strict_signed_print",
+                  "exchange_us": 1769987383397000,
+                  "receipt_us": 1769987383401175,
+                  "id": "7348983672",
+                  "price": "2226.39",
+                  "amount": "0.022",
+                  "side": "sell",
+                  "allocated_from": "0.022"
+                }
+              },
+              {
+                "action": "CLOSE",
+                "side": "SELL",
+                "order_id": "offline-57",
+                "price": "2271.38",
+                "amount": "0.014",
+                "fee": "0.015899660",
+                "filled_us": 1769988819034510,
+                "eligible_from_us": 1769988819000000,
+                "receipt": {
+                  "type": "event_grid_cross",
+                  "exchange_us": 1769988819031000,
+                  "receipt_us": 1769988819034510,
+                  "displayed_amount": "7.43"
+                }
+              }
+            ]
+          },
+          {
+            "level": "buy_0",
+            "side": "BUY",
+            "begin_s": 1769987100.0,
+            "end_s": 1769988859.0,
+            "close_type": "TAKE_PROFIT",
+            "base_qty": "0.043",
+            "gross": "1.99589",
+            "fees": "0.068235143",
+            "net": "1.927654857",
+            "fills": [
+              {
+                "action": "OPEN",
+                "side": "BUY",
+                "order_id": "offline-1",
+                "price": "2249.11",
+                "amount": "0.014",
+                "fee": "0.006297508",
+                "filled_us": 1769987234404091,
+                "eligible_from_us": 1769987102000000,
+                "receipt": {
+                  "type": "strict_signed_print",
+                  "exchange_us": 1769987234395000,
+                  "receipt_us": 1769987234404091,
+                  "id": "7348829284",
+                  "price": "2249.1",
+                  "amount": "0.015",
+                  "side": "sell",
+                  "allocated_from": "0.015"
+                }
+              },
+              {
+                "action": "OPEN",
+                "side": "BUY",
+                "order_id": "offline-5",
+                "price": "2226.40",
+                "amount": "0.029",
+                "fee": "0.012913120",
+                "filled_us": 1769987383401186,
+                "eligible_from_us": 1769987103000000,
+                "receipt": {
+                  "type": "strict_signed_print",
+                  "exchange_us": 1769987383397000,
+                  "receipt_us": 1769987383401186,
+                  "id": "7348983676",
+                  "price": "2226.36",
+                  "amount": "0.082",
+                  "side": "sell",
+                  "allocated_from": "0.082"
+                }
+              },
+              {
+                "action": "CLOSE",
+                "side": "SELL",
+                "order_id": "offline-62",
+                "price": "2280.21",
+                "amount": "0.043",
+                "fee": "0.049024515",
+                "filled_us": 1769988853031839,
+                "eligible_from_us": 1769988853000000,
+                "receipt": {
+                  "type": "event_grid_cross",
+                  "exchange_us": 1769988853028000,
+                  "receipt_us": 1769988853031839,
+                  "displayed_amount": "37.338"
+                }
+              }
+            ]
+          }
+        ],
+        "unsettled_exposure": [],
+        "active_or_working_order_count": 16,
+        "source_max_active_executor_count": 4,
+        "exact_unfilled_refresh_calls": 22,
+        "modeled_orders": 114,
+        "reserved_margin_peak_usdt": "99.2854487864725",
+        "min_modeled_cash_after_initial_margin_usdt": "4900.359847896450500000000000",
+        "mark_drawdown_usdt": "2.388392440320000000000000",
+        "start_usdt": "5000",
+        "quote_budget_usdt": "2000"
+      }
+    ]
+  }
+}

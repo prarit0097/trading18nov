@@ -1,0 +1,117 @@
+{
+  "coverage": [
+    [
+      6166,
+      "Pending \u00b7 BTC autocallable fixed-coupon published assumptions and full launch-window index screen",
+      "Covered all 208 confirmed days from commercial announcement through Nov 30 and the 32 product-branch boundary windows across both OKX indexes and hostnames. The stated 90,000 spot example and 99,000 call level sit above all observed highs. No dated accepted note or credited coupon/principal receipt was recovered."
+    ]
+  ],
+  "results": [],
+  "publication_scope": "A fixed-coupon autocallable quote requires an instrument-specific set of payment and knock-out dates fixed on subscription. The evidence establishes product availability and market boundaries for the official campaign illustration. It produces no settled position.",
+  "catalogue_id": 6166,
+  "sources": {
+    "catalogue_fixed_coupon_terms": "https://www.okx.com/en-us/help/fixed-coupon-product-terms",
+    "master_subscription_agreement": "https://www.okx.com/help/structured-products-subscription-terms",
+    "dated_OTC_announcement": "https://www.okx.com/en-us/help/okx-otc-structured-products-now-live",
+    "OTC_eligibility_and_prefund": "https://www.okx.com/en-gb/help/okx-otc-structured-products-faq",
+    "official_campaign_image_context": "https://www.okx.com/zh-hant/campaigns/vipfcn",
+    "published_Singapore_app_product_route": "https://www.okx.com/en-eu/learn/singapore-structured-products",
+    "Australian_order_confirmation_terms": "https://www.okx.com/en-au/help/fixed-coupon-product-terms-au",
+    "public_API_product_and_market_catalogue": "https://my.okx.com/docs-v5/en/",
+    "conference_agenda": "https://www.okx.com/now",
+    "conference_official_recap": "https://www.okx.com/en-us/learn/okx-now-recap",
+    "distinct_legacy_Snowball_terms": "https://www.okx.com/en-us/help/snowball-subscription-agreement"
+  },
+  "availability_and_gap": {
+    "dated_launch_text": "May 7 lists two available fixed-coupon products, with stated minimum subscription 100,000 USDT or 1.5 BTC depending on region.",
+    "order_route": "Official October Singapore guidance describes an app-only eligible subscriber experience, while the institutional FAQ offers app self-service or tailored terms via a relationship manager.",
+    "binding_terms_needed": "Accepted note or exact offer timestamp/history, underlying pair and index, subscription and coupon dates, investment capital/currency, strike, KO trigger(s), any KI and rounding, expenses and actual settlement credit or calculation-agent determination.",
+    "public_assets_checked": "First-party launch, current handbook, regional eligibility, OTC product FAQ, campaign image, latest public API guide, event recap and 12 sampled storyboard tiles from the October OKX Now keynote and product demonstrations. The screen content available in these checks yielded no matching term sheet or closed FCN note invoice.",
+    "separate_payoff_structures": "Older Snowball and the listed BTC options have their own contract rules. Neither provides the proprietary order terms for catalogue #6166.",
+    "scope_of_absence": "Publication test covers the cited primary public sources and rate history. Off-platform confirmed notes and account-level execution or settlement remain unobserved and are not assumed absent."
+  },
+  "indicative_campaign_product_fields_only": {
+    "notional_for_stress_USDT": "100000",
+    "starting_reference_USD_example": "90000",
+    "exercise_or_conversion_strike_USD": "85500",
+    "KO_USD": "99000",
+    "annual_coupon_rate": "0.10",
+    "hypothetical_tenor_days": 28,
+    "branch_method": "Each possible 28-day maturity from June 4 to November 30 uses the same illustration, with weekly date offsets given by the written example and published no-KI branch.",
+    "conditional_gross_coupon_USDT": "767.1232876712328767123287671",
+    "conditional_marked_USDT_break_even_BTC_price_before_fees": "84844.10958904109589041095890",
+    "KI_convention": "This is the campaign KO-only example. The legal source allows bespoke KI terms. Different indications from another term sheet would change the model."
+  },
+  "launch_period_market_envelope_findings": {
+    "BTC-USDT": {
+      "highest_observed_index": "87397.5",
+      "high_day": "2026-09-21",
+      "possible_28d_maturity_dates": 180,
+      "maturity_branch_bounds": {
+        "BTC_delivery": 176,
+        "cash_at_expiry": 3,
+        "unresolved_against_strike": 1
+      },
+      "marked_before_external_fees_sign_bounds": {
+        "below_zero": 174,
+        "above_zero": 6
+      },
+      "near_strike_exception": "2026-10-06"
+    },
+    "BTC-USD": {
+      "highest_observed_index": "87390.4",
+      "high_day": "2026-09-21",
+      "possible_28d_maturity_dates": 180,
+      "maturity_branch_bounds": {
+        "BTC_delivery": 176,
+        "cash_at_expiry": 3,
+        "unresolved_against_strike": 1
+      },
+      "marked_before_external_fees_sign_bounds": {
+        "below_zero": 174,
+        "above_zero": 6
+      },
+      "near_strike_exception": "2026-10-06"
+    }
+  },
+  "independent_same_clock_price_comparator": {
+    "named_instrument_class": "listed BTC-USD options only",
+    "source": "https://www.okx.com/en-us/help/i-okx-options-introduction",
+    "public_endpoint_primary": "https://tr.okx.com/api/v5/public/delivery-exercise-history",
+    "public_endpoint_corroborator": "https://eea.okx.com/api/v5/public/delivery-exercise-history",
+    "parameters": {
+      "instType": "OPTION",
+      "instFamily": "BTC-USD",
+      "before": "1791187200000",
+      "after": "1791360060000",
+      "limit": 25
+    },
+    "date_utc": "2026-10-06",
+    "matched_rows": 62,
+    "sampled_contracts_at_strike": [
+      {
+        "insId": "BTC-USD-261006-85500-C",
+        "px": "85485.0317856343701051",
+        "type": "expired_otm"
+      },
+      {
+        "insId": "BTC-USD-261006-85500-P",
+        "px": "85485.0317856343701051",
+        "type": "exercised"
+      }
+    ],
+    "official_btc_usd_option_exercise_index": "85485.0317856343701051",
+    "raw_sha256": "589cc2699caf94a59fec7b4cccf30a9831c894c107e11c64e8c22a2e9e8a5068",
+    "use_limit": "This is contemporaneous mapped BTC/USD listed option exercise evidence. The coupon note is privately subscribed, may use BTC/USDT, and has order-specific terms. Its own observation was not reported or verified."
+  },
+  "classification_limits": [
+    "Daily bound proof covers the potential call observation on every relevant date and every intraday sample. The candle-based range refines any day whose daily bounds straddle the 85,500 strike or mark break-even. It bounds the unknown intrawindow average without assuming equal observation weighting or counterparty settlement clock.",
+    "Known below-zero and above-zero calendar scenarios are conditional marks for one static set of assumptions. No win statistic, account DD, realized payout, order data or fee amount is recoverable without authenticated terms.",
+    "The 10% illustration would pay 767.12 USDT over 28 days for the principal specified, and the fixed 99,000 threshold sits above both official index maxima throughout the 208-day window. The campaign's 90,000 spot illustration likewise has no match on those dates.",
+    "October 6 exact listed-option exercise used the BTC-USD reference 85,485.0317856343701051. That comparator does not certify the autocallable product's underlying, pricing, calendar or settlement."
+  ],
+  "evidence": {
+    "name": "okx-autocallable-6166-market-evidence.json",
+    "sha256": "e55a54bdec9d962680d3943d77b95b527d4039108e67c464e1205d209ad6ae61"
+  }
+}

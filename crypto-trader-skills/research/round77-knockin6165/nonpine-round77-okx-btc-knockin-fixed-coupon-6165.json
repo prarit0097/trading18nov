@@ -1,0 +1,188 @@
+{
+  "catalogue_id": 6165,
+  "coverage": [
+    [
+      6165,
+      "Pending \u00b7 OKX documented BTC knock-in observations and principal scenario bounds",
+      "Both original OKX BTC indexes were checked over 208 calendar days, with 140 confirmed two-host half-hour windows. Under the literal first-party illustrative terms, 97 BTC-USDT / 110 BTC-USD conversion cases are certain among 180 date scenarios. The note requires actual dated accepted pricing, coupon and credited settlement evidence before a trade can be scored."
+    ]
+  ],
+  "results": [],
+  "sources": {
+    "scenario_B_US": "https://www.okx.com/en-us/help/fixed-coupon-product-terms",
+    "same_worked_case_CN": "https://www.okx.com/zh-hans/help/fixed-coupon-product-terms",
+    "official_OTC_launch": "https://www.okx.com/en-us/help/okx-otc-structured-products-now-live",
+    "official_OTC_FAQ": "https://www.okx.com/en-gb/help/okx-otc-structured-products-faq",
+    "official_mandatory_order_terms_and_fee_fields_Australia": "https://www.okx.com/en-au/help/fixed-coupon-product-terms-au",
+    "official_date_and_leverage_eligibility_Australia": "https://www.okx.com/en-sg/help/terms-of-service-australia-effective-6-october-2026",
+    "official_Singapore_app_and_subscription": "https://www.okx.com/en-eu/learn/singapore-structured-products",
+    "underlying_index_documentation": "https://www.okx.com/docs-v5/en/#rest-api-market-data-get-index-candlesticks-history",
+    "preceding_limited_historical_DIAG": "nonpine-round68-okx-fixed-coupon-6165-6166.json"
+  },
+  "product_rules_for_bounded_payoff": {
+    "legal_example_case": "Scenario B, bullish KI-only",
+    "example_reference_USD": "90000",
+    "strike_USD": "81000",
+    "knock_in": 63000,
+    "call": null,
+    "deposit_proxy": "100000 USDT, selected from adjacent illustrative example and published VIP common minimum",
+    "term_calendar_days": 28,
+    "coupon_payments_fixed_frequency_days": 7,
+    "published_actual_coupon_percent": null,
+    "principal_condition": "Once a dated index observation is at or below 63,000, an expiry below 81,000 causes conversion to BTC at 81,000. Without an applicable knock-in, or when the expiry is at or above 81,000, principal is returned in the deposit currency.",
+    "coupon_formula": "Investment amount \u00d7 actual APR \u00d7 sum of eligible coupon days / 365. In this no-call model a 1 percentage point APR gives 76.7123287671 USDT of coupons for a 28-day 100,000 USDT principal. Case B gives no coupon rate.",
+    "knock_in_window": "Default horizon combines 30 confirmed one-minute UTC index interval bounds and the 08:00 endpoint's opening price. Whole-day bounds used when they logically exclude a threshold crossing or confirm it without needing finer data.",
+    "underlying_ambiguity": "BTC/USD and BTC/USDT are maintained as separate venue series. The accepted order would specify which pair, fallback convention and sampling details apply."
+  },
+  "full_history_bounds_table": {
+    "BTC-USDT": {
+      "number_of_date_scenarios": 180,
+      "absolute_example": {
+        "branches": {
+          "stable_principal": 71,
+          "both_currency_branches_possible": 12,
+          "BTC_principal_definite": 97
+        },
+        "path_monitoring": {
+          "excludes_KI": 71,
+          "possibly_KI": 12,
+          "confirmed_KI": 97
+        },
+        "lowest_principal_mark_change_range": "-28585.55555555555555555555556",
+        "lowest_principal_mark_starts": "2026-10-24",
+        "upper_breakeven_coupon_APR_pct_worst_scope": "372.6331349206349206349206351",
+        "upper_breakeven_coupon_APR_pct_worst_scope_start": "2026-10-24",
+        "lower_breakeven_coupon_APR_pct_worst_scope": "364.7907848324514991181657850",
+        "lower_breakeven_coupon_APR_pct_worst_scope_start": "2026-10-24"
+      },
+      "entry_ratio_sensitivity": {
+        "branches": {
+          "stable_principal": 180
+        },
+        "path_monitoring": {
+          "excludes_KI": 180
+        }
+      },
+      "whole_day_intraday_low_false_KI_signals_against_official_observation_bounds": 9,
+      "tightened_most_adverse_principal_example": {
+        "hypothetical_order_start_utc": "2026-10-24",
+        "expiry_utc": "2026-11-21",
+        "first_possible_KI": "2026-11-20",
+        "first_certain_KI": "2026-11-20",
+        "terminal_index_bounds": [
+          "57845.7",
+          "58333"
+        ],
+        "principal_USDT_mark_change_pro_rata_normalized_100000_before_coupon_and_fees": [
+          "-28585.55555555555555555555556",
+          "-27983.95061728395061728395062"
+        ],
+        "required_break_even_coupon_APR_percent_before_separate_expenses": [
+          "364.7907848324514991181657850",
+          "372.6331349206349206349206351"
+        ]
+      }
+    },
+    "BTC-USD": {
+      "number_of_date_scenarios": 180,
+      "absolute_example": {
+        "branches": {
+          "stable_principal": 69,
+          "both_currency_branches_possible": 1,
+          "BTC_principal_definite": 110
+        },
+        "path_monitoring": {
+          "excludes_KI": 69,
+          "possibly_KI": 1,
+          "confirmed_KI": 110
+        },
+        "lowest_principal_mark_change_range": "-28705.67901234567901234567901",
+        "lowest_principal_mark_starts": "2026-10-24",
+        "upper_breakeven_coupon_APR_pct_worst_scope": "374.1990299823633156966490301",
+        "upper_breakeven_coupon_APR_pct_worst_scope_start": "2026-10-24",
+        "lower_breakeven_coupon_APR_pct_worst_scope": "366.5176146384479717813051147",
+        "lower_breakeven_coupon_APR_pct_worst_scope_start": "2026-10-24"
+      },
+      "entry_ratio_sensitivity": {
+        "branches": {
+          "stable_principal": 180
+        },
+        "path_monitoring": {
+          "excludes_KI": 180
+        }
+      },
+      "whole_day_intraday_low_false_KI_signals_against_official_observation_bounds": 7,
+      "tightened_most_adverse_principal_example": {
+        "hypothetical_order_start_utc": "2026-10-24",
+        "expiry_utc": "2026-11-21",
+        "first_possible_KI": "2026-11-20",
+        "first_certain_KI": "2026-11-20",
+        "terminal_index_bounds": [
+          "57748.4",
+          "58225.7"
+        ],
+        "principal_USDT_mark_change_pro_rata_normalized_100000_before_coupon_and_fees": [
+          "-28705.67901234567901234567901",
+          "-28116.41975308641975308641975"
+        ],
+        "required_break_even_coupon_APR_percent_before_separate_expenses": [
+          "366.5176146384479717813051147",
+          "374.1990299823633156966490301"
+        ]
+      }
+    }
+  },
+  "pair_specific_differentiator": {
+    "cutoff_comparator_UTC": "2026-08-16",
+    "threshold": "63000",
+    "matched_intrawindow_bounds": {
+      "BTC-USDT": [
+        "63054.8",
+        "63062.9"
+      ],
+      "BTC-USD": [
+        "62989.1",
+        "62996.6"
+      ]
+    },
+    "uncertain_legal_calendar_issues_by_pair": {
+      "BTC-USDT": [
+        "2026-05-08",
+        "2026-08-03",
+        "2026-08-04",
+        "2026-08-05",
+        "2026-08-06",
+        "2026-08-07",
+        "2026-08-08",
+        "2026-08-09",
+        "2026-08-10",
+        "2026-08-11",
+        "2026-08-12",
+        "2026-08-13"
+      ],
+      "BTC-USD": [
+        "2026-05-08"
+      ]
+    },
+    "effect": "The two independently verified OKX index series fall on different sides of the barrier. The note's own issuer chooses the underlying in its binding confirmation, so the comparison cannot establish a particular note outcome."
+  },
+  "degree_of_evidence": {
+    "verified_observation_days_each_index": 208,
+    "confirmed_cross_host_30m_pair_windows": 140,
+    "tested_potential_28d_start_dates_per_index": 180,
+    "lookup_for_real_terms": "Reviewed the public FCN worked examples, April product definitions, August Australian confirmation rules, Singapore in-app route, launch and VIP quote acquisition docs. The all-time market overlay is feasible but those sources yielded no exact dated accepted BTC KI-only quote or coupon and principal distribution receipt.",
+    "pre_funding_vs_exchange_margin_rule": "OKX's official OTC announcement gives regional pre-funding minimums of 100,000 USDT or 1.5 BTC. The Australia condition says order-book margin, leverage and funding do not govern structured products unless the binding confirmation or terms explicitly apply them.",
+    "fees_and_principal_tests": "The Australia note definition lists order-specific fees, price sources, observation timing and rounding as order confirmation fields and makes an interim quote indicative. Neither zero issuer fees nor a tradable coupon can be inferred.",
+    "confirmation_needed": [
+      "Identified issuer and product variant",
+      "Dated final order confirmation with received principal, amounts, market reference, KI level, strike and observation dates",
+      "Coupon rate and actual coupon ledger or determinable standard fees",
+      "Calculation agent observation and settlement or payouts credited using the corresponding underlying"
+    ],
+    "account_and_pre_expiry_dd": "No client account, issued quote, coupon payment, or secondary product mark was consulted. The index inference gives terminal principal bounds only and yields no account drawdown or independent win-rate samples."
+  },
+  "evidence": {
+    "name": "okx-btc-knockin-market-evidence-6165.json",
+    "sha256": "5b6188e635c4983a9d6b7575a79429ca8bda4ec7c53562949ebd0080a2517d75"
+  }
+}

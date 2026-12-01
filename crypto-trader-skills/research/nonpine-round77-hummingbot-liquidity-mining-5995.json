@@ -1,0 +1,297 @@
+{
+  "schema": "nonpine-verified-native-evidence-v1",
+  "source_commit": "3351adad0a09f6a57a202219d3e52fe794672421",
+  "coverage": [
+    [
+      5995,
+      "Tested · BTC spot liquidity-mining matched inventory rotation",
+      "One bounded Hummingbot V1 trading-only BTC rotation, with source inventory skew, quote renewal and six raw signed fill witnesses. Matched 0.0001 BTC realized accounting is verified. Extra inventory and unattributed campaign rewards remain separate."
+    ]
+  ],
+  "results": [
+    {
+      "id": 5995,
+      "group": "Hummingbot V1 liquidity mining / matched BTC rotation only",
+      "period": "2026-09-01 00:00:01–00:43:36.252 UTC",
+      "market": "OKX BTC-USDT spot",
+      "quote_currency": "USDT",
+      "exit": "Source skewed maker buy replenishes the 0.0001 BTC maker sale through native signed prints. Extra base is excluded from realized P&L.",
+      "interval": "1 s original source clock, 10 s minimum refresh time, 25 ms modeled order/cancel transport",
+      "trades": 1,
+      "unsettled": 0,
+      "gross_wins": 0,
+      "fee_wins": 0,
+      "net_wins": 0,
+      "gross": -0.00796,
+      "fees": 0.012590832896717374,
+      "after_fees": -0.020550832896717375,
+      "net": -0.020550832896717375,
+      "funding": 0,
+      "execution": 0,
+      "gross_dd": 0.00796,
+      "fee_dd": 0.020550832896717375,
+      "net_dd": 0.020550832896717375,
+      "net_dd_pct": 0.0001307601847029979,
+      "realized_gross": -0.00796,
+      "realized_after_fees": -0.020550832896717375,
+      "realized_net": -0.020550832896717375
+    }
+  ],
+  "source_files": {
+    "start.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy/liquidity_mining/start.py",
+      "sha256": "eff6ba0337c87a9096c62b5ab9b1db7093ecd9251a88f7edeff6ab3c963cbcd1"
+    },
+    "config.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy/liquidity_mining/liquidity_mining_config_map.py",
+      "sha256": "3d9f97d36f4081c62a2f30bd2779638176c6a18b60ba0186c33f5ba10016fedf"
+    },
+    "liquidity_mining.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy/liquidity_mining/liquidity_mining.py",
+      "sha256": "4117961308f43ed652a0eeb2d14f87f1d35b39a7686aa4f8249accc524b1b17a"
+    },
+    "data_types.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy/liquidity_mining/data_types.py",
+      "sha256": "33de71ebda139888cc63d5558e762c236328d064e3ea9868039959923aaa3880"
+    },
+    "tests.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/test/hummingbot/strategy/liquidity_mining/test_liquidity_mining.py",
+      "sha256": "bed4519b5bf3be6b607f16b204b7f0f38096b2ddf36d21fb6242862fec5b4fea"
+    },
+    "inventory_skew_calculator.pyx": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy/pure_market_making/inventory_skew_calculator.pyx",
+      "sha256": "36071ac6d5461e1db1239e98a2cbaec4eab6054a9d307980fa72b0ab67ad38ab"
+    },
+    "utils.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy/utils.py",
+      "sha256": "75bb29dcabfeae0eade421b7fb348c68ffc427d52a107d49efbeec586f76720a"
+    },
+    "parrot.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/connector/parrot.py",
+      "sha256": "cbecd66d69e452bdcabedd033a19ee5d5b301e4d337118c0c2da915a031450c5"
+    }
+  },
+  "setup": {
+    "required_inputs": "Exchange, markets, common base/quote token, base-denominated order amount in this case, spread and target base percentage. The published strategy has no assigned historical account.",
+    "frozen_fixture": "OKX single-pair BTC-USDT is valid under the source’s one-or-more filter. Select BTC as base token, nominal 0.0001 BTC, 0.05% half-spread and 50% base target. The last two values come from upstream unit-test settings. Keep published default inventory skew enabled. Start when the first venue book is ready, use a 1-hour public archive, and stop on the first control slice with independently proven opposite fills.",
+    "seed": {
+      "BTC": "0.001",
+      "USDT": "78.58215"
+    },
+    "seed_equity_usdt": "157.16430",
+    "preserved_default_features": "Inventory skew on, inventory range multiplier 1, 10 s minimum refresh, 0.2% change tolerance, 3,600 s maximum age, 300 s volatility interval, 10 averaged volatility intervals, 1 volatility multiplier and disabled positive max spread cap.",
+    "scope": "One source-supported required-input alternate, with exact Python decision and callback class. The native Cython inventory function is run through a Python seam preserving its numeric logic. No production Cython ABI, multi-market competition, order submissions or exact private account state are inferred."
+  },
+  "lifecycle": {
+    "quote_and_inventory": "The source initializes equal-value budgets, calculates proposed bid/ask from public mid, widens by its measured historical ranges, applies skew, caps quantity by available balances and quantizes fee-aware sizes. The 0.0001 BTC initial sale increases the buy-side budget. It subsequently posts a 0.00014913 BTC buy and 0.00005074 BTC ask using skew.",
+    "renewal": "The existing bid reaches its 0.2% price-drift cancel gate after its minimum refresh period. The source schedules a next-tick replacement by setting a 0.1 s refresh delay after cancellation. The open post-boundary ask is excluded from this completed economic cohort.",
+    "native_signed_evidence": "Two signed raw OKX buy-side messages strictly above the resting ask cover the 0.0001 BTC sale. Four signed raw sell-side messages below the later resting bid cover the 0.00014913 BTC buy. Both placements are checked against native-timestamp top of book, and each modeled fill is no larger than the corresponding raw available agg trade. The strict through rule avoids assuming a filled equal-price touch or private queue rank.",
+    "accounting": "Hummingbot OKX connector maker preset 8 bps for both directions. Model sell fee in USDT and buy fee in acquired BTC. Compare original sell proceeds to cost of replenishing the same 0.0001 BTC net quantity. Allocate maker fee using net acquired unit cost. Value remaining 0.000049010696 BTC separately off the last causally visible midpoint. Closed drawdown refers to this matched rotation and values opening cash/base seed at its launch mark.",
+    "rewards": "miner_status_df reads current Parrot Miner campaign rate, payout token, spread and liquidity statistics for display. Campaign budgets are not account-attributable payout receipts. The selected historical account/campaign enrollment, earned tokens and conversion are unmeasured."
+  },
+  "verified": {
+    "repeat_replay_sha256": "abcc0ad3a900c05858bf1a68ce609b1694547ce35e0bc76b39af478d6b7a800f",
+    "matched_btc": "0.00010000",
+    "buy_gross_btc": "0.00014913",
+    "buy_fee_btc": "1.19304E-7",
+    "sell_fee_usdt": "0.0062897120000",
+    "unpaired_btc": "0.000049010696",
+    "matched_realized": {
+      "gross_usdt": "-0.007960000",
+      "fees_usdt": "0.01259083289671737389911929500",
+      "net_usdt": "-0.02055083289671737389911929500"
+    },
+    "end_marked": {
+      "cash_delta_usdt": "-3.8808298420000",
+      "mid_usdt": "78701.05",
+      "mark_venue_us": "1788223416209000",
+      "unpaired_position_usdt": "3.85719323643080",
+      "unpaired_pnl_usdt": "-0.003085772672482626100880704350",
+      "combined_trading_equity_net_usdt": "-0.02363660556920"
+    },
+    "verified_complete_order_ids": [
+      "sim-2",
+      "sim-3"
+    ],
+    "witness_reports": [
+      {
+        "id": "1051664692",
+        "side": "buy",
+        "native_price": "78621.9",
+        "native_size": "0.00003674",
+        "modeled_fill_qty": "0.00003674",
+        "order": "sim-2",
+        "exchange_us": 1788220995494000,
+        "native_receipt_us": 1788220995498338,
+        "receipt": "okx-native-0000.jsonl.gz",
+        "initial_native_book": {
+          "exchange_us": 1788220801006000,
+          "best_bid": "78577.8",
+          "best_ask": "78577.9"
+        }
+      },
+      {
+        "id": "1051664694",
+        "side": "buy",
+        "native_price": "78622",
+        "native_size": "0.0001778",
+        "modeled_fill_qty": "0.00006326",
+        "order": "sim-2",
+        "exchange_us": 1788220995494000,
+        "native_receipt_us": 1788220995498339,
+        "receipt": "okx-native-0000.jsonl.gz",
+        "initial_native_book": {
+          "exchange_us": 1788220801006000,
+          "best_bid": "78577.8",
+          "best_ask": "78577.9"
+        }
+      },
+      {
+        "id": "1051671199",
+        "side": "sell",
+        "native_price": "78700.6",
+        "native_size": "0.00004505",
+        "modeled_fill_qty": "0.00004505",
+        "order": "sim-3",
+        "exchange_us": 1788223416246000,
+        "native_receipt_us": 1788223416252042,
+        "receipt": "okx-native-0040.jsonl.gz",
+        "initial_native_book": {
+          "exchange_us": 1788221872909000,
+          "best_bid": "78798.3",
+          "best_ask": "78798.4"
+        }
+      },
+      {
+        "id": "1051671201",
+        "side": "sell",
+        "native_price": "78700.3",
+        "native_size": "0.00002026",
+        "modeled_fill_qty": "0.00002026",
+        "order": "sim-3",
+        "exchange_us": 1788223416247000,
+        "native_receipt_us": 1788223416252042,
+        "receipt": "okx-native-0040.jsonl.gz",
+        "initial_native_book": {
+          "exchange_us": 1788221872909000,
+          "best_bid": "78798.3",
+          "best_ask": "78798.4"
+        }
+      },
+      {
+        "id": "1051671202",
+        "side": "sell",
+        "native_price": "78700",
+        "native_size": "0.00008096",
+        "modeled_fill_qty": "0.00008096",
+        "order": "sim-3",
+        "exchange_us": 1788223416247000,
+        "native_receipt_us": 1788223416252042,
+        "receipt": "okx-native-0040.jsonl.gz",
+        "initial_native_book": {
+          "exchange_us": 1788221872909000,
+          "best_bid": "78798.3",
+          "best_ask": "78798.4"
+        }
+      },
+      {
+        "id": "1051671203",
+        "side": "sell",
+        "native_price": "78699.8",
+        "native_size": "0.00040069",
+        "modeled_fill_qty": "0.00000286",
+        "order": "sim-3",
+        "exchange_us": 1788223416247000,
+        "native_receipt_us": 1788223416252043,
+        "receipt": "okx-native-0040.jsonl.gz",
+        "initial_native_book": {
+          "exchange_us": 1788221872909000,
+          "best_bid": "78798.3",
+          "best_ask": "78798.4"
+        }
+      }
+    ],
+    "reward_payout": "unmeasured"
+  },
+  "archive_provenance": [
+    {
+      "name": "2026-09-01-okx-book.csv.gz",
+      "sha256": "1014bcfa03d1aa1fb10fe62a988dbbda483df81d8ec9d83aa9eb3b4bc59208d7",
+      "url": "https://datasets.tardis.dev/v1/okex/book_snapshot_5/2026/09/01/BTC-USDT.csv.gz"
+    },
+    {
+      "name": "okx-native-0000.jsonl.gz",
+      "sha256": "9b2bc9e942a8df7420713a2da7ed8a6d85d3312badfa1602a911e1087a54b2ac",
+      "offset_minutes": 0,
+      "slice_minutes": 10,
+      "url": "https://api.tardis.dev/v1/data-feeds/okex?from=2026-09-01&offset=0&sliceSize=10&filters=%5B%7B%22channel%22%3A%22trades%22%2C%22symbols%22%3A%5B%22BTC-USDT%22%5D%7D%5D",
+      "request_header": "Accept-Encoding: gzip"
+    },
+    {
+      "name": "okx-native-0010.jsonl.gz",
+      "sha256": "5e4b92b874e063944406ad033a5375ab53580044d0a781724fc35fa87be51177",
+      "offset_minutes": 10,
+      "slice_minutes": 10,
+      "url": "https://api.tardis.dev/v1/data-feeds/okex?from=2026-09-01&offset=10&sliceSize=10&filters=%5B%7B%22channel%22%3A%22trades%22%2C%22symbols%22%3A%5B%22BTC-USDT%22%5D%7D%5D",
+      "request_header": "Accept-Encoding: gzip"
+    },
+    {
+      "name": "okx-native-0020.jsonl.gz",
+      "sha256": "457a434d3e7abd13de8703f85a6152471c765b53639482bd00c8cbd12df79be1",
+      "offset_minutes": 20,
+      "slice_minutes": 10,
+      "url": "https://api.tardis.dev/v1/data-feeds/okex?from=2026-09-01&offset=20&sliceSize=10&filters=%5B%7B%22channel%22%3A%22trades%22%2C%22symbols%22%3A%5B%22BTC-USDT%22%5D%7D%5D",
+      "request_header": "Accept-Encoding: gzip"
+    },
+    {
+      "name": "okx-native-0030.jsonl.gz",
+      "sha256": "c64701473992b0c60c64648dcc81c0c9bfaac57a8c51650144e08a619494b002",
+      "offset_minutes": 30,
+      "slice_minutes": 10,
+      "url": "https://api.tardis.dev/v1/data-feeds/okex?from=2026-09-01&offset=30&sliceSize=10&filters=%5B%7B%22channel%22%3A%22trades%22%2C%22symbols%22%3A%5B%22BTC-USDT%22%5D%7D%5D",
+      "request_header": "Accept-Encoding: gzip"
+    },
+    {
+      "name": "okx-native-0040.jsonl.gz",
+      "sha256": "2e6bd52afdba25f22abef3f68074599168e3402cd824b38b50e6b4c3dc6ab33b",
+      "offset_minutes": 40,
+      "slice_minutes": 10,
+      "url": "https://api.tardis.dev/v1/data-feeds/okex?from=2026-09-01&offset=40&sliceSize=10&filters=%5B%7B%22channel%22%3A%22trades%22%2C%22symbols%22%3A%5B%22BTC-USDT%22%5D%7D%5D",
+      "request_header": "Accept-Encoding: gzip"
+    },
+    {
+      "name": "okx-native-0050.jsonl.gz",
+      "sha256": "e0ad0d374220f0c99b62103322fb2c274b16d41d7f7ded84c07adebcae91cf07",
+      "offset_minutes": 50,
+      "slice_minutes": 10,
+      "url": "https://api.tardis.dev/v1/data-feeds/okex?from=2026-09-01&offset=50&sliceSize=10&filters=%5B%7B%22channel%22%3A%22trades%22%2C%22symbols%22%3A%5B%22BTC-USDT%22%5D%7D%5D",
+      "request_header": "Accept-Encoding: gzip"
+    }
+  ],
+  "full_source_replay_sha256": "abcc0ad3a900c05858bf1a68ce609b1694547ce35e0bc76b39af478d6b7a800f",
+  "proof_scripts": {
+    "replay5995.py": "02d66e66af1362cc13234467711a10b343f22e4f3e83ffe463d276e4dd65f512",
+    "verify5995.py": "d8dee798654939b06371a964f422101dbb5f5f0c6b7982051ce94a7ecfe41ef3",
+    "report5995.py": "6971a69e8544256f940f8d9f21fcc580276e32b530ae405730f0718d68214483",
+    "verified5995.json": "a93d5dc0941dde40bd9b8ff342148126ffc352b4f0af7dffc8f78ec488858bcb",
+    "verified5995-repeat.json": "a93d5dc0941dde40bd9b8ff342148126ffc352b4f0af7dffc8f78ec488858bcb"
+  },
+  "reproduce": [
+    "py -3.13 replay5995.py source-replay5995.json",
+    "py -3.13 replay5995.py source-replay5995-repeat.json",
+    "py -3.13 verify5995.py",
+    "py -3.13 verify5995.py verified5995-repeat.json",
+    "py -3.13 report5995.py"
+  ],
+  "references": [
+    "https://hummingbot.org/strategies/v1-strategies/liquidity-mining/",
+    "https://www.okx.com/docs-v5/en/#order-book-trading-market-data-ws-trades-channel",
+    "https://docs.tardis.dev/historical-data-details/okex",
+    "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/connector/exchange/okx/okx_utils.py"
+  ],
+  "published_script_sha256": {
+    "replay5995.py": "02d66e66af1362cc13234467711a10b343f22e4f3e83ffe463d276e4dd65f512",
+    "verify5995.py": "d8dee798654939b06371a964f422101dbb5f5f0c6b7982051ce94a7ecfe41ef3",
+    "report5995.py": "6971a69e8544256f940f8d9f21fcc580276e32b530ae405730f0718d68214483"
+  }
+}
