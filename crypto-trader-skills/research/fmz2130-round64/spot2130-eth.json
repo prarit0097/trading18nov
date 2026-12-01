@@ -1,0 +1,276 @@
+{
+  "source": {
+    "md_sha256": "da7c8b981f70c43e7add694770204c8ada5acf86b14b4f5cd9e61b5f0d014c2f",
+    "code_sha256": "ad5bd69b218a5e103a6f1daadf814105bac9e6eb87a095e47ba8cd9b83b26bd5",
+    "page_sha256": "eb85492bb8abd53e9d71c462bbfb42351235e0d829041a29c9b764a0f7fe3305",
+    "parameters": {
+      "LoopInterval": 200,
+      "waitinterval": 200,
+      "r": 0.95,
+      "p": 1,
+      "q": 0.2
+    }
+  },
+  "tape_sha256": "8d2202df65acd78c08b24043abca6b4204ed7f8724143e0b62abb6c2e72c8503",
+  "tape_provenance": {
+    "binance": {
+      "depth": {
+        "url": "https://datasets.tardis.dev/v1/binance/book_snapshot_25/2022/12/01/ETHUSDT.csv.gz",
+        "sha256": "cb463861da9cacfb36d47b89911781f8656f69f2aa72045bfe7ba668750ea830",
+        "scoped_rows": 35137,
+        "excluded_invalid": 0,
+        "first_avail_us": 1669853580004781,
+        "last_avail_us": 1669857299941694
+      },
+      "quotes": {
+        "url": "https://datasets.tardis.dev/v1/binance/quotes/2022/12/01/ETHUSDT.csv.gz",
+        "sha256": "b150e0e43043d2244f658978d1241d768f1e16e316dc1b700575ba9debba3ace",
+        "scoped_rows": 24086,
+        "excluded_invalid": 0,
+        "first_avail_us": 1669853580004781,
+        "last_avail_us": 1669857299841216
+      },
+      "trades": {
+        "url": "https://datasets.tardis.dev/v1/binance/trades/2022/12/01/ETHUSDT.csv.gz",
+        "sha256": "098357688cf6b183b8cbba0183e487c385cccfa5f7dcf6456863a035e95efd1d",
+        "scoped_rows": 28508,
+        "excluded_invalid": 0,
+        "first_avail_us": 1669853580001116,
+        "last_avail_us": 1669857299998250
+      }
+    },
+    "huobi": {
+      "depth": {
+        "url": "https://datasets.tardis.dev/v1/huobi/book_snapshot_25/2022/12/01/ETHUSDT.csv.gz",
+        "sha256": "aeacae65f6badd38b26a3ec21304e29c3b574513593d9b287fb8a71ecb4c2c26",
+        "scoped_rows": 28738,
+        "excluded_invalid": 0,
+        "first_avail_us": 1669853580003733,
+        "last_avail_us": 1669857299992869
+      },
+      "quotes": {
+        "url": "https://datasets.tardis.dev/v1/huobi/quotes/2022/12/01/ETHUSDT.csv.gz",
+        "sha256": "aca3455dee64f847f444ba5f858e6203b920baa766c68460f0598da92033acc3",
+        "scoped_rows": 14461,
+        "excluded_invalid": 0,
+        "first_avail_us": 1669853580003733,
+        "last_avail_us": 1669857299026464
+      },
+      "trades": {
+        "url": "https://datasets.tardis.dev/v1/huobi/trades/2022/12/01/ETHUSDT.csv.gz",
+        "sha256": "90ae67534f686242702be326866e1e60e321d760d693ba533ad1d9823c1e5088",
+        "scoped_rows": 1079,
+        "excluded_invalid": 0,
+        "first_avail_us": 1669853591321530,
+        "last_avail_us": 1669857298859545
+      }
+    }
+  },
+  "poll_range_us": [
+    1669853700000000,
+    1669857300000000
+  ],
+  "market": "ETHUSDT",
+  "quote_scale": 10000000000000,
+  "wallet": {
+    "cash_per_venue": 250000000000000000,
+    "stock_each": 1200000000,
+    "amount_step_atoms": 10000,
+    "fees_per_mille": [
+      1,
+      2
+    ],
+    "min_order_notional_scaled": 100000000000000
+  },
+  "results": {
+    "50": {
+      "terminal": {
+        "reason": "AttributeError",
+        "detail": "'NoneType' object has no attribute 'Status'",
+        "at_us": 1669853705150000
+      },
+      "events": [
+        {
+          "id": 1,
+          "group": 1,
+          "venue": 0,
+          "side": 1,
+          "limit_cents": 129360,
+          "quantity_atoms": 590000,
+          "input_qty": 0.0059,
+          "at_us": 1669853705050000,
+          "rejection": "min_notional",
+          "fills": [],
+          "status": null
+        },
+        {
+          "id": 2,
+          "group": 1,
+          "venue": 1,
+          "side": -1,
+          "limit_cents": 129365,
+          "quantity_atoms": 590000,
+          "input_qty": 0.0059,
+          "at_us": 1669853705100000,
+          "rejection": "min_notional",
+          "fills": [],
+          "status": null
+        }
+      ],
+      "operations": {
+        "GetAccount": 52,
+        "Sleep": 8,
+        "GetDepth": 16,
+        "Buy": 1,
+        "Sell": 1,
+        "GetOrder": 1
+      },
+      "marked_gross_and_net_scaled": [
+        0,
+        0
+      ],
+      "marked_dd_scaled": [
+        0,
+        0
+      ],
+      "end_balances": [
+        {
+          "cash_scaled": 250000000000000000,
+          "stock_atoms": 1200000000,
+          "fees_scaled": 0
+        },
+        {
+          "cash_scaled": 250000000000000000,
+          "stock_atoms": 1200000000,
+          "fees_scaled": 0
+        }
+      ]
+    },
+    "25": {
+      "terminal": {
+        "reason": "AttributeError",
+        "detail": "'NoneType' object has no attribute 'Status'",
+        "at_us": 1669853704425000
+      },
+      "events": [
+        {
+          "id": 1,
+          "group": 1,
+          "venue": 0,
+          "side": 1,
+          "limit_cents": 129360,
+          "quantity_atoms": 590000,
+          "input_qty": 0.0059,
+          "at_us": 1669853704375000,
+          "rejection": "min_notional",
+          "fills": [],
+          "status": null
+        },
+        {
+          "id": 2,
+          "group": 1,
+          "venue": 1,
+          "side": -1,
+          "limit_cents": 129365,
+          "quantity_atoms": 590000,
+          "input_qty": 0.0059,
+          "at_us": 1669853704400000,
+          "rejection": "min_notional",
+          "fills": [],
+          "status": null
+        }
+      ],
+      "operations": {
+        "GetAccount": 64,
+        "Sleep": 11,
+        "GetDepth": 22,
+        "Buy": 1,
+        "Sell": 1,
+        "GetOrder": 1
+      },
+      "marked_gross_and_net_scaled": [
+        0,
+        0
+      ],
+      "marked_dd_scaled": [
+        0,
+        0
+      ],
+      "end_balances": [
+        {
+          "cash_scaled": 250000000000000000,
+          "stock_atoms": 1200000000,
+          "fees_scaled": 0
+        },
+        {
+          "cash_scaled": 250000000000000000,
+          "stock_atoms": 1200000000,
+          "fees_scaled": 0
+        }
+      ]
+    },
+    "100": {
+      "terminal": {
+        "reason": "AttributeError",
+        "detail": "'NoneType' object has no attribute 'Status'",
+        "at_us": 1669853705500000
+      },
+      "events": [
+        {
+          "id": 1,
+          "group": 1,
+          "venue": 0,
+          "side": 1,
+          "limit_cents": 129360,
+          "quantity_atoms": 590000,
+          "input_qty": 0.0059,
+          "at_us": 1669853705300000,
+          "rejection": "min_notional",
+          "fills": [],
+          "status": null
+        },
+        {
+          "id": 2,
+          "group": 1,
+          "venue": 1,
+          "side": -1,
+          "limit_cents": 129365,
+          "quantity_atoms": 590000,
+          "input_qty": 0.0059,
+          "at_us": 1669853705400000,
+          "rejection": "min_notional",
+          "fills": [],
+          "status": null
+        }
+      ],
+      "operations": {
+        "GetAccount": 32,
+        "Sleep": 5,
+        "GetDepth": 10,
+        "Buy": 1,
+        "Sell": 1,
+        "GetOrder": 1
+      },
+      "marked_gross_and_net_scaled": [
+        0,
+        0
+      ],
+      "marked_dd_scaled": [
+        0,
+        0
+      ],
+      "end_balances": [
+        {
+          "cash_scaled": 250000000000000000,
+          "stock_atoms": 1200000000,
+          "fees_scaled": 0
+        },
+        {
+          "cash_scaled": 250000000000000000,
+          "stock_atoms": 1200000000,
+          "fees_scaled": 0
+        }
+      ]
+    }
+  }
+}

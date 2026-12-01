@@ -1,0 +1,284 @@
+{
+  "coverage": [
+    [
+      5983,
+      "Pending · exact PMM V1 defaults, cooldown and two-asset causal quote scan",
+      "Pinned constructor defaults leave spread strings invalid unless confirmed explicitly. Equal numeric spread inputs ran both historical Binance spot pairs at original 1 base and 1% levels. No public book or trade touched a resting order in the acknowledged shadow scope. The candle engine does not call the per-tick fill cooldown path and does not model exchange queues. Verified deployment and portfolio metrics remain unavailable."
+    ]
+  ],
+  "results": [],
+  "pinned_commit": "3351adad0a09f6a57a202219d3e52fe794672421",
+  "pinned_commit_dates": "2026-11-18T13:29:45Z (GitHub commit clock)",
+  "source_files": {
+    "pmm_v1.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/controllers/generic/pmm_v1.py",
+      "sha256": "b57f64a55d96855bbc69ab32cf7147caa0e1a987ee497386b128002295a1e767"
+    },
+    "controller_base.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/controllers/controller_base.py",
+      "sha256": "1ea9e474c8495373bba65ca8e1918e506a512548c6fd58ca5a2d3081e69b7ee2"
+    },
+    "client_config.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/client/config/config_data_types.py",
+      "sha256": "30021373812e03931b936f94492273285e562e52c8834c2448e240e154f8e4e0"
+    },
+    "simulator.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/backtesting/executors_simulator/order_executor_simulator.py",
+      "sha256": "9342965be1f4c3a8cd0a3925c27f8876c21cfdf7ae03e0f9c627c1cb5510672b"
+    },
+    "backtesting_engine_base.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/backtesting/backtesting_engine_base.py",
+      "sha256": "850265b79f666c0df3e66ed4677b7156d81c413813b4559c8b526260abcfa308"
+    },
+    "backtesting_data_provider.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/backtesting/backtesting_data_provider.py",
+      "sha256": "e1060d4bc0d32621aa7d58f87f37a649a609fe7dff9ed997bc4038533b9478e7"
+    },
+    "order_executor.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/executors/order_executor/order_executor.py",
+      "sha256": "7ba680564d3b68edf78f8d80a885d599598035c7c6748abd9a37c89c293a4b09"
+    },
+    "order_data_types.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/executors/order_executor/data_types.py",
+      "sha256": "ff62fbd7c774754ba872d9692129f06e473821638277d850d80480f1cd67b409"
+    },
+    "binance_exchange.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/connector/exchange/binance/binance_exchange.py",
+      "sha256": "6a88ef4dfbe2dc53f3cf7f465b76454daa7626fc81822147928cb4f21e5d41f7"
+    }
+  },
+  "input_trade_and_book_spec": {
+    "book_tape": "https://docs.tardis.dev/downloadable-csv-files/data-types#quotes",
+    "trade_tape": "https://github.com/binance/binance-public-data#trades",
+    "binance_maker_side": "https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints"
+  },
+  "scope": {
+    "real_market_date_utc": "2026-11-01",
+    "venue": "Binance spot",
+    "published_default_pair": "BTC-USDT",
+    "ETH_scope": "One explicit asset-only override. All other numeric settings identical.",
+    "raw_missing_input": "No unspecified market trade or wallet values filled with guessed deployment data.",
+    "authored_defaults": {
+      "base_order_size": 1,
+      "buy_spread": 0.01,
+      "sell_spread": 0.01,
+      "minimum_age_for_refresh": "strictly greater than 30 seconds",
+      "filled_delay": 60,
+      "static_bands_enabled": false,
+      "inventory_skew_enabled": false,
+      "tolerance_enabled": false,
+      "executor_type": "ordinary LIMIT"
+    },
+    "price_step_replay_fixture": {
+      "BTC-USDT": "0.01",
+      "ETH-USDT": "0.01"
+    },
+    "causality_and_limits": "Reference quotes are consumed by archive local receive time no later than control time. Binance trade prints use exchange event time and are reconciled to Tardis market copies. Only events strictly later than a hypothetical order activation can be candidates. The controller decision has no access to future quotes or prints. The scan assumes immediate activation and cancellation and keeps orders unfilled to test whether an observed price interaction would invalidate that shadow path. Real latency, fees, account balances, displayed queue rank and historical order IDs are unavailable.",
+    "sampling": "The archive date precedes the fixed Git commit. This is a historical counterfactual and makes no claim of an actual deployment."
+  },
+  "market_inputs_sha256": {
+    "BTC": {
+      "quotes": "9ce90899c3c354c6dadaf0bb6410a041f3c56cc8cff6c5669c34ac5fc1f072f6",
+      "trades": "a43c4a03695f6883a2cfc9e5f9aef1b0e0565f491643490903e0e82b786a0180",
+      "official": "4b8107a0a8c1ede41720871ed3d852833e7bfdafe0e04a3f2180e99a1396560e"
+    },
+    "ETH": {
+      "quotes": "e1107e13034ea47afdb7c28327ba8d4d17f2031d9b757e31676406a4f66b6fe8",
+      "trades": "c3b7ad8b80b71828ba89dff249aa22ad4658119ff763aa00efee713eec62775b",
+      "official": "64cb38844c789306f2f51edde0ec6d6ba4d9744c08cf9e8e8f937abf3c13f633"
+    }
+  },
+  "market_inputs_urls": {
+    "BTC": {
+      "quotes": "https://datasets.tardis.dev/v1/binance/quotes/2026/11/01/BTCUSDT.csv.gz",
+      "trades": "https://datasets.tardis.dev/v1/binance/trades/2026/11/01/BTCUSDT.csv.gz",
+      "official": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2026-11-01.zip"
+    },
+    "ETH": {
+      "quotes": "https://datasets.tardis.dev/v1/binance/quotes/2026/11/01/ETHUSDT.csv.gz",
+      "trades": "https://datasets.tardis.dev/v1/binance/trades/2026/11/01/ETHUSDT.csv.gz",
+      "official": "https://data.binance.vision/data/spot/daily/trades/ETHUSDT/ETHUSDT-trades-2026-11-01.zip"
+    }
+  },
+  "exact_source_lines": {
+    "authored_refresh": 538,
+    "authored_filled_detection": 178,
+    "authored_order_strategy": 646,
+    "native_once_initialized": 221,
+    "native_update_state": 364,
+    "native_candle_limit_simplification": 10
+  },
+  "native_cooldown_checks": {
+    "BTC": {
+      "omitted_spread_values": [
+        "0.01",
+        "0.01"
+      ],
+      "omitted_spread_types": [
+        "str",
+        "str"
+      ],
+      "omitted_spread_update_error": "InvalidOperation",
+      "explicit_equal_spread": [
+        0.01
+      ],
+      "native_provider_initialized_reference": "1",
+      "native_injected_reference_after_row": "77582.025",
+      "live_synced_observation_cooldown_seconds": 60,
+      "native_tick_without_full_refresh_recreates_on_fill_observation": true,
+      "balances_are_figured_from": "Explicit modeled opening amounts. The native simulator does not receive an actual account or matching queue."
+    },
+    "ETH": {
+      "omitted_spread_values": [
+        "0.01",
+        "0.01"
+      ],
+      "omitted_spread_types": [
+        "str",
+        "str"
+      ],
+      "omitted_spread_update_error": "InvalidOperation",
+      "explicit_equal_spread": [
+        0.01
+      ],
+      "native_provider_initialized_reference": "1",
+      "native_injected_reference_after_row": "2255.655",
+      "live_synced_observation_cooldown_seconds": 60,
+      "native_tick_without_full_refresh_recreates_on_fill_observation": true,
+      "balances_are_figured_from": "Explicit modeled opening amounts. The native simulator does not receive an actual account or matching queue."
+    }
+  },
+  "native_limit_simulator_witness": {
+    "case": "Isolated native OrderExecutorSimulator on labeled synthetic candle rows; no live order or exchange fee observed.",
+    "synthetic_buy_limit": "98.50",
+    "intrabar_lows_ignored": [
+      97,
+      97,
+      97
+    ],
+    "closes": [
+      100,
+      99,
+      98
+    ],
+    "filled_at_open_labeled_row": "2026-11-01T00:02:00+00:00",
+    "entry_price_uses_close": 98.0,
+    "quantity_assumed_full": 1,
+    "historical_order_book_queue_was_not_used": true
+  },
+  "causal_spot_history": {
+    "BTC": {
+      "act_on": "2026-11-01, 00:00:01–23:59:59 UTC, one-second clock, instant observed executor state",
+      "controller_ticks": 86399,
+      "first_executor_proposals": [
+        {
+          "level": "buy_0",
+          "side": "BUY",
+          "time": "2026-11-01T00:00:01+00:00",
+          "mid": "77582.025",
+          "limit": "76806.20",
+          "quantity": "1.00000"
+        },
+        {
+          "level": "sell_0",
+          "side": "SELL",
+          "time": "2026-11-01T00:00:01+00:00",
+          "mid": "77582.025",
+          "limit": "78357.84",
+          "quantity": "1.00000"
+        }
+      ],
+      "immediate_ack_fixture": "Two-sided, at least 1 base plus twice mid in quote. No queue claims. Creates and cancels immediately acknowledged, before next control tick.",
+      "active_at_window_end": 2,
+      "shadow_resting_age_at_cancel_seconds": {
+        "31": 5398
+      },
+      "prints": {
+        "nearest_price_in_tick_units": 57702,
+        "price_touch_or_through": 0,
+        "strict_price_through": 0,
+        "strict_print_with_full_size": 0
+      },
+      "quotes": {
+        "nearest_price_in_tick_units": 57639,
+        "price_touch_or_through": 0,
+        "strict_price_through": 0,
+        "strict_print_with_full_size": 0
+      },
+      "market": {
+        "bidask_updates": 411529,
+        "causal_prints_checked": 1147208,
+        "max_reference_age_microseconds": 3183020,
+        "created_order_executors": 5400,
+        "canceled_order_executors": 5398,
+        "unprocessed_last_fraction_of_day_prints": 0,
+        "unprocessed_last_fraction_of_day_book_updates": 5
+      },
+      "tardis_binance_trade_comparison": {
+        "exact": 1147208,
+        "arrival_before_event": 0,
+        "max_receive_latency_us": 231290
+      },
+      "first_price_eligible_event_in_shadow_window": null
+    },
+    "ETH": {
+      "act_on": "2026-11-01, 00:00:01–23:59:59 UTC, one-second clock, instant observed executor state",
+      "controller_ticks": 86399,
+      "first_executor_proposals": [
+        {
+          "level": "buy_0",
+          "side": "BUY",
+          "time": "2026-11-01T00:00:01+00:00",
+          "mid": "2255.655",
+          "limit": "2233.09",
+          "quantity": "1.0000"
+        },
+        {
+          "level": "sell_0",
+          "side": "SELL",
+          "time": "2026-11-01T00:00:01+00:00",
+          "mid": "2255.655",
+          "limit": "2278.21",
+          "quantity": "1.0000"
+        }
+      ],
+      "immediate_ack_fixture": "Two-sided, at least 1 base plus twice mid in quote. No queue claims. Creates and cancels immediately acknowledged, before next control tick.",
+      "active_at_window_end": 2,
+      "shadow_resting_age_at_cancel_seconds": {
+        "31": 5398
+      },
+      "prints": {
+        "nearest_price_in_tick_units": 1106,
+        "price_touch_or_through": 0,
+        "strict_price_through": 0,
+        "strict_print_with_full_size": 0
+      },
+      "quotes": {
+        "nearest_price_in_tick_units": 1143,
+        "price_touch_or_through": 0,
+        "strict_price_through": 0,
+        "strict_print_with_full_size": 0
+      },
+      "market": {
+        "bidask_updates": 301254,
+        "causal_prints_checked": 800345,
+        "max_reference_age_microseconds": 9182267,
+        "created_order_executors": 5400,
+        "canceled_order_executors": 5398,
+        "unprocessed_last_fraction_of_day_prints": 1,
+        "unprocessed_last_fraction_of_day_book_updates": 5
+      },
+      "tardis_binance_trade_comparison": {
+        "exact": 800346,
+        "arrival_before_event": 0,
+        "max_receive_latency_us": 36214
+      },
+      "first_price_eligible_event_in_shadow_window": null
+    }
+  },
+  "verified_runtime": {
+    "pydantic": "2.12.5",
+    "pandas": "2.2.3",
+    "numpy": "2.2.2"
+  }
+}

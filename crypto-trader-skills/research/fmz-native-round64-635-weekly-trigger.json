@@ -1,0 +1,687 @@
+{
+  "coverage": [
+    [
+      635,
+      "Pending - legacy weekly OKCoin arrival and conversion evidence",
+      "Publisher recovered integer-one contract defaults and the unchanged one-shot code was checked offline. Authentic weekly legacy order book and contemporaneous archive vendor witnesses survive, but no complete arrival-ordered signed trade and exchange-FX sequence spans trigger, entry settlement and stop settlement. BTC/ETH win/P&L/drawdown were unmeasured."
+    ]
+  ],
+  "results": [],
+  "metrics": {
+    "completedTrades": null,
+    "winRate": null,
+    "grossPnl": null,
+    "netPnl": null,
+    "maxDrawdown": null
+  },
+  "source": {
+    "id": 635,
+    "name": "OKCoin期货条件触发委托带止损",
+    "source": "https://github.com/fmzquant/strategies/blob/7853bb2bf262c4567ac238d3552d97f0e50cb801/OKCoin%E6%9C%9F%E8%B4%A7%E6%9D%A1%E4%BB%B6%E8%A7%A6%E5%8F%91%E5%A7%94%E6%89%98%E5%B8%A6%E6%AD%A2%E6%8D%9F.md",
+    "original_status": "FMZ native offline replay pending",
+    "original_reason": "Deployment or host API references _G",
+    "status": "FMZ native offline replay pending",
+    "reason": "Deployment or host API references _G",
+    "selected_report": null,
+    "checks": [],
+    "pinned_document_sha256": "e76ab9be383b1b0bf8b38f30ddb7580bb9756521272408f4daa74fdeeb5726a0",
+    "review_disposition": "Pinned source hash verified. Prior dependency retained."
+  },
+  "exact_publisher_arguments": {
+    "publisher_url": "https://www.fmz.com/strategy/2169",
+    "html_sha256": "0bad1545ed5493e4ed42b8a8312c4acf9912ab82bbfc7caecf9a714aeba14ec5",
+    "arguments": [
+      [
+        "CType",
+        "货币类型",
+        "",
+        "$$$__list__$$$人民币|美元"
+      ],
+      [
+        "ContractType",
+        "合约类型",
+        "周还是季度",
+        "$$$__list__$$$当周|下周|当月|季度"
+      ],
+      [
+        "OpType",
+        "操作类型",
+        "是开多还是平空",
+        "$$$__list__$$$开多|开空"
+      ],
+      [
+        "MLevel",
+        "杠杆大小",
+        "LTC不支持20倍杠杆",
+        "$$$__list__$$$10倍|20倍"
+      ],
+      [
+        "TriggerType",
+        "触发方式",
+        "涨超或者跌落至触发价格时, 继续委托",
+        "$$$__list__$$$涨超|跌落"
+      ],
+      [
+        "TriggerPrice",
+        "开仓触发价格(元)",
+        "",
+        2000
+      ],
+      [
+        "OrderPrice",
+        "开仓委托价(元)",
+        "下单委托价",
+        2005
+      ],
+      [
+        "OrderAmount",
+        "开仓委托量",
+        "OKCoin指的是几份合约",
+        1
+      ],
+      [
+        "StopLossTrigger",
+        "止损触发价(元)",
+        "订单成交后的止损触发价",
+        1800
+      ],
+      [
+        "StopOrderPrice",
+        "止损委托价(元)",
+        "止损时委托的价格",
+        1790
+      ],
+      [
+        "LoopInterval",
+        "轮询间隔(毫秒)",
+        "此值为毫秒",
+        300
+      ]
+    ],
+    "types": {
+      "CType": "str",
+      "ContractType": "str",
+      "OpType": "str",
+      "MLevel": "str",
+      "TriggerType": "str",
+      "TriggerPrice": "int",
+      "OrderPrice": "int",
+      "OrderAmount": "int",
+      "StopLossTrigger": "int",
+      "StopOrderPrice": "int",
+      "LoopInterval": "int"
+    }
+  },
+  "effective_first_selector_defaults": {
+    "CType": 0,
+    "ContractType": 0,
+    "OpType": 0,
+    "MLevel": 0,
+    "TriggerType": 0,
+    "TriggerPrice": 2000,
+    "OrderPrice": 2005,
+    "OrderAmount": 1,
+    "StopLossTrigger": 1800,
+    "StopOrderPrice": 1790,
+    "LoopInterval": 300
+  },
+  "publication": {
+    "original": "https://www.fmz.com/strategy/2169",
+    "created": "2014-11-27",
+    "revision": "2014-12-10",
+    "author": "Zero"
+  },
+  "archive_provenance": {
+    "dated_legacy_weekly_order_book": {
+      "official_venue_endpoint": "https://www.okcoin.com/api/v1/future_depth.do?symbol=btc_usd&contract_type=this_week",
+      "snapshot_at_utc": "2015-05-16T01:35:29Z",
+      "wayback_url": "https://web.archive.org/web/20150516013529/https://www.okcoin.com/api/v1/future_depth.do?symbol=btc_usd&contract_type=this_week",
+      "sha256": "dea377c75d744190f987226ad7243ae447f97bdc2eb11d1b0302ef00f71404e3",
+      "levels_per_side": 5,
+      "bid_usd": 238.25,
+      "ask_usd": 238.28,
+      "bid_quantity": 4,
+      "ask_quantity": 28,
+      "limits": "Actual five-level USD book of legacy BTC this_week. Snapshot lacks Last, trade IDs, explicit expiry ID, arrival history and CNY conversion. It cannot evaluate the authored entry threshold or infer a limit fill."
+    },
+    "provider_daily_sample": {
+      "source_catalog": "https://web.archive.org/web/20190401102020/https://www.coinigy.com/bitcoin-data/",
+      "free_sample_url": "https://storage.googleapis.com/coinigy-markethistory/sampledata/DAY_OKFT_BTCUSD1W_20160401_20160430.csv.gz",
+      "sha256": "a61ea0842153dc4b3fe5f8a44a869e5df5b9604f3748ad9828a5d966f8eb183c",
+      "market": "OKFT:BTC/USD1W",
+      "rows": 29,
+      "first_headerless_record": [
+        "OKFT",
+        "BTC/USD1W",
+        "413.9700000000",
+        "416.4000000000",
+        "411.8200000000",
+        "416.3600000000",
+        "573324.0000000000",
+        "2016-04-01 00:00:00",
+        "2016-04-01 23:59:59"
+      ],
+      "last_headerless_record": [
+        "OKFT",
+        "BTC/USD1W",
+        "448.8300000000",
+        "455.2000000000",
+        "444.1300000000",
+        "454.6700000000",
+        "774036.0000000000",
+        "2016-04-29 00:00:00",
+        "2016-04-29 23:59:59"
+      ],
+      "limits": "Later daily OHLCV over rolling weekly code. No signed trades or BBO/queue timing, hence no exact 300 ms source decisions or settlement replay."
+    },
+    "provider_fmz_history_checks": [
+      {
+        "window": "authored-day",
+        "exchange_alias": "okcoin",
+        "http": 500,
+        "rows": null,
+        "response_sha256": "cab7a7318732b4bc8a84a937385a669949f417d49cddc2fb1334ff3ce38cadf7"
+      },
+      {
+        "window": "authored-day",
+        "exchange_alias": "okx",
+        "http": 200,
+        "rows": 0,
+        "response_sha256": "90e8c63c1c6165187c0459de3e2e64fb06c0570e05beccbb5f11a36b66856135"
+      },
+      {
+        "window": "snapshot-era",
+        "exchange_alias": "okcoin",
+        "http": 500,
+        "rows": null,
+        "response_sha256": "cab7a7318732b4bc8a84a937385a669949f417d49cddc2fb1334ff3ce38cadf7"
+      },
+      {
+        "window": "snapshot-era",
+        "exchange_alias": "okx",
+        "http": 200,
+        "rows": 0,
+        "response_sha256": "150e5d558bcbc0f5052caf75660080c2365cd9f066c04a91251e96340adedaf3"
+      }
+    ],
+    "wayback_api_availability": [
+      {
+        "query": "www.okcoin.com/api/v1/future_trades.do?symbol=btc_usd&contract_type=this_week",
+        "target_timestamp": "20141210",
+        "nearest_available": null,
+        "timeout": true
+      },
+      {
+        "query": "api.okcoin.com/api/v1/future_trades.do?symbol=btc_usd&contract_type=this_week",
+        "target_timestamp": "20141210",
+        "nearest_available": null,
+        "timeout": false
+      },
+      {
+        "query": "www.okcoin.com/api/v1/future_depth.do?symbol=btc_usd&contract_type=this_week",
+        "target_timestamp": "20141210",
+        "nearest_available": "20150516013529",
+        "timeout": false
+      },
+      {
+        "query": "www.okcoin.com/api/v1/future_ticker.do?symbol=btc_usd&contract_type=this_week",
+        "target_timestamp": "20141210",
+        "nearest_available": null,
+        "timeout": false
+      }
+    ],
+    "archive_index_visibility": "The attempted legacy trade/ticker CDX wildcard probes returned 503 and the depth CDX wildcard timed out. Those attempts establish no result about other historic captures.",
+    "coverage_references": {
+      "original_venue_futures_launch": "https://www.prnewswire.com/news-releases/okcoin-announces-beta-launch-of-bitcoin-futures-trading-270092761.html",
+      "fx_units": "https://www.fmz.com/syntax-guide/fun/exchange/exchange.setrate",
+      "okx_futures_archive_starts_2019_03_30": "https://docs.tardis.dev/historical-data-details/okex-futures",
+      "okcoin_spot_archive_later": "https://docs.tardis.dev/historical-data-details/okcoin",
+      "ethereum_genesis_2015_07_30": "https://blog.ethereum.org/2015/07/30/ethereum-launches",
+      "same_era_okcoin_spot_distinction": "https://bitcoinpricedata.com/downloads/"
+    }
+  },
+  "source_behavior": [
+    "Only the literal Futures_OKCoin name is accepted. Default uses this_week, 10x, a strict upward threshold, long direction, one contract and 300 ms polling. Use of _G is only a printed robot ID; there are no GetCommand or persistence gates.",
+    "Current author HTML gives numeric OrderAmount=1 in the argument list. The pinned markdown converted it to true during export, which was not used as a numeric source here.",
+    "CNY leaves the legacy host exchange rate unchanged. Explicit USD calls SetRate(1). Published platform documentation confirms that SetRate changes ticker price units and divides order prices back to native exchange units.",
+    "A canceled entry stays in the entry wait loop. The source retries failed submission once and waits for only CLOSED status. A long stop fires at equality, then submits a limit and returns on order ID without verifying the fill. Two falsy stop submissions still reach the same authored completion output.",
+    "The original program models one user-selected order lifecycle, with no recurring entries or installed scheduler."
+  ],
+  "synthetic_lifecycle_controls": {
+    "scope": "Exact published parameter values with wholly synthetic caller traces and no external order execution or market data. The recorded stop order ID is an intent acceptance and not a fill. The low bid test illustrates the need for subsequent stop-fill evidence.",
+    "acceptedUnverified": {
+      "exchangeInput": {
+        "contract": "this_week",
+        "leverage": 10
+      },
+      "sourceReturn": "returned",
+      "elapsed": 1800,
+      "orderGets": [
+        {
+          "elapsed": 900,
+          "id": "entry-model-1",
+          "status": 0
+        },
+        {
+          "elapsed": 1200,
+          "id": "entry-model-1",
+          "status": 1
+        }
+      ],
+      "calls": [
+        {
+          "elapsed": 900,
+          "placementRole": "buy",
+          "method": "Buy",
+          "price": 2005,
+          "qty": 1,
+          "filled": null,
+          "returnedId": "entry-model-1"
+        },
+        {
+          "elapsed": 1800,
+          "placementRole": "closebuy",
+          "method": "Sell",
+          "price": 1790,
+          "qty": 1,
+          "filled": null,
+          "returnedId": "stop-model-1"
+        }
+      ],
+      "traces": [
+        "authored-completion-log"
+      ],
+      "receipts": [
+        {
+          "elapsed": 0,
+          "last": 2000,
+          "bid": 2000
+        },
+        {
+          "elapsed": 0,
+          "last": 2000,
+          "bid": 2000
+        },
+        {
+          "elapsed": 300,
+          "last": 2000,
+          "bid": 2000
+        },
+        {
+          "elapsed": 600,
+          "last": 2001,
+          "bid": 2000
+        },
+        {
+          "elapsed": 1200,
+          "last": 2001,
+          "bid": 2000
+        },
+        {
+          "elapsed": 1200,
+          "last": 2001,
+          "bid": 2000
+        },
+        {
+          "elapsed": 1500,
+          "last": 1800,
+          "bid": 1788
+        }
+      ],
+      "sleeps": [
+        300,
+        300,
+        300,
+        300,
+        300,
+        300
+      ],
+      "syntheticStopOrdersAsked": 1
+    },
+    "canceledEntry": {
+      "exchangeInput": {
+        "contract": "this_week",
+        "leverage": 10
+      },
+      "sourceReturn": "harness cutoff",
+      "elapsed": 3300,
+      "orderGets": [
+        {
+          "elapsed": 900,
+          "id": "entry-model-1",
+          "status": 0
+        },
+        {
+          "elapsed": 1200,
+          "id": "entry-model-1",
+          "status": 2
+        },
+        {
+          "elapsed": 1500,
+          "id": "entry-model-1",
+          "status": 2
+        },
+        {
+          "elapsed": 1800,
+          "id": "entry-model-1",
+          "status": 2
+        },
+        {
+          "elapsed": 2100,
+          "id": "entry-model-1",
+          "status": 2
+        },
+        {
+          "elapsed": 2400,
+          "id": "entry-model-1",
+          "status": 2
+        },
+        {
+          "elapsed": 2700,
+          "id": "entry-model-1",
+          "status": 2
+        },
+        {
+          "elapsed": 3000,
+          "id": "entry-model-1",
+          "status": 2
+        }
+      ],
+      "calls": [
+        {
+          "elapsed": 900,
+          "placementRole": "buy",
+          "method": "Buy",
+          "price": 2005,
+          "qty": 1,
+          "filled": null,
+          "returnedId": "entry-model-1"
+        }
+      ],
+      "traces": [],
+      "receipts": [
+        {
+          "elapsed": 0,
+          "last": 2000,
+          "bid": 2000
+        },
+        {
+          "elapsed": 0,
+          "last": 2000,
+          "bid": 2000
+        },
+        {
+          "elapsed": 300,
+          "last": 2000,
+          "bid": 2000
+        },
+        {
+          "elapsed": 600,
+          "last": 2001,
+          "bid": 2000
+        }
+      ],
+      "sleeps": [
+        300,
+        300,
+        300,
+        300,
+        300,
+        300,
+        300,
+        300,
+        300,
+        300,
+        300
+      ],
+      "syntheticStopOrdersAsked": 0
+    },
+    "entryRejectsTwice": {
+      "exchangeInput": {
+        "contract": "this_week",
+        "leverage": 10
+      },
+      "sourceReturn": "下单失败",
+      "elapsed": 900,
+      "orderGets": [],
+      "calls": [
+        {
+          "elapsed": 900,
+          "placementRole": "buy",
+          "method": "Buy",
+          "price": 2005,
+          "qty": 1,
+          "filled": null,
+          "returnedId": null
+        },
+        {
+          "elapsed": 900,
+          "placementRole": "buy",
+          "method": "Buy",
+          "price": 2005,
+          "qty": 1,
+          "filled": null,
+          "returnedId": null
+        }
+      ],
+      "traces": [],
+      "receipts": [
+        {
+          "elapsed": 0,
+          "last": 2000,
+          "bid": 2000
+        },
+        {
+          "elapsed": 0,
+          "last": 2000,
+          "bid": 2000
+        },
+        {
+          "elapsed": 300,
+          "last": 2000,
+          "bid": 2000
+        },
+        {
+          "elapsed": 600,
+          "last": 2001,
+          "bid": 2000
+        }
+      ],
+      "sleeps": [
+        300,
+        300,
+        300
+      ],
+      "syntheticStopOrdersAsked": 0
+    },
+    "stopRejectsTwice": {
+      "exchangeInput": {
+        "contract": "this_week",
+        "leverage": 10
+      },
+      "sourceReturn": "returned",
+      "elapsed": 1800,
+      "orderGets": [
+        {
+          "elapsed": 900,
+          "id": "entry-model-1",
+          "status": 0
+        },
+        {
+          "elapsed": 1200,
+          "id": "entry-model-1",
+          "status": 1
+        }
+      ],
+      "calls": [
+        {
+          "elapsed": 900,
+          "placementRole": "buy",
+          "method": "Buy",
+          "price": 2005,
+          "qty": 1,
+          "filled": null,
+          "returnedId": "entry-model-1"
+        },
+        {
+          "elapsed": 1800,
+          "placementRole": "closebuy",
+          "method": "Sell",
+          "price": 1790,
+          "qty": 1,
+          "filled": null,
+          "returnedId": null
+        },
+        {
+          "elapsed": 1800,
+          "placementRole": "closebuy",
+          "method": "Sell",
+          "price": 1790,
+          "qty": 1,
+          "filled": null,
+          "returnedId": null
+        }
+      ],
+      "traces": [
+        "authored-completion-log"
+      ],
+      "receipts": [
+        {
+          "elapsed": 0,
+          "last": 2000,
+          "bid": 2000
+        },
+        {
+          "elapsed": 0,
+          "last": 2000,
+          "bid": 2000
+        },
+        {
+          "elapsed": 300,
+          "last": 2000,
+          "bid": 2000
+        },
+        {
+          "elapsed": 600,
+          "last": 2001,
+          "bid": 2000
+        },
+        {
+          "elapsed": 1200,
+          "last": 2001,
+          "bid": 2000
+        },
+        {
+          "elapsed": 1200,
+          "last": 2001,
+          "bid": 2000
+        },
+        {
+          "elapsed": 1500,
+          "last": 1800,
+          "bid": 1788
+        }
+      ],
+      "sleeps": [
+        300,
+        300,
+        300,
+        300,
+        300,
+        300
+      ],
+      "syntheticStopOrdersAsked": 2
+    },
+    "usdSelector": {
+      "exchangeInput": {
+        "rate": 1,
+        "contract": "this_week",
+        "leverage": 10
+      },
+      "sourceReturn": "returned",
+      "elapsed": 1800,
+      "orderGets": [
+        {
+          "elapsed": 900,
+          "id": "entry-model-1",
+          "status": 0
+        },
+        {
+          "elapsed": 1200,
+          "id": "entry-model-1",
+          "status": 1
+        }
+      ],
+      "calls": [
+        {
+          "elapsed": 900,
+          "placementRole": "buy",
+          "method": "Buy",
+          "price": 2005,
+          "qty": 1,
+          "filled": null,
+          "returnedId": "entry-model-1"
+        },
+        {
+          "elapsed": 1800,
+          "placementRole": "closebuy",
+          "method": "Sell",
+          "price": 1790,
+          "qty": 1,
+          "filled": null,
+          "returnedId": "stop-model-1"
+        }
+      ],
+      "traces": [
+        "authored-completion-log"
+      ],
+      "receipts": [
+        {
+          "elapsed": 0,
+          "last": 2000,
+          "bid": 2000
+        },
+        {
+          "elapsed": 0,
+          "last": 2000,
+          "bid": 2000
+        },
+        {
+          "elapsed": 300,
+          "last": 2000,
+          "bid": 2000
+        },
+        {
+          "elapsed": 600,
+          "last": 2001,
+          "bid": 2000
+        },
+        {
+          "elapsed": 1200,
+          "last": 2001,
+          "bid": 2000
+        },
+        {
+          "elapsed": 1200,
+          "last": 2001,
+          "bid": 2000
+        },
+        {
+          "elapsed": 1500,
+          "last": 1800,
+          "bid": 1788
+        }
+      ],
+      "sleeps": [
+        300,
+        300,
+        300,
+        300,
+        300,
+        300
+      ],
+      "syntheticStopOrdersAsked": 1
+    }
+  },
+  "next_dependency": "Original-window contract-specific ticker/print and L2 sequence in chronology, FMZ’s 2014 CNY conversion convention and recorded source-configured currency/rate, and accepted entry/stop settlement provenance."
+}

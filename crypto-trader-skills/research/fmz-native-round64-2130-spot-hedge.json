@@ -1,0 +1,527 @@
+{
+  "coverage": [
+    [
+      2130,
+      "Tested · BTC hedge fills before source abort",
+      "Unchanged Python on synchronized Binance and Huobi depth and signed prints. The 50 ms BTC scenario settled 12 equal-size cross-venue pairs before rejecting a dust order. Source used the cancellation branch for filled orders. All 12 lost after fees. The ETH diagnostic stopped on its first rejected amount and produced no performance row."
+    ]
+  ],
+  "results": [
+    {
+      "id": 2130,
+      "group": "FMZ native spot hedge / primary",
+      "market": "Binance + Huobi BTCUSDT",
+      "currency": "USDT",
+      "period": "2022-12-01 before source abort",
+      "exit": "Equal filled buy and sell on separate venues",
+      "trades": 12,
+      "unsettled": 2,
+      "gross_wins": 12,
+      "fee_wins": 0,
+      "net_wins": 0,
+      "gross": 0.483521,
+      "fees": 4.8370620054,
+      "after_fees": -4.3535410054,
+      "execution": 0,
+      "net": -4.3535410054,
+      "gross_dd": 0.0,
+      "fee_dd": 4.3535410054,
+      "net_dd": 4.3535410054,
+      "net_dd_pct": 5.379063129485235e-05,
+      "interval": "50 ms per host call",
+      "archive_interval": "Raw order book and signed prints",
+      "order_family": "Two-venue spot hedge"
+    },
+    {
+      "id": 2130,
+      "group": "FMZ native spot hedge / latency sensitivity",
+      "market": "Binance + Huobi BTCUSDT",
+      "currency": "USDT",
+      "period": "2022-12-01 before source abort",
+      "exit": "Equal filled buy and sell on separate venues",
+      "trades": 20,
+      "unsettled": 1,
+      "gross_wins": 20,
+      "fee_wins": 0,
+      "net_wins": 0,
+      "gross": 1.0226146,
+      "fees": 9.7781751922,
+      "after_fees": -8.7555605922,
+      "execution": 0,
+      "net": -8.7555605922,
+      "gross_dd": 0.0,
+      "fee_dd": 8.7555605922,
+      "net_dd": 8.7555605922,
+      "net_dd_pct": 0.0001081802447732997,
+      "interval": "25 ms per host call",
+      "archive_interval": "Raw order book and signed prints",
+      "order_family": "Two-venue spot hedge"
+    },
+    {
+      "id": 2130,
+      "group": "FMZ native spot hedge / latency sensitivity",
+      "market": "Binance + Huobi BTCUSDT",
+      "currency": "USDT",
+      "period": "2022-12-01 before source abort",
+      "exit": "Equal filled buy and sell on separate venues",
+      "trades": 6,
+      "unsettled": 2,
+      "gross_wins": 6,
+      "fee_wins": 0,
+      "net_wins": 0,
+      "gross": 0.1604157,
+      "fees": 1.6796948482,
+      "after_fees": -1.5192791482,
+      "execution": 0,
+      "net": -1.5192791482,
+      "gross_dd": 0.0,
+      "fee_dd": 1.5192791482,
+      "net_dd": 1.5192791482,
+      "net_dd_pct": 1.8771612439946434e-05,
+      "interval": "100 ms per host call",
+      "archive_interval": "Raw order book and signed prints",
+      "order_family": "Two-venue spot hedge"
+    }
+  ],
+  "assets": [
+    {
+      "market": "BTCUSDT",
+      "receipt": "spot2130-btc.json",
+      "receipt_sha256": "7985a33128a2d965c968c739ecf9ce6d530f75f0550e5900013c0d6035c6141b",
+      "fees_per_mille": [
+        0,
+        2
+      ],
+      "scope": [
+        {
+          "latency_ms": 50,
+          "terminal_utc": "2022-12-01T00:15:54.250+00:00",
+          "closed": [
+            {
+              "cycle": 2,
+              "quantity_atoms": 1978000,
+              "gross_scaled": 629004000000,
+              "fees_scaled": 6798132816000,
+              "net_scaled": -6169128816000,
+              "terminal_us": 1669853705155499
+            },
+            {
+              "cycle": 4,
+              "quantity_atoms": 547000,
+              "gross_scaled": 78221000000,
+              "fees_scaled": 1879532478000,
+              "net_scaled": -1801311478000,
+              "terminal_us": 1669853715049135
+            },
+            {
+              "cycle": 5,
+              "quantity_atoms": 69000,
+              "gross_scaled": 17956000000,
+              "fees_scaled": 237075168000,
+              "net_scaled": -219119168000,
+              "terminal_us": 1669853718200000
+            },
+            {
+              "cycle": 6,
+              "quantity_atoms": 904000,
+              "gross_scaled": 509856000000,
+              "fees_scaled": 3106028288000,
+              "net_scaled": -2596172288000,
+              "terminal_us": 1669853721600000
+            },
+            {
+              "cycle": 7,
+              "quantity_atoms": 2000000,
+              "gross_scaled": 860565000000,
+              "fees_scaled": 6873228000000,
+              "net_scaled": -6012663000000,
+              "terminal_us": 1669853725613002
+            },
+            {
+              "cycle": 8,
+              "quantity_atoms": 1919000,
+              "gross_scaled": 569943000000,
+              "fees_scaled": 6595652894000,
+              "net_scaled": -6025709894000,
+              "terminal_us": 1669853730389923
+            },
+            {
+              "cycle": 9,
+              "quantity_atoms": 600000,
+              "gross_scaled": 186600000000,
+              "fees_scaled": 2062278000000,
+              "net_scaled": -1875678000000,
+              "terminal_us": 1669853733082261
+            },
+            {
+              "cycle": 10,
+              "quantity_atoms": 155000,
+              "gross_scaled": 60450000000,
+              "fees_scaled": 532755150000,
+              "net_scaled": -472305150000,
+              "terminal_us": 1669853737682086
+            },
+            {
+              "cycle": 11,
+              "quantity_atoms": 1339000,
+              "gross_scaled": 316414000000,
+              "fees_scaled": 4602317070000,
+              "net_scaled": -4285903070000,
+              "terminal_us": 1669853739600000
+            },
+            {
+              "cycle": 12,
+              "quantity_atoms": 2494000,
+              "gross_scaled": 888943000000,
+              "fees_scaled": 8572202220000,
+              "net_scaled": -7683259220000,
+              "terminal_us": 1669853743000000
+            },
+            {
+              "cycle": 13,
+              "quantity_atoms": 2000000,
+              "gross_scaled": 684000000000,
+              "fees_scaled": 6874256000000,
+              "net_scaled": -6190256000000,
+              "terminal_us": 1669853747400000
+            },
+            {
+              "cycle": 14,
+              "quantity_atoms": 69000,
+              "gross_scaled": 33258000000,
+              "fees_scaled": 237161970000,
+              "net_scaled": -203903970000,
+              "terminal_us": 1669853750800000
+            }
+          ],
+          "open_unmatched_cycles": 2,
+          "inventory_delta_atoms": -1498000,
+          "initial_equity_scaled": 809349305000000000,
+          "wallet_fees_scaled": 50095929798000,
+          "terminal_marked_pnl_scaled": -48343967798000,
+          "terminal_marked_drawdown_scaled": 58157469798000,
+          "source_log_profit": 0,
+          "cost_scaled": 10000000000000,
+          "modeled_fills": 48,
+          "attempted_orders": 30,
+          "rejected_orders": 2
+        },
+        {
+          "latency_ms": 25,
+          "terminal_utc": "2022-12-01T00:15:53.900+00:00",
+          "closed": [
+            {
+              "cycle": 2,
+              "quantity_atoms": 674000,
+              "gross_scaled": 143466000000,
+              "fees_scaled": 2316451728000,
+              "net_scaled": -2172985728000,
+              "terminal_us": 1669853703675000
+            },
+            {
+              "cycle": 3,
+              "quantity_atoms": 416000,
+              "gross_scaled": 78208000000,
+              "fees_scaled": 1429738752000,
+              "net_scaled": -1351530752000,
+              "terminal_us": 1669853707582548
+            },
+            {
+              "cycle": 4,
+              "quantity_atoms": 600000,
+              "gross_scaled": 136200000000,
+              "fees_scaled": 2062123200000,
+              "net_scaled": -1925923200000,
+              "terminal_us": 1669853709125627
+            },
+            {
+              "cycle": 5,
+              "quantity_atoms": 1289000,
+              "gross_scaled": 300337000000,
+              "fees_scaled": 4429341718000,
+              "net_scaled": -4129004718000,
+              "terminal_us": 1669853711204437
+            },
+            {
+              "cycle": 6,
+              "quantity_atoms": 973000,
+              "gross_scaled": 124544000000,
+              "fees_scaled": 3343397302000,
+              "net_scaled": -3218853302000,
+              "terminal_us": 1669853714382652
+            },
+            {
+              "cycle": 7,
+              "quantity_atoms": 267000,
+              "gross_scaled": 83304000000,
+              "fees_scaled": 917377824000,
+              "net_scaled": -834073824000,
+              "terminal_us": 1669853717817646
+            },
+            {
+              "cycle": 8,
+              "quantity_atoms": 1382000,
+              "gross_scaled": 595642000000,
+              "fees_scaled": 4748375104000,
+              "net_scaled": -4152733104000,
+              "terminal_us": 1669853719875000
+            },
+            {
+              "cycle": 9,
+              "quantity_atoms": 3006000,
+              "gross_scaled": 1695384000000,
+              "fees_scaled": 10328231232000,
+              "net_scaled": -8632847232000,
+              "terminal_us": 1669853722700856
+            },
+            {
+              "cycle": 10,
+              "quantity_atoms": 4856000,
+              "gross_scaled": 1969770000000,
+              "fees_scaled": 16688197584000,
+              "net_scaled": -14718427584000,
+              "terminal_us": 1669853725075000
+            },
+            {
+              "cycle": 11,
+              "quantity_atoms": 740000,
+              "gross_scaled": 323380000000,
+              "fees_scaled": 2543094360000,
+              "net_scaled": -2219714360000,
+              "terminal_us": 1669853727472741
+            },
+            {
+              "cycle": 12,
+              "quantity_atoms": 560000,
+              "gross_scaled": 123760000000,
+              "fees_scaled": 1924734560000,
+              "net_scaled": -1800974560000,
+              "terminal_us": 1669853729675000
+            },
+            {
+              "cycle": 13,
+              "quantity_atoms": 219000,
+              "gross_scaled": 93075000000,
+              "fees_scaled": 752731470000,
+              "net_scaled": -659656470000,
+              "terminal_us": 1669853733175000
+            },
+            {
+              "cycle": 14,
+              "quantity_atoms": 4477000,
+              "gross_scaled": 1740049000000,
+              "fees_scaled": 15388031010000,
+              "net_scaled": -13647982010000,
+              "terminal_us": 1669853735475000
+            },
+            {
+              "cycle": 15,
+              "quantity_atoms": 3340000,
+              "gross_scaled": 955240000000,
+              "fees_scaled": 11480014200000,
+              "net_scaled": -10524774200000,
+              "terminal_us": 1669853737775000
+            },
+            {
+              "cycle": 16,
+              "quantity_atoms": 1214000,
+              "gross_scaled": 288590000000,
+              "fees_scaled": 4172675820000,
+              "net_scaled": -3884085820000,
+              "terminal_us": 1669853740075000
+            },
+            {
+              "cycle": 17,
+              "quantity_atoms": 260000,
+              "gross_scaled": 94120000000,
+              "fees_scaled": 893653800000,
+              "net_scaled": -799533800000,
+              "terminal_us": 1669853743480516
+            },
+            {
+              "cycle": 18,
+              "quantity_atoms": 601000,
+              "gross_scaled": 141836000000,
+              "fees_scaled": 2065533628000,
+              "net_scaled": -1923697628000,
+              "terminal_us": 1669853744675000
+            },
+            {
+              "cycle": 19,
+              "quantity_atoms": 1255000,
+              "gross_scaled": 327555000000,
+              "fees_scaled": 4313595640000,
+              "net_scaled": -3986040640000,
+              "terminal_us": 1669853746995375
+            },
+            {
+              "cycle": 20,
+              "quantity_atoms": 2000000,
+              "gross_scaled": 856000000000,
+              "fees_scaled": 6874260000000,
+              "net_scaled": -6018260000000,
+              "terminal_us": 1669853749360802
+            },
+            {
+              "cycle": 21,
+              "quantity_atoms": 323000,
+              "gross_scaled": 155686000000,
+              "fees_scaled": 1110192990000,
+              "net_scaled": -954506990000,
+              "terminal_us": 1669853751575000
+            }
+          ],
+          "open_unmatched_cycles": 1,
+          "inventory_delta_atoms": -224000,
+          "initial_equity_scaled": 809349305000000000,
+          "wallet_fees_scaled": 97781751922000,
+          "terminal_marked_pnl_scaled": -100832483922000,
+          "terminal_marked_drawdown_scaled": 110447899922000,
+          "source_log_profit": 0,
+          "cost_scaled": 10000000000000,
+          "modeled_fills": 62,
+          "attempted_orders": 44,
+          "rejected_orders": 2
+        },
+        {
+          "latency_ms": 100,
+          "terminal_utc": "2022-12-01T00:15:55.100+00:00",
+          "closed": [
+            {
+              "cycle": 1,
+              "quantity_atoms": 100000,
+              "gross_scaled": 47400000000,
+              "fees_scaled": 343687200000,
+              "net_scaled": -296287200000,
+              "terminal_us": 1669853703065555
+            },
+            {
+              "cycle": 2,
+              "quantity_atoms": 600000,
+              "gross_scaled": 132600000000,
+              "fees_scaled": 2062123200000,
+              "net_scaled": -1929523200000,
+              "terminal_us": 1669853708147052
+            },
+            {
+              "cycle": 3,
+              "quantity_atoms": 973000,
+              "gross_scaled": 173194000000,
+              "fees_scaled": 3343300002000,
+              "net_scaled": -3170106002000,
+              "terminal_us": 1669853715049177
+            },
+            {
+              "cycle": 4,
+              "quantity_atoms": 2015000,
+              "gross_scaled": 787865000000,
+              "fees_scaled": 6923282080000,
+              "net_scaled": -6135417080000,
+              "terminal_us": 1669853720600000
+            },
+            {
+              "cycle": 6,
+              "quantity_atoms": 600000,
+              "gross_scaled": 248400000000,
+              "fees_scaled": 2062278000000,
+              "net_scaled": -1813878000000,
+              "terminal_us": 1669853737682094
+            },
+            {
+              "cycle": 7,
+              "quantity_atoms": 600000,
+              "gross_scaled": 214698000000,
+              "fees_scaled": 2062278000000,
+              "net_scaled": -1847580000000,
+              "terminal_us": 1669853741500000
+            }
+          ],
+          "open_unmatched_cycles": 2,
+          "inventory_delta_atoms": -2829000,
+          "initial_equity_scaled": 809349305000000000,
+          "wallet_fees_scaled": 16796948482000,
+          "terminal_marked_pnl_scaled": -17875748982000,
+          "terminal_marked_drawdown_scaled": 20933833482000,
+          "source_log_profit": 0,
+          "cost_scaled": 10000000000000,
+          "modeled_fills": 17,
+          "attempted_orders": 18,
+          "rejected_orders": 2
+        }
+      ]
+    },
+    {
+      "market": "ETHUSDT",
+      "receipt": "spot2130-eth.json",
+      "receipt_sha256": "6d78794c4b2562af018081856393a3815cb4102b2a418243e5857d2f64b8d1fa",
+      "fees_per_mille": [
+        1,
+        2
+      ],
+      "scope": [
+        {
+          "latency_ms": 50,
+          "terminal_utc": "2022-12-01T00:15:05.150+00:00",
+          "closed": [],
+          "open_unmatched_cycles": 0,
+          "inventory_delta_atoms": 0,
+          "initial_equity_scaled": 810539000000000000,
+          "wallet_fees_scaled": 0,
+          "terminal_marked_pnl_scaled": 0,
+          "terminal_marked_drawdown_scaled": 0,
+          "source_log_profit": 0,
+          "cost_scaled": 10000000000000,
+          "modeled_fills": 0,
+          "attempted_orders": 2,
+          "rejected_orders": 2
+        },
+        {
+          "latency_ms": 25,
+          "terminal_utc": "2022-12-01T00:15:04.425+00:00",
+          "closed": [],
+          "open_unmatched_cycles": 0,
+          "inventory_delta_atoms": 0,
+          "initial_equity_scaled": 810539000000000000,
+          "wallet_fees_scaled": 0,
+          "terminal_marked_pnl_scaled": 0,
+          "terminal_marked_drawdown_scaled": 0,
+          "source_log_profit": 0,
+          "cost_scaled": 10000000000000,
+          "modeled_fills": 0,
+          "attempted_orders": 2,
+          "rejected_orders": 2
+        },
+        {
+          "latency_ms": 100,
+          "terminal_utc": "2022-12-01T00:15:05.500+00:00",
+          "closed": [],
+          "open_unmatched_cycles": 0,
+          "inventory_delta_atoms": 0,
+          "initial_equity_scaled": 810539000000000000,
+          "wallet_fees_scaled": 0,
+          "terminal_marked_pnl_scaled": 0,
+          "terminal_marked_drawdown_scaled": 0,
+          "source_log_profit": 0,
+          "cost_scaled": 10000000000000,
+          "modeled_fills": 0,
+          "attempted_orders": 2,
+          "rejected_orders": 2
+        }
+      ]
+    }
+  ],
+  "references": {
+    "source": "https://www.fmz.com/strategy/53512",
+    "contemporaneous_fmz_order_status": "https://www.fmz.com/bbs-topic/672",
+    "binance_btc_fee_promotion": "https://www.binance.com/en/support/announcement/detail/10435147c55d4a40b64fcbf43cb46329",
+    "binance_2022_report": "https://public.bnbstatic.com/static/content/End-of-Year-Report-2022.pdf",
+    "binance_historical_minimum": "https://www.binance.com/en-AE/support/announcement/detail/c4706c73b805423a8d36be948e297603"
+  },
+  "boundaries": [
+    "Both source bodies use the default 200 ms loop. Latency is added to each simulated get, submit, status and cancel call.",
+    "The source's fixed fee estimate in its entry condition is unchanged. BTC applies the dated Binance 0 bp promotion. Other modeled rates are 10 bp Binance ETH and 20 bp Huobi on both pairs. Fees settle in USDT in the fixture.",
+    "The exchange fixture uses a 10 USDT minimum and common lot increments of 0.00001 BTC and 0.0001 ETH. All BTC runs hit amounts smaller than one common increment. ETH stops at 0.0059 ETH, below the venue-minimum model.",
+    "Closed pairs are equal-size fills across venues. Unmatched inventory remains in marked P&L. Maker fills require opposite aggressor prints trading strictly through the resting limit. Taker fills never exceed archived displayed quantity. A market timestamp plus local capture timestamp governs visibility.",
+    "The nominal hour begins December 1, 2022 at 00:15 UTC. The original code halts before completing the hour. Latencies reuse the same window. These rows describe the observed pre-abort portion."
+  ]
+}

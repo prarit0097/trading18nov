@@ -1,0 +1,9 @@
+# FMZ #2130 spot hedge replay
+
+Collect the pinned FMZ export and the public FMZ strategy page listed in the report. The pinned export hash appears in the BTC and ETH receipts. Each receipt lists the six December 1, 2022 public archive downloads and their SHA-256 digests. Put the six files per market in separate folders using `binance-book_snapshot_25.csv.gz`, `binance-quotes.csv.gz` and `binance-trades.csv.gz`, and the corresponding `huobi-` names.
+
+Run `stage2130.py` on each coin's folder to reconstruct the causal replay inputs. Run `replay2130.py` with the pinned source, page, prepared market tape, receipt path, source digest and symbol. The runner requires NumPy. Then run `verify2130.py` with the two receipt-and-market pairs in BTC then ETH order, followed by the report path. The independent check rebuilds closed P&L from underlying book levels and trades, and reconciles fees and inventory with both ending wallets.
+
+The strategy's status branch interprets an FMZ cancellation as completion. The source repeatedly polls completed orders as status 1, eventually calls cancellation, and emits no profit logs for the completed pairs. The workbook uses verified simulated equal-size pairs. Unmatched exposure and book-marked P&L sit in the supporting report. The report records the terminal failure from dereferencing a rejected order before testing whether a non-null order ID was returned.
+
+The BTC fee schedule applies Binance's dated zero-fee promotion and a modeled 20 bp fee on Huobi. Binance ETH is modeled at 10 bp and Huobi ETH at 20 bp. The published fee inputs used to admit an opportunity stay unchanged in both cases. [2017 FMZ order-state definitions](https://www.fmz.com/bbs-topic/672) · [Binance year-end report](https://public.bnbstatic.com/static/content/End-of-Year-Report-2022.pdf)

@@ -1,0 +1,1238 @@
+{
+  "id": 3818,
+  "name": "Multi-symbol futures calendar hedge",
+  "status": "tested_bounded_authored_scope",
+  "strategy_url": "https://www.fmz.com/strategy/288559",
+  "author_article_url": "https://www.fmz.com/digest-topic/7373",
+  "template_url": "https://www.fmz.com/strategy/276298",
+  "pinned_github_revision": "7853bb2bf262c4567ac238d3552d97f0e50cb801",
+  "strategy_archive_sha256": "3312624073a71036d9c326efc99f10fe5d4419b51c2888ebe6c9a378114e9d2d",
+  "strategy_code_sha256": "7ed81774ff488e711d5e95069469156fcd3d38b162e9fd94788f95ea2370f52f",
+  "template_archive_sha256": "f010a630e8a3eb0abd0efae23518731b15f302c4f3d46be5eb07428ba876b07c",
+  "template_code_sha256": "7fc2d96f89692e274c0b0419f4667ca743a1e8678a81baa43a6eb8a60aab85a8",
+  "publisher_html_sha256": "a96d57ae3b69881c0e482e1b4e7e73205769e6c21edf4db1c3dc1975afe84bfa",
+  "original_template_page_sha256": "14ab7ea724139b61577e8e7c385061bdee2b324c4da9144d08d926873dcaaa85",
+  "proof_sha256": "bfa4b97ac44b0d00fe0598b7ef3204aa43a64b651c411eb0f2412524f07e24a6",
+  "second_offline_run_sha256": "bfa4b97ac44b0d00fe0598b7ef3204aa43a64b651c411eb0f2412524f07e24a6",
+  "verification": {
+    "tool": "verify3818.py",
+    "independent_verification_sha256": "17f890a101b5d6350c6a6ce5155d6ef0429708c7ef557ecc07fe1d3c23c4c9f3",
+    "windows_and_counts": [
+      {
+        "latency_ms": 75,
+        "verified_polls": 10552,
+        "verified_fills": 6,
+        "verified_paired_closures": 0,
+        "max_execution_quote_age_us": 201852
+      },
+      {
+        "latency_ms": 100,
+        "verified_polls": 10519,
+        "verified_fills": 6,
+        "verified_paired_closures": 0,
+        "max_execution_quote_age_us": 40376
+      },
+      {
+        "latency_ms": 225,
+        "verified_polls": 10359,
+        "verified_fills": 10,
+        "verified_paired_closures": 1,
+        "max_execution_quote_age_us": 66398
+      }
+    ],
+    "depth_crosscheck_sha256": "c19ed59cacdbb562568e62686b3a66c19ea4a02685eb6fee8d2597bb4e3e5388"
+  },
+  "scope": {
+    "from_utc": "2021-07-01T00:10:00Z",
+    "to_utc": "2021-07-01T23:50:00Z",
+    "venue": "OKX",
+    "instruments_used": [
+      {
+        "instId": "BTC-USDT-SWAP",
+        "lotSz": "1",
+        "tickSz": "0.1",
+        "ctVal": "0.01",
+        "minSz": "1"
+      },
+      {
+        "instId": "BTC-USDT-210924",
+        "lotSz": "1",
+        "tickSz": "0.1",
+        "ctVal": "0.01",
+        "minSz": "1"
+      },
+      {
+        "instId": "ETH-USDT-SWAP",
+        "lotSz": "1",
+        "tickSz": "0.01",
+        "ctVal": "0.1",
+        "minSz": "1"
+      },
+      {
+        "instId": "ETH-USDT-210924",
+        "lotSz": "1",
+        "tickSz": "0.01",
+        "ctVal": "0.1",
+        "minSz": "1"
+      },
+      {
+        "instId": "TRX-USDT-SWAP",
+        "lotSz": "1",
+        "tickSz": "0.00001",
+        "ctVal": "1000",
+        "minSz": "1"
+      },
+      {
+        "instId": "TRX-USDT-210924",
+        "lotSz": "1",
+        "tickSz": "0.00001",
+        "ctVal": "1000",
+        "minSz": "1"
+      },
+      {
+        "instId": "LTC-USDT-SWAP",
+        "lotSz": "1",
+        "tickSz": "0.01",
+        "ctVal": "1",
+        "minSz": "1"
+      },
+      {
+        "instId": "LTC-USDT-210924",
+        "lotSz": "1",
+        "tickSz": "0.01",
+        "ctVal": "1",
+        "minSz": "1"
+      }
+    ],
+    "source_parameters": {
+      "grid_step_fraction": 0.005,
+      "order_contracts_each_leg": 1,
+      "sleep_ms": 8000,
+      "reset": false,
+      "simulate": true,
+      "venues": "original OKEX V5 adapter with no network or account access"
+    },
+    "initial_wallet_usdt": 10000,
+    "assumed_cross_margin_leverage": 5,
+    "assumed_market_fee_fraction": 0.0005,
+    "money_ledger": "Linear USD Tether across hedge positions",
+    "scenario_type": "Public production historical quotes and funding feed. Stateless simulated orders/positions on modeled account. No actual private account or matching-engine records.",
+    "order_price_and_capacity": "Latest received same-instrument opposite top of book at order arrival. Full one-contract displayed availability verified, with no quote consumed twice beyond capacity.",
+    "declared_maintenance_bound_fraction": 0.05,
+    "anchor_selection": "One month-start full-scope window after discovery in exploratory July, August and September 2021 samples. August exact native 16:10 to 23:50 UTC had no closure at any delay. July sensitivity-only closure is not a holdout."
+  },
+  "evidence": {
+    "venue_face_value_announced_rollback": "https://www.okx.com/en-gb/help/postponement-of-face-value-adjustment",
+    "quote_capture": "https://docs.tardis.dev/downloadable-csv-files/data-types#quotes",
+    "funding_capture": "https://docs.tardis.dev/downloadable-csv-files/data-types#derivative_ticker",
+    "historical_daily_settlement": "https://www.okx.com/en-gb/help/launch-of-futures-contract-daily-settlement-and-adjustments-of-perpetual-swap-settlement-and-funding-time",
+    "historical_futures_contract_specs": "https://www.okx.com/en-gb/help/okx-launches-usdt-margined-futures",
+    "historical_cross_period_funding": "https://www.okx.com/en-au/help/okx-to-change-funding-fee-collection-mechanism",
+    "quote_streams": {
+      "BTC-USDT-SWAP": {
+        "venue": "okex-swap",
+        "raw_quote_sha256": "25026d147edc608ca13a3613346b6f1799abf6837f05210dad269769796ce5b0",
+        "queried_clocks": 31348,
+        "original_rows_processed": 1264331,
+        "url": "https://datasets.tardis.dev/v1/okex-swap/quotes/2021/07/01/BTC-USDT-SWAP.csv.gz"
+      },
+      "ETH-USDT-SWAP": {
+        "venue": "okex-swap",
+        "raw_quote_sha256": "d24d512fa42e1e494658d902f6c3462641a799a6cb4c5551e410072cf0897879",
+        "queried_clocks": 31348,
+        "original_rows_processed": 1638720,
+        "url": "https://datasets.tardis.dev/v1/okex-swap/quotes/2021/07/01/ETH-USDT-SWAP.csv.gz"
+      },
+      "TRX-USDT-SWAP": {
+        "venue": "okex-swap",
+        "raw_quote_sha256": "42aa8bc4cc7d841f8a3b1397c05dc84afdf1dff7e76343c1dcbbe9dbc1bfc5c3",
+        "queried_clocks": 31348,
+        "original_rows_processed": 472522,
+        "url": "https://datasets.tardis.dev/v1/okex-swap/quotes/2021/07/01/TRX-USDT-SWAP.csv.gz"
+      },
+      "LTC-USDT-SWAP": {
+        "venue": "okex-swap",
+        "raw_quote_sha256": "5944ddef9d64069c405aa49f8bf8a6460a7f3ba2cd619dda1284587e24614645",
+        "queried_clocks": 31348,
+        "original_rows_processed": 623179,
+        "url": "https://datasets.tardis.dev/v1/okex-swap/quotes/2021/07/01/LTC-USDT-SWAP.csv.gz"
+      },
+      "BTC-USDT-210924": {
+        "venue": "okex-futures",
+        "raw_quote_sha256": "5033a19048e0570d16ac46c1eaf088a8fa082e9dcd081ae6259ecf7b909060f7",
+        "queried_clocks": 31348,
+        "original_rows_processed": 2456001,
+        "url": "https://datasets.tardis.dev/v1/okex-futures/quotes/2021/07/01/BTC-USDT-210924.csv.gz"
+      },
+      "ETH-USDT-210924": {
+        "venue": "okex-futures",
+        "raw_quote_sha256": "9662e299aef8e4cbc8ed314da8d876f2e531fb4edc80a376ccb2efe282d163b8",
+        "queried_clocks": 31348,
+        "original_rows_processed": 1763832,
+        "url": "https://datasets.tardis.dev/v1/okex-futures/quotes/2021/07/01/ETH-USDT-210924.csv.gz"
+      },
+      "TRX-USDT-210924": {
+        "venue": "okex-futures",
+        "raw_quote_sha256": "6b54510ce9fc8c32317544220d70d71c81bb789222adf2055e58b39be97b5d7b",
+        "queried_clocks": 31348,
+        "original_rows_processed": 191216,
+        "url": "https://datasets.tardis.dev/v1/okex-futures/quotes/2021/07/01/TRX-USDT-210924.csv.gz"
+      },
+      "LTC-USDT-210924": {
+        "venue": "okex-futures",
+        "raw_quote_sha256": "f9d5215b2d9f973409730637bd66354159e9e7046aee34e0fef32629ab208373",
+        "queried_clocks": 31348,
+        "original_rows_processed": 744289,
+        "url": "https://datasets.tardis.dev/v1/okex-futures/quotes/2021/07/01/LTC-USDT-210924.csv.gz"
+      }
+    },
+    "eth_both_legs_top_five_depth_and_prints": [
+      {
+        "symbol": "ETH-USDT-SWAP",
+        "checks": [
+          {
+            "inferred_fill_utc": "2021-07-01T02:25:35.200000+00:00",
+            "instrument": "ETH-USDT-SWAP",
+            "action": "buy",
+            "used_price": "2219.58",
+            "displayed_contracts": "874",
+            "modeled_contracts": 1,
+            "book_depth_5_visible_us": 1625106335182500,
+            "matched_quote_age_us": 17500,
+            "matched_depth_5_age_us": 17500,
+            "was_opening": true,
+            "last_public_print_before_fill_us": 1625106334964587,
+            "next_public_print_after_fill_us": 1625106335971467,
+            "prints_within_one_second_either_side": 37,
+            "prints_within_ten_seconds_either_side": 151
+          },
+          {
+            "inferred_fill_utc": "2021-07-01T17:00:44.275000+00:00",
+            "instrument": "ETH-USDT-SWAP",
+            "action": "sell",
+            "used_price": "2080.06",
+            "displayed_contracts": "574",
+            "modeled_contracts": 1,
+            "book_depth_5_visible_us": 1625158844256760,
+            "matched_quote_age_us": 18240,
+            "matched_depth_5_age_us": 18240,
+            "was_opening": false,
+            "last_public_print_before_fill_us": 1625158844206538,
+            "next_public_print_after_fill_us": 1625158844363909,
+            "prints_within_one_second_either_side": 22,
+            "prints_within_ten_seconds_either_side": 390
+          },
+          {
+            "inferred_fill_utc": "2021-07-01T17:00:52.725000+00:00",
+            "instrument": "ETH-USDT-SWAP",
+            "action": "buy",
+            "used_price": "2082.64",
+            "displayed_contracts": "160",
+            "modeled_contracts": 1,
+            "book_depth_5_visible_us": 1625158852702988,
+            "matched_quote_age_us": 22012,
+            "matched_depth_5_age_us": 22012,
+            "was_opening": true,
+            "last_public_print_before_fill_us": 1625158852092855,
+            "next_public_print_after_fill_us": 1625158852864060,
+            "prints_within_one_second_either_side": 60,
+            "prints_within_ten_seconds_either_side": 335
+          }
+        ],
+        "archives": {
+          "book_snapshot_5": {
+            "sha256": "7634e076a2e5f784db759a35dac994dd72f1f891598b64de18e104f9184e351c",
+            "url": "https://datasets.tardis.dev/v1/okex-swap/book_snapshot_5/2021/07/01/ETH-USDT-SWAP.csv.gz"
+          },
+          "trades": {
+            "sha256": "ccc2b8bc04622bd3192d0c617edc4e2040beb5cacbfbf383ea7d4b33f8733577",
+            "url": "https://datasets.tardis.dev/v1/okex-swap/trades/2021/07/01/ETH-USDT-SWAP.csv.gz"
+          }
+        }
+      },
+      {
+        "symbol": "ETH-USDT-210924",
+        "checks": [
+          {
+            "inferred_fill_utc": "2021-07-01T02:25:35.200000+00:00",
+            "instrument": "ETH-USDT-210924",
+            "action": "sell",
+            "used_price": "2245.03",
+            "displayed_contracts": "10",
+            "modeled_contracts": 1,
+            "book_depth_5_visible_us": 1625106335198412,
+            "matched_quote_age_us": 53182,
+            "matched_depth_5_age_us": 1588,
+            "was_opening": true,
+            "last_public_print_before_fill_us": 1625106332630538,
+            "next_public_print_after_fill_us": 1625106335980234,
+            "prints_within_one_second_either_side": 1,
+            "prints_within_ten_seconds_either_side": 16
+          },
+          {
+            "inferred_fill_utc": "2021-07-01T17:00:44.275000+00:00",
+            "instrument": "ETH-USDT-210924",
+            "action": "buy",
+            "used_price": "2095.9",
+            "displayed_contracts": "21",
+            "modeled_contracts": 1,
+            "book_depth_5_visible_us": 1625158844256035,
+            "matched_quote_age_us": 18965,
+            "matched_depth_5_age_us": 18965,
+            "was_opening": false,
+            "last_public_print_before_fill_us": 1625158841748399,
+            "next_public_print_after_fill_us": 1625158844380379,
+            "prints_within_one_second_either_side": 1,
+            "prints_within_ten_seconds_either_side": 27
+          },
+          {
+            "inferred_fill_utc": "2021-07-01T17:00:52.725000+00:00",
+            "instrument": "ETH-USDT-210924",
+            "action": "sell",
+            "used_price": "2097.49",
+            "displayed_contracts": "5",
+            "modeled_contracts": 1,
+            "book_depth_5_visible_us": 1625158852715446,
+            "matched_quote_age_us": 9554,
+            "matched_depth_5_age_us": 9554,
+            "was_opening": true,
+            "last_public_print_before_fill_us": 1625158848170266,
+            "next_public_print_after_fill_us": 1625158853772616,
+            "prints_within_one_second_either_side": 0,
+            "prints_within_ten_seconds_either_side": 18
+          }
+        ],
+        "archives": {
+          "book_snapshot_5": {
+            "sha256": "7b0a5861e5fea392a0cdc63b53e2e5a94308384f108328adbc7e8902dd2c593d",
+            "url": "https://datasets.tardis.dev/v1/okex-futures/book_snapshot_5/2021/07/01/ETH-USDT-210924.csv.gz"
+          },
+          "trades": {
+            "sha256": "a4268db007edaabe1335df265202c276c78e65790291d1ca08c458e04c43f136",
+            "url": "https://datasets.tardis.dev/v1/okex-futures/trades/2021/07/01/ETH-USDT-210924.csv.gz"
+          }
+        }
+      }
+    ],
+    "funding_streams": {
+      "BTC-USDT-SWAP": {
+        "raw_sha256": "c6626430d219cfa98031f0f2c28a9fc5f8f7d805115409691c6700875dfedf43",
+        "url": "https://datasets.tardis.dev/v1/okex-swap/derivative_ticker/2021/07/01/BTC-USDT-SWAP.csv.gz"
+      },
+      "ETH-USDT-SWAP": {
+        "raw_sha256": "b7295607639dacb3416afa30c48404facfdf558535d67df8b9e47146a2dae75c",
+        "url": "https://datasets.tardis.dev/v1/okex-swap/derivative_ticker/2021/07/01/ETH-USDT-SWAP.csv.gz"
+      },
+      "TRX-USDT-SWAP": {
+        "raw_sha256": "d186176741bc5ce99adac749d48773343315abd7b114c2cd4ae6ba3362a59c9c",
+        "url": "https://datasets.tardis.dev/v1/okex-swap/derivative_ticker/2021/07/01/TRX-USDT-SWAP.csv.gz"
+      },
+      "LTC-USDT-SWAP": {
+        "raw_sha256": "46d1847991f7fbc3f0f42d0ea61772dd14c12dfddf33b51564c1858231f9800c",
+        "url": "https://datasets.tardis.dev/v1/okex-swap/derivative_ticker/2021/07/01/LTC-USDT-SWAP.csv.gz"
+      }
+    }
+  },
+  "qualifications": [
+    "The coarse 8.1-second fixed-grid preview suggested a possible close near 17:00 UTC. It omitted initialization waits and earlier trade calls. Native source has no close at baseline 100 ms or the 75 ms case. The exploratory 225 ms case selects a close at 17:00:44.275 UTC. The exploratory 50 and 200 ms native variants signaled near 08:00:07.500 and 08:00:09.200 UTC. Those settlement-adjacent diagnostics are excluded because the swap quotes and trades did not refresh in the relevant interval, so continuous execution could not be verified.",
+    "The completed ETH hedge is a single exploratory cycle on one date. The two latency controls and the exploratory run use the same four exact instrument pairs and identical window with an assumed cross-margin wallet. Three unresolved hedge positions are omitted from closed-cycle metrics and kept in the marked book.",
+    "The model applies perpetual funding at the venue’s nominal funding timestamp. The exploratory closed ETH cohort held across both 08:00 and 16:00 UTC. Its modeled 08:00 debit of 0.04423682333 USDT and 16:00 credit of 0.01923173280 USDT use the observed rates and marks. Net carry is −0.02500509053 USDT. Exact exchange account funding postings are outside the public data.",
+    "Daily contract revaluation and P&L transfer are separate from perpetual funding. Lifetime entry-to-exit P&L and equity are invariant to splitting a position gain across daily balance postings and final close when the quantities and prices are unchanged. Ledger uses the original execution-cost basis, without claiming reconstruction of private settlement posting or average-entry resets.",
+    "At cutoff, BBO midpoint marks use every held instrument. All three full-wallet marked outcomes are negative. Drawdown on the closed calendar hedge curve is zero for this tiny window, while the marked equity curve shows nonzero drawdown.",
+    "Cross initial margin and 10%-of-notional resource reserve are conservative modeled checks, not expiry venue historical liquidation and requirement tier reconstruction. No observed mark-equity dip approached the reserve."
+  ],
+  "results": [
+    {
+      "api_latency_ms": 100,
+      "primary": true,
+      "polls": 10519,
+      "closed_hedge_pairs": 0,
+      "completed_pairs": [],
+      "win_rate_after_fees_and_funding": null,
+      "closed_pnl_before_fees_usdt": 0.0,
+      "closed_pnl_after_fees_usdt": 0.0,
+      "closed_funding_cashflow_usdt": 0.0,
+      "closed_net_pnl_usdt": 0.0,
+      "closed_max_drawdown_ratio": 0,
+      "all_trade_fees_usdt": 0.7030415,
+      "all_funding_cashflow_usdt": -0.00956836141,
+      "marked_net_equity_change_usdt": -0.643109861412,
+      "marked_drawdown_ratio": 0.0002203269,
+      "modeled_peak_initial_margin_usdt": 278.3944,
+      "modeled_min_initial_margin_headroom_usdt": 9721.1395585,
+      "modeled_min_headroom_less_10pct_notional_usdt": 9860.188184825309,
+      "open_pairs_at_cutoff": 3,
+      "cutoff_positions": {
+        "BTC-USDT-SWAP": {
+          "qty": 1,
+          "price": 34192.4
+        },
+        "BTC-USDT-210924": {
+          "qty": -1,
+          "price": 34585.2
+        },
+        "ETH-USDT-SWAP": {
+          "qty": 1,
+          "price": 2201.5
+        },
+        "ETH-USDT-210924": {
+          "qty": -1,
+          "price": 2227.37
+        },
+        "LTC-USDT-SWAP": {
+          "qty": 1,
+          "price": 137.48
+        },
+        "LTC-USDT-210924": {
+          "qty": -1,
+          "price": 137.94
+        }
+      },
+      "market_fills": [
+        {
+          "instId": "ETH-USDT-SWAP",
+          "tdMode": "cross",
+          "ordType": "market",
+          "sz": "1",
+          "side": "buy",
+          "posSide": "long",
+          "submitted_ms": 1625107361300,
+          "group": 1,
+          "at_ms": 1625107361400,
+          "price": 2201.5,
+          "cap": 195,
+          "quote_us": 1625107361373461,
+          "exchange_us": 1625107361335000,
+          "opening": true,
+          "fee": 0.110075,
+          "realized": 0,
+          "quantity_after": 1,
+          "fill_at_utc": "2021-07-01T02:42:41.400000Z"
+        },
+        {
+          "instId": "ETH-USDT-210924",
+          "tdMode": "cross",
+          "ordType": "market",
+          "sz": "1",
+          "side": "sell",
+          "posSide": "short",
+          "submitted_ms": 1625107361300,
+          "group": 1,
+          "at_ms": 1625107361400,
+          "price": 2227.37,
+          "cap": 13,
+          "quote_us": 1625107361387290,
+          "exchange_us": 1625107361349000,
+          "opening": true,
+          "fee": 0.1113685,
+          "realized": 0,
+          "quantity_after": -1,
+          "fill_at_utc": "2021-07-01T02:42:41.400000Z"
+        },
+        {
+          "instId": "BTC-USDT-SWAP",
+          "tdMode": "cross",
+          "ordType": "market",
+          "sz": "1",
+          "side": "buy",
+          "posSide": "long",
+          "submitted_ms": 1625111670600,
+          "group": 2,
+          "at_ms": 1625111670700,
+          "price": 34192.4,
+          "cap": 245,
+          "quote_us": 1625111670697023,
+          "exchange_us": 1625111670661000,
+          "opening": true,
+          "fee": 0.170962,
+          "realized": 0,
+          "quantity_after": 1,
+          "fill_at_utc": "2021-07-01T03:54:30.700000Z"
+        },
+        {
+          "instId": "BTC-USDT-210924",
+          "tdMode": "cross",
+          "ordType": "market",
+          "sz": "1",
+          "side": "sell",
+          "posSide": "short",
+          "submitted_ms": 1625111670600,
+          "group": 2,
+          "at_ms": 1625111670700,
+          "price": 34585.2,
+          "cap": 16,
+          "quote_us": 1625111670680572,
+          "exchange_us": 1625111670643000,
+          "opening": true,
+          "fee": 0.172926,
+          "realized": 0,
+          "quantity_after": -1,
+          "fill_at_utc": "2021-07-01T03:54:30.700000Z"
+        },
+        {
+          "instId": "LTC-USDT-SWAP",
+          "tdMode": "cross",
+          "ordType": "market",
+          "sz": "1",
+          "side": "buy",
+          "posSide": "long",
+          "submitted_ms": 1625121973900,
+          "group": 3,
+          "at_ms": 1625121974000,
+          "price": 137.48,
+          "cap": 1,
+          "quote_us": 1625121973959624,
+          "exchange_us": 1625121973920000,
+          "opening": true,
+          "fee": 0.06874,
+          "realized": 0,
+          "quantity_after": 1,
+          "fill_at_utc": "2021-07-01T06:46:14Z"
+        },
+        {
+          "instId": "LTC-USDT-210924",
+          "tdMode": "cross",
+          "ordType": "market",
+          "sz": "1",
+          "side": "sell",
+          "posSide": "short",
+          "submitted_ms": 1625121973900,
+          "group": 3,
+          "at_ms": 1625121974000,
+          "price": 137.94,
+          "cap": 4,
+          "quote_us": 1625121973993069,
+          "exchange_us": 1625121973955000,
+          "opening": true,
+          "fee": 0.06897,
+          "realized": 0,
+          "quantity_after": -1,
+          "fill_at_utc": "2021-07-01T06:46:14Z"
+        }
+      ],
+      "funding_settlements": [
+        {
+          "symbol": "BTC-USDT-SWAP",
+          "funding_rate": "-0.00000472",
+          "rate_visible_us": 1625126399951427,
+          "mark_price": "33337.7",
+          "mark_visible_us": 1625126399951427,
+          "archive_sha256": "c6626430d219cfa98031f0f2c28a9fc5f8f7d805115409691c6700875dfedf43",
+          "at_ms": 1625126400000,
+          "quantity": 1,
+          "cash": 0.00157353944,
+          "funding_clock_utc": "2021-07-01T08:00:00Z"
+        },
+        {
+          "symbol": "ETH-USDT-SWAP",
+          "funding_rate": "0.00020783",
+          "rate_visible_us": 1625126399706813,
+          "mark_price": "2128.51",
+          "mark_visible_us": 1625126399706813,
+          "archive_sha256": "b7295607639dacb3416afa30c48404facfdf558535d67df8b9e47146a2dae75c",
+          "at_ms": 1625126400000,
+          "quantity": 1,
+          "cash": -0.04423682333,
+          "funding_clock_utc": "2021-07-01T08:00:00Z"
+        },
+        {
+          "symbol": "TRX-USDT-SWAP",
+          "funding_rate": "-0.00002666",
+          "rate_visible_us": 1625126399691408,
+          "mark_price": "0.06426",
+          "mark_visible_us": 1625126399691408,
+          "archive_sha256": "d186176741bc5ce99adac749d48773343315abd7b114c2cd4ae6ba3362a59c9c",
+          "at_ms": 1625126400000,
+          "quantity": 0,
+          "cash": 0,
+          "funding_clock_utc": "2021-07-01T08:00:00Z"
+        },
+        {
+          "symbol": "LTC-USDT-SWAP",
+          "funding_rate": "-0.00020798",
+          "rate_visible_us": 1625126399371684,
+          "mark_price": "135.54",
+          "mark_visible_us": 1625126399371684,
+          "archive_sha256": "46d1847991f7fbc3f0f42d0ea61772dd14c12dfddf33b51564c1858231f9800c",
+          "at_ms": 1625126400000,
+          "quantity": 1,
+          "cash": 0.0281896092,
+          "funding_clock_utc": "2021-07-01T08:00:00Z"
+        },
+        {
+          "symbol": "BTC-USDT-SWAP",
+          "funding_rate": "0.00007792",
+          "rate_visible_us": 1625155199852235,
+          "mark_price": "33433.6",
+          "mark_visible_us": 1625155199852235,
+          "archive_sha256": "c6626430d219cfa98031f0f2c28a9fc5f8f7d805115409691c6700875dfedf43",
+          "at_ms": 1625155200000,
+          "quantity": 1,
+          "cash": -0.02605146112,
+          "funding_clock_utc": "2021-07-01T16:00:00Z"
+        },
+        {
+          "symbol": "ETH-USDT-SWAP",
+          "funding_rate": "-0.00009072",
+          "rate_visible_us": 1625155199966179,
+          "mark_price": "2119.9",
+          "mark_visible_us": 1625155199966179,
+          "archive_sha256": "b7295607639dacb3416afa30c48404facfdf558535d67df8b9e47146a2dae75c",
+          "at_ms": 1625155200000,
+          "quantity": 1,
+          "cash": 0.0192317328,
+          "funding_clock_utc": "2021-07-01T16:00:00Z"
+        },
+        {
+          "symbol": "TRX-USDT-SWAP",
+          "funding_rate": "0.00008074",
+          "rate_visible_us": 1625155191469634,
+          "mark_price": "0.0648",
+          "mark_visible_us": 1625155191469634,
+          "archive_sha256": "d186176741bc5ce99adac749d48773343315abd7b114c2cd4ae6ba3362a59c9c",
+          "at_ms": 1625155200000,
+          "quantity": 0,
+          "cash": 0,
+          "funding_clock_utc": "2021-07-01T16:00:00Z"
+        },
+        {
+          "symbol": "LTC-USDT-SWAP",
+          "funding_rate": "-0.00008586",
+          "rate_visible_us": 1625155196220241,
+          "mark_price": "136.56",
+          "mark_visible_us": 1625155196220241,
+          "archive_sha256": "46d1847991f7fbc3f0f42d0ea61772dd14c12dfddf33b51564c1858231f9800c",
+          "at_ms": 1625155200000,
+          "quantity": 1,
+          "cash": 0.0117250416,
+          "funding_clock_utc": "2021-07-01T16:00:00Z"
+        }
+      ]
+    },
+    {
+      "api_latency_ms": 75,
+      "primary": false,
+      "polls": 10552,
+      "closed_hedge_pairs": 0,
+      "completed_pairs": [],
+      "win_rate_after_fees_and_funding": null,
+      "closed_pnl_before_fees_usdt": 0.0,
+      "closed_pnl_after_fees_usdt": 0.0,
+      "closed_funding_cashflow_usdt": 0.0,
+      "closed_net_pnl_usdt": 0.0,
+      "closed_max_drawdown_ratio": 0,
+      "all_trade_fees_usdt": 0.7042025,
+      "all_funding_cashflow_usdt": -0.00956836141,
+      "marked_net_equity_change_usdt": -0.65227086141,
+      "marked_drawdown_ratio": 0.000210029843,
+      "modeled_peak_initial_margin_usdt": 278.356,
+      "modeled_min_initial_margin_headroom_usdt": 9721.274797500002,
+      "modeled_min_headroom_less_10pct_notional_usdt": 9860.115473825312,
+      "open_pairs_at_cutoff": 3,
+      "cutoff_positions": {
+        "BTC-USDT-SWAP": {
+          "qty": 1,
+          "price": 34111.1
+        },
+        "BTC-USDT-210924": {
+          "qty": -1,
+          "price": 34502.3
+        },
+        "ETH-USDT-SWAP": {
+          "qty": 1,
+          "price": 2221.18
+        },
+        "ETH-USDT-210924": {
+          "qty": -1,
+          "price": 2247.23
+        },
+        "LTC-USDT-SWAP": {
+          "qty": 1,
+          "price": 137.49
+        },
+        "LTC-USDT-210924": {
+          "qty": -1,
+          "price": 137.94
+        }
+      },
+      "market_fills": [
+        {
+          "instId": "ETH-USDT-SWAP",
+          "tdMode": "cross",
+          "ordType": "market",
+          "sz": "1",
+          "side": "buy",
+          "posSide": "long",
+          "submitted_ms": 1625106323600,
+          "group": 1,
+          "at_ms": 1625106323675,
+          "price": 2221.18,
+          "cap": 835,
+          "quote_us": 1625106323664042,
+          "exchange_us": 1625106323627000,
+          "opening": true,
+          "fee": 0.111059,
+          "realized": 0,
+          "quantity_after": 1,
+          "fill_at_utc": "2021-07-01T02:25:23.675000Z"
+        },
+        {
+          "instId": "ETH-USDT-210924",
+          "tdMode": "cross",
+          "ordType": "market",
+          "sz": "1",
+          "side": "sell",
+          "posSide": "short",
+          "submitted_ms": 1625106323600,
+          "group": 1,
+          "at_ms": 1625106323675,
+          "price": 2247.23,
+          "cap": 2,
+          "quote_us": 1625106323473148,
+          "exchange_us": 1625106323435000,
+          "opening": true,
+          "fee": 0.1123615,
+          "realized": 0,
+          "quantity_after": -1,
+          "fill_at_utc": "2021-07-01T02:25:23.675000Z"
+        },
+        {
+          "instId": "BTC-USDT-SWAP",
+          "tdMode": "cross",
+          "ordType": "market",
+          "sz": "1",
+          "side": "buy",
+          "posSide": "long",
+          "submitted_ms": 1625112048850,
+          "group": 2,
+          "at_ms": 1625112048925,
+          "price": 34111.1,
+          "cap": 72,
+          "quote_us": 1625112048838095,
+          "exchange_us": 1625112048802000,
+          "opening": true,
+          "fee": 0.1705555,
+          "realized": 0,
+          "quantity_after": 1,
+          "fill_at_utc": "2021-07-01T04:00:48.925000Z"
+        },
+        {
+          "instId": "BTC-USDT-210924",
+          "tdMode": "cross",
+          "ordType": "market",
+          "sz": "1",
+          "side": "sell",
+          "posSide": "short",
+          "submitted_ms": 1625112048850,
+          "group": 2,
+          "at_ms": 1625112048925,
+          "price": 34502.3,
+          "cap": 7,
+          "quote_us": 1625112048818185,
+          "exchange_us": 1625112048780000,
+          "opening": true,
+          "fee": 0.1725115,
+          "realized": 0,
+          "quantity_after": -1,
+          "fill_at_utc": "2021-07-01T04:00:48.925000Z"
+        },
+        {
+          "instId": "LTC-USDT-SWAP",
+          "tdMode": "cross",
+          "ordType": "market",
+          "sz": "1",
+          "side": "buy",
+          "posSide": "long",
+          "submitted_ms": 1625121989250,
+          "group": 3,
+          "at_ms": 1625121989325,
+          "price": 137.49,
+          "cap": 3,
+          "quote_us": 1625121989260892,
+          "exchange_us": 1625121989223000,
+          "opening": true,
+          "fee": 0.068745,
+          "realized": 0,
+          "quantity_after": 1,
+          "fill_at_utc": "2021-07-01T06:46:29.325000Z"
+        },
+        {
+          "instId": "LTC-USDT-210924",
+          "tdMode": "cross",
+          "ordType": "market",
+          "sz": "1",
+          "side": "sell",
+          "posSide": "short",
+          "submitted_ms": 1625121989250,
+          "group": 3,
+          "at_ms": 1625121989325,
+          "price": 137.94,
+          "cap": 4,
+          "quote_us": 1625121989312645,
+          "exchange_us": 1625121989275000,
+          "opening": true,
+          "fee": 0.06897,
+          "realized": 0,
+          "quantity_after": -1,
+          "fill_at_utc": "2021-07-01T06:46:29.325000Z"
+        }
+      ],
+      "funding_settlements": [
+        {
+          "symbol": "BTC-USDT-SWAP",
+          "funding_rate": "-0.00000472",
+          "rate_visible_us": 1625126399951427,
+          "mark_price": "33337.7",
+          "mark_visible_us": 1625126399951427,
+          "archive_sha256": "c6626430d219cfa98031f0f2c28a9fc5f8f7d805115409691c6700875dfedf43",
+          "at_ms": 1625126400000,
+          "quantity": 1,
+          "cash": 0.00157353944,
+          "funding_clock_utc": "2021-07-01T08:00:00Z"
+        },
+        {
+          "symbol": "ETH-USDT-SWAP",
+          "funding_rate": "0.00020783",
+          "rate_visible_us": 1625126399706813,
+          "mark_price": "2128.51",
+          "mark_visible_us": 1625126399706813,
+          "archive_sha256": "b7295607639dacb3416afa30c48404facfdf558535d67df8b9e47146a2dae75c",
+          "at_ms": 1625126400000,
+          "quantity": 1,
+          "cash": -0.04423682333,
+          "funding_clock_utc": "2021-07-01T08:00:00Z"
+        },
+        {
+          "symbol": "TRX-USDT-SWAP",
+          "funding_rate": "-0.00002666",
+          "rate_visible_us": 1625126399691408,
+          "mark_price": "0.06426",
+          "mark_visible_us": 1625126399691408,
+          "archive_sha256": "d186176741bc5ce99adac749d48773343315abd7b114c2cd4ae6ba3362a59c9c",
+          "at_ms": 1625126400000,
+          "quantity": 0,
+          "cash": 0,
+          "funding_clock_utc": "2021-07-01T08:00:00Z"
+        },
+        {
+          "symbol": "LTC-USDT-SWAP",
+          "funding_rate": "-0.00020798",
+          "rate_visible_us": 1625126399371684,
+          "mark_price": "135.54",
+          "mark_visible_us": 1625126399371684,
+          "archive_sha256": "46d1847991f7fbc3f0f42d0ea61772dd14c12dfddf33b51564c1858231f9800c",
+          "at_ms": 1625126400000,
+          "quantity": 1,
+          "cash": 0.0281896092,
+          "funding_clock_utc": "2021-07-01T08:00:00Z"
+        },
+        {
+          "symbol": "BTC-USDT-SWAP",
+          "funding_rate": "0.00007792",
+          "rate_visible_us": 1625155199852235,
+          "mark_price": "33433.6",
+          "mark_visible_us": 1625155199852235,
+          "archive_sha256": "c6626430d219cfa98031f0f2c28a9fc5f8f7d805115409691c6700875dfedf43",
+          "at_ms": 1625155200000,
+          "quantity": 1,
+          "cash": -0.02605146112,
+          "funding_clock_utc": "2021-07-01T16:00:00Z"
+        },
+        {
+          "symbol": "ETH-USDT-SWAP",
+          "funding_rate": "-0.00009072",
+          "rate_visible_us": 1625155199966179,
+          "mark_price": "2119.9",
+          "mark_visible_us": 1625155199966179,
+          "archive_sha256": "b7295607639dacb3416afa30c48404facfdf558535d67df8b9e47146a2dae75c",
+          "at_ms": 1625155200000,
+          "quantity": 1,
+          "cash": 0.0192317328,
+          "funding_clock_utc": "2021-07-01T16:00:00Z"
+        },
+        {
+          "symbol": "TRX-USDT-SWAP",
+          "funding_rate": "0.00008074",
+          "rate_visible_us": 1625155191469634,
+          "mark_price": "0.0648",
+          "mark_visible_us": 1625155191469634,
+          "archive_sha256": "d186176741bc5ce99adac749d48773343315abd7b114c2cd4ae6ba3362a59c9c",
+          "at_ms": 1625155200000,
+          "quantity": 0,
+          "cash": 0,
+          "funding_clock_utc": "2021-07-01T16:00:00Z"
+        },
+        {
+          "symbol": "LTC-USDT-SWAP",
+          "funding_rate": "-0.00008586",
+          "rate_visible_us": 1625155196220241,
+          "mark_price": "136.56",
+          "mark_visible_us": 1625155196220241,
+          "archive_sha256": "46d1847991f7fbc3f0f42d0ea61772dd14c12dfddf33b51564c1858231f9800c",
+          "at_ms": 1625155200000,
+          "quantity": 1,
+          "cash": 0.0117250416,
+          "funding_clock_utc": "2021-07-01T16:00:00Z"
+        }
+      ]
+    },
+    {
+      "api_latency_ms": 225,
+      "primary": false,
+      "polls": 10359,
+      "closed_hedge_pairs": 1,
+      "completed_pairs": [
+        {
+          "coin": "ETH",
+          "at_ms": 1625158844275,
+          "gross": 0.961,
+          "net": 0.50396640947,
+          "fees": 0.4320285,
+          "funding": -0.02500509053,
+          "close_group": 4,
+          "closed_at_utc": "2021-07-01T17:00:44.275000Z"
+        }
+      ],
+      "win_rate_after_fees_and_funding": 1,
+      "closed_pnl_before_fees_usdt": 0.961,
+      "closed_pnl_after_fees_usdt": 0.5289715,
+      "closed_funding_cashflow_usdt": -0.02500509053,
+      "closed_net_pnl_usdt": 0.50396640947,
+      "closed_max_drawdown_ratio": 0,
+      "all_trade_fees_usdt": 1.1226685,
+      "all_funding_cashflow_usdt": -0.00956836141,
+      "marked_net_equity_change_usdt": -1.158736861411,
+      "marked_drawdown_ratio": 0.000252315129,
+      "modeled_peak_initial_margin_usdt": 278.6058,
+      "modeled_min_initial_margin_headroom_usdt": 9720.982336000001,
+      "modeled_min_headroom_less_10pct_notional_usdt": 9860.068513138589,
+      "open_pairs_at_cutoff": 3,
+      "cutoff_positions": {
+        "BTC-USDT-SWAP": {
+          "qty": 1,
+          "price": 34187.7
+        },
+        "BTC-USDT-210924": {
+          "qty": -1,
+          "price": 34585
+        },
+        "ETH-USDT-SWAP": {
+          "qty": 1,
+          "price": 2082.64
+        },
+        "ETH-USDT-210924": {
+          "qty": -1,
+          "price": 2097.49
+        },
+        "LTC-USDT-SWAP": {
+          "qty": 1,
+          "price": 137.54
+        },
+        "LTC-USDT-210924": {
+          "qty": -1,
+          "price": 138
+        }
+      },
+      "market_fills": [
+        {
+          "instId": "ETH-USDT-SWAP",
+          "tdMode": "cross",
+          "ordType": "market",
+          "sz": "1",
+          "side": "buy",
+          "posSide": "long",
+          "submitted_ms": 1625106334975,
+          "group": 1,
+          "at_ms": 1625106335200,
+          "price": 2219.58,
+          "cap": 874,
+          "quote_us": 1625106335182500,
+          "exchange_us": 1625106335146000,
+          "opening": true,
+          "fee": 0.110979,
+          "realized": 0,
+          "quantity_after": 1,
+          "fill_at_utc": "2021-07-01T02:25:35.200000Z"
+        },
+        {
+          "instId": "ETH-USDT-210924",
+          "tdMode": "cross",
+          "ordType": "market",
+          "sz": "1",
+          "side": "sell",
+          "posSide": "short",
+          "submitted_ms": 1625106334975,
+          "group": 1,
+          "at_ms": 1625106335200,
+          "price": 2245.03,
+          "cap": 10,
+          "quote_us": 1625106335146818,
+          "exchange_us": 1625106335109000,
+          "opening": true,
+          "fee": 0.1122515,
+          "realized": 0,
+          "quantity_after": -1,
+          "fill_at_utc": "2021-07-01T02:25:35.200000Z"
+        },
+        {
+          "instId": "BTC-USDT-SWAP",
+          "tdMode": "cross",
+          "ordType": "market",
+          "sz": "1",
+          "side": "buy",
+          "posSide": "long",
+          "submitted_ms": 1625111821275,
+          "group": 2,
+          "at_ms": 1625111821500,
+          "price": 34187.7,
+          "cap": 178,
+          "quote_us": 1625111821433602,
+          "exchange_us": 1625111821397000,
+          "opening": true,
+          "fee": 0.1709385,
+          "realized": 0,
+          "quantity_after": 1,
+          "fill_at_utc": "2021-07-01T03:57:01.500000Z"
+        },
+        {
+          "instId": "BTC-USDT-210924",
+          "tdMode": "cross",
+          "ordType": "market",
+          "sz": "1",
+          "side": "sell",
+          "posSide": "short",
+          "submitted_ms": 1625111821275,
+          "group": 2,
+          "at_ms": 1625111821500,
+          "price": 34585,
+          "cap": 3,
+          "quote_us": 1625111821465187,
+          "exchange_us": 1625111821426000,
+          "opening": true,
+          "fee": 0.172925,
+          "realized": 0,
+          "quantity_after": -1,
+          "fill_at_utc": "2021-07-01T03:57:01.500000Z"
+        },
+        {
+          "instId": "LTC-USDT-SWAP",
+          "tdMode": "cross",
+          "ordType": "market",
+          "sz": "1",
+          "side": "buy",
+          "posSide": "long",
+          "submitted_ms": 1625121979375,
+          "group": 3,
+          "at_ms": 1625121979600,
+          "price": 137.54,
+          "cap": 4,
+          "quote_us": 1625121979595106,
+          "exchange_us": 1625121979556000,
+          "opening": true,
+          "fee": 0.06877,
+          "realized": 0,
+          "quantity_after": 1,
+          "fill_at_utc": "2021-07-01T06:46:19.600000Z"
+        },
+        {
+          "instId": "LTC-USDT-210924",
+          "tdMode": "cross",
+          "ordType": "market",
+          "sz": "1",
+          "side": "sell",
+          "posSide": "short",
+          "submitted_ms": 1625121979375,
+          "group": 3,
+          "at_ms": 1625121979600,
+          "price": 138,
+          "cap": 9,
+          "quote_us": 1625121979584923,
+          "exchange_us": 1625121979545000,
+          "opening": true,
+          "fee": 0.069,
+          "realized": 0,
+          "quantity_after": -1,
+          "fill_at_utc": "2021-07-01T06:46:19.600000Z"
+        },
+        {
+          "instId": "ETH-USDT-SWAP",
+          "tdMode": "cross",
+          "ordType": "market",
+          "sz": "1",
+          "side": "sell",
+          "posSide": "long",
+          "submitted_ms": 1625158844050,
+          "group": 4,
+          "at_ms": 1625158844275,
+          "price": 2080.06,
+          "cap": 574,
+          "quote_us": 1625158844256760,
+          "exchange_us": 1625158844219000,
+          "opening": false,
+          "fee": 0.104003,
+          "realized": -13.952,
+          "quantity_after": 0,
+          "fill_at_utc": "2021-07-01T17:00:44.275000Z"
+        },
+        {
+          "instId": "ETH-USDT-210924",
+          "tdMode": "cross",
+          "ordType": "market",
+          "sz": "1",
+          "side": "buy",
+          "posSide": "short",
+          "submitted_ms": 1625158844050,
+          "group": 4,
+          "at_ms": 1625158844275,
+          "price": 2095.9,
+          "cap": 21,
+          "quote_us": 1625158844256035,
+          "exchange_us": 1625158844219000,
+          "opening": false,
+          "fee": 0.104795,
+          "realized": 14.913,
+          "quantity_after": 0,
+          "fill_at_utc": "2021-07-01T17:00:44.275000Z"
+        },
+        {
+          "instId": "ETH-USDT-SWAP",
+          "tdMode": "cross",
+          "ordType": "market",
+          "sz": "1",
+          "side": "buy",
+          "posSide": "long",
+          "submitted_ms": 1625158852500,
+          "group": 5,
+          "at_ms": 1625158852725,
+          "price": 2082.64,
+          "cap": 160,
+          "quote_us": 1625158852702988,
+          "exchange_us": 1625158852666000,
+          "opening": true,
+          "fee": 0.104132,
+          "realized": 0,
+          "quantity_after": 1,
+          "fill_at_utc": "2021-07-01T17:00:52.725000Z"
+        },
+        {
+          "instId": "ETH-USDT-210924",
+          "tdMode": "cross",
+          "ordType": "market",
+          "sz": "1",
+          "side": "sell",
+          "posSide": "short",
+          "submitted_ms": 1625158852500,
+          "group": 5,
+          "at_ms": 1625158852725,
+          "price": 2097.49,
+          "cap": 5,
+          "quote_us": 1625158852715446,
+          "exchange_us": 1625158852678000,
+          "opening": true,
+          "fee": 0.1048745,
+          "realized": 0,
+          "quantity_after": -1,
+          "fill_at_utc": "2021-07-01T17:00:52.725000Z"
+        }
+      ],
+      "funding_settlements": [
+        {
+          "symbol": "BTC-USDT-SWAP",
+          "funding_rate": "-0.00000472",
+          "rate_visible_us": 1625126399951427,
+          "mark_price": "33337.7",
+          "mark_visible_us": 1625126399951427,
+          "archive_sha256": "c6626430d219cfa98031f0f2c28a9fc5f8f7d805115409691c6700875dfedf43",
+          "at_ms": 1625126400000,
+          "quantity": 1,
+          "cash": 0.00157353944,
+          "funding_clock_utc": "2021-07-01T08:00:00Z"
+        },
+        {
+          "symbol": "ETH-USDT-SWAP",
+          "funding_rate": "0.00020783",
+          "rate_visible_us": 1625126399706813,
+          "mark_price": "2128.51",
+          "mark_visible_us": 1625126399706813,
+          "archive_sha256": "b7295607639dacb3416afa30c48404facfdf558535d67df8b9e47146a2dae75c",
+          "at_ms": 1625126400000,
+          "quantity": 1,
+          "cash": -0.04423682333,
+          "funding_clock_utc": "2021-07-01T08:00:00Z"
+        },
+        {
+          "symbol": "TRX-USDT-SWAP",
+          "funding_rate": "-0.00002666",
+          "rate_visible_us": 1625126399691408,
+          "mark_price": "0.06426",
+          "mark_visible_us": 1625126399691408,
+          "archive_sha256": "d186176741bc5ce99adac749d48773343315abd7b114c2cd4ae6ba3362a59c9c",
+          "at_ms": 1625126400000,
+          "quantity": 0,
+          "cash": 0,
+          "funding_clock_utc": "2021-07-01T08:00:00Z"
+        },
+        {
+          "symbol": "LTC-USDT-SWAP",
+          "funding_rate": "-0.00020798",
+          "rate_visible_us": 1625126399371684,
+          "mark_price": "135.54",
+          "mark_visible_us": 1625126399371684,
+          "archive_sha256": "46d1847991f7fbc3f0f42d0ea61772dd14c12dfddf33b51564c1858231f9800c",
+          "at_ms": 1625126400000,
+          "quantity": 1,
+          "cash": 0.0281896092,
+          "funding_clock_utc": "2021-07-01T08:00:00Z"
+        },
+        {
+          "symbol": "BTC-USDT-SWAP",
+          "funding_rate": "0.00007792",
+          "rate_visible_us": 1625155199852235,
+          "mark_price": "33433.6",
+          "mark_visible_us": 1625155199852235,
+          "archive_sha256": "c6626430d219cfa98031f0f2c28a9fc5f8f7d805115409691c6700875dfedf43",
+          "at_ms": 1625155200000,
+          "quantity": 1,
+          "cash": -0.02605146112,
+          "funding_clock_utc": "2021-07-01T16:00:00Z"
+        },
+        {
+          "symbol": "ETH-USDT-SWAP",
+          "funding_rate": "-0.00009072",
+          "rate_visible_us": 1625155199966179,
+          "mark_price": "2119.9",
+          "mark_visible_us": 1625155199966179,
+          "archive_sha256": "b7295607639dacb3416afa30c48404facfdf558535d67df8b9e47146a2dae75c",
+          "at_ms": 1625155200000,
+          "quantity": 1,
+          "cash": 0.0192317328,
+          "funding_clock_utc": "2021-07-01T16:00:00Z"
+        },
+        {
+          "symbol": "TRX-USDT-SWAP",
+          "funding_rate": "0.00008074",
+          "rate_visible_us": 1625155191469634,
+          "mark_price": "0.0648",
+          "mark_visible_us": 1625155191469634,
+          "archive_sha256": "d186176741bc5ce99adac749d48773343315abd7b114c2cd4ae6ba3362a59c9c",
+          "at_ms": 1625155200000,
+          "quantity": 0,
+          "cash": 0,
+          "funding_clock_utc": "2021-07-01T16:00:00Z"
+        },
+        {
+          "symbol": "LTC-USDT-SWAP",
+          "funding_rate": "-0.00008586",
+          "rate_visible_us": 1625155196220241,
+          "mark_price": "136.56",
+          "mark_visible_us": 1625155196220241,
+          "archive_sha256": "46d1847991f7fbc3f0f42d0ea61772dd14c12dfddf33b51564c1858231f9800c",
+          "at_ms": 1625155200000,
+          "quantity": 1,
+          "cash": 0.0117250416,
+          "funding_clock_utc": "2021-07-01T16:00:00Z"
+        }
+      ]
+    }
+  ]
+}

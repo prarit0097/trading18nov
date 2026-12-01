@@ -1,0 +1,279 @@
+{
+  "coverage": [
+    [
+      358,
+      "Pending - unresolved published trading branch and original FMEX rewards",
+      "The current publisher source matches the pinned archive. Default initialization succeeds in a no-network front-end control, then undefined calcDepth prevents any modeled orders. Historic market and creditor settlement receipts are unavailable."
+    ],
+    [
+      359,
+      "Pending - zero allocator step and original FMEX rank snapshots/rewards",
+      "The current publisher source matches the pinned archive. Default Amount=10 yields infinite allocation before any modeled orders. No actual official random snapshots, eligibility, trading or reward settlement receipts were recovered."
+    ]
+  ],
+  "results": [],
+  "metrics": {
+    "358": {
+      "completedTrades": null,
+      "winRate": null,
+      "grossPnl": null,
+      "netPnl": null,
+      "maxDrawdown": null
+    },
+    "359": {
+      "completedTrades": null,
+      "winRate": null,
+      "grossPnl": null,
+      "netPnl": null,
+      "maxDrawdown": null
+    }
+  },
+  "source": {
+    "358": {
+      "pinned": {
+        "id": 358,
+        "name": "FMEX简单交易挖矿机器人",
+        "source": "https://github.com/fmzquant/strategies/blob/7853bb2bf262c4567ac238d3552d97f0e50cb801/FMEX%E7%AE%80%E5%8D%95%E4%BA%A4%E6%98%93%E6%8C%96%E7%9F%BF%E6%9C%BA%E5%99%A8%E4%BA%BA.md",
+        "original_status": "FMZ native offline replay pending",
+        "original_reason": "Deployment or host API references _G",
+        "status": "FMZ native offline replay pending",
+        "reason": "Deployment or host API references _G",
+        "selected_report": null,
+        "checks": [],
+        "pinned_document_sha256": "bdaffc6f2dbb3fba2ebfd9877a4ef80fa3310c550d4b17e7881f3b0470932ae4",
+        "review_disposition": "Pinned source hash verified. Prior dependency retained."
+      },
+      "published": {
+        "publisher_url": "https://www.fmz.com/strategy/171560",
+        "public_html_sha256": "3e0dfafa0c0e456cf73c160c71c0ee951a31ce076da45b9a22ac12628a64f38f",
+        "primitive_defaults": {
+          "MaxAmount": 1000,
+          "ProfitTime": 60,
+          "Fee": 0.05,
+          "PeriodTradeBack": 0.0001,
+          "CoverCost": 0.25,
+          "Intervel": 2,
+          "Url": "https://api.testnet.fmex.com"
+        },
+        "public_source_matches_pinned_ignoring_trailing_space": true,
+        "source_sha256": "94e7c2688a2540f5bea28413f9b14354351ec57dbb1bafbc1898c8cebc7277c3"
+      }
+    },
+    "359": {
+      "pinned": {
+        "id": 359,
+        "name": "FMEX简单排序挖矿机器人",
+        "source": "https://github.com/fmzquant/strategies/blob/7853bb2bf262c4567ac238d3552d97f0e50cb801/FMEX%E7%AE%80%E5%8D%95%E6%8E%92%E5%BA%8F%E6%8C%96%E7%9F%BF%E6%9C%BA%E5%99%A8%E4%BA%BA.md",
+        "original_status": "FMZ native offline replay pending",
+        "original_reason": "Deployment or host API references _G",
+        "status": "FMZ native offline replay pending",
+        "reason": "Deployment or host API references _G",
+        "selected_report": null,
+        "checks": [],
+        "pinned_document_sha256": "6e92795ff56562500264bd6af470875280c947f5646db37cdcf87d54a6fc3fa5",
+        "review_disposition": "Pinned source hash verified. Prior dependency retained."
+      },
+      "published": {
+        "publisher_url": "https://www.fmz.com/strategy/171042",
+        "public_html_sha256": "9d14d690221500ee795042f61b61344b729de19cd2c02e340feff0f6b0a83681",
+        "primitive_defaults": {
+          "Intervel": 2,
+          "Amount": 10,
+          "CoverProfit": -10,
+          "ProfitTime": 60,
+          "Url": "https://api.fmextest.net"
+        },
+        "public_source_matches_pinned_ignoring_trailing_space": true,
+        "source_sha256": "7898e07ca345d9e5ba3db3615eb0ced51093b8062432ba854245d35d8fc500d4"
+      }
+    }
+  },
+  "references": {
+    "trade_mining": "https://www.fmz.com/digest-topic/5834",
+    "sorting_mining": "https://www.fmz.com/digest-topic/5843",
+    "fmz_integer_truncation": "https://www.fmz.com/syntax-guide/fun/global/_n",
+    "legacy_adapter": "https://pkg.go.dev/gitlab.com/XiaoyeFang/GoEx@v1.0.6/fcoin"
+  },
+  "author_documented_reward_rules": {
+    "trade": {
+      "allocation": "One half daily turnover-share and one half 1440 per-minute shares, each minute assigned 1/2880 of the pair daily trade-unlock quota.",
+      "settlement": "Author article reports next-day credits combined after day-end. No actual executed market, eligible frozen creditor balance, per-account cap or credited amount was recovered.",
+      "source_parameters": "One-minute records, per-period allowance 0.0001 BTC, fee 0.05%, cover slip estimate 0.25. The last three inputs and MaxAmount never occur in executable source."
+    },
+    "sorting": {
+      "allocation": "One randomly-timed order-book snapshot per five minutes. The stated price-level shares are 1/4 each top level, 1/40 levels 2–5, 1/50 levels 6–10, 1/100 levels 11–15 per side.",
+      "per_side_weights_total": 0.5,
+      "source_reporting": "Only theoretical rank score stored. It includes planned quantities and 0.5/288 factor against its daily accounting base. No confirmed snapshot allocation or settlement receipt is read.",
+      "smallest_amount_for_positive_allocation_quantum": 100
+    }
+  },
+  "archival_evidence": {
+    "namespace": "Legacy FMEX perpetual BTCUSD_P adapter. Both authored defaults explicitly select different testnet domains.",
+    "current_network": [
+      {
+        "name": "live-358-depth",
+        "error": "curl: (6) Could not resolve host: api.testnet.fmex.com"
+      },
+      {
+        "name": "live-359-depth",
+        "error": "curl: (6) Could not resolve host: api.fmextest.net"
+      },
+      {
+        "name": "live-main-ticker",
+        "error": "curl: (6) Could not resolve host: api.fmex.com"
+      }
+    ],
+    "waypointAvailability": [
+      {
+        "name": "wb-358-depth",
+        "query": "api.testnet.fmex.com/v2/market/depth/L20/BTCUSD_P",
+        "target_date": "20200925",
+        "nearest_capture": null
+      },
+      {
+        "name": "wb-359-depth",
+        "query": "api.fmextest.net/v2/market/depth/L20/BTCUSD_P",
+        "target_date": "20200925",
+        "nearest_capture": null
+      },
+      {
+        "name": "wb-main-depth",
+        "query": "api.fmex.com/v2/market/depth/L20/BTCUSD_P",
+        "target_date": "20200925",
+        "nearest_capture": null
+      },
+      {
+        "name": "wb-main-ticker",
+        "query": "api.fmex.com/v2/market/ticker/BTCUSD_P",
+        "target_date": "20200925",
+        "nearest_capture": null
+      },
+      {
+        "name": "wb-main-candles",
+        "query": "api.fmex.com/v2/market/candles/M1/BTCUSD_P",
+        "target_date": "20200925",
+        "nearest_capture": null
+      }
+    ],
+    "publicFmzHistory": {
+      "http": 500,
+      "response": "Futures_FMex.BTC_USD.swap not found"
+    },
+    "tardisVenueMetadata": {
+      "http": 400,
+      "response_sha256": "9d5006245b073cc2e5bf07ec9cf0d2931ddab7de23840ad59d3d518d835c013a"
+    },
+    "qualification": "Neither other futures venues nor FCoin spot reproduces the two configured testnets, their matching engine, or the creditor program."
+  },
+  "diagnostics": {
+    "scope": "Unchanged JavaScript inside a local network-disabled AppContainer. Account, records and book are synthetic host fixtures solely to get past initialization and isolate runtime failures. No orders were placed on any exchange and no rewards are inferred.",
+    "cases": {
+      "358": {
+        "error": {
+          "name": "ReferenceError",
+          "code": null,
+          "message": "calcDepth is not defined"
+        },
+        "calls": [
+          [
+            "SetBase",
+            "https://api.testnet.fmex.com"
+          ],
+          [
+            "GetAccount"
+          ],
+          [
+            "SetContractType",
+            "swap"
+          ],
+          [
+            "SetMarginLevel",
+            0
+          ],
+          [
+            "GetOrders"
+          ],
+          [
+            "GetPosition"
+          ],
+          [
+            "GetRecords",
+            60
+          ]
+        ],
+        "amounts": [],
+        "branches": {
+          "calcDepth": "undefined",
+          "depth": "undefined",
+          "Amount": "undefined",
+          "CoverProfit": "undefined",
+          "nowPeriod": "undefined"
+        },
+        "persistentFields": {
+          "total_back": 0,
+          "init_value": 1
+        },
+        "placedOrders": 0
+      },
+      "359": {
+        "error": {
+          "name": "Error",
+          "code": "ERR_SCRIPT_EXECUTION_TIMEOUT",
+          "message": "Bounded VM reached 150 ms timeout"
+        },
+        "calls": [
+          [
+            "SetBase",
+            "https://api.fmextest.net"
+          ],
+          [
+            "GetAccount"
+          ],
+          [
+            "SetContractType",
+            "swap"
+          ],
+          [
+            "SetMarginLevel",
+            0
+          ],
+          [
+            "GetOrders"
+          ],
+          [
+            "GetPosition"
+          ],
+          [
+            "GetDepth",
+            16,
+            16
+          ]
+        ],
+        "amounts": [
+          [
+            0.1,
+            0,
+            0
+          ]
+        ],
+        "branches": {
+          "Amount": 10,
+          "depthLevels": 30,
+          "nonzeroPlannedLevels": 0,
+          "avg_num": 0,
+          "total_back": 0
+        },
+        "persistentFields": {
+          "total_back": 0,
+          "init_value": 1
+        },
+        "placedOrders": 0
+      }
+    }
+  },
+  "exact_next_requirements": [
+    "An author-proven #358 implementable body/configuration with calcDepth or actual alternative primary build; published parameters alone do not enable it.",
+    "An author-proven #359 deployment Amount giving a positive increment, or a published allocator correction; unchanged default cannot place the first order.",
+    "Chronological matched venue-specific minute volume/L2/trades/order and fill data, applicable fee and funding terms, actual random 5-minute snapshot timestamps and frozen creditor plus credited ledger evidence for net economics."
+  ]
+}
