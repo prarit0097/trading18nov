@@ -1,0 +1,381 @@
+{
+  "strategy_id": 4910,
+  "market": "ETH-USD-260925",
+  "official_publisher": "https://www.fmz.com/strategy/171038",
+  "scope": {
+    "start_utc": "2026-09-10T12:55:00+00:00",
+    "end_exclusive_utc": "2026-09-11T16:30:00+00:00",
+    "delivery_utc": "2026-09-25T08:00:00+00:00",
+    "coin_face_usd": 10,
+    "starting_eth": "1.6",
+    "leverage": 5,
+    "wallet_mode": "Isolated hedge",
+    "parameters": {
+      "Interval": 10,
+      "mnum": 20,
+      "initRatio": 0.5,
+      "dnum": 5
+    },
+    "fees": {
+      "maker": "0.0002",
+      "taker": "0.0005"
+    },
+    "margin_stress": "Every observed BBO midpoint expanded +/-5% by state. Assumed maintenance up to 5% of notional. Actual archived mark and private tier are not certified.",
+    "settlement": "No periodic perpetual funding in dated expiry futures. Daily 08:00 settlement applies only to cross margin; assumed isolated account. Delivery is outside the replay.",
+    "daily_setup": "Primary venue UTC+8 daily phase and 100 ms exchange call delay plus UTC and call-delay sensitivity. Book and trade timestamps are venue clocks with modeled 100 ms ticker visibility.",
+    "selection": "Original published regime thresholds switched from short to long on this exact book/candle interval.",
+    "venue_close_rule": "Hedge-mode closing orders are reduce-only and lower price-time priority remainders may be reduced by the venue.",
+    "valuation": "Mark-to-market drawdown uses observed BBO midpoints. Closed inverse P&L is settled from witnessed prices and quantities."
+  },
+  "references": {
+    "settlement": "https://www.okx.com/en-us/help/expiry-futures-daily-settlement-mechanism",
+    "reduce_only": "https://www.okx.com/en-ae/help/supplementary-information-for-the-upgrade-on-closing-and-tp-sl-orders-for",
+    "inverse_pnl": "https://www.okx.com/en-gb/help/expiry-futures-pnl-calculation-rules",
+    "quantity": "https://www.fmz.com/syntax-guide/struct/account"
+  },
+  "provenance": {
+    "source": {
+      "url": "https://www.fmz.com/strategy/171038",
+      "pinned_sha256": "e8c15d088cbb9ec303f5ca24baed5054aed6ce38f1a8d9a92341f42c8538ae96",
+      "publisher_sha256": "81a22fd0333ea66d8e83335a0627d4c2ffd5eb762a418022c366dc781c70d3c7",
+      "body_sha256": "012524098baf46503d96b666ce4ce392a897336d9aa291a8a6dba7e749a687fd"
+    },
+    "official_book": {
+      "10": {
+        "url": "https://static.okx.com/cdn/okx/match/orderbook/pro/L2/400lv/daily/20260910/ETH-USD-futureschain-L2orderbook-400lv-2026-09-10.tar.gz",
+        "sha256": "9bcaac018eb607ef2fa53314020cc12e6d648646d7d37589e464fdfe7abd6ba3",
+        "archive_rows_processed": {
+          "snapshot": 96,
+          "update": 1559520
+        },
+        "retained_depth_events": 611561,
+        "first_ms": 1789044780057,
+        "last_ms": 1789084799994
+      },
+      "11": {
+        "url": "https://static.okx.com/cdn/okx/match/orderbook/pro/L2/400lv/daily/20260911/ETH-USD-futureschain-L2orderbook-400lv-2026-09-11.tar.gz",
+        "sha256": "b4ff82210a295e6cacb520cd884f86cb3073649d1d02a01ce281115ad47c4959",
+        "archive_rows_processed": {
+          "snapshot": 66,
+          "update": 1418450
+        },
+        "retained_depth_events": 1020855,
+        "first_ms": 1789084800004,
+        "last_ms": 1789144199986
+      }
+    },
+    "independent_side_certificate": {
+      "official": {
+        "url": "https://static.okx.com/cdn/okx/match/orderbook/pro/L2/400lv/daily/20260901/ETH-USD-futureschain-L2orderbook-400lv-2026-09-01.tar.gz",
+        "sha256": "13fb31700d06eb306576d59e9567cac7b203769dbf344630dd6196af487b96e8",
+        "archive_rows_processed": {
+          "snapshot": 16,
+          "update": 218410
+        },
+        "retained_depth_events": 218426,
+        "first_ms": 1788220800004,
+        "last_ms": 1788235199944
+      },
+      "third_party_quotes_url": "https://datasets.tardis.dev/v1/okex-futures/quotes/2026/09/01/ETH-USD-260925.csv.gz",
+      "third_party_quotes_sha256": "31eeea2995aa9b15c706a35e7974c0e136fb60f326c2277a231b7e60b441a02e",
+      "same_timestamp_states": 15685,
+      "matched_published_bbo": 15685,
+      "matched_price_and_quantity": 15685,
+      "matched_inverted_bbo": 0
+    },
+    "official_trades": {
+      "url": "https://static.okx.com/cdn/okex/traderecords/trades/monthly/202609/ETH-USD-futureschain-trades-2026-09.zip?v=1001",
+      "sha256": "0922e29f1d2f6fc370047f54bbae5ece8688402c86b630ead489635021c009df",
+      "scoped_trades": 23317,
+      "official_candles_trade_reconciled": 4320
+    },
+    "official_candles": {
+      "aug": {
+        "url": "https://static.okx.com/cdn/okex/traderecords/candlesticks/monthly/202608/ETH-USD-futureschain-candlesticks-2026-08.zip",
+        "sha256": "ab113b4be31a11dc24f9fe108522765defbaf472984f37e3a31f734639a2b93d"
+      },
+      "sep": {
+        "url": "https://static.okx.com/cdn/okex/traderecords/candlesticks/monthly/202609/ETH-USD-futureschain-candlesticks-2026-09.zip",
+        "sha256": "63ee7214104b2af2b4aadf66a1bec71bed97049489d844caee000ea14ccd592e"
+      }
+    }
+  },
+  "verification": {
+    "source_worker_sha256": "b33c12ec29b700c6dec52254cde3092c832607475e3090ac3c9e65f99f4b802d",
+    "input_sha256": "b0386253535850a0c4b9036d50f83a75971cad522c06c7c78bc9929a43e4552b",
+    "full_depth_clocks_sha256": "bf32a89b0a760b8ee60a8d777dc9e95736a0a2dd9e1f023bd8e1c598a4a0f54c",
+    "repeat_identical": true,
+    "receipt_sha256": "720052605c6ab5338711ed532b8ffe0b1d6ff4892ae142e4de7e5da5f8a435a5",
+    "independent_verifier_sha256": "26768431c96bcf5f56d0babae2b0e17a3ce78af45e4ed4535de9b6af09db984b"
+  },
+  "results": [
+    {
+      "delay_ms": 100,
+      "daily_phase_ms": 57600000,
+      "closed_positions": 1,
+      "gross_wins": 0,
+      "net_wins": 0,
+      "closed_gross_eth": "-0.1610082999535771694490247533",
+      "closed_fees_eth": "0.0008931746568440043703833256697",
+      "closed_net_eth": "-0.1619014746104211738194080790",
+      "wallet_realized_gross_eth": "-0.1610082999535771694490247533",
+      "wallet_realized_net_eth": "-0.162258812236190393925610342",
+      "midpoint_marked_gross_eth": "-0.1932230812728230676664677393",
+      "midpoint_marked_net_eth": "-0.194473593555436292143053328",
+      "midpoint_marked_gross_drawdown_eth": "0.211196497141006264029795885",
+      "midpoint_marked_net_drawdown_eth": "0.212136756502159031999808264",
+      "isolated_relative_margin_surplus_bound": "0.02605330640414017422878372830",
+      "total_fees_eth": "0.001250512282613224476585582263",
+      "terminal_positions": [
+        {
+          "id": 2,
+          "side": 1,
+          "qty": 334,
+          "cost": 1.2677881378489868,
+          "entries": 334,
+          "exits": 0,
+          "gross": 0,
+          "fees": 0.0003573376257692202,
+          "opened": 1789135204000
+        }
+      ],
+      "terminal_orders": [],
+      "source_regimes": {
+        "11": 3871,
+        "10": 3872,
+        "30": 505,
+        "31": 504,
+        "20": 337,
+        "21": 336
+      },
+      "events_verified": {
+        "account": 9426,
+        "ticker": 18850,
+        "records": 18850,
+        "poll": 1682,
+        "hold": 1682,
+        "direction": 846,
+        "order": 16,
+        "fill": 189,
+        "maker": 141,
+        "taker": 48,
+        "reduce_prune": 3
+      },
+      "closed_ledger": [
+        {
+          "id": 1,
+          "side": -1,
+          "qty": 0,
+          "cost": "0E-29",
+          "entries": 478,
+          "exits": 478,
+          "gross": "-0.1610082999535771694490247533",
+          "fees": "0.0008931746568440043703833256697",
+          "opened": 1789045207782,
+          "closed": 1789135241960
+        }
+      ]
+    },
+    {
+      "delay_ms": 50,
+      "daily_phase_ms": 57600000,
+      "closed_positions": 1,
+      "gross_wins": 0,
+      "net_wins": 0,
+      "closed_gross_eth": "-0.1624108416639306889079120519",
+      "closed_fees_eth": "0.0007569798133365185132017114709",
+      "closed_net_eth": "-0.1631678214772672074211137634",
+      "wallet_realized_gross_eth": "-0.1624108416639306889079120519",
+      "wallet_realized_net_eth": "-0.163571913905678233934893392",
+      "midpoint_marked_gross_eth": "-0.2068628548196334699128200579",
+      "midpoint_marked_net_eth": "-0.208023927061381014939801398",
+      "midpoint_marked_gross_drawdown_eth": "0.228766893380377606739178077",
+      "midpoint_marked_net_drawdown_eth": "0.229636306128944497653425106",
+      "isolated_relative_margin_surplus_bound": "0.02606981402111457587452374223",
+      "total_fees_eth": "0.001161072241747545026981355566",
+      "terminal_positions": [
+        {
+          "id": 2,
+          "side": 1,
+          "qty": 453,
+          "cost": 1.7187255987700694,
+          "entries": 453,
+          "exits": 0,
+          "gross": 0,
+          "fees": 0.0004040924284110271,
+          "opened": 1789135241960
+        }
+      ],
+      "terminal_orders": [],
+      "source_regimes": {
+        "11": 3965,
+        "10": 3967,
+        "30": 522,
+        "31": 521,
+        "20": 348,
+        "21": 348
+      },
+      "events_verified": {
+        "account": 9672,
+        "ticker": 19342,
+        "records": 19342,
+        "poll": 1739,
+        "hold": 1739,
+        "direction": 874,
+        "order": 18,
+        "fill": 231,
+        "maker": 218,
+        "reduce_prune": 3,
+        "taker": 13
+      },
+      "closed_ledger": [
+        {
+          "id": 1,
+          "side": -1,
+          "qty": 0,
+          "cost": "0E-28",
+          "entries": 478,
+          "exits": 478,
+          "gross": "-0.1624108416639306889079120519",
+          "fees": "0.0007569798133365185132017114709",
+          "opened": 1789045238551,
+          "closed": 1789135241960
+        }
+      ]
+    },
+    {
+      "delay_ms": 200,
+      "daily_phase_ms": 57600000,
+      "closed_positions": 1,
+      "gross_wins": 0,
+      "net_wins": 0,
+      "closed_gross_eth": "-0.2314852682378672840725718013",
+      "closed_fees_eth": "0.001894409304847599072285050333",
+      "closed_net_eth": "-0.2333796775427148831448568516",
+      "wallet_realized_gross_eth": "-0.2314852682378672840725718013",
+      "wallet_realized_net_eth": "-0.233843084637965694160129649",
+      "midpoint_marked_gross_eth": "-0.2745231746030531635258135253",
+      "midpoint_marked_net_eth": "-0.276880991003151573613371373",
+      "midpoint_marked_gross_drawdown_eth": "0.293848961653811166675938947",
+      "midpoint_marked_net_drawdown_eth": "0.295985331210000601411228527",
+      "isolated_relative_margin_surplus_bound": "0.02668199627635676018034445841",
+      "total_fees_eth": "0.002357816400098410087557835022",
+      "terminal_positions": [
+        {
+          "id": 2,
+          "side": 1,
+          "qty": 430,
+          "cost": 1.630618546456191,
+          "entries": 430,
+          "exits": 0,
+          "gross": 0,
+          "fees": 0.0004634070952508109,
+          "opened": 1789135234240
+        }
+      ],
+      "terminal_orders": [],
+      "source_regimes": {
+        "11": 3696,
+        "10": 3696,
+        "30": 474,
+        "31": 473,
+        "20": 316,
+        "21": 315
+      },
+      "events_verified": {
+        "account": 8971,
+        "ticker": 17940,
+        "records": 17940,
+        "poll": 1578,
+        "hold": 1578,
+        "direction": 792,
+        "order": 20,
+        "fill": 173,
+        "maker": 133,
+        "reduce_prune": 1,
+        "taker": 40
+      },
+      "closed_ledger": [
+        {
+          "id": 1,
+          "side": -1,
+          "qty": 0,
+          "cost": "0E-27",
+          "entries": 696,
+          "exits": 696,
+          "gross": "-0.2314852682378672840725718013",
+          "fees": "0.001894409304847599072285050333",
+          "opened": 1789045238551,
+          "closed": 1789135219600
+        }
+      ]
+    },
+    {
+      "delay_ms": 100,
+      "daily_phase_ms": 0,
+      "closed_positions": 1,
+      "gross_wins": 0,
+      "net_wins": 0,
+      "closed_gross_eth": "-0.1601916234503621368616439437",
+      "closed_fees_eth": "0.001279105250764955934342972735",
+      "closed_net_eth": "-0.1614707287011270927959869164",
+      "wallet_realized_gross_eth": "-0.1601916234503621368616439437",
+      "wallet_realized_net_eth": "-0.161959191638280518543256635",
+      "midpoint_marked_gross_eth": "-0.2115163671166675399878364967",
+      "midpoint_marked_net_eth": "-0.213283935304585921669449188",
+      "midpoint_marked_gross_drawdown_eth": "0.235337341823607628205947364",
+      "midpoint_marked_net_drawdown_eth": "0.236794657090065553380986845",
+      "isolated_relative_margin_surplus_bound": "0.02605330640414017422878372830",
+      "total_fees_eth": "0.001767568187918381681612689780",
+      "terminal_positions": [
+        {
+          "id": 2,
+          "side": 1,
+          "qty": 515,
+          "cost": 1.9531707754104597,
+          "entries": 515,
+          "exits": 0,
+          "gross": 0,
+          "fees": 0.0004884629371534264,
+          "opened": 1789135228500
+        }
+      ],
+      "terminal_orders": [],
+      "source_regimes": {
+        "11": 2415,
+        "10": 2414,
+        "30": 1851,
+        "31": 1850,
+        "20": 421,
+        "21": 420
+      },
+      "events_verified": {
+        "account": 9372,
+        "ticker": 18742,
+        "records": 18742,
+        "poll": 4542,
+        "hold": 4542,
+        "direction": 2274,
+        "order": 17,
+        "fill": 202,
+        "maker": 172,
+        "taker": 30,
+        "reduce_prune": 1
+      },
+      "closed_ledger": [
+        {
+          "id": 1,
+          "side": -1,
+          "qty": 0,
+          "cost": "0E-29",
+          "entries": 478,
+          "exits": 478,
+          "gross": "-0.1601916234503621368616439437",
+          "fees": "0.001279105250764955934342972735",
+          "opened": 1789045207782,
+          "closed": 1789135224019
+        }
+      ]
+    }
+  ]
+}

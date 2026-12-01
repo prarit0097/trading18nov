@@ -1,0 +1,341 @@
+{
+  "coverage": [
+    [
+      5966,
+      "Pending · Hummingbot D-Man native clocks and DCA bookkeeping diverge",
+      "The published defaults select WLD and leave candle fields invalid when omitted. On confirmed official BTC/ETH archives, native executor wall-clock timestamps and full-frame dynamic spreads violate historical causality. A two-rung witness on each market delays the first native fill booking and misweights average entry. Historical maker admission, executable depth, and a predeclared causal configuration remain needed for P&L."
+    ]
+  ],
+  "results": [],
+  "pinned_commit": "3351adad0a09f6a57a202219d3e52fe794672421",
+  "hummingbot_primary_sources": {
+    "client_config.py": {
+      "sha256": "30021373812e03931b936f94492273285e562e52c8834c2448e240e154f8e4e0",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/client/config/config_data_types.py"
+    },
+    "controller_base.py": {
+      "sha256": "1ea9e474c8495373bba65ca8e1918e506a512548c6fd58ca5a2d3081e69b7ee2",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/controllers/controller_base.py"
+    },
+    "directional_trading_controller_base.py": {
+      "sha256": "6ad92a3a2948646dcf7ad2063d2639bc4e353c70b797ed58dc8dd40a781d6856",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/controllers/directional_trading_controller_base.py"
+    },
+    "dman_v3.py": {
+      "sha256": "b5fc4275c48db1bf1f1b38bc9e43fd160c1aed72636d8e78cb176ddb1fa7cd01",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/controllers/directional_trading/dman_v3.py"
+    },
+    "candles_data_types.py": {
+      "sha256": "985838f3c7d07d5cf62c83469284c8179ae60c0efc074dd3a0e929639a74243d",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/data_feed/candles_feed/data_types.py"
+    },
+    "executor_data_types.py": {
+      "sha256": "9f9c60a70e25e7dee4288bbfcef43a228ffe7e2ae544fd19943e5df4b09a3b1a",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/executors/data_types.py"
+    },
+    "dca_data_types.py": {
+      "sha256": "a360ee1acfc9442de39a5ccb132373b4a740db955f1c7c45366cddc50d648d53",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/executors/dca_executor/data_types.py"
+    },
+    "dca_executor.py": {
+      "sha256": "62c41c054e4bdb6519015c3667e54064d7e8bb4526d70e865f9947ebb9f0d29e",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/executors/dca_executor/dca_executor.py"
+    },
+    "dca_executor_simulator.py": {
+      "sha256": "afbc8293621b055072491d8438d4301408f94c32a29d75885ad2b4163c981261",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/backtesting/executors_simulator/dca_executor_simulator.py"
+    },
+    "backtesting_engine_base.py": {
+      "sha256": "850265b79f666c0df3e66ed4677b7156d81c413813b4559c8b526260abcfa308",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/backtesting/backtesting_engine_base.py"
+    },
+    "backtesting_data_provider.py": {
+      "sha256": "e1060d4bc0d32621aa7d58f87f37a649a609fe7dff9ed997bc4038533b9478e7",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/backtesting/backtesting_data_provider.py"
+    },
+    "position_data_types.py": {
+      "sha256": "54f4b904726db51de8ce7e0221f4c09e46b780aeb0b1dac15f7465fa246a563f",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/executors/position_executor/data_types.py"
+    },
+    "executor_validation.py": {
+      "sha256": "31ca6612070fdd46816625a93458e1a5e11709ce5a47c7f289f1bcc19999e09b",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy_v2/executors/validation.py"
+    },
+    "setup.py": {
+      "sha256": "5ba81093b7eee5e2c024e1bb6a7fc6700a05de3929af1c2f75efa0103e7e2514",
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/setup.py"
+    }
+  },
+  "runtime": {
+    "pydantic": "2.12.5",
+    "pandas": "2.2.3",
+    "numpy": "2.2.2",
+    "pandas_ta": "0.4.71b0"
+  },
+  "default_host_validation": {
+    "pair": "WLD-USDT",
+    "missing_candles": [
+      [
+        "connector"
+      ],
+      [
+        "trading_pair"
+      ]
+    ],
+    "explicit_none_boolean_rejected": [
+      [
+        "dynamic_order_spread"
+      ],
+      [
+        "dynamic_target"
+      ]
+    ],
+    "activation_bounds": null
+  },
+  "input_archives": {
+    "BTCUSDT-1m-2025-04-06.zip": {
+      "rows": 1440,
+      "sha256": "0f8f9b7aa34ca9ea8c0a560b602b5063d1dd61d69c100dfa0cba92dcf9e1b615",
+      "source": "https://data.binance.vision/data/futures/um/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2025-04-06.zip"
+    },
+    "BTCUSDT-1m-2025-04-07.zip": {
+      "rows": 1440,
+      "sha256": "6b90255bac52a2d8c9c668a1fe4fb218c451ba1545f393a782e1556f81f350bd",
+      "source": "https://data.binance.vision/data/futures/um/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2025-04-07.zip"
+    },
+    "BTCUSDT-3m-2025-04-06.zip": {
+      "rows": 480,
+      "sha256": "8355dd97a18d2826c49c464cb3d5749cac279795a22350d77f23872ccd78f4bf",
+      "source": "https://data.binance.vision/data/futures/um/daily/klines/BTCUSDT/3m/BTCUSDT-3m-2025-04-06.zip"
+    },
+    "BTCUSDT-3m-2025-04-07.zip": {
+      "rows": 480,
+      "sha256": "5828935a47660826eaf165ed0d884b1a5ca57f103e353787e7ec5ed695342b87",
+      "source": "https://data.binance.vision/data/futures/um/daily/klines/BTCUSDT/3m/BTCUSDT-3m-2025-04-07.zip"
+    },
+    "ETHUSDT-1m-2025-04-06.zip": {
+      "rows": 1440,
+      "sha256": "23f21ee3b604b1eb66f03554f47a01519be7df4329edb62a37e0b7422c57544f",
+      "source": "https://data.binance.vision/data/futures/um/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2025-04-06.zip"
+    },
+    "ETHUSDT-1m-2025-04-07.zip": {
+      "rows": 1440,
+      "sha256": "6d72e77f2b1e209723377a6ccefa80db8f90d821035f776092ce3e8c86cef111",
+      "source": "https://data.binance.vision/data/futures/um/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2025-04-07.zip"
+    },
+    "ETHUSDT-3m-2025-04-06.zip": {
+      "rows": 480,
+      "sha256": "94269222c9f965cec4d5b9b6b41cded649e670a21e943af89dbfe58f7c9d1825",
+      "source": "https://data.binance.vision/data/futures/um/daily/klines/ETHUSDT/3m/ETHUSDT-3m-2025-04-06.zip"
+    },
+    "ETHUSDT-3m-2025-04-07.zip": {
+      "rows": 480,
+      "sha256": "c93e919362d9b537dca3320ecc371c4725419c7097a8bf4ce2bec3fb64e3e2be",
+      "source": "https://data.binance.vision/data/futures/um/daily/klines/ETHUSDT/3m/ETHUSDT-3m-2025-04-07.zip"
+    }
+  },
+  "dated_witnesses": [
+    {
+      "symbol": "BTC-USDT",
+      "wall_clock": {
+        "decision_timestamp": 1743999300,
+        "first_signal": 1,
+        "spread_from_full_frame": "1.0",
+        "spread_from_decision_row": "1.0",
+        "author_3m_feature_timestamp": 1743999300,
+        "executor_timestamp": 1796083200,
+        "horizon_seconds": 71040,
+        "authored_horizon_seconds": 2700,
+        "close_reason": "TRAILING_STOP",
+        "simulator_terminal_bar_timestamp": 1744034520,
+        "maker_limit_prices": [
+          "77192.03070",
+          "75878.45260",
+          "65678.9050",
+          "57951.9750"
+        ],
+        "quote_per_level": [
+          "12.50000000000000000000000000",
+          "12.50000000000000000000000000",
+          "12.50000000000000000000000000",
+          "12.50000000000000000000000000"
+        ],
+        "take_profit_config_value": "0.02",
+        "executor_take_profit": null
+      },
+      "historical_clock_control": {
+        "decision_timestamp": 1743999300,
+        "first_signal": 1,
+        "spread_from_full_frame": "1.0",
+        "spread_from_decision_row": "1.0",
+        "author_3m_feature_timestamp": 1743999300,
+        "executor_timestamp": 1743999300,
+        "horizon_seconds": 2700,
+        "authored_horizon_seconds": 2700,
+        "close_reason": "TIME_LIMIT",
+        "simulator_terminal_bar_timestamp": 1744002000,
+        "maker_limit_prices": [
+          "77192.03070",
+          "75878.45260",
+          "65678.9050",
+          "57951.9750"
+        ],
+        "quote_per_level": [
+          "12.50000000000000000000000000",
+          "12.50000000000000000000000000",
+          "12.50000000000000000000000000",
+          "12.50000000000000000000000000"
+        ],
+        "take_profit_config_value": "0.02",
+        "executor_take_profit": null
+      },
+      "dynamic_spread_control": {
+        "decision_timestamp": 1743999300,
+        "first_signal": 1,
+        "spread_from_full_frame": "0.0144442958461841013118043264285006443969905376434326171875",
+        "spread_from_decision_row": "0.01376596797264849347808279844684875570237636566162109375",
+        "author_3m_feature_timestamp": 1743999300,
+        "executor_timestamp": 1796083200,
+        "horizon_seconds": 71040,
+        "authored_horizon_seconds": 2700,
+        "close_reason": "STOP_LOSS",
+        "simulator_terminal_bar_timestamp": 1744008360,
+        "maker_limit_prices": [
+          "77268.18389937097244682050780",
+          "77249.21018867750404276914036",
+          "77101.88490564586702307616969",
+          "76990.27484274311170512694949"
+        ],
+        "quote_per_level": [
+          "12.50000000000000000000000000",
+          "12.50000000000000000000000000",
+          "12.50000000000000000000000000",
+          "12.50000000000000000000000000"
+        ],
+        "take_profit_config_value": "0.02",
+        "executor_take_profit": null
+      },
+      "multi_level_fixture": {
+        "fixture_start": 1743984000,
+        "first_and_second_crossings": [
+          1743984120,
+          1743984240
+        ],
+        "booked_first_level": 1743984240,
+        "delay_seconds": 120,
+        "first_limit": "78239.6820",
+        "first_crossing_candle_close": "78236.1",
+        "separate_activation_control": {
+          "at_decision_live_admission": false,
+          "simulator_unchanged_with_0.0001_bound": true
+        },
+        "simulator_quote_weighted_break_even": "78083.0460",
+        "base_size_weighted_break_even": "78082.73178535606820461384153"
+      }
+    },
+    {
+      "symbol": "ETH-USDT",
+      "wall_clock": {
+        "decision_timestamp": 1743988860,
+        "first_signal": -1,
+        "spread_from_full_frame": "1.0",
+        "spread_from_decision_row": "1.0",
+        "author_3m_feature_timestamp": 1743988860,
+        "executor_timestamp": 1796083200,
+        "horizon_seconds": 81480,
+        "authored_horizon_seconds": 2700,
+        "close_reason": "TRAILING_STOP",
+        "simulator_terminal_bar_timestamp": 1743994020,
+        "maker_limit_prices": [
+          "1612.300690",
+          "1639.682420",
+          "1852.29350",
+          "2013.36250"
+        ],
+        "quote_per_level": [
+          "12.50000000000000000000000000",
+          "12.50000000000000000000000000",
+          "12.50000000000000000000000000",
+          "12.50000000000000000000000000"
+        ],
+        "take_profit_config_value": "0.02",
+        "executor_take_profit": null
+      },
+      "historical_clock_control": {
+        "decision_timestamp": 1743988860,
+        "first_signal": -1,
+        "spread_from_full_frame": "1.0",
+        "spread_from_decision_row": "1.0",
+        "author_3m_feature_timestamp": 1743988860,
+        "executor_timestamp": 1743988860,
+        "horizon_seconds": 2700,
+        "authored_horizon_seconds": 2700,
+        "close_reason": "TIME_LIMIT",
+        "simulator_terminal_bar_timestamp": 1743991560,
+        "maker_limit_prices": [
+          "1612.300690",
+          "1639.682420",
+          "1852.29350",
+          "2013.36250"
+        ],
+        "quote_per_level": [
+          "12.50000000000000000000000000",
+          "12.50000000000000000000000000",
+          "12.50000000000000000000000000",
+          "12.50000000000000000000000000"
+        ],
+        "take_profit_config_value": "0.02",
+        "executor_take_profit": null
+      },
+      "dynamic_spread_control": {
+        "decision_timestamp": 1743988860,
+        "first_signal": -1,
+        "spread_from_full_frame": "0.0139474326857969670168113651698149624280631542205810546875",
+        "spread_from_decision_row": "0.0182320920228902401405424171798586030490696430206298828125",
+        "author_3m_feature_timestamp": 1743988860,
+        "executor_timestamp": 1796083200,
+        "horizon_seconds": 81480,
+        "authored_horizon_seconds": 2700,
+        "close_reason": "TRAILING_STOP",
+        "simulator_terminal_bar_timestamp": 1743994020,
+        "maker_limit_prices": [
+          "1610.712464990352686316804307",
+          "1611.094369826348353702477543",
+          "1614.059748552902947520646185",
+          "1616.306247588171579201076974"
+        ],
+        "quote_per_level": [
+          "12.50000000000000000000000000",
+          "12.50000000000000000000000000",
+          "12.50000000000000000000000000",
+          "12.50000000000000000000000000"
+        ],
+        "take_profit_config_value": "0.02",
+        "executor_take_profit": null
+      },
+      "multi_level_fixture": {
+        "fixture_start": 1743984000,
+        "first_and_second_crossings": [
+          1743984120,
+          1743984720
+        ],
+        "booked_first_level": 1743984720,
+        "delay_seconds": 600,
+        "first_limit": "1577.88054",
+        "first_crossing_candle_close": "1577.71",
+        "separate_activation_control": {
+          "at_decision_live_admission": false,
+          "simulator_unchanged_with_0.0001_bound": true
+        },
+        "simulator_quote_weighted_break_even": "1574.72162",
+        "base_size_weighted_break_even": "1574.715283149448345035105316"
+      }
+    }
+  ],
+  "source_tree_check": {
+    "url": "https://api.github.com/repos/hummingbot/hummingbot/git/trees/3351adad0a09f6a57a202219d3e52fe794672421?recursive=1",
+    "authored_controller_config_paths": [],
+    "check_scope": "Publisher controller-config directory and strategy-named paths in the pinned tree. Configs exist outside the source tree for deployments."
+  },
+  "scope": "Actual pinned controller/config/simulator methods are executed against hash-verified Binance one- and three-minute archive bars. A minimal host supplies historical bars, market clock and price. The simulator does not recover maker queue, fees, leverage collateral or funding execution. Dates and flag choices are fixture controls. No closed-performance rows or P&L are emitted."
+}

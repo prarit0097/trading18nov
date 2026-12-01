@@ -1,0 +1,84 @@
+{
+  "coverage": [
+    [
+      6184,
+      "Pending · actual Curve rotation receipts, original policy and total economics unresolved",
+      "Both CRV and ZUN reward tokens from the prior measured window were fully sold. The combined September Odos payment separates the CRV branch but merges the ZUN and unrelated QUBY branch. A conservative observed cash subtotal excludes ZUN credit and charges known gas and the full shared router fee. The ex-ante rotation rule and full portfolio economics remain unverified."
+    ]
+  ],
+  "results": [],
+  "metrics": {
+    "crv_april": {
+      "opening_crv": "785.474997305684681381",
+      "selected_crv_sold": "702.161892809462823084",
+      "total_crv_sold": "1487.636890115147504465",
+      "wallet_ETH_total": "0.212560462043478866",
+      "share_of_single_fill_eth": "0.100328149534763528516564906744326991",
+      "gas_payer": "0x16c473448e770ff647c69cbe19e28528877fba1b"
+    },
+    "crv_september": {
+      "selected_crv_sold": "1505.850135686534729717",
+      "exact_distinct_branch_usdc_before_router_fee": "412.331775",
+      "lower_bound_allocating_whole_router_fee_usdc": "412.238681"
+    },
+    "zun_september": {
+      "original_zun_sold": "145.374924938637394222",
+      "batch_zun_sold": "1680.404934478072405560",
+      "exact_zun_weth_before_merge": "0.070268106574890521",
+      "unrelated_quby_weth_before_merge": "0.152797727767911745",
+      "merged_usdc_before_router_fee": "518.607446",
+      "original_lot_proportional_usdc_non_identifying": "14.1317539046945171068247016411075676"
+    },
+    "batch": {
+      "wallet_usdc": "930.846127",
+      "shared_router_fee_usdc": "0.093094",
+      "holder_gas_eth": "0.001604929268520047"
+    },
+    "conservative_observed_incentive_subtotal": {
+      "holder_gas_receipts": 30,
+      "approval_gas_eth": "0.004122961711575917",
+      "all_included_gas_eth": "0.084905018374597947",
+      "dated_gas_mark_usdc": "309.243497893802881586314079033753003",
+      "native_cash_net_eth": "0.055889533521065234516564906744326991",
+      "stable_cash_lower_bound_usdc": "842.990980",
+      "dated_incremental_net_usdc_equivalent": "1011.07022281190511945174221965288854"
+    },
+    "locked_capital": {
+      "crv": "66046.619131169069701408",
+      "selected_prior_block_marks_usd": {
+        "19418606": "53749.68047373419939393977247808",
+        "20235181": "16915.47239822072216948546969504",
+        "20726530": "18116.25409225306341529422228960",
+        "25221485": "14063.30661159983001152080544000"
+      },
+      "withdraw_gas_eth": "0.000247731917137325",
+      "withdraw_block": 25221486
+    }
+  },
+  "evidence_file": "curve-gauge-6184-liquidations-evidence.json",
+  "evidence_sha256": "fadbcf03e1016f05e02cafba32a981dbb58300b0cebb0b8591e37481c26717e0",
+  "sources": {
+    "catalogue": "https://docs.curve.finance/protocol/gauge/incentives/",
+    "gauge_controller": "https://docs.curve.finance/developer/gauges/gauge-controller/",
+    "classic_votemarket": "https://classic.votemarket.org/whitepaper.pdf",
+    "odos": "https://github.com/odos-xyz/odos-router-v2/blob/main/contracts/OdosRouterV2.sol",
+    "cow": "https://github.com/cowprotocol/contracts/blob/main/src/contracts/GPv2Settlement.sol",
+    "zun_token": "https://zunamilab.gitbook.io/zunami-docs/governance-and-zun-token/zun-token",
+    "eth_oracle": "https://data.chain.link/feeds/ethereum/mainnet/eth-usd",
+    "usdc_oracle": "https://data.chain.link/feeds/ethereum/mainnet/usdc-usd",
+    "crv_oracle": "https://etherscan.io/address/0xcd627aa160a6fa45eb793d19ef54f5062f20f33f",
+    "account_history": "https://eth.blockscout.com/api/v2/addresses/0x26de224cbe06fd4321ce5747a176cbbd24773beb/token-transfers",
+    "apr_crv_sale": "https://eth.blockscout.com/tx/0xf238c7d2e868dce47d8d488e09dcc52d1d56ba1973b8e7c8bad7d519296cea26",
+    "sep_crv_zun_quby_sale": "https://eth.blockscout.com/tx/0x25016ef1180d59b30ca5d10cfe81a5f0fe5f25f50c20e631324b5401ecbde4ac",
+    "escrow_withdrawal": "https://eth.blockscout.com/tx/0xfe3c349801b88015d37e4e776e33a35335ad1e84ac995c753924a2d1360965ca",
+    "primary_rpc": "https://docs-demo.quiknode.pro/",
+    "independent_rpc": "https://eth.drpc.org"
+  },
+  "boundaries": {
+    "analysis_scope": "March 12–July 4, 2024 observed vote/claim window, with its later directly observed reward conversions through September 11. Later ZUN claims and unrelated QUBY are outside the original economic subtotal.",
+    "costs": "Published receipts include 23 paid vote and claim transactions, five holder approvals and two holder-paid swaps. Both CoW solvers paid their own gas. Use prior-block Chainlink ETH/USD divided by USDC/USD for native cash and gas marks. Native ETH and stable USDC amounts remain separate in cash accounting. The September shared aggregate router fee and whole transaction gas are charged to the subtotal conservatively. Unobserved offchain and capital costs remain unmeasured.",
+    "allocation": "April sold the full starting CRV inventory and all first-three selected claim lots at one fill price, so the sold quantities share the single observed unit price. September sold all remaining selected CRV and all accrued ZUN at once. ZUN pre-merge WETH is directly observed. An illustrative split of the common ZUN/QUBY route uses exact WETH shares and the original ZUN lot’s token share. It is omitted entirely from the conservative subtotal.",
+    "baseline": "A no-vote reference keeping the same pre-existing veCRV lock has zero new vote incentive transfer from these gauges and skips the observed incremental execution gas. This reference cancels shared CRV principal exposure. It does not compare against retaining the prior vote or another dynamic selection, and does not estimate opportunity or funding cost. The original source defines mechanisms without an ex-ante eligible gauge list, selection rule or terminal unwind rule.",
+    "collateral": "The same 66,046.619131169069701408 CRV principal was withdrawn in June 2026. Sparse prior-block USD marks illustrate exposure, including 53,749.68 at the first vote and 16,915.47 near the July last claim. Locked principal was not sold in that receipt. The marks cannot support marked drawdown or strategy portfolio metrics."
+  }
+}
