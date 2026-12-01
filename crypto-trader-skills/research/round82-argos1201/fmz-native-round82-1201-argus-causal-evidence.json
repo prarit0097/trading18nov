@@ -1,0 +1,217 @@
+{
+  "chart": {
+    "limits": "Author chart panels have grouped transaction-volume marks. Three marks occur with the same position side before and after their bins. Neither 19 side blocks nor 22 volume bins supplies an exact transaction count or timestamp. A terminal visible short requires a closing fill or explicit marked-only treatment.",
+    "raster_summary": {
+      "orange_activity_bins": 22,
+      "same_side_activity_bin_pixel_ranges": [
+        [
+          942,
+          947,
+          "long"
+        ],
+        [
+          954,
+          959,
+          "long"
+        ],
+        [
+          2212,
+          2217,
+          "short"
+        ]
+      ],
+      "side_regimes": {
+        "long": 9,
+        "short": 10
+      },
+      "terminal_visible_side": "short"
+    },
+    "sha256": "0e23627ecbfd523955cdacd476ccdb61e3a6d313cfa5a20c383aacbe6aafa50a",
+    "visible_publisher_marked_performance": {
+      "displayed_marked_max_drawdown_pct": 22.283,
+      "displayed_marked_return_pct": 66.802,
+      "initial_value": 10000
+    }
+  },
+  "coverage": [
+    [
+      1201,
+      "Pending · Argus signal history and original fills remain unrecovered",
+      "Exact FMZ predicates and market tape verified. Source-derived tests confirm strict prior-bar thresholds and that score availability can change the decision at an identical candle. The provider chart and one undated rounded BTC card do not reconstruct the hourly feed. The author chart ends short and its grouped activity includes same-side bins. Wayback original and legacy-host probes yielded no score series."
+    ]
+  ],
+  "diagnostics": {
+    "purpose": "Source-derived predicate checks only. The fixtures are not Argus historical scores or native fills.",
+    "same_news_timestamp_causality": {
+      "score_arrives_after_decision": {
+        "commands": [],
+        "decision_clock_relative_ms": 3600000,
+        "news_timestamp_relative_ms": 3599990,
+        "score_as_of_decision": "0.5",
+        "score_available_relative_ms": 3600001
+      },
+      "score_arrives_before_decision": {
+        "commands": [
+          "SPK"
+        ],
+        "decision_clock_relative_ms": 3600000,
+        "news_timestamp_relative_ms": 3599990,
+        "score_as_of_decision": "0.7",
+        "score_available_relative_ms": 3599999
+      }
+    },
+    "synthetic_gate_cases": {
+      "consecutive_high_can_raise_same_command_again": [
+        "SPK"
+      ],
+      "consecutive_low_can_raise_same_command_again": [
+        "BPK"
+      ],
+      "first_bar_has_no_prior": [],
+      "long_warmup_prior": [
+        "BPK"
+      ],
+      "older_high_excluded_at_6": [
+        "SPK"
+      ],
+      "older_low_excluded_at_11": [
+        "BPK"
+      ],
+      "older_low_included_at_10": [],
+      "prior_high_tied": [],
+      "prior_low_tied": [],
+      "short_warmup_prior": [
+        "SPK"
+      ],
+      "threshold_high_strict": [],
+      "threshold_low_strict": []
+    }
+  },
+  "documentation": {
+    "current_runtime_limits": "Current docs distinguish an AUTOFILTER model allowing bare commands from an add/reduce mode requiring explicit lots. Archived source has bare SPK/BPK and no AUTOFILTER. Original runtime/report settings are missing, so no implicit repeat filtering, sizing or exact native execution presumed.",
+    "data_timing": "FMZ custom data's time key is an epoch millisecond as-of lookup. Provider prediction endpoint labels its time field as the last input news timestamp. That field does not certify when the probability became visible or whether it was later revised.",
+    "direction_commands": {
+      "BPK": "buy to close short and open long",
+      "SPK": "sell to close long and open short"
+    },
+    "example_asset": {
+      "contents": "Generic documentation test values, string and lists.",
+      "rows": 3,
+      "url": "https://www.fmz.com/upload/asset/32bf73a69fc12d36e76.json"
+    },
+    "mylang_hv_lv": "Previous periods only. The first bar has no historical extremum. Use available prior bars during warmup.",
+    "provider_btc_screenshot": {
+      "approximate_raw_centers": [
+        "0.4906",
+        "0.5094"
+      ],
+      "approximate_rounded_ranges": [
+        [
+          "0.490575",
+          "0.490625"
+        ],
+        [
+          "0.509375",
+          "0.509425"
+        ]
+      ],
+      "limits": "Manual transcript. Absolute-value display and rounding lose the signed raw value and the capture is undated.",
+      "neutral_display_pct": "1.88",
+      "sha256": "43c91abf6cf6962e5d67136a1d1325c8ebd6008b84566073e76b242c3fc7dd3e",
+      "visible_relative_age": "3 minutes ago"
+    }
+  },
+  "market_input": {
+    "first_utc": "2019-09-30T00:00:00+00:00",
+    "last_utc": "2020-04-23T00:00:00+00:00",
+    "missing_hour_slots": 2,
+    "rows": 4943,
+    "sha256": "b0afccb0f74878ba470976d0ce31c64fd6d1c47e96eeb3441998738ef359b44b"
+  },
+  "results": [],
+  "retrieval": {
+    "common_crawl_attempts": {
+      "cc_2019-51_quant.la": 502,
+      "cc_2019-51_quantinfo.com": 502,
+      "cc_2020-10_quant.la": 503,
+      "cc_2020-10_quantinfo.com": 503,
+      "cc_2020-16_quant.la": 503,
+      "cc_2020-16_quantinfo.com": 503,
+      "cc_2020-24_quant.la": 503,
+      "cc_2020-24_quantinfo.com": 503,
+      "cc_2021-04_quant.la": 503,
+      "cc_2021-04_quantinfo.com": 503
+    },
+    "legacy_live_attempts": {
+      "quantla_history": "URLError",
+      "quantla_legacy_history": "URLError",
+      "quantla_predict": "URLError"
+    },
+    "live_bitcoin_history": {
+      "http_status": 404,
+      "sha256": "b87f19bb25582eedc11b7c4333c85fab6ca8f82c8cbb9a540784d225656147ec"
+    },
+    "live_provider_news_search": {
+      "http_status": 404
+    },
+    "qualification": "HTTP gateway errors and timeouts establish no index contents. The checked successful Wayback queries expose no raw hourly score rows.",
+    "wayback_exact_prior": {
+      "returned_historical_score_urls": 0
+    },
+    "wayback_legacy_host_prefix": {
+      "probe_url": "https://web.archive.org/cdx/search/cdx?url=quant.la%2FAPI%2FArgus%2Fhistory%2A&output=json&filter=statuscode%3A200",
+      "returned_historical_score_urls": 0
+    },
+    "wayback_quantinfo_prefix": {
+      "probe_url": "https://web.archive.org/cdx/search/cdx?url=quantinfo.com%2FAPI%2FArgus%2F%2A&output=json&filter=statuscode%3A200",
+      "returned_historical_score_urls": 0
+    },
+    "wayback_wider_capture": {
+      "capture_utc_timestamp_string": "20190820170859",
+      "only_argus_url": "https://www.quantinfo.com/Argus/"
+    }
+  },
+  "source_evidence": {
+    "archive_revision": "7853bb2bf262c4567ac238d3552d97f0e50cb801",
+    "archived_document_sha256": "b7f39f85d896f2e42923f87a96c01e576d7ca520b834e80e35ba3e1a0566630a",
+    "authored_feed_url": "https://www.quantinfo.com/API/Argus/history?symbol=比特币",
+    "config": {
+      "basePeriod": "1h",
+      "pair": "Bitfinex BTC/USD",
+      "period": "1h",
+      "source_window_end": "2020-04-21 23:59:00",
+      "source_window_start": "2019-10-01 00:00:00",
+      "stated_timezone": null
+    },
+    "extracted_source_sha256": "b8f48d7ad477e471f3e7de5f125c9c03c5e9ec716b8907a6a60247882e84b4a2",
+    "gates": [
+      [
+        ">",
+        "HV",
+        5,
+        "0.6",
+        "SPK"
+      ],
+      [
+        "<",
+        "LV",
+        10,
+        "0.4",
+        "BPK"
+      ]
+    ],
+    "publication_contains_no_terminal_flatten_no_qty_and_no_autofilter": true,
+    "publisher_source_matches_extracted_archive": true
+  },
+  "sources": {
+    "author_publication": "https://www.fmz.com/strategy/201665",
+    "bitfinex_candle_request": "https://api-pub.bitfinex.com/v2/candles/trade%3A1h%3AtBTCUSD/hist?start=1569801600000&end=1587600000000&sort=1&limit=10000",
+    "contemporaneous_custom_data_reference": "https://www.fmz.com/bbs-topic/5447",
+    "mylanguage_reference": "https://www.fmz.com/doc/2569",
+    "provider_2018_system_article": "https://www.quantinfo.com/Article/View/817.html",
+    "provider_ui": "https://www.quantinfo.com/Argus/",
+    "published_equity_chart": "https://www.fmz.com/upload/asset/2440e3472cba14cd778.png",
+    "published_provider_screenshot": "https://www.fmz.com/upload/asset/18bc0cc19ceb00d6bc9.png"
+  },
+  "strategy_id": 1201
+}

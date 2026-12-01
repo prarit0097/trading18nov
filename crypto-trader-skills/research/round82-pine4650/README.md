@@ -1,0 +1,11 @@
+# FMZ #4650 Pine stop and target order evidence
+
+The pinned script and the 2023 FMZ archive match. Its long order uses the declared default size and a limit 5% below the three-day OHLC4 average. The two opposite planned orders pass literal zero quantity, and the script cancels them while the position reads flat. The published chart shows a terminal short, a 59-event field and a marked loss. The zero-reject and close-only interpretations cannot each explain the published short from a flat start. [FMZ publication](https://www.fmz.com/strategy/431665) · [2023 archive](https://web.archive.org/web/20231206180135id_/https://www.fmz.com/strategy/431665)
+
+FMZ describes separate close-based and real-time model clocks. The public lower-level adapter makes no orders on the eight direct zero tests. This verifies its direct numeric argument behavior. The 2023 Pine planner's eligibility and sizing before it calls the adapter remain unresolved. [FMZ Pine reference](https://www.fmz.com/doc/9293) · [Public Pine adapter](https://www.fmz.com/strategy/358374)
+
+The Binance USD-M record confirms a first BTC seller print below the completed-day threshold on 9 February 2023. No seller print crossed the causal rolling-threshold alternative that day. Both clocks crossed for ETH at different times. The comparison uses an explicitly declared UTC session and equal-time aggregate sequence ordering. The verified values indicate market price eligibility. Fill status, queue, order amendment availability and path after entry are missing.
+
+For byte reproduction use the existing Round68 raw captures `4650.md`, `publisher-2023.pine`, `publisher.png`, `fmz-native-current.js` and the adapter verifier. The historical Pine text is extracted by `round68-4650/exact_publisher.py`. Download the four files and checksum references listed in `futures_archive_manifest` into a scratch folder alongside the canonical JSON. Running the Round68 `verify_adapter_zero.cjs` in that folder regenerates `adapter-zero-receipt.json`.
+
+Run `python verify_pine4650_clocks.py --folder <scratch>` to check the reference JSON and `python independently_verify_pine4650_clocks.py --folder <scratch>` to recheck the thresholds with integer-cent arithmetic. The campaign has no scored P&L, win rate or drawdown for this strategy.

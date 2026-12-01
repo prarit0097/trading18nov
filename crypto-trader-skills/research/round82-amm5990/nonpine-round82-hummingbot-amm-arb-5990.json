@@ -1,0 +1,629 @@
+{
+  "id": 5990,
+  "result_class": "historical conditional replay, no venue submission",
+  "coverage": [
+    [
+      5990,
+      "Tested \u00b7 historical conditional ETH route",
+      "Exact official AMM decision and detached connector methods. First eligible 1 ETH alternate Uniswap/Binance route loses after fees. Next-block inclusion, relay, market-order latency and gas cap are modeled. Original Binance\u2013Balancer startup mock has no authenticated deployment."
+    ]
+  ],
+  "gateway_pool_registry": {
+    "fixture": {
+      "scope": "Explicit operator-preconfigured state for historical replay only",
+      "hummingbot_market_connector": "ethereum-mainnet",
+      "ethereum_mainnet_swap_provider": "uniswap/amm",
+      "mainnet_pool_registry_entry": {
+        "connector": "uniswap",
+        "type": "amm",
+        "network": "mainnet",
+        "baseSymbol": "WETH",
+        "quoteSymbol": "USDT",
+        "address": "0x0d4a11d5eeaac28ec3f61d100daf4d40471f1852",
+        "baseTokenAddress": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "quoteTokenAddress": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+        "feePct": 0.3
+      },
+      "published_default_registry_has_this_pair": false,
+      "published_route": "POST /trading/amm/execute-swap",
+      "resolution": "Native Python omits poolAddress. Gateway resolves the operator-configured pool by chain, network, connector, AMM kind and token symbols. Wallet and token allowance are assumed for this offline case.",
+      "no_network_or_account_change_performed": true
+    },
+    "pinned_source_digests": {
+      "gateway_http_client.py": "cd16faf8b48ea8444e8ad92e7f897c45fe5e6472be3c22ea4c27808c0e4f4fd5",
+      "gw-pool-routes-v217.ts": "a5c7651e568755c808322f55fb3f57469248333ceacb975f012da8950dfc7101",
+      "gw-trading-common-v217.ts": "091e30b771cb9da9cb811ff93b2b693353c65197953ad67003d4e767e00ee4b4",
+      "gw-pool-service-v217.ts": "bd58b7ff6518b9d0e5df1ca89c4dc19ae3a3b1463a468e00db66810dfcc4a504",
+      "gw-mainnet-pools-v217.json": "b72225e9cbb802f5b9543a9e46fb4c817130e9cfcc62bf49f69a2d51833c276f"
+    },
+    "documented_pool_registry": "https://hummingbot.org/gateway/commands/"
+  },
+  "source": {
+    "engine_pin": "3351adad0a09f6a57a202219d3e52fe794672421",
+    "gateway_v217_pin": "f23e91670781fba75eb023edecaf2d992f0918aa",
+    "pin_sha256": {
+      "amm_arb.py": "4eed533ef678cea6c091f03e4fb26e3cbbadbd98f0013fd4cb95507ddf89a0af",
+      "amm_arb_config_map.py": "3a599c4d4d69635cc63629e91b95fad8f7b96857c15eb702a512556baffa2242",
+      "data_types.py": "6f0879e97dcade824cd315a2d81dd77f9511fa4815fa12ab63d6a7896d7a05f6",
+      "start.py": "7f902744142ed00c8b9fa97bf5ce61d87e6c3cc940e32c1e8ddf98e42bd0f566",
+      "utils.py": "7bee23ccbea90b8ab47f8a2099f857c13d3c75f4474b4466d82bc1ed119c89c6",
+      "template.yml": "7ee23dc9fd99ef2176d8bacea86b57175fba8455c832b4fd0c83d9952adaa8bf",
+      "gateway.py": "37acb9d7bd931b80f9a6bfced47d4620f38ac683d060f9d2305d966d462b50fd",
+      "gateway_base.py": "f120162ada95e6b5df33ca22f4b7c938be26520db8522422e6ef1b81284b4262",
+      "test_amm_arb_start.py": "dff0088f6c709d63fa64313b53c33fa18d2bf7c99e1d2d7c268c4a9fba107586",
+      "gateway-uniswap-v217.yml": "ea9ab3089545542db942891c0700cd3cae5020f4379b77cdc032f694145cffba",
+      "gw-execute-swap-v217.ts": "58ae32210a2fa640a0f14dc305b3ae5b5a758d4a9e706504eb35e23a7a054338",
+      "gw-quote-swap-v217.ts": "5ab8705c7417cfa0fab2d9fd1fde4d6601038d29062a6788ec947f60661c0425"
+    },
+    "strategy": "https://github.com/hummingbot/hummingbot/tree/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy/amm_arb",
+    "publisher_startup_mock": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/test/hummingbot/strategy/amm_arb/test_amm_arb_start.py",
+    "official_strategy_docs": "https://hummingbot.org/strategies/v1-strategies/amm-arbitrage/",
+    "official_connector_docs": "https://hummingbot.org/exchanges/gateway/uniswap/",
+    "official_gateway": "https://github.com/hummingbot/gateway/tree/f23e91670781fba75eb023edecaf2d992f0918aa/src/connectors/uniswap",
+    "actual_original_defaults": {
+      "strategy": "amm_arb",
+      "connector_1": null,
+      "connector_2": null,
+      "market_1": null,
+      "market_2": null,
+      "amount": null,
+      "min_profitability_pct": 1,
+      "cex_slippage_buffer_pct": 0,
+      "amm_slippage_buffer_pct": 1,
+      "concurrent_submission": false,
+      "rate_oracle_enabled": true
+    },
+    "startup_unit_test_parameters": {
+      "strategy": "amm_arb",
+      "connector_1": "binance",
+      "market_1": "ETH-USDT",
+      "connector_2": "balancer",
+      "market_2": "ETH-USDT",
+      "order_amount": "1",
+      "min_profitability": "10",
+      "market_1_slippage_buffer": "1",
+      "market_2_slippage_buffer": "0"
+    },
+    "scope_conclusion": "Authored native arbitrage logic and orders. The startup test mocks Binance and Balancer, and patches startup plumbing. No executable original Balancer deployment, date, pool, wallet funding, or fill receipt was established. The production template asks the operator to supply connector, pair and amount."
+  },
+  "historical_scope": {
+    "purpose": "One unchanged decision-body and actual detached connector-wire engineering witness, not an estimated win probability or performance forecast",
+    "date_selection": "March 1 selected before exploring AMM outcomes to reuse an already pinned independent Binance spot tape originally used for ID 5978, which had a different selection rule and strategy. Engine evaluates all eligible one-second ticks until the first one qualifying; no margin threshold or size sweep.",
+    "timeframe": "2026-03-01 22:13:08.250 to 22:13:12.250 UTC",
+    "mainnet_chain_id": 1,
+    "factory": "0x5c69bee701ef814a2b6a3edd4b1652cb9cc5aa6f",
+    "pool": "0x0d4a11d5eeaac28ec3f61d100daf4d40471f1852",
+    "token0": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+    "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+    "onchain_archival_provider": "https://eth.drpc.org",
+    "chain_blocks": [
+      24558867,
+      24566043
+    ],
+    "pool_sync_events": 1367,
+    "seconds_with_visible_quote": 86398,
+    "selected_inputs": {
+      "second": 1772403188,
+      "market_1_direction": "SELL",
+      "raw_net_before_gas": "0.01455660646701094368840855644",
+      "bid": "1963.17",
+      "ask": "1963.33",
+      "ask_qty": "0.072",
+      "bid_qty": "4.4378",
+      "book_row": {
+        "exchange": "binance",
+        "symbol": "ETHUSDT",
+        "timestamp": "1772403187967692",
+        "local_timestamp": "1772403187969709",
+        "ask_amount": "0.072",
+        "ask_price": "1963.33",
+        "bid_price": "1963.17",
+        "bid_amount": "4.4378"
+      },
+      "pool_buy_quote": "1933.067921",
+      "pool_sell_quote": "1920.442559",
+      "visible_sync": {
+        "address": "0x0d4a11d5eeaac28ec3f61d100daf4d40471f1852",
+        "topics": [
+          "0x1c411e9a96e071241c2f21f7726b17ae89e3cab4c78be50e062b03a9fffbbad1"
+        ],
+        "data": "0x0000000000000000000000000000000000000000000000c720a78388661bad2b0000000000000000000000000000000000000000000000000000066fd73e144e",
+        "blockHash": "0x068e417606ee99dc3cb7b0e2437e668133d2b334769ace0f695c9e96ba1f9b5f",
+        "blockNumber": "0x176d701",
+        "blockTimestamp": "0x69a4b9c7",
+        "transactionHash": "0xce2ac545e6daaa5bb37fb89d25bc769a67029f1af36b1382a76f58651a3796b1",
+        "transactionIndex": "0x1f",
+        "logIndex": "0xe5",
+        "removed": false
+      }
+    },
+    "corroborating_actual_public_transaction": "https://etherscan.io/tx/0x2922878abb6d7f8a1248081fb916ff28ce22ba34d72976b4ef97c79d7562f184",
+    "observed_effect": "A genuine same-pool transaction changed the Router02 one-WETH exact-output cost between quote block 24565508 and target block 24565509 from 1933.067921 to 1964.167661 USDT. The public receipt belongs to the historical pool move.",
+    "fixture": "Pin documented Uniswap classic AMM on Ethereum and Binance spot. Equivalent ETH/WETH underlying with common USDT quote. Size one from publisher unit mock, operator-supplied venues, original default 1% edge and source buffer defaults. Start with 2000 USDT and 2 base assets per venue, plus separate reserved gas. The compatible operator state preregisters the exact WETH/USDT pool, which the published template omits. ERC-20 allowance already available. ETH and WETH inventory stay in their initial venues except for the two matched orders. Rebalancing transfers or costs are outside this first cycle."
+  },
+  "wire_and_settlement": {
+    "selected_params": {
+      "connector_1": "binance",
+      "connector_2": "ethereum-mainnet",
+      "market_1": "ETH-USDT",
+      "market_2": "WETH-USDT",
+      "order_amount": "1",
+      "min_profitability": "1",
+      "market_1_slippage_buffer": "0",
+      "market_2_slippage_buffer": "1",
+      "concurrent_orders_submission": false,
+      "rate_oracle_enabled": true,
+      "quote_conversion_rate": "1",
+      "gas_token": "ETH",
+      "gas_price": "2000"
+    },
+    "native_edge": {
+      "cex_buy": "-0.02285116508194681299813906151",
+      "cex_sell": "0.01452591915009028046107002525"
+    },
+    "ledger": [
+      {
+        "order": "diagnostic-leg-1",
+        "submitted_us": 1772403188250000,
+        "venue": "ethereum-mainnet",
+        "tracked_limit": "1952.398600",
+        "economic_cash_usdt": "-1964.167661",
+        "asset_movement": "1",
+        "receipt_us": 1772403192000000,
+        "completed": true
+      },
+      {
+        "order": "diagnostic-leg-2",
+        "venue": "binance",
+        "submitted_us": 1772403192000000,
+        "tracked_market_price_argument": "1963.17",
+        "economic_cash_usdt": "1964.930078",
+        "asset_movement": "-1",
+        "receipt_us": 1772403192250000,
+        "completed": true
+      }
+    ],
+    "chain": {
+      "router_address": "0x7a250d5630b4cf539739df2c5dacb4c659f2488d",
+      "path": [
+        "0xdac17f958d2ee523a2206206994597c13d831ec7",
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      ],
+      "blocks": {
+        "24565508": {
+          "header": {
+            "number": "0x176d704",
+            "timestamp": "0x69a4b9eb",
+            "hash": "0x5e85948d416e75013c3121ace440f3170e59afabec9be16ee821f3e1fc26c34f",
+            "parentHash": "0x386093f184783a83b42c0d1cac95daba030e99fc30bfac79f20f870667b56751",
+            "baseFeePerGas": "0x5523ff1",
+            "gasUsed": "0x2216df5",
+            "gasLimit": "0x3946be0"
+          },
+          "router_exact_out_words": [
+            32,
+            2,
+            1933067921,
+            1000000000000000000
+          ]
+        },
+        "24565509": {
+          "header": {
+            "number": "0x176d705",
+            "timestamp": "0x69a4b9f7",
+            "hash": "0x17fd99acdef52ccd59d3216885fb0666b5e9064f72b9f109b0853121e88aca5c",
+            "parentHash": "0x5e85948d416e75013c3121ace440f3170e59afabec9be16ee821f3e1fc26c34f",
+            "baseFeePerGas": "0x572a986",
+            "gasUsed": "0xf10172",
+            "gasLimit": "0x3938700"
+          },
+          "router_exact_out_words": [
+            32,
+            2,
+            1964167661,
+            1000000000000000000
+          ]
+        },
+        "24565510": {
+          "header": {
+            "number": "0x176d706",
+            "timestamp": "0x69a4ba03",
+            "hash": "0x441186f358515f1662b33c4c24a28dd93d85b76b9f5721b5cafe88bc77b75c0a",
+            "parentHash": "0x17fd99acdef52ccd59d3216885fb0666b5e9064f72b9f109b0853121e88aca5c",
+            "baseFeePerGas": "0x5201cee",
+            "gasUsed": "0x392fa81",
+            "gasLimit": "0x3938700"
+          },
+          "router_exact_out_words": [
+            32,
+            2,
+            1964444670,
+            1000000000000000000
+          ]
+        }
+      },
+      "repricing_transaction": {
+        "transactionHash": "0x2922878abb6d7f8a1248081fb916ff28ce22ba34d72976b4ef97c79d7562f184",
+        "blockHash": "0x17fd99acdef52ccd59d3216885fb0666b5e9064f72b9f109b0853121e88aca5c",
+        "blockNumber": "0x176d705",
+        "gasUsed": "0x1ca28",
+        "effectiveGasPrice": "0x572a986",
+        "status": "0x1",
+        "transactionIndex": "0x13"
+      },
+      "pool_sync_log": {
+        "address": "0x0d4a11d5eeaac28ec3f61d100daf4d40471f1852",
+        "topics": [
+          "0x1c411e9a96e071241c2f21f7726b17ae89e3cab4c78be50e062b03a9fffbbad1"
+        ],
+        "data": "0x0000000000000000000000000000000000000000000000c58c21ed987da2fd2b0000000000000000000000000000000000000000000000000000067d0fb76c27",
+        "blockHash": "0x17fd99acdef52ccd59d3216885fb0666b5e9064f72b9f109b0853121e88aca5c",
+        "blockNumber": "0x176d705",
+        "blockTimestamp": "0x69a4b9f7",
+        "transactionHash": "0x2922878abb6d7f8a1248081fb916ff28ce22ba34d72976b4ef97c79d7562f184",
+        "transactionIndex": "0x13",
+        "logIndex": "0x4f",
+        "removed": false
+      }
+    },
+    "cex_fill_depth": {
+      "snapshot": {
+        "exchange": "binance",
+        "symbol": "ETHUSDT",
+        "timestamp": "1772403192236692",
+        "local_timestamp": "1772403192239598",
+        "asks[0].price": "1965.79",
+        "asks[0].amount": "4.722",
+        "bids[0].price": "1965.49",
+        "bids[0].amount": "0.0039",
+        "asks[1].price": "1965.84",
+        "asks[1].amount": "1.717",
+        "bids[1].price": "1965.44",
+        "bids[1].amount": "0.03",
+        "asks[2].price": "1965.85",
+        "asks[2].amount": "10.8029",
+        "bids[2].price": "1965.33",
+        "bids[2].amount": "0.0026",
+        "asks[3].price": "1965.86",
+        "asks[3].amount": "0.0164",
+        "bids[3].price": "1965.29",
+        "bids[3].amount": "0.0039",
+        "asks[4].price": "1965.87",
+        "asks[4].amount": "2.0475",
+        "bids[4].price": "1965.28",
+        "bids[4].amount": "0.0105",
+        "asks[5].price": "1965.88",
+        "asks[5].amount": "1.2817",
+        "bids[5].price": "1965.15",
+        "bids[5].amount": "0.0508",
+        "asks[6].price": "1965.9",
+        "asks[6].amount": "0.0031",
+        "bids[6].price": "1965.09",
+        "bids[6].amount": "0.0039",
+        "asks[7].price": "1965.91",
+        "asks[7].amount": "0.436",
+        "bids[7].price": "1964.93",
+        "bids[7].amount": "0.0105",
+        "asks[8].price": "1965.95",
+        "asks[8].amount": "0.843",
+        "bids[8].price": "1964.9",
+        "bids[8].amount": "0.0031",
+        "asks[9].price": "1966",
+        "asks[9].amount": "0.8461",
+        "bids[9].price": "1964.89",
+        "bids[9].amount": "11.2063",
+        "asks[10].price": "1966.01",
+        "asks[10].amount": "6.1121",
+        "bids[10].price": "1964.8",
+        "bids[10].amount": "0.0331",
+        "asks[11].price": "1966.02",
+        "asks[11].amount": "1.7719",
+        "bids[11].price": "1964.7",
+        "bids[11].amount": "0.0031",
+        "asks[12].price": "1966.03",
+        "asks[12].amount": "1.7703",
+        "bids[12].price": "1964.69",
+        "bids[12].amount": "0.0078",
+        "asks[13].price": "1966.09",
+        "asks[13].amount": "0.0067",
+        "bids[13].price": "1964.6",
+        "bids[13].amount": "4.8031",
+        "asks[14].price": "1966.1",
+        "asks[14].amount": "0.0173",
+        "bids[14].price": "1964.59",
+        "bids[14].amount": "17.3079",
+        "asks[15].price": "1966.13",
+        "asks[15].amount": "0.003",
+        "bids[15].price": "1964.56",
+        "bids[15].amount": "14.437",
+        "asks[16].price": "1966.15",
+        "asks[16].amount": "6.1954",
+        "bids[16].price": "1964.49",
+        "bids[16].amount": "0.0078",
+        "asks[17].price": "1966.16",
+        "asks[17].amount": "0.003",
+        "bids[17].price": "1964.43",
+        "bids[17].amount": "0.6957",
+        "asks[18].price": "1966.17",
+        "asks[18].amount": "4.1654",
+        "bids[18].price": "1964.42",
+        "bids[18].amount": "17.1012",
+        "asks[19].price": "1966.2",
+        "asks[19].amount": "0.0092",
+        "bids[19].price": "1964.41",
+        "bids[19].amount": "0.0105",
+        "asks[20].price": "1966.22",
+        "asks[20].amount": "0.0683",
+        "bids[20].price": "1964.4",
+        "bids[20].amount": "0.0031",
+        "asks[21].price": "1966.23",
+        "asks[21].amount": "0.0345",
+        "bids[21].price": "1964.31",
+        "bids[21].amount": "0.0509",
+        "asks[22].price": "1966.25",
+        "asks[22].amount": "7.152",
+        "bids[22].price": "1964.29",
+        "bids[22].amount": "13.1668",
+        "asks[23].price": "1966.26",
+        "asks[23].amount": "1.7973",
+        "bids[23].price": "1964.25",
+        "bids[23].amount": "8.7434",
+        "asks[24].price": "1966.27",
+        "asks[24].amount": "0.0354",
+        "bids[24].price": "1964.23",
+        "bids[24].amount": "6.1133"
+      },
+      "fills": [
+        {
+          "bid_price": "1965.49",
+          "visible_size": "0.0039",
+          "consumed": "0.0039"
+        },
+        {
+          "bid_price": "1965.44",
+          "visible_size": "0.03",
+          "consumed": "0.03"
+        },
+        {
+          "bid_price": "1965.33",
+          "visible_size": "0.0026",
+          "consumed": "0.0026"
+        },
+        {
+          "bid_price": "1965.29",
+          "visible_size": "0.0039",
+          "consumed": "0.0039"
+        },
+        {
+          "bid_price": "1965.28",
+          "visible_size": "0.0105",
+          "consumed": "0.0105"
+        },
+        {
+          "bid_price": "1965.15",
+          "visible_size": "0.0508",
+          "consumed": "0.0508"
+        },
+        {
+          "bid_price": "1965.09",
+          "visible_size": "0.0039",
+          "consumed": "0.0039"
+        },
+        {
+          "bid_price": "1964.93",
+          "visible_size": "0.0105",
+          "consumed": "0.0105"
+        },
+        {
+          "bid_price": "1964.9",
+          "visible_size": "0.0031",
+          "consumed": "0.0031"
+        },
+        {
+          "bid_price": "1964.89",
+          "visible_size": "11.2063",
+          "consumed": "0.8808"
+        }
+      ],
+      "quote_proceeds": "1964.930078",
+      "receipt_us": 1772403192250000,
+      "source": {
+        "sha256": "de212d69ff512d0cb2e60bae77f36e1eba715ae0ff3589613b46f0da041c3bae",
+        "url": "https://datasets.tardis.dev/v1/binance/book_snapshot_25/2026/03/01/ETHUSDT.csv.gz"
+      },
+      "base_purchase_USDT": "1964.167661",
+      "gateway_max_in_USDT": "1971.729279",
+      "onchain_model_confirmation_us": 1772403192000000
+    },
+    "verified": {
+      "same_replay_twice": "af71c1c264f06e6851bcc966f37e0f68e6aa3f0487e6548433e8e5f949b1e031",
+      "public_raw": {
+        "raw_sha256": "5b64484d59dd993c6d2ab4dde2ffbce255f9970a5ffa033242db5924b73493a4",
+        "same_raw_depth_update": {
+          "received": "2026-03-01T22:13:12.2395983Z",
+          "first_id": 72295187400,
+          "final_id": 72295187830
+        },
+        "independent_best_bid": [
+          1772403192245084,
+          {
+            "u": 72295187859,
+            "s": "ETHUSDT",
+            "b": "1965.49000000",
+            "B": "0.00390000",
+            "a": "1965.70000000",
+            "A": "1.26320000"
+          }
+        ],
+        "matching_consumed_price_levels": [
+          {
+            "price": "1965.49",
+            "size": "0.00390000",
+            "received": "2026-03-01T22:13:12.2395983Z",
+            "final_id": 72295187830
+          },
+          {
+            "price": "1965.44",
+            "size": "0.03000000",
+            "received": "2026-03-01T22:13:12.2395983Z",
+            "final_id": 72295187830
+          },
+          {
+            "price": "1965.33",
+            "size": "0.00260000",
+            "received": "2026-03-01T22:13:12.2395983Z",
+            "final_id": 72295187830
+          },
+          {
+            "price": "1965.29",
+            "size": "0.00390000",
+            "received": "2026-03-01T22:13:12.1442860Z",
+            "final_id": 72295187399
+          },
+          {
+            "price": "1965.28",
+            "size": "0.01050000",
+            "received": "2026-03-01T22:13:12.1442860Z",
+            "final_id": 72295187399
+          },
+          {
+            "price": "1965.15",
+            "size": "0.05080000",
+            "received": "2026-03-01T22:13:12.2395983Z",
+            "final_id": 72295187830
+          },
+          {
+            "price": "1965.09",
+            "size": "0.00390000",
+            "received": "2026-03-01T22:13:12.2395983Z",
+            "final_id": 72295187830
+          },
+          {
+            "price": "1964.93",
+            "size": "0.01050000",
+            "received": "2026-03-01T22:13:12.1442860Z",
+            "final_id": 72295187399
+          },
+          {
+            "price": "1964.9",
+            "size": "0.00310000",
+            "received": "2026-03-01T22:13:12.1442860Z",
+            "final_id": 72295187399
+          },
+          {
+            "price": "1964.89",
+            "size": "11.20630000",
+            "received": "2026-03-01T22:13:12.2395983Z",
+            "final_id": 72295187830
+          }
+        ],
+        "not_updated_in_raw_clip": []
+      },
+      "actual_connector_methods_detached_wire": {
+        "gateway": {
+          "tracked_price": "1952.398600",
+          "dex": "uniswap",
+          "trading_type": "amm",
+          "base_asset": "WETH",
+          "quote_asset": "USDT",
+          "side": "TradeType.BUY",
+          "amount": "1",
+          "network": "mainnet",
+          "chain": "ethereum",
+          "wallet_address": "offline-only",
+          "slippage_pct": null
+        },
+        "binance": {
+          "path_url": "/api/v3/order",
+          "data": {
+            "symbol": "ETHUSDT",
+            "side": "SELL",
+            "quantity": "1",
+            "type": "MARKET",
+            "newClientOrderId": "offline2"
+          },
+          "is_auth_required": true
+        }
+      },
+      "settlement_costs_independent": [
+        "0.762417",
+        "1.964930078",
+        "0.0538787258155516188",
+        "-1.2563918038155516188"
+      ],
+      "local_chain_receipt_and_depth_sequence_valid": true
+    },
+    "latency_model": "Submit AMM 250ms after strategy tick. Fit the extra swap after observed transactions in the next eligible archived block where archived headroom remains over the 300,000-unit gas cap. Relay modeled receipt at block time plus 1s; apply opposite CEX market request once native completion condition passes and replay most recent causally visible depth after 250ms. No same-queue fill is assumed from bar data. Historical book and chain state are genuine, proof of fill or inclusion is conditional under this offline execution model.",
+    "price_control": "The 1% strategy buffer produced a 1952.398600 tracked AMM price. The unchanged Gateway Python order request omits that tracked price, quote ID and custom slippage. Independently pinned compatible Uniswap Gateway defaults to 2% and routes exact-output buys through swapTokensForExactTokens. Modeled actual 1964.167661 remained below its 1971.729279 limit. The opposite CEX order is MARKET SELL 1 ETH with no price in the detached native payload.",
+    "gateway_reporting": "Pinned v2.17 quote-backed wrapper returns estimatedAmountIn after confirmation, while the newer pinned Python Gateway fill code describes realized amounts. The independent economic result uses Router02 chain state and actual historical depth, without adopting the older report's estimated quote as settled cash. No later profitability gate is called between the independent sequential legs.",
+    "inventory": "1 WETH delivered to AMM wallet and 1 ETH sold from prefunded CEX. Total traded ETH-equivalent quantity nets zero. Wallet allocations change, and separate modeled gas ETH is spent."
+  },
+  "cost_accounting": {
+    "gross_counterfactual_before_all_fees_USDT": "6.654920",
+    "gross_after_sourced_pool_curve_and_LP_USDT": "0.762417",
+    "uniswap_exact_out_actual_scenario_cost_USDT": "1964.167661",
+    "same_RESERVES_LP_fee_free_counterfactual_cost_USDT": "1958.275158",
+    "LP_cost_increment_from_997_to_1000_USDT": "5.892503",
+    "cex_10_bps_assumed_taker_fee_USDT": "1.964930078",
+    "gas_300000_units_at_actual_neighbor_receipt_rate_USDT": "0.0538787258155516188",
+    "gas_cost_note": "A cap at the observed same-block gas rate from another swap; no production receipt for the modeled swap and no assertion of exact gas used or exact priority. Conditional loss after CEX fees remains before any gas charge.",
+    "net_before_gas_USDT": "-1.202513078",
+    "total_fee_and_gas_USDT": "7.9113118038155516188",
+    "net_at_modeled_gas_cap_USDT": "-1.2563918038155516188",
+    "closed_equity_drawdown_before_fee_USDT": 0,
+    "closed_equity_drawdown_after_fee_USDT": "1.2563918038155516188",
+    "dd_scope": "One closed cycle, cash-based balance change. No intracycle or preserved inventory mark P&L recorded. Drawdown fraction uses 4000 USDT plus 4 ETH-equivalent base inventory valued at decision midpoint; separate gas reserve excluded from denominator.",
+    "starting_account_equity_USDT": "11853.00",
+    "closed_equity_drawdown_fraction": "0.0001059977899110395358812115076"
+  },
+  "provenance": {
+    "archive_quotes_url": "https://datasets.tardis.dev/v1/binance/quotes/2026/03/01/ETHUSDT.csv.gz",
+    "archive_depth_url": "https://datasets.tardis.dev/v1/binance/book_snapshot_25/2026/03/01/ETHUSDT.csv.gz",
+    "raw_binance_stream_endpoint": "https://api.tardis.dev/v1/data-feeds/binance?from=2026-03-01&offset=1333",
+    "raw_endpoint_docs": "https://docs.tardis.dev/api/http-api-reference",
+    "public_archive_hashes": {
+      "amm-action5990.json": "af71c1c264f06e6851bcc966f37e0f68e6aa3f0487e6548433e8e5f949b1e031",
+      "public-univ2-chain5990.json": "1534c8d47a4315330a7f4160c2cf8bab9e9330d7b1200049a7f201434ffd5abd",
+      "settlement-inputs5990.json": "7f29f692f78b84a42849b9e93a269826969ea5cf273f8c6fa699ebd12c1ddbe4",
+      "binance-eth-20260301-book25.csv.gz": "de212d69ff512d0cb2e60bae77f36e1eba715ae0ff3589613b46f0da041c3bae",
+      "live-shape-2213-ethusdt.jsonl.gz": "5b64484d59dd993c6d2ab4dde2ffbce255f9970a5ffa033242db5924b73493a4",
+      "verification5990.json": "0ba1a64e8f38667d5761feaf55e2a55ac1d708d44db0e869894a2853a9f7cfdd",
+      "acquire5990.py": "0fbb9f8370ae027c0a3014c58041f666b57b2f23ac5bf5fe1379182aa769bbd6",
+      "settlement_inputs5990.py": "6c714c176243ace810fffd4740b2bf697dfc70dabb51e7ddebe2a2ec8c8c4ab5",
+      "replay5990.py": "7f9e2a08bc54b5fd6e64c241d339046b0d8b863d22bf6f620f28db918713d3e7",
+      "verify5990.py": "a5c35413afb65f0cd357ebaeb2544a34b6cee0bd2b68f1a6ef79ceb75b211ee5",
+      "report5990.py": "1553ac5eaf961b2eedc0ba809a9878201434a2f50b61113d86e4f97f1c91a1c3",
+      "verify_pool5990.py": "16794e4ed462f20f10b4f4e939b5d0812ddb67db3736d21783dd3344ed7cbca4",
+      "gateway-pool-fixture5990.json": "848c88cb9798bed58fa6f2bb0f374e7d72274dcb4c829c56bce3605c259f16a5"
+    },
+    "preexisting_quotes_archive_sha256": "6c6f28d44c8385e1d9e7640a84fe602d9ab31e53952f16bab2e7a89d1efb1243",
+    "crosscheck": "All 10 consumed price/size levels corroborate by recorded raw Binance depth frames, with independent best-bid witness and causal raw update sequence. Chain Router02 eth_call independently agrees with pool Sync integer formula. Two deterministic replays byte-identical."
+  },
+  "metrics_ledger": {
+    "id": 5990,
+    "group": "Hummingbot AMM arb V1 / sequential configurable alternative",
+    "market": "Ethereum Uniswap V2 WETH/USDT + Binance spot ETHUSDT",
+    "quote_currency": "USDT",
+    "period": "2026-03-01 22:13:08.250 to 22:13:12.250 UTC",
+    "exit": "1 WETH exact-out buy and 1 ETH market sell after modeled AMM confirmation, price exposure offset. Gas is capped and modeled.",
+    "interval": "1s strategy clock, next-block inclusion plus 1s receipt relay, 250ms exchange depth replay",
+    "trades": 1,
+    "unsettled": 0,
+    "gross_wins": 1,
+    "fee_wins": 0,
+    "net_wins": 0,
+    "gross": 6.65492,
+    "fees": 7.911311803815551,
+    "after_fees": -1.2563918038155517,
+    "net": -1.2563918038155517,
+    "execution": 0,
+    "funding": 0,
+    "gross_dd": 0,
+    "fee_dd": 1.2563918038155517,
+    "net_dd": 1.2563918038155517,
+    "net_dd_pct": 0.00010599778991103954,
+    "realized_gross": 6.65492,
+    "realized_after_fees": -1.2563918038155517,
+    "realized_net": -1.2563918038155517
+  }
+}

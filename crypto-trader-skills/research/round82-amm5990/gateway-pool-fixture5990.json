@@ -1,0 +1,20 @@
+{
+  "scope": "Explicit operator-preconfigured state for historical replay only",
+  "hummingbot_market_connector": "ethereum-mainnet",
+  "ethereum_mainnet_swap_provider": "uniswap/amm",
+  "mainnet_pool_registry_entry": {
+    "connector": "uniswap",
+    "type": "amm",
+    "network": "mainnet",
+    "baseSymbol": "WETH",
+    "quoteSymbol": "USDT",
+    "address": "0x0d4a11d5eeaac28ec3f61d100daf4d40471f1852",
+    "baseTokenAddress": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+    "quoteTokenAddress": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+    "feePct": 0.3
+  },
+  "published_default_registry_has_this_pair": false,
+  "published_route": "POST /trading/amm/execute-swap",
+  "resolution": "Native Python omits poolAddress. Gateway resolves the operator-configured pool by chain, network, connector, AMM kind and token symbols. Wallet and token allowance are assumed for this offline case.",
+  "no_network_or_account_change_performed": true
+}

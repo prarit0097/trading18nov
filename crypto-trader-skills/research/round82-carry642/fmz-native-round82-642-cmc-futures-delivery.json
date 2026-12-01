@@ -1,0 +1,1838 @@
+{
+  "id": 642,
+  "title": "OKEX期现对冲",
+  "coverage": [
+    [
+      642,
+      "Pending · exact CMC arrivals and attributable weekly futures settlement",
+      "Original spot and dated inverse weekly futures are observed around the 2019-11-01 expiry. Recovered public retrospective CoinMarketCap 15-minute archive. Across 67 fresh BTC/ETH ticker pairs, no entry met the 1.5% gate under retrospective 15-minute FX bounds. Source-executed roll controls show spot-only unwind or closing a successor position. Legacy quote receipts, a qualifying entry and attributable closed legs remain unverified. Win rate, before/after-fee P&L and drawdown are unmeasured."
+    ]
+  ],
+  "results": [],
+  "metrics": [],
+  "source": {
+    "publisher": "https://www.fmz.com/strategy/157269",
+    "strategy_markdown_sha256": "15796d64a8ac503d51cc215f13c64e8ac0201746b10817f1b7e3133625634f6f",
+    "original_quote_route": "https://api.coinmarketcap.com/v2/ticker/825/",
+    "original_quote_field": "data.quotes.USD.price",
+    "contract": "this_week inverse dated OKEx using Futures_OKCoin; BTC/ETH USD face values 100/10; 10x; 1.5% open gate and .1% convergence threshold",
+    "clock": "Spot and future operations are serial. Source attempts 3-second polling spacing plus time spent reading inputs, settling outstanding orders, and processing the two legs. The archival frame does not assert that a real source session polled at these clock slots.",
+    "gate_cost": "The source hardcodes 0.001 as a per-leg trading fee assumption on each of the two venues, so its four-leg estimate is 0.4%. This enters the threshold and supplies no public account fee or expiry fee proof."
+  },
+  "provider_history": {
+    "daily_Nov1_USD_per_USDT": {
+      "low": "1.0009624026",
+      "high": "1.0107196884",
+      "close": "1.0041008355"
+    },
+    "exact_Nov1_15m_intervals": 96,
+    "native_recovery": {
+      "cmc-20191101-1m": {
+        "url": "https://api.coinmarketcap.com/data-api/v3.1/cryptocurrency/historical?id=825&convertId=2781&timeStart=1572566400&timeEnd=1572652799&interval=1m",
+        "sha256": "829aa92baeaedb68a8e474311969f60b76e6f29e4db4111d44269984d6a05a41",
+        "bytes": 163,
+        "records": 0,
+        "status": {
+          "timestamp": "2026-12-01T11:54:25.223Z",
+          "error_code": "500",
+          "error_message": "The system is busy, please try again later!",
+          "elapsed": "2",
+          "credit_count": 0
+        },
+        "first": null,
+        "last": null
+      },
+      "cmc-20191101-3m": {
+        "url": "https://api.coinmarketcap.com/data-api/v3.1/cryptocurrency/historical?id=825&convertId=2781&timeStart=1572566400&timeEnd=1572652799&interval=3m",
+        "sha256": "e24c9e8dc6a344cc829d9e9abb37f3066d38c7cddf23c67ded1e500ab99c80a8",
+        "bytes": 163,
+        "records": 0,
+        "status": {
+          "timestamp": "2026-12-01T11:54:25.232Z",
+          "error_code": "500",
+          "error_message": "The system is busy, please try again later!",
+          "elapsed": "2",
+          "credit_count": 0
+        },
+        "first": null,
+        "last": null
+      },
+      "cmc-20191101-5m": {
+        "url": "https://api.coinmarketcap.com/data-api/v3.1/cryptocurrency/historical?id=825&convertId=2781&timeStart=1572566400&timeEnd=1572652799&interval=5m",
+        "sha256": "4e30ff801f512525dcbee314e75f4d80ec5ce722d9dfeb1ee906606bc539c828",
+        "bytes": 163,
+        "records": 0,
+        "status": {
+          "timestamp": "2026-12-01T11:54:25.230Z",
+          "error_code": "500",
+          "error_message": "The system is busy, please try again later!",
+          "elapsed": "2",
+          "credit_count": 0
+        },
+        "first": null,
+        "last": null
+      },
+      "cmc-20191101-10m": {
+        "url": "https://api.coinmarketcap.com/data-api/v3.1/cryptocurrency/historical?id=825&convertId=2781&timeStart=1572566400&timeEnd=1572652799&interval=10m",
+        "sha256": "7c26e8bacdd4a3f8fcf6394e8578da1c6f8450e086f0d550489c62acb0be2ac9",
+        "bytes": 163,
+        "records": 0,
+        "status": {
+          "timestamp": "2026-12-01T11:54:25.223Z",
+          "error_code": "500",
+          "error_message": "The system is busy, please try again later!",
+          "elapsed": "1",
+          "credit_count": 0
+        },
+        "first": null,
+        "last": null
+      },
+      "cmc-20191101-15m": {
+        "url": "https://api.coinmarketcap.com/data-api/v3.1/cryptocurrency/historical?id=825&convertId=2781&timeStart=1572566400&timeEnd=1572652799&interval=15m",
+        "sha256": "30ce0d84e188a92ec3c0ef03638ccc7eb26e574a5bda59eb95162d52d483de24",
+        "bytes": 158614,
+        "records": 400,
+        "status": {
+          "timestamp": "2026-12-01T11:54:25.500Z",
+          "error_code": "0",
+          "error_message": "SUCCESS",
+          "elapsed": "4",
+          "credit_count": 0
+        },
+        "first": "2019-10-28T20:00:00.000Z",
+        "last": "2019-11-01T23:59:59.999Z"
+      },
+      "cmc-20191101-1h": {
+        "url": "https://api.coinmarketcap.com/data-api/v3.1/cryptocurrency/historical?id=825&convertId=2781&timeStart=1572566400&timeEnd=1572652799&interval=1h",
+        "sha256": "6f8a40ca6ac0e18e6f36de888bb59e4e56648f4dcd45630ef69eee6f5e858c6a",
+        "bytes": 151803,
+        "records": 400,
+        "status": {
+          "timestamp": "2026-12-01T11:54:25.500Z",
+          "error_code": "0",
+          "error_message": "SUCCESS",
+          "elapsed": "3",
+          "credit_count": 0
+        },
+        "first": "2019-10-16T08:00:00.000Z",
+        "last": "2019-11-01T23:59:59.999Z"
+      },
+      "cmc-20191001-15m": {
+        "url": "https://api.coinmarketcap.com/data-api/v3.1/cryptocurrency/historical?id=825&convertId=2781&timeStart=1569888000&timeEnd=1569974399&interval=15m",
+        "sha256": "f066b8a9ec78f34745cea86be2f2412933e811059061c734219ab917e29f85bb",
+        "bytes": 158616,
+        "records": 400,
+        "status": {
+          "timestamp": "2026-12-01T11:54:25.669Z",
+          "error_code": "0",
+          "error_message": "SUCCESS",
+          "elapsed": "156",
+          "credit_count": 0
+        },
+        "first": "2019-09-27T20:00:00.000Z",
+        "last": "2019-10-01T23:59:59.999Z"
+      },
+      "cmc-daily-20191101": {
+        "url": "https://api.coinmarketcap.com/data-api/v3/cryptocurrency/historical?id=825&convertId=2781&timeStart=1572566400&timeEnd=1572652800",
+        "sha256": "502dbf1f47d3023d29ef6328a810b071297718d2f6492ed08ef8d8d631f5932c",
+        "bytes": 1006,
+        "records": 2,
+        "status": {
+          "timestamp": "2026-12-01T11:54:25.519Z",
+          "error_code": "0",
+          "error_message": "SUCCESS",
+          "elapsed": "7",
+          "credit_count": 0
+        },
+        "first": "2019-11-01T00:00:00.000Z",
+        "last": "2019-11-02T23:59:59.999Z"
+      }
+    },
+    "crypto2_endpoint_discovery": "https://github.com/sstoeckl/crypto2/blob/master/R/crypto_history.R",
+    "known_Oct1_prior_capture_clock": "2019-10-01T00:17:15+00:00",
+    "known_Oct1_prior_capture_rate": "1.0041648564",
+    "prior_captured_point_in_retrospective_same_bucket": true,
+    "oct1_same_bucket_low_high_close": [
+      "1.0040049951",
+      "1.0045464593",
+      "1.0044890255"
+    ],
+    "oct1_preceding_bucket_low_high_close": [
+      "1.0037110363",
+      "1.0058711583",
+      "1.005634259"
+    ],
+    "boundary": "The fine CMC series was built retrospectively, some candle endpoint times are later than decisions, and provider candle/schema timing does not establish HttpQuery response arrival. No candle value was assigned as the live conversion trigger."
+  },
+  "dated_venue_wire_recovery": {
+    "wire_rows": 19120,
+    "selected_minute_offsets": [
+      450,
+      470,
+      478,
+      479,
+      480,
+      481,
+      485
+    ],
+    "expiry_boundary_utc": "2019-11-01T08:00:00+00:00",
+    "counts_by_source_product_and_channel": {
+      "index:BTC-USD:index/ticker": 209,
+      "index:ETH-USD:index/ticker": 119,
+      "okex:BTC-USDT:spot/depth": 2870,
+      "okex:BTC-USDT:spot/ticker": 173,
+      "okex:BTC-USDT:spot/trade": 774,
+      "okex:ETH-USDT:spot/depth": 2891,
+      "okex:ETH-USDT:spot/ticker": 79,
+      "okex:ETH-USDT:spot/trade": 521,
+      "okex-futures:BTC-USD-191101:futures/depth": 1783,
+      "okex-futures:BTC-USD-191101:futures/mark_price": 1105,
+      "okex-futures:BTC-USD-191101:futures/ticker": 125,
+      "okex-futures:BTC-USD-191101:futures/trade": 317,
+      "okex-futures:BTC-USD-191108:futures/depth": 1675,
+      "okex-futures:BTC-USD-191108:futures/mark_price": 1125,
+      "okex-futures:BTC-USD-191108:futures/ticker": 105,
+      "okex-futures:BTC-USD-191108:futures/trade": 195,
+      "okex-futures:ETH-USD-191101:futures/depth": 1509,
+      "okex-futures:ETH-USD-191101:futures/mark_price": 1102,
+      "okex-futures:ETH-USD-191101:futures/ticker": 18,
+      "okex-futures:ETH-USD-191101:futures/trade": 37,
+      "okex-futures:ETH-USD-191108:futures/depth": 1761,
+      "okex-futures:ETH-USD-191108:futures/mark_price": 431,
+      "okex-futures:ETH-USD-191108:futures/ticker": 67,
+      "okex-futures:ETH-USD-191108:futures/trade": 129
+    },
+    "market_markers": {
+      "BTC-USD:index/ticker": {
+        "records": 209,
+        "on_or_after_expiry_native": 97,
+        "first": {
+          "received": "2019-11-01T07:30:00.4790828Z",
+          "native": "2019-11-01T07:30:00.344Z",
+          "fields": {
+            "last": "9116.03"
+          }
+        },
+        "last": {
+          "received": "2019-11-01T08:05:58.9756503Z",
+          "native": "2019-11-01T08:05:58.842Z",
+          "fields": {
+            "last": "9136.46"
+          }
+        }
+      },
+      "BTC-USD-191101:futures/ticker": {
+        "records": 125,
+        "on_or_after_expiry_native": 4,
+        "first": {
+          "received": "2019-11-01T07:30:04.7234265Z",
+          "native": "2019-11-01T07:30:04.586Z",
+          "fields": {
+            "last": "9121.72",
+            "best_ask": "9122.1",
+            "best_bid": "9121.88",
+            "open_interest": "437668"
+          }
+        },
+        "last": {
+          "received": "2019-11-01T08:05:02.8058220Z",
+          "native": "2019-11-01T08:05:02.670Z",
+          "fields": {
+            "last": "9120.45",
+            "best_ask": "9120.49",
+            "best_bid": "9120.45",
+            "open_interest": "431515"
+          }
+        }
+      },
+      "BTC-USD-191101:futures/trade": {
+        "records": 317,
+        "on_or_after_expiry_native": 3,
+        "first": {
+          "received": "2019-11-01T07:30:02.4495080Z",
+          "native": "2019-11-01T07:30:02.312Z",
+          "fields": {
+            "price": "9121.72",
+            "side": "sell",
+            "qty": "20",
+            "trade_id": "1637496"
+          }
+        },
+        "last": {
+          "received": "2019-11-01T08:00:00.4645684Z",
+          "native": "2019-11-01T08:00:00.324Z",
+          "fields": {
+            "price": "9120.45",
+            "side": "buy",
+            "qty": "114",
+            "trade_id": "1638716"
+          }
+        }
+      },
+      "BTC-USD-191108:futures/ticker": {
+        "records": 105,
+        "on_or_after_expiry_native": 29,
+        "first": {
+          "received": "2019-11-01T07:30:01.0314247Z",
+          "native": "2019-11-01T07:30:00.885Z",
+          "fields": {
+            "last": "9126.77",
+            "best_ask": "9126.78",
+            "best_bid": "9126.55",
+            "open_interest": "314914"
+          }
+        },
+        "last": {
+          "received": "2019-11-01T08:05:59.8786103Z",
+          "native": "2019-11-01T08:05:59.744Z",
+          "fields": {
+            "last": "9149.99",
+            "best_ask": "9149.99",
+            "best_bid": "9142.45",
+            "open_interest": "318973"
+          }
+        }
+      },
+      "BTC-USD-191108:futures/trade": {
+        "records": 195,
+        "on_or_after_expiry_native": 76,
+        "first": {
+          "received": "2019-11-01T07:30:00.6883151Z",
+          "native": "2019-11-01T07:30:00.542Z",
+          "fields": {
+            "price": "9126.77",
+            "side": "sell",
+            "qty": "10",
+            "trade_id": "496966"
+          }
+        },
+        "last": {
+          "received": "2019-11-01T08:05:59.3093015Z",
+          "native": "2019-11-01T08:05:59.174Z",
+          "fields": {
+            "price": "9149.99",
+            "side": "buy",
+            "qty": "10",
+            "trade_id": "497858"
+          }
+        }
+      },
+      "BTC-USDT:spot/ticker": {
+        "records": 173,
+        "on_or_after_expiry_native": 88,
+        "first": {
+          "received": "2019-11-01T07:30:00.8095982Z",
+          "native": "2019-11-01T07:30:00.665Z",
+          "fields": {
+            "last": "9091.8",
+            "best_ask": "9091.8",
+            "best_bid": "9091.5"
+          }
+        },
+        "last": {
+          "received": "2019-11-01T08:05:58.6815637Z",
+          "native": "2019-11-01T08:05:58.489Z",
+          "fields": {
+            "last": "9122.7",
+            "best_ask": "9122.7",
+            "best_bid": "9122.6"
+          }
+        }
+      },
+      "BTC-USDT:spot/trade": {
+        "records": 774,
+        "on_or_after_expiry_native": 371,
+        "first": {
+          "received": "2019-11-01T07:30:00.4387657Z",
+          "native": "2019-11-01T07:30:00.198Z",
+          "fields": {
+            "price": "9091.6",
+            "side": "buy",
+            "size": "0.00155993",
+            "trade_id": "2471471848"
+          }
+        },
+        "last": {
+          "received": "2019-11-01T08:05:58.6811227Z",
+          "native": "2019-11-01T08:05:58.275Z",
+          "fields": {
+            "price": "9122.7",
+            "side": "buy",
+            "size": "0.00467896",
+            "trade_id": "2471590357"
+          }
+        }
+      },
+      "ETH-USD:index/ticker": {
+        "records": 119,
+        "on_or_after_expiry_native": 49,
+        "first": {
+          "received": "2019-11-01T07:30:01.7991746Z",
+          "native": "2019-11-01T07:30:01.662Z",
+          "fields": {
+            "last": "180.924"
+          }
+        },
+        "last": {
+          "received": "2019-11-01T08:05:58.3270412Z",
+          "native": "2019-11-01T08:05:58.182Z",
+          "fields": {
+            "last": "181.228"
+          }
+        }
+      },
+      "ETH-USD-191101:futures/ticker": {
+        "records": 18,
+        "on_or_after_expiry_native": 4,
+        "first": {
+          "received": "2019-11-01T07:30:03.2057400Z",
+          "native": "2019-11-01T07:30:03.068Z",
+          "fields": {
+            "last": "180.95",
+            "best_ask": "180.974",
+            "best_bid": "180.973",
+            "open_interest": "986914"
+          }
+        },
+        "last": {
+          "received": "2019-11-01T08:01:03.4204307Z",
+          "native": "2019-11-01T08:01:03.284Z",
+          "fields": {
+            "last": "181.02",
+            "best_ask": "181.059",
+            "best_bid": "181.021",
+            "open_interest": "968294"
+          }
+        }
+      },
+      "ETH-USD-191101:futures/trade": {
+        "records": 37,
+        "on_or_after_expiry_native": 0,
+        "first": {
+          "received": "2019-11-01T07:30:05.5425038Z",
+          "native": "2019-11-01T07:30:05.397Z",
+          "fields": {
+            "price": "180.973",
+            "side": "sell",
+            "qty": "20",
+            "trade_id": "714916"
+          }
+        },
+        "last": {
+          "received": "2019-11-01T07:59:59.7746750Z",
+          "native": "2019-11-01T07:59:59.640Z",
+          "fields": {
+            "price": "181.02",
+            "side": "sell",
+            "qty": "150",
+            "trade_id": "715249"
+          }
+        }
+      },
+      "ETH-USD-191108:futures/ticker": {
+        "records": 67,
+        "on_or_after_expiry_native": 31,
+        "first": {
+          "received": "2019-11-01T07:30:00.0068618Z",
+          "native": "2019-11-01T07:29:59.871Z",
+          "fields": {
+            "last": "181.094",
+            "best_ask": "181.104",
+            "best_bid": "181.05",
+            "open_interest": "612831"
+          }
+        },
+        "last": {
+          "received": "2019-11-01T08:05:55.8681677Z",
+          "native": "2019-11-01T08:05:55.733Z",
+          "fields": {
+            "last": "181.774",
+            "best_ask": "181.842",
+            "best_bid": "181.696",
+            "open_interest": "618077"
+          }
+        }
+      },
+      "ETH-USD-191108:futures/trade": {
+        "records": 129,
+        "on_or_after_expiry_native": 88,
+        "first": {
+          "received": "2019-11-01T07:30:05.8629887Z",
+          "native": "2019-11-01T07:30:05.718Z",
+          "fields": {
+            "price": "181.076",
+            "side": "sell",
+            "qty": "66",
+            "trade_id": "169805"
+          }
+        },
+        "last": {
+          "received": "2019-11-01T08:05:55.1020650Z",
+          "native": "2019-11-01T08:05:54.966Z",
+          "fields": {
+            "price": "181.774",
+            "side": "buy",
+            "qty": "49",
+            "trade_id": "170278"
+          }
+        }
+      },
+      "ETH-USDT:spot/ticker": {
+        "records": 79,
+        "on_or_after_expiry_native": 51,
+        "first": {
+          "received": "2019-11-01T07:30:02.8342806Z",
+          "native": "2019-11-01T07:30:02.700Z",
+          "fields": {
+            "last": "180.42",
+            "best_ask": "180.42",
+            "best_bid": "180.41"
+          }
+        },
+        "last": {
+          "received": "2019-11-01T08:05:57.0063882Z",
+          "native": "2019-11-01T08:05:56.872Z",
+          "fields": {
+            "last": "181.04",
+            "best_ask": "181.04",
+            "best_bid": "181.03"
+          }
+        }
+      },
+      "ETH-USDT:spot/trade": {
+        "records": 521,
+        "on_or_after_expiry_native": 326,
+        "first": {
+          "received": "2019-11-01T07:30:07.9657102Z",
+          "native": "2019-11-01T07:30:07.775Z",
+          "fields": {
+            "price": "180.42",
+            "side": "buy",
+            "size": "1.542816",
+            "trade_id": "2542759794"
+          }
+        },
+        "last": {
+          "received": "2019-11-01T08:05:59.7466216Z",
+          "native": "2019-11-01T08:05:59.536Z",
+          "fields": {
+            "price": "181.03",
+            "side": "sell",
+            "size": "0.002237",
+            "trade_id": "2542852153"
+          }
+        }
+      }
+    },
+    "screen_method": "Twenty source-spacing opportunities per selected minute. Source-defined ticker Last. Both market receipt and native time verified at UTC 3-second slots with a stated five-second maximum age. Use current CMC retrospective candle low/high as diagnostic FX envelopes only; no timestamped legacy response is assigned to any slot. The next expiry is substituted for front week only in the post-boundary screen, with exact raw instrument IDs retained.",
+    "result": {
+      "BTC": {
+        "counts": {
+          "scheduled_pair_polls": 140,
+          "missing_or_stale_tickers": 94,
+          "fresh_pairs": 46,
+          "15m_range_possible_entry": 0,
+          "daily_range_possible_entry": 0,
+          "15m_range_possible_convergence": 8
+        },
+        "minutes": {
+          "450": {
+            "missing_or_stale_tickers": 18,
+            "fresh_pairs": 2,
+            "15m_range_possible_entry": 0,
+            "daily_range_possible_entry": 0,
+            "15m_range_possible_convergence": 0
+          },
+          "470": {
+            "missing_or_stale_tickers": 12,
+            "fresh_pairs": 8,
+            "15m_range_possible_entry": 0,
+            "daily_range_possible_entry": 0,
+            "15m_range_possible_convergence": 0
+          },
+          "478": {
+            "missing_or_stale_tickers": 13,
+            "fresh_pairs": 7,
+            "15m_range_possible_entry": 0,
+            "daily_range_possible_entry": 0,
+            "15m_range_possible_convergence": 0
+          },
+          "479": {
+            "fresh_pairs": 19,
+            "15m_range_possible_entry": 0,
+            "daily_range_possible_entry": 0,
+            "15m_range_possible_convergence": 0,
+            "missing_or_stale_tickers": 1
+          },
+          "480": {
+            "fresh_pairs": 3,
+            "15m_range_possible_entry": 0,
+            "daily_range_possible_entry": 0,
+            "15m_range_possible_convergence": 3,
+            "missing_or_stale_tickers": 17
+          },
+          "481": {
+            "missing_or_stale_tickers": 19,
+            "fresh_pairs": 1,
+            "15m_range_possible_entry": 0,
+            "daily_range_possible_entry": 0,
+            "15m_range_possible_convergence": 1
+          },
+          "485": {
+            "missing_or_stale_tickers": 14,
+            "fresh_pairs": 6,
+            "15m_range_possible_entry": 0,
+            "daily_range_possible_entry": 0,
+            "15m_range_possible_convergence": 4
+          }
+        },
+        "extreme": {
+          "poll": "2019-11-01T07:59:48+00:00",
+          "spot_last": "9101.6",
+          "future_last": "9120",
+          "spot_contract": "BTC-USDT",
+          "future_contract": "BTC-USD-191101",
+          "spot_receipt": "2019-11-01T07:59:47.9025271Z",
+          "future_receipt": "2019-11-01T07:59:43.3854487Z",
+          "spot_native": "2019-11-01T07:59:47.769Z",
+          "future_native": "2019-11-01T07:59:43.250Z",
+          "usd_per_usdt_range": [
+            "1.0053599617",
+            "1.0073226787"
+          ],
+          "signed_basis_range": [
+            "-0.0052625203822332071014960750",
+            "-0.0033205411547318654927601430"
+          ],
+          "maximum_absolute_basis": "0.0052625203822332071014960750",
+          "exact_fx_must_be_below_or_above_for_entry": [
+            "0.9872134212530596038762848384",
+            "1.017280835098330454755765595"
+          ]
+        }
+      },
+      "ETH": {
+        "counts": {
+          "scheduled_pair_polls": 140,
+          "missing_or_stale_tickers": 119,
+          "fresh_pairs": 21,
+          "15m_range_possible_entry": 0,
+          "daily_range_possible_entry": 0,
+          "15m_range_possible_convergence": 15
+        },
+        "minutes": {
+          "450": {
+            "missing_or_stale_tickers": 19,
+            "fresh_pairs": 1,
+            "15m_range_possible_entry": 0,
+            "daily_range_possible_entry": 0,
+            "15m_range_possible_convergence": 0
+          },
+          "470": {
+            "missing_or_stale_tickers": 19,
+            "fresh_pairs": 1,
+            "15m_range_possible_entry": 0,
+            "daily_range_possible_entry": 0,
+            "15m_range_possible_convergence": 0
+          },
+          "478": {
+            "missing_or_stale_tickers": 18,
+            "fresh_pairs": 2,
+            "15m_range_possible_entry": 0,
+            "daily_range_possible_entry": 0,
+            "15m_range_possible_convergence": 0
+          },
+          "479": {
+            "missing_or_stale_tickers": 20
+          },
+          "480": {
+            "missing_or_stale_tickers": 20
+          },
+          "481": {
+            "missing_or_stale_tickers": 19,
+            "fresh_pairs": 1,
+            "15m_range_possible_entry": 0,
+            "daily_range_possible_entry": 0,
+            "15m_range_possible_convergence": 1
+          },
+          "485": {
+            "missing_or_stale_tickers": 4,
+            "fresh_pairs": 16,
+            "15m_range_possible_entry": 0,
+            "daily_range_possible_entry": 0,
+            "15m_range_possible_convergence": 14
+          }
+        },
+        "extreme": {
+          "poll": "2019-11-01T07:30:06+00:00",
+          "spot_last": "180.42",
+          "future_last": "180.95",
+          "spot_contract": "ETH-USDT",
+          "future_contract": "ETH-USD-191101",
+          "spot_receipt": "2019-11-01T07:30:02.8342806Z",
+          "future_receipt": "2019-11-01T07:30:03.2057400Z",
+          "spot_native": "2019-11-01T07:30:02.700Z",
+          "future_native": "2019-11-01T07:30:03.068Z",
+          "usd_per_usdt_range": [
+            "1.0060682166",
+            "1.007514231"
+          ],
+          "signed_basis_range": [
+            "-0.0045425074818422115340315307",
+            "-0.0031117437970160026791259912"
+          ],
+          "maximum_absolute_basis": "0.0045425074818422115340315307",
+          "exact_fx_must_be_below_or_above_for_entry": [
+            "0.9881158522833694559437939823",
+            "1.018210751337685276937005982"
+          ]
+        }
+      }
+    }
+  },
+  "normalized_trade_crosschecks": {
+    "scope": "Separate downloadable Tardis daily CSV normalization of the same collector, complementary to the native wire. The last observed expiring trades agree in ID, price, size, native time and receipt.",
+    "files": {
+      "BTC-USD-191101": {
+        "url": "https://datasets.tardis.dev/v1/okex-futures/trades/2019/11/01/BTC-USD-191101.csv.gz",
+        "file": "BTC-USD-191101-normalized-trades.csv.gz",
+        "bytes": 355475,
+        "sha256": "fcdb0689f32a4195a0e5d206ed9fdbc194f279978cbc711987ba2a40b87a5f3b",
+        "rows": 27070,
+        "trades_near_boundary_2sec": [
+          {
+            "exchange": "okex-futures",
+            "symbol": "BTC-USD-191101",
+            "timestamp": "1572595198848000",
+            "local_timestamp": "1572595198985224",
+            "id": "1638713",
+            "side": "buy",
+            "price": "9120.5",
+            "amount": "8"
+          },
+          {
+            "exchange": "okex-futures",
+            "symbol": "BTC-USD-191101",
+            "timestamp": "1572595200037000",
+            "local_timestamp": "1572595200173529",
+            "id": "1638714",
+            "side": "buy",
+            "price": "9120.5",
+            "amount": "45"
+          },
+          {
+            "exchange": "okex-futures",
+            "symbol": "BTC-USD-191101",
+            "timestamp": "1572595200324000",
+            "local_timestamp": "1572595200464544",
+            "id": "1638715",
+            "side": "buy",
+            "price": "9120.45",
+            "amount": "44"
+          },
+          {
+            "exchange": "okex-futures",
+            "symbol": "BTC-USD-191101",
+            "timestamp": "1572595200324000",
+            "local_timestamp": "1572595200464568",
+            "id": "1638716",
+            "side": "buy",
+            "price": "9120.45",
+            "amount": "114"
+          }
+        ],
+        "last_event_by_exchange_time": {
+          "exchange": "okex-futures",
+          "symbol": "BTC-USD-191101",
+          "timestamp": "1572595200324000",
+          "local_timestamp": "1572595200464544",
+          "id": "1638715",
+          "side": "buy",
+          "price": "9120.45",
+          "amount": "44"
+        }
+      },
+      "ETH-USD-191101": {
+        "url": "https://datasets.tardis.dev/v1/okex-futures/trades/2019/11/01/ETH-USD-191101.csv.gz",
+        "file": "ETH-USD-191101-normalized-trades.csv.gz",
+        "bytes": 142449,
+        "sha256": "58e7c92ca6c7714e6599a520fc40ef3b7e98259be721e62d352005cdce5409ef",
+        "rows": 10641,
+        "trades_near_boundary_2sec": [
+          {
+            "exchange": "okex-futures",
+            "symbol": "ETH-USD-191101",
+            "timestamp": "1572595198510000",
+            "local_timestamp": "1572595198648062",
+            "id": "715231",
+            "side": "sell",
+            "price": "181.04",
+            "amount": "2"
+          },
+          {
+            "exchange": "okex-futures",
+            "symbol": "ETH-USD-191101",
+            "timestamp": "1572595198510000",
+            "local_timestamp": "1572595198648080",
+            "id": "715232",
+            "side": "sell",
+            "price": "181.039",
+            "amount": "2"
+          },
+          {
+            "exchange": "okex-futures",
+            "symbol": "ETH-USD-191101",
+            "timestamp": "1572595198510000",
+            "local_timestamp": "1572595198648091",
+            "id": "715233",
+            "side": "sell",
+            "price": "181.036",
+            "amount": "139"
+          },
+          {
+            "exchange": "okex-futures",
+            "symbol": "ETH-USD-191101",
+            "timestamp": "1572595198511000",
+            "local_timestamp": "1572595198648102",
+            "id": "715234",
+            "side": "sell",
+            "price": "181.036",
+            "amount": "150"
+          },
+          {
+            "exchange": "okex-futures",
+            "symbol": "ETH-USD-191101",
+            "timestamp": "1572595198558000",
+            "local_timestamp": "1572595198693245",
+            "id": "715235",
+            "side": "sell",
+            "price": "181.036",
+            "amount": "275"
+          },
+          {
+            "exchange": "okex-futures",
+            "symbol": "ETH-USD-191101",
+            "timestamp": "1572595198558000",
+            "local_timestamp": "1572595198694333",
+            "id": "715236",
+            "side": "sell",
+            "price": "181.036",
+            "amount": "107"
+          },
+          {
+            "exchange": "okex-futures",
+            "symbol": "ETH-USD-191101",
+            "timestamp": "1572595198561000",
+            "local_timestamp": "1572595198696006",
+            "id": "715237",
+            "side": "sell",
+            "price": "181.036",
+            "amount": "256"
+          },
+          {
+            "exchange": "okex-futures",
+            "symbol": "ETH-USD-191101",
+            "timestamp": "1572595198561000",
+            "local_timestamp": "1572595198696021",
+            "id": "715238",
+            "side": "sell",
+            "price": "181.036",
+            "amount": "173"
+          },
+          {
+            "exchange": "okex-futures",
+            "symbol": "ETH-USD-191101",
+            "timestamp": "1572595198617000",
+            "local_timestamp": "1572595198756853",
+            "id": "715239",
+            "side": "sell",
+            "price": "181.02",
+            "amount": "341"
+          },
+          {
+            "exchange": "okex-futures",
+            "symbol": "ETH-USD-191101",
+            "timestamp": "1572595198693000",
+            "local_timestamp": "1572595198832406",
+            "id": "715240",
+            "side": "sell",
+            "price": "181.02",
+            "amount": "220"
+          },
+          {
+            "exchange": "okex-futures",
+            "symbol": "ETH-USD-191101",
+            "timestamp": "1572595198693000",
+            "local_timestamp": "1572595198832445",
+            "id": "715241",
+            "side": "sell",
+            "price": "181.02",
+            "amount": "52"
+          },
+          {
+            "exchange": "okex-futures",
+            "symbol": "ETH-USD-191101",
+            "timestamp": "1572595198705000",
+            "local_timestamp": "1572595198840830",
+            "id": "715242",
+            "side": "sell",
+            "price": "181.02",
+            "amount": "20"
+          },
+          {
+            "exchange": "okex-futures",
+            "symbol": "ETH-USD-191101",
+            "timestamp": "1572595198745000",
+            "local_timestamp": "1572595198889094",
+            "id": "715243",
+            "side": "sell",
+            "price": "181.02",
+            "amount": "68"
+          },
+          {
+            "exchange": "okex-futures",
+            "symbol": "ETH-USD-191101",
+            "timestamp": "1572595198745000",
+            "local_timestamp": "1572595198889104",
+            "id": "715244",
+            "side": "sell",
+            "price": "181.02",
+            "amount": "220"
+          },
+          {
+            "exchange": "okex-futures",
+            "symbol": "ETH-USD-191101",
+            "timestamp": "1572595199197000",
+            "local_timestamp": "1572595199333399",
+            "id": "715245",
+            "side": "sell",
+            "price": "181.021",
+            "amount": "2"
+          },
+          {
+            "exchange": "okex-futures",
+            "symbol": "ETH-USD-191101",
+            "timestamp": "1572595199197000",
+            "local_timestamp": "1572595199336023",
+            "id": "715246",
+            "side": "sell",
+            "price": "181.02",
+            "amount": "205"
+          },
+          {
+            "exchange": "okex-futures",
+            "symbol": "ETH-USD-191101",
+            "timestamp": "1572595199509000",
+            "local_timestamp": "1572595199644601",
+            "id": "715247",
+            "side": "buy",
+            "price": "181.021",
+            "amount": "502"
+          },
+          {
+            "exchange": "okex-futures",
+            "symbol": "ETH-USD-191101",
+            "timestamp": "1572595199510000",
+            "local_timestamp": "1572595199644617",
+            "id": "715248",
+            "side": "buy",
+            "price": "181.029",
+            "amount": "2"
+          },
+          {
+            "exchange": "okex-futures",
+            "symbol": "ETH-USD-191101",
+            "timestamp": "1572595199640000",
+            "local_timestamp": "1572595199774675",
+            "id": "715249",
+            "side": "sell",
+            "price": "181.02",
+            "amount": "150"
+          }
+        ],
+        "last_event_by_exchange_time": {
+          "exchange": "okex-futures",
+          "symbol": "ETH-USD-191101",
+          "timestamp": "1572595199640000",
+          "local_timestamp": "1572595199774675",
+          "id": "715249",
+          "side": "sell",
+          "price": "181.02",
+          "amount": "150"
+        }
+      },
+      "BTC-USD-191108": {
+        "url": "https://datasets.tardis.dev/v1/okex-futures/trades/2019/11/01/BTC-USD-191108.csv.gz",
+        "file": "BTC-USD-191108-normalized-trades.csv.gz",
+        "bytes": 1306888,
+        "sha256": "a99ee01d1231e39fdb9bafc28e78abb42c332b149c1c1bc8b24fbb2f29c50757",
+        "rows": 97634,
+        "trades_near_boundary_2sec": [
+          {
+            "exchange": "okex-futures",
+            "symbol": "BTC-USD-191108",
+            "timestamp": "1572595200127000",
+            "local_timestamp": "1572595200282045",
+            "id": "497783",
+            "side": "buy",
+            "price": "9134.13",
+            "amount": "69"
+          },
+          {
+            "exchange": "okex-futures",
+            "symbol": "BTC-USD-191108",
+            "timestamp": "1572595200127000",
+            "local_timestamp": "1572595200282543",
+            "id": "497784",
+            "side": "buy",
+            "price": "9134.13",
+            "amount": "83"
+          },
+          {
+            "exchange": "okex-futures",
+            "symbol": "BTC-USD-191108",
+            "timestamp": "1572595200127000",
+            "local_timestamp": "1572595200282561",
+            "id": "497785",
+            "side": "buy",
+            "price": "9134.13",
+            "amount": "48"
+          },
+          {
+            "exchange": "okex-futures",
+            "symbol": "BTC-USD-191108",
+            "timestamp": "1572595200278000",
+            "local_timestamp": "1572595200420678",
+            "id": "497786",
+            "side": "buy",
+            "price": "9134.99",
+            "amount": "3"
+          },
+          {
+            "exchange": "okex-futures",
+            "symbol": "BTC-USD-191108",
+            "timestamp": "1572595200444000",
+            "local_timestamp": "1572595200583044",
+            "id": "497787",
+            "side": "sell",
+            "price": "9132.68",
+            "amount": "25"
+          },
+          {
+            "exchange": "okex-futures",
+            "symbol": "BTC-USD-191108",
+            "timestamp": "1572595200444000",
+            "local_timestamp": "1572595200800342",
+            "id": "497788",
+            "side": "sell",
+            "price": "9131.65",
+            "amount": "20"
+          },
+          {
+            "exchange": "okex-futures",
+            "symbol": "BTC-USD-191108",
+            "timestamp": "1572595200444000",
+            "local_timestamp": "1572595200800379",
+            "id": "497789",
+            "side": "sell",
+            "price": "9131.64",
+            "amount": "29"
+          },
+          {
+            "exchange": "okex-futures",
+            "symbol": "BTC-USD-191108",
+            "timestamp": "1572595200592000",
+            "local_timestamp": "1572595200801062",
+            "id": "497790",
+            "side": "sell",
+            "price": "9131.64",
+            "amount": "1"
+          },
+          {
+            "exchange": "okex-futures",
+            "symbol": "BTC-USD-191108",
+            "timestamp": "1572595200592000",
+            "local_timestamp": "1572595200801073",
+            "id": "497791",
+            "side": "sell",
+            "price": "9129.26",
+            "amount": "8"
+          }
+        ],
+        "last_event_by_exchange_time": {
+          "exchange": "okex-futures",
+          "symbol": "BTC-USD-191108",
+          "timestamp": "1572652766489000",
+          "local_timestamp": "1572652766617936",
+          "id": "580880",
+          "side": "buy",
+          "price": "9262.65",
+          "amount": "1"
+        }
+      },
+      "ETH-USD-191108": {
+        "url": "https://datasets.tardis.dev/v1/okex-futures/trades/2019/11/01/ETH-USD-191108.csv.gz",
+        "file": "ETH-USD-191108-normalized-trades.csv.gz",
+        "bytes": 693052,
+        "sha256": "5dd9889a300998fd489234bac51334ac78c7aeb246292a3da40e9f63ac902196",
+        "rows": 50620,
+        "trades_near_boundary_2sec": [],
+        "last_event_by_exchange_time": {
+          "exchange": "okex-futures",
+          "symbol": "ETH-USD-191108",
+          "timestamp": "1572652793988000",
+          "local_timestamp": "1572652794116018",
+          "id": "215858",
+          "side": "sell",
+          "price": "183.542",
+          "amount": "215"
+        }
+      }
+    },
+    "matching_final_trade_ids": {
+      "BTC-USD-191101": {
+        "exchange": "okex-futures",
+        "symbol": "BTC-USD-191101",
+        "timestamp": "1572595200324000",
+        "local_timestamp": "1572595200464568",
+        "id": "1638716",
+        "side": "buy",
+        "price": "9120.45",
+        "amount": "114"
+      },
+      "ETH-USD-191101": {
+        "exchange": "okex-futures",
+        "symbol": "ETH-USD-191101",
+        "timestamp": "1572595199640000",
+        "local_timestamp": "1572595199774675",
+        "id": "715249",
+        "side": "sell",
+        "price": "181.02",
+        "amount": "150"
+      }
+    }
+  },
+  "delivery_receipts": {
+    "official_2019_notification": "https://www.okx.com/en-gb/help/launch-of-futures-contract-daily-settlement-and-adjustments-of-perpetual-swap-settlement-and-funding-time",
+    "expiry_clock": "The historical exchange notice maintains Friday 08:00 UTC weekly settlement and distinguishes a three-times-daily perpetual funding change. It names BTC and ETH for the Aug 30 futures settlement migration.",
+    "price": "No payable 2019 delivery receipt recovered. Final trade, mark, and sampled index prices represent different fields and cannot be called the delivery price. The exact contemporaneous sampling method and constituent tape were not verified.",
+    "recent_positive_controls": {
+      "BTC": [
+        {
+          "details": [
+            {
+              "insId": "BTC-USD-261127",
+              "px": "61603.9413006851623048",
+              "type": "delivery"
+            }
+          ],
+          "ts": "1795766400000"
+        },
+        {
+          "details": [
+            {
+              "insId": "BTC-USD-261030",
+              "px": "78121.9922175920711791",
+              "type": "delivery"
+            }
+          ],
+          "ts": "1793347200000"
+        },
+        {
+          "details": [
+            {
+              "insId": "BTC-USD-260925",
+              "px": "83933.3435920476243962",
+              "type": "delivery"
+            }
+          ],
+          "ts": "1790323200000"
+        }
+      ],
+      "ETH": [
+        {
+          "details": [
+            {
+              "insId": "ETH-USD-261127",
+              "px": "1730.1229866337189711",
+              "type": "delivery"
+            }
+          ],
+          "ts": "1795766400000"
+        },
+        {
+          "details": [
+            {
+              "insId": "ETH-USD-261030",
+              "px": "2235.4643957652888838",
+              "type": "delivery"
+            }
+          ],
+          "ts": "1793347200000"
+        },
+        {
+          "details": [
+            {
+              "insId": "ETH-USD-260925",
+              "px": "2671.2823497697405368",
+              "type": "delivery"
+            }
+          ],
+          "ts": "1790323200000"
+        }
+      ]
+    },
+    "date_filtered_2019_return": {
+      "BTC": [],
+      "ETH": []
+    },
+    "api_retention_document": "https://www.okx.com/docs-v5/en/#public-data-rest-api-get-delivery-exercise-history",
+    "official_fee_reference": "https://www.okx.com/en-us/help/futures-trading-liquidation-mode-settings-and-fees-update",
+    "cost_boundary": "Dated inverse settlement is a separate leg from perpetual funding. Different 2019 maker/taker schedules and liquidation regimes cannot identify the paid fees for an unknown account and lifecycle."
+  },
+  "runtime_controls": {
+    "source_sha256": "15796d64a8ac503d51cc215f13c64e8ac0201746b10817f1b7e3133625634f6f",
+    "strategy_js_normalized_sha256": "89881d651795063dcd41ddeb2289c588cc115fe679cb98878bf0b8ba5d29d4df",
+    "scope": "Two source-executed rollover controls with synthetic quotes, balances and fills. No historical trade P&L. The venue position scope and alias resolution in this diagnostic are explicit fixture inputs.",
+    "cases": [
+      {
+        "hasUnrelatedPosition": false,
+        "activity": [
+          {
+            "kind": "Bind",
+            "phase": 0,
+            "time": -60000,
+            "name": "this_week",
+            "contract": "ETH-USD-191101"
+          },
+          {
+            "kind": "Order",
+            "phase": 0,
+            "time": -60000,
+            "contract": "ETH-USDT",
+            "direction": null,
+            "method": "Sell",
+            "price": 1999.99,
+            "amount": 0.5
+          },
+          {
+            "kind": "Order",
+            "phase": 0,
+            "time": -45000,
+            "contract": "ETH-USD-191101",
+            "direction": "buy",
+            "method": "Buy",
+            "price": 1960.01,
+            "amount": 98
+          },
+          {
+            "kind": "Positions",
+            "phase": 0,
+            "time": -30000,
+            "contract": "ETH-USD-191101",
+            "amount": 98
+          },
+          {
+            "kind": "FixtureExpiry",
+            "phase": 1,
+            "time": 0,
+            "contract": "ETH-USD-191101",
+            "closedQuantity": 98
+          },
+          {
+            "kind": "Bind",
+            "phase": 1,
+            "time": 60000,
+            "name": "this_week",
+            "contract": "ETH-USD-191108"
+          },
+          {
+            "kind": "Positions",
+            "phase": 1,
+            "time": 60000,
+            "contract": "ETH-USD-191108",
+            "amount": 0
+          },
+          {
+            "kind": "Order",
+            "phase": 1,
+            "time": 60000,
+            "contract": "ETH-USDT",
+            "direction": null,
+            "method": "Buy",
+            "price": 2000.01,
+            "amount": 0.5
+          },
+          {
+            "kind": "Bind",
+            "phase": 2,
+            "time": 120000,
+            "name": "this_week",
+            "contract": "ETH-USD-191108"
+          },
+          {
+            "kind": "Positions",
+            "phase": 2,
+            "time": 120000,
+            "contract": "ETH-USD-191108",
+            "amount": 0
+          }
+        ],
+        "messages": [
+          {
+            "phase": 1,
+            "messages": [
+              "检测到Okex的仓位已被强平，执行自动释放对冲仓位。"
+            ]
+          }
+        ],
+        "snapshots": [
+          {
+            "phase": 0,
+            "exposure": {
+              "spot": 2.5,
+              "oldContracts": 98,
+              "nextContracts": 0
+            },
+            "counts": "1/1/0",
+            "pending": [
+              [
+                "OKEX",
+                "spot-sell",
+                1999.99,
+                0.5,
+                "2019/11/1 21:29:30"
+              ],
+              [
+                "Futures_OKCoin",
+                "futures-buyup",
+                1960.01,
+                98,
+                "2019/11/1 21:29:30"
+              ]
+            ],
+            "positions": [
+              [
+                "Futures_OKCoin",
+                98,
+                0,
+                1960,
+                0,
+                0,
+                "ETH-USD-191101"
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "exposure": {
+              "spot": 3,
+              "oldContracts": 0,
+              "nextContracts": 0
+            },
+            "counts": "1/1/1",
+            "pending": [],
+            "positions": []
+          },
+          {
+            "phase": 2,
+            "exposure": {
+              "spot": 3,
+              "oldContracts": 0,
+              "nextContracts": 0
+            },
+            "counts": "1/1/1",
+            "pending": [],
+            "positions": []
+          }
+        ]
+      },
+      {
+        "hasUnrelatedPosition": true,
+        "activity": [
+          {
+            "kind": "Bind",
+            "phase": 0,
+            "time": -60000,
+            "name": "this_week",
+            "contract": "ETH-USD-191101"
+          },
+          {
+            "kind": "Order",
+            "phase": 0,
+            "time": -60000,
+            "contract": "ETH-USDT",
+            "direction": null,
+            "method": "Sell",
+            "price": 1999.99,
+            "amount": 0.5
+          },
+          {
+            "kind": "Order",
+            "phase": 0,
+            "time": -45000,
+            "contract": "ETH-USD-191101",
+            "direction": "buy",
+            "method": "Buy",
+            "price": 1960.01,
+            "amount": 98
+          },
+          {
+            "kind": "Positions",
+            "phase": 0,
+            "time": -30000,
+            "contract": "ETH-USD-191101",
+            "amount": 98
+          },
+          {
+            "kind": "FixtureExpiry",
+            "phase": 1,
+            "time": 0,
+            "contract": "ETH-USD-191101",
+            "closedQuantity": 98
+          },
+          {
+            "kind": "Bind",
+            "phase": 1,
+            "time": 60000,
+            "name": "this_week",
+            "contract": "ETH-USD-191108"
+          },
+          {
+            "kind": "Positions",
+            "phase": 1,
+            "time": 60000,
+            "contract": "ETH-USD-191108",
+            "amount": 256
+          },
+          {
+            "kind": "Bind",
+            "phase": 2,
+            "time": 120000,
+            "name": "this_week",
+            "contract": "ETH-USD-191108"
+          },
+          {
+            "kind": "Order",
+            "phase": 2,
+            "time": 120000,
+            "contract": "ETH-USDT",
+            "direction": null,
+            "method": "Buy",
+            "price": 2000.01,
+            "amount": 0.5
+          },
+          {
+            "kind": "Order",
+            "phase": 2,
+            "time": 135000,
+            "contract": "ETH-USD-191108",
+            "direction": "closebuy",
+            "method": "Sell",
+            "price": 1999.99,
+            "amount": 98
+          },
+          {
+            "kind": "Positions",
+            "phase": 2,
+            "time": 150000,
+            "contract": "ETH-USD-191108",
+            "amount": 158
+          }
+        ],
+        "messages": [],
+        "snapshots": [
+          {
+            "phase": 0,
+            "exposure": {
+              "spot": 2.5,
+              "oldContracts": 98,
+              "nextContracts": 256
+            },
+            "counts": "1/1/0",
+            "pending": [
+              [
+                "OKEX",
+                "spot-sell",
+                1999.99,
+                0.5,
+                "2019/11/1 21:29:30"
+              ],
+              [
+                "Futures_OKCoin",
+                "futures-buyup",
+                1960.01,
+                98,
+                "2019/11/1 21:29:30"
+              ]
+            ],
+            "positions": [
+              [
+                "Futures_OKCoin",
+                98,
+                0,
+                1960,
+                0,
+                0,
+                "ETH-USD-191101"
+              ]
+            ]
+          },
+          {
+            "phase": 1,
+            "exposure": {
+              "spot": 2.5,
+              "oldContracts": 0,
+              "nextContracts": 256
+            },
+            "counts": "1/1/0",
+            "pending": [
+              [
+                "OKEX",
+                "spot-sell",
+                1999.99,
+                0.5,
+                "2019/11/1 21:29:30"
+              ],
+              [
+                "Futures_OKCoin",
+                "futures-buyup",
+                1960.01,
+                98,
+                "2019/11/1 21:29:30"
+              ]
+            ],
+            "positions": [
+              [
+                "Futures_OKCoin",
+                256,
+                0,
+                2010,
+                0,
+                0,
+                "ETH-USD-191108"
+              ]
+            ]
+          },
+          {
+            "phase": 2,
+            "exposure": {
+              "spot": 3,
+              "oldContracts": 0,
+              "nextContracts": 158
+            },
+            "counts": "1/1/1",
+            "pending": [],
+            "positions": [
+              [
+                "Futures_OKCoin",
+                158,
+                0,
+                2000,
+                0,
+                0,
+                "ETH-USD-191108"
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "remaining_dependency": "Historical exact CMC input receipt at each source decision, a candidate divergence entry, two independently attributable historical fill/fee sequences, same-maturity closed or reconciled delivery and spot release. Native API mapping of historical account positions needs separate proof. No market interval, source fixture or trade print substituted for a closing cashflow.",
+  "failed_index_attempts": {
+    "cc-2019-09-direct": {
+      "url": "https://index.commoncrawl.org/CC-MAIN-2019-09-index",
+      "status": null,
+      "error": "ConnectTimeout"
+    },
+    "cc-2019-09-listing": {
+      "url": "https://index.commoncrawl.org/CC-MAIN-2019-09-index",
+      "status": null,
+      "error": "ConnectTimeout"
+    },
+    "cc-2019-13-direct": {
+      "url": "https://index.commoncrawl.org/CC-MAIN-2019-13-index",
+      "status": null,
+      "error": "ConnectTimeout"
+    },
+    "cc-2019-13-listing": {
+      "url": "https://index.commoncrawl.org/CC-MAIN-2019-13-index",
+      "status": null,
+      "error": "ConnectTimeout"
+    },
+    "cc-2019-18-direct": {
+      "url": "https://index.commoncrawl.org/CC-MAIN-2019-18-index",
+      "status": null,
+      "error": "ConnectTimeout"
+    },
+    "cc-2019-18-listing": {
+      "url": "https://index.commoncrawl.org/CC-MAIN-2019-18-index",
+      "status": null,
+      "error": "ConnectTimeout"
+    },
+    "cc-2019-22-direct": {
+      "url": "https://index.commoncrawl.org/CC-MAIN-2019-22-index",
+      "status": null,
+      "error": "ConnectTimeout"
+    },
+    "cc-2019-22-listing": {
+      "url": "https://index.commoncrawl.org/CC-MAIN-2019-22-index",
+      "status": null,
+      "error": "ConnectTimeout"
+    },
+    "cc-2019-26-direct": {
+      "url": "https://index.commoncrawl.org/CC-MAIN-2019-26-index",
+      "status": null,
+      "error": "ConnectTimeout"
+    },
+    "cc-2019-26-listing": {
+      "url": "https://index.commoncrawl.org/CC-MAIN-2019-26-index",
+      "status": null,
+      "error": "ConnectTimeout"
+    },
+    "cc-2019-30-direct": {
+      "url": "https://index.commoncrawl.org/CC-MAIN-2019-30-index",
+      "status": null,
+      "error": "ConnectTimeout"
+    },
+    "cc-2019-30-listing": {
+      "url": "https://index.commoncrawl.org/CC-MAIN-2019-30-index",
+      "status": null,
+      "error": "ConnectTimeout"
+    },
+    "cc-2019-35-direct": {
+      "url": "https://index.commoncrawl.org/CC-MAIN-2019-35-index",
+      "status": null,
+      "error": "ConnectTimeout"
+    },
+    "cc-2019-35-listing": {
+      "url": "https://index.commoncrawl.org/CC-MAIN-2019-35-index",
+      "status": null,
+      "error": "ConnectTimeout"
+    },
+    "cc-2019-39-direct": {
+      "url": "https://index.commoncrawl.org/CC-MAIN-2019-39-index",
+      "status": null,
+      "error": "ConnectTimeout"
+    },
+    "cc-2019-39-listing": {
+      "url": "https://index.commoncrawl.org/CC-MAIN-2019-39-index",
+      "status": null,
+      "error": "ConnectTimeout"
+    },
+    "cc-2019-43-direct": {
+      "url": "https://index.commoncrawl.org/CC-MAIN-2019-43-index",
+      "status": null,
+      "error": "ConnectTimeout"
+    },
+    "cc-2019-43-listing": {
+      "url": "https://index.commoncrawl.org/CC-MAIN-2019-43-index",
+      "status": null,
+      "error": "ConnectTimeout"
+    },
+    "cc-2019-47-direct": {
+      "url": "https://index.commoncrawl.org/CC-MAIN-2019-47-index",
+      "status": null,
+      "error": "ConnectTimeout"
+    },
+    "cc-2019-47-listing": {
+      "url": "https://index.commoncrawl.org/CC-MAIN-2019-47-index",
+      "status": null,
+      "error": "ConnectTimeout"
+    },
+    "cc-2019-51-direct": {
+      "url": "https://index.commoncrawl.org/CC-MAIN-2019-51-index",
+      "status": null,
+      "error": "ConnectTimeout"
+    },
+    "cc-2019-51-listing": {
+      "url": "https://index.commoncrawl.org/CC-MAIN-2019-51-index",
+      "status": null,
+      "error": "ConnectTimeout"
+    },
+    "cc-2020-05-direct": {
+      "url": "https://index.commoncrawl.org/CC-MAIN-2020-05-index",
+      "status": null,
+      "error": "ConnectTimeout"
+    },
+    "cc-2020-05-listing": {
+      "url": "https://index.commoncrawl.org/CC-MAIN-2020-05-index",
+      "status": null,
+      "error": "ConnectTimeout"
+    }
+  },
+  "input_proofs": {
+    "okex-450": {
+      "name": "tardis-okex-450.body",
+      "sha256": "fc4e5223d51ff13d743655e90d36a47e69aff916ed880e1d6b6d9106a5d046dc",
+      "bytes": 378410
+    },
+    "okex-470": {
+      "name": "tardis-okex-470.body",
+      "sha256": "d7118afa9b717981870954078710ebce6e4f4fe7b91d0eec4249a39350463036",
+      "bytes": 360018
+    },
+    "okex-478": {
+      "name": "tardis-okex-478.body",
+      "sha256": "b037c8142e38b6944b57c489047c6d92636638e91f8800ac77bcd0dc78f7745f",
+      "bytes": 377354
+    },
+    "okex-479": {
+      "name": "tardis-okex-479.body",
+      "sha256": "12b4248616034612ce02d7b0fe4e6bd85596a5fa08b07de19aefee4887f02c00",
+      "bytes": 446515
+    },
+    "okex-480": {
+      "name": "tardis-okex-480.body",
+      "sha256": "087104fc72c31607b6104b5eecb1fcbb00ea64073a4ffd6094c6c13fbcd2b955",
+      "bytes": 368765
+    },
+    "okex-481": {
+      "name": "tardis-okex-481.body",
+      "sha256": "e250a95222d85474c980b92b55385fa7c8a1d2494669ed6cd43ff759e643b749",
+      "bytes": 341262
+    },
+    "okex-485": {
+      "name": "tardis-okex-485.body",
+      "sha256": "5806fbe6c65ade9f2330334b995a220df352a6360e6ce390b5845bcf5db8c19c",
+      "bytes": 568100
+    },
+    "okex-futures-450": {
+      "name": "tardis-okex-futures-450.body",
+      "sha256": "3b7aeaf5cbb9bc346cb10738844e990bdf8a91aac5a03f09adf4c4afa81e62d8",
+      "bytes": 662269
+    },
+    "okex-futures-470": {
+      "name": "tardis-okex-futures-470.body",
+      "sha256": "c7e58f16fcdd6aaad2dba8b01973e810b37738e5fc7d56dd3e428627b7058805",
+      "bytes": 591881
+    },
+    "okex-futures-478": {
+      "name": "tardis-okex-futures-478.body",
+      "sha256": "b1affb6e79c81a1e133fd1c1fae2cf1e3872a08386404093ef41b59da96c616f",
+      "bytes": 533867
+    },
+    "okex-futures-479": {
+      "name": "tardis-okex-futures-479.body",
+      "sha256": "763fcd3c15a2f4caf5d0109dfd8e7f4f9288de07585dfbf58e19eb95741e5539",
+      "bytes": 671472
+    },
+    "okex-futures-480": {
+      "name": "tardis-okex-futures-480.body",
+      "sha256": "25f5a53cd6674ff0f9a7e7547370626d87310c324cf8fd3d831f6fcbd7667928",
+      "bytes": 55840
+    },
+    "okex-futures-481": {
+      "name": "tardis-okex-futures-481.body",
+      "sha256": "0534b039020223a5da70a8154cfd5b3068f4d40faa2e7cb57a0bfeaf921d3bc9",
+      "bytes": 20273
+    },
+    "okex-futures-485": {
+      "name": "tardis-okex-futures-485.body",
+      "sha256": "87266f43b9939b72f49990ff859dfb2d4944addac58d34ae5f813d63f356de47",
+      "bytes": 232484
+    },
+    "index-450": {
+      "name": "tardis-index-450.body",
+      "sha256": "cc541f0b86f3ca4ab8a9a96aebd0f6c29dfda5014df4bb3b21cd3871a3074ab5",
+      "bytes": 10397
+    },
+    "index-470": {
+      "name": "tardis-index-470.body",
+      "sha256": "9d2fb1ebe7e7f4615f9d21f71a8ff7e03bda85cd561cb37aaf95a63d143796f4",
+      "bytes": 5406
+    },
+    "index-478": {
+      "name": "tardis-index-478.body",
+      "sha256": "7ca9cbc1a19d8203f02dc2922c8d8e12a53f5d2c566aefe3cb993c787ff9d24a",
+      "bytes": 4159
+    },
+    "index-479": {
+      "name": "tardis-index-479.body",
+      "sha256": "cf5f4f11ed89a66feb16f6748a9ecf9323fd084e3a5bed54b38654116664be7a",
+      "bytes": 17619
+    },
+    "index-480": {
+      "name": "tardis-index-480.body",
+      "sha256": "453e9780ae4c75398a28e82e24fa83bb9354fa831d675085340a6cce509d16b7",
+      "bytes": 12473
+    },
+    "index-481": {
+      "name": "tardis-index-481.body",
+      "sha256": "0ce5990c984dc6610cee0b6699657d4f690c67fe44452ba9d2e392d00e9e4e72",
+      "bytes": 4991
+    },
+    "index-485": {
+      "name": "tardis-index-485.body",
+      "sha256": "83d5a19dc3e0ec03d7867dbd2ce8a4c3bdde7d65673c677f92e28e0e6d60be95",
+      "bytes": 13094
+    },
+    "cmc-20191101-1m": {
+      "name": "cmc-20191101-1m.body",
+      "sha256": "829aa92baeaedb68a8e474311969f60b76e6f29e4db4111d44269984d6a05a41",
+      "bytes": 163
+    },
+    "cmc-20191101-3m": {
+      "name": "cmc-20191101-3m.body",
+      "sha256": "e24c9e8dc6a344cc829d9e9abb37f3066d38c7cddf23c67ded1e500ab99c80a8",
+      "bytes": 163
+    },
+    "cmc-20191101-5m": {
+      "name": "cmc-20191101-5m.body",
+      "sha256": "4e30ff801f512525dcbee314e75f4d80ec5ce722d9dfeb1ee906606bc539c828",
+      "bytes": 163
+    },
+    "cmc-20191101-10m": {
+      "name": "cmc-20191101-10m.body",
+      "sha256": "7c26e8bacdd4a3f8fcf6394e8578da1c6f8450e086f0d550489c62acb0be2ac9",
+      "bytes": 163
+    },
+    "cmc-20191101-15m": {
+      "name": "cmc-20191101-15m.body",
+      "sha256": "30ce0d84e188a92ec3c0ef03638ccc7eb26e574a5bda59eb95162d52d483de24",
+      "bytes": 158614
+    },
+    "cmc-20191101-1h": {
+      "name": "cmc-20191101-1h.body",
+      "sha256": "6f8a40ca6ac0e18e6f36de888bb59e4e56648f4dcd45630ef69eee6f5e858c6a",
+      "bytes": 151803
+    },
+    "cmc-20191001-15m": {
+      "name": "cmc-20191001-15m.body",
+      "sha256": "f066b8a9ec78f34745cea86be2f2412933e811059061c734219ab917e29f85bb",
+      "bytes": 158616
+    },
+    "cmc-daily-20191101": {
+      "name": "cmc-daily-20191101.body",
+      "sha256": "502dbf1f47d3023d29ef6328a810b071297718d2f6492ed08ef8d8d631f5932c",
+      "bytes": 1006
+    },
+    "my-okx-BTC-recent": {
+      "name": "my-okx-BTC-recent.body",
+      "sha256": "e6d1346479ec68238f13fa70f7bce8e450eacb87f8a09f201d3fdc295046ba08",
+      "bytes": 360
+    },
+    "my-okx-BTC-2019": {
+      "name": "my-okx-BTC-2019.body",
+      "sha256": "fc24d69479edbb84f22c7d5bd4525349734056ad3baf7a5adf7e553f68c06a3a",
+      "bytes": 31
+    },
+    "my-okx-ETH-recent": {
+      "name": "my-okx-ETH-recent.body",
+      "sha256": "6bd96ea8d995a5e7bf53ba96c41166dc63cfa7d3e17219cf400d3b2bd8b550f8",
+      "bytes": 357
+    },
+    "my-okx-ETH-2019": {
+      "name": "my-okx-ETH-2019.body",
+      "sha256": "fc24d69479edbb84f22c7d5bd4525349734056ad3baf7a5adf7e553f68c06a3a",
+      "bytes": 31
+    },
+    "prior-cmc-v2-20191001001715": {
+      "name": "prior-cmc-v2-20191001001715.body",
+      "bytes": 72652,
+      "sha256": "da60d621a93f1cc648f5530bd31a2e3e5b67478c8e48d2f3f6eeffe6e9bf521a",
+      "url": "https://web.archive.org/web/20191001001715id_/https://api.coinmarketcap.com/v2/ticker/"
+    }
+  }
+}
