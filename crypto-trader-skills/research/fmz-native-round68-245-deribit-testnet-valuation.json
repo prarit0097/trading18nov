@@ -1,0 +1,422 @@
+{
+  "coverage": [
+    [
+      245,
+      "Pending · exact Deribit Testnet expiry and order context verified, account history unavailable",
+      "Official exact testnet option expiry and benchmark recovered. The shown long alone loses 0.0166984891861 BTC before fees if held to expiry. The author account delta observations, command sequence, fills, fee/funding receipts and actual terminal size remain unavailable."
+    ]
+  ],
+  "results": [],
+  "classification": "Historical public venue evidence and one position-conditional option payoff. No scored strategy performance.",
+  "prior_exact_source": {
+    "raw_source": "https://github.com/fmzquant/strategies/blob/7853bb2bf262c4567ac238d3552d97f0e50cb801/Deribit%E6%9C%9F%E6%9D%83Delta%E5%8A%A8%E6%80%81%E5%AF%B9%E5%86%B2%E7%AD%96%E7%95%A5%E6%95%99%E5%AD%A6.md",
+    "raw_sha256": "bb35f9fe6b680d8df2497d738d831c35c1cf48098052159556f9a12a290f1810",
+    "javascript_sha256": "695f26e5380d2810ee4485e1e117785876bb1ee442525c548e0656e33b0891a3",
+    "verifier_sha256": "389e8170d0fafd28af1f5cfdb71fa6c7157fb7478af4a3eb960d2d4797bb3826"
+  },
+  "prior_control_package_sha256": "9f8a30ae23b2bcdd202dc567b2ef59c9fe36056f431cbbfc90ae2c7b84bbed26",
+  "sources": {
+    "author_strategy": "https://www.fmz.com/strategy/265090",
+    "author_tutorial": "https://www.fmz.com/bbs-topic/6726",
+    "screenshots": [
+      {
+        "url": "https://www.fmz.com/upload/asset/16c49f761a23fc53aa69.png",
+        "sha256": "8e6af4dbb255451ba537355632a15ad9914501eb31d8441eb97224d3f24fbcfe"
+      },
+      {
+        "url": "https://www.fmz.com/upload/asset/16806ec80698979af056.png",
+        "sha256": "a7f2c95844cec5463d5c36d1ee85f6a90150f4a0982b0ade7199fbcd9f4bab4e"
+      },
+      {
+        "url": "https://www.fmz.com/upload/asset/162429aeab6320f7423f.png",
+        "sha256": "0a912609d43cee246343ca92a61d5cc976ea4a5b23f88675c5c59b82948e540d"
+      }
+    ],
+    "docker_clock_and_N_semantics": "https://www.fmz.com/bbs-topic/5447",
+    "official_testnet_reference": "https://support.deribit.com/hc/en-us/articles/28685393662365-Deribit-Testnet",
+    "official_delivery_API": "https://docs.deribit.com/api-reference/market-data/public-get_delivery_prices",
+    "dated_inverse_call_payout": "https://insights.deribit.com/education/cryptocurrency-call-options/",
+    "official_account_delta": "https://docs.deribit.com/api-reference/account-management/private-get_account_summary",
+    "dated_2020_option_premium_delta_context": "https://insights.deribit.com/industry/hedging-the-market-risk-of-crypto-collateral/",
+    "original_account_receipt_definition": "https://support.deribit.com/hc/en-us/articles/25944587269021-Transaction-log",
+    "dated_2021_settlement_underlying_revision": "https://support.deribit.com/hc/en-us/articles/25944782980253-25-June-2021"
+  },
+  "options_and_perpetual_instrument_metadata": [
+    {
+      "url": "https://test.deribit.com/api/v2/public/get_instrument?instrument_name=BTC-25JUN21-12000-C",
+      "sha256": "d0d98556dd3c1012735bb49adc0031cf2ad95362831a9f04e4a32fb36baa2dcd",
+      "instrument_name": "BTC-25JUN21-12000-C",
+      "instrument_id": 3583,
+      "contract_size": "1.0",
+      "min_trade_amount": "0.1",
+      "settlement_currency": "BTC",
+      "expiration_timestamp": 1624608000000,
+      "tick_size": "0.0005",
+      "price_index": "btc_usd"
+    },
+    {
+      "url": "https://history.deribit.com/api/v2/public/get_instrument?instrument_name=BTC-25JUN21-12000-C",
+      "sha256": "c6ca72f93a648a1664d5411970c8ffcfa12c07c4097e66660de63e1aedf8db83",
+      "instrument_name": "BTC-25JUN21-12000-C",
+      "instrument_id": 4667,
+      "contract_size": "1.0",
+      "min_trade_amount": "0.1",
+      "settlement_currency": "BTC",
+      "expiration_timestamp": 1624608000000,
+      "tick_size": "0.0005",
+      "price_index": "btc_usd"
+    },
+    {
+      "url": "https://test.deribit.com/api/v2/public/get_instrument?instrument_name=BTC-PERPETUAL",
+      "sha256": "df7fc16193728591953400f20fde926171eacf8520aeff88f932c2ccbfc61155",
+      "instrument_name": "BTC-PERPETUAL",
+      "instrument_id": 124972,
+      "contract_size": "10.0",
+      "min_trade_amount": "10.0",
+      "settlement_currency": "BTC",
+      "expiration_timestamp": 32503708800000,
+      "tick_size": "0.5",
+      "price_index": "btc_usd"
+    },
+    {
+      "url": "https://history.deribit.com/api/v2/public/get_instrument?instrument_name=BTC-PERPETUAL",
+      "sha256": "04d9cfef48dc7ca80a861a4d3df0ffff6d83a233b3f7a2a819730ea1342d85cd",
+      "instrument_name": "BTC-PERPETUAL",
+      "instrument_id": 210838,
+      "contract_size": "10.0",
+      "min_trade_amount": "10.0",
+      "settlement_currency": "BTC",
+      "expiration_timestamp": 32503708800000,
+      "tick_size": "0.5",
+      "price_index": "btc_usd"
+    }
+  ],
+  "matching_expiry_benchmarks": [
+    {
+      "url": "https://test.deribit.com/api/v2/public/get_delivery_prices?index_name=btc_usd&offset=1900&count=100",
+      "sha256": "4c0e96192f57950b076f3ce8fde4402307a8e14b845c046cb79daa58ecc96890",
+      "date": "2021-06-25",
+      "delivery_price": "34140.87"
+    },
+    {
+      "url": "https://test.deribit.com/api/v2/public/get_delivery_prices?index_name=btc_usd&offset=1950&count=100",
+      "sha256": "18f4e9191705d16a9d4f51d84adf43b740193cc787717b247e07c93e4f2d1028",
+      "date": "2021-06-25",
+      "delivery_price": "34140.87"
+    },
+    {
+      "url": "https://www.deribit.com/api/v2/public/get_delivery_prices?index_name=btc_usd&offset=1900&count=100",
+      "sha256": "84effdffbeefe4b3ec51989004fa1a4364f310e0c9e8efb50616b37c8d61d434",
+      "date": "2021-06-25",
+      "delivery_price": "34140.41"
+    },
+    {
+      "url": "https://www.deribit.com/api/v2/public/get_delivery_prices?index_name=btc_usd&offset=1950&count=100",
+      "sha256": "d592da3b2b5001d07a71cd6882d39fe83b8c0bb87c4cde2d25b4f12236be9a44",
+      "date": "2021-06-25",
+      "delivery_price": "34140.41"
+    }
+  ],
+  "observed_author_snapshot": {
+    "displayed_time": "2021-03-29 10:09:46",
+    "sum_delta": "-0.0008",
+    "perpetual_bbo": {
+      "instrument_name": "BTC-PERPETUAL",
+      "bid_price": 55240,
+      "ask_price": "55240.5"
+    },
+    "option_position": {
+      "instrument_name": "BTC-25JUN21-12000-C",
+      "mark_price": "0.7939897",
+      "direction": "buy",
+      "size": "0.1",
+      "delta": "0.09963",
+      "index_price": "55194.08",
+      "average_price": "0.8155",
+      "settlement_price": "0.78763886",
+      "average_price_usd": "46067.8",
+      "total_profit_loss": "-0.00215103"
+    }
+  },
+  "observed_2021_03_28_GetAccount_timeout_display_time": "18:39:15, historical account response and exact zone unspecified",
+  "option_leg_at_expiry_if_size_unchanged": {
+    "settlement_formula": "contracts × multiplier × max(delivery index − strike, 0) / delivery index",
+    "shown_cost_basis_BTC": "0.081550",
+    "shown_mark_value_BTC": "0.079398970",
+    "shown_snapshot_unrealized_pnl_BTC": "-0.002151030",
+    "before_fee_option_intrinsic_delivery_BTC": "0.06485151081387205422708911636",
+    "before_fee_pnl_vs_cost_BTC": "-0.01669848918612794577291088364",
+    "mark_to_expiry_change_BTC": "-0.01454745918612794577291088364",
+    "actual_terminal_quantity": null,
+    "actual_payout_and_fees": null,
+    "after_fee_PnL": null,
+    "interpreting": "This fixes the terminal payoff only for the 0.1 BTC call position shown earlier if it remained open. The author screenshot is a mark and average basis, not the detailed fills or expiry ledger."
+  },
+  "snapshot_delta_reconciliation": {
+    "account_total_delta_BTC": "-0.0008",
+    "shown_position_delta_BTC": "0.09963",
+    "position_mark_BTC": "0.079398970",
+    "shown_option_net_transaction_delta_BTC": "0.020231030",
+    "unexplained_residual_account_delta_BTC": "-0.021031030",
+    "limits": "The documented option contribution is the position's Black-Scholes delta minus the mark value of its held quantity. Additional option/futures positions or account differences can explain the residual. The two FMZ connector labels do not identify a shared Deribit subaccount, so the residual cannot establish a futures fill."
+  },
+  "historical_testnet_data": {
+    "perpetual_chart": {
+      "url": "https://test.deribit.com/api/v2/public/get_tradingview_chart_data?instrument_name=BTC-PERPETUAL&start_timestamp=1616846400000&end_timestamp=1617062400000&resolution=1",
+      "sha256": "309a46b723d2a6350be36d9fed144451891a9d436bb512b516e0601da0c0fc9f",
+      "one_minute_rows": 3601,
+      "volume_unit": "BTC"
+    },
+    "perpetual_funding": {
+      "url": "https://test.deribit.com/api/v2/public/get_funding_rate_history?instrument_name=BTC-PERPETUAL&start_timestamp=1616846400000&end_timestamp=1617062400000",
+      "sha256": "f757f435cb26a321b1d78d8b88ecd7646ff633443ed652149a79090a0bef7ad9",
+      "hourly_records": 60,
+      "min_rate": "-0.0002623134635007907",
+      "max_rate": "0.0006281773267764043",
+      "assigned_account_funding": null
+    },
+    "option_chart": {
+      "url": "https://test.deribit.com/api/v2/public/get_tradingview_chart_data?instrument_name=BTC-25JUN21-12000-C&start_timestamp=1616889600000&end_timestamp=1617062400000&resolution=1",
+      "sha256": "55173d6c068efa3c9c4a24a2e697109230c45f69b22e301f7edc0efc5d1af2b1",
+      "status": "no_data"
+    },
+    "option_historical_mark_endpoint": {
+      "url": "https://test.deribit.com/api/v2/public/get_mark_price_history?instrument_name=BTC-25JUN21-12000-C&start_timestamp=1616846400000&end_timestamp=1617062400000",
+      "sha256": "59e68641ebd771433ce1055853e33e4b06985461175710efad1ebb536de4b203",
+      "error": "instrument is not active"
+    },
+    "exact_option_all_testnet_prints": {
+      "url": "https://test.deribit.com/api/v2/public/get_last_trades_by_instrument?instrument_name=BTC-25JUN21-12000-C&include_old=true&count=1000",
+      "sha256": "34b2f661a33bb7cc8dba815d142c9f7b2f90dde9d2856d246b01ff45c487f8b3",
+      "returned_trades": 0
+    },
+    "exact_option_all_production_prints": {
+      "url": "https://history.deribit.com/api/v2/public/get_last_trades_by_instrument?instrument_name=BTC-25JUN21-12000-C&include_old=true&count=1000",
+      "sha256": "0ae7857454c7274a8602aa4cd92959467f37b5d9fa1586e2032a12f25cf50e61",
+      "returned_trades": 567
+    },
+    "candidate_clock_records": [
+      {
+        "displayed_time": "2021-03-28 02:22:54",
+        "author_data": {
+          "displayed_time": "2021-03-28 02:22:54",
+          "reported_delta": "0.0023",
+          "side": "sell",
+          "market_order_usd": 120
+        },
+        "clock_candidates": [
+          {
+            "display_utc_offset_hours_assumed": 0,
+            "utc_time": "2021-03-28T02:22:54+00:00",
+            "utc_minute": "2021-03-28T02:22:00+00:00",
+            "testnet_chart_context": {
+              "open": "5.84E+4",
+              "low": "5.84E+4",
+              "high": "5.84E+4",
+              "close": "5.84E+4",
+              "volume": "0.0"
+            },
+            "trade_candle_range_compatible_with_BBO_diagnostic": false,
+            "public_trade_probe": {
+              "url": "https://test.deribit.com/api/v2/public/get_last_trades_by_instrument_and_time?instrument_name=BTC-PERPETUAL&start_timestamp=1616898114000&end_timestamp=1616898234000&include_old=true&count=1000",
+              "sha256": "0eaab892aa4e80f9c2915d209c16a90aef9b1fba7d36d33267186550196e3c9d",
+              "returned_trade_count": 0
+            }
+          },
+          {
+            "display_utc_offset_hours_assumed": 8,
+            "utc_time": "2021-03-27T18:22:54+00:00",
+            "utc_minute": "2021-03-27T18:22:00+00:00",
+            "testnet_chart_context": {
+              "open": "56324.5",
+              "low": "56322.5",
+              "high": "56324.5",
+              "close": "56322.5",
+              "volume": "0.26844454"
+            },
+            "trade_candle_range_compatible_with_BBO_diagnostic": true,
+            "public_trade_probe": {
+              "url": "https://test.deribit.com/api/v2/public/get_last_trades_by_instrument_and_time?instrument_name=BTC-PERPETUAL&start_timestamp=1616869314000&end_timestamp=1616869434000&include_old=true&count=1000",
+              "sha256": "746c2ec4cac49614b5c6ee47d1f50cd1481939d24c9ad1a1753a9635f0deed28",
+              "returned_trade_count": 0
+            }
+          }
+        ],
+        "admissible_BBO_quote_if_delta_and_truncation_are_exact": {
+          "lower_inclusive": "52173.91304347826086956521739",
+          "upper_exclusive": "56521.73913043478260869565217"
+        }
+      },
+      {
+        "displayed_time": "2021-03-28 04:23:46",
+        "author_data": {
+          "displayed_time": "2021-03-28 04:23:46",
+          "reported_delta": "-0.0021",
+          "side": "buy",
+          "market_order_usd": 110
+        },
+        "clock_candidates": [
+          {
+            "display_utc_offset_hours_assumed": 0,
+            "utc_time": "2021-03-28T04:23:46+00:00",
+            "utc_minute": "2021-03-28T04:23:00+00:00",
+            "testnet_chart_context": {
+              "open": "58219.0",
+              "low": "58219.0",
+              "high": "58219.0",
+              "close": "58219.0",
+              "volume": "0.0"
+            },
+            "trade_candle_range_compatible_with_BBO_diagnostic": false,
+            "public_trade_probe": {
+              "url": "https://test.deribit.com/api/v2/public/get_last_trades_by_instrument_and_time?instrument_name=BTC-PERPETUAL&start_timestamp=1616905366000&end_timestamp=1616905486000&include_old=true&count=1000",
+              "sha256": "0dc5c3c739d78aea4abbb84d82546e5be5ca692d728254653a6e77ff368df587",
+              "returned_trade_count": 0
+            }
+          },
+          {
+            "display_utc_offset_hours_assumed": 8,
+            "utc_time": "2021-03-27T20:23:46+00:00",
+            "utc_minute": "2021-03-27T20:23:00+00:00",
+            "testnet_chart_context": {
+              "open": "56740.0",
+              "low": "56740.0",
+              "high": "56865.0",
+              "close": "56865.0",
+              "volume": "0.00369372"
+            },
+            "trade_candle_range_compatible_with_BBO_diagnostic": true,
+            "public_trade_probe": {
+              "url": "https://test.deribit.com/api/v2/public/get_last_trades_by_instrument_and_time?instrument_name=BTC-PERPETUAL&start_timestamp=1616876566000&end_timestamp=1616876686000&include_old=true&count=1000",
+              "sha256": "356ebd8424c565b8ffaedca6ecf426096227480ad557b74cf42c36f32e719250",
+              "returned_trade_count": 0
+            }
+          }
+        ],
+        "admissible_BBO_quote_if_delta_and_truncation_are_exact": {
+          "lower_inclusive": "52380.95238095238095238095238",
+          "upper_exclusive": "57142.85714285714285714285714"
+        }
+      },
+      {
+        "displayed_time": "2021-03-28 04:50:38",
+        "author_data": {
+          "displayed_time": "2021-03-28 04:50:38",
+          "reported_delta": "0.0021",
+          "side": "sell",
+          "market_order_usd": 120
+        },
+        "clock_candidates": [
+          {
+            "display_utc_offset_hours_assumed": 0,
+            "utc_time": "2021-03-28T04:50:38+00:00",
+            "utc_minute": "2021-03-28T04:50:00+00:00",
+            "testnet_chart_context": {
+              "open": "58219.0",
+              "low": "58219.0",
+              "high": "58219.0",
+              "close": "58219.0",
+              "volume": "0.0"
+            },
+            "trade_candle_range_compatible_with_BBO_diagnostic": true,
+            "public_trade_probe": {
+              "url": "https://test.deribit.com/api/v2/public/get_last_trades_by_instrument_and_time?instrument_name=BTC-PERPETUAL&start_timestamp=1616906978000&end_timestamp=1616907098000&include_old=true&count=1000",
+              "sha256": "bdb9e39b41484ff5cc9fc68b36576f89d731c2b20df18fd957c7b0c424cadf4e",
+              "returned_trade_count": 0
+            }
+          },
+          {
+            "display_utc_offset_hours_assumed": 8,
+            "utc_time": "2021-03-27T20:50:38+00:00",
+            "utc_minute": "2021-03-27T20:50:00+00:00",
+            "testnet_chart_context": {
+              "open": "58196.5",
+              "low": "58196.5",
+              "high": "58196.5",
+              "close": "58196.5",
+              "volume": "0.00206198"
+            },
+            "trade_candle_range_compatible_with_BBO_diagnostic": true,
+            "public_trade_probe": {
+              "url": "https://test.deribit.com/api/v2/public/get_last_trades_by_instrument_and_time?instrument_name=BTC-PERPETUAL&start_timestamp=1616878178000&end_timestamp=1616878298000&include_old=true&count=1000",
+              "sha256": "b4667f28eea3b5fd34de05e9494b0dbab88ab1a5114a5efcd830a47998f7838c",
+              "returned_trade_count": 0
+            }
+          }
+        ],
+        "admissible_BBO_quote_if_delta_and_truncation_are_exact": {
+          "lower_inclusive": "57142.85714285714285714285714",
+          "upper_exclusive": "61904.76190476190476190476190"
+        }
+      },
+      {
+        "displayed_time": "2021-03-29 10:09:46",
+        "author_data": {
+          "displayed_time": "2021-03-29 10:09:46",
+          "sum_delta": "-0.0008",
+          "perpetual_bbo": {
+            "instrument_name": "BTC-PERPETUAL",
+            "bid_price": 55240,
+            "ask_price": "55240.5"
+          },
+          "option_position": {
+            "instrument_name": "BTC-25JUN21-12000-C",
+            "mark_price": "0.7939897",
+            "direction": "buy",
+            "size": "0.1",
+            "delta": "0.09963",
+            "index_price": "55194.08",
+            "average_price": "0.8155",
+            "settlement_price": "0.78763886",
+            "average_price_usd": "46067.8",
+            "total_profit_loss": "-0.00215103"
+          }
+        },
+        "clock_candidates": [
+          {
+            "display_utc_offset_hours_assumed": 0,
+            "utc_time": "2021-03-29T10:09:46+00:00",
+            "utc_minute": "2021-03-29T10:09:00+00:00",
+            "testnet_chart_context": {
+              "open": "58158.5",
+              "low": "58146.5",
+              "high": "58179.5",
+              "close": "58168.0",
+              "volume": "1.05740124"
+            },
+            "trade_candle_range_compatible_with_BBO_diagnostic": false,
+            "public_trade_probe": {
+              "url": "https://test.deribit.com/api/v2/public/get_last_trades_by_instrument_and_time?instrument_name=BTC-PERPETUAL&start_timestamp=1617012526000&end_timestamp=1617012646000&include_old=true&count=1000",
+              "sha256": "6d66bc85b35d233db679e6a1514ca434e05108e6fbe508c04b6e1ae6de0311a7",
+              "returned_trade_count": 0
+            }
+          },
+          {
+            "display_utc_offset_hours_assumed": 8,
+            "utc_time": "2021-03-29T02:09:46+00:00",
+            "utc_minute": "2021-03-29T02:09:00+00:00",
+            "testnet_chart_context": {
+              "open": "55248.0",
+              "low": "55230.0",
+              "high": "55248.0",
+              "close": "55230.0",
+              "volume": "0.00181016"
+            },
+            "trade_candle_range_compatible_with_BBO_diagnostic": true,
+            "public_trade_probe": {
+              "url": "https://test.deribit.com/api/v2/public/get_last_trades_by_instrument_and_time?instrument_name=BTC-PERPETUAL&start_timestamp=1616983726000&end_timestamp=1616983846000&include_old=true&count=1000",
+              "sha256": "fdc905402933c61dacb0f026042cb4b49a14964dbcf1d06be6d640ee9e2e91d2",
+              "returned_trade_count": 0
+            }
+          }
+        ]
+      }
+    ],
+    "timing_limits": "UTC+8 provides compatible chart context for all three submissions and the snapshot. Candle OHLC is not a BBO archive and quote collection precedes account calls, so displayed time zone and exact logged quote remain unverified. The anonymous trade API returned zero records in each queried window even where candles reported trades. Do not infer no fills."
+  },
+  "blockers": [
+    "Original account and subaccount map, threshold command and actual UTC clock plus complete per-iteration authenticated position and delta observations.",
+    "Original option/hedge order and fill IDs with acceptance, time, positions, fees and funding. Public testnet candles and same-name production records cannot establish a user's fills.",
+    "Actual option position held into delivery and released cashflows plus a combined hedge valuation timeline for metrics."
+  ]
+}

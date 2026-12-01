@@ -1,0 +1,607 @@
+{
+  "coverage": [
+    [
+      6165,
+      "Pending · published OKX knock-in terms and official index sensitivity, dated order missing",
+      "OKX defines exact BTC example barriers and observation convention. The bounded market diagnostic checks all 28 daily windows, but coupon, accepted trade date, fees and actual settlement are still unavailable. Absolute and market-normalized illustration branches differ."
+    ],
+    [
+      6166,
+      "Pending · published OKX weekly autocallable BTC illustration replayed, dated order missing",
+      "OKX campaign specifies 10% APR, four weekly observations, 85,500 strike and 99,000 call. Official market replay settles the illustration but the campaign is explicitly illustrative, issued amounts and fees are unavailable, and its 90,000 reference does not match observed BTC index highs in the retrieved period."
+    ]
+  ],
+  "results": [],
+  "actual_trade_evidence": "No public accepted order or credited settlement was recovered. No case is counted as a tested settlement or assigned workbook P&L, wins, returns or drawdown.",
+  "sources": {
+    "legal_product_terms": "https://www.okx.com/en-us/help/fixed-coupon-product-terms",
+    "legal_australian_conversion_examples": "https://www.okx.com/en-au/help/fixed-coupon-product-terms-au",
+    "official_launch_2026_05_07": "https://www.okx.com/en-us/help/okx-otc-structured-products-now-live",
+    "venue_vip_otc_faq": "https://www.okx.com/en-gb/help/okx-otc-structured-products-faq",
+    "legal_master_terms": "https://www.okx.com/help/structured-products-subscription-terms",
+    "venue_vip_fcn_campaign": "https://www.okx.com/zh-hant/campaigns/vipfcn",
+    "campaign_fcn_illustration_official_asset": {
+      "url": "https://static.okx.com/cdn/oksupport/common/Group_1410079743__6_.b665f4ccab3acf.png",
+      "sha256": "8dc14e759d90aeee09e10571370ec0abf8af24a3a45ebd4227fbe9663cec2634",
+      "server_last_modified_utc": "2026-05-18T08:27:00Z",
+      "status": "The metadata date belongs to the current original static image, so the exact campaign page publication timestamp and first tradable subscription remain unverified."
+    },
+    "campaign_comparison_assumptions_asset": {
+      "url": "https://static.okx.com/cdn/oksupport/common/%E6%88%AA%E5%9C%96%202026-05-12%20%E4%B8%8A%E5%8D%8811.f3586305c88651.32",
+      "sha256": "0cb45235c33842a282d4dbe22fa469532adde6116182ddce1e6321c03007d7d8",
+      "server_last_modified_utc": "2026-05-12T03:37:57Z",
+      "substance": "A separate graphic on the same campaign uses an illustrative 100,000 USDT starting amount and 10% estimated coupon. Referral incentives and card rebates are irrelevant to FCN contract cashflows."
+    },
+    "venue_index_api": "https://www.okx.com/docs-v5/en/#rest-api-market-data-get-index-candlesticks-history"
+  },
+  "archive_checks": {
+    "archive_name": "Internet Archive exact public route / source asset capture index",
+    "result": "No 200 snapshots returned for the queried campaign routes, the current legal terms path or the exact content-addressed FCN image under either host.",
+    "locally_hashed_CDX_results": {
+      "campaign-bare-cdx.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "campaign-cdx.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "campaign-cn-cdx.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "fcn-image-cdx.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "fcn-static-image-cdx.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "terms-cdx.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    }
+  },
+  "diagnostic_scope": {
+    "hypothetical_reference_window": "2026-05-19",
+    "selection": "First complete stated standard observation window after the FCN image Last-Modified timestamp. The pre-specified anchor is for a reproducible market-data stress test and does not establish actual contract dates.",
+    "assumed_maturity_date": "2026-06-16",
+    "index_observation_window_utc": "07:30 through 08:00 on each assumed schedule date",
+    "weekly_KO_coupon_dates": [
+      "2026-05-26",
+      "2026-06-02",
+      "2026-06-09",
+      "2026-06-16"
+    ],
+    "daily_KI_slots": [
+      "2026-05-20",
+      "2026-05-21",
+      "2026-05-22",
+      "2026-05-23",
+      "2026-05-24",
+      "2026-05-25",
+      "2026-05-26",
+      "2026-05-27",
+      "2026-05-28",
+      "2026-05-29",
+      "2026-05-30",
+      "2026-05-31",
+      "2026-06-01",
+      "2026-06-02",
+      "2026-06-03",
+      "2026-06-04",
+      "2026-06-05",
+      "2026-06-06",
+      "2026-06-07",
+      "2026-06-08",
+      "2026-06-09",
+      "2026-06-10",
+      "2026-06-11",
+      "2026-06-12",
+      "2026-06-13",
+      "2026-06-14",
+      "2026-06-15",
+      "2026-06-16"
+    ],
+    "index_bound": "Minimum observed candle low and maximum observed high of all 30 whole minutes plus the exact 08:00 boundary candle open. Any average of observations inside this interval remains within the reported range. No equal-rate sampling assumption.",
+    "global_daily_index_from_2026_05_19_through_2026_11_29": {
+      "confirmed_days": 195,
+      "highest_BTC_USDT_index_high": "87397.5",
+      "source_response_sha256": "c9f546bab546f97ac2a4fd8165002de3cce00520aaaf5e02a1780a4354c6522f"
+    },
+    "hypothetical_principal_usdt": "100000"
+  },
+  "index_context": [
+    {
+      "utc_date": "2026-05-19",
+      "index": "BTC-USDT",
+      "range": [
+        "77130.9",
+        "77280.7"
+      ],
+      "confirmed_candles_excluding_boundary": 30,
+      "source": "https://tr.okx.com/api/v5/market/history-index-candles?instId=BTC-USDT&bar=1m&after=1779177660000&before=1779175740000&limit=40",
+      "response_sha256": "b1c6b8a4181373fa9097e942033d48f6da0d375ac567bbb6e6f812c1e549a616"
+    },
+    {
+      "utc_date": "2026-05-20",
+      "index": "BTC-USDT",
+      "range": [
+        "77238.2",
+        "77406.7"
+      ],
+      "confirmed_candles_excluding_boundary": 30,
+      "source": "https://tr.okx.com/api/v5/market/history-index-candles?instId=BTC-USDT&bar=1m&after=1779264060000&before=1779262140000&limit=40",
+      "response_sha256": "ea06a1c2365a3b6e04e3f88fa632da2d063464dcfdd013fe6c1fcb23f48b655f"
+    },
+    {
+      "utc_date": "2026-05-21",
+      "index": "BTC-USDT",
+      "range": [
+        "77607.6",
+        "77905.3"
+      ],
+      "confirmed_candles_excluding_boundary": 30,
+      "source": "https://tr.okx.com/api/v5/market/history-index-candles?instId=BTC-USDT&bar=1m&after=1779350460000&before=1779348540000&limit=40",
+      "response_sha256": "a8a4ec1463aeaf264ee58caa8874b3b7e803dbf6b975031a72abe100b5da241f"
+    },
+    {
+      "utc_date": "2026-05-22",
+      "index": "BTC-USDT",
+      "range": [
+        "77393.9",
+        "77548.6"
+      ],
+      "confirmed_candles_excluding_boundary": 30,
+      "source": "https://tr.okx.com/api/v5/market/history-index-candles?instId=BTC-USDT&bar=1m&after=1779436860000&before=1779434940000&limit=40",
+      "response_sha256": "8b05c0f80b546f09c8843a50b1a340ef92af6fe6a1bfe3bb8664fba68e61f0fb"
+    },
+    {
+      "utc_date": "2026-05-23",
+      "index": "BTC-USDT",
+      "range": [
+        "74288.6",
+        "75350.7"
+      ],
+      "confirmed_candles_excluding_boundary": 30,
+      "source": "https://tr.okx.com/api/v5/market/history-index-candles?instId=BTC-USDT&bar=1m&after=1779523260000&before=1779521340000&limit=40",
+      "response_sha256": "c3df382c597f54dde53eef8355a93dabab30410b29b1a98a6bae926ebaf23703"
+    },
+    {
+      "utc_date": "2026-05-24",
+      "index": "BTC-USDT",
+      "range": [
+        "76781.2",
+        "76915.2"
+      ],
+      "confirmed_candles_excluding_boundary": 30,
+      "source": "https://tr.okx.com/api/v5/market/history-index-candles?instId=BTC-USDT&bar=1m&after=1779609660000&before=1779607740000&limit=40",
+      "response_sha256": "637360914d50a219d5d09d322f1f3bec56ffffe0fde7bd675ed63b9c83d337a5"
+    },
+    {
+      "utc_date": "2026-05-25",
+      "index": "BTC-USDT",
+      "range": [
+        "77203.6",
+        "77404.7"
+      ],
+      "confirmed_candles_excluding_boundary": 30,
+      "source": "https://tr.okx.com/api/v5/market/history-index-candles?instId=BTC-USDT&bar=1m&after=1779696060000&before=1779694140000&limit=40",
+      "response_sha256": "aee25166d185da6efd4a42b87898f7dae983b9f50eaa0b81b382bd11c3a8f21f"
+    },
+    {
+      "utc_date": "2026-05-26",
+      "index": "BTC-USDT",
+      "range": [
+        "76614.4",
+        "76768.2"
+      ],
+      "confirmed_candles_excluding_boundary": 30,
+      "source": "https://tr.okx.com/api/v5/market/history-index-candles?instId=BTC-USDT&bar=1m&after=1779782460000&before=1779780540000&limit=40",
+      "response_sha256": "0fa76b9b666253eb2f7a8fda3053edd59cf66a04dee4e95ab762d1057ee56076"
+    },
+    {
+      "utc_date": "2026-05-27",
+      "index": "BTC-USDT",
+      "range": [
+        "75849.2",
+        "75977.3"
+      ],
+      "confirmed_candles_excluding_boundary": 30,
+      "source": "https://tr.okx.com/api/v5/market/history-index-candles?instId=BTC-USDT&bar=1m&after=1779868860000&before=1779866940000&limit=40",
+      "response_sha256": "82da5162f68f574652f221238d2153f70b93ba957de1195905715870e1e0a5eb"
+    },
+    {
+      "utc_date": "2026-05-28",
+      "index": "BTC-USDT",
+      "range": [
+        "73257.5",
+        "73511.5"
+      ],
+      "confirmed_candles_excluding_boundary": 30,
+      "source": "https://tr.okx.com/api/v5/market/history-index-candles?instId=BTC-USDT&bar=1m&after=1779955260000&before=1779953340000&limit=40",
+      "response_sha256": "19e79040bcb8199b3ec17530b40d9a8230e4fd7ade50d586b99514cd189da4e4"
+    },
+    {
+      "utc_date": "2026-05-29",
+      "index": "BTC-USDT",
+      "range": [
+        "73374.6",
+        "73767.5"
+      ],
+      "confirmed_candles_excluding_boundary": 30,
+      "source": "https://tr.okx.com/api/v5/market/history-index-candles?instId=BTC-USDT&bar=1m&after=1780041660000&before=1780039740000&limit=40",
+      "response_sha256": "c63a26d7ff8a9cbfd731e251dc9570d43665a9e27a9f1fcefff810bd862385dc"
+    },
+    {
+      "utc_date": "2026-05-30",
+      "index": "BTC-USDT",
+      "range": [
+        "73480.2",
+        "73574.2"
+      ],
+      "confirmed_candles_excluding_boundary": 30,
+      "source": "https://tr.okx.com/api/v5/market/history-index-candles?instId=BTC-USDT&bar=1m&after=1780128060000&before=1780126140000&limit=40",
+      "response_sha256": "bcefadfedac09e82d7f9ee288469aeabe68652482d337f338d9391d9a45e1a75"
+    },
+    {
+      "utc_date": "2026-05-31",
+      "index": "BTC-USDT",
+      "range": [
+        "73830.8",
+        "73902.4"
+      ],
+      "confirmed_candles_excluding_boundary": 30,
+      "source": "https://tr.okx.com/api/v5/market/history-index-candles?instId=BTC-USDT&bar=1m&after=1780214460000&before=1780212540000&limit=40",
+      "response_sha256": "e1c94d79333daa0b089bd68e4f41a94186a81e18a62e0992014192a328c693c8"
+    },
+    {
+      "utc_date": "2026-06-01",
+      "index": "BTC-USDT",
+      "range": [
+        "72704.8",
+        "72994.8"
+      ],
+      "confirmed_candles_excluding_boundary": 30,
+      "source": "https://tr.okx.com/api/v5/market/history-index-candles?instId=BTC-USDT&bar=1m&after=1780300860000&before=1780298940000&limit=40",
+      "response_sha256": "56273b3b1fff20e1c809ee94e097c4af852d69642c96ecfdc25ab6e6f4a33d43"
+    },
+    {
+      "utc_date": "2026-06-02",
+      "index": "BTC-USDT",
+      "range": [
+        "69907.1",
+        "70251.9"
+      ],
+      "confirmed_candles_excluding_boundary": 30,
+      "source": "https://tr.okx.com/api/v5/market/history-index-candles?instId=BTC-USDT&bar=1m&after=1780387260000&before=1780385340000&limit=40",
+      "response_sha256": "2c5a2cfb7d42c7aea6b72786f13d6bfd83e87836165c072ac4230285b3a7c466"
+    },
+    {
+      "utc_date": "2026-06-03",
+      "index": "BTC-USDT",
+      "range": [
+        "67075.6",
+        "67323.4"
+      ],
+      "confirmed_candles_excluding_boundary": 30,
+      "source": "https://tr.okx.com/api/v5/market/history-index-candles?instId=BTC-USDT&bar=1m&after=1780473660000&before=1780471740000&limit=40",
+      "response_sha256": "63074fb342c297de66c62c9a7f987c58dca44324ccb02cc36bad5a8a90ec76af"
+    },
+    {
+      "utc_date": "2026-06-04",
+      "index": "BTC-USDT",
+      "range": [
+        "63598.9",
+        "64038.6"
+      ],
+      "confirmed_candles_excluding_boundary": 30,
+      "source": "https://tr.okx.com/api/v5/market/history-index-candles?instId=BTC-USDT&bar=1m&after=1780560060000&before=1780558140000&limit=40",
+      "response_sha256": "53e6d4fc079e9709fb13cc588f9c927d0c2b0f932bdbacb160a1d7a33c529828"
+    },
+    {
+      "utc_date": "2026-06-05",
+      "index": "BTC-USDT",
+      "range": [
+        "62188.2",
+        "63113.8"
+      ],
+      "confirmed_candles_excluding_boundary": 30,
+      "source": "https://tr.okx.com/api/v5/market/history-index-candles?instId=BTC-USDT&bar=1m&after=1780646460000&before=1780644540000&limit=40",
+      "response_sha256": "cbd183ddeb3f8120b41f76fff564956debb0438a3b14d12712ed36738e3fefa3"
+    },
+    {
+      "utc_date": "2026-06-06",
+      "index": "BTC-USDT",
+      "range": [
+        "60868.8",
+        "61105.9"
+      ],
+      "confirmed_candles_excluding_boundary": 30,
+      "source": "https://tr.okx.com/api/v5/market/history-index-candles?instId=BTC-USDT&bar=1m&after=1780732860000&before=1780730940000&limit=40",
+      "response_sha256": "e003275c5bae2c347516cb8551b356ff871e4ffbca7b2deb62b83c74984879e1"
+    },
+    {
+      "utc_date": "2026-06-07",
+      "index": "BTC-USDT",
+      "range": [
+        "62177.3",
+        "62412.1"
+      ],
+      "confirmed_candles_excluding_boundary": 30,
+      "source": "https://tr.okx.com/api/v5/market/history-index-candles?instId=BTC-USDT&bar=1m&after=1780819260000&before=1780817340000&limit=40",
+      "response_sha256": "c2b2a0f15d833e52658465b7fcd80d4dafbbc561a1c3727a5c07a8fa90689f45"
+    },
+    {
+      "utc_date": "2026-06-08",
+      "index": "BTC-USDT",
+      "range": [
+        "63086.2",
+        "63350.9"
+      ],
+      "confirmed_candles_excluding_boundary": 30,
+      "source": "https://tr.okx.com/api/v5/market/history-index-candles?instId=BTC-USDT&bar=1m&after=1780905660000&before=1780903740000&limit=40",
+      "response_sha256": "30a777f0f5f5a15214ed5b64c1947e076918aaf1628ee9b952a45c0bf17fdc41"
+    },
+    {
+      "utc_date": "2026-06-09",
+      "index": "BTC-USDT",
+      "range": [
+        "63031.7",
+        "63216.3"
+      ],
+      "confirmed_candles_excluding_boundary": 30,
+      "source": "https://tr.okx.com/api/v5/market/history-index-candles?instId=BTC-USDT&bar=1m&after=1780992060000&before=1780990140000&limit=40",
+      "response_sha256": "612a0a96407be695db5cd6f4daa4756bb7531b79ccadb9e08c57ef00d3fbdf8b"
+    },
+    {
+      "utc_date": "2026-06-10",
+      "index": "BTC-USDT",
+      "range": [
+        "61561.6",
+        "61789.4"
+      ],
+      "confirmed_candles_excluding_boundary": 30,
+      "source": "https://tr.okx.com/api/v5/market/history-index-candles?instId=BTC-USDT&bar=1m&after=1781078460000&before=1781076540000&limit=40",
+      "response_sha256": "2885008df1dbd66b19017bdae0396e8cba60c5999cc45e8e661db9f0629e5ce8"
+    },
+    {
+      "utc_date": "2026-06-11",
+      "index": "BTC-USDT",
+      "range": [
+        "62611.7",
+        "62845.3"
+      ],
+      "confirmed_candles_excluding_boundary": 30,
+      "source": "https://tr.okx.com/api/v5/market/history-index-candles?instId=BTC-USDT&bar=1m&after=1781164860000&before=1781162940000&limit=40",
+      "response_sha256": "5d0e4e140e160a235d0e70b743cdfb63fb6200b40a06736de9cca09312d33921"
+    },
+    {
+      "utc_date": "2026-06-12",
+      "index": "BTC-USDT",
+      "range": [
+        "62970.4",
+        "63197.5"
+      ],
+      "confirmed_candles_excluding_boundary": 30,
+      "source": "https://tr.okx.com/api/v5/market/history-index-candles?instId=BTC-USDT&bar=1m&after=1781251260000&before=1781249340000&limit=40",
+      "response_sha256": "1ed6324b1e5964d2ccd1cf1f4e810568222879242de72640c158be86b9a988cd"
+    },
+    {
+      "utc_date": "2026-06-13",
+      "index": "BTC-USDT",
+      "range": [
+        "63749.4",
+        "63881.8"
+      ],
+      "confirmed_candles_excluding_boundary": 30,
+      "source": "https://tr.okx.com/api/v5/market/history-index-candles?instId=BTC-USDT&bar=1m&after=1781337660000&before=1781335740000&limit=40",
+      "response_sha256": "eb4456832de700a8f63cfbcc8e8d6d7dcc2c5dc183345d66df23394651ff4d58"
+    },
+    {
+      "utc_date": "2026-06-14",
+      "index": "BTC-USDT",
+      "range": [
+        "64298",
+        "64446.9"
+      ],
+      "confirmed_candles_excluding_boundary": 30,
+      "source": "https://tr.okx.com/api/v5/market/history-index-candles?instId=BTC-USDT&bar=1m&after=1781424060000&before=1781422140000&limit=40",
+      "response_sha256": "61b20dedbf76bd2adc4893cd490ebc45693f17a43977491df9e70734c68bf036"
+    },
+    {
+      "utc_date": "2026-06-15",
+      "index": "BTC-USDT",
+      "range": [
+        "65633.2",
+        "65961.5"
+      ],
+      "confirmed_candles_excluding_boundary": 30,
+      "source": "https://tr.okx.com/api/v5/market/history-index-candles?instId=BTC-USDT&bar=1m&after=1781510460000&before=1781508540000&limit=40",
+      "response_sha256": "243c5f45c138f4148d126df3d3ff875deaa44e857ee02251ba513358fb924f0c"
+    },
+    {
+      "utc_date": "2026-06-16",
+      "index": "BTC-USDT",
+      "range": [
+        "66304.1",
+        "66427.9"
+      ],
+      "confirmed_candles_excluding_boundary": 30,
+      "source": "https://tr.okx.com/api/v5/market/history-index-candles?instId=BTC-USDT&bar=1m&after=1781596860000&before=1781594940000&limit=40",
+      "response_sha256": "492c61d589ca8c2c7b1d4617b3ad642e09d30c7adb1b3f769e1b4c2689ad52d3"
+    }
+  ],
+  "illustrative_payoff_only": {
+    "6165": {
+      "published_reference_price": "90000",
+      "published_example": "Scenario B bullish strike 90% of reference, daily downside KI 70% of reference, four weeks, weekly coupons. The 100,000 USDT normalized amount is borrowed from Scenario A / campaign comparison and is not a binding Scenario B amount.",
+      "absolute_published_barriers": {
+        "strike": [
+          "81000",
+          "81000"
+        ],
+        "knock_in_threshold": [
+          "63000",
+          "63000"
+        ],
+        "knock_out_threshold": null,
+        "weekly_knock_out": null,
+        "first_possible_observation_date": "2026-06-05",
+        "first_certain_observation_date": "2026-06-06",
+        "modeled_btc_delivery": [
+          "1.234567901234567901234567901",
+          "1.234567901234567901234567901"
+        ],
+        "terminal_settlement_currency": "BTC",
+        "terminal_usdt_principal_mark": [
+          "81856.91358024691358024691358",
+          "82009.75308641975308641975309"
+        ],
+        "coupon_payment_count": 4,
+        "coupon_usdt_per_percentage_point_annual_rate": "76.71232876712328767123287671",
+        "coupon_rate": null,
+        "gross_usdt_marked_principal_profit_before_coupon": [
+          "-18143.08641975308641975308642",
+          "-17990.24691358024691358024691"
+        ],
+        "observed_realized_profit_and_drawdown": null
+      },
+      "normalized_to_observed_reference_bounds": {
+        "strike": [
+          "69417.810",
+          "69552.630"
+        ],
+        "knock_in_threshold": [
+          "53991.630",
+          "54096.490"
+        ],
+        "knock_out_threshold": null,
+        "weekly_knock_out": null,
+        "first_possible_observation_date": null,
+        "first_certain_observation_date": null,
+        "retained_USDT": "100000",
+        "terminal_settlement_currency": "USDT",
+        "terminal_usdt_principal_mark": [
+          "100000",
+          "100000"
+        ],
+        "coupon_payment_count": 4,
+        "coupon_usdt_per_percentage_point_annual_rate": "76.71232876712328767123287671",
+        "coupon_rate": null,
+        "gross_usdt_marked_principal_profit_before_coupon": [
+          "0",
+          "0"
+        ],
+        "observed_realized_profit_and_drawdown": null
+      }
+    },
+    "6166": {
+      "published_reference_price": "90000",
+      "published_coupon_rate_fraction": "0.10",
+      "published_campaign_example": "Four calendar weeks, weekly coupons and calls, 95% maturity strike, 110% call. The publisher example describes a KO-only payoff. The legal Scenario D KI+KO model is reported separately because it lacks a published coupon.",
+      "absolute_campaign_specification": {
+        "strike": [
+          "85500",
+          "85500"
+        ],
+        "knock_out_threshold": [
+          "99000",
+          "99000"
+        ],
+        "weekly_knock_out": false,
+        "terminal_branch": "BTC principal delivery and 4 fixed coupons in subscription currency",
+        "modeled_btc_delivery": [
+          "1.169590643274853801169590643",
+          "1.169590643274853801169590643"
+        ],
+        "interval_usdt_mark_of_btc_principal": [
+          "77548.65497076023391812865497",
+          "77693.45029239766081871345029"
+        ],
+        "usdt_coupons": "767.1232876712328767123287671",
+        "gross_usdt_marked_terminal_profit_interval": [
+          "-21684.22174156853320515901626",
+          "-21539.42641993110630457422094"
+        ],
+        "fee_and_net_result": null
+      },
+      "normalized_campaign_ratio_sensitivity": {
+        "strike": [
+          "73274.355",
+          "73416.665"
+        ],
+        "knock_out_threshold": [
+          "84843.990",
+          "85008.770"
+        ],
+        "weekly_knock_out": false,
+        "terminal_branch": "BTC principal delivery and 4 fixed coupons in subscription currency",
+        "modeled_btc_delivery": [
+          "1.362088566676244419438011792",
+          "1.364733950916388141526459018"
+        ],
+        "interval_usdt_mark_of_btc_principal": [
+          "90312.05653375837761085987766",
+          "90656.41041807873982650546702"
+        ],
+        "usdt_coupons": "767.1232876712328767123287671",
+        "gross_usdt_marked_terminal_profit_interval": [
+          "-8920.82017857038951242779357",
+          "-8576.46629425002729678220421"
+        ],
+        "fee_and_net_result": null
+      },
+      "absolute_legal_KI_plus_KO_scenario_D": {
+        "strike": [
+          "81000",
+          "81000"
+        ],
+        "knock_in_threshold": [
+          "63000",
+          "63000"
+        ],
+        "knock_out_threshold": [
+          "117000",
+          "117000"
+        ],
+        "weekly_knock_out": false,
+        "first_possible_observation_date": "2026-06-05",
+        "first_certain_observation_date": "2026-06-06",
+        "modeled_btc_delivery": [
+          "1.234567901234567901234567901",
+          "1.234567901234567901234567901"
+        ],
+        "terminal_settlement_currency": "BTC",
+        "terminal_usdt_principal_mark": [
+          "81856.91358024691358024691358",
+          "82009.75308641975308641975309"
+        ],
+        "coupon_payment_count": 4,
+        "coupon_usdt_per_percentage_point_annual_rate": "76.71232876712328767123287671",
+        "coupon_rate": null,
+        "gross_usdt_marked_principal_profit_before_coupon": [
+          "-18143.08641975308641975308642",
+          "-17990.24691358024691358024691"
+        ],
+        "observed_realized_profit_and_drawdown": null
+      },
+      "normalized_legal_KI_plus_KO_scenario_D": {
+        "strike": [
+          "69417.810",
+          "69552.630"
+        ],
+        "knock_in_threshold": [
+          "53991.630",
+          "54096.490"
+        ],
+        "knock_out_threshold": [
+          "100270.170",
+          "100464.910"
+        ],
+        "weekly_knock_out": false,
+        "first_possible_observation_date": null,
+        "first_certain_observation_date": null,
+        "retained_USDT": "100000",
+        "terminal_settlement_currency": "USDT",
+        "terminal_usdt_principal_mark": [
+          "100000",
+          "100000"
+        ],
+        "coupon_payment_count": 4,
+        "coupon_usdt_per_percentage_point_annual_rate": "76.71232876712328767123287671",
+        "coupon_rate": null,
+        "gross_usdt_marked_principal_profit_before_coupon": [
+          "0",
+          "0"
+        ],
+        "observed_realized_profit_and_drawdown": null
+      }
+    }
+  },
+  "valuation_limits": "Terminal conversion is valued within the exact source window bounds. No executed spot sale, tax, secondary market price, pre-expiry drawdown or actual assessed fee can be inferred. Venue terms and campaign differ in strike equality wording. All illustrated terminal comparisons are strictly below strike, so the boundary difference cannot alter these outputs."
+}

@@ -1,0 +1,487 @@
+{
+  "archive_strategy_id": 4650,
+  "source_hashes": {
+    "pinned_markdown_sha256": "f76283aab8d7edaf96390e79f1ef205368dd728826ed3a7b063084c9f229af7c",
+    "canonical_pine_source_sha256": "9ef8c4bcbcb5e8c309609cc083599a47c482e44d5b67a4059b2f5e5b97b5c512"
+  },
+  "archived_source": {
+    "fmz_publisher_strategy_id": 431665,
+    "name": "An Indicator-Driven Stop Loss and Take Profit Strategy",
+    "publisher": "ChaoZhang",
+    "original_venue": "Futures_Binance BTC_USDT USD-M perpetual swap",
+    "embedded_start": "2023-01-01 00:00:00",
+    "embedded_end": "2023-11-09 00:00:00",
+    "bar_period": "1d",
+    "base_period": "1h",
+    "explicit_template_parameter_args": false,
+    "archive_capture_utc": "2023-12-06T18:01:35+00:00",
+    "canonical_match_current_publisher_and_pinned_export": true,
+    "orders": [
+      "Long: default 100% equity limit at 95% of three-day SMA of OHLC4 when the SMA is positive.",
+      "Take: opposite numeric zero quantity short limit at 105% of position average.",
+      "Stop: opposite numeric zero quantity short stop at 98% of position average.",
+      "Both named short orders are immediately canceled when the published code reads a flat strategy position. There is no strategy.exit, explicit positive short size or explicit OCA group."
+    ]
+  },
+  "publisher_backtest_image_observations_unscored": {
+    "image_sha256": "344748d52267e5e4fe1f728dfce0b525be5fd66a30ac1468734e3f559c47e3ae",
+    "publisher_displayed_event_count": 59,
+    "event_count_is_verified_closed_trade_count": false,
+    "visible_existing_short_exposure": "The price chart includes short and Stop annotations, and the account graph has a red Position Short series continuing into November. A literal zero-reject or close-only interpretation cannot create that reported short exposure from the source alone.",
+    "each_order_lifecycle_identified": false
+  },
+  "public_template_execution_adapter": {
+    "adapter_source_url": "https://www.fmz.com/strategy/358374",
+    "adapter_template_id": 358374,
+    "adapter_publisher": "Zero",
+    "adapter_last_modified": "2026-10-10 19:49:04",
+    "source_normalized_sha256": "09ac6197d66085f86f51b05ecbac61ec4fa6a3c15d5eb215a8c7dd5f35c196dc",
+    "cases": [
+      {
+        "isVirtual": true,
+        "initial": 0,
+        "method": "OpenShort",
+        "quantity": 0,
+        "ending": 0,
+        "issued": [],
+        "error": null,
+        "settled_quantity": null,
+        "min_qty": 0.001
+      },
+      {
+        "isVirtual": true,
+        "initial": 0.02,
+        "method": "OpenShort",
+        "quantity": 0,
+        "ending": 0.02,
+        "issued": [],
+        "error": "Discover the opposite position and terminate opening",
+        "settled_quantity": null,
+        "min_qty": 0.001
+      },
+      {
+        "isVirtual": true,
+        "initial": 0.02,
+        "method": "OpenShort",
+        "quantity": 0.01,
+        "ending": 0.02,
+        "issued": [],
+        "error": "Discover the opposite position and terminate opening",
+        "settled_quantity": null,
+        "min_qty": 0.001
+      },
+      {
+        "isVirtual": true,
+        "initial": 0.02,
+        "method": "CloseLong",
+        "quantity": 0,
+        "ending": 0.02,
+        "issued": [],
+        "error": null,
+        "settled_quantity": null,
+        "min_qty": 0.001
+      },
+      {
+        "isVirtual": true,
+        "initial": 0.02,
+        "method": "CloseLong",
+        "quantity": 0.01,
+        "ending": 0.01,
+        "issued": [
+          {
+            "direction": "closebuy",
+            "price": 19999.8,
+            "quantity": 0.01
+          }
+        ],
+        "error": null,
+        "settled_quantity": 0.01,
+        "min_qty": 0.001
+      },
+      {
+        "isVirtual": true,
+        "initial": 0,
+        "method": "OpenShort",
+        "quantity": 0.01,
+        "ending": -0.01,
+        "issued": [
+          {
+            "direction": "sell",
+            "price": 19999.8,
+            "quantity": 0.01
+          }
+        ],
+        "error": null,
+        "settled_quantity": 0.01,
+        "min_qty": 0.001
+      },
+      {
+        "isVirtual": true,
+        "initial": -0.02,
+        "method": "CloseShort",
+        "quantity": 0,
+        "ending": -0.02,
+        "issued": [],
+        "error": null,
+        "settled_quantity": null,
+        "min_qty": 0.001
+      },
+      {
+        "isVirtual": true,
+        "initial": -0.02,
+        "method": "CloseShort",
+        "quantity": 0.01,
+        "ending": -0.01,
+        "issued": [
+          {
+            "direction": "closesell",
+            "price": 20000.3,
+            "quantity": 0.01
+          }
+        ],
+        "error": null,
+        "settled_quantity": 0.01,
+        "min_qty": 0.001
+      },
+      {
+        "isVirtual": false,
+        "initial": 0,
+        "method": "OpenShort",
+        "quantity": 0,
+        "ending": 0,
+        "issued": [],
+        "error": null,
+        "settled_quantity": null,
+        "min_qty": 0.001
+      },
+      {
+        "isVirtual": false,
+        "initial": 0.02,
+        "method": "OpenShort",
+        "quantity": 0,
+        "ending": 0.02,
+        "issued": [],
+        "error": "Discover the opposite position and terminate opening",
+        "settled_quantity": null,
+        "min_qty": 0.001
+      },
+      {
+        "isVirtual": false,
+        "initial": 0.02,
+        "method": "OpenShort",
+        "quantity": 0.01,
+        "ending": 0.02,
+        "issued": [],
+        "error": "Discover the opposite position and terminate opening",
+        "settled_quantity": null,
+        "min_qty": 0.001
+      },
+      {
+        "isVirtual": false,
+        "initial": 0.02,
+        "method": "CloseLong",
+        "quantity": 0,
+        "ending": 0.02,
+        "issued": [],
+        "error": null,
+        "settled_quantity": null,
+        "min_qty": 0.001
+      },
+      {
+        "isVirtual": false,
+        "initial": 0.02,
+        "method": "CloseLong",
+        "quantity": 0.01,
+        "ending": 0.01,
+        "issued": [
+          {
+            "direction": "closebuy",
+            "price": 19999.8,
+            "quantity": 0.01
+          }
+        ],
+        "error": null,
+        "settled_quantity": 0.01,
+        "min_qty": 0.001
+      },
+      {
+        "isVirtual": false,
+        "initial": 0,
+        "method": "OpenShort",
+        "quantity": 0.01,
+        "ending": -0.01,
+        "issued": [
+          {
+            "direction": "sell",
+            "price": 19999.8,
+            "quantity": 0.01
+          }
+        ],
+        "error": null,
+        "settled_quantity": 0.01,
+        "min_qty": 0.001
+      },
+      {
+        "isVirtual": false,
+        "initial": -0.02,
+        "method": "CloseShort",
+        "quantity": 0,
+        "ending": -0.02,
+        "issued": [],
+        "error": null,
+        "settled_quantity": null,
+        "min_qty": 0.001
+      },
+      {
+        "isVirtual": false,
+        "initial": -0.02,
+        "method": "CloseShort",
+        "quantity": 0.01,
+        "ending": -0.01,
+        "issued": [
+          {
+            "direction": "closesell",
+            "price": 20000.3,
+            "quantity": 0.01
+          }
+        ],
+        "error": null,
+        "settled_quantity": 0.01,
+        "min_qty": 0.001
+      }
+    ]
+  },
+  "historical_market_chronology": {
+    "archive_manifest": [
+      {
+        "file": "BTCUSDT-1h-2023-02.zip",
+        "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-02.zip",
+        "checksum_url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-02.zip.CHECKSUM",
+        "sha256": "1ace9802f4da961db025a7b76a6171ef2c516c5307e5dee24267182f059110e0",
+        "bytes": 34682
+      },
+      {
+        "file": "BTCUSDT-1h-2023-11.zip",
+        "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-11.zip",
+        "checksum_url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-11.zip.CHECKSUM",
+        "sha256": "26f1a2870f57925303edcf75581f0a33ff5e145c2126e15afc5fc1b400522428",
+        "bytes": 36685
+      },
+      {
+        "file": "ETHUSDT-1h-2023-02.zip",
+        "url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2023-02.zip",
+        "checksum_url": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2023-02.zip.CHECKSUM",
+        "sha256": "f01571f2420b9eb6486e69b884fe1572abfa59bc226c4003c9d78735c559acc5",
+        "bytes": 35138
+      },
+      {
+        "file": "BTCUSDT-aggTrades-2023-02-09.zip",
+        "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2023-02-09.zip",
+        "checksum_url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2023-02-09.zip.CHECKSUM",
+        "sha256": "2d0f06dafc3594a470b782d812c18b9ecfa8d90b7ea7cf1b1056dc509884e465",
+        "bytes": 18344637
+      },
+      {
+        "file": "BTCUSDT-aggTrades-2023-02-13.zip",
+        "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2023-02-13.zip",
+        "checksum_url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2023-02-13.zip.CHECKSUM",
+        "sha256": "39ddbb614e350684ef4d39210ea4a9665760d56bd31af2c60ee9120463f4be52",
+        "bytes": 13091545
+      },
+      {
+        "file": "BTCUSDT-aggTrades-2023-02-15.zip",
+        "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2023-02-15.zip",
+        "checksum_url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2023-02-15.zip.CHECKSUM",
+        "sha256": "0015b6ace45c3a91538c7c3d4b10bbd144d229c79303c733183e4257afb68679",
+        "bytes": 20849663
+      }
+    ],
+    "native_btc_noncausal_close_candidate": {
+      "source_signal_bars_utc": [
+        "2023-02-06T00:00:00+00:00",
+        "2023-02-07T00:00:00+00:00",
+        "2023-02-08T00:00:00+00:00"
+      ],
+      "source_limit": "21838.29916666666666666666667",
+      "piner_claimed_exit": "22955.9",
+      "earliest_qualifying_hour_utc": "2023-02-09T20:00:00+00:00",
+      "feb9": {
+        "first_tick_at_or_below_indicative_stop": null,
+        "first_tick_at_or_above_indicative_take": null,
+        "archive": "BTCUSDT-aggTrades-2023-02-09.zip",
+        "rows": 1355235,
+        "max_any": "23007.80",
+        "first_limit_tick": {
+          "aggregate_trade_id": 1595618847,
+          "timestamp_utc": "2023-02-09T20:19:39.626000+00:00",
+          "price": "21838.20",
+          "quantity_btc": "0.030",
+          "aggressor_side": "sell"
+        },
+        "first_eligible_aggressive_sell": {
+          "aggregate_trade_id": 1595618847,
+          "timestamp_utc": "2023-02-09T20:19:39.626000+00:00",
+          "price": "21838.20",
+          "quantity_btc": "0.030",
+          "aggressor_side": "sell"
+        },
+        "aggressive_sell_quantity_btc_at_or_below_entry": "33520.483",
+        "first_claimed_exit_tick": {
+          "aggregate_trade_id": 1594544931,
+          "timestamp_utc": "2023-02-09T00:00:00.112000+00:00",
+          "price": "22955.90",
+          "quantity_btc": "0.271",
+          "aggressor_side": "sell"
+        },
+        "total_quantity_btc_at_or_above_exit_before_first_entry": "10402.439",
+        "maximum_tick_at_or_after_first_limit_tick": {
+          "aggregate_trade_id": 1595677648,
+          "timestamp_utc": "2023-02-09T20:52:28.438000+00:00",
+          "price": "22074.50",
+          "quantity_btc": "3.248",
+          "aggressor_side": "buy"
+        },
+        "first_event_at_claimed_exit_after_entry": null,
+        "first_aggressive_buy_at_claimed_exit_after_entry": null
+      },
+      "feb13": {
+        "first_tick_at_or_below_indicative_stop": {
+          "aggregate_trade_id": 1598425139,
+          "timestamp_utc": "2023-02-13T16:38:14.951000+00:00",
+          "price": "21401.50",
+          "quantity_btc": "0.094",
+          "aggressor_side": "sell"
+        },
+        "first_tick_at_or_above_indicative_take": null,
+        "archive": "BTCUSDT-aggTrades-2023-02-13.zip",
+        "rows": 960225,
+        "max_any": "21888.00",
+        "first_limit_tick": {
+          "aggregate_trade_id": 1597766471,
+          "timestamp_utc": "2023-02-13T00:00:00.063000+00:00",
+          "price": "21771.00",
+          "quantity_btc": "0.053",
+          "aggressor_side": "sell"
+        },
+        "first_eligible_aggressive_sell": {
+          "aggregate_trade_id": 1597766471,
+          "timestamp_utc": "2023-02-13T00:00:00.063000+00:00",
+          "price": "21771.00",
+          "quantity_btc": "0.053",
+          "aggressor_side": "sell"
+        },
+        "aggressive_sell_quantity_btc_at_or_below_entry": "248179.033",
+        "first_claimed_exit_tick": null,
+        "total_quantity_btc_at_or_above_exit_before_first_entry": "0",
+        "maximum_tick_at_or_after_first_limit_tick": {
+          "aggregate_trade_id": 1597959391,
+          "timestamp_utc": "2023-02-13T07:20:22.311000+00:00",
+          "price": "21888.00",
+          "quantity_btc": "7.188",
+          "aggressor_side": "buy"
+        },
+        "first_event_at_claimed_exit_after_entry": null,
+        "first_aggressive_buy_at_claimed_exit_after_entry": null
+      },
+      "feb15": {
+        "first_tick_at_or_below_indicative_stop": null,
+        "first_tick_at_or_above_indicative_take": {
+          "aggregate_trade_id": 1600543017,
+          "timestamp_utc": "2023-02-15T16:12:25.285000+00:00",
+          "price": "22930.30",
+          "quantity_btc": "0.521",
+          "aggressor_side": "buy"
+        },
+        "archive": "BTCUSDT-aggTrades-2023-02-15.zip",
+        "rows": 1546763,
+        "max_any": "24420.00",
+        "first_limit_tick": null,
+        "first_eligible_aggressive_sell": null,
+        "aggressive_sell_quantity_btc_at_or_below_entry": "0",
+        "first_claimed_exit_tick": {
+          "aggregate_trade_id": 1600652408,
+          "timestamp_utc": "2023-02-15T18:43:39.598000+00:00",
+          "price": "22955.90",
+          "quantity_btc": "5.943",
+          "aggressor_side": "buy"
+        },
+        "total_quantity_btc_at_or_above_exit_before_first_entry": "394347.154",
+        "maximum_tick_at_or_after_first_limit_tick": null,
+        "first_event_at_claimed_exit_after_entry": null,
+        "first_aggressive_buy_at_claimed_exit_after_entry": null
+      },
+      "indicative_trigger_levels_no_assumed_position": {
+        "lower": "21401.53318333333333333333334",
+        "upper": "22930.21412500000000000000000",
+        "assumption": "2% and 5% are applied to the limit solely to locate market-price regions. Historic fill price and commission-inclusive FMZ position average are unresolved."
+      },
+      "boundary": "Signed public prints bound chronology. They do not prove the unknowable order queue, adapter call or publisher account fill."
+    },
+    "eth_market_observation_no_strategy_score": {
+      "time_utc": "2023-02-09T00:00:00+00:00",
+      "source_limit_using_previous_3d": "1562.002666666666666666666667",
+      "minimum_price_on_day": "1522.00",
+      "price_touched": true
+    },
+    "native_chart_terminal_cutoff": {
+      "utc_start": "2023-11-08T00:00:00+00:00",
+      "utc_end_exclusive": "2023-11-08T16:00:00+00:00",
+      "native_binance_ohlcv": [
+        "35406.50",
+        "35485",
+        "35073",
+        "35231.30",
+        "122465.337"
+      ],
+      "publisher_v_btc": "122465.23",
+      "volume_delta_btc": "0.107"
+    }
+  },
+  "availability": {
+    "public_adapter_version": "Public FMZ pine core template #358374, last modified 2026-10-10 19:49:04. Not established as the original 2023 execution version.",
+    "current_weeks_quota_remaining_percent": 65,
+    "five_hour_quota_visible": false,
+    "official_local_engine_pine_support": false,
+    "public_uncredentialed_native_compiler_found": false,
+    "missing_dependency": "A verified native FMZ Pine runtime/order trace pinning the 2023 planner behavior for explicit opposite zero-quantity short stops and limits, RunMode, fee-inclusive position average, new/amended/canceled order timestamps, opposite close/reopen sizing and settled account ledger. The documented hosted route requires authorized FMZ credentials and 2023 parity would still need testing."
+  },
+  "references": [
+    "https://www.fmz.com/strategy/431665",
+    "https://web.archive.org/web/20231206180135id_/https://www.fmz.com/strategy/431665",
+    "https://www.fmz.com/upload/asset/d761aeb2d9d27ca74e.png",
+    "https://www.fmz.com/strategy/358374",
+    "https://www.fmz.com/digest-topic/9735",
+    "https://www.fmz.com/doc/9293#strategyentry",
+    "https://www.fmz.com/user-guide/backtesting-system/local-backtesting-engine",
+    "https://www.fmz.com/user-guide/extended-api-interface/ai-integration",
+    "https://github.com/binance/binance-public-data"
+  ],
+  "artifacts_sha256": {
+    "4650.md": "f76283aab8d7edaf96390e79f1ef205368dd728826ed3a7b063084c9f229af7c",
+    "publisher-2023.html": "a38092e2171952b3cb5e2f4d2fdd778d7e1afac3b28570f5867f33621dc107de",
+    "publisher-2023.pine": "251454afa869ffeab91e75dba7531cbca2d5e076a16a755c527c1ce89a2acdf2",
+    "publisher.png": "344748d52267e5e4fe1f728dfce0b525be5fd66a30ac1468734e3f559c47e3ae",
+    "pine-template.html": "b423bd5b1b6408cfac0e03671783b07ee33dcdffcf2a34481a0a35c3fe8d9917",
+    "verify_adapter_zero.cjs": "e4290b1b9b8d18e145b86b3507d72fabd546f89eec3c2c8aef5f5ca1a00dcd18",
+    "exact_publisher.py": "a6c21f69cf5c242de8b1a0bc56d0faf4fc4a9e88c6f3e2f00f6e40b0720805cc",
+    "get_public_tape.py": "5e4caf845f7e8631156b4c9ee71e7b8907b708bc9876794bb18c7abe262965b1",
+    "verify_signed_tape.py": "30c2f0bd70931bf54cf4caecaf85902ac7510830fead0b485ef5d3d685fc9d0b",
+    "adapter-zero-receipt.json": "9e15da14a8afbde9be2c73d3bf439283ebd85ec97c43597070e5d8583bca701e",
+    "signed-tape-receipt.json": "6ccb53dfabf5ebad12a0ebabbb68803faf23f41cc73236ddea3d7b334fb621aa"
+  },
+  "metrics": {
+    "closed_trades": null,
+    "win_rate": null,
+    "gross_pnl": null,
+    "after_fee_pnl": null,
+    "max_drawdown": null
+  },
+  "coverage": [
+    [
+      4650,
+      "Pending · original FMZ Pine zero-quantity opposite-order planner",
+      "Contemporaneous source equals the pinned export and publisher chart has actual short exposure. The unchanged public 2026 adapter accepts positive controls but numeric zero cannot open or close positions in 16 isolated cases. Exact signed Binance prints disprove the translated February 9 exit. The 2023 planner or authoritative native order/fill ledger remains unavailable. Win rate, P&L, and drawdown are unmeasured."
+    ]
+  ],
+  "results": []
+}

@@ -1,0 +1,697 @@
+{
+  "archive_strategy_id": 5661,
+  "publisher_strategy_id": 207155,
+  "source": {
+    "document_sha256": "e307a45a73eb6d86b29c69c00161a9961068133405bb0dfacf40942184dc1559",
+    "python_sha256": "d08a1886a3f7ef568d1e8a1ad575cb9bfcf8079e0846139602102fb1b484cb06",
+    "archive_version": "7853bb2bf262c4567ac238d3552d97f0e50cb801",
+    "publisher_page": "https://www.fmz.com/strategy/207155",
+    "matching_contemporaneous_captures": [
+      {
+        "exact_python_match": true,
+        "same_published_chart": true,
+        "capture": "20200805195147",
+        "page_url": "https://web.archive.org/web/20200805195147id_/https://www.fmz.com/strategy/207155",
+        "page_sha256": "14fc296357081d25b54f3843bff256d73db60c0c10f87efa8caac6e181a90a58"
+      },
+      {
+        "exact_python_match": true,
+        "same_published_chart": true,
+        "capture": "20201101020416",
+        "page_url": "https://web.archive.org/web/20201101020416id_/https://www.fmz.com/strategy/207155",
+        "page_sha256": "7dbe0d49a9db89232e8a4ad0523547e692667524e0ae95d5eaa42f5f5aef479e"
+      },
+      {
+        "exact_python_match": true,
+        "same_published_chart": true,
+        "capture": "20210123114710",
+        "page_url": "https://web.archive.org/web/20210123114710id_/https://www.fmz.com/strategy/207155",
+        "page_sha256": "6dfee717bc43b0f9c8584e73dbc120b1a828956dfd7414d9e92431751f6265cd"
+      }
+    ],
+    "review": {
+      "Config": "The source requires symbol, resolution, valve, leverage, size and sandbox from an external file. None of the three exact contemporaneous code captures publish these numeric values.",
+      "Clock": "The legacy T/V response is required. The driver acts only when its wall-clock second equals the final t. Modern public futures bars expose bucket opening times and the original archived hostname failed DNS in this environment. Moving the finalized close to its opening timestamp leaks future data.",
+      "Order lifecycle": "The source emits GTC limit orders at an integer candle close through its classic SDK and has no resting-order reconciliation. Short-close passes the signed negative position quantity. Close-long and a new sell can be emitted in the same iteration. Positive order-size validation and exact historical fill evidence from the intended venue matter before closed ledgers are computed."
+    }
+  },
+  "chart": {
+    "source_url": "https://www.fmz.com/upload/asset/15f35e56ef95b1f550644.png",
+    "file_sha256": "9912106910583ccac61c4e2f5e9bae21a589a955374e3fc83fe2b58295f657cb",
+    "dimensions_px": [
+      2848,
+      1366
+    ],
+    "reported_markers": "The image has multiple colored signal spans and perPrf labels but publishes no contract/venue, exposure, fee/funding adjustment, or venue order IDs. Markers were not promoted into verified closes.",
+    "early_outlier": {
+      "window_start_utc": "2020-04-13T00:00:00+00:00",
+      "chart_column_count": 122,
+      "estimated_high": 6910.25641,
+      "estimated_low": 6541.02564,
+      "markets": {
+        "XBTUSDM": {
+          "high": 6914.0,
+          "low": 6571.0,
+          "high_error": 3.74359,
+          "low_error": 29.97436
+        },
+        "XBTUSDTM": {
+          "high": 6881.0,
+          "low": 6585.0,
+          "high_error": -29.25641,
+          "low_error": 43.97436
+        },
+        "Binance spot": {
+          "high": 6903.79,
+          "low": 6575.0,
+          "high_error": -6.46641,
+          "low_error": 33.97436
+        },
+        "Binance perp": {
+          "high": 6900.99,
+          "low": 6558.0,
+          "high_error": -9.26641,
+          "low_error": 16.97436
+        },
+        "KuCoin spot": {
+          "high": 6901.6,
+          "low": 6571.0,
+          "high_error": -8.65641,
+          "low_error": 29.97436
+        }
+      }
+    },
+    "best_fits_of_the_fine_candidate_tapes": {
+      "spot": {
+        "bar_minutes": 5,
+        "add_minutes_to_chart_labels_for_utc_including_bar_phase": 2,
+        "mean_abs_midwick_diff_usd": 9.2403,
+        "median_abs_midwick_diff_usd": 8.3925,
+        "mean_signed_midwick_diff_usd": -7.8052,
+        "rmse_midwick_usd": 11.315,
+        "fraction_within_5_usd": 0.29078,
+        "mean_abs_high_diff_usd": 8.5122,
+        "mean_abs_low_diff_usd": 10.9132
+      },
+      "perp": {
+        "bar_minutes": 5,
+        "add_minutes_to_chart_labels_for_utc_including_bar_phase": 2,
+        "mean_abs_midwick_diff_usd": 11.9337,
+        "median_abs_midwick_diff_usd": 11.0932,
+        "mean_signed_midwick_diff_usd": -11.0699,
+        "rmse_midwick_usd": 13.8508,
+        "fraction_within_5_usd": 0.1576,
+        "mean_abs_high_diff_usd": 11.2627,
+        "mean_abs_low_diff_usd": 13.2632
+      },
+      "KuCoin spot": {
+        "bar_minutes": 5,
+        "add_minutes_to_chart_labels_for_utc_including_bar_phase": 2,
+        "mean_abs_midwick_diff_usd": 9.4306,
+        "median_abs_midwick_diff_usd": 8.4756,
+        "mean_signed_midwick_diff_usd": -8.0031,
+        "rmse_midwick_usd": 11.7966,
+        "fraction_within_5_usd": 0.28211,
+        "mean_abs_high_diff_usd": 9.6327,
+        "mean_abs_low_diff_usd": 10.114
+      }
+    },
+    "eight_hour_comparison": {
+      "XBTUSDM": {
+        "absolute_mean_error_high": 5.25385,
+        "absolute_mean_error_low": 16.11838,
+        "absolute_median_error_high": 3.43163,
+        "absolute_median_error_low": 8.11111,
+        "count_high_and_low_within_4_usd": 5
+      },
+      "XBTUSDTM": {
+        "absolute_mean_error_high": 18.01752,
+        "absolute_mean_error_low": 17.16154,
+        "absolute_median_error_high": 14.8077,
+        "absolute_median_error_low": 12.70941,
+        "count_high_and_low_within_4_usd": 0
+      },
+      "Binance spot": {
+        "absolute_mean_error_high": 11.65852,
+        "absolute_mean_error_low": 16.56135,
+        "absolute_median_error_high": 8.58547,
+        "absolute_median_error_low": 15.30915,
+        "count_high_and_low_within_4_usd": 1
+      },
+      "Binance perp": {
+        "absolute_mean_error_high": 14.26094,
+        "absolute_mean_error_low": 14.6797,
+        "absolute_median_error_high": 10.51282,
+        "absolute_median_error_low": 13.23385,
+        "count_high_and_low_within_4_usd": 0
+      },
+      "KuCoin spot": {
+        "absolute_mean_error_high": 13.66252,
+        "absolute_mean_error_low": 24.90564,
+        "absolute_median_error_high": 10.23633,
+        "absolute_median_error_low": 11.80385,
+        "count_high_and_low_within_4_usd": 1
+      }
+    },
+    "number_of_complete_windows": 20,
+    "interpretation": "The inverse KuCoin candidate is closest on tested extrema. Its disagreement at some levels and public archive granularity prevent precise venue attribution. Five minutes is only the best fit among the tested tape models."
+  },
+  "public_market_evidence": {
+    "native_futures_bars": {
+      "XBTUSDM": {
+        "480": {
+          "url": "https://api-futures.kucoin.com/api/v1/kline/query?symbol=XBTUSDM&granularity=480&from=1586304000000&to=1586908800000",
+          "rows": 22,
+          "sha256": "00418d5cfb63e18ee4a2d503df246f7cb93530be674ecf02cc3349c30421eca6",
+          "first_open_ms": 1586304000000,
+          "last_open_ms": 1586908800000
+        },
+        "720": {
+          "url": "https://api-futures.kucoin.com/api/v1/kline/query?symbol=XBTUSDM&granularity=720&from=1586304000000&to=1586908800000",
+          "rows": 15,
+          "sha256": "b38f445fb1cfbea27f09af582a9d571436160492b9e7ff2cd8bef72fb69b34e6",
+          "first_open_ms": 1586304000000,
+          "last_open_ms": 1586908800000
+        },
+        "1440": {
+          "url": "https://api-futures.kucoin.com/api/v1/kline/query?symbol=XBTUSDM&granularity=1440&from=1586304000000&to=1586908800000",
+          "rows": 8,
+          "sha256": "21934a0c3d2824024a7709c434fe88a1d594e2501d72e51daf4725df11c9f9f6",
+          "first_open_ms": 1586304000000,
+          "last_open_ms": 1586908800000
+        }
+      },
+      "XBTUSDTM": {
+        "480": {
+          "url": "https://api-futures.kucoin.com/api/v1/kline/query?symbol=XBTUSDTM&granularity=480&from=1586304000000&to=1586908800000",
+          "rows": 22,
+          "sha256": "a8957f178bc635aea214c1cfb494878949f51d9554081d896fc28637419365cc",
+          "first_open_ms": 1586304000000,
+          "last_open_ms": 1586908800000
+        },
+        "720": {
+          "url": "https://api-futures.kucoin.com/api/v1/kline/query?symbol=XBTUSDTM&granularity=720&from=1586304000000&to=1586908800000",
+          "rows": 15,
+          "sha256": "898f6639ecac0ad88b41f765b05e3a0c4eb4d072541cd615434f04c694cf754e",
+          "first_open_ms": 1586304000000,
+          "last_open_ms": 1586908800000
+        },
+        "1440": {
+          "url": "https://api-futures.kucoin.com/api/v1/kline/query?symbol=XBTUSDTM&granularity=1440&from=1586304000000&to=1586908800000",
+          "rows": 8,
+          "sha256": "9c24f9d62ac0b0ca95f00aff170943f1585f6fdf7eff4b3851ae9489071cb50d",
+          "first_open_ms": 1586304000000,
+          "last_open_ms": 1586908800000
+        }
+      }
+    },
+    "narrow_intraday_checks": [
+      {
+        "symbol": "XBTUSDTM",
+        "bar_minutes": 1,
+        "url": "https://api-futures.kucoin.com/api/v1/kline/query?symbol=XBTUSDTM&granularity=1&from=1586700000000&to=1586710800000",
+        "http_status": 200,
+        "code": "200000",
+        "count": 0
+      },
+      {
+        "symbol": "XBTUSDTM",
+        "bar_minutes": 5,
+        "url": "https://api-futures.kucoin.com/api/v1/kline/query?symbol=XBTUSDTM&granularity=5&from=1586700000000&to=1586710800000",
+        "http_status": 200,
+        "code": "200000",
+        "count": 0
+      },
+      {
+        "symbol": "XBTUSDTM",
+        "bar_minutes": 15,
+        "url": "https://api-futures.kucoin.com/api/v1/kline/query?symbol=XBTUSDTM&granularity=15&from=1586700000000&to=1586710800000",
+        "http_status": 200,
+        "code": "200000",
+        "count": 0
+      },
+      {
+        "symbol": "XBTUSDTM",
+        "bar_minutes": 30,
+        "url": "https://api-futures.kucoin.com/api/v1/kline/query?symbol=XBTUSDTM&granularity=30&from=1586700000000&to=1586710800000",
+        "http_status": 200,
+        "code": "200000",
+        "count": 0
+      },
+      {
+        "symbol": "XBTUSDTM",
+        "bar_minutes": 60,
+        "url": "https://api-futures.kucoin.com/api/v1/kline/query?symbol=XBTUSDTM&granularity=60&from=1586700000000&to=1586710800000",
+        "http_status": 200,
+        "code": "200000",
+        "count": 0
+      },
+      {
+        "symbol": "XBTUSDTM",
+        "bar_minutes": 240,
+        "url": "https://api-futures.kucoin.com/api/v1/kline/query?symbol=XBTUSDTM&granularity=240&from=1586685600000&to=1586710800000",
+        "http_status": 200,
+        "code": "200000",
+        "count": 0
+      },
+      {
+        "symbol": "XBTUSDM",
+        "bar_minutes": 1,
+        "url": "https://api-futures.kucoin.com/api/v1/kline/query?symbol=XBTUSDM&granularity=1&from=1586700000000&to=1586710800000",
+        "http_status": 200,
+        "code": "200000",
+        "count": 0
+      },
+      {
+        "symbol": "XBTUSDM",
+        "bar_minutes": 5,
+        "url": "https://api-futures.kucoin.com/api/v1/kline/query?symbol=XBTUSDM&granularity=5&from=1586700000000&to=1586710800000",
+        "http_status": 200,
+        "code": "200000",
+        "count": 0
+      },
+      {
+        "symbol": "XBTUSDM",
+        "bar_minutes": 15,
+        "url": "https://api-futures.kucoin.com/api/v1/kline/query?symbol=XBTUSDM&granularity=15&from=1586700000000&to=1586710800000",
+        "http_status": 200,
+        "code": "200000",
+        "count": 0
+      },
+      {
+        "symbol": "XBTUSDM",
+        "bar_minutes": 30,
+        "url": "https://api-futures.kucoin.com/api/v1/kline/query?symbol=XBTUSDM&granularity=30&from=1586700000000&to=1586710800000",
+        "http_status": 200,
+        "code": "200000",
+        "count": 0
+      },
+      {
+        "symbol": "XBTUSDM",
+        "bar_minutes": 60,
+        "url": "https://api-futures.kucoin.com/api/v1/kline/query?symbol=XBTUSDM&granularity=60&from=1586700000000&to=1586710800000",
+        "http_status": 200,
+        "code": "200000",
+        "count": 0
+      },
+      {
+        "symbol": "XBTUSDM",
+        "bar_minutes": 240,
+        "url": "https://api-futures.kucoin.com/api/v1/kline/query?symbol=XBTUSDM&granularity=240&from=1586685600000&to=1586710800000",
+        "http_status": 200,
+        "code": "200000",
+        "count": 0
+      }
+    ],
+    "wide_intraday_checks": [
+      {
+        "symbol": "XBTUSDTM",
+        "bar_minutes": 1,
+        "url": "https://api-futures.kucoin.com/api/v1/kline/query?symbol=XBTUSDTM&granularity=1&from=1586304000000&to=1586908800000",
+        "status": "200",
+        "code": "200000",
+        "count": 0,
+        "first": null
+      },
+      {
+        "symbol": "XBTUSDTM",
+        "bar_minutes": 5,
+        "url": "https://api-futures.kucoin.com/api/v1/kline/query?symbol=XBTUSDTM&granularity=5&from=1586304000000&to=1586908800000",
+        "status": "200",
+        "code": "200000",
+        "count": 0,
+        "first": null
+      },
+      {
+        "symbol": "XBTUSDTM",
+        "bar_minutes": 60,
+        "url": "https://api-futures.kucoin.com/api/v1/kline/query?symbol=XBTUSDTM&granularity=60&from=1586304000000&to=1586908800000",
+        "status": "200",
+        "code": "200000",
+        "count": 0,
+        "first": null
+      },
+      {
+        "symbol": "XBTUSDTM",
+        "bar_minutes": 1440,
+        "url": "https://api-futures.kucoin.com/api/v1/kline/query?symbol=XBTUSDTM&granularity=1440&from=1586304000000&to=1586908800000",
+        "status": "200",
+        "code": "200000",
+        "count": 8,
+        "first": [
+          1586304000000,
+          7201.0,
+          7417.0,
+          7154.0,
+          7352.0,
+          483790,
+          3524652.212411989
+        ]
+      },
+      {
+        "symbol": "XBTUSDM",
+        "bar_minutes": 1,
+        "url": "https://api-futures.kucoin.com/api/v1/kline/query?symbol=XBTUSDM&granularity=1&from=1586304000000&to=1586908800000",
+        "status": "200",
+        "code": "200000",
+        "count": 0,
+        "first": null
+      },
+      {
+        "symbol": "XBTUSDM",
+        "bar_minutes": 5,
+        "url": "https://api-futures.kucoin.com/api/v1/kline/query?symbol=XBTUSDM&granularity=5&from=1586304000000&to=1586908800000",
+        "status": "200",
+        "code": "200000",
+        "count": 0,
+        "first": null
+      },
+      {
+        "symbol": "XBTUSDM",
+        "bar_minutes": 60,
+        "url": "https://api-futures.kucoin.com/api/v1/kline/query?symbol=XBTUSDM&granularity=60&from=1586304000000&to=1586908800000",
+        "status": "200",
+        "code": "200000",
+        "count": 0,
+        "first": null
+      },
+      {
+        "symbol": "XBTUSDM",
+        "bar_minutes": 1440,
+        "url": "https://api-futures.kucoin.com/api/v1/kline/query?symbol=XBTUSDM&granularity=1440&from=1586304000000&to=1586908800000",
+        "status": "200",
+        "code": "200000",
+        "count": 8,
+        "first": [
+          1586304000000,
+          7200.0,
+          7429.0,
+          7157.0,
+          7369.0,
+          40068687,
+          40068687.0
+        ]
+      },
+      {
+        "symbol": "ETHUSDTM",
+        "bar_minutes": 1,
+        "url": "https://api-futures.kucoin.com/api/v1/kline/query?symbol=ETHUSDTM&granularity=1&from=1586304000000&to=1586908800000",
+        "status": "200",
+        "code": "200000",
+        "count": 0,
+        "first": null
+      },
+      {
+        "symbol": "ETHUSDTM",
+        "bar_minutes": 5,
+        "url": "https://api-futures.kucoin.com/api/v1/kline/query?symbol=ETHUSDTM&granularity=5&from=1586304000000&to=1586908800000",
+        "status": "200",
+        "code": "200000",
+        "count": 0,
+        "first": null
+      },
+      {
+        "symbol": "ETHUSDTM",
+        "bar_minutes": 60,
+        "url": "https://api-futures.kucoin.com/api/v1/kline/query?symbol=ETHUSDTM&granularity=60&from=1586304000000&to=1586908800000",
+        "status": "200",
+        "code": "200000",
+        "count": 0,
+        "first": null
+      },
+      {
+        "symbol": "ETHUSDTM",
+        "bar_minutes": 1440,
+        "url": "https://api-futures.kucoin.com/api/v1/kline/query?symbol=ETHUSDTM&granularity=1440&from=1586304000000&to=1586908800000",
+        "status": "200",
+        "code": "200000",
+        "count": 0,
+        "first": null
+      },
+      {
+        "symbol": "XBTUSDTM",
+        "bar_minutes": 15,
+        "url": "https://api-futures.kucoin.com/api/v1/kline/query?symbol=XBTUSDTM&granularity=15&from=1586304000000&to=1586908800000",
+        "status": 200,
+        "code": "200000",
+        "count": 0,
+        "first": null
+      },
+      {
+        "symbol": "XBTUSDTM",
+        "bar_minutes": 30,
+        "url": "https://api-futures.kucoin.com/api/v1/kline/query?symbol=XBTUSDTM&granularity=30&from=1586304000000&to=1586908800000",
+        "status": 200,
+        "code": "200000",
+        "count": 0,
+        "first": null
+      },
+      {
+        "symbol": "XBTUSDTM",
+        "bar_minutes": 120,
+        "url": "https://api-futures.kucoin.com/api/v1/kline/query?symbol=XBTUSDTM&granularity=120&from=1586304000000&to=1586908800000",
+        "status": 200,
+        "code": "200000",
+        "count": 0,
+        "first": null
+      },
+      {
+        "symbol": "XBTUSDTM",
+        "bar_minutes": 240,
+        "url": "https://api-futures.kucoin.com/api/v1/kline/query?symbol=XBTUSDTM&granularity=240&from=1586304000000&to=1586908800000",
+        "status": 200,
+        "code": "200000",
+        "count": 0,
+        "first": null
+      },
+      {
+        "symbol": "XBTUSDTM",
+        "bar_minutes": 480,
+        "url": "https://api-futures.kucoin.com/api/v1/kline/query?symbol=XBTUSDTM&granularity=480&from=1586304000000&to=1586908800000",
+        "status": 200,
+        "code": "200000",
+        "count": 22,
+        "first": [
+          1586304000000,
+          7201.0,
+          7417.0,
+          7154.0,
+          7327.0,
+          212109,
+          1545320.192898767
+        ]
+      },
+      {
+        "symbol": "XBTUSDTM",
+        "bar_minutes": 720,
+        "url": "https://api-futures.kucoin.com/api/v1/kline/query?symbol=XBTUSDTM&granularity=720&from=1586304000000&to=1586908800000",
+        "status": 200,
+        "code": "200000",
+        "count": 15,
+        "first": [
+          1586304000000,
+          7201.0,
+          7417.0,
+          7154.0,
+          7294.0,
+          333878,
+          2432468.2845360385
+        ]
+      },
+      {
+        "symbol": "XBTUSDM",
+        "bar_minutes": 15,
+        "url": "https://api-futures.kucoin.com/api/v1/kline/query?symbol=XBTUSDM&granularity=15&from=1586304000000&to=1586908800000",
+        "status": 200,
+        "code": "200000",
+        "count": 0,
+        "first": null
+      },
+      {
+        "symbol": "XBTUSDM",
+        "bar_minutes": 30,
+        "url": "https://api-futures.kucoin.com/api/v1/kline/query?symbol=XBTUSDM&granularity=30&from=1586304000000&to=1586908800000",
+        "status": 200,
+        "code": "200000",
+        "count": 0,
+        "first": null
+      },
+      {
+        "symbol": "XBTUSDM",
+        "bar_minutes": 120,
+        "url": "https://api-futures.kucoin.com/api/v1/kline/query?symbol=XBTUSDM&granularity=120&from=1586304000000&to=1586908800000",
+        "status": 200,
+        "code": "200000",
+        "count": 0,
+        "first": null
+      },
+      {
+        "symbol": "XBTUSDM",
+        "bar_minutes": 240,
+        "url": "https://api-futures.kucoin.com/api/v1/kline/query?symbol=XBTUSDM&granularity=240&from=1586304000000&to=1586908800000",
+        "status": 200,
+        "code": "200000",
+        "count": 0,
+        "first": null
+      },
+      {
+        "symbol": "XBTUSDM",
+        "bar_minutes": 480,
+        "url": "https://api-futures.kucoin.com/api/v1/kline/query?symbol=XBTUSDM&granularity=480&from=1586304000000&to=1586908800000",
+        "status": 200,
+        "code": "200000",
+        "count": 22,
+        "first": [
+          1586304000000,
+          7200.0,
+          7429.0,
+          7157.0,
+          7326.0,
+          14068423,
+          14068423.0
+        ]
+      },
+      {
+        "symbol": "XBTUSDM",
+        "bar_minutes": 720,
+        "url": "https://api-futures.kucoin.com/api/v1/kline/query?symbol=XBTUSDM&granularity=720&from=1586304000000&to=1586908800000",
+        "status": 200,
+        "code": "200000",
+        "count": 15,
+        "first": [
+          1586304000000,
+          7200.0,
+          7429.0,
+          7157.0,
+          7299.0,
+          20343272,
+          20343272.0
+        ]
+      }
+    ],
+    "kucoin_spot_minute_rows": 14400,
+    "kucoin_spot_manifest": [
+      {
+        "date": "2020-04-07",
+        "url": "https://api.kucoin.com/api/v1/market/candles?symbol=BTC-USDT&type=1min&startAt=1586217600&endAt=1586304000",
+        "file": "kucoin-spot-btcusdt-1m-2020-04-07.json",
+        "sha256": "993c8c383bd9399c08717070b11d2fa69ea451347d8d456f149f88c07ee812e8",
+        "rows": 1440
+      },
+      {
+        "date": "2020-04-08",
+        "url": "https://api.kucoin.com/api/v1/market/candles?symbol=BTC-USDT&type=1min&startAt=1586304000&endAt=1586390400",
+        "file": "kucoin-spot-btcusdt-1m-2020-04-08.json",
+        "sha256": "160c82399778752a0dbe4d15a8004a23a255e4a5e93484bad1fbbdf8a63d352a",
+        "rows": 1440
+      },
+      {
+        "date": "2020-04-09",
+        "url": "https://api.kucoin.com/api/v1/market/candles?symbol=BTC-USDT&type=1min&startAt=1586390400&endAt=1586476800",
+        "file": "kucoin-spot-btcusdt-1m-2020-04-09.json",
+        "sha256": "a432c24f742047599a43708546b9d5751d95f5cad90877f997d9b33ba8fdfdc2",
+        "rows": 1440
+      },
+      {
+        "date": "2020-04-10",
+        "url": "https://api.kucoin.com/api/v1/market/candles?symbol=BTC-USDT&type=1min&startAt=1586476800&endAt=1586563200",
+        "file": "kucoin-spot-btcusdt-1m-2020-04-10.json",
+        "sha256": "0445c79f9b39dc3048b2b8db840d287f042fb8297964ad69e62f7af8371271a9",
+        "rows": 1440
+      },
+      {
+        "date": "2020-04-11",
+        "url": "https://api.kucoin.com/api/v1/market/candles?symbol=BTC-USDT&type=1min&startAt=1586563200&endAt=1586649600",
+        "file": "kucoin-spot-btcusdt-1m-2020-04-11.json",
+        "sha256": "fe5d943176c642c9914f99bb44dae5156ccfb9e908f363d60288859443190016",
+        "rows": 1440
+      },
+      {
+        "date": "2020-04-12",
+        "url": "https://api.kucoin.com/api/v1/market/candles?symbol=BTC-USDT&type=1min&startAt=1586649600&endAt=1586736000",
+        "file": "kucoin-spot-btcusdt-1m-2020-04-12.json",
+        "sha256": "94b9f9a27a5688354ff0526e23376124ac13d409ffa94f025c02af2aff4bd663",
+        "rows": 1440
+      },
+      {
+        "date": "2020-04-13",
+        "url": "https://api.kucoin.com/api/v1/market/candles?symbol=BTC-USDT&type=1min&startAt=1586736000&endAt=1586822400",
+        "file": "kucoin-spot-btcusdt-1m-2020-04-13.json",
+        "sha256": "dfaf5fcbddce384c92839e5edabced820c1bc7fedefc1651233b74a60e7cae2b",
+        "rows": 1440
+      },
+      {
+        "date": "2020-04-14",
+        "url": "https://api.kucoin.com/api/v1/market/candles?symbol=BTC-USDT&type=1min&startAt=1586822400&endAt=1586908800",
+        "file": "kucoin-spot-btcusdt-1m-2020-04-14.json",
+        "sha256": "e7554be9bbe497f4214e948b895589745ca723083ec4bb2c4ac1dd1396e55ff9",
+        "rows": 1440
+      },
+      {
+        "date": "2020-04-15",
+        "url": "https://api.kucoin.com/api/v1/market/candles?symbol=BTC-USDT&type=1min&startAt=1586908800&endAt=1586995200",
+        "file": "kucoin-spot-btcusdt-1m-2020-04-15.json",
+        "sha256": "f119f1e9869f390c6dc7984e56f68e01ec1ac3225ba5e1873325f4540d28ba00",
+        "rows": 1440
+      },
+      {
+        "date": "2020-04-16",
+        "url": "https://api.kucoin.com/api/v1/market/candles?symbol=BTC-USDT&type=1min&startAt=1586995200&endAt=1587081600",
+        "file": "kucoin-spot-btcusdt-1m-2020-04-16.json",
+        "sha256": "4e4ac9550ed3167783ce5ecda13f2600362f8b2707fee22469aae916d5c9e0a1",
+        "rows": 1440
+      }
+    ],
+    "binance_archives": {
+      "spot": {
+        "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1m/BTCUSDT-1m-2020-04.zip",
+        "sha256": "83e052ee74ede21aa617830c121ce052e5f29b735710fe65159fc594b2028301",
+        "provider_checksum": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1m/BTCUSDT-1m-2020-04.zip.CHECKSUM"
+      },
+      "perp": {
+        "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1m/BTCUSDT-1m-2020-04.zip",
+        "sha256": "f45228183c21030fc3a787109eada99187d9ba8c4d5d7ea5c178967150fa7467",
+        "provider_checksum": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1m/BTCUSDT-1m-2020-04.zip.CHECKSUM"
+      }
+    },
+    "tardis_native_futures_coverage_start": "2024-01-25T00:00:00.000Z",
+    "missing_legacy_public_tape": "Direct legacy kline hostname did not resolve. Wayback CDX wildcard returned no matching legacy kline responses."
+  },
+  "prior_driver_control": "Independent Round 18 controls already reproduce exact same-tick duplicate sell intent, negative-size serialization and published configuration dependency.",
+  "remaining_dependency": "Require the author’s contemporaneous config and execution venue, original legacy kline response at account query time, and a signed order/fill ledger or exact historical book/tape with queue and fee inputs. Recovered coarse bars and spot/futures proxy tapes establish source and price provenance only.",
+  "references": [
+    "https://www.fmz.com/strategy/207155",
+    "https://www.fmz.com/upload/asset/15f35e56ef95b1f550644.png",
+    "https://www.kucoin.com/docs-new/rest/futures-trading/market-data/get-klines",
+    "https://www.kucoin.com/docs-new/rest/spot-trading/market-data/get-klines",
+    "https://www.kucoin.com/docs-new/rest/futures-trading/market-data/get-trade-history",
+    "https://api.tardis.dev/v1/exchanges/kucoin-futures",
+    "https://github.com/binance/binance-public-data"
+  ],
+  "artifacts_sha256": {
+    "compare_chart.py": "023d1d2d72cea834a78d51f76a822db68d57efd6eecf93fb5ea976ec5a2c1684",
+    "get_kucoin_spot.py": "72aa2ac0668adc6d4b4cd3c38764f445efff1f8302b9b5d427b0d6f577868592",
+    "kucoin-spot-manifest.json": "3c46bdbd132161a4baa273d8db6bb04242af392069dfd5b1e99c30f82263b27d",
+    "chart-raster-receipt.json": "dba8545fd59dddb71f42c054cdbf63a96fb784fab2c70aa5daff8073fd1e01c2",
+    "kucoin-kline-probes.json": "1d5ed38effa4aeb3530ca26d163c3f845c7e09692b788c7b2f57dd4175a45fac",
+    "kucoin-kline-extra-probes.json": "9dfce1fd1cdfa18cbe86fbbf0cdded9ea257d9a1cd538cae541084ffd0c39b2c",
+    "kucoin-kline-narrow-probes.json": "c1403724bbcb3867427c2dfa01f7c23b3982c394a485ab3ca37295f3274a2885",
+    "kucoin-tardis.json": "c3e60f20a8ccef6a98c766a6274023416d04752c1b2f7f3a4f338478d9270c08",
+    "legacy-kitchen-cdx.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  },
+  "metrics": {
+    "closed_trades": null,
+    "win_rate": null,
+    "gross_pnl": null,
+    "after_fees_pnl": null,
+    "drawdown": null
+  },
+  "coverage": [
+    [
+      5661,
+      "Pending · original KuMEX settings, event clock and limit fills",
+      "The exact pinned driver and published chart were present in three contemporary captures. Inspected native KuCoin 8h/12h/1d BTC futures, native KuCoin spot and Binance minute data for the pictured week. Inverse KuCoin fits coarse chart extremes best, but differs materially at some prices. Original settings, exact intraday legacy timestamps and independent order/fill evidence remain unavailable."
+    ]
+  ],
+  "results": []
+}
