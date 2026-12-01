@@ -1,0 +1,297 @@
+{
+  "id": 5767,
+  "source_sha256": "d11c115ad0f3f73b210c2882bdd87c694d5f98456b924753a68ec1bd2903f8a1",
+  "trade_screen_sha256": "45de26ef717f09e8bba15da8a103101dda27dd65506a40a3ef3aff9b641c3ef4",
+  "quote_replay_sha256": "963d74cb8c9bf045dadaa0ad34c0f07188c825403f2eb230dfd3dc7bdb90e5fc",
+  "native_branches": [
+    {
+      "condition": "position_a_qty == position_b_qty == 0 and new_spread < hf.spread_mean - hf.num_param",
+      "arguments": [
+        [
+          "hf.symbol_a",
+          "'buy'",
+          "hf.leverage",
+          "hf.size",
+          "price_af + 1"
+        ],
+        [
+          "hf.symbol_b",
+          "'sell'",
+          "hf.leverage",
+          "hf.size",
+          "price_bf - 1"
+        ]
+      ]
+    },
+    {
+      "condition": "position_a_qty == position_b_qty == 0 and new_spread > hf.spread_mean + hf.num_param",
+      "arguments": [
+        [
+          "hf.symbol_a",
+          "'sell'",
+          "hf.leverage",
+          "hf.size",
+          "price_af - 1"
+        ],
+        [
+          "hf.symbol_b",
+          "'buy'",
+          "hf.leverage",
+          "hf.size",
+          "price_bf + 1"
+        ]
+      ]
+    },
+    {
+      "condition": "position_a_qty > 0 and position_b_qty < 0 and new_spread > hf.spread_mean",
+      "arguments": [
+        [
+          "hf.symbol_a",
+          "'sell'",
+          "position_a['realLeverage']",
+          "position_a_qty",
+          "price_af + 1"
+        ],
+        [
+          "hf.symbol_b",
+          "'buy'",
+          "position_a['realLeverage']",
+          "position_a_qty",
+          "price_bf - 1"
+        ]
+      ]
+    },
+    {
+      "condition": "position_a_qty < 0 and position_b_qty > 0 and new_spread < hf.spread_mean",
+      "arguments": [
+        [
+          "hf.symbol_a",
+          "'buy'",
+          "position_a['realLeverage']",
+          "position_a_qty",
+          "price_af - 1"
+        ],
+        [
+          "hf.symbol_b",
+          "'sell'",
+          "position_a['realLeverage']",
+          "position_a_qty",
+          "price_bf + 1"
+        ]
+      ]
+    }
+  ],
+  "independent_trade_clocks": {
+    "2024-03-01": {
+      "main": {
+        "first_poll_ms": 1709252160000,
+        "open_ms": 1709252160000,
+        "direction": "long",
+        "gate_close_ms": null
+      },
+      "zero_threshold": {
+        "first_poll_ms": 1709252160000,
+        "open_ms": 1709252160000,
+        "direction": "long",
+        "gate_close_ms": null
+      }
+    },
+    "2024-06-01": {
+      "main": {
+        "first_poll_ms": 1717203300000,
+        "open_ms": 1717203300000,
+        "direction": "long",
+        "gate_close_ms": null
+      },
+      "zero_threshold": {
+        "first_poll_ms": 1717203300000,
+        "open_ms": 1717203300000,
+        "direction": "long",
+        "gate_close_ms": null
+      }
+    },
+    "2024-09-01": {
+      "main": {
+        "first_poll_ms": 1725168660000,
+        "open_ms": 1725168660000,
+        "direction": "long",
+        "gate_close_ms": 1725171240000
+      },
+      "zero_threshold": {
+        "first_poll_ms": 1725168660000,
+        "open_ms": 1725168660000,
+        "direction": "long",
+        "gate_close_ms": 1725171240000
+      }
+    },
+    "2024-12-01": {
+      "main": {
+        "first_poll_ms": 1733042820000,
+        "open_ms": 1733042820000,
+        "direction": "long",
+        "gate_close_ms": null
+      },
+      "zero_threshold": {
+        "first_poll_ms": 1733042820000,
+        "open_ms": 1733042820000,
+        "direction": "long",
+        "gate_close_ms": null
+      }
+    },
+    "2025-06-01": {
+      "main": {
+        "first_poll_ms": 1748756820000,
+        "open_ms": 1748756820000,
+        "direction": "long",
+        "gate_close_ms": 1748783820000
+      },
+      "zero_threshold": {
+        "first_poll_ms": 1748756820000,
+        "open_ms": 1748756820000,
+        "direction": "long",
+        "gate_close_ms": 1748783820000
+      }
+    },
+    "2025-09-01": {
+      "main": {
+        "first_poll_ms": 1756701300000,
+        "open_ms": 1756701300000,
+        "direction": "long",
+        "gate_close_ms": 1756705080000
+      },
+      "zero_threshold": {
+        "first_poll_ms": 1756701300000,
+        "open_ms": 1756701300000,
+        "direction": "long",
+        "gate_close_ms": 1756705080000
+      }
+    },
+    "2025-12-01": {
+      "main": {
+        "first_poll_ms": 1764549240000,
+        "open_ms": 1764549240000,
+        "direction": "long",
+        "gate_close_ms": 1764574740000
+      },
+      "zero_threshold": {
+        "first_poll_ms": 1764549240000,
+        "open_ms": 1764549240000,
+        "direction": "long",
+        "gate_close_ms": 1764574740000
+      }
+    },
+    "2026-03-01": {
+      "main": {
+        "first_poll_ms": 1772377980000,
+        "open_ms": 1772377980000,
+        "direction": "long",
+        "gate_close_ms": 1772378280000
+      },
+      "zero_threshold": {
+        "first_poll_ms": 1772377980000,
+        "open_ms": 1772377980000,
+        "direction": "long",
+        "gate_close_ms": 1772378280000
+      }
+    },
+    "2026-06-01": {
+      "main": {
+        "first_poll_ms": 1780295220000,
+        "open_ms": 1780295220000,
+        "direction": "short",
+        "gate_close_ms": 1780299060000
+      },
+      "zero_threshold": {
+        "first_poll_ms": 1780295220000,
+        "open_ms": 1780295220000,
+        "direction": "short",
+        "gate_close_ms": 1780299060000
+      }
+    },
+    "2026-09-01": {
+      "main": {
+        "first_poll_ms": 1788225840000,
+        "open_ms": 1788225840000,
+        "direction": "long",
+        "gate_close_ms": 1788288660000
+      },
+      "zero_threshold": {
+        "first_poll_ms": 1788225840000,
+        "open_ms": 1788225840000,
+        "direction": "long",
+        "gate_close_ms": 1788288660000
+      }
+    }
+  },
+  "raw_quote_witnesses": [
+    {
+      "date": "2024-09-01",
+      "order_checks": [
+        {
+          "symbol": "XBTUSDM",
+          "side": "buy",
+          "limit": "58001.00000000000000000000",
+          "arrival_us": 1725168660100000,
+          "quote_received_us": 1725168660099158,
+          "next_receive_us": 1725168660101241,
+          "age_us": 842,
+          "opposite_price": "57961.5",
+          "displayed_lots": "3007",
+          "marketable_at_quote": true,
+          "status": "displayed_marketable"
+        },
+        {
+          "symbol": "XBTMU24",
+          "side": "sell",
+          "limit": "58091.10000000000000000000",
+          "arrival_us": 1725168660125000,
+          "quote_received_us": 1725168654591051,
+          "next_receive_us": 1725168662164510,
+          "age_us": 5533949,
+          "opposite_price": "58073.9",
+          "displayed_lots": "500",
+          "marketable_at_quote": false,
+          "status": "stale_order_book"
+        }
+      ]
+    },
+    {
+      "date": "2025-09-01",
+      "order_checks": [
+        {
+          "symbol": "XBTUSDM",
+          "side": "buy",
+          "limit": "107326.20000000000000000000",
+          "arrival_us": 1756701300100000,
+          "quote_received_us": 1756701300035378,
+          "next_receive_us": 1756701300674846,
+          "age_us": 64622,
+          "opposite_price": "107374",
+          "displayed_lots": "4",
+          "marketable_at_quote": false,
+          "status": "unverified_resting_or_partial_limit"
+        }
+      ]
+    },
+    {
+      "date": "2026-06-01",
+      "order_checks": [
+        {
+          "symbol": "XBTUSDM",
+          "side": "sell",
+          "limit": "73127.20000000000000000000",
+          "arrival_us": 1780295220100000,
+          "quote_received_us": 1780295219991752,
+          "next_receive_us": 1780295220194081,
+          "age_us": 108248,
+          "opposite_price": "73087.2",
+          "displayed_lots": "214",
+          "marketable_at_quote": false,
+          "status": "unverified_resting_or_partial_limit"
+        }
+      ]
+    }
+  ],
+  "scored_results": [],
+  "scope": "Trade-clock gates use venue event times. Marketable displayed quotes supply model inputs. No authenticated fills or reached close calls in these replay attempts."
+}

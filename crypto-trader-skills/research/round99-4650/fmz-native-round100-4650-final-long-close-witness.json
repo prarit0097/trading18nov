@@ -1,0 +1,248 @@
+{
+  "coverage": [
+    [
+      4650,
+      "Pending · authored UTC long close and short reversal dated; settlement unavailable",
+      "The archived chart shows a September 1 BTC long and separate September 11 close and short markers. The entire raster stop band first crossed at 14:41 UTC, and no take level was reached. The dated Binance order tick is 0.10 USDT and twelve aggregate prints sit off that lattice. A short opened in this run, while the original close price, quantity, fees and literal-zero normalization are unavailable."
+    ]
+  ],
+  "input_digests": {
+    "market_archives": {
+      "BTCUSDT-1h-2023-08.zip": "599daa607ff593666036fe742d8272de6e0e9d284cd7d41d6585cf53baa20ca2",
+      "BTCUSDT-1m-2023-09.zip": "ea43f6e612b54e165c47ea30955b8d9e825b1d3ad1846f12c03ad0f0fced9029"
+    },
+    "pinned_document": "f76283aab8d7edaf96390e79f1ef205368dd728826ed3a7b063084c9f229af7c",
+    "publisher_png": "344748d52267e5e4fe1f728dfce0b525be5fd66a30ac1468734e3f559c47e3ae"
+  },
+  "limits": [
+    "A chart marker verifies direction and date in the authored simulation and does not show the closing transaction price, filled base quantity, fees or funding.",
+    "FMZ's published example logs a close for an opposite 1-unit request at 102379.8 and a separate short open at 102379.6. The two legs may have different prices. The screenshot's inferred short open basis cannot therefore be used as the prior long close receipt.",
+    "TradingView v3 documents that reversal adds existing size and targets the requested residual; applying that arithmetic to zero without normalization yields flat. It does not state FMZ's historical planner behavior. The pinned FMZ port is Pine v4 and the historical 2023 FMZ template mentions defaults for omitted sizes.",
+    "The two visible order markers and sustained short exclude rejected or close-only behavior for this particular run, conditional on the pinned source being the charted run. They do not identify whether the historical planner applied a minimum, default or another saved setting.",
+    "Binance announced a 0.10 USDT valid-order tick from February 2022. The September archive has twelve off-tick aggregates of unknown provenance and a 0.01 USDT full-day price GCD. Neither precision convention admits the inferred 24961.199 short basis as a printed price. The separate November 2023 Binance notional notice shows a prior 5 USDT floor, insufficient to explain a 1 BTC planner minimum."
+  ],
+  "pixel_witness": {
+    "common_implied_basis_band_usdt": [
+      "25589.24978442081057775222765",
+      "25653.92354124748490945674044"
+    ],
+    "long_band_x": [
+      1341,
+      1391
+    ],
+    "markers": {
+      "september_11_close": {
+        "dominant_columns": [
+          [
+            1260,
+            10
+          ],
+          [
+            1261,
+            8
+          ]
+        ],
+        "exact_pixels": 37,
+        "first_row": 624,
+        "last_row": 640
+      },
+      "september_11_short": {
+        "dominant_columns": [
+          [
+            1260,
+            14
+          ],
+          [
+            1261,
+            14
+          ]
+        ],
+        "exact_pixels": 40,
+        "first_row": 576,
+        "last_row": 589
+      },
+      "september_1_long": {
+        "dominant_columns": [
+          [
+            1200,
+            14
+          ],
+          [
+            1201,
+            14
+          ]
+        ],
+        "exact_pixels": 40,
+        "first_row": 726,
+        "last_row": 739
+      }
+    },
+    "one_pixel_margin_stop_band_usdt": [
+      "25077.46478873239436619718310",
+      "25161.97183098591549295774648"
+    ],
+    "one_pixel_margin_take_band_usdt": [
+      "26852.11267605633802816901408",
+      "26936.61971830985915492957746"
+    ],
+    "short_band_x_verified": [
+      1393,
+      1570
+    ],
+    "stop_visible_rows": [
+      669,
+      670
+    ],
+    "take_visible_rows": [
+      627,
+      628
+    ]
+  },
+  "precision_witness": {
+    "aggregate_trades": 1188511,
+    "archive_sha256": "6f117b474dfe11b204bf54afe09fb5a1a37bb4d43b8c9e35503a6ceea38b40da",
+    "observed_base_size_gcd_btc": "0.001",
+    "observed_price_difference_gcd_usdt": "0.01",
+    "off_0_10_usdt_tick_prints": [
+      {
+        "aggregate_id": "1845993293",
+        "buyer_maker": "true",
+        "first_id": "4074762701",
+        "last_id": "4074762701",
+        "price": "25702.84",
+        "size": "0.004",
+        "time_ms": "1694392681354"
+      },
+      {
+        "aggregate_id": "1846090146",
+        "buyer_maker": "false",
+        "first_id": "4075193438",
+        "last_id": "4075193438",
+        "price": "25881.62",
+        "size": "0.004",
+        "time_ms": "1694411972244"
+      },
+      {
+        "aggregate_id": "1846155277",
+        "buyer_maker": "true",
+        "first_id": "4075490187",
+        "last_id": "4075490187",
+        "price": "25702.84",
+        "size": "0.004",
+        "time_ms": "1694424283512"
+      },
+      {
+        "aggregate_id": "1846363862",
+        "buyer_maker": "true",
+        "first_id": "4076268825",
+        "last_id": "4076268825",
+        "price": "25367.58",
+        "size": "0.001",
+        "time_ms": "1694441152576"
+      },
+      {
+        "aggregate_id": "1846403865",
+        "buyer_maker": "true",
+        "first_id": "4076377162",
+        "last_id": "4076377162",
+        "price": "25348.98",
+        "size": "0.004",
+        "time_ms": "1694441514061"
+      },
+      {
+        "aggregate_id": "1846409967",
+        "buyer_maker": "true",
+        "first_id": "4076401143",
+        "last_id": "4076401143",
+        "price": "25248.61",
+        "size": "0.001",
+        "time_ms": "1694441518703"
+      },
+      {
+        "aggregate_id": "1846539625",
+        "buyer_maker": "true",
+        "first_id": "4076773998",
+        "last_id": "4076773998",
+        "price": "25173.88",
+        "size": "0.004",
+        "time_ms": "1694443288656"
+      },
+      {
+        "aggregate_id": "1846540466",
+        "buyer_maker": "true",
+        "first_id": "4076778491",
+        "last_id": "4076778491",
+        "price": "25124.95",
+        "size": "0.001",
+        "time_ms": "1694443289516"
+      },
+      {
+        "aggregate_id": "1846629030",
+        "buyer_maker": "true",
+        "first_id": "4077011751",
+        "last_id": "4077011751",
+        "price": "24978.58",
+        "size": "0.001",
+        "time_ms": "1694443791036"
+      },
+      {
+        "aggregate_id": "1846667918",
+        "buyer_maker": "false",
+        "first_id": "4077114705",
+        "last_id": "4077114705",
+        "price": "25173.88",
+        "size": "0.004",
+        "time_ms": "1694444219118"
+      },
+      {
+        "aggregate_id": "1846826154",
+        "buyer_maker": "false",
+        "first_id": "4077614612",
+        "last_id": "4077614612",
+        "price": "25173.88",
+        "size": "0.004",
+        "time_ms": "1694448224518"
+      },
+      {
+        "aggregate_id": "1847098335",
+        "buyer_maker": "false",
+        "first_id": "4078617235",
+        "last_id": "4078617235",
+        "price": "25173.88",
+        "size": "0.004",
+        "time_ms": "1694466851033"
+      }
+    ],
+    "prior_inferred_short_open_price_usdt": "24961.199",
+    "published_order_tick_usdt": "0.10"
+  },
+  "results": [],
+  "source_links": {
+    "binance_dated_order_tick": "https://www.binance.com/en/support/announcement/detail/81e6795b0bae49828cbd52479094a987",
+    "binance_november_minimum_change": "https://www.binance.com/en/support/announcement/detail/e4384cba297a4bd2a154be644d5d76f9",
+    "fmz_pine_doc": "https://www.fmz.com/doc/9293",
+    "publisher": "https://www.fmz.com/strategy/431665",
+    "publisher_screenshot": "https://www.fmz.com/upload/asset/d761aeb2d9d27ca74e.png",
+    "traded_prices": "https://data.binance.vision/?prefix=data/futures/um/daily/aggTrades/BTCUSDT/",
+    "tradingview_v3_reversal": "https://www.tradingview.com/pine-script-docs/v3/essential/strategies/"
+  },
+  "utc_market_order_eligibility": {
+    "crossing_scope": "Bar eligibility, not modeled or historical account fill confirmation.",
+    "first_entry_limit_minute": "2023-09-01T15:04:00+00:00",
+    "first_entry_limit_minute_ohlc": [
+      "25678.00",
+      "25679.10",
+      "25608.50",
+      "25613.10"
+    ],
+    "first_long_limit_usdt": "25657.04583333333333333333333",
+    "first_minute_through_entire_stop_band": "2023-09-11T14:41:00+00:00",
+    "first_stop_crossing_minute_ohlc": [
+      "25274.00",
+      "25279.50",
+      "25050.90",
+      "25244.60"
+    ],
+    "highest_price_through_close_date": "26451.00"
+  }
+}

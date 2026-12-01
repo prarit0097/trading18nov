@@ -1,0 +1,102 @@
+{
+  "id": 2954,
+  "title": "FMZ ZigZag strategy in-chart order volume",
+  "coverage": [
+    [
+      2954,
+      "Pending · native volume constrains earlier turnover while order records remain absent",
+      "A new exact raster measurement finds orange volume heights of 11, 46, 22, 22 and 38 pixels. The largest cohort has an identical short-position band before and after it. Under the shared chart-axis model it implies substantial two-sided turnover that endpoint holdings alone cannot restore. The short quantity handling, weekly pivot values, within-cohort executions and venue fill capacity remain unverified."
+    ]
+  ],
+  "results": [],
+  "metrics": [],
+  "native_trade_count_display": 11,
+  "chart": {
+    "url": "https://www.fmz.com/upload/asset/195b667574c43be95b7.png",
+    "sha256": "ed099604f8541a3a733814fcbcc6391c4d82f3d147bd61ff65ed85ba15c3ba36"
+  },
+  "strategy": {
+    "publisher_url": "https://www.fmz.com/strategy/430572"
+  },
+  "volume_geometry": [
+    {
+      "horizontal_span_px": [
+        50,
+        54
+      ],
+      "top_solid_orange_row": 1697,
+      "height_to_last_solid_reference_row_px": 11,
+      "modeled_gross_btc_2px_sensitivity": [
+        "0.7508571428571428571428571426",
+        "1.265333333333333333333333334"
+      ]
+    },
+    {
+      "horizontal_span_px": [
+        166,
+        170
+      ],
+      "top_solid_orange_row": 1662,
+      "height_to_last_solid_reference_row_px": 46,
+      "modeled_gross_btc_2px_sensitivity": [
+        "3.670857142857142857142857142",
+        "4.672000000000000000000000002"
+      ]
+    },
+    {
+      "horizontal_span_px": [
+        185,
+        189
+      ],
+      "top_solid_orange_row": 1686,
+      "height_to_last_solid_reference_row_px": 22,
+      "modeled_gross_btc_2px_sensitivity": [
+        "1.668571428571428571428571428",
+        "2.336000000000000000000000001"
+      ]
+    },
+    {
+      "horizontal_span_px": [
+        195,
+        199
+      ],
+      "top_solid_orange_row": 1686,
+      "height_to_last_solid_reference_row_px": 22,
+      "modeled_gross_btc_2px_sensitivity": [
+        "1.668571428571428571428571428",
+        "2.336000000000000000000000001"
+      ]
+    },
+    {
+      "horizontal_span_px": [
+        832,
+        836
+      ],
+      "top_solid_orange_row": 1670,
+      "height_to_last_solid_reference_row_px": 38,
+      "modeled_gross_btc_2px_sensitivity": [
+        "3.003428571428571428571428571",
+        "3.893333333333333333333333335"
+      ]
+    }
+  ],
+  "position_geometry": {
+    "short_solid_rows": 11,
+    "earlier_long_solid_rows": 10,
+    "terminal_long_solid_rows": 26,
+    "largest_cohort_unchanged_short_before_and_after": true
+  },
+  "calibration_sensitivity": {
+    "assumption": "Shared linear Vol/Position axis. One-BTC short and 2.336-BTC final long are visual scale anchors. Allow plus or minus two pixels per measured colored height for raster and baseline effects. This is a sensitivity and gives no exact execution quantity.",
+    "implied_pixels_per_btc_interval": [
+      "10.27397260273972602739726027",
+      "11.98630136986301369863013699"
+    ],
+    "balanced_buy_and_sell_each_btc_if_short_is_exactly_one_on_both_sides": [
+      "1.835428571428571428571428571",
+      "2.336000000000000000000000001"
+    ],
+    "final_reversal_minimum_btc_if_short_one_and_long_2_336": "3.336"
+  },
+  "remaining_evidence": "Obtain the original ordering and executions behind the largest unchanged-position volume cohort and the two adjacent reversal cohorts, with native instrument, settings and time gates. The maximal volume and endpoint states do not determine how it was split. The earlier blue marker is overlapped and its exact quantity is not transcription-grade."
+}

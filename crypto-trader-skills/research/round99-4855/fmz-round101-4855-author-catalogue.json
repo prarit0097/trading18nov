@@ -1,0 +1,199 @@
+{
+  "coverage": [
+    [
+      4855,
+      "Pending · Archived author catalogue and conflicting short-close calls verified",
+      "The original March 2019 catalogue lists four paid strategies. Every source-download button links to its contact section. Three exact callers use two different first arguments for the same forced closesell direction. FMZ rejects a literal Sell in that direction. The helper release, BTC/ETH preset and settled lifecycle remain unavailable."
+    ]
+  ],
+  "interpretation": [
+    "The original turtle and calendar callers pass sell as the first helper argument for forced closesell, while the EMA caller passes buy for the same direction. FMZ platform documentation requires Buy after SetDirection(closesell) and rejects Sell. An implementation that blindly forwards the helper's first argument would fail the turtle short-close calls.",
+    "The source callers do not define four expected helper exports. Caller differences cannot establish the original helper's dispatch, cancellation, retry termination or settlement guarantees.",
+    "The archived catalogue and linked-public-page probes use public source material only. No account, order request, simulated fill, or historical execution sample is involved."
+  ],
+  "pinned_public_callers": {
+    "calendar": {
+      "counts_by_helper_arguments": [
+        {
+          "count": 6,
+          "direct_fmz_method_if_first_used_literally": true,
+          "direction": "buy",
+          "first": "buy",
+          "force": false
+        },
+        {
+          "count": 6,
+          "direct_fmz_method_if_first_used_literally": false,
+          "direction": "sell",
+          "first": "buy",
+          "force": true
+        },
+        {
+          "count": 6,
+          "direct_fmz_method_if_first_used_literally": true,
+          "direction": "closebuy",
+          "first": "sell",
+          "force": false
+        },
+        {
+          "count": 6,
+          "direct_fmz_method_if_first_used_literally": true,
+          "direction": "closebuy",
+          "first": "sell",
+          "force": true
+        },
+        {
+          "count": 12,
+          "direct_fmz_method_if_first_used_literally": false,
+          "direction": "closesell",
+          "first": "sell",
+          "force": true
+        }
+      ],
+      "helper_exports_defined": [],
+      "sha256": "125808d890147d2898263d46fad0377c607d135dd6ebe27b463c72b6ed0bce47",
+      "url": "https://raw.githubusercontent.com/fmzquant/strategies/7853bb2bf262c4567ac238d3552d97f0e50cb801/OKEx%E8%B7%A8%E6%9C%9F%E5%AF%B9%E5%86%B2%E7%AD%96%E7%95%A5.md"
+    },
+    "ema": {
+      "counts_by_helper_arguments": [
+        {
+          "count": 3,
+          "direct_fmz_method_if_first_used_literally": true,
+          "direction": "buy",
+          "first": "buy",
+          "force": false
+        },
+        {
+          "count": 3,
+          "direct_fmz_method_if_first_used_literally": true,
+          "direction": "closesell",
+          "first": "buy",
+          "force": true
+        },
+        {
+          "count": 3,
+          "direct_fmz_method_if_first_used_literally": true,
+          "direction": "sell",
+          "first": "sell",
+          "force": false
+        },
+        {
+          "count": 3,
+          "direct_fmz_method_if_first_used_literally": true,
+          "direction": "closebuy",
+          "first": "sell",
+          "force": true
+        }
+      ],
+      "helper_exports_defined": [],
+      "sha256": "81e7baac44a858c33a0990f7a2184efdfa1028aa220c2e0f9ec9256f714cf399",
+      "url": "https://raw.githubusercontent.com/fmzquant/strategies/7853bb2bf262c4567ac238d3552d97f0e50cb801/EMA%E8%B6%8B%E5%8A%BF%E8%B7%9F%E8%B8%AA%E5%BD%93%E5%91%A8%E6%AC%A1%E5%91%A8%E5%AD%A3%E5%BA%A6.md"
+    },
+    "turtle": {
+      "counts_by_helper_arguments": [
+        {
+          "count": 2,
+          "direct_fmz_method_if_first_used_literally": true,
+          "direction": "buy",
+          "first": "buy",
+          "force": false
+        },
+        {
+          "count": 2,
+          "direct_fmz_method_if_first_used_literally": false,
+          "direction": "sell",
+          "first": "buy",
+          "force": false
+        },
+        {
+          "count": 3,
+          "direct_fmz_method_if_first_used_literally": true,
+          "direction": "closebuy",
+          "first": "sell",
+          "force": true
+        },
+        {
+          "count": 3,
+          "direct_fmz_method_if_first_used_literally": false,
+          "direction": "closesell",
+          "first": "sell",
+          "force": true
+        }
+      ],
+      "helper_exports_defined": [],
+      "sha256": "4ab6bfcaef5ef9bae7dba270d7237d94507e360e759b50505dcafc4fc81ae61a",
+      "url": "https://raw.githubusercontent.com/fmzquant/strategies/7853bb2bf262c4567ac238d3552d97f0e50cb801/%E6%B5%B7%E9%BE%9F%E6%B1%A4%E7%AD%96%E7%95%A5%E5%8F%8D%E8%B6%8B%E5%8A%BF%E4%BA%A4%E6%98%93%E7%AD%96%E7%95%A5.md"
+    }
+  },
+  "preserved_author_catalogue": {
+    "linked_helper_release": false,
+    "listed_strategy_names": [
+      "无限网格做市策略",
+      "期现对冲策略",
+      "RSI统计套利策略",
+      "海龟趋势策略"
+    ],
+    "sha256": "704440a79854d8e71dbb034815d87ff1df51442b428890b01223067a2bc6b374",
+    "source_download_button_targets": [
+      "#contact",
+      "#contact",
+      "#contact",
+      "#contact"
+    ]
+  },
+  "primary_sources": {
+    "author_catalogue": {
+      "status": 404,
+      "url": "https://www.pcclean.io/quant/"
+    },
+    "author_catalogue_wayback": {
+      "status": 200,
+      "url": "https://archive.org/wayback/available?url=https%3A%2F%2Fwww.pcclean.io%2Fquant%2F&timestamp=20190306"
+    },
+    "author_ema_instructions": {
+      "status": 404,
+      "url": "https://www.pcclean.io/%E6%95%B0%E5%AD%97%E8%B4%A7%E5%B8%81ema%E8%B6%8B%E5%8A%BF%E8%B7%9F%E8%B8%AA%E7%AD%96%E7%95%A5%E5%88%86%E4%BA%ABokex%E7%89%88/"
+    },
+    "author_ema_wayback": {
+      "status": 200,
+      "url": "https://archive.org/wayback/available?url=https%3A%2F%2Fwww.pcclean.io%2F%25E6%2595%25B0%25E5%25AD%2597%25E8%25B4%25A7%25E5%25B8%2581ema%25E8%25B6%258B%25E5%258A%25BF%25E8%25B7%259F%25E8%25B8%25AA%25E7%25AD%2596%25E7%2595%25A5%25E5%2588%2586%25E4%25BA%25ABokex%25E7%2589%2588%2F&timestamp=20200429"
+    },
+    "author_grid": {
+      "status": 200,
+      "url": "https://www.cnblogs.com/alinwo/p/10481353.html"
+    },
+    "coin989_profile": {
+      "status": 200,
+      "url": "https://www.fmz.com/user/93c638bcc9057102d5b39a3db2dba5ce"
+    },
+    "ema_page": {
+      "status": 200,
+      "url": "https://www.fmz.com/strategy/203272"
+    },
+    "preserved_author_catalogue": {
+      "status": 200,
+      "url": "https://web.archive.org/web/20190316153116id_/http://www.pcclean.io:80/quant/"
+    },
+    "publisher_fmz_order_api": {
+      "status": 200,
+      "url": "https://www.fmz.com/bbs-topic/5447"
+    },
+    "turtle_page": {
+      "status": 200,
+      "url": "https://www.fmz.com/strategy/157372"
+    }
+  },
+  "results": [],
+  "strategy_id": 4855,
+  "wayback_availability": {
+    "author_catalogue_wayback": {
+      "closest": {
+        "available": true,
+        "status": "200",
+        "timestamp": "20190316153116",
+        "url": "http://web.archive.org/web/20190316153116/http://www.pcclean.io:80/quant/"
+      }
+    },
+    "author_ema_wayback": {}
+  }
+}

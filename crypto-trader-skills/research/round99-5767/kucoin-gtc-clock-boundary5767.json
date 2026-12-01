@@ -1,0 +1,142 @@
+{
+  "strategy_id": 5767,
+  "coverage": [
+    [
+      5767,
+      "Pending · resting quote and trade clocks change paired KuCoin exit",
+      "Ten fixed days yielded seven archived predicate paths. None of 28 immediate-fill replays reached a paired close. A later trade-through scenario closes conditionally, but earlier displayed quote crossings imply a different native exit poll and prices. Historical order state remains unknown. Dated funding and inverse fees were verified separately."
+    ]
+  ],
+  "results": [],
+  "source_report_sha256": "45243486b33ccef3c235b39b2be270fd80a1a2958e9b75d22ed923afcdc19220",
+  "earlier_crossing_quotes": [
+    {
+      "count": 17338,
+      "first": {
+        "exchange": "kucoin-futures",
+        "symbol": "XBTMU24",
+        "timestamp": "1725168662361000",
+        "local_timestamp": "1725168662362691",
+        "ask_amount": "250",
+        "ask_price": "58131.3",
+        "bid_price": "58091.9",
+        "bid_amount": "250"
+      }
+    },
+    {
+      "count": 901,
+      "first": {
+        "exchange": "kucoin-futures",
+        "symbol": "XBTMU24",
+        "timestamp": "1725193562808000",
+        "local_timestamp": "1725193562812262",
+        "ask_amount": "1792",
+        "ask_price": "58230",
+        "bid_price": "58172.9",
+        "bid_amount": "250"
+      }
+    }
+  ],
+  "conditional_quote_visibility_path": {
+    "poll_ms": 1725171240000,
+    "spread": "79.20000000000000000000",
+    "perpetual_sell_limit": "58172.30000000000000000000",
+    "quarterly_buy_limit": "58091.10000000000000000000",
+    "exchange_trade_ms": [
+      1725171211057,
+      1725168621270
+    ]
+  },
+  "conditional_trade_visibility_path": {
+    "poll_ms": 1725192060000,
+    "spread": "48.80000000000000000000",
+    "perpetual_sell_limit": "58286.00000000000000000000",
+    "quarterly_buy_limit": "58235.20000000000000000000",
+    "exchange_trade_ms": [
+      1725192058728,
+      1725191097324
+    ]
+  },
+  "trade_archives": [
+    {
+      "url": "https://historical-data.kucoin.com/data/futures/daily/trades/BTCUSDM/BTCUSDM-trades-2024-09-01.zip",
+      "published_md5": "c728e8311cd78ee1a0b866471ab92981",
+      "sha256": "5f8dc93a99d035cbdcbda4119c9fccc52ece88b817b3c1a51d73efe8fab79add",
+      "rows": 2278
+    },
+    {
+      "url": "https://historical-data.kucoin.com/data/futures/daily/trades/XBTMU24/XBTMU24-trades-2024-09-01.zip",
+      "published_md5": "a45078f0f67ef48ec5f73c074b2770ae",
+      "sha256": "49fafbdaa9e4ab09964928a752b761563aec1e774a31ad75d1ab518c14d56883",
+      "rows": 34
+    }
+  ],
+  "contract_receipts": {
+    "XBTUSDM": {
+      "lotSize": "1",
+      "tickSize": "0.1",
+      "makerFeeRate": "0.00020",
+      "takerFeeRate": "0.00060",
+      "settleCurrency": "XBT",
+      "multiplier": "-1.0",
+      "sha256": "fd3ebd3ab57e1f7d5ec5c9bf7f5edc2a9b0dfe94689fb3248a76a7932c6806e5"
+    },
+    "XBTMU24": {
+      "lotSize": "1",
+      "tickSize": "0.1",
+      "makerFeeRate": "0.00020",
+      "takerFeeRate": "0.00060",
+      "settleCurrency": "XBT",
+      "multiplier": "-1.0",
+      "sha256": "6116a5c47e5f392d6b8c9a9e918ecf427a796d73c5d5779917c2837d3bd3de03"
+    }
+  },
+  "funding_at_12_utc": {
+    "archive_sha256": "ec1d32bce382c87897c1c94edc8ee76195884d271d3e0a262e232979169d38de",
+    "row": {
+      "symbol": "BTCUSDM",
+      "time": "1725192000000",
+      "fundingRate": "0.000048"
+    },
+    "mark_open_crosschecks": {
+      "1m": {
+        "archive_sha256": "20be24a0d64f77fc994d16ff2b8b5b766f8638d4419e1b38179942a478b067bf",
+        "observed_mark_ohlc": {
+          "time": "1725192000000",
+          "open": "58208.9500000000",
+          "high": "58267.4200000000",
+          "low": "58200.6800000000",
+          "close": "58267.4200000000"
+        }
+      },
+      "1h": {
+        "archive_sha256": "2713ee5c93137534b15b8de8218c51c749a6b44dbfb29570fd86df04291407f8",
+        "observed_mark_ohlc": {
+          "time": "1725192000000",
+          "open": "58208.9500000000",
+          "high": "58286.0300000000",
+          "low": "57938.2700000000",
+          "close": "57999.5500000000"
+        }
+      },
+      "12h": {
+        "archive_sha256": "30011c669882f6289fa23c45537d36f60b25f0cb015eacbc14be8d42fead54f5",
+        "observed_mark_ohlc": {
+          "time": "1725192000000",
+          "open": "58208.9500000000",
+          "high": "58752.4800000000",
+          "low": "57223.5800000000",
+          "close": "57314.9600000000"
+        }
+      }
+    }
+  },
+  "scope": "The two candidate clocks condition on hypothetical acknowledgement. Public quotes and prints leave acceptance and timing of the hypothetical resting orders uncertain. The two deadlines change the exact source orders and likely exposure to the noon funding. No qualified completed P&L is reported.",
+  "sources": [
+    "https://www.fmz.com/strategy/207009",
+    "https://www.kucoin.com/support/26686295987353",
+    "https://www.kucoin.com/support/26686077277721",
+    "https://www.kucoin.com/docs-new/rest/futures-trading/orders/add-order",
+    "https://historical-data.kucoin.com/index.html?prefix=data/futures/daily/mark/BTCUSDM/"
+  ]
+}

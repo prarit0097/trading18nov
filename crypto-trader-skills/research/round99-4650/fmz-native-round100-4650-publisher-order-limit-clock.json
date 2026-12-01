@@ -1,0 +1,386 @@
+{
+  "clock_fit_pixels": {
+    "UTC": {
+      "mae_px": 0.7610623622240633,
+      "rmse_px": 0.97709904223924
+    },
+    "UTC+8": {
+      "mae_px": 6.1889919520120475,
+      "rmse_px": 8.852497947098398
+    }
+  },
+  "coverage": [
+    [
+      4650,
+      "Pending · original BTC chart supports UTC daily signal candles; zero-size and ledger still unresolved",
+      "All four terminal chart prices match the UTC partial bar. The original source order-limit curve fits UTC daily OHLC4 at 0.9771 px RMSE versus 8.8525 px for UTC+8 across 16 chart dates. Separately aggregated hourly archives match all 32 model limits. The one-unit UTC scenario reproduces the terminal short direction but its realized gross and fees do not reconcile to the publisher summary. Literal-zero historical planner behavior remains unverified."
+    ]
+  ],
+  "independent_hourly_archive_crosscheck": {
+    "all_plot_limits_match": true,
+    "market_inputs": [
+      {
+        "sha256": "bbf0ef273c80f696ed9eb129a257812162487486692f124b9631ec38a924f6ae",
+        "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-10.zip"
+      },
+      {
+        "sha256": "26f1a2870f57925303edcf75581f0a33ff5e145c2126e15afc5fc1b400522428",
+        "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-11.zip"
+      }
+    ],
+    "verified_model_points": 32
+  },
+  "limitations": [
+    "The black source plot is the same computed long limit as the command, with a one-bar display offset. The raster constrains the author BTC signal candle session across the sampled chart dates. It does not settle exchange fill timestamps, backtest form timezone, venue rules or whether different sessions are used outside that source sample.",
+    "The publisher tooltip volume differs from independent UTC minute aggregation by 0.107 BTC. The source uses only OHLC for the limit.",
+    "The original screenshot has 59 UI trade events. Existing replay counts completed position records. No one-to-one event-category mapping is implied.",
+    "The original chart has an open short and the pinned source contains only literal-zero short entries. A platform minimum/default may explain the position, but no dated saved planner admits that causal inference. Current FMZ guide says date strings are parsed in the browser timezone. This is distinct from the signal candle timezone."
+  ],
+  "market_inputs": [
+    {
+      "file": "BTCUSDT-1m-2023-10.zip",
+      "sha256": "153f1322695d16a12cab261b7798045323d9f893b19d35d95ffe94a62530b4de",
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1m/BTCUSDT-1m-2023-10.zip"
+    },
+    {
+      "file": "BTCUSDT-1m-2023-11.zip",
+      "sha256": "63aa156170b2316927ae4c4928cc78866934a02b4bbc14c730b5fe4790383a80",
+      "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1m/BTCUSDT-1m-2023-11.zip"
+    }
+  ],
+  "pinned_document_sha256": "f76283aab8d7edaf96390e79f1ef205368dd728826ed3a7b063084c9f229af7c",
+  "previous_one_unit_reversal_diagnostics": {
+    "utc": {
+      "fees": "186.568209630",
+      "realized_gross": "59.84640",
+      "terminal_fee": "2.51463",
+      "terminal_side": -1,
+      "trades": 25
+    },
+    "utc_plus8": {
+      "fees": "157.535946090",
+      "realized_gross": "-1694.81970",
+      "terminal_fee": "2.52424",
+      "terminal_side": -1,
+      "trades": 21
+    }
+  },
+  "publisher_aggregate_crosscheck": {
+    "counter_category_mapping_available": false,
+    "existing_utc_diagnostic_closeout_gross_delta_usdt": "9665.855816",
+    "existing_utc_diagnostic_fees_including_open_terminal_fee_usdt": "189.082839630",
+    "publication_trade_counter": 59,
+    "publisher_closeout_pnl_usdt": "-9606.009416",
+    "publisher_commission_usdt": "198.304677033"
+  },
+  "publisher_input": {
+    "sha256": "344748d52267e5e4fe1f728dfce0b525be5fd66a30ac1468734e3f559c47e3ae",
+    "url": "https://www.fmz.com/upload/asset/d761aeb2d9d27ca74e.png"
+  },
+  "replay_script_sha256": "a83f5087c2694be9914d647e67e01dc78f7e69ae6af8be3237d46cb255a2f5e7",
+  "results": [],
+  "round97_report_sha256": "6c0afe88bbaae5f1b3e329446fd3f7a04246a4b765145218489016ee72128937",
+  "samples": [
+    {
+      "absolute_error_px": {
+        "UTC": "0.7143394547964113181504487",
+        "UTC+8": "14.5986841563146997929606625"
+      },
+      "day": "2023-10-24",
+      "model_limits_usdt": {
+        "UTC": "29132.25666666666666666666667",
+        "UTC+8": "28485.22750"
+      },
+      "observed_y": "575.2509316770186335403726708",
+      "predicted_y": {
+        "UTC": "574.5365922222222222222222221",
+        "UTC+8": "589.8496158333333333333333333"
+      },
+      "x": 1518
+    },
+    {
+      "absolute_error_px": {
+        "UTC": "1.9877716666666666666666667",
+        "UTC+8": "20.0979813888888888888888888"
+      },
+      "day": "2023-10-25",
+      "model_limits_usdt": {
+        "UTC": "30379.76500",
+        "UTC+8": "29446.56416666666666666666667"
+      },
+      "observed_y": "547",
+      "predicted_y": {
+        "UTC": "545.0122283333333333333333333",
+        "UTC+8": "567.0979813888888888888888888"
+      },
+      "x": 1524
+    },
+    {
+      "absolute_error_px": {
+        "UTC": "2.3923309796774906118842499",
+        "UTC+8": "20.2363945758780649436713055"
+      },
+      "day": "2023-10-26",
+      "model_limits_usdt": {
+        "UTC": "31765.68833333333333333333333",
+        "UTC+8": "30809.54500"
+      },
+      "observed_y": "514.6043737574552683896620278",
+      "predicted_y": {
+        "UTC": "512.2120427777777777777777779",
+        "UTC+8": "534.8407683333333333333333333"
+      },
+      "x": 1530
+    },
+    {
+      "absolute_error_px": {
+        "UTC": "0.3647852777777777777777779",
+        "UTC+8": "6.9104466666666666666666667"
+      },
+      "day": "2023-10-27",
+      "model_limits_usdt": {
+        "UTC": "32423.86416666666666666666667",
+        "UTC+8": "32116.46000"
+      },
+      "observed_y": "497",
+      "predicted_y": {
+        "UTC": "496.6352147222222222222222221",
+        "UTC+8": "503.9104466666666666666666667"
+      },
+      "x": 1536
+    },
+    {
+      "absolute_error_px": {
+        "UTC": "0.8998826388888888888888888",
+        "UTC+8": "0.6239252777777777777777779"
+      },
+      "day": "2023-10-28",
+      "model_limits_usdt": {
+        "UTC": "32465.49791666666666666666667",
+        "UTC+8": "32529.88416666666666666666667"
+      },
+      "observed_y": "494.75",
+      "predicted_y": {
+        "UTC": "495.6498826388888888888888888",
+        "UTC+8": "494.1260747222222222222222221"
+      },
+      "x": 1542
+    },
+    {
+      "absolute_error_px": {
+        "UTC": "0.7173456944444444444444445",
+        "UTC+8": "0.8132072222222222222222221"
+      },
+      "day": "2023-10-29",
+      "model_limits_usdt": {
+        "UTC": "32399.26708333333333333333333",
+        "UTC+8": "32463.93833333333333333333333"
+      },
+      "observed_y": "496.5",
+      "predicted_y": {
+        "UTC": "497.2173456944444444444444445",
+        "UTC+8": "495.6867927777777777777777779"
+      },
+      "x": 1548
+    },
+    {
+      "absolute_error_px": {
+        "UTC": "0.5269868055555555555555555",
+        "UTC+8": "0.4994447222222222222222221"
+      },
+      "day": "2023-10-30",
+      "model_limits_usdt": {
+        "UTC": "32407.31041666666666666666667",
+        "UTC+8": "32408.47416666666666666666667"
+      },
+      "observed_y": "496.5",
+      "predicted_y": {
+        "UTC": "497.0269868055555555555555555",
+        "UTC+8": "496.9994447222222222222222221"
+      },
+      "x": 1554
+    },
+    {
+      "absolute_error_px": {
+        "UTC": "0.7173065277777777777777779",
+        "UTC+8": "1.2132513888888888888888888"
+      },
+      "day": "2023-10-31",
+      "model_limits_usdt": {
+        "UTC": "32589.40958333333333333333333",
+        "UTC+8": "32568.45416666666666666666667"
+      },
+      "observed_y": "492",
+      "predicted_y": {
+        "UTC": "492.7173065277777777777777779",
+        "UTC+8": "493.2132513888888888888888888"
+      },
+      "x": 1560
+    },
+    {
+      "absolute_error_px": {
+        "UTC": "0.1312213888888888888888888",
+        "UTC+8": "0.5788270833333333333333333"
+      },
+      "day": "2023-11-01",
+      "model_limits_usdt": {
+        "UTC": "32709.24416666666666666666667",
+        "UTC+8": "32690.33125"
+      },
+      "observed_y": "489.75",
+      "predicted_y": {
+        "UTC": "489.8812213888888888888888888",
+        "UTC+8": "490.3288270833333333333333333"
+      },
+      "x": 1566
+    },
+    {
+      "absolute_error_px": {
+        "UTC": "0.0534876388888888888888888",
+        "UTC+8": "3.9479756944444444444444445"
+      },
+      "day": "2023-11-02",
+      "model_limits_usdt": {
+        "UTC": "32913.23291666666666666666667",
+        "UTC+8": "32748.67708333333333333333333"
+      },
+      "observed_y": "485",
+      "predicted_y": {
+        "UTC": "485.0534876388888888888888888",
+        "UTC+8": "488.9479756944444444444444445"
+      },
+      "x": 1572
+    },
+    {
+      "absolute_error_px": {
+        "UTC": "0.0556625",
+        "UTC+8": "6.8654569444444444444444445"
+      },
+      "day": "2023-11-03",
+      "model_limits_usdt": {
+        "UTC": "33129.11250",
+        "UTC+8": "32836.67083333333333333333333"
+      },
+      "observed_y": "480",
+      "predicted_y": {
+        "UTC": "479.9443375",
+        "UTC+8": "486.8654569444444444444444445"
+      },
+      "x": 1578
+    },
+    {
+      "absolute_error_px": {
+        "UTC": "0.6735273611111111111111112",
+        "UTC+8": "7.2594577777777777777777779"
+      },
+      "day": "2023-11-04",
+      "model_limits_usdt": {
+        "UTC": "33193.37208333333333333333333",
+        "UTC+8": "32915.09333333333333333333333"
+      },
+      "observed_y": "477.75",
+      "predicted_y": {
+        "UTC": "478.4235273611111111111111112",
+        "UTC+8": "485.0094577777777777777777779"
+      },
+      "x": 1584
+    },
+    {
+      "absolute_error_px": {
+        "UTC": "0.46125375",
+        "UTC+8": "4.6879330555555555555555555"
+      },
+      "day": "2023-11-05",
+      "model_limits_usdt": {
+        "UTC": "33170.65125",
+        "UTC+8": "32992.05916666666666666666667"
+      },
+      "observed_y": "478.5",
+      "predicted_y": {
+        "UTC": "478.96125375",
+        "UTC+8": "483.1879330555555555555555555"
+      },
+      "x": 1590
+    },
+    {
+      "absolute_error_px": {
+        "UTC": "0.9059952777777777777777779",
+        "UTC+8": "2.9233123611111111111111112"
+      },
+      "day": "2023-11-06",
+      "model_limits_usdt": {
+        "UTC": "33109.60583333333333333333333",
+        "UTC+8": "33024.36708333333333333333333"
+      },
+      "observed_y": "479.5",
+      "predicted_y": {
+        "UTC": "480.4059952777777777777777779",
+        "UTC+8": "482.4233123611111111111111112"
+      },
+      "x": 1596
+    },
+    {
+      "absolute_error_px": {
+        "UTC": "0.9999641666666666666666667",
+        "UTC+8": "3.4755665277777777777777779"
+      },
+      "day": "2023-11-07",
+      "model_limits_usdt": {
+        "UTC": "33221.8325",
+        "UTC+8": "33117.22958333333333333333333"
+      },
+      "observed_y": "476.75",
+      "predicted_y": {
+        "UTC": "477.7499641666666666666666667",
+        "UTC+8": "480.2255665277777777777777779"
+      },
+      "x": 1602
+    },
+    {
+      "absolute_error_px": {
+        "UTC": "0.5751366666666666666666667",
+        "UTC+8": "4.2920063888888888888888888"
+      },
+      "day": "2023-11-08",
+      "model_limits_usdt": {
+        "UTC": "33324.2900",
+        "UTC+8": "33167.23916666666666666666667"
+      },
+      "observed_y": "474.75",
+      "predicted_y": {
+        "UTC": "475.3251366666666666666666667",
+        "UTC+8": "479.0420063888888888888888888"
+      },
+      "x": 1608
+    }
+  ],
+  "sources": {
+    "archived_publisher": "https://web.archive.org/web/20231206180135id_/https://www.fmz.com/strategy/431665",
+    "current_platform_guide": "https://www.fmz.com/user-guide/backtesting-system/backtest-configuration-and-saving",
+    "pinned_strategy": "https://github.com/fmzquant/strategies/blob/7853bb2bf262c4567ac238d3552d97f0e50cb801/%E6%8C%87%E6%A0%87%E9%A9%B1%E5%8A%A8%E5%9E%8B%E6%AD%A2%E6%8D%9F%E6%AD%A2%E7%9B%88%E7%AD%96%E7%95%A5An-Indicator-Driven-Stop-Loss-and-Take-Profit-Strategy.md",
+    "publisher": "https://www.fmz.com/strategy/431665"
+  },
+  "terminal_tooltip": {
+    "publisher_ohlcv": [
+      "35406.5",
+      "35485",
+      "35073",
+      "35231.3",
+      "122465.23"
+    ],
+    "utc_minute_ohlcv": [
+      "35406.50",
+      "35485",
+      "35073",
+      "35231.30",
+      "122465.337"
+    ],
+    "utc_plus8_minute_ohlcv": [
+      "34728.50",
+      "35921.70",
+      "34560",
+      "35231.30",
+      "324043.197"
+    ]
+  }
+}

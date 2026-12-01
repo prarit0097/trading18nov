@@ -1,0 +1,241 @@
+{
+  "FXCM_dated_candidate_expiries": [
+    {
+      "expiry_ny": "2023-08-21T17:15:00-04:00",
+      "expiry_utc": "2023-08-21T21:15:00+00:00",
+      "notice_url": "https://www.fxcm.com/il/client-notifications/25-07-23/",
+      "reference_month": "2023-09",
+      "symbol": "USOil"
+    },
+    {
+      "expiry_ny": "2023-08-25T17:15:00-04:00",
+      "expiry_utc": "2023-08-25T21:15:00+00:00",
+      "notice_url": "https://www.fxcm.com/il/client-notifications/25-07-23/",
+      "reference_month": "2023-09",
+      "symbol": "NGAS"
+    },
+    {
+      "expiry_ny": "2023-09-19T17:15:00-04:00",
+      "expiry_utc": "2023-09-19T21:15:00+00:00",
+      "notice_url": "https://www.fxcm.com/il/client-notifications/22-08-23/",
+      "reference_month": "2023-10",
+      "symbol": "USOil"
+    },
+    {
+      "expiry_ny": "2023-09-25T17:15:00-04:00",
+      "expiry_utc": "2023-09-25T21:15:00+00:00",
+      "notice_url": "https://www.fxcm.com/il/client-notifications/22-08-23/",
+      "reference_month": "2023-10",
+      "symbol": "NGAS"
+    },
+    {
+      "expiry_ny": "2023-10-19T17:15:00-04:00",
+      "expiry_utc": "2023-10-19T21:15:00+00:00",
+      "notice_url": "https://www.fxcm.com/il/client-notifications/26-09-23/",
+      "reference_month": "2023-11",
+      "symbol": "USOil"
+    },
+    {
+      "expiry_ny": "2023-11-17T17:15:00-05:00",
+      "expiry_utc": "2023-11-17T22:15:00+00:00",
+      "notice_url": "https://www.fxcm.com/il/client-notifications/24-10-23/",
+      "reference_month": "2023-12",
+      "symbol": "USOil"
+    }
+  ],
+  "coverage": [
+    [
+      1013,
+      "Pending · FXCM candidate dates and early proxy roll verified",
+      "FMZ saves only Binance BTC and requests unqualified USOIL. Contemporaneous FXCM notices put September USOil expiry on August 21, 2023. The prior CL proxy already matches EIA second-month settlements August 18–22. The historical FMZ oil binding, timestamps and order records remain unavailable."
+    ],
+    [
+      2248,
+      "Pending · Candidate oil month held throughout publisher window",
+      "Dated FXCM notices place the published BTC short window within its December USOil candidate month. Prior CL daily closes match official EIA front month November 13–15, so a reference-month change inside the window cannot explain the opening mismatch under that candidate. Native oil binding and a settled lifecycle remain unavailable."
+    ]
+  ],
+  "method": "Direct FMZ publisher pages and dated FXCM IL notices are compared with EIA front/second daily settlements and the exact existing Round 92/93 CL proxy. Equality of daily settlements identifies distinct proxy reference-month prices on the selected dates. The dated notice gives the FXCM IL position-expiry schedule. It neither proves intraday quote continuity around rollover nor identifies the historical FMZ provider.",
+  "official_EIA_daily_settlement_sources": {
+    "1": "https://www.eia.gov/dnav/pet/hist/RCLC1D.htm",
+    "2": "https://www.eia.gov/dnav/pet/hist/RCLC2D.htm"
+  },
+  "primary_documentation": {
+    "EIA_prompt_month_and_daily_settlement": "https://www.eia.gov/todayinenergy/includes/energyfutures_explain.php",
+    "FMZ_save_scope": "https://www.fmz.com/user-guide/backtesting-system/backtest-configuration-and-saving",
+    "FXCM_current_product": "https://www.fxcm.com/eu/help/commodities-usoil/",
+    "FXCM_market_data": "https://www.fxcm.com/il/algorithmic-trading/market-data/"
+  },
+  "prior_CL_proxy_comparison_usd_per_barrel": {
+    "2023-08-15": {
+      "EIA_front": "80.99",
+      "EIA_second": "80.50",
+      "front_minus_second": "0.49",
+      "previous_proxy_close": "80.99"
+    },
+    "2023-08-16": {
+      "EIA_front": "79.38",
+      "EIA_second": "79.02",
+      "front_minus_second": "0.36",
+      "previous_proxy_close": "79.38"
+    },
+    "2023-08-17": {
+      "EIA_front": "80.39",
+      "EIA_second": "79.90",
+      "front_minus_second": "0.49",
+      "previous_proxy_close": "80.39"
+    },
+    "2023-08-18": {
+      "EIA_front": "81.25",
+      "EIA_second": "80.66",
+      "front_minus_second": "0.59",
+      "previous_proxy_close": "80.66"
+    },
+    "2023-08-21": {
+      "EIA_front": "80.72",
+      "EIA_second": "80.12",
+      "front_minus_second": "0.60",
+      "previous_proxy_close": "80.12"
+    },
+    "2023-08-22": {
+      "EIA_front": "80.35",
+      "EIA_second": "79.64",
+      "front_minus_second": "0.71",
+      "previous_proxy_close": "79.64"
+    },
+    "2023-08-23": {
+      "EIA_front": "78.89",
+      "EIA_second": "78.59",
+      "front_minus_second": "0.30",
+      "previous_proxy_close": "78.89"
+    },
+    "2023-11-10": {
+      "EIA_front": "77.17",
+      "EIA_second": "77.15",
+      "front_minus_second": "0.02",
+      "previous_proxy_close": "77.17"
+    },
+    "2023-11-13": {
+      "EIA_front": "78.26",
+      "EIA_second": "78.19",
+      "front_minus_second": "0.07",
+      "previous_proxy_close": "78.26"
+    },
+    "2023-11-14": {
+      "EIA_front": "78.26",
+      "EIA_second": "78.17",
+      "front_minus_second": "0.09",
+      "previous_proxy_close": "78.26"
+    },
+    "2023-11-15": {
+      "EIA_front": "76.66",
+      "EIA_second": "76.79",
+      "front_minus_second": "-0.13",
+      "previous_proxy_close": "76.66"
+    },
+    "2023-11-16": {
+      "EIA_front": "72.90",
+      "EIA_second": "73.09",
+      "front_minus_second": "-0.19",
+      "previous_proxy_close": "73.09"
+    },
+    "2023-11-17": {
+      "EIA_front": "75.89",
+      "EIA_second": "76.04",
+      "front_minus_second": "-0.15",
+      "previous_proxy_close": "76.04"
+    }
+  },
+  "prior_CL_proxy_input_sha256": "247ec597f66db2e751df4351c60f2c094d41a282a76ae8f5bf89bce78d53a801",
+  "public_FMZ_saved_settings": {
+    "1013": {
+      "external_symbol_calls": [
+        [
+          "USOIL",
+          "D"
+        ],
+        [
+          "USOIL",
+          "240"
+        ]
+      ],
+      "pine_version": 2,
+      "publisher_pine_sha256": "557bd606743247ea08549b0642dd4e3bdc532b4bcba191e7575005666fe01173",
+      "saved_settings": {
+        "basePeriod": "15m",
+        "end": "2023-09-11 00:00:00",
+        "exchanges": "[{\"eid\":\"Futures_Binance\",\"currency\":\"BTC_USDT\"}]",
+        "period": "1h",
+        "start": "2023-08-12 00:00:00"
+      },
+      "url": "https://www.fmz.com/strategy/426474"
+    },
+    "2248": {
+      "external_symbol_calls": [
+        [
+          "USOIL",
+          "D"
+        ],
+        [
+          "USOIL",
+          "240"
+        ]
+      ],
+      "pine_version": 2,
+      "publisher_pine_sha256": "ead54f3e20db1341b6d1d669a1d3237c2eac9eed9c6c645df023936719ede595",
+      "saved_settings": {
+        "basePeriod": "1m",
+        "end": "2023-11-15 10:00:00",
+        "exchanges": "[{\"eid\":\"Futures_Binance\",\"currency\":\"BTC_USDT\"}]",
+        "period": "3m",
+        "start": "2023-11-14 00:00:00"
+      },
+      "url": "https://www.fmz.com/strategy/432892"
+    },
+    "3845": {
+      "external_symbol_calls": [
+        [
+          "NGAS",
+          "D"
+        ],
+        [
+          "NGAS",
+          "240"
+        ]
+      ],
+      "pine_version": 4,
+      "publisher_pine_sha256": "e2cb76f37cf25e97874d8f1539e304bdc5101693288b208fced3ece894879e17",
+      "saved_settings": {
+        "basePeriod": "1m",
+        "end": "2024-01-16 00:00:00",
+        "exchanges": "[{\"eid\":\"Futures_Binance\",\"currency\":\"BTC_USDT\"}]",
+        "period": "1m",
+        "start": "2024-01-09 00:00:00"
+      },
+      "url": "https://www.fmz.com/strategy/439065"
+    },
+    "4021": {
+      "external_symbol_calls": [
+        [
+          "NGAS",
+          "D"
+        ],
+        [
+          "NGAS",
+          "240"
+        ]
+      ],
+      "pine_version": 2,
+      "publisher_pine_sha256": "9503970ca3c419fbe41a8072d5213387b16fb9cd8b59085192afdadf3b6debbe",
+      "saved_settings": {
+        "basePeriod": "15m",
+        "end": "2023-09-12 00:00:00",
+        "exchanges": "[{\"eid\":\"Futures_Binance\",\"currency\":\"BTC_USDT\"}]",
+        "period": "1h",
+        "start": "2023-08-13 00:00:00"
+      },
+      "url": "https://www.fmz.com/strategy/426558"
+    }
+  },
+  "results": []
+}

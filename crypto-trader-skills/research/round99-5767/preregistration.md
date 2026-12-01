@@ -1,0 +1,7 @@
+# #5767 alternate dated KuCoin cohort
+
+Use the first UTC calendar day in each quarterly delivery month supported by the previously captured KuCoin Futures metadata, from March 2024 through September 2026. Omit March 2025, which the prior report already tested. Omit December 2026 because the archived availability snapshot stops at the start of that day.
+
+Keep the source's one-minute decision interval and the publisher's illustrative 35 USD center. Use 14.999 USD as the fixed main threshold at the strict upper edge of the publisher's illustrative entry family, with zero as a separately displayed sensitivity. Use one inverse USD lot per leg, 1x leverage and the previously declared 100 ms order arrival with 25 ms additional latency on the second leg. The stated fee model is 0.06% taker per fill. Native negative close lots are invalid. Stop a case on ambiguous or unsupported order fill; keep its inventory and report the cause. Do not assume maker fills on the basis of trade-through data alone.
+
+First screen the exchange archive for trade-clock existence of the original long-open and long-close predicates, including chronology of the actual first eligible order. This stage is diagnostic. Fetch exact public book records for eligible cases. Use only quote evidence received by modeled order arrival, within the five-second age cap previously used. Score only fully paired lifecycle(s) with each fill and funding receipt independently verifiable. No operator configuration is inferred for 2020.
