@@ -1,0 +1,390 @@
+{
+  "id": 6170,
+  "name": "Deribit BTC 30-DTE ATM straddle with opposite DVOL hedge",
+  "classification": "Closed fixed-size intraday counterfactual based on the publisher's initial dollar-vega method, historical marketable IOC quotes and measured depth.",
+  "tested_window_utc": [
+    "2026-10-01T02:45:35.468939+00:00",
+    "2026-10-01T07:55:00.250000+00:00"
+  ],
+  "sources": {
+    "publisher_ATM_initial_vega_recipe": "https://insights.deribit.com/industry/decoding-option-flows-q2-2023/",
+    "publisher_dynamic_hedging_caveat": "https://insights.deribit.com/industry/demystifying-dvol-futures/",
+    "instrument_spec": "https://support.deribit.com/hc/en-us/articles/31424954825373-DVOL-Futures",
+    "options_contract_terms": "https://support.deribit.com/hc/en-us/articles/31424932728093-Linear-USDC-Options",
+    "taker_cost_schedule": "https://support.deribit.com/hc/en-us/articles/25944746248989-Fees",
+    "dated_linear_fee_policy": "https://support.deribit.com/hc/en-us/articles/32893516929437-13-January-2026",
+    "beginning_instrument_margin_tiers": "https://support.deribit.com/hc/en-us/articles/39858424876829-Standard-Margin-Requirements-by-Instrument",
+    "accounting_session": "https://support.deribit.com/hc/en-us/articles/29734325712413-Settlement",
+    "venue_capture_method": "https://docs.tardis.dev/historical-data-details/deribit",
+    "raw_capture_api": "https://api.tardis.dev/v1/data-feeds/deribit",
+    "datasets": "https://datasets.tardis.dev/v1/deribit/",
+    "source_data_date": "2026/10/01",
+    "raw_session_window_minute_offsets": [
+      164,
+      476
+    ],
+    "raw_option_order_edge_minute_offsets": [
+      164,
+      165,
+      166,
+      474,
+      475,
+      476
+    ]
+  },
+  "model": {
+    "decision_anchor": "2026-10-01T02:45:34.879039+00:00",
+    "entry_confirmed_all_three_books_after_raw_reconnect": "2026-10-01T02:45:35.218939+00:00",
+    "reconnect_wait_us": 339900,
+    "close_decision": "2026-10-01T07:55:00+00:00",
+    "exit_rationale": "Research closes five minutes before the upcoming documented 08:00 UTC settlement pause, held fixed when the first source had stale DVOL quotes. The supplemental native ticker confirmed unchanged standing prices with fresh complete quotes and open state.",
+    "hedge_structure": "Buy 0.01 underlying BTC-equivalent of each ATM 84000 October 30 option, and sell 19 contracts of the October 28 linear BTC DVOL future. Two independent contract expiries lie beyond the intraday close.",
+    "selected_forward_and_strike": {
+      "option_expiry_forward_mark_USDC": "83752.74",
+      "selected_strike_USDC": "84000"
+    },
+    "sizing_vega": {
+      "option_USDC_per_vol_point": "1.8904734",
+      "hedge_USDC_per_vol_point": "1.9",
+      "net_at_entry_USDC_for_equal_vol_point_shift": "-0.0095266"
+    },
+    "primary_latency_microseconds": 250000,
+    "fill_model": "Three individually executable non-post-only IOC limit orders per endpoint. Limit equals each available side at decision, execution crosses the recorded displayed depth at modeled arrival if at least as favorable. Recorded native price bands, state and top sizes pass. Non-atomic, price-taking assumptions.",
+    "fee_formula": "0.03% \u00d7 causal per-underlying BTC/USDC index per option side, capped at 12.5% of the premium. DVOL taker fee 0.035% of each linear executed trade value. All six costs are charged.",
+    "funding_delivery": "Dated DVOL is non-funding. Both sets of instruments close before the first settlement boundary and their maturities. No delivery fee or settlement is added.",
+    "predeclared_research_funding": "1,000 USDC of hypothetical segregated standard-margin cash and fully paid option premium. Uses the exact market path and conservative futures MM rounded up to 6.7%, and does not spend positive option mark P&L as available collateral."
+  },
+  "primary": {
+    "latency_us": 250000,
+    "entry_arrival_us": 1790822735468939,
+    "exit_arrival_us": 1790841300250000,
+    "original_three_leg_hedge_side": "long ATM straddle / short DVOL",
+    "option_sign": 1,
+    "entry_index_mark": "83372.21",
+    "exit_index_mark": "83487.26",
+    "by_leg_pnl_and_fees": {
+      "BTC_USDC-30OCT26-84000-C": {
+        "size": "0.01",
+        "open": "3.1E+3",
+        "close": "3100",
+        "gross": "0.00",
+        "fees": [
+          "0.25011663",
+          "0.25046178"
+        ]
+      },
+      "BTC_USDC-30OCT26-84000-P": {
+        "size": "0.01",
+        "open": "3340.0",
+        "close": "3260",
+        "gross": "-0.800",
+        "fees": [
+          "0.25011663",
+          "0.25046178"
+        ]
+      },
+      "BTCDVOL_USDC-28OCT26": {
+        "size": "-1.9",
+        "open": "36.1",
+        "close": "44.9",
+        "gross": "-16.72",
+        "fees": [
+          "0.0240065",
+          "0.0298585"
+        ]
+      }
+    },
+    "total_fee_usdc": "1.05502182",
+    "gross_usdc": "-17.520",
+    "net_usdc": "-18.57502182",
+    "unhedged_straddle_net_usdc": "-1.80115682",
+    "futures_cost_of_hedge_net_usdc": "-16.77386500",
+    "risk_250ms": {
+      "path_observations": {
+        "marks": 99606,
+        "crossable_quotes": 99601,
+        "skipped_cross_depth_or_age": 5,
+        "skipped_marks": 0,
+        "skipped_disconnect_timestamps": 59
+      },
+      "fully_paid_standard_isolated_USDC_seed": "1000",
+      "initial_margin_and_premium_reserved_USDC": "71.0899",
+      "min_free_cash_surplus_over_maintenance_USDC": "931.06814724",
+      "min_surplus_asof_utc": "2026-10-01T07:32:45.950719+00:00",
+      "maximum_sampled_maintenance_margin_USDC": "4.558613",
+      "largest_crossable_quote_arrival_gap_microseconds": 5225933,
+      "largest_native_mark_arrival_gap_microseconds": 5225933,
+      "maximum_asof_quote_age_us_per_leg": {
+        "BTC_USDC-30OCT26-84000-C": 10048951,
+        "BTC_USDC-30OCT26-84000-P": 11751050,
+        "BTCDVOL_USDC-28OCT26": 14847726
+      },
+      "risk_events_sha256": "34172d5d579486f871b8a0669dc5a918eccbacfa97dd99637d3570f8eb0ddee8",
+      "largest_drawdown_witness": {
+        "cross_gross": {
+          "high": {
+            "base_equity_usdc": "1000"
+          },
+          "low": {
+            "utc_us": 1790822735468939,
+            "prices": {
+              "BTC_USDC-30OCT26-84000-C": "3020.0",
+              "BTC_USDC-30OCT26-84000-P": "3280.0",
+              "BTCDVOL_USDC-28OCT26": "44.9"
+            },
+            "included_fee_usdc": "0",
+            "equity_usdc": "981.880"
+          }
+        },
+        "cross_net": {
+          "high": {
+            "base_equity_usdc": "1000"
+          },
+          "low": {
+            "utc_us": 1790828264744875,
+            "prices": {
+              "BTC_USDC-30OCT26-84000-C": "3200",
+              "BTC_USDC-30OCT26-84000-P": "3100",
+              "BTCDVOL_USDC-28OCT26": "44.9"
+            },
+            "included_fee_usdc": "1.05691344",
+            "equity_usdc": "980.82308656"
+          }
+        },
+        "mark": {
+          "high": {
+            "utc_us": 1790835827459045,
+            "prices": {
+              "BTC_USDC-30OCT26-84000-C": "3579.64",
+              "BTC_USDC-30OCT26-84000-P": "2923.96",
+              "BTCDVOL_USDC-28OCT26": "35.72"
+            },
+            "included_fee_usdc": "0.52423976",
+            "equity_usdc": "1000.83376024"
+          },
+          "low": {
+            "utc_us": 1790841300250000,
+            "prices": {
+              "BTC_USDC-30OCT26-84000-C": "3100",
+              "BTC_USDC-30OCT26-84000-P": "3260",
+              "BTCDVOL_USDC-28OCT26": "44.9"
+            },
+            "included_fee_usdc": "1.05502182",
+            "equity_usdc": "981.42497818"
+          }
+        }
+      },
+      "drawdown": {
+        "mark": {
+          "peak_to_trough_USDC": "19.40878206",
+          "fraction_of_rolling_peak": "0.01939261327010568949550086572",
+          "largest_drawdown_utc": "2026-10-01T07:55:00.250000+00:00"
+        },
+        "cross_net": {
+          "peak_to_trough_USDC": "19.17691344",
+          "fraction_of_rolling_peak": "0.01917691344",
+          "largest_drawdown_utc": "2026-10-01T04:17:44.744875+00:00"
+        },
+        "cross_gross": {
+          "peak_to_trough_USDC": "18.120",
+          "fraction_of_rolling_peak": "0.01812",
+          "largest_drawdown_utc": "2026-10-01T02:45:35.468939+00:00"
+        }
+      }
+    }
+  },
+  "reverse_orientation_sensitivity": {
+    "latency_us": 250000,
+    "entry_arrival_us": 1790822735468939,
+    "exit_arrival_us": 1790841300250000,
+    "original_three_leg_hedge_side": "short ATM straddle / long DVOL",
+    "option_sign": -1,
+    "entry_index_mark": "83372.21",
+    "exit_index_mark": "83487.26",
+    "by_leg_pnl_and_fees": {
+      "BTC_USDC-30OCT26-84000-C": {
+        "size": "-0.01",
+        "open": "3020.0",
+        "close": "3160",
+        "gross": "-1.400",
+        "fees": [
+          "0.25011663",
+          "0.25046178"
+        ]
+      },
+      "BTC_USDC-30OCT26-84000-P": {
+        "size": "-0.01",
+        "open": "3280.0",
+        "close": "3300",
+        "gross": "-0.200",
+        "fees": [
+          "0.25011663",
+          "0.25046178"
+        ]
+      },
+      "BTCDVOL_USDC-28OCT26": {
+        "size": "1.9",
+        "open": "44.9",
+        "close": "36.1",
+        "gross": "-16.72",
+        "fees": [
+          "0.0298585",
+          "0.0240065"
+        ]
+      }
+    },
+    "total_fee_usdc": "1.05502182",
+    "gross_usdc": "-18.320",
+    "net_usdc": "-19.37502182",
+    "unhedged_straddle_net_usdc": "-2.60115682",
+    "futures_cost_of_hedge_net_usdc": "-16.77386500",
+    "risk_250ms": {
+      "path_observations": {
+        "marks": 99606,
+        "crossable_quotes": 99606,
+        "skipped_cross_depth_or_age": 0,
+        "skipped_marks": 0,
+        "skipped_disconnect_timestamps": 59
+      },
+      "fully_paid_standard_isolated_USDC_seed": "1000",
+      "initial_margin_and_premium_reserved_USDC": "318.1748140228378213807282600",
+      "min_free_cash_surplus_over_maintenance_USDC": "786.22596624",
+      "min_surplus_asof_utc": "2026-10-01T06:29:32.888143+00:00",
+      "maximum_sampled_maintenance_margin_USDC": "195.8399420",
+      "largest_crossable_quote_arrival_gap_microseconds": 5225933,
+      "largest_native_mark_arrival_gap_microseconds": 5225933,
+      "maximum_asof_quote_age_us_per_leg": {
+        "BTC_USDC-30OCT26-84000-C": 10048951,
+        "BTC_USDC-30OCT26-84000-P": 11751050,
+        "BTCDVOL_USDC-28OCT26": 14847726
+      },
+      "risk_events_sha256": "2af4b8f1b3c8861c5658face1354fa89ba45a2b7b8ef4282e91b13735a814a88",
+      "largest_drawdown_witness": {
+        "mark": {
+          "high": {
+            "base_equity_usdc": "1000"
+          },
+          "low": {
+            "utc_us": 1790835827459045,
+            "prices": {
+              "BTC_USDC-30OCT26-84000-C": "3579.64",
+              "BTC_USDC-30OCT26-84000-P": "2923.96",
+              "BTCDVOL_USDC-28OCT26": "35.72"
+            },
+            "included_fee_usdc": "0.53009176",
+            "equity_usdc": "979.99190824"
+          }
+        },
+        "cross_gross": {
+          "high": {
+            "base_equity_usdc": "1000"
+          },
+          "low": {
+            "utc_us": 1790835221529305,
+            "prices": {
+              "BTC_USDC-30OCT26-84000-C": "3660",
+              "BTC_USDC-30OCT26-84000-P": "2920",
+              "BTCDVOL_USDC-28OCT26": "36.1"
+            },
+            "included_fee_usdc": "0",
+            "equity_usdc": "980.480"
+          }
+        },
+        "cross_net": {
+          "high": {
+            "base_equity_usdc": "1000"
+          },
+          "low": {
+            "utc_us": 1790835224051721,
+            "prices": {
+              "BTC_USDC-30OCT26-84000-C": "3660",
+              "BTC_USDC-30OCT26-84000-P": "2920",
+              "BTCDVOL_USDC-28OCT26": "36.1"
+            },
+            "included_fee_usdc": "1.06020006",
+            "equity_usdc": "979.41979994"
+          }
+        }
+      },
+      "drawdown": {
+        "mark": {
+          "peak_to_trough_USDC": "20.00809176",
+          "fraction_of_rolling_peak": "0.02000809176",
+          "largest_drawdown_utc": "2026-10-01T06:23:47.459045+00:00"
+        },
+        "cross_net": {
+          "peak_to_trough_USDC": "20.58020006",
+          "fraction_of_rolling_peak": "0.02058020006",
+          "largest_drawdown_utc": "2026-10-01T06:13:44.051721+00:00"
+        },
+        "cross_gross": {
+          "peak_to_trough_USDC": "19.520",
+          "fraction_of_rolling_peak": "0.01952",
+          "largest_drawdown_utc": "2026-10-01T06:13:41.529305+00:00"
+        }
+      }
+    }
+  },
+  "latency_table": [
+    {
+      "latency_microseconds": 0,
+      "option_sign": 1,
+      "gross_USDC": "-17.720",
+      "fee_USDC": "1.05503448",
+      "net_USDC": "-18.77503448"
+    },
+    {
+      "latency_microseconds": 0,
+      "option_sign": -1,
+      "gross_USDC": "-18.320",
+      "fee_USDC": "1.05503448",
+      "net_USDC": "-19.37503448"
+    },
+    {
+      "latency_microseconds": 250000,
+      "option_sign": 1,
+      "gross_USDC": "-17.520",
+      "fee_USDC": "1.05502182",
+      "net_USDC": "-18.57502182"
+    },
+    {
+      "latency_microseconds": 250000,
+      "option_sign": -1,
+      "gross_USDC": "-18.320",
+      "fee_USDC": "1.05502182",
+      "net_USDC": "-19.37502182"
+    },
+    {
+      "latency_microseconds": 1000000,
+      "option_sign": 1,
+      "gross_USDC": "-17.520",
+      "fee_USDC": "1.05502872",
+      "net_USDC": "-18.57502872"
+    },
+    {
+      "latency_microseconds": 1000000,
+      "option_sign": -1,
+      "gross_USDC": "-18.120",
+      "fee_USDC": "1.05502872",
+      "net_USDC": "-19.17502872"
+    }
+  ],
+  "drawdown_scope": {
+    "reported_in_workbook": "Sampled peak-to-trough after fees assuming each instantaneous close crosses the three quoted exit sides with enough displayed depth. Opening capital is included as the initial peak. Percentage divides by the respective observed peak.",
+    "native_marks": "Separate observed mark-to-market drawdown includes entry fees and conversion to final paid closure. Mark and quote clocks report 5.226 seconds maximum sample gap after dropping reconnect and insufficient-depth points.",
+    "closed_equity_drawdown_USDC": "18.57502182",
+    "closed_equity_drawdown_fraction": "0.01857502182",
+    "capture_limit": "Three native raw capture disconnects are bounded with explicit re-snapshots. Entry waits for all three instruments to publish a full post-reset book. Two later outages contribute 59 skipped event timestamps."
+  },
+  "qualifications": [
+    "The publisher supplies the roughly 30 DTE ATM straddle and opposite dollar-vega exposure. Session cutoff, displayed-size crossing assumptions, arrival latency and funded account are explicit research choices.",
+    "Reported equity is a counterfactual. All three legs were flattened in the model without assigning a historically unknown real client fill or actual account performance.",
+    "The volatility-curvature prediction rule, estimate of volatility beta, prospective delta/vega and roll schedules, and profitability across market days remain unverified. One matched closing event gives no basis for an estimated win probability.",
+    "Older separate-maturity diagnostics in Round69 are preserved outside this bounded same-day result."
+  ],
+  "evidence": {
+    "name": "all-observed-closed-trades6170.json",
+    "sha256": "155d9b7332f9e7682cbaa9a8c22c1a91b98febf3c4b24b330f7671f93550c0be",
+    "expected_vendor_inputs_in_evidence": true
+  }
+}

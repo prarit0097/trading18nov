@@ -1,0 +1,18 @@
+# Remaining strategy backtests, round 76
+
+Three strategies gained scored historical scopes. Two cases gained new verified diagnostics and remain pending. Of the original 785 cases, **410 have tested scopes, 302 have documented exclusions and 73 remain pending**. The original workbook gained three result rows and has 5,762 tested catalogue entries.
+
+## Tested scopes
+
+- **#4415, FMZ BTC perpetual grid.** The unchanged source made 27,679 rejected order requests under strict literal timestamp validation. A one-expression compatibility repair sends the same epoch value as integer milliseconds and preserves the rest of the code. The 50 ms model closed four profitable rounds, with **+2.6544 USDT gross, 0.45936237 USDT fees and +2.19503763 USDT net**. Closed drawdown was zero. The marked path drew down 3.1228 USDT. The 100 and 200 ms model sensitivities each closed two rounds. The original gateway's timestamp handling remains unverified. [Exact compatibility verification](round76-grid4415/README.md)
+- **#5993, Hummingbot V1 cross-exchange mining.** One source-triggered inventory rebalance matches 0.00049 BTC on archived BTC spot data. **Gross was −0.00637 USDT, fees were 0.067711218 USDT, and net was −0.074081218 USDT.** The 0.0000091004 BTC remainder falls inside the explicit base tolerance and is logged as unsettled. Including the marked remainder gives −0.074758735 USDT. This scope covers one modeled balancing cycle. External rewards and production execution remain unverified. [Verified balance cycle](round76-mining5993/README.md)
+- **#6170, Deribit BTC options and DVOL.** One fixed intraday model maintains opening vega sizing and flattens all three legs after testing their quote depth and reconnect conditions. **Gross was −17.52 USDC, fees were 1.05502182 USDC, and net was −18.57502182 USDC.** The same straddle without the DVOL leg lost 1.80115682 USDC. Closed-cycle drawdown was 18.5750 USDC on 1,000 USDC modeled capital. Sampled executable drawdown was 19.1769 USDC. The published dynamic rotation remains open research. [Model, receipt checks and data](round76-dvol6170/README.md)
+
+## Pending scopes with new evidence
+
+- **#4756, FMZ liquidation reversal.** The replay verified 4,068 separate liquidation messages and the latest-only receive behavior. The COIN-M and USD-M archive feeds produce different retained signals. The exact source does not correctly subscribe to the intended BTCUSD perpetual liquidation route under the embedded aliases. The offline reversal probe also exposed new opposite orders after a failed close. [Evidence and reproduction](round76-liquidation4756/README.md)
+- **#5987, Hummingbot D-Man Maker V2.** The raw default configuration fails with a type error. Its 100 USDT version also fails all four ETH ladder admission checks after parsing, using the disclosed venue fixture. The larger ETH diagnostic identified four potential launch windows across 28 market days. The historical sample retained 313,629 trade prints in five minutes and verified three separate maker-side rung witnesses against Binance's aggregate archives. Joint queue allocation and closing fills remain missing. [Evidence and reproduction](round76-dman5987/README.md)
+
+## Verification
+
+The [coverage audit](remaining-backtest-round76-coverage.json) records all 76 original pending cases from this round and the five changed dispositions. Three independent economic checks recalculated scores before costs, after costs and drawdown. Each case records its compatibility, latency and liquidity assumptions. The D-Man diagnostic reproduced byte for byte, and the liquidation diagnostic repeated on fresh archives. The repository suite passed 342 tests and 89 subtests. Both Delta Demo entry holds were present.

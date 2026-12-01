@@ -1,0 +1,273 @@
+{
+  "schema": "nonpine-verified-native-evidence-v1",
+  "coverage": [
+    [
+      5993,
+      "Tested · BTC spread and inventory rebalance within configured tolerance",
+      "One matched trading-only V1 cohort executed with an explicit BTC amount/deadband variant, public maker-through and Binance native depth. Matched-subset fees and P&L verified. The 0.0000091004 BTC residual stays marked separately. External liquidity-mining rewards and original private deployment are unmeasured."
+    ]
+  ],
+  "results": [
+    {
+      "id": 5993,
+      "group": "Hummingbot V1 mining / BTC matched inventory rebalance only",
+      "period": "2026-09-01 00:00:02–18:28:02 UTC",
+      "market": "OKX BTC-USDT spot maker and Binance BTCUSDT spot rebalance",
+      "quote_currency": "USDT",
+      "exit": "Source aggregate balance check dispatches MARKET sell and verifies the original configured tolerance after restoration. Only the matched base portion is closed and scored.",
+      "interval": "1s source tick, 5s balance throttle, 25ms dispatch minimum and observed next venue event",
+      "trades": 1,
+      "unsettled": 0,
+      "gross_wins": 0,
+      "fee_wins": 0,
+      "net_wins": 0,
+      "gross": -0.00637,
+      "fees": 0.06771121807045637,
+      "after_fees": -0.07408121807045637,
+      "net": -0.07408121807045637,
+      "execution": 0,
+      "funding": 0,
+      "gross_dd": 0.00637,
+      "fee_dd": 0.07408121807045637,
+      "net_dd": 0.07408121807045637,
+      "net_dd_pct": 0.0002659248034794668,
+      "realized_gross": -0.00637,
+      "realized_after_fees": -0.07408121807045637,
+      "realized_net": -0.07408121807045637
+    }
+  ],
+  "source_commit": "3351adad0a09f6a57a202219d3e52fe794672421",
+  "pinned_modules": {
+    "start.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy/cross_exchange_mining/start.py",
+      "sha256": "15742794b63b0b1ed487d55408ab1be122213ffb846c90991e668c81b5781e8c"
+    },
+    "cross_exchange_mining.pyx": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy/cross_exchange_mining/cross_exchange_mining.pyx",
+      "sha256": "d1c3d2143d94d4d6ee58db4c41b2a3d4d3763d067318f1ac73a8c25bc950e0d6"
+    },
+    "cross_exchange_mining.pxd": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy/cross_exchange_mining/cross_exchange_mining.pxd",
+      "sha256": "49b127010e74da8d219f2dec05306547edff394c09a3500dd4adb77c4db98de0"
+    },
+    "config.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy/cross_exchange_mining/cross_exchange_mining_config_map_pydantic.py",
+      "sha256": "00b1ad3433365cf9631c96b6c8321174022c93cb42a9bdea6baff00e0557cb8f"
+    },
+    "instant_volatility.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy/__utils__/trailing_indicators/instant_volatility.py",
+      "sha256": "50aff6bd95b3969a24181a060515ff1446a002836dd35c275e4acda3bc3b9d3f"
+    },
+    "indicator_base.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy/__utils__/trailing_indicators/base_trailing_indicator.py",
+      "sha256": "5ff5786ba7b5d8e57094f7fecdb126a373a9bb87e693c9e3bd38a15377bcf00f"
+    },
+    "ring_buffer.pyx": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy/__utils__/ring_buffer.pyx",
+      "sha256": "8178d67966dc34511c80131f1addce2e8efdb31dc19e66fe09df4986c2bac97b"
+    },
+    "exchange_base.pyx": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/connector/exchange_base.pyx",
+      "sha256": "59f690bb28a57eebc3f2285fc2fd14e05d833ec81c130cbd20db0f011b658ad2"
+    },
+    "strategy_base.pyx": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy/strategy_base.pyx",
+      "sha256": "f4e7fdbbd478502196e4055fa8dbb8f9820cd70a8e1d2d3a357d91883ed37d1e"
+    },
+    "strategy_config_data_types.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/client/config/strategy_config_data_types.py",
+      "sha256": "b3f6fb8dc007f4e48aec3060bccce8c705da072cffae9987060f3767723c3d57"
+    }
+  },
+  "scope": {
+    "required_source_configuration": "Maker and taker connector/pair, base inventory target and minimum profitability are required. The pinned code does not choose an original BTC/ETH deployment or supply the required values.",
+    "reference_scope": "One cold-start central limit order book test on an available BTC archive day. Seed 0.0005 BTC and 100 USDT on each venue, 0.001 BTC aggregate target and 0.25% required minimum profitability. Fixed target and spread inputs were set before replay. The required 0.25% input is calibrated to the published combined fee setting, not a back-fitted reward.",
+    "documented_override": "The published min_order_amount default is zero. Set 0.00002 BTC, two Binance BTC lot increments, through its documented config field. The original code uses this same parameter for qualifying quote sizes and the aggregate inventory deadband. Actual initial and rebalancing sizes are larger than both the configured threshold and exchange order minima.",
+    "preserved_defaults": "Balance throttle 5 seconds, referenced slippage 5%, up/down spread tolerances each 0.05%, 120-sample volatility, 3,600-second historical profitability adjustment, rate curve 1 and source combined trade_fee setting 0.25%. The source’s 0.999 quantity haircut and both connectors’ lot rounding are applied.",
+    "cold_start": "The original adjust_profitability_lag searches for the latest local data/trades_*.csv and returns 0 if absent. The isolated run has no private prehistory and exercises that cold branch. No hot-start 24-hour trade ledger, campaign IDs, rewards, or mined token conversions are claimed.",
+    "volatility": "The source uses a 120-sample root-mean-square tick difference and three-sigma spread adjustment, rounded in 0.00025 increments. Original Python indicator methods ran with a ring-buffer stand-in preserving C float rounding of stored samples.",
+    "execution_boundary": "Source-derived Cython method bodies were run in a Python host after removing C declarations and type annotations. Cython production extension ABI, exchange authentication and private fills were outside scope. This preserves order, volatility, refresh, balance and amount calculation statements. It is a model of public historical conditions.",
+    "maker": "Hummingbot post-only order rests at 76,750.00 for 0.00049950 BTC. One OKX raw same-taker sell print aggregates seven matches at 76,749.90 and total 0.00297650 BTC. The quote and tape confirm a volume-sufficient through rather than an exact queue touch. A same-tick replacement remained tracked, with no assessed through print until the next balance gate.",
+    "hedge": "The next source tick notices aggregate excess and compares both venues. It chooses Binance MARKET sell of 0.00049 BTC. First public native venue event 54.998 ms after 25 ms minimum arrival shows 5.67163 BTC at 76,737.00, independently matched by raw sequence bookTicker and L2 messages. Book-relative price/slippage is counted in gross; the MARKET price argument does not impose a protected LIMIT.",
+    "fees_and_basis": "Selected fee model uses the pinned Hummingbot OKX 8 bps maker and Binance 10 bps taker presets. OKX fee is deducted from acquired base. Allocated maker acquisition fee follows per-net-BTC cost basis for the realized matched portion. Actual account-specific tiers and mining rewards are not inferred.",
+    "residual": "0.0000091004 BTC remains above the 0.001 BTC target after fees and lot rounding, within the configured 0.00002 BTC deadband. The actual check returns no additional restore order within the selected fixture. In the zero-default counterfactual applied to the same post-trade wallet, the source requests another sell whose final quantity is below venue minimum. The residual is marked and kept outside realized P&L.",
+    "limits": "One observation does not estimate general win frequency or production performance. The campaign rewards, paid fees, original accounts, original required settings and any private exact event-level execution are each unmeasured."
+  },
+  "verified_execution": {
+    "id": 5993,
+    "source_derived_replay_identical_sha256": "01b11f1247493e965854627bf758138c4a0be50b7310d519836fc3d1c556111d",
+    "maker_native_through_receipt": {
+      "received_us": 1788287281850927,
+      "capture_utc": "2026-09-01T18:28:01.8509273Z",
+      "event": {
+        "instId": "BTC-USDT",
+        "tradeId": "1052000154",
+        "px": "76749.9",
+        "sz": "0.0029765",
+        "side": "sell",
+        "ts": "1788287281835",
+        "count": "7",
+        "source": "0",
+        "seqId": 80652605592
+      }
+    },
+    "modeled_native_taker_fill_us": 1788287282079998,
+    "min_latency_us": 25000,
+    "extra_to_next_venue_event_us": 54998,
+    "taker_native_receipt": {
+      "receipt": "2026-09-01T18:28:02.7626063Z",
+      "exchange_us": 1788287282079998,
+      "U": 99530073067,
+      "u": 99530073729
+    },
+    "taker_native_same_sequence_bookticker": {
+      "receipt": "2026-09-01T18:28:02.7625638Z",
+      "u": 99530073693,
+      "s": "BTCUSDT",
+      "b": "76737.00000000",
+      "B": "5.67163000",
+      "a": "76737.01000000",
+      "A": "2.97256000"
+    },
+    "book_supported_sell_price": "76737.00000000",
+    "book_supported_sell_qty": "0.00049",
+    "displayed_btc_at_price": "5.67163000",
+    "maker_gross_qty": "0.00049950",
+    "maker_fee_btc": "3.99600E-7",
+    "maker_credit_btc": "0.000499100400",
+    "residual_btc": "0.000009100400",
+    "aggregate_btc_after": "0.001009100400",
+    "settled_to_configured_deadband": true,
+    "earliest_next_balance_check_us": 1788287288000000,
+    "still_tracked_replacement_through_prints_before_next_check": 0,
+    "default_zero_deadband_would_request_additional_btc_sell_under_minimum": "0.00000",
+    "execution_assumption": "Private arrival and queue are unmeasured. One public same-taker through-print supports the modeled post-only fill, and the first subsequent Binance venue event after a fixed dispatch lag supports the inventory restore MARKET. The receipt-clock view for the strategy decision is independent from the venue clock of modeled matching.",
+    "realized": {
+      "gross_usdt": "-0.0063700000000",
+      "fees_usdt": "0.0677112180704563650920736597",
+      "net_usdt": "-0.0740812180704563650920736597"
+    },
+    "marks": {
+      "cash_delta_usdt": "-0.7730961300000000",
+      "open_residual_at_taker_bid_usdt": "0.69833739480000000000",
+      "unrealized_residual_pnl_usdt": "-0.0006775171295436349079263410872",
+      "combined_trading_equity_net_usdt": "-0.07475873520000000000"
+    },
+    "external_mining_reward": "unmeasured"
+  },
+  "market_archives": {
+    "okx-book": {
+      "file": "2026-09-01-okx-book.csv.gz",
+      "sha256": "1014bcfa03d1aa1fb10fe62a988dbbda483df81d8ec9d83aa9eb3b4bc59208d7",
+      "url": "https://datasets.tardis.dev/v1/okex/book_snapshot_5/2026/09/01/BTC-USDT.csv.gz"
+    },
+    "okx-trades": {
+      "file": "2026-09-01-okx-trades.csv.gz",
+      "sha256": "cf898ea7204974518a78df0fdd5dd891f1a748e5228bc00ccd55eb3abf96bd27",
+      "url": "https://datasets.tardis.dev/v1/okex/trades/2026/09/01/BTC-USDT.csv.gz"
+    },
+    "binance-book": {
+      "file": "2026-09-01-binance-book.csv.gz",
+      "sha256": "b0aaf4f9398ca76569cf3879c2bc997a10fc1fe3b9551ff91e550d709ebad7d4",
+      "url": "https://datasets.tardis.dev/v1/binance/book_snapshot_5/2026/09/01/BTCUSDT.csv.gz"
+    },
+    "binance-sizing-25": {
+      "file": "2026-09-01-binance-book25.csv.gz",
+      "sha256": "de493d9134bfc224c6b201f310042aa472839a13db95517cc76b302050e0bb14",
+      "url": "https://datasets.tardis.dev/v1/binance/book_snapshot_25/2026/09/01/BTCUSDT.csv.gz"
+    },
+    "raw-okx-spot-1107": {
+      "file": "okx-native-1107.jsonl.gz",
+      "sha256": "597e4a106efd2145687dcdfb685f3cd0584994a4476fffe2adf1ceb8d6dda95a",
+      "query": {
+        "exchange": "okex",
+        "from": "2026-09-01",
+        "offset": 1107,
+        "sliceSize": 10,
+        "channels": [
+          "trades"
+        ],
+        "symbol": "BTC-USDT"
+      }
+    },
+    "raw-binance-spot-1108": {
+      "file": "binance-native-1108.jsonl.gz",
+      "sha256": "3c5ca521dab4af4e166aa2153b21411fcaa54a61111e66e1cfc9acd2a4fc1af5",
+      "query": {
+        "exchange": "binance",
+        "from": "2026-09-01",
+        "offset": 1108,
+        "sliceSize": 10,
+        "channels": [
+          "bookTicker",
+          "depth"
+        ],
+        "symbol": "btcusdt"
+      }
+    }
+  },
+  "seed_equity_usdt": "278.5795725",
+  "source_orders": {
+    "maker": {
+      "client_order_id": "sim-1492",
+      "venue": "okx",
+      "is_buy": true,
+      "quantity": "0.0004995000000000000099538433052",
+      "price": "76750.04535249999999959947825",
+      "actual_quantity": "0.00049950",
+      "actual_price": "76750.0",
+      "order_type": "limit_maker",
+      "decision_us": 1788287275000000,
+      "modeled_arrival_us": 1788287275025000,
+      "rejected": false,
+      "cancel": null
+    },
+    "rebalance": {
+      "client_order_id": "sim-1495",
+      "venue": "binance",
+      "is_buy": false,
+      "quantity": "0.0004986012995999999995567097955",
+      "price": "73097.5030",
+      "actual_quantity": "0.00049",
+      "actual_price": null,
+      "order_type": "market",
+      "decision_us": 1788287282000000,
+      "modeled_arrival_us": 1788287282025000,
+      "rejected": false,
+      "cancel": null
+    }
+  },
+  "references": [
+    "https://hummingbot.org/strategies/v1-strategies/cross-exchange-mining/",
+    "https://www.okx.com/docs-v5/en/#order-book-trading-market-data-ws-trades-channel",
+    "https://docs.tardis.dev/historical-data-details/binance",
+    "https://docs.tardis.dev/historical-data-details/okex",
+    "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/connector/exchange/okx/okx_utils.py",
+    "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/connector/exchange/binance/binance_utils.py"
+  ],
+  "reproduction": {
+    "commands": [
+      "py -3.13 replay5993.py 2026-09-01",
+      "py -3.13 replay5993.py 2026-09-01 2026-09-01-candidate5993-repeat.json",
+      "py -3.13 verify5993.py",
+      "py -3.13 verify5993.py verified5993-repeat.json",
+      "py -3.13 report5993.py"
+    ],
+    "files_and_sha256": {
+      "replay5993.py": "0bf037b03414f39eeb696f4951110996b08ec93d8bd2765f621dbe15cd50259e",
+      "verify5993.py": "2542f0deed36df0b02ecdc989aaa57867ef988c3de8409d3f26ce1945700d48d",
+      "report5993.py": "0cb78a1222008d5c4750e92e19c8edd0c03656e5da3a7171d838ed2be5f1c0fe",
+      "source-seam5993.py.txt": "8ae1b6ed5f4592f21e7c0d395dfaebd1d187d22782f4c68a3b7fe3ffde378269",
+      "2026-09-01-candidate5993.json": "01b11f1247493e965854627bf758138c4a0be50b7310d519836fc3d1c556111d",
+      "2026-09-01-candidate5993-repeat.json": "01b11f1247493e965854627bf758138c4a0be50b7310d519836fc3d1c556111d",
+      "verified5993.json": "023bbce456d1d9af7edd9ae2625631904f36e6cc6f95efd58b2a2dbb966246e1",
+      "verified5993-repeat.json": "023bbce456d1d9af7edd9ae2625631904f36e6cc6f95efd58b2a2dbb966246e1"
+    },
+    "original_report_sha256": "f6df8c4f9c32c5da531416b2036b5cdce9b6fd77a7f219c64c09cb7c20104438",
+    "published_script_sha256": {
+      "replay5993.py": "0bf037b03414f39eeb696f4951110996b08ec93d8bd2765f621dbe15cd50259e",
+      "report5993.py": "0cb78a1222008d5c4750e92e19c8edd0c03656e5da3a7171d838ed2be5f1c0fe",
+      "verify5993.py": "2542f0deed36df0b02ecdc989aaa57867ef988c3de8409d3f26ce1945700d48d"
+    }
+  }
+}

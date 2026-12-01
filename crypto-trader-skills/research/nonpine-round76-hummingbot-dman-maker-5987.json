@@ -1,0 +1,385 @@
+{
+  "coverage": [
+    [
+      5987,
+      "Pending · Published config failure and ETH ladder witnesses verified",
+      "Raw string defaults fail construction and the 100 USDT default fails all four native admission checks after explicit parsing. A 2,000 USDT ETH setup produced timestamped potential rung fills. Multiple executors share capacity and a joint fill and exit lifecycle remains unverified."
+    ]
+  ],
+  "results": [],
+  "source": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/controllers/market_making/dman_maker_v2.py",
+  "startup_exception": "TypeError",
+  "controller_clock": "Refresh strictly after 300 seconds when active but unfilled",
+  "default_reference_market": "WLD-USDT",
+  "historical_market_for_alternate": "ETH-USDT",
+  "trigger_screen": {
+    "method": "Outer plus inner first-tier default price threshold, with candle-open price proxy and a five-minute sampled launch clock. This screen only chooses follow-up data.",
+    "dated_markets": 28,
+    "candidate_windows": [
+      {
+        "market": "BTCUSDT",
+        "date": "2026-03-01",
+        "archive": "https://data.binance.vision/data/futures/um/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2026-03-01.zip",
+        "digest": "1a151052a0b4a8643beff5fafcd54119ccb13c3d60a8e395985247cc4e72e2b3",
+        "launch_screen": [
+          {
+            "start_s": 1772403000,
+            "sell_proxy": "1.021406036691699930672416479",
+            "buy_proxy": "0.9998824179750848270322602319"
+          }
+        ]
+      },
+      {
+        "market": "ETHUSDT",
+        "date": "2026-02-01",
+        "archive": "https://data.binance.vision/data/futures/um/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2026-02-01.zip",
+        "digest": "f71ded6115299511ea3eecf58132a9f2040ea77c8d86daaee7e55cf34aac907e",
+        "launch_screen": [
+          {
+            "start_s": 1769987100,
+            "sell_proxy": "1.000239674391444931540278371",
+            "buy_proxy": "0.9700276279207592884720975431"
+          }
+        ]
+      },
+      {
+        "market": "ETHUSDT",
+        "date": "2026-03-01",
+        "archive": "https://data.binance.vision/data/futures/um/daily/klines/ETHUSDT/1m/ETHUSDT-1m-2026-03-01.zip",
+        "digest": "047e04167efd4d1e3ef9d197c4d87d013332b06abb0be736f0d3d570ef0d09ae",
+        "launch_screen": [
+          {
+            "start_s": 1772373000,
+            "sell_proxy": "1.024113389076892726527763024",
+            "buy_proxy": "1"
+          },
+          {
+            "start_s": 1772403000,
+            "sell_proxy": "1.025288263359274007237084607",
+            "buy_proxy": "0.9999428924457088864546072817"
+          }
+        ]
+      }
+    ]
+  },
+  "startup_book": {
+    "exchange": "binance-futures",
+    "symbol": "ETHUSDT",
+    "timestamp": "1769987099992000",
+    "local_timestamp": "1769987099995789",
+    "ask_amount": "12.068",
+    "ask_price": "2294.79",
+    "bid_price": "2294.78",
+    "bid_amount": "32.79"
+  },
+  "startup_mid": "2294.785",
+  "controller_order_proposals": {
+    "100": [
+      {
+        "level": "buy_0",
+        "side": "BUY",
+        "prices": [
+          "2249.11",
+          "2226.40",
+          "2180.96",
+          "2090.09"
+        ],
+        "base_qty": [
+          "0.000",
+          "0.001",
+          "0.002",
+          "0.005"
+        ],
+        "reference_valid_is_minimum": false,
+        "native_quote_notional": [
+          "1.650000000000000000000000000",
+          "3.266666666666666666666666668",
+          "6.400000000000000000000000002",
+          "12.26666666666666666666666667"
+        ]
+      },
+      {
+        "level": "buy_1",
+        "side": "BUY",
+        "prices": [
+          "2226.40",
+          "2203.91",
+          "2158.93",
+          "2068.97"
+        ],
+        "base_qty": [
+          "0.000",
+          "0.001",
+          "0.002",
+          "0.005"
+        ],
+        "reference_valid_is_minimum": false,
+        "native_quote_notional": [
+          "1.650000000000000000000000001",
+          "3.266666666666666666666666668",
+          "6.400000000000000000000000003",
+          "12.26666666666666666666666667"
+        ]
+      },
+      {
+        "level": "sell_0",
+        "side": "SELL",
+        "prices": [
+          "2340.91",
+          "2364.08",
+          "2410.44",
+          "2503.15"
+        ],
+        "base_qty": [
+          "0.000",
+          "0.001",
+          "0.002",
+          "0.005"
+        ],
+        "reference_valid_is_minimum": false,
+        "native_quote_notional": [
+          "1.683333333333333333333333333",
+          "3.399999999999999999999999998",
+          "6.933333333333333333333333333",
+          "14.39999999999999999999999999"
+        ]
+      },
+      {
+        "level": "sell_1",
+        "side": "SELL",
+        "prices": [
+          "2364.08",
+          "2387.49",
+          "2434.30",
+          "2527.93"
+        ],
+        "base_qty": [
+          "0.000",
+          "0.001",
+          "0.002",
+          "0.005"
+        ],
+        "reference_valid_is_minimum": false,
+        "native_quote_notional": [
+          "1.683333333333333333333333333",
+          "3.399999999999999999999999999",
+          "6.933333333333333333333333330",
+          "14.39999999999999999999999999"
+        ]
+      }
+    ],
+    "2000": [
+      {
+        "level": "buy_0",
+        "side": "BUY",
+        "prices": [
+          "2249.11",
+          "2226.40",
+          "2180.96",
+          "2090.09"
+        ],
+        "base_qty": [
+          "0.014",
+          "0.029",
+          "0.058",
+          "0.117"
+        ],
+        "reference_valid_is_minimum": true,
+        "native_quote_notional": [
+          "33.00000000000000000000000001",
+          "65.33333333333333333333333333",
+          "128.0000000000000000000000001",
+          "245.3333333333333333333333333"
+        ]
+      },
+      {
+        "level": "buy_1",
+        "side": "BUY",
+        "prices": [
+          "2226.40",
+          "2203.91",
+          "2158.93",
+          "2068.97"
+        ],
+        "base_qty": [
+          "0.014",
+          "0.029",
+          "0.059",
+          "0.118"
+        ],
+        "reference_valid_is_minimum": true,
+        "native_quote_notional": [
+          "33.00000000000000000000000001",
+          "65.33333333333333333333333334",
+          "128.0000000000000000000000000",
+          "245.3333333333333333333333333"
+        ]
+      },
+      {
+        "level": "sell_0",
+        "side": "SELL",
+        "prices": [
+          "2340.91",
+          "2364.08",
+          "2410.44",
+          "2503.15"
+        ],
+        "base_qty": [
+          "0.014",
+          "0.028",
+          "0.057",
+          "0.115"
+        ],
+        "reference_valid_is_minimum": true,
+        "native_quote_notional": [
+          "33.66666666666666666666666667",
+          "67.99999999999999999999999999",
+          "138.6666666666666666666666667",
+          "288.0000000000000000000000000"
+        ]
+      },
+      {
+        "level": "sell_1",
+        "side": "SELL",
+        "prices": [
+          "2364.08",
+          "2387.49",
+          "2434.30",
+          "2527.93"
+        ],
+        "base_qty": [
+          "0.014",
+          "0.028",
+          "0.056",
+          "0.113"
+        ],
+        "reference_valid_is_minimum": true,
+        "native_quote_notional": [
+          "33.66666666666666666666666668",
+          "68.00000000000000000000000001",
+          "138.6666666666666666666666667",
+          "288.0000000000000000000000000"
+        ]
+      }
+    ]
+  },
+  "venue_filter_fixture": {
+    "publisher": "https://fapi.binance.com/fapi/v1/exchangeInfo",
+    "server_time": 1793352576477,
+    "sha256": "eb5f3908625ff68bc938190e627eecef60dd7f6f07ae31b9550db62a10c94eb1",
+    "note": "Later dated exchangeInfo capture used as a fixed filter fixture. Historical observed increments support the scale. Exact deployment risk and order limits remain unverified.",
+    "qty_step": "0.001",
+    "time_limit_seconds": 2700,
+    "quote_tick": "0.01",
+    "minimum_quote": "20"
+  },
+  "official_signed_trade_archive": {
+    "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2026-02-01.zip",
+    "sha256": "721c5787abbf9a4f7a09f50e771ae88d1bdec721ec19f980ece3992e978959d1"
+  },
+  "archived_signed_trade_count": 313629,
+  "independent_ladder_candidates": [
+    {
+      "level": "buy_0",
+      "rung": 0,
+      "resting_price": "2249.11",
+      "size": "0.014",
+      "assumed_earliest_order_acceptance_us": 1769987101250000,
+      "first_eligible_trade": {
+        "exchange": "binance-futures",
+        "symbol": "ETHUSDT",
+        "timestamp": "1769987234395000",
+        "local_timestamp": "1769987234404091",
+        "id": "7348829284",
+        "side": "sell",
+        "price": "2249.1",
+        "amount": "0.015"
+      },
+      "official_aggregate_print": {
+        "agg_trade_id": "2755488775",
+        "price": "2249.1",
+        "quantity": "0.091",
+        "first_trade_id": "7348829281",
+        "last_trade_id": "7348829287",
+        "transact_time": "1769987234395",
+        "is_buyer_maker": "true"
+      }
+    },
+    {
+      "level": "buy_0",
+      "rung": 1,
+      "resting_price": "2226.40",
+      "size": "0.029",
+      "assumed_earliest_order_acceptance_us": 1769987102250000,
+      "first_eligible_trade": {
+        "exchange": "binance-futures",
+        "symbol": "ETHUSDT",
+        "timestamp": "1769987383397000",
+        "local_timestamp": "1769987383401186",
+        "id": "7348983676",
+        "side": "sell",
+        "price": "2226.36",
+        "amount": "0.082"
+      },
+      "official_aggregate_print": {
+        "agg_trade_id": "2755553564",
+        "price": "2226.36",
+        "quantity": "7.074",
+        "first_trade_id": "7348983676",
+        "last_trade_id": "7348983684",
+        "transact_time": "1769987383397",
+        "is_buyer_maker": "true"
+      }
+    },
+    {
+      "level": "buy_1",
+      "rung": 0,
+      "resting_price": "2226.40",
+      "size": "0.014",
+      "assumed_earliest_order_acceptance_us": 1769987101250000,
+      "first_eligible_trade": {
+        "exchange": "binance-futures",
+        "symbol": "ETHUSDT",
+        "timestamp": "1769987383397000",
+        "local_timestamp": "1769987383401175",
+        "id": "7348983672",
+        "side": "sell",
+        "price": "2226.39",
+        "amount": "0.022"
+      },
+      "official_aggregate_print": {
+        "agg_trade_id": "2755553562",
+        "price": "2226.39",
+        "quantity": "0.074",
+        "first_trade_id": "7348983667",
+        "last_trade_id": "7348983672",
+        "transact_time": "1769987383397",
+        "is_buyer_maker": "true"
+      }
+    }
+  ],
+  "time_limit_quote_witness": {
+    "exchange": "binance-futures",
+    "symbol": "ETHUSDT",
+    "timestamp": "1769989800226000",
+    "local_timestamp": "1769989800229345",
+    "ask_amount": "0.185",
+    "ask_price": "2275.05",
+    "bid_price": "2275.04",
+    "bid_amount": "96.604"
+  },
+  "time_limit_quote_depth_confirmed": true,
+  "limits": "The independent signed-trade witnesses can share an exchange print. They do not model private fills or available residual depth. A joint order/cancel/ack replay, verified held amounts and costs are needed.",
+  "source_hashes": {
+    "helpers.py": "878e6598793af9406ee6817c6950d1fbed0b2fd59aef1f44a04e3a8f45d81b00",
+    "data_types.py": "a360ee1acfc9442de39a5ccb132373b4a740db955f1c7c45366cddc50d648d53",
+    "market_making_controller_base.py": "0e0b40ffc1f9d03f49e1fbcb24eadc115ad5ec7c0eefa62ddbc2a25cea726116",
+    "dman.py": "f2dd04831db28c79e02448d4755ba8dde8ec3d279430bec996035117af28dc39",
+    "dca_executor.py": "62c41c054e4bdb6519015c3667e54064d7e8bb4526d70e865f9947ebb9f0d29e"
+  },
+  "historical_input_sha256": {
+    "eth-feb-quotes.csv.gz": "5d9cd370c8806c46029c4efc92024d378d6014e1c3cc2581fa3900651c4dc441",
+    "eth-feb-trades.csv.gz": "34e33d88b177b1ebb9003a332716d5c16dbcfe48af15db5a688845ebb1ec4faf",
+    "eth-feb-book_snapshot_5.csv.gz": "5b0771e284d65117f84fec3781fd220caf98374df27715c202f1b19fbcde90e7"
+  }
+}

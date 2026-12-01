@@ -1,0 +1,1448 @@
+{
+  "author_rendered_defaults": {
+    "buyMinute": -1,
+    "cancelOrderTime": 1,
+    "contractType": "swap",
+    "margin": 20,
+    "openDistance": 0,
+    "orderType": 0,
+    "orderVolume": 3,
+    "qtyValueSequence": "0.4626,",
+    "sellMinute": -1,
+    "tickPeriod": 15,
+    "xbtApi": false
+  },
+  "compiled_source_sha256": "2e1288878ceda613b9fedc505225188c2d67ef0583664b9f8cd7680fc5eba1e0",
+  "coverage": [
+    [
+      4756,
+      "Pending · Separate liquidation clocks and reversal path verified",
+      "The embedded USD-M pair aliases prevent wallet binding and generate incompatible streams. The exact source cannot emit BTCUSD_PERP's COIN-M route. 4,068 observed messages support 328 COIN-M and 959 USD-M case-specific poll buckets. Missing author-approved signal/settlement binding and original close/fill reconciliation prevent scoring."
+    ]
+  ],
+  "document_sha256": "d6406ab6d455aaae0debd9aafe959b8d72e65a7367bd35fb49abd8b7fd4b49f8",
+  "embedded_exchange_pairs": [
+    "LTC_USDT",
+    "BTC_USDT",
+    "ETH_USDT",
+    "EOS_USDT",
+    "BCH_USDT"
+  ],
+  "embedded_overrides": [
+    [
+      "stopProfitRate",
+      100
+    ],
+    [
+      "cancelOrderTime",
+      15
+    ]
+  ],
+  "exact_offline_runtime": {
+    "summary": "Unchanged source with isolated callback fixtures. The BTC_USD alternative receives USD-M BTCUSDT while trusting synthetic BTC collateral. It is a diagnostic alternative, not a released configured strategy or historical fill. A fixture close helper returning false did not prevent an opening intent. The termination hook cancels orders without flattening positions.",
+    "traces": {
+      "cross_product_diagnostic_with_synthetic_collateral": [
+        {
+          "elapsed": 0,
+          "kind": "contract",
+          "properties": [
+            "BTC_USD",
+            "swap"
+          ]
+        },
+        {
+          "elapsed": 0,
+          "kind": "leverage",
+          "properties": [
+            "BTC_USD",
+            20
+          ]
+        },
+        {
+          "elapsed": 0,
+          "kind": "templatePrecision",
+          "properties": [
+            "BTC_USD"
+          ]
+        },
+        {
+          "elapsed": 0,
+          "kind": "dial",
+          "properties": [
+            "wss://fstream.binance.com/ws/btcusdt@forceOrder|reconnect=true"
+          ]
+        },
+        {
+          "elapsed": 16,
+          "kind": "receivedNewest",
+          "properties": [
+            "SELL",
+            1622505614511910,
+            3
+          ]
+        },
+        {
+          "elapsed": 16,
+          "kind": "templateCancelAll",
+          "properties": [
+            "BTC_USD"
+          ]
+        },
+        {
+          "elapsed": 16,
+          "kind": "tickerLast",
+          "properties": [
+            "BTC_USD",
+            "37239"
+          ]
+        },
+        {
+          "elapsed": 16,
+          "kind": "direction",
+          "properties": [
+            "BTC_USD",
+            "buy"
+          ]
+        },
+        {
+          "elapsed": 16,
+          "kind": "buyIntent",
+          "properties": [
+            "BTC_USD",
+            -1,
+            3
+          ]
+        },
+        {
+          "elapsed": 32,
+          "kind": "receivedNewest",
+          "properties": [
+            "SELL",
+            1622505631368136,
+            9
+          ]
+        },
+        {
+          "elapsed": 32,
+          "kind": "templateCancelAll",
+          "properties": [
+            "BTC_USD"
+          ]
+        },
+        {
+          "elapsed": 32,
+          "kind": "tickerLast",
+          "properties": [
+            "BTC_USD",
+            "37167.4"
+          ]
+        },
+        {
+          "elapsed": 32,
+          "kind": "direction",
+          "properties": [
+            "BTC_USD",
+            "buy"
+          ]
+        },
+        {
+          "elapsed": 32,
+          "kind": "buyIntent",
+          "properties": [
+            "BTC_USD",
+            -1,
+            3
+          ]
+        },
+        {
+          "elapsed": 48,
+          "kind": "receivedNewest",
+          "properties": [
+            "SELL",
+            1622505647599698,
+            9
+          ]
+        },
+        {
+          "elapsed": 48,
+          "kind": "templateCancelAll",
+          "properties": [
+            "BTC_USD"
+          ]
+        },
+        {
+          "elapsed": 48,
+          "kind": "tickerLast",
+          "properties": [
+            "BTC_USD",
+            "37159.9"
+          ]
+        },
+        {
+          "elapsed": 48,
+          "kind": "direction",
+          "properties": [
+            "BTC_USD",
+            "buy"
+          ]
+        },
+        {
+          "elapsed": 48,
+          "kind": "buyIntent",
+          "properties": [
+            "BTC_USD",
+            -1,
+            3
+          ]
+        },
+        {
+          "elapsed": 64,
+          "kind": "receivedNewest",
+          "properties": [
+            "SELL",
+            1622505657633237,
+            6
+          ]
+        },
+        {
+          "elapsed": 64,
+          "kind": "templateCancelAll",
+          "properties": [
+            "BTC_USD"
+          ]
+        },
+        {
+          "elapsed": 64,
+          "kind": "tickerLast",
+          "properties": [
+            "BTC_USD",
+            "37146.2"
+          ]
+        },
+        {
+          "elapsed": 64,
+          "kind": "direction",
+          "properties": [
+            "BTC_USD",
+            "buy"
+          ]
+        },
+        {
+          "elapsed": 64,
+          "kind": "buyIntent",
+          "properties": [
+            "BTC_USD",
+            -1,
+            3
+          ]
+        },
+        {
+          "elapsed": 144,
+          "kind": "receivedNewest",
+          "properties": [
+            "BUY",
+            1622505743036059,
+            6
+          ]
+        },
+        {
+          "elapsed": 144,
+          "kind": "templateCancelAll",
+          "properties": [
+            "BTC_USD"
+          ]
+        },
+        {
+          "elapsed": 144,
+          "kind": "tickerLast",
+          "properties": [
+            "BTC_USD",
+            "37324.2"
+          ]
+        },
+        {
+          "elapsed": 144,
+          "kind": "direction",
+          "properties": [
+            "BTC_USD",
+            "sell"
+          ]
+        },
+        {
+          "elapsed": 144,
+          "kind": "sellIntent",
+          "properties": [
+            "BTC_USD",
+            -1,
+            3
+          ]
+        },
+        {
+          "elapsed": 160,
+          "kind": "receivedNewest",
+          "properties": [
+            "BUY",
+            1622505759163631,
+            2
+          ]
+        },
+        {
+          "elapsed": 160,
+          "kind": "templateCancelAll",
+          "properties": [
+            "BTC_USD"
+          ]
+        },
+        {
+          "elapsed": 160,
+          "kind": "tickerLast",
+          "properties": [
+            "BTC_USD",
+            "37361.9"
+          ]
+        },
+        {
+          "elapsed": 160,
+          "kind": "direction",
+          "properties": [
+            "BTC_USD",
+            "sell"
+          ]
+        },
+        {
+          "elapsed": 160,
+          "kind": "sellIntent",
+          "properties": [
+            "BTC_USD",
+            -1,
+            3
+          ]
+        },
+        {
+          "elapsed": 176,
+          "kind": "receivedNewest",
+          "properties": [
+            "BUY",
+            1622505775381293,
+            6
+          ]
+        },
+        {
+          "elapsed": 176,
+          "kind": "templateCancelAll",
+          "properties": [
+            "BTC_USD"
+          ]
+        },
+        {
+          "elapsed": 176,
+          "kind": "tickerLast",
+          "properties": [
+            "BTC_USD",
+            "37436.7"
+          ]
+        },
+        {
+          "elapsed": 176,
+          "kind": "direction",
+          "properties": [
+            "BTC_USD",
+            "sell"
+          ]
+        },
+        {
+          "elapsed": 176,
+          "kind": "sellIntent",
+          "properties": [
+            "BTC_USD",
+            -1,
+            3
+          ]
+        },
+        {
+          "elapsed": 192,
+          "kind": "receivedNewest",
+          "properties": [
+            "BUY",
+            1622505791608755,
+            7
+          ]
+        },
+        {
+          "elapsed": 192,
+          "kind": "templateCancelAll",
+          "properties": [
+            "BTC_USD"
+          ]
+        },
+        {
+          "elapsed": 192,
+          "kind": "tickerLast",
+          "properties": [
+            "BTC_USD",
+            "37523.4"
+          ]
+        },
+        {
+          "elapsed": 192,
+          "kind": "direction",
+          "properties": [
+            "BTC_USD",
+            "sell"
+          ]
+        },
+        {
+          "elapsed": 192,
+          "kind": "sellIntent",
+          "properties": [
+            "BTC_USD",
+            -1,
+            3
+          ]
+        }
+      ],
+      "embedded_author_configuration": [
+        {
+          "elapsed": 0,
+          "kind": "contract",
+          "properties": [
+            "LTC_USDT",
+            "swap"
+          ]
+        },
+        {
+          "elapsed": 0,
+          "kind": "leverage",
+          "properties": [
+            "LTC_USDT",
+            20
+          ]
+        },
+        {
+          "elapsed": 0,
+          "kind": "templatePrecision",
+          "properties": [
+            "LTC_USDT"
+          ]
+        },
+        {
+          "elapsed": 0,
+          "kind": "dial",
+          "properties": [
+            "wss://fstream.binance.com/ws/ltcusdtt@forceOrder|reconnect=true"
+          ]
+        },
+        {
+          "elapsed": 0,
+          "kind": "contract",
+          "properties": [
+            "BTC_USDT",
+            "swap"
+          ]
+        },
+        {
+          "elapsed": 0,
+          "kind": "leverage",
+          "properties": [
+            "BTC_USDT",
+            20
+          ]
+        },
+        {
+          "elapsed": 0,
+          "kind": "templatePrecision",
+          "properties": [
+            "BTC_USDT"
+          ]
+        },
+        {
+          "elapsed": 0,
+          "kind": "dial",
+          "properties": [
+            "wss://fstream.binance.com/ws/btcusdtt@forceOrder|reconnect=true"
+          ]
+        },
+        {
+          "elapsed": 0,
+          "kind": "contract",
+          "properties": [
+            "ETH_USDT",
+            "swap"
+          ]
+        },
+        {
+          "elapsed": 0,
+          "kind": "leverage",
+          "properties": [
+            "ETH_USDT",
+            20
+          ]
+        },
+        {
+          "elapsed": 0,
+          "kind": "templatePrecision",
+          "properties": [
+            "ETH_USDT"
+          ]
+        },
+        {
+          "elapsed": 0,
+          "kind": "dial",
+          "properties": [
+            "wss://fstream.binance.com/ws/ethusdtt@forceOrder|reconnect=true"
+          ]
+        },
+        {
+          "elapsed": 0,
+          "kind": "contract",
+          "properties": [
+            "EOS_USDT",
+            "swap"
+          ]
+        },
+        {
+          "elapsed": 0,
+          "kind": "leverage",
+          "properties": [
+            "EOS_USDT",
+            20
+          ]
+        },
+        {
+          "elapsed": 0,
+          "kind": "templatePrecision",
+          "properties": [
+            "EOS_USDT"
+          ]
+        },
+        {
+          "elapsed": 0,
+          "kind": "dial",
+          "properties": [
+            "wss://fstream.binance.com/ws/eosusdtt@forceOrder|reconnect=true"
+          ]
+        },
+        {
+          "elapsed": 0,
+          "kind": "contract",
+          "properties": [
+            "BCH_USDT",
+            "swap"
+          ]
+        },
+        {
+          "elapsed": 0,
+          "kind": "leverage",
+          "properties": [
+            "BCH_USDT",
+            20
+          ]
+        },
+        {
+          "elapsed": 0,
+          "kind": "templatePrecision",
+          "properties": [
+            "BCH_USDT"
+          ]
+        },
+        {
+          "elapsed": 0,
+          "kind": "dial",
+          "properties": [
+            "wss://fstream.binance.com/ws/bchusdtt@forceOrder|reconnect=true"
+          ]
+        }
+      ],
+      "intended_coin_wallet_api_switch": [
+        {
+          "elapsed": 0,
+          "kind": "contract",
+          "properties": [
+            "BTC_USD",
+            "swap"
+          ]
+        },
+        {
+          "elapsed": 0,
+          "kind": "leverage",
+          "properties": [
+            "BTC_USD",
+            20
+          ]
+        },
+        {
+          "elapsed": 0,
+          "kind": "templatePrecision",
+          "properties": [
+            "BTC_USD"
+          ]
+        },
+        {
+          "elapsed": 0,
+          "kind": "dial",
+          "properties": [
+            "wss://fstream.binance.com/ws/btcusd@forceOrder|reconnect=true"
+          ]
+        }
+      ],
+      "synthetic_failed_close_still_opens": [
+        {
+          "elapsed": 0,
+          "kind": "contract",
+          "properties": [
+            "BTC_USD",
+            "swap"
+          ]
+        },
+        {
+          "elapsed": 0,
+          "kind": "leverage",
+          "properties": [
+            "BTC_USD",
+            20
+          ]
+        },
+        {
+          "elapsed": 0,
+          "kind": "templatePrecision",
+          "properties": [
+            "BTC_USD"
+          ]
+        },
+        {
+          "elapsed": 0,
+          "kind": "dial",
+          "properties": [
+            "wss://fstream.binance.com/ws/btcusdt@forceOrder|reconnect=true"
+          ]
+        },
+        {
+          "elapsed": 16,
+          "kind": "receivedNewest",
+          "properties": [
+            "SELL",
+            1622505614511910,
+            3
+          ]
+        },
+        {
+          "elapsed": 16,
+          "kind": "templateCloseIntent",
+          "properties": [
+            "BTC_USD",
+            1,
+            3
+          ]
+        },
+        {
+          "elapsed": 16,
+          "kind": "templateCancelAll",
+          "properties": [
+            "BTC_USD"
+          ]
+        },
+        {
+          "elapsed": 16,
+          "kind": "tickerLast",
+          "properties": [
+            "BTC_USD",
+            "37239"
+          ]
+        },
+        {
+          "elapsed": 16,
+          "kind": "direction",
+          "properties": [
+            "BTC_USD",
+            "buy"
+          ]
+        },
+        {
+          "elapsed": 16,
+          "kind": "buyIntent",
+          "properties": [
+            "BTC_USD",
+            -1,
+            3
+          ]
+        }
+      ],
+      "synthetic_unfilled_pending_order_onexit": [
+        {
+          "elapsed": 0,
+          "kind": "contract",
+          "properties": [
+            "BTC_USD",
+            "swap"
+          ]
+        },
+        {
+          "elapsed": 0,
+          "kind": "leverage",
+          "properties": [
+            "BTC_USD",
+            20
+          ]
+        },
+        {
+          "elapsed": 0,
+          "kind": "templatePrecision",
+          "properties": [
+            "BTC_USD"
+          ]
+        },
+        {
+          "elapsed": 0,
+          "kind": "dial",
+          "properties": [
+            "wss://fstream.binance.com/ws/btcusd@forceOrder|reconnect=true"
+          ]
+        },
+        {
+          "elapsed": 17,
+          "kind": "exitProbe",
+          "properties": []
+        },
+        {
+          "elapsed": 17,
+          "kind": "cancelIntent",
+          "properties": [
+            "BTC_USD",
+            70
+          ]
+        }
+      ],
+      "usd_alias_corrects_stream_only": [
+        {
+          "elapsed": 0,
+          "kind": "contract",
+          "properties": [
+            "LTC_USDT",
+            "swap"
+          ]
+        },
+        {
+          "elapsed": 0,
+          "kind": "leverage",
+          "properties": [
+            "LTC_USDT",
+            20
+          ]
+        },
+        {
+          "elapsed": 0,
+          "kind": "templatePrecision",
+          "properties": [
+            "LTC_USDT"
+          ]
+        },
+        {
+          "elapsed": 0,
+          "kind": "dial",
+          "properties": [
+            "wss://fstream.binance.com/ws/ltcusdt@forceOrder|reconnect=true"
+          ]
+        },
+        {
+          "elapsed": 0,
+          "kind": "contract",
+          "properties": [
+            "BTC_USDT",
+            "swap"
+          ]
+        },
+        {
+          "elapsed": 0,
+          "kind": "leverage",
+          "properties": [
+            "BTC_USDT",
+            20
+          ]
+        },
+        {
+          "elapsed": 0,
+          "kind": "templatePrecision",
+          "properties": [
+            "BTC_USDT"
+          ]
+        },
+        {
+          "elapsed": 0,
+          "kind": "dial",
+          "properties": [
+            "wss://fstream.binance.com/ws/btcusdt@forceOrder|reconnect=true"
+          ]
+        },
+        {
+          "elapsed": 0,
+          "kind": "contract",
+          "properties": [
+            "ETH_USDT",
+            "swap"
+          ]
+        },
+        {
+          "elapsed": 0,
+          "kind": "leverage",
+          "properties": [
+            "ETH_USDT",
+            20
+          ]
+        },
+        {
+          "elapsed": 0,
+          "kind": "templatePrecision",
+          "properties": [
+            "ETH_USDT"
+          ]
+        },
+        {
+          "elapsed": 0,
+          "kind": "dial",
+          "properties": [
+            "wss://fstream.binance.com/ws/ethusdt@forceOrder|reconnect=true"
+          ]
+        },
+        {
+          "elapsed": 0,
+          "kind": "contract",
+          "properties": [
+            "EOS_USDT",
+            "swap"
+          ]
+        },
+        {
+          "elapsed": 0,
+          "kind": "leverage",
+          "properties": [
+            "EOS_USDT",
+            20
+          ]
+        },
+        {
+          "elapsed": 0,
+          "kind": "templatePrecision",
+          "properties": [
+            "EOS_USDT"
+          ]
+        },
+        {
+          "elapsed": 0,
+          "kind": "dial",
+          "properties": [
+            "wss://fstream.binance.com/ws/eosusdt@forceOrder|reconnect=true"
+          ]
+        },
+        {
+          "elapsed": 0,
+          "kind": "contract",
+          "properties": [
+            "BCH_USDT",
+            "swap"
+          ]
+        },
+        {
+          "elapsed": 0,
+          "kind": "leverage",
+          "properties": [
+            "BCH_USDT",
+            20
+          ]
+        },
+        {
+          "elapsed": 0,
+          "kind": "templatePrecision",
+          "properties": [
+            "BCH_USDT"
+          ]
+        },
+        {
+          "elapsed": 0,
+          "kind": "dial",
+          "properties": [
+            "wss://fstream.binance.com/ws/bchusdt@forceOrder|reconnect=true"
+          ]
+        },
+        {
+          "elapsed": 16,
+          "kind": "receivedNewest",
+          "properties": [
+            "SELL",
+            1622505614511910,
+            3
+          ]
+        },
+        {
+          "elapsed": 16,
+          "kind": "templateCancelAll",
+          "properties": [
+            "BTC_USDT"
+          ]
+        },
+        {
+          "elapsed": 16,
+          "kind": "tickerLast",
+          "properties": [
+            "BTC_USDT",
+            "37205.01"
+          ]
+        },
+        {
+          "elapsed": 32,
+          "kind": "receivedNewest",
+          "properties": [
+            "SELL",
+            1622505631368136,
+            9
+          ]
+        },
+        {
+          "elapsed": 32,
+          "kind": "templateCancelAll",
+          "properties": [
+            "BTC_USDT"
+          ]
+        },
+        {
+          "elapsed": 32,
+          "kind": "tickerLast",
+          "properties": [
+            "BTC_USDT",
+            "37132.44"
+          ]
+        },
+        {
+          "elapsed": 48,
+          "kind": "receivedNewest",
+          "properties": [
+            "SELL",
+            1622505647599698,
+            9
+          ]
+        },
+        {
+          "elapsed": 48,
+          "kind": "templateCancelAll",
+          "properties": [
+            "BTC_USDT"
+          ]
+        },
+        {
+          "elapsed": 48,
+          "kind": "tickerLast",
+          "properties": [
+            "BTC_USDT",
+            "37122.43"
+          ]
+        },
+        {
+          "elapsed": 64,
+          "kind": "receivedNewest",
+          "properties": [
+            "SELL",
+            1622505657633237,
+            6
+          ]
+        },
+        {
+          "elapsed": 64,
+          "kind": "templateCancelAll",
+          "properties": [
+            "BTC_USDT"
+          ]
+        },
+        {
+          "elapsed": 64,
+          "kind": "tickerLast",
+          "properties": [
+            "BTC_USDT",
+            "37110.29"
+          ]
+        },
+        {
+          "elapsed": 144,
+          "kind": "receivedNewest",
+          "properties": [
+            "BUY",
+            1622505743036059,
+            6
+          ]
+        },
+        {
+          "elapsed": 144,
+          "kind": "templateCancelAll",
+          "properties": [
+            "BTC_USDT"
+          ]
+        },
+        {
+          "elapsed": 144,
+          "kind": "tickerLast",
+          "properties": [
+            "BTC_USDT",
+            "37306"
+          ]
+        },
+        {
+          "elapsed": 160,
+          "kind": "receivedNewest",
+          "properties": [
+            "BUY",
+            1622505759163631,
+            2
+          ]
+        },
+        {
+          "elapsed": 160,
+          "kind": "templateCancelAll",
+          "properties": [
+            "BTC_USDT"
+          ]
+        },
+        {
+          "elapsed": 160,
+          "kind": "tickerLast",
+          "properties": [
+            "BTC_USDT",
+            "37339.27"
+          ]
+        },
+        {
+          "elapsed": 176,
+          "kind": "receivedNewest",
+          "properties": [
+            "BUY",
+            1622505775381293,
+            6
+          ]
+        },
+        {
+          "elapsed": 176,
+          "kind": "templateCancelAll",
+          "properties": [
+            "BTC_USDT"
+          ]
+        },
+        {
+          "elapsed": 176,
+          "kind": "tickerLast",
+          "properties": [
+            "BTC_USDT",
+            "37414.23"
+          ]
+        },
+        {
+          "elapsed": 192,
+          "kind": "receivedNewest",
+          "properties": [
+            "BUY",
+            1622505791608755,
+            7
+          ]
+        },
+        {
+          "elapsed": 192,
+          "kind": "templateCancelAll",
+          "properties": [
+            "BTC_USDT"
+          ]
+        },
+        {
+          "elapsed": 192,
+          "kind": "tickerLast",
+          "properties": [
+            "BTC_USDT",
+            "37501.37"
+          ]
+        }
+      ]
+    }
+  },
+  "git_blob_sha1": "093b95a7462dbe1842d551f70eb97e2ef050697b",
+  "product_semantics": "The USD-M versus COIN-M symbols have distinct archive and quantity units. Binance defines each BTCUSD COIN-M contract as 100 USD face value. The author describes coin collateral and liquidated-position reversal. Raw force order SELL means a long is forcibly sold and the source opens long. Raw BUY means a short is forcibly bought and the source opens short. This is opposite the side of the forced order, and it differs from the author's position-direction prose.",
+  "quote_and_liquidation_diagnostic": {
+    "archive_counts": {
+      "coin": {
+        "after_final_poll": 0,
+        "discarded_older_messages": 253,
+        "event_count": 581,
+        "events_in_completed_polls": 581,
+        "first_poll_elapsed_by_side": {
+          "BUY": 176,
+          "SELL": 48
+        },
+        "first_received_checksum_rows": [
+          {
+            "amount": "3",
+            "exchange": "binance-delivery",
+            "id": "",
+            "local_timestamp": "1622505635633723",
+            "price": "37032.5",
+            "side": "sell",
+            "symbol": "BTCUSD_PERP",
+            "timestamp": "1622505635623000"
+          },
+          {
+            "amount": "72",
+            "exchange": "binance-delivery",
+            "id": "",
+            "local_timestamp": "1622505642079727",
+            "price": "37029.5",
+            "side": "sell",
+            "symbol": "BTCUSD_PERP",
+            "timestamp": "1622505642065000"
+          }
+        ],
+        "nonempty_polls": 328,
+        "polled_sides": {
+          "BUY": 126,
+          "SELL": 202
+        },
+        "polls_with_different_selected_event_if_venue_time_is_used": 0,
+        "symbol": "BTCUSD_PERP"
+      },
+      "linear": {
+        "after_final_poll": 0,
+        "discarded_older_messages": 2528,
+        "event_count": 3487,
+        "events_in_completed_polls": 3487,
+        "first_poll_elapsed_by_side": {
+          "BUY": 144,
+          "SELL": 16
+        },
+        "first_received_checksum_rows": [
+          {
+            "amount": "0.067",
+            "exchange": "binance-futures",
+            "id": "",
+            "local_timestamp": "1622505603529602",
+            "price": "37103.47",
+            "side": "sell",
+            "symbol": "BTCUSDT",
+            "timestamp": "1622505601589000"
+          },
+          {
+            "amount": "0.004",
+            "exchange": "binance-futures",
+            "id": "",
+            "local_timestamp": "1622505611816396",
+            "price": "37075.76",
+            "side": "sell",
+            "symbol": "BTCUSDT",
+            "timestamp": "1622505611804000"
+          }
+        ],
+        "nonempty_polls": 959,
+        "polled_sides": {
+          "BUY": 490,
+          "SELL": 469
+        },
+        "polls_with_different_selected_event_if_venue_time_is_used": 4,
+        "symbol": "BTCUSDT"
+      },
+      "overlap": {
+        "both_families_nonempty_polls": 311,
+        "coin_only_polls": 17,
+        "linear_only_polls": 648,
+        "opposite_sides_in_shared_buckets": 0
+      }
+    },
+    "archive_inputs": {
+      "coin-liquidations.csv.gz": {
+        "full_day": true,
+        "sha256": "f534d92e8b89d3ec2a1ee20a4555f233daf74ed5ce32c7a1efdb835c49d3195d",
+        "url": "https://datasets.tardis.dev/v1/binance-delivery/liquidations/2021/06/01/BTCUSD_PERP.csv.gz"
+      },
+      "coin-quotes.csv": {
+        "end_us": 1622505840000000,
+        "rows": 8986,
+        "sha256": "7c93f14806780c6cd7aa725010157a2fab94404e309fcc6f28fd67297342161a",
+        "url": "https://datasets.tardis.dev/v1/binance-delivery/quotes/2021/06/01/BTCUSD_PERP.csv.gz"
+      },
+      "coin-trades.csv": {
+        "end_us": 1622505840000000,
+        "rows": 9203,
+        "sha256": "603161ce4c1085803899a40fef4c032d61c686e5f73dd79da21d5ace52e7035e",
+        "url": "https://datasets.tardis.dev/v1/binance-delivery/trades/2021/06/01/BTCUSD_PERP.csv.gz"
+      },
+      "linear-liquidations.csv.gz": {
+        "full_day": true,
+        "sha256": "7b1b6640e163f7b7cf2ebae4a7624bd246147a4b6cd4cf90c993f8cb439224cf",
+        "url": "https://datasets.tardis.dev/v1/binance-futures/liquidations/2021/06/01/BTCUSDT.csv.gz"
+      },
+      "linear-quotes.csv": {
+        "end_us": 1622505840000000,
+        "rows": 6767,
+        "sha256": "17920ec51cd8f1aa2aca28ff132cd5898586faa5ce435043e7b404a7727875b1",
+        "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2021/06/01/BTCUSDT.csv.gz"
+      },
+      "linear-trades.csv": {
+        "end_us": 1622505840000000,
+        "rows": 47272,
+        "sha256": "a66f0a9fd043445c4365108131c6475a3e9a29deea8aa509cdb08c1057a28af7",
+        "url": "https://datasets.tardis.dev/v1/binance-futures/trades/2021/06/01/BTCUSDT.csv.gz"
+      }
+    },
+    "first_two_distinct_side_witnesses": [
+      {
+        "coin_market_witness": {
+          "last_public_trade": {
+            "amount": "10",
+            "exchange": "binance-delivery",
+            "id": "160595175",
+            "local_timestamp": "1622505647995402",
+            "price": "37159.9",
+            "side": "sell",
+            "symbol": "BTCUSD_PERP",
+            "timestamp": "1622505647973000"
+          },
+          "poll_utc": "2021-06-01T00:00:48+00:00",
+          "quote": {
+            "ask_amount": "340",
+            "ask_price": "37157.8",
+            "bid_amount": "30",
+            "bid_price": "37157.7",
+            "exchange": "binance-delivery",
+            "local_timestamp": "1622505647998748",
+            "symbol": "BTCUSD_PERP",
+            "timestamp": "1622505647986000"
+          }
+        },
+        "elapsed_seconds": 48,
+        "last_liquidation": {
+          "amount": "72",
+          "arrival_us": 1622505642079727,
+          "discarded_in_same_buffer": 1,
+          "liquidation_order_timestamp_us": 1622505642065000,
+          "ordering_clock": "capture receipt",
+          "price": "37029.5",
+          "side": "SELL"
+        },
+        "linear_market_witness": {
+          "last_public_trade": {
+            "amount": "0.002",
+            "exchange": "binance-futures",
+            "id": "922387788",
+            "local_timestamp": "1622505647970114",
+            "price": "37122.43",
+            "side": "sell",
+            "symbol": "BTCUSDT",
+            "timestamp": "1622505647956000"
+          },
+          "poll_utc": "2021-06-01T00:00:48+00:00",
+          "quote": {
+            "ask_amount": "0.01",
+            "ask_price": "37122.44",
+            "bid_amount": "0.671",
+            "bid_price": "37122.09",
+            "exchange": "binance-futures",
+            "local_timestamp": "1622505647976569",
+            "symbol": "BTCUSDT",
+            "timestamp": "1622505647971000"
+          }
+        },
+        "signal_family": "coin"
+      },
+      {
+        "coin_market_witness": {
+          "last_public_trade": {
+            "amount": "2",
+            "exchange": "binance-delivery",
+            "id": "160598793",
+            "local_timestamp": "1622505775915601",
+            "price": "37436.7",
+            "side": "sell",
+            "symbol": "BTCUSD_PERP",
+            "timestamp": "1622505775905000"
+          },
+          "poll_utc": "2021-06-01T00:02:56+00:00",
+          "quote": {
+            "ask_amount": "3651",
+            "ask_price": "37436.8",
+            "bid_amount": "611",
+            "bid_price": "37436.7",
+            "exchange": "binance-delivery",
+            "local_timestamp": "1622505775982083",
+            "symbol": "BTCUSD_PERP",
+            "timestamp": "1622505775974000"
+          }
+        },
+        "elapsed_seconds": 176,
+        "last_liquidation": {
+          "amount": "19",
+          "arrival_us": 1622505775720302,
+          "discarded_in_same_buffer": 1,
+          "liquidation_order_timestamp_us": 1622505775709000,
+          "ordering_clock": "capture receipt",
+          "price": "37589.5",
+          "side": "BUY"
+        },
+        "linear_market_witness": {
+          "last_public_trade": {
+            "amount": "0.001",
+            "exchange": "binance-futures",
+            "id": "922405972",
+            "local_timestamp": "1622505775988199",
+            "price": "37414.23",
+            "side": "sell",
+            "symbol": "BTCUSDT",
+            "timestamp": "1622505775979000"
+          },
+          "poll_utc": "2021-06-01T00:02:56+00:00",
+          "quote": {
+            "ask_amount": "0.617",
+            "ask_price": "37414.25",
+            "bid_amount": "0.57",
+            "bid_price": "37414.23",
+            "exchange": "binance-futures",
+            "local_timestamp": "1622505775996739",
+            "symbol": "BTCUSDT",
+            "timestamp": "1622505775989000"
+          }
+        },
+        "signal_family": "coin"
+      },
+      {
+        "coin_market_witness": {
+          "last_public_trade": {
+            "amount": "4",
+            "exchange": "binance-delivery",
+            "id": "160594348",
+            "local_timestamp": "1622505615525659",
+            "price": "37239",
+            "side": "sell",
+            "symbol": "BTCUSD_PERP",
+            "timestamp": "1622505615513000"
+          },
+          "poll_utc": "2021-06-01T00:00:16+00:00",
+          "quote": {
+            "ask_amount": "4613",
+            "ask_price": "37237.7",
+            "bid_amount": "320",
+            "bid_price": "37237.6",
+            "exchange": "binance-delivery",
+            "local_timestamp": "1622505615992153",
+            "symbol": "BTCUSD_PERP",
+            "timestamp": "1622505615985000"
+          }
+        },
+        "elapsed_seconds": 16,
+        "last_liquidation": {
+          "amount": "0.003",
+          "arrival_us": 1622505614511910,
+          "discarded_in_same_buffer": 3,
+          "liquidation_order_timestamp_us": 1622505614502000,
+          "ordering_clock": "capture receipt",
+          "price": "37074.6",
+          "side": "SELL"
+        },
+        "linear_market_witness": {
+          "last_public_trade": {
+            "amount": "0.067",
+            "exchange": "binance-futures",
+            "id": "922382783",
+            "local_timestamp": "1622505615954255",
+            "price": "37205.01",
+            "side": "buy",
+            "symbol": "BTCUSDT",
+            "timestamp": "1622505615943000"
+          },
+          "poll_utc": "2021-06-01T00:00:16+00:00",
+          "quote": {
+            "ask_amount": "0.103",
+            "ask_price": "37205.01",
+            "bid_amount": "36.206",
+            "bid_price": "37205",
+            "exchange": "binance-futures",
+            "local_timestamp": "1622505615974987",
+            "symbol": "BTCUSDT",
+            "timestamp": "1622505615968000"
+          }
+        },
+        "signal_family": "linear"
+      },
+      {
+        "coin_market_witness": {
+          "last_public_trade": {
+            "amount": "31",
+            "exchange": "binance-delivery",
+            "id": "160597866",
+            "local_timestamp": "1622505743817562",
+            "price": "37324.2",
+            "side": "sell",
+            "symbol": "BTCUSD_PERP",
+            "timestamp": "1622505743806000"
+          },
+          "poll_utc": "2021-06-01T00:02:24+00:00",
+          "quote": {
+            "ask_amount": "238",
+            "ask_price": "37324.3",
+            "bid_amount": "1703",
+            "bid_price": "37324.2",
+            "exchange": "binance-delivery",
+            "local_timestamp": "1622505743995489",
+            "symbol": "BTCUSD_PERP",
+            "timestamp": "1622505743979000"
+          }
+        },
+        "elapsed_seconds": 144,
+        "last_liquidation": {
+          "amount": "0.026",
+          "arrival_us": 1622505743036059,
+          "discarded_in_same_buffer": 6,
+          "liquidation_order_timestamp_us": 1622505743026000,
+          "ordering_clock": "capture receipt",
+          "price": "37458.98",
+          "side": "BUY"
+        },
+        "linear_market_witness": {
+          "last_public_trade": {
+            "amount": "0.034",
+            "exchange": "binance-futures",
+            "id": "922400330",
+            "local_timestamp": "1622505743968184",
+            "price": "37306",
+            "side": "sell",
+            "symbol": "BTCUSDT",
+            "timestamp": "1622505743957000"
+          },
+          "poll_utc": "2021-06-01T00:02:24+00:00",
+          "quote": {
+            "ask_amount": "0.103",
+            "ask_price": "37306.01",
+            "bid_amount": "1.351",
+            "bid_price": "37306",
+            "exchange": "binance-futures",
+            "local_timestamp": "1622505743986001",
+            "symbol": "BTCUSDT",
+            "timestamp": "1622505743981000"
+          }
+        },
+        "signal_family": "linear"
+      }
+    ],
+    "nominal_poll_spacing_seconds": 16,
+    "published_base_poll_seconds": 15,
+    "scope": "Zero-overhead nominal clocks from UTC midnight using source strict greater-than 15 seconds with whole-second sleeps. FMZ read(-2) keeps only the last received packet. Causal archive receipts and public prints are market witnesses and cannot represent matched fills."
+  },
+  "results": [],
+  "source_revision": "7853bb2bf262c4567ac238d3552d97f0e50cb801",
+  "sources": {
+    "binance_2021_liquidation_update": "https://www.binance.com/en/support/announcement/detail/bcc9e902421a46398771c5f15f550685",
+    "binance_coin_futures": "https://developers.binance.com/en/docs/products/derivatives-trading-coin-futures/websocket-market-streams/Connect",
+    "binance_contract_size": "https://www.binance.com/en-AE/support/faq/detail/85eac2bba0b342819122dc9bd4745e9b",
+    "binance_linear_futures": "https://developers.binance.com/en/docs/products/derivatives-trading-usds-futures/websocket-market-streams/Connect",
+    "fmz_socket_read_mode": "https://www.fmz.com/syntax-guide/struct/otherstruct/dial-return",
+    "pinned_github": "https://raw.githubusercontent.com/fmzquant/strategies/7853bb2bf262c4567ac238d3552d97f0e50cb801/%E6%9C%89%E4%BA%BA%E7%88%86%E4%BB%93%E6%97%B6%E5%BC%80%E5%8F%8D%E5%90%91%E5%8D%95.md",
+    "publisher": "https://www.fmz.com/strategy/323894"
+  },
+  "strategy_id": 4756,
+  "unresolved_template_exports": [
+    "CancelAllOrder",
+    "CloseAmount",
+    "GetAmountPrecision",
+    "GetPosByDirection",
+    "GetPrecision",
+    "GetPricePrecision"
+  ]
+}
