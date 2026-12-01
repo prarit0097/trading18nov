@@ -1,0 +1,414 @@
+{
+  "strategy_id": 6163,
+  "strategy": "Bybit Dual Asset Sell High, early ETH ByFi predecessor",
+  "status": "Pending",
+  "previous_public_workbook_evidence": {
+    "file": "bybit-sell-high-6163-round78-evidence.json",
+    "sha256": "baab7d73582cead39406d06c947b76b32c02b91799f6f902d7527c5dd86e73d8"
+  },
+  "historical_terms_evidence": {
+    "september_support_and_participant_statement": {
+      "source": "https://www.reddit.com/r/Bybit/comments/pw6n83/anyone_else_get_screwed_by_the_byfi_center/",
+      "posting_date": "2021-09-27",
+      "statement_about_oracle": "Bybit representative describes ETH/USDT spot from Uniswap at 10:00 UTC on expiry.",
+      "participant_claim": "A participant reports receiving approximately 91 USDT after an ETH deposit cycle. They mention 0.03 ETH at the start of several cycles and later write 0.31 ETH. No statement, ticket, exact expiry date, confirmed principal, or APR verifies the reported transfer.",
+      "literal_91_divided_by_later_written_0_31_eth_usdt_per_eth_before_unobserved_yield_normalization": "293.5483870967741935483870968",
+      "qualifies_as_verified_receipt": false,
+      "limits": "The approximate transfer and written quantity do not establish an exact contract or settle date. No decimal correction or assumed date is used."
+    },
+    "issuer_release_notes": {
+      "source": "https://www.reddit.com/r/Bybit/comments/ph8jm7/release_notes_bybit_app_330_20210903/",
+      "posted": "2021-09-03",
+      "evidence": "App version 3.3.0 identifies the introduction of ByFi Center Dual Asset Mining."
+    },
+    "issuer_earn_archive": {
+      "source": {
+        "file": "legacy-earn-20210923.html",
+        "url": "https://web.archive.org/web/20210923081606id_/https://www.bybit.com/en-US/earn/",
+        "sha256": "dff67d2e5ba1f3f62bae37ebbf7612501006a709851a63b3da38b25bbe51f0ec"
+      },
+      "evidence": "Archived September 23 ByFi landing shell has no admitted account ticket or term settlement data in its page payload."
+    },
+    "issuer_january_faq": {
+      "source": {
+        "file": "legacy-faq-20220119.html",
+        "url": "https://web.archive.org/web/20220119014616id_/https://help.bybit.com/hc/en-us/articles/4405766994073-Dual-Asset-Mining-FAQ",
+        "sha256": "ab36a15f22eb948bb7a3ef2143372a4709d5e0916bcd1fd31f2ad648d6c2c37e"
+      },
+      "page_update_clock": "2022-01-19T00:54:07Z",
+      "historical_rule": "Bybit describes a multi-exchange weighted spot index averaged over the 30 minutes before settlement. The benchmark is set five minutes after order success. Yield starts at purchase, so lead time before plan start participates.",
+      "eth_branch": "ETH principal and yield convert to USDT at benchmark when settlement is at or above benchmark. Otherwise ETH principal and yield remain in ETH.",
+      "credit": "Returns were credited to the internal ByFi account.",
+      "limits": "The January FAQ text is dated after the September support post. Its examples use expressly illustrative terms and contain inconsistent APY labels, so neither the January rule nor its examples identify the September contract."
+    },
+    "issuer_current_faq": {
+      "source": "https://www.bybit.com/en/help-center/article/FAQ-Dual-Asset",
+      "documented_oracle": "07:30–08:00 UTC average of Bybit spot on the settlement date.",
+      "limits": "The modern rule is kept as a market-clock comparison here."
+    }
+  },
+  "market_context": [
+    {
+      "context_date": "2021-09-25",
+      "oracle_clock_candidate_utc": "2021-09-25T10:00:00+00:00",
+      "clock_capture": {
+        "file": "block-clock-20210925.json",
+        "url": "https://coins.llama.fi/block/ethereum/1632564000",
+        "sha256": "b6e8f003589dd4a56f20ce88ad92c17f920e98c3531ce6451cb1c6b1faee46be"
+      },
+      "latest_past_block": {
+        "number": 13294303,
+        "timestamp": "2021-09-25T09:59:53.000000Z",
+        "capture": {
+          "file": "blockscout-block-13294303.json",
+          "url": "https://eth.blockscout.com/api/v2/blocks/13294303",
+          "sha256": "c3948dfee2f08cc5c12fe4efe75ce3a7a155271277dfa0b4b3dc8421a7b4ee1b"
+        }
+      },
+      "first_future_block": {
+        "number": 13294304,
+        "timestamp": "2021-09-25T10:00:22.000000Z",
+        "capture": {
+          "file": "blockscout-block-13294304.json",
+          "url": "https://eth.blockscout.com/api/v2/blocks/13294304",
+          "sha256": "764d0db5c853488c8e9b901babc0286f55af63d03921bb3e775cd777bc82dad3"
+        }
+      },
+      "uniswap_v3_pool_observations": [
+        {
+          "fee_tier_pips": 500,
+          "pool_address": "0x11b815efb8f581194ae79006d24e0d814b7697f6",
+          "capture": {
+            "file": "blockscout-swaps-25-500.json",
+            "url": "https://eth.blockscout.com/api?module=logs&action=getLogs&fromBlock=13294064&toBlock=13294306&address=0x11b815efb8f581194ae79006d24e0d814b7697f6&topic0=0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67",
+            "sha256": "80b5cb9f97758cbc5d59de989ea6067a0470d18d7b7c5cdafbd8b8d02c8fb9c4"
+          },
+          "crosscheck": {
+            "file": "drpc-witness-25-500.json",
+            "url": "https://eth.drpc.org",
+            "sha256": "22b4adf4bc5943b2b2530ca2c8010e29a568fbbb9321b7b18c49a29a4be803e9"
+          },
+          "crosscheck_scope": "eth_getLogs at this exact block for the matching pool address and Swap event signature.",
+          "log_count": 134,
+          "pre_cutoff_swap_count": 131,
+          "last_swap_block": 13294300,
+          "last_swap_log_index": 151,
+          "last_swap_tx_hash": "0x042e82536fa1f6b742b760df9866ea107ffa31b0fd437b6639fd51f44414a195",
+          "last_swap_utc": "2021-09-25T09:59:13+00:00",
+          "last_swap_seconds_before_cutoff": 47,
+          "sqrt_price_x96": "4292531043876942718846927",
+          "price_usdt_per_weth": "2935.402919913358978512339645"
+        },
+        {
+          "fee_tier_pips": 3000,
+          "pool_address": "0x4e68ccd3e89f51c3074ca5072bbac773960dfa36",
+          "capture": {
+            "file": "blockscout-swaps-25-3000.json",
+            "url": "https://eth.blockscout.com/api?module=logs&action=getLogs&fromBlock=13294064&toBlock=13294306&address=0x4e68ccd3e89f51c3074ca5072bbac773960dfa36&topic0=0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67",
+            "sha256": "bc638713ea92a09507104f3c43c0319585473f5484a77496c44440910da9fa34"
+          },
+          "crosscheck": {
+            "file": "drpc-witness-25-3000.json",
+            "url": "https://eth.drpc.org",
+            "sha256": "7479d218f9df0cf2d0d224fbebeabccc1d2db6a7efd3797b28dfa6b2e4852016"
+          },
+          "crosscheck_scope": "eth_getLogs at this exact block for the matching pool address and Swap event signature.",
+          "log_count": 24,
+          "pre_cutoff_swap_count": 24,
+          "last_swap_block": 13294225,
+          "last_swap_log_index": 597,
+          "last_swap_tx_hash": "0xf158016cc3d84f93db7c994b7a68addb8310d05bcb7b75becdce0aaa2471ea1b",
+          "last_swap_utc": "2021-09-25T09:43:07+00:00",
+          "last_swap_seconds_before_cutoff": 1013,
+          "sqrt_price_x96": "4296614097928850387196427",
+          "price_usdt_per_weth": "2940.989884304260767287184112"
+        },
+        {
+          "fee_tier_pips": 10000,
+          "pool_address": "0xc5af84701f98fa483ece78af83f11b6c38aca71d",
+          "capture": {
+            "file": "blockscout-swaps-25-10000.json",
+            "url": "https://eth.blockscout.com/api?module=logs&action=getLogs&fromBlock=13294064&toBlock=13294306&address=0xc5af84701f98fa483ece78af83f11b6c38aca71d&topic0=0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67",
+            "sha256": "96b41a02233a48aab5e7c69fa5c887c27df19a4b94b3c316ddcd0141b9166805"
+          },
+          "crosscheck": {
+            "file": "drpc-witness-25-10000.json",
+            "url": "https://eth.drpc.org",
+            "sha256": "00c1b198c3451945cba9fb22ce4ae5ea6430bf3dd58c06412d1b2ca66880597e"
+          },
+          "crosscheck_scope": "eth_getLogs at this exact block for the matching pool address and Swap event signature.",
+          "log_count": 2,
+          "pre_cutoff_swap_count": 2,
+          "last_swap_block": 13294205,
+          "last_swap_log_index": 48,
+          "last_swap_tx_hash": "0x5bd7de01a96737b963379da0c04204abea65603ae7c98914dc25e6828f2ab04f",
+          "last_swap_utc": "2021-09-25T09:39:18+00:00",
+          "last_swap_seconds_before_cutoff": 1242,
+          "sqrt_price_x96": "4278036914164465583644551",
+          "price_usdt_per_weth": "2915.613066422032681023809589"
+        }
+      ],
+      "bybit_spot_market_context": {
+        "capture": {
+          "file": "bybit-spot-context-25.json",
+          "url": "https://api.bybit.com/v5/market/kline?category=spot&symbol=ETHUSDT&interval=1&start=1632555000000&end=1632564059999&limit=200",
+          "sha256": "02499eb603ccc739e7dd5a875643f42892c036a3a0d337b6ad71a38797c00fe5"
+        },
+        "earlier_07_30_to_08_00_utc_spot_low_high_usdt": [
+          "2882.14",
+          "2906.45"
+        ],
+        "pre_cutoff_09_59_spot_close_usdt": "2938.75",
+        "limits": "Context only. Spot candles neither identify the product's oracle nor verify an account credit."
+      }
+    },
+    {
+      "context_date": "2021-09-26",
+      "oracle_clock_candidate_utc": "2021-09-26T10:00:00+00:00",
+      "clock_capture": {
+        "file": "block-clock-20210926.json",
+        "url": "https://coins.llama.fi/block/ethereum/1632650400",
+        "sha256": "608be46f5c57c265f9064cbdc164debcbeae0a8bcd104e7c3883ff3849bcec6f"
+      },
+      "latest_past_block": {
+        "number": 13300742,
+        "timestamp": "2021-09-26T09:59:56.000000Z",
+        "capture": {
+          "file": "blockscout-block-13300742.json",
+          "url": "https://eth.blockscout.com/api/v2/blocks/13300742",
+          "sha256": "110752aefc5dfaa630d8ef996ee049e599c7abc9d888e38786ae47458e22efe1"
+        }
+      },
+      "first_future_block": {
+        "number": 13300743,
+        "timestamp": "2021-09-26T10:00:22.000000Z",
+        "capture": {
+          "file": "blockscout-block-13300743.json",
+          "url": "https://eth.blockscout.com/api/v2/blocks/13300743",
+          "sha256": "ac62d908c887e38057b868e98fcdb6519cd130a617f8ec55f2a0f0e409d79719"
+        }
+      },
+      "uniswap_v3_pool_observations": [
+        {
+          "fee_tier_pips": 500,
+          "pool_address": "0x11b815efb8f581194ae79006d24e0d814b7697f6",
+          "capture": {
+            "file": "blockscout-swaps-26-500.json",
+            "url": "https://eth.blockscout.com/api?module=logs&action=getLogs&fromBlock=13300503&toBlock=13300745&address=0x11b815efb8f581194ae79006d24e0d814b7697f6&topic0=0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67",
+            "sha256": "6a4412c03e6af8b21711fd24180648705a2dd939ca7079b403a9b82fb38663e3"
+          },
+          "crosscheck": {
+            "file": "drpc-witness-26-500.json",
+            "url": "https://eth.drpc.org",
+            "sha256": "c163101a679acdb65072be07a4100c66a279e8d91669f092790beb353ac53189"
+          },
+          "crosscheck_scope": "eth_getLogs at this exact block for the matching pool address and Swap event signature.",
+          "log_count": 203,
+          "pre_cutoff_swap_count": 199,
+          "last_swap_block": 13300742,
+          "last_swap_log_index": 262,
+          "last_swap_tx_hash": "0xbbc8bb0bc8631455d1d2535cc8b37fa3c543c31e682f1473be36d731f02d2ec9",
+          "last_swap_utc": "2021-09-26T09:59:56+00:00",
+          "last_swap_seconds_before_cutoff": 4,
+          "sqrt_price_x96": "4330979905062701115065962",
+          "price_usdt_per_weth": "2988.224140500000159800882115"
+        },
+        {
+          "fee_tier_pips": 3000,
+          "pool_address": "0x4e68ccd3e89f51c3074ca5072bbac773960dfa36",
+          "capture": {
+            "file": "blockscout-swaps-26-3000.json",
+            "url": "https://eth.blockscout.com/api?module=logs&action=getLogs&fromBlock=13300503&toBlock=13300745&address=0x4e68ccd3e89f51c3074ca5072bbac773960dfa36&topic0=0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67",
+            "sha256": "772e8d2b1f007c2667ac3bf46606619d7306a1adb58eea1599cb28cc6ae12c8e"
+          },
+          "crosscheck": {
+            "file": "drpc-witness-26-3000.json",
+            "url": "https://eth.drpc.org",
+            "sha256": "bf09ef2aebfd90cfcaa28b9c3cc10baef05ac82f62609e612f8bd0008388e87b"
+          },
+          "crosscheck_scope": "eth_getLogs at this exact block for the matching pool address and Swap event signature.",
+          "log_count": 76,
+          "pre_cutoff_swap_count": 75,
+          "last_swap_block": 13300740,
+          "last_swap_log_index": 645,
+          "last_swap_tx_hash": "0xa17475161b1bd9decaeb01c6240798b05a40ed08ba049971bf0561acdde095e3",
+          "last_swap_utc": "2021-09-26T09:59:06+00:00",
+          "last_swap_seconds_before_cutoff": 54,
+          "sqrt_price_x96": "4330024922736654971610707",
+          "price_usdt_per_weth": "2986.906477208082971815797670"
+        },
+        {
+          "fee_tier_pips": 10000,
+          "pool_address": "0xc5af84701f98fa483ece78af83f11b6c38aca71d",
+          "capture": {
+            "file": "blockscout-swaps-26-10000.json",
+            "url": "https://eth.blockscout.com/api?module=logs&action=getLogs&fromBlock=13300503&toBlock=13300745&address=0xc5af84701f98fa483ece78af83f11b6c38aca71d&topic0=0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67",
+            "sha256": "149bcd63e973757ec6e01685c49d7aac7a7c9848234a9f752932a9023c53fbee"
+          },
+          "crosscheck": {
+            "file": "drpc-witness-26-10000.json",
+            "url": "https://eth.drpc.org",
+            "sha256": "5b4a270f294433cd228cf3a197bbd9676de53d4600c73557a79e899e0cf4e932"
+          },
+          "crosscheck_scope": "eth_getLogs at this exact block for the matching pool address and Swap event signature.",
+          "log_count": 9,
+          "pre_cutoff_swap_count": 9,
+          "last_swap_block": 13300732,
+          "last_swap_log_index": 146,
+          "last_swap_tx_hash": "0xab8cb57f3ca06699f70f08576c5b56bc15609a05565b3b68b1345a233873704a",
+          "last_swap_utc": "2021-09-26T09:58:04+00:00",
+          "last_swap_seconds_before_cutoff": 116,
+          "sqrt_price_x96": "4308476505066438311496471",
+          "price_usdt_per_weth": "2957.251702654775992091835969"
+        }
+      ],
+      "bybit_spot_market_context": {
+        "capture": {
+          "file": "bybit-spot-context-26.json",
+          "url": "https://api.bybit.com/v5/market/kline?category=spot&symbol=ETHUSDT&interval=1&start=1632641400000&end=1632650459999&limit=200",
+          "sha256": "cf61d673a69d2468fcf53feb4722c8cded1dc38598207290405f01ddda721dec"
+        },
+        "earlier_07_30_to_08_00_utc_spot_low_high_usdt": [
+          "2740.22",
+          "2820.43"
+        ],
+        "pre_cutoff_09_59_spot_close_usdt": "2977.58",
+        "limits": "Context only. Spot candles neither identify the product's oracle nor verify an account credit."
+      }
+    },
+    {
+      "context_date": "2021-09-27",
+      "oracle_clock_candidate_utc": "2021-09-27T10:00:00+00:00",
+      "clock_capture": {
+        "file": "block-clock-20210927.json",
+        "url": "https://coins.llama.fi/block/ethereum/1632736800",
+        "sha256": "985a8ed7cae0ce0316c91345b9de1698816019d0085b2312734399017472db78"
+      },
+      "latest_past_block": {
+        "number": 13307123,
+        "timestamp": "2021-09-27T09:59:59.000000Z",
+        "capture": {
+          "file": "blockscout-block-13307123.json",
+          "url": "https://eth.blockscout.com/api/v2/blocks/13307123",
+          "sha256": "b8e5b826c9a7ec7d85e761eae97f7a169498eab4381bf0ca702c36871e310497"
+        }
+      },
+      "first_future_block": {
+        "number": 13307124,
+        "timestamp": "2021-09-27T10:00:03.000000Z",
+        "capture": {
+          "file": "blockscout-block-13307124.json",
+          "url": "https://eth.blockscout.com/api/v2/blocks/13307124",
+          "sha256": "e0ff895719221ca2a897120c041c0ba9d789a46cf305418c4e3c4129dba688c7"
+        }
+      },
+      "uniswap_v3_pool_observations": [
+        {
+          "fee_tier_pips": 500,
+          "pool_address": "0x11b815efb8f581194ae79006d24e0d814b7697f6",
+          "capture": {
+            "file": "blockscout-swaps-27-500.json",
+            "url": "https://eth.blockscout.com/api?module=logs&action=getLogs&fromBlock=13306884&toBlock=13307126&address=0x11b815efb8f581194ae79006d24e0d814b7697f6&topic0=0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67",
+            "sha256": "01a60623f7b053378b7e0f2e332945ea8f681f98fb2c976d127eab46511c7695"
+          },
+          "crosscheck": {
+            "file": "drpc-witness-27-500.json",
+            "url": "https://eth.drpc.org",
+            "sha256": "fb69e612635cb556e115105b1740ebf8712447e5d44f097f3881cefd2a0a596e"
+          },
+          "crosscheck_scope": "eth_getLogs at this exact block for the matching pool address and Swap event signature.",
+          "log_count": 132,
+          "pre_cutoff_swap_count": 131,
+          "last_swap_block": 13307115,
+          "last_swap_log_index": 361,
+          "last_swap_tx_hash": "0x5f3ecd5e951ec40a30adce156cfa0f3986c695d404177fff1ef61f7430c2d5a7",
+          "last_swap_utc": "2021-09-27T09:57:21+00:00",
+          "last_swap_seconds_before_cutoff": 159,
+          "sqrt_price_x96": "4400259003401681383765124",
+          "price_usdt_per_weth": "3084.589052916601646979680817"
+        },
+        {
+          "fee_tier_pips": 3000,
+          "pool_address": "0x4e68ccd3e89f51c3074ca5072bbac773960dfa36",
+          "capture": {
+            "file": "blockscout-swaps-27-3000.json",
+            "url": "https://eth.blockscout.com/api?module=logs&action=getLogs&fromBlock=13306884&toBlock=13307126&address=0x4e68ccd3e89f51c3074ca5072bbac773960dfa36&topic0=0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67",
+            "sha256": "72d862fdbd3c091c26a92b6e00af4f18325e3acea4c24152c20560d1d3514d37"
+          },
+          "crosscheck": {
+            "file": "drpc-witness-27-3000.json",
+            "url": "https://eth.drpc.org",
+            "sha256": "12a3f9b32d363898cf00189f91c86fbbfaadc6abb74dfacfd7c503772cb2b65b"
+          },
+          "crosscheck_scope": "eth_getLogs at this exact block for the matching pool address and Swap event signature.",
+          "log_count": 23,
+          "pre_cutoff_swap_count": 23,
+          "last_swap_block": 13307115,
+          "last_swap_log_index": 205,
+          "last_swap_tx_hash": "0x368dac8430045c0c4914c0ce01f88c9634d7b286411da903a5361193a7c2c3dd",
+          "last_swap_utc": "2021-09-27T09:57:21+00:00",
+          "last_swap_seconds_before_cutoff": 159,
+          "sqrt_price_x96": "4405943029871437716913287",
+          "price_usdt_per_weth": "3092.563224367888948996602661"
+        },
+        {
+          "fee_tier_pips": 10000,
+          "pool_address": "0xc5af84701f98fa483ece78af83f11b6c38aca71d",
+          "capture": {
+            "file": "blockscout-swaps-27-10000.json",
+            "url": "https://eth.blockscout.com/api?module=logs&action=getLogs&fromBlock=13306884&toBlock=13307126&address=0xc5af84701f98fa483ece78af83f11b6c38aca71d&topic0=0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67",
+            "sha256": "1531ed0377c1e4056d99e9eccb0f7f2e65e72763593de740e3c1103cae3d691d"
+          },
+          "log_count": 0,
+          "pre_cutoff_swap_count": 0,
+          "price_usdt_per_weth": null,
+          "limits": "No Swap event in this bounded 240-block lookback."
+        }
+      ],
+      "bybit_spot_market_context": {
+        "capture": {
+          "file": "bybit-spot-context-27.json",
+          "url": "https://api.bybit.com/v5/market/kline?category=spot&symbol=ETHUSDT&interval=1&start=1632727800000&end=1632736859999&limit=200",
+          "sha256": "393a1fafde6b8b745db7cfd46962cec7aaee04637cdeb4145e9c7e217e136e35"
+        },
+        "earlier_07_30_to_08_00_utc_spot_low_high_usdt": [
+          "3084.08",
+          "3101.37"
+        ],
+        "pre_cutoff_09_59_spot_close_usdt": "3089.42",
+        "limits": "Context only. Spot candles neither identify the product's oracle nor verify an account credit."
+      }
+    }
+  ],
+  "market_sources": {
+    "uniswap_math": "https://blog.uniswap.org/uniswap-v3-math-primer",
+    "uniswap_eth_factory_documentation": "https://developers.uniswap.org/docs/sdks/v3/guides/managing-liquidity/position-minting",
+    "uniswap_eth_factory_get_pool_responses": [
+      {
+        "file": "publicnode-uniswap-v3-factory-pools.json",
+        "url": "https://ethereum-rpc.publicnode.com/",
+        "sha256": "0859849da0d85abafb9fd582be04093023aa22e692a0d8656a29977bb0266ba6"
+      },
+      {
+        "file": "drpc-uniswap-v3-factory-pools.json",
+        "url": "https://eth.drpc.org",
+        "sha256": "817321f3184e9adc88963fb3ab8df0d3e47ca9748253f07ef09a3c47beb428d5"
+      }
+    ],
+    "amount_basis": "WETH has 18 decimals, USDT 6. The selected event's post-swap sqrtPriceX96 is squared and normalized to USDT per WETH.",
+    "method": "Eight final observed pre-cutoff swaps independently corroborated. Where no event exists in a bounded lookback, leave that fee tier blank. This reproduces historical pool states, with no claim of an issuer-selected pool, exact observation or payoff."
+  },
+  "original_ticket_verification": {
+    "case_date_is_posting_date_only": true,
+    "ticket_or_subscribed_quantity": null,
+    "actual_benchmark": null,
+    "actual_apy_and_duration": null,
+    "actual_expiry_or_product_clock_version": null,
+    "issuer_settlement_currency_and_price": null,
+    "reported_currency": "USDT",
+    "credited_amount_and_account_environment": null,
+    "documented_ticket_fees": null,
+    "net_pnl": null,
+    "qualification": "A dated issuer order or other original admission record with exact deposited quantity, benchmark, APY, day count, and expiry is required. Its completed status and effective proceeds must be matched to the same record, and any fee or rounding treatment and production environment must be verifiable."
+  }
+}

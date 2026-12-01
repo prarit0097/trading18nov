@@ -1,0 +1,456 @@
+{
+  "scope": "Pinned FMZ 2014 spot source. Four fixed first-ten-minute Binance BTC/USDT intervals on Dec 1 2020. Numeric distances treated as USDT. Each starts from 0.1 BTC inventory and 10,000 USDT. Execution models 250 ms entry receipt, immediate cancellation, price tick 0.01, size step 0.000001, 10 USDT notional floor and 5.9 bp fee. The depth model requires a preceding L5 snapshot within 250 ms and matching touch price and size for marketable quantities beyond the touch. A missing or insufficient depth match stops the run. No real trades were submitted.",
+  "source_document_sha256": "9289e40e25340ac47c2fe42e7aa57aeefcb16f38ae286c0c0648330534400c0d",
+  "source_script_sha256": "4065b608bcce98bf89ab68c11fcf0dadd32e123facba4f02ae19cd47d2c7307c",
+  "copies_sha256": "d53c9f420906c8089d5670e3a7d9f82d62f4956e0bec438ca8655fa205ebbebb",
+  "stage_sha256": "e4d2879bbae96d4845489efed4105836976d4171ca596ee6ced78b4ab778ae7b",
+  "archive_hashes": {
+    "feb-BTCUSDT-quotes.csv.gz": "d832a2b75b051dd0e0e99eff820caea48f4c280bb0529026fa73fc3376ad4db8",
+    "feb-BTCUSDT-trades.csv.gz": "54dd710fd851ff140ecde35ad6b6b078a2547fa40591c9f2e706be477e0fc55e"
+  },
+  "official_binance_signed_trades_sha256": "f4e20d6b2f12c74a707e5d964596cfebb596251b341dba14faf82e7ccdb2763b",
+  "verified_maker_ids": 1451,
+  "top_only_scenarios": [
+    {
+      "hour_utc": 10,
+      "exit_reason": "time-limit",
+      "ended_at_utc": "2020-12-01T10:10:00+00:00",
+      "market_fill_receipts": 516,
+      "signed_maker_trade_ids": 222,
+      "used_depth_levels": 0,
+      "modeled_partial_quote_orders": 51,
+      "source_close_log_count": 6,
+      "source_last_logged_profit": "0.4063",
+      "fees_usdt": "215.2104481745746996680168619",
+      "ending_delta_btc": "0.1787460000000000653",
+      "ending_cash_usdt": "6269.954696775424012988214143",
+      "closed_cash_change_usdt": null,
+      "depth_blocker": null,
+      "ending_account_marked_change_usdt": "-191.18498654457469964971186",
+      "ending_delta_vs_seed_hold_usdt": "-206.142986544574699649711857",
+      "within_scope_marked_drawdown_usdt": "191.18498654458017"
+    },
+    {
+      "hour_utc": 11,
+      "exit_reason": "time-limit",
+      "ended_at_utc": "2020-12-01T11:09:59.900000+00:00",
+      "market_fill_receipts": 502,
+      "signed_maker_trade_ids": 202,
+      "used_depth_levels": 0,
+      "modeled_partial_quote_orders": 55,
+      "source_close_log_count": 2,
+      "source_last_logged_profit": "0.1982",
+      "fees_usdt": "216.5012919994918019861418148",
+      "ending_delta_btc": "0.22592900000000005125",
+      "ending_cash_usdt": "5296.414945200507179480809192",
+      "closed_cash_change_usdt": null,
+      "depth_blocker": null,
+      "ending_account_marked_change_usdt": "-200.30014844949280202025331",
+      "ending_delta_vs_seed_hold_usdt": "-213.664148449491802020253308",
+      "within_scope_marked_drawdown_usdt": "208.31388205123403"
+    },
+    {
+      "hour_utc": 12,
+      "exit_reason": "time-limit",
+      "ended_at_utc": "2020-12-01T12:10:00+00:00",
+      "market_fill_receipts": 653,
+      "signed_maker_trade_ids": 382,
+      "used_depth_levels": 0,
+      "modeled_partial_quote_orders": 77,
+      "source_close_log_count": 16,
+      "source_last_logged_profit": "0.5095",
+      "fees_usdt": "220.5776773958632013987372706",
+      "ending_delta_btc": "0.14847200000000013225",
+      "ending_cash_usdt": "6847.248498824134237766271227",
+      "closed_cash_change_usdt": null,
+      "depth_blocker": null,
+      "ending_account_marked_change_usdt": "-272.20871885586319515410627",
+      "ending_delta_vs_seed_hold_usdt": "-270.789718855863195154106273",
+      "within_scope_marked_drawdown_usdt": "279.9384393570308"
+    },
+    {
+      "hour_utc": 13,
+      "exit_reason": "time-limit",
+      "ended_at_utc": "2020-12-01T13:10:00+00:00",
+      "market_fill_receipts": 893,
+      "signed_maker_trade_ids": 627,
+      "used_depth_levels": 0,
+      "modeled_partial_quote_orders": 108,
+      "source_close_log_count": 23,
+      "source_last_logged_profit": "0.6098",
+      "fees_usdt": "222.1281919402276028012216162",
+      "ending_delta_btc": "0.02629799999999985340",
+      "ending_cash_usdt": "9119.695372839775108904602790",
+      "closed_cash_change_usdt": null,
+      "depth_blocker": null,
+      "ending_account_marked_change_usdt": "-399.44950088022760258847321",
+      "ending_delta_vs_seed_hold_usdt": "-393.900500880227602588473210",
+      "within_scope_marked_drawdown_usdt": "407.20631990461516"
+    }
+  ],
+  "independent_depth_witness": {
+    "source_url": "https://datasets.tardis.dev/v1/binance/book_snapshot_5/2020/12/01/BTCUSDT.csv.gz",
+    "sha256": "106893912863504e0221466a5c6ed0376073d8f41a3bc555937c18fb4fb2e7b4",
+    "conditional_simulated_partial_submissions": 291,
+    "counts": {
+      "additional_size_at_reachable_levels": 267,
+      "no_more_size_within_limit_at_five_levels": 20,
+      "no_fresh_identical_touch": 4
+    },
+    "additional_size_examples": [
+      {
+        "hour_utc": 10,
+        "order_id": 12,
+        "receipt_us": 1606816811500000,
+        "depth_observed_us": 1606816811429935,
+        "limit": "19573.98",
+        "additional_visible_qty": "3.171401",
+        "unfilled_after_touch": "0.076193"
+      },
+      {
+        "hour_utc": 10,
+        "order_id": 32,
+        "receipt_us": 1606816834200000,
+        "depth_observed_us": 1606816834143072,
+        "limit": "19605.56",
+        "additional_visible_qty": "1.100500",
+        "unfilled_after_touch": "0.0195"
+      },
+      {
+        "hour_utc": 10,
+        "order_id": 34,
+        "receipt_us": 1606816836000000,
+        "depth_observed_us": 1606816835945052,
+        "limit": "19607.07",
+        "additional_visible_qty": "3.688651",
+        "unfilled_after_touch": "0.0257"
+      },
+      {
+        "hour_utc": 10,
+        "order_id": 38,
+        "receipt_us": 1606816839600000,
+        "depth_observed_us": 1606816839546215,
+        "limit": "19608.68",
+        "additional_visible_qty": "141.942771",
+        "unfilled_after_touch": "0.0433"
+      },
+      {
+        "hour_utc": 10,
+        "order_id": 40,
+        "receipt_us": 1606816841400000,
+        "depth_observed_us": 1606816841345790,
+        "limit": "19610.56",
+        "additional_visible_qty": "2.196241",
+        "unfilled_after_touch": "0.05998"
+      }
+    ],
+    "scope": "Join independent prior L5 snapshots at modeled receipt only when within 250 ms and the execution-side touch price and size match. This tests missing crossing depth, not market execution receipts."
+  },
+  "five_level_replay_receipt_sha256": "ecd1fd090f6f2847ce6559a9314f0cc8943e234998db06f57b79697628ae4a92",
+  "five_level_input_sha256": "eb66169f974ae81da2bbb22598bcfb43747e027a035ecad1ade77078b6102be6",
+  "five_level_scenarios": [
+    {
+      "hour_utc": 10,
+      "exit_reason": "source-flat",
+      "ended_at_utc": "2020-12-01T10:02:16.700000+00:00",
+      "market_fill_receipts": 85,
+      "signed_maker_trade_ids": 4,
+      "used_depth_levels": 26,
+      "modeled_partial_quote_orders": 0,
+      "source_close_log_count": 1,
+      "source_last_logged_profit": "0.0156",
+      "fees_usdt": "47.6726547042144003004775836",
+      "ending_delta_btc": "1.0E-17",
+      "ending_cash_usdt": "9963.125588135785404085962416",
+      "closed_cash_change_usdt": "-36.874411864214595914037584",
+      "depth_blocker": null,
+      "ending_account_marked_change_usdt": "-31.71241186421439974783758",
+      "ending_delta_vs_seed_hold_usdt": "-36.874411864214399747837584",
+      "within_scope_marked_drawdown_usdt": "33.0620200513149"
+    },
+    {
+      "hour_utc": 11,
+      "exit_reason": "unresolved-crossing-depth",
+      "ended_at_utc": "2020-12-01T11:02:16.500000+00:00",
+      "market_fill_receipts": 99,
+      "signed_maker_trade_ids": 9,
+      "used_depth_levels": 34,
+      "modeled_partial_quote_orders": 0,
+      "source_close_log_count": 0,
+      "source_last_logged_profit": null,
+      "fees_usdt": "47.2809677700149998836010417",
+      "ending_delta_btc": "0.244000000000000034",
+      "ending_cash_usdt": "5131.629109389984327973948958",
+      "closed_cash_change_usdt": null,
+      "depth_blocker": {
+        "decision": 1606820536250000,
+        "ack": 1606820536500000,
+        "price": "19786.19",
+        "quantity": "0.061",
+        "book": [
+          1606820536405816,
+          1606820536400000,
+          "book",
+          "19781.55",
+          "19781.56",
+          "2.178933",
+          "0.000967"
+        ],
+        "depth": [
+          1606820536405816,
+          1606820536400000,
+          "depth",
+          [
+            [
+              "19781.56",
+              "0.000967"
+            ],
+            [
+              "19781.97",
+              "0.0055"
+            ],
+            [
+              "19782.42",
+              "0.0055"
+            ],
+            [
+              "19782.56",
+              "0.00101"
+            ],
+            [
+              "19782.83",
+              "0.0055"
+            ]
+          ],
+          [
+            [
+              "19781.55",
+              "2.178933"
+            ],
+            [
+              "19781",
+              "0.0055"
+            ],
+            [
+              "19780.56",
+              "0.007122"
+            ],
+            [
+              "19780.46",
+              "0.769305"
+            ],
+            [
+              "19780.45",
+              "0.192495"
+            ]
+          ]
+        ]
+      },
+      "ending_account_marked_change_usdt": "-37.46869061001599945335104",
+      "ending_delta_vs_seed_hold_usdt": "-41.672690610014999453351042",
+      "within_scope_marked_drawdown_usdt": "40.4981288936251079"
+    },
+    {
+      "hour_utc": 12,
+      "exit_reason": "unresolved-crossing-depth",
+      "ended_at_utc": "2020-12-01T12:00:56.050000+00:00",
+      "market_fill_receipts": 65,
+      "signed_maker_trade_ids": 35,
+      "used_depth_levels": 15,
+      "modeled_partial_quote_orders": 0,
+      "source_close_log_count": 2,
+      "source_last_logged_profit": "0.0104",
+      "fees_usdt": "18.21121495859680040666090194",
+      "ending_delta_btc": "0.4765000000000000276",
+      "ending_cash_usdt": "739.076804721402665173653097",
+      "closed_cash_change_usdt": null,
+      "depth_blocker": {
+        "decision": 1606824055800000,
+        "ack": 1606824056050000,
+        "price": "19320.62",
+        "quantity": "0.1",
+        "book": [
+          1606824055782397,
+          1606824055649000,
+          "book",
+          "19320.72",
+          "19324.31",
+          "0.028048",
+          "0.035498"
+        ],
+        "depth": [
+          1606824055782397,
+          1606824055649000,
+          "depth",
+          [
+            [
+              "19324.31",
+              "0.035498"
+            ],
+            [
+              "19324.49",
+              "0.033064"
+            ],
+            [
+              "19325.63",
+              "0.074788"
+            ],
+            [
+              "19325.69",
+              "0.020969"
+            ],
+            [
+              "19325.84",
+              "2"
+            ]
+          ],
+          [
+            [
+              "19320.72",
+              "0.028048"
+            ],
+            [
+              "19320.16",
+              "0.021794"
+            ],
+            [
+              "19319.99",
+              "2"
+            ],
+            [
+              "19318.88",
+              "0.042776"
+            ],
+            [
+              "19318.87",
+              "2.652338"
+            ]
+          ]
+        ]
+      },
+      "ending_account_marked_change_usdt": "-65.02811527859680157447490",
+      "ending_delta_vs_seed_hold_usdt": "-54.600115278596801574474903",
+      "within_scope_marked_drawdown_usdt": "65.0281152785974"
+    },
+    {
+      "hour_utc": 13,
+      "exit_reason": "unresolved-crossing-depth",
+      "ended_at_utc": "2020-12-01T13:00:53.650000+00:00",
+      "market_fill_receipts": 47,
+      "signed_maker_trade_ids": 9,
+      "used_depth_levels": 24,
+      "modeled_partial_quote_orders": 0,
+      "source_close_log_count": 1,
+      "source_last_logged_profit": "0.0371",
+      "fees_usdt": "17.58825631500070023232372121",
+      "ending_delta_btc": "0.3810439999999999947",
+      "ending_cash_usdt": "2951.318635514999397174775278",
+      "closed_cash_change_usdt": null,
+      "depth_blocker": {
+        "decision": 1606827653400000,
+        "ack": 1606827653650000,
+        "price": "18430.72",
+        "quantity": "0.0953",
+        "book": [
+          1606827653285110,
+          1606827653277000,
+          "book",
+          "18327",
+          "18344.72",
+          "1.644225",
+          "0.013481"
+        ],
+        "depth": [
+          1606827653285110,
+          1606827653277000,
+          "depth",
+          [
+            [
+              "18344.72",
+              "0.013481"
+            ],
+            [
+              "18345.7",
+              "0.003"
+            ],
+            [
+              "18346.92",
+              "1.576"
+            ],
+            [
+              "18346.99",
+              "0.747421"
+            ],
+            [
+              "18347.65",
+              "0.001088"
+            ]
+          ],
+          [
+            [
+              "18327",
+              "1.644225"
+            ],
+            [
+              "18326.27",
+              "0.000546"
+            ],
+            [
+              "18326.06",
+              "0.006002"
+            ],
+            [
+              "18326",
+              "2.012835"
+            ],
+            [
+              "18325.99",
+              "0.003274"
+            ]
+          ]
+        ]
+      },
+      "ending_account_marked_change_usdt": "-87.72297648500069995832472",
+      "ending_delta_vs_seed_hold_usdt": "-65.287976485000699958324722",
+      "within_scope_marked_drawdown_usdt": "87.72297648500069995832472"
+    }
+  ],
+  "coverage": [
+    [
+      1847,
+      "Tested · conditional BTC spot inventory-restored cycle",
+      "Unchanged FMZ spot source closes one fully restored BTC/USDT inventory cycle using causal quote depth and signed prints. Three later fixed time slots stopped at missing depth and keep their inventory. The original 2014 venue conditions remain unknown."
+    ]
+  ],
+  "results": [
+    {
+      "id": 1847,
+      "group": "FMZ / legacy BTC spot reversal",
+      "market": "Binance BTC/USDT spot",
+      "quote_currency": "USDT",
+      "period": "2020-12-01 10:00–13:10 UTC",
+      "interval": "1 s clock / 250 ms receipt",
+      "exit": "Source close and starting balance restored in BTC",
+      "archive_interval": "Event stream",
+      "order_family": "Marketable and resting limits",
+      "trades": 1,
+      "unsettled": 3,
+      "gross_wins": 1,
+      "fee_wins": 0,
+      "net_wins": 0,
+      "gross": 10.798242839999805,
+      "fees": 47.6726547042144,
+      "after_fees": -36.87441186421459,
+      "net": -36.87441186421459,
+      "execution": 0,
+      "funding": 0,
+      "gross_dd": 0,
+      "fee_dd": 36.87441186421459,
+      "net_dd": 36.87441186421459,
+      "net_dd_pct": 0.0030840473269112697,
+      "realized_gross": 10.798242839999805,
+      "realized_after_fees": -36.87441186421459,
+      "realized_net": -36.87441186421459
+    }
+  ]
+}
