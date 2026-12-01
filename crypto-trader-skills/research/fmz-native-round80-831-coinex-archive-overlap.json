@@ -1,0 +1,695 @@
+{
+  "schema": "fmz_coinex_bch_archive_overlap_and_order_state_diagnostic_v1",
+  "coverage": [
+    [
+      831,
+      "Pending - executable CoinEx ETH/BCH archive and original preset",
+      "Official frontend month rules isolate May 2023 as its only trade-download overlap with observed CoinEx ETHBCH lifetime. ETHBCH and active BTCUSDT both received the same public export error across three domains. The original source has BCH-only sizing keys and can lose track of residual base after partial cancellations. No exact author venue/timeframe or historical paired entry and exit was recovered."
+    ]
+  ],
+  "results": [],
+  "metrics": {
+    "scored_trades": null,
+    "win_rate": null,
+    "gross_pnl": null,
+    "fee_adjusted_pnl": null,
+    "drawdown": null
+  },
+  "source": {
+    "catalogue_id": 831,
+    "author": "quant777",
+    "published_date": "2019-07-16",
+    "author_page": "https://www.fmz.com/strategy/157366",
+    "pinned_md": "https://raw.githubusercontent.com/fmzquant/strategies/7853bb2bf262c4567ac238d3552d97f0e50cb801/RSI%E7%BB%9F%E8%AE%A1%E5%A5%97%E5%88%A9%E7%AD%96%E7%95%A5.md",
+    "pinned_document_sha256": "6e961cda6ce0aff8ebce453c43fb5be201d0602ad68b5265c22be06fa242e27f",
+    "javascript_sha256": "fe44700e0efdff4e39e12f25c0999564a3b99e4f7f4041dbfe2061ab53e292ed",
+    "linked_parameter_page": "https://www.pcclean.io/8cut",
+    "scope": "The strategy makes directional spot buys, adds and sells. The amount is capped by available quote, using 1 BCH treasury and ATR(20). RSI(6) drives entry and liquidation. The author describes broad markets and timeframes in prose without a matching runtime preset in this revision. Source dictionaries cover only BTC_BCH, ETH_BCH, XRP_BCH, EOS_BCH, LTC_BCH, DASH_BCH, CET_BCH. The source does not bind CoinEx as its only historical deployment, and authored timeframe remains unknown.",
+    "fixture_market_gate": {
+      "ETH_BTC": {
+        "frames": 1,
+        "orderIntents": 0,
+        "tickerReads": 2
+      },
+      "BSV_BTC": {
+        "frames": 1,
+        "orderIntents": 0,
+        "tickerReads": 2
+      },
+      "BTC_USDT": {
+        "frames": 1,
+        "orderIntents": 0,
+        "tickerReads": 2
+      },
+      "ETH_USDT": {
+        "frames": 1,
+        "orderIntents": 0,
+        "tickerReads": 2
+      }
+    },
+    "sequential_multi_venue_clock": "The outer main loop runs each processor serially. Every active order path sleeps 120 seconds before reading status. A single lifecycle can block subsequent processors for multiple waits."
+  },
+  "exact_public_archive_window": {
+    "front_end": "https://www.coinex.com/en/markets/history",
+    "spot_minute_candles_first_ui_month": "2020-01",
+    "spot_trades_first_ui_month": "2023-05",
+    "type_and_utc_units": "The frontend passes SPOT and TRADE_HISTORY with market ETHBCH and UTC first of month as seconds on a GET. Minute bars use KLINE, DEAL_PRICE and MINUTE. The frontend builds advertised file names only after it receives a file URL.",
+    "exact_coinex_provider_metadata": {
+      "kaiko_legacy_exchange_slug": "cx",
+      "trade_start_time": "2019-04-08T02:46:04.29Z",
+      "trade_end_time": "2023-05-09T07:56:12.428Z",
+      "exchange_code": "cnex",
+      "exchange_pair_code": "ETHBCH",
+      "base_asset": "eth",
+      "quote_asset": "bch",
+      "kaiko_legacy_symbol": "ethbch",
+      "code": "eth-bch",
+      "class": "spot",
+      "metadata": null,
+      "trade_start_timestamp": 1554691564290,
+      "trade_end_timestamp": 1683618972428,
+      "trade_expiry_timestamp": null,
+      "trade_compressed_size": 0,
+      "trade_count": 11113398
+    },
+    "provider_scope": "Public Kaiko lookup dates show only first and last observed trade. The overlap is the May 2023 monthly partition in the current frontend, not a proven downloadable file or supported 2019 strategy setting.",
+    "probe_receipts": [
+      {
+        "name": "www.coinex.com-ETHBCH-2023-05-TRADE_HISTORY",
+        "endpoint": "https://www.coinex.com/res/system/historical-data",
+        "request": {
+          "market_type": "SPOT",
+          "type": "TRADE_HISTORY",
+          "market": "ETHBCH",
+          "start_time": 1682899200
+        },
+        "http": 200,
+        "code": 233,
+        "message": "market not found: {}",
+        "decoded_bytes": 60,
+        "sha256": "c92095cdbb525f4b604ecf1ad545b7a859ffd1b80846c546c939c4388a6d3bb1",
+        "file_url": false
+      },
+      {
+        "name": "www.coinex.com-ETHBCH-2023-05-KLINE",
+        "endpoint": "https://www.coinex.com/res/system/historical-data",
+        "request": {
+          "market_type": "SPOT",
+          "type": "KLINE",
+          "market": "ETHBCH",
+          "start_time": 1682899200,
+          "kline_type": "DEAL_PRICE",
+          "kline_interval": "MINUTE"
+        },
+        "http": 200,
+        "code": 233,
+        "message": "market not found: {}",
+        "decoded_bytes": 60,
+        "sha256": "c92095cdbb525f4b604ecf1ad545b7a859ffd1b80846c546c939c4388a6d3bb1",
+        "file_url": false
+      },
+      {
+        "name": "www.coinex.com-ETHBCH-2023-04-KLINE",
+        "endpoint": "https://www.coinex.com/res/system/historical-data",
+        "request": {
+          "market_type": "SPOT",
+          "type": "KLINE",
+          "market": "ETHBCH",
+          "start_time": 1680307200,
+          "kline_type": "DEAL_PRICE",
+          "kline_interval": "MINUTE"
+        },
+        "http": 200,
+        "code": 233,
+        "message": "market not found: {}",
+        "decoded_bytes": 60,
+        "sha256": "c92095cdbb525f4b604ecf1ad545b7a859ffd1b80846c546c939c4388a6d3bb1",
+        "file_url": false
+      },
+      {
+        "name": "www.coinex.com-ETHBCH-2020-01-KLINE",
+        "endpoint": "https://www.coinex.com/res/system/historical-data",
+        "request": {
+          "market_type": "SPOT",
+          "type": "KLINE",
+          "market": "ETHBCH",
+          "start_time": 1577836800,
+          "kline_type": "DEAL_PRICE",
+          "kline_interval": "MINUTE"
+        },
+        "http": 200,
+        "code": 233,
+        "message": "market not found: {}",
+        "decoded_bytes": 60,
+        "sha256": "c92095cdbb525f4b604ecf1ad545b7a859ffd1b80846c546c939c4388a6d3bb1",
+        "file_url": false
+      },
+      {
+        "name": "www.coinex.com-BTCUSDT-2023-05-TRADE_HISTORY",
+        "endpoint": "https://www.coinex.com/res/system/historical-data",
+        "request": {
+          "market_type": "SPOT",
+          "type": "TRADE_HISTORY",
+          "market": "BTCUSDT",
+          "start_time": 1682899200
+        },
+        "http": 200,
+        "code": 233,
+        "message": "market not found: {}",
+        "decoded_bytes": 60,
+        "sha256": "c92095cdbb525f4b604ecf1ad545b7a859ffd1b80846c546c939c4388a6d3bb1",
+        "file_url": false
+      },
+      {
+        "name": "www.coinex.com-BTCUSDT-2023-05-KLINE",
+        "endpoint": "https://www.coinex.com/res/system/historical-data",
+        "request": {
+          "market_type": "SPOT",
+          "type": "KLINE",
+          "market": "BTCUSDT",
+          "start_time": 1682899200,
+          "kline_type": "DEAL_PRICE",
+          "kline_interval": "MINUTE"
+        },
+        "http": 200,
+        "code": 233,
+        "message": "market not found: {}",
+        "decoded_bytes": 60,
+        "sha256": "c92095cdbb525f4b604ecf1ad545b7a859ffd1b80846c546c939c4388a6d3bb1",
+        "file_url": false
+      },
+      {
+        "name": "www.coinex.com-BTCUSDT-2023-04-KLINE",
+        "endpoint": "https://www.coinex.com/res/system/historical-data",
+        "request": {
+          "market_type": "SPOT",
+          "type": "KLINE",
+          "market": "BTCUSDT",
+          "start_time": 1680307200,
+          "kline_type": "DEAL_PRICE",
+          "kline_interval": "MINUTE"
+        },
+        "http": 200,
+        "code": 233,
+        "message": "market not found: {}",
+        "decoded_bytes": 60,
+        "sha256": "c92095cdbb525f4b604ecf1ad545b7a859ffd1b80846c546c939c4388a6d3bb1",
+        "file_url": false
+      },
+      {
+        "name": "www.coinex.com-BTCUSDT-2020-01-KLINE",
+        "endpoint": "https://www.coinex.com/res/system/historical-data",
+        "request": {
+          "market_type": "SPOT",
+          "type": "KLINE",
+          "market": "BTCUSDT",
+          "start_time": 1577836800,
+          "kline_type": "DEAL_PRICE",
+          "kline_interval": "MINUTE"
+        },
+        "http": 200,
+        "code": 233,
+        "message": "market not found: {}",
+        "decoded_bytes": 60,
+        "sha256": "c92095cdbb525f4b604ecf1ad545b7a859ffd1b80846c546c939c4388a6d3bb1",
+        "file_url": false
+      },
+      {
+        "name": "www.coinex.zone-ETHBCH-2023-05-TRADE_HISTORY",
+        "endpoint": "https://www.coinex.zone/res/system/historical-data",
+        "request": {
+          "market_type": "SPOT",
+          "type": "TRADE_HISTORY",
+          "market": "ETHBCH",
+          "start_time": 1682899200
+        },
+        "http": 200,
+        "code": 233,
+        "message": "market not found: {}",
+        "decoded_bytes": 60,
+        "sha256": "c92095cdbb525f4b604ecf1ad545b7a859ffd1b80846c546c939c4388a6d3bb1",
+        "file_url": false
+      },
+      {
+        "name": "www.coinex.zone-ETHBCH-2023-05-KLINE",
+        "endpoint": "https://www.coinex.zone/res/system/historical-data",
+        "request": {
+          "market_type": "SPOT",
+          "type": "KLINE",
+          "market": "ETHBCH",
+          "start_time": 1682899200,
+          "kline_type": "DEAL_PRICE",
+          "kline_interval": "MINUTE"
+        },
+        "http": 200,
+        "code": 233,
+        "message": "market not found: {}",
+        "decoded_bytes": 60,
+        "sha256": "c92095cdbb525f4b604ecf1ad545b7a859ffd1b80846c546c939c4388a6d3bb1",
+        "file_url": false
+      },
+      {
+        "name": "www.coinex.zone-ETHBCH-2023-04-KLINE",
+        "endpoint": "https://www.coinex.zone/res/system/historical-data",
+        "request": {
+          "market_type": "SPOT",
+          "type": "KLINE",
+          "market": "ETHBCH",
+          "start_time": 1680307200,
+          "kline_type": "DEAL_PRICE",
+          "kline_interval": "MINUTE"
+        },
+        "http": 200,
+        "code": 233,
+        "message": "market not found: {}",
+        "decoded_bytes": 60,
+        "sha256": "c92095cdbb525f4b604ecf1ad545b7a859ffd1b80846c546c939c4388a6d3bb1",
+        "file_url": false
+      },
+      {
+        "name": "www.coinex.zone-ETHBCH-2020-01-KLINE",
+        "endpoint": "https://www.coinex.zone/res/system/historical-data",
+        "request": {
+          "market_type": "SPOT",
+          "type": "KLINE",
+          "market": "ETHBCH",
+          "start_time": 1577836800,
+          "kline_type": "DEAL_PRICE",
+          "kline_interval": "MINUTE"
+        },
+        "http": 200,
+        "code": 233,
+        "message": "market not found: {}",
+        "decoded_bytes": 60,
+        "sha256": "c92095cdbb525f4b604ecf1ad545b7a859ffd1b80846c546c939c4388a6d3bb1",
+        "file_url": false
+      },
+      {
+        "name": "www.coinex.zone-BTCUSDT-2023-05-TRADE_HISTORY",
+        "endpoint": "https://www.coinex.zone/res/system/historical-data",
+        "request": {
+          "market_type": "SPOT",
+          "type": "TRADE_HISTORY",
+          "market": "BTCUSDT",
+          "start_time": 1682899200
+        },
+        "http": 200,
+        "code": 233,
+        "message": "market not found: {}",
+        "decoded_bytes": 60,
+        "sha256": "c92095cdbb525f4b604ecf1ad545b7a859ffd1b80846c546c939c4388a6d3bb1",
+        "file_url": false
+      },
+      {
+        "name": "www.coinex.zone-BTCUSDT-2023-05-KLINE",
+        "endpoint": "https://www.coinex.zone/res/system/historical-data",
+        "request": {
+          "market_type": "SPOT",
+          "type": "KLINE",
+          "market": "BTCUSDT",
+          "start_time": 1682899200,
+          "kline_type": "DEAL_PRICE",
+          "kline_interval": "MINUTE"
+        },
+        "http": 200,
+        "code": 233,
+        "message": "market not found: {}",
+        "decoded_bytes": 60,
+        "sha256": "c92095cdbb525f4b604ecf1ad545b7a859ffd1b80846c546c939c4388a6d3bb1",
+        "file_url": false
+      },
+      {
+        "name": "www.coinex.zone-BTCUSDT-2023-04-KLINE",
+        "endpoint": "https://www.coinex.zone/res/system/historical-data",
+        "request": {
+          "market_type": "SPOT",
+          "type": "KLINE",
+          "market": "BTCUSDT",
+          "start_time": 1680307200,
+          "kline_type": "DEAL_PRICE",
+          "kline_interval": "MINUTE"
+        },
+        "http": 200,
+        "code": 233,
+        "message": "market not found: {}",
+        "decoded_bytes": 60,
+        "sha256": "c92095cdbb525f4b604ecf1ad545b7a859ffd1b80846c546c939c4388a6d3bb1",
+        "file_url": false
+      },
+      {
+        "name": "www.coinex.zone-BTCUSDT-2020-01-KLINE",
+        "endpoint": "https://www.coinex.zone/res/system/historical-data",
+        "request": {
+          "market_type": "SPOT",
+          "type": "KLINE",
+          "market": "BTCUSDT",
+          "start_time": 1577836800,
+          "kline_type": "DEAL_PRICE",
+          "kline_interval": "MINUTE"
+        },
+        "http": 200,
+        "code": 233,
+        "message": "market not found: {}",
+        "decoded_bytes": 60,
+        "sha256": "c92095cdbb525f4b604ecf1ad545b7a859ffd1b80846c546c939c4388a6d3bb1",
+        "file_url": false
+      },
+      {
+        "name": "www.coinex.network-ETHBCH-2023-05-TRADE_HISTORY",
+        "endpoint": "https://www.coinex.network/res/system/historical-data",
+        "request": {
+          "market_type": "SPOT",
+          "type": "TRADE_HISTORY",
+          "market": "ETHBCH",
+          "start_time": 1682899200
+        },
+        "http": 200,
+        "code": 233,
+        "message": "market not found: {}",
+        "decoded_bytes": 60,
+        "sha256": "c92095cdbb525f4b604ecf1ad545b7a859ffd1b80846c546c939c4388a6d3bb1",
+        "file_url": false
+      },
+      {
+        "name": "www.coinex.network-ETHBCH-2023-05-KLINE",
+        "endpoint": "https://www.coinex.network/res/system/historical-data",
+        "request": {
+          "market_type": "SPOT",
+          "type": "KLINE",
+          "market": "ETHBCH",
+          "start_time": 1682899200,
+          "kline_type": "DEAL_PRICE",
+          "kline_interval": "MINUTE"
+        },
+        "http": 200,
+        "code": 233,
+        "message": "market not found: {}",
+        "decoded_bytes": 60,
+        "sha256": "c92095cdbb525f4b604ecf1ad545b7a859ffd1b80846c546c939c4388a6d3bb1",
+        "file_url": false
+      },
+      {
+        "name": "www.coinex.network-ETHBCH-2023-04-KLINE",
+        "endpoint": "https://www.coinex.network/res/system/historical-data",
+        "request": {
+          "market_type": "SPOT",
+          "type": "KLINE",
+          "market": "ETHBCH",
+          "start_time": 1680307200,
+          "kline_type": "DEAL_PRICE",
+          "kline_interval": "MINUTE"
+        },
+        "http": 200,
+        "code": 233,
+        "message": "market not found: {}",
+        "decoded_bytes": 60,
+        "sha256": "c92095cdbb525f4b604ecf1ad545b7a859ffd1b80846c546c939c4388a6d3bb1",
+        "file_url": false
+      },
+      {
+        "name": "www.coinex.network-ETHBCH-2020-01-KLINE",
+        "endpoint": "https://www.coinex.network/res/system/historical-data",
+        "request": {
+          "market_type": "SPOT",
+          "type": "KLINE",
+          "market": "ETHBCH",
+          "start_time": 1577836800,
+          "kline_type": "DEAL_PRICE",
+          "kline_interval": "MINUTE"
+        },
+        "http": 200,
+        "code": 233,
+        "message": "market not found: {}",
+        "decoded_bytes": 60,
+        "sha256": "c92095cdbb525f4b604ecf1ad545b7a859ffd1b80846c546c939c4388a6d3bb1",
+        "file_url": false
+      },
+      {
+        "name": "www.coinex.network-BTCUSDT-2023-05-TRADE_HISTORY",
+        "endpoint": "https://www.coinex.network/res/system/historical-data",
+        "request": {
+          "market_type": "SPOT",
+          "type": "TRADE_HISTORY",
+          "market": "BTCUSDT",
+          "start_time": 1682899200
+        },
+        "http": 200,
+        "code": 233,
+        "message": "market not found: {}",
+        "decoded_bytes": 60,
+        "sha256": "c92095cdbb525f4b604ecf1ad545b7a859ffd1b80846c546c939c4388a6d3bb1",
+        "file_url": false
+      },
+      {
+        "name": "www.coinex.network-BTCUSDT-2023-05-KLINE",
+        "endpoint": "https://www.coinex.network/res/system/historical-data",
+        "request": {
+          "market_type": "SPOT",
+          "type": "KLINE",
+          "market": "BTCUSDT",
+          "start_time": 1682899200,
+          "kline_type": "DEAL_PRICE",
+          "kline_interval": "MINUTE"
+        },
+        "http": 200,
+        "code": 233,
+        "message": "market not found: {}",
+        "decoded_bytes": 60,
+        "sha256": "c92095cdbb525f4b604ecf1ad545b7a859ffd1b80846c546c939c4388a6d3bb1",
+        "file_url": false
+      },
+      {
+        "name": "www.coinex.network-BTCUSDT-2023-04-KLINE",
+        "endpoint": "https://www.coinex.network/res/system/historical-data",
+        "request": {
+          "market_type": "SPOT",
+          "type": "KLINE",
+          "market": "BTCUSDT",
+          "start_time": 1680307200,
+          "kline_type": "DEAL_PRICE",
+          "kline_interval": "MINUTE"
+        },
+        "http": 200,
+        "code": 233,
+        "message": "market not found: {}",
+        "decoded_bytes": 60,
+        "sha256": "c92095cdbb525f4b604ecf1ad545b7a859ffd1b80846c546c939c4388a6d3bb1",
+        "file_url": false
+      },
+      {
+        "name": "www.coinex.network-BTCUSDT-2020-01-KLINE",
+        "endpoint": "https://www.coinex.network/res/system/historical-data",
+        "request": {
+          "market_type": "SPOT",
+          "type": "KLINE",
+          "market": "BTCUSDT",
+          "start_time": 1577836800,
+          "kline_type": "DEAL_PRICE",
+          "kline_interval": "MINUTE"
+        },
+        "http": 200,
+        "code": 233,
+        "message": "market not found: {}",
+        "decoded_bytes": 60,
+        "sha256": "c92095cdbb525f4b604ecf1ad545b7a859ffd1b80846c546c939c4388a6d3bb1",
+        "file_url": false
+      }
+    ],
+    "active_control_limit": "The same code and body on BTCUSDT means these responses are not evidence that the ETHBCH file does not exist.",
+    "inputs_sha256": {
+      "coinex-history-r57.js": "5a4b7ad0356702bfbf1f03e4bacf5e9c6745a9070f08eb09aed724b799f11c2a",
+      "coinex-app-base.js": "1cadbcf6d9b8038b168f77389d3d9ceac5a3f9e57a2599d2419ecca9b9e30b22",
+      "kaiko-eth-bch.json": "3232de2d572af144f6bac35582d127ea7336a2687da8b68b54d52c746e9eaa7e"
+    }
+  },
+  "additional_venue_receipts": {
+    "official_legacy_docs": [
+      {
+        "name": "legacy-markets",
+        "url": "https://github.com/coinexcom/coinex_exchange_api/wiki/020market",
+        "status": 200,
+        "sha256": "07df420d6e8494f3a5594e03afef7c2bbbd9bad04296af49b6c6c3da6ce93c0f",
+        "main_example_markets": [
+          "ETHBCH",
+          "LTCBCH"
+        ],
+        "examples_count": 1
+      },
+      {
+        "name": "legacy-depth-example",
+        "url": "https://github.com/coinexcom/coinex_exchange_api/wiki/022depth",
+        "status": 200,
+        "sha256": "8ba70fc5d89975d756d8bee7916d15eec1298bffcd8e36afc5adb6bbca411d21",
+        "main_example_markets": [],
+        "examples_count": 1
+      },
+      {
+        "name": "legacy-prints-example",
+        "url": "https://github.com/coinexcom/coinex_exchange_api/wiki/023deals",
+        "status": 200,
+        "sha256": "4b0c45c2c71ef585c0c7570587f4fce1f46e1852238ab7ceea0de5eb7be344c7",
+        "main_example_markets": [
+          "BCHBTC"
+        ],
+        "examples_count": 1
+      },
+      {
+        "name": "legacy-fee-example",
+        "url": "https://github.com/coinexcom/coinex_exchange_api/wiki/069market_fee",
+        "status": 200,
+        "sha256": "1165c462a21741e6ab55b7d6b9311bee5bc2155df00540b4ac5a78824be25c92",
+        "main_example_markets": [],
+        "examples_count": 1
+      }
+    ],
+    "published_2019_market_list_scope": "Official CoinEx market list documentation names ETHBCH as a March 2019 example. Its trade example uses BCHBTC, a different instrument. The legacy code samples do not provide continuous same-instrument quotes and prints.",
+    "failed_backfill_probes": [
+      {
+        "name": "source831.md",
+        "status": 200,
+        "bytes": 13547,
+        "url": "https://raw.githubusercontent.com/fmzquant/strategies/7853bb2bf262c4567ac238d3552d97f0e50cb801/RSI%E7%BB%9F%E8%AE%A1%E5%A5%97%E5%88%A9%E7%AD%96%E7%95%A5.md",
+        "sha256": "6e961cda6ce0aff8ebce453c43fb5be201d0602ad68b5265c22be06fa242e27f"
+      },
+      {
+        "name": "fmz-publisher831.body",
+        "status": 200,
+        "bytes": 676992,
+        "url": "https://www.fmz.com/strategy/157366",
+        "sha256": "ad1a941f78e7225e25134879478331c298f646e80e30ce6e3829b2c307cbed7a"
+      },
+      {
+        "name": "author-config-live.body",
+        "status": 404,
+        "bytes": 1249,
+        "url": "https://www.pcclean.io/8cut",
+        "sha256": "679e7e62b81267c93d0778083ae0fd0efe24172ff0ac581835b54165b3d9ed43"
+      },
+      {
+        "name": "author-short-archive.body",
+        "error": "ConnectTimeout",
+        "url": "https://archive.org/wayback/available?url=http%3A%2F%2Fwww.pcclean.io%2F8cut&timestamp=20190716"
+      },
+      {
+        "name": "author-rsi-archive.body",
+        "error": "ConnectTimeout",
+        "url": "https://web.archive.org/cdx/search/cdx?url=pcclean.io%2F%2A&matchType=domain&filter=urlkey%3A.*rsi.*&from=2018&to=2022&output=json&limit=60"
+      },
+      {
+        "name": "github-official-coinex-wiki.body",
+        "status": 404,
+        "bytes": 14,
+        "url": "https://raw.githubusercontent.com/wiki/coinexcom/coinex_exchange_api/020market.md",
+        "sha256": "d5558cd419c8d46bdc958064cb97f963d1ea793866414c025906ec15033512ed"
+      },
+      {
+        "name": "coinex-ethbch-help-search.body",
+        "status": 200,
+        "bytes": 228096,
+        "url": "https://support.coinex.com/api/v2/help_center/articles/search.json?query=ETH%2FBCH",
+        "sha256": "679d94aa51cbad332d3ff91a692cc3d450ef77024c996dffd932bb1e4b04741e",
+        "keys": [
+          "count",
+          "next_page",
+          "page",
+          "page_count",
+          "per_page",
+          "previous_page",
+          "results"
+        ],
+        "code": null,
+        "message": null,
+        "records": null
+      },
+      {
+        "name": "coinex-ethbch-current-market.body",
+        "status": 503,
+        "bytes": 162,
+        "url": "https://api.coinex.com/v2/spot/market?market=ETHBCH,BTCUSDT",
+        "sha256": "258c66556e2e065b0d04f6ae39a98fcf182e3e584cd0b7bdb20d0a395796347b"
+      },
+      {
+        "name": "coinex-active-current-market.body",
+        "status": 503,
+        "bytes": 162,
+        "url": "https://api.coinex.com/v2/spot/market?market=BTCUSDT",
+        "sha256": "258c66556e2e065b0d04f6ae39a98fcf182e3e584cd0b7bdb20d0a395796347b"
+      },
+      {
+        "name": "coinex-public-v1-historical-candles.body",
+        "status": 503,
+        "bytes": 162,
+        "url": "https://api.coinex.com/v1/market/kline?market=ETHBCH&type=1min&limit=1000",
+        "sha256": "258c66556e2e065b0d04f6ae39a98fcf182e3e584cd0b7bdb20d0a395796347b"
+      },
+      {
+        "name": "coinex-ethbch-status-control.body",
+        "status": 404,
+        "bytes": 207,
+        "url": "https://www.coinex.com/res/market/market-info?market=ETHBCH",
+        "sha256": "e9639e3c4681ce85f852fbac48e2eeee5ba51296dbfec57c200d59b76237ab80"
+      }
+    ],
+    "definite_meta_note": "Current public trading API returned HTTP 503 for both candidate and the BTCUSDT control. An unavailable or error-shaped response cannot establish absence of the old market. The separate 2020 CoinEx API response capture still verifies the ETHBCH currency orientation."
+  },
+  "source_lifecycle_checks": {
+    "scope": "Synthetic sandbox VM responses exercise source behavior and expose execution-record requirements. Neither these test fills nor their returns represent a market backtest.",
+    "limit_order_cached_same_poll": "Both entry rise and exit threshold are true for RSI(6) 59→61. The source submits a buy, sleeps 120 seconds, reads its fill, then submits a limit sell at the same previously cached Last without requesting a new ticker. The test includes one initialization ticker and one polling ticker.",
+    "entry_after_status_cancellation": {
+      "source_tracked_amount_eth": 0.06,
+      "fixture_account_after_cancel_eth": 0.08,
+      "reason": "The source reads order status before cancel and tracks the previous cumulative amount. The controlled cancel response adds a late fill and the source never rereads that order."
+    },
+    "remainder_below_strategy_minimum": {
+      "fixture_account_eth": 0.008,
+      "source_tracked_lots": 0,
+      "source_strict_min_eth": "0.01",
+      "dated_2020_venue_min_eth": "0.005",
+      "reason": "The local lots are discarded even when the unsold quantity is above the 2020 captured venue minimum."
+    },
+    "partial_market_exit": {
+      "fixture_account_eth": 0.03,
+      "source_tracked_lots": 0,
+      "recorded_history_realamount": -1,
+      "reason": "After the fallback market order returns a partial receipt, the source adds approximate profit for the reported fill, never reconciles the remaining inventory, and drops the local lot."
+    }
+  },
+  "conditional_fee_illustration": {
+    "prior_source_for_CoinEx_rate_capture": "https://github.com/ccxt/ccxt/issues/8137",
+    "capture_date": "2020-12-20",
+    "given_inputs": {
+      "amount_eth": "0.06",
+      "buy_bch_per_eth": "2",
+      "sell_bch_per_eth": "2.005",
+      "source_bookkeeping_fee_each_side_fraction": "0.0005",
+      "2020_CoinEx_v1_market_info_maker_taker_fraction": "0.002"
+    },
+    "diagnostic_bch": {
+      "gross": "0.00030",
+      "source_formula": "0.000179850",
+      "at_2020_captured_rate_with_both_costs_valued_in_BCH": "-0.00018060"
+    },
+    "limits": "Two exact arithmetic checks over supplied fills only. Minimum and fees correspond to a dated 2020 market metadata capture. Account fee tier, fee asset, rebates and July 2019 paid amounts remain unverified. Source rate is approximate P&L bookkeeping."
+  },
+  "public_references": {
+    "legacy_coinex_public_api": "https://docs.coinex.com/api/v1/spot/",
+    "coinex_current_deal_timestamp_and_side": "https://docs.coinex.com/api/v2/spot/market/http/list-market-deals",
+    "coinex_current_depth_timestamp": "https://docs.coinex.com/api/v2/spot/market/http/list-market-depth",
+    "historical_provider_reference": "https://instruments.kaiko.com/api/v1/instruments?limit=200&offset=0&include_total=false&base_asset=eth&quote_asset=bch&class=spot"
+  },
+  "remaining_requirements": "Recover a source-compatible ETH/BCH market and timeframe, causal bid/ask and trade prints or an execution tape sufficient to reconstruct both limit windows, confirmed terminal fills after cancel, exact portfolio cash and inventory, and actual fee rules. A market adaptation would need a dated authored quantity, price precision and quote treasury preset. The undeclared alternatives do not justify scoring the original.",
+  "reproduction": {
+    "commands": [
+      "node verify_831_lifecycle.cjs scratch",
+      "python collect_831_coinex_archive.py",
+      "python verify_831_archive_frontend.py scratch"
+    ],
+    "runtime_report_sha256": "d3db92dfc6a76b7b6b5878d5bdeed15b276f43ec4f53dae0d8c7b029b2d614db",
+    "archive_report_sha256": "62380d4786df91a59c18086eae72952ef45a94aa695ac7fddfde9a4243754947",
+    "published_script_sha256": {
+      "collect_831_coinex_archive.py": "dff16cfffe898a6f8f4f4af78ebbc91936e1d2db51e03760155c8497053203a0",
+      "verify_831_archive_frontend.py": "7ecece28fd3d2218eed1d6a49daacbf9230302780bdba27f37352fc0d8c283c4",
+      "verify_831_lifecycle.cjs": "a5a2f11953ff79ca24fa61156a130217ba6fbdf120e03d90f73f02b8b263d06d"
+    }
+  }
+}

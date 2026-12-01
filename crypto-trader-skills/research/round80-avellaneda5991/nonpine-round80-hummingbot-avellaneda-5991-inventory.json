@@ -1,0 +1,779 @@
+{
+  "coverage": [
+    [
+      5991,
+      "Pending \u00b7 exact source session replay, matched level and open ETH residual",
+      "The declared ETHBTC replay matched all 132 model fills to Binance trade IDs and the first complete 0.1000 ETH FIFO level to native trade frames. Native timeout canceled the last order, but the portfolio never returned to its opening quantity and held +0.2253 ETH at the end. No closed-account strategy score."
+    ]
+  ],
+  "results": [],
+  "source_commit": "3351adad0a09f6a57a202219d3e52fe794672421",
+  "upstream_sources": {
+    "avellaneda_market_making.pyx": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy/avellaneda_market_making/avellaneda_market_making.pyx",
+      "sha256": "68b5ab69ce91ecd0cec5772c137d8d48c27f889b218b46eb1f8430e86878e040"
+    },
+    "avellaneda_market_making_config_map_pydantic.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy/avellaneda_market_making/avellaneda_market_making_config_map_pydantic.py",
+      "sha256": "fcd91d9fb8766201e0dc3e5492fe98b6688b7658d8afa2d5bb5d13e6accba554"
+    },
+    "start.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy/avellaneda_market_making/start.py",
+      "sha256": "631f78261bfec73d1ceaecbeeb0bf830a8840e9a37c7499271a324430ba90dfd"
+    },
+    "test_avellaneda_market_making_start.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/test/hummingbot/strategy/avellaneda_market_making/test_avellaneda_market_making_start.py",
+      "sha256": "1690f393d13b92ff84247fc56fa4e4b23250352500420bfbea27b29883e737c5"
+    },
+    "test_config.yml": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/test/hummingbot/strategy/avellaneda_market_making/test_config.yml",
+      "sha256": "e7f15de3b92627ec9f09ebb47e856850f6f9c826795bc8e5ac8d2900e9eb6a34"
+    },
+    "conditional_execution_state.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy/conditional_execution_state.py",
+      "sha256": "08e950391b3de8e8de48e83591a7a9e8e648c4b96412a5fe5b874a7565435614"
+    },
+    "ring_buffer.pyx": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy/__utils__/ring_buffer.pyx",
+      "sha256": "8178d67966dc34511c80131f1addce2e8efdb31dc19e66fe09df4986c2bac97b"
+    },
+    "base_trailing_indicator.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy/__utils__/trailing_indicators/base_trailing_indicator.py",
+      "sha256": "5ff5786ba7b5d8e57094f7fecdb126a373a9bb87e693c9e3bd38a15377bcf00f"
+    },
+    "instant_volatility.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy/__utils__/trailing_indicators/instant_volatility.py",
+      "sha256": "50aff6bd95b3969a24181a060515ff1446a002836dd35c275e4acda3bc3b9d3f"
+    },
+    "trading_intensity.pyx": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy/__utils__/trailing_indicators/trading_intensity.pyx",
+      "sha256": "7b0b2ac256e3fb30723bb63b49fb13ab4395a97a0fa12183caba071d21ab43cc"
+    },
+    "connector_base.pyx": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/connector/connector_base.pyx",
+      "sha256": "81a8b6af73c59f524630c6784a9d7855d8474be8c6172fd605df0aa311c65010"
+    },
+    "market_trading_pair_tuple.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy/market_trading_pair_tuple.py",
+      "sha256": "3b4567defd1847e7a7a11b5dc4cbe8dbc4d6b97d55db8f080cb5551471a4219b"
+    },
+    "proposal_data_types.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy/perpetual_market_making/data_types.py",
+      "sha256": "77138d49b5b36e51be60a145ff51d3bdd3c4a977a481594cbc70212f07971b35"
+    }
+  },
+  "published_fixture": {
+    "authored_test_market": "ETH-BTC",
+    "authored_startup_settings": {
+      "exchange": "binance",
+      "order_amount": "60",
+      "order_refresh_time": "60",
+      "min_spread": "2",
+      "risk_factor": "1.11",
+      "order_amount_shape_factor": "0.33"
+    },
+    "timing_from_authored_fixture": {
+      "start_datetime": "2021-11-18 15:00:00",
+      "end_datetime": "2021-11-18 16:00:00"
+    },
+    "timing_timezone": "Naive datetime converted with host timezone by the exact scheduler. No author timezone published.",
+    "native_session_edges_confirmed": "start included, end excluded, off-window asks to cancel active orders",
+    "configured_levels": {
+      "order_levels": "4",
+      "level_distances": "1"
+    },
+    "hanging_orders_cancel_pct": "1",
+    "selected_active_defaults": {
+      "order_optimization_enabled": true,
+      "max_order_age": 1800.0,
+      "filled_order_delay": 60.0,
+      "inventory_target_base_pct": "50",
+      "add_transaction_costs": false,
+      "volatility_buffer_size": 200,
+      "trading_intensity_buffer_size": 200,
+      "order_override": null,
+      "should_wait_order_cancel_confirmation": true
+    },
+    "separate_yaml_fixture": {
+      "exchange": "binance",
+      "market": "COINALPHA-HBOT",
+      "execution_timeframe_mode": {
+        "start_time": "09:30:00",
+        "end_time": "16:00:00"
+      },
+      "order_amount": 10,
+      "order_optimization_enabled": true,
+      "risk_factor": 0.5,
+      "order_refresh_time": 60,
+      "inventory_target_base_pct": 50
+    }
+  },
+  "public_original_day_state": {
+    "official_raw_daily_prints": 216089,
+    "daily_first_last_ids": [
+      309541610,
+      309757698
+    ],
+    "utc_illustration_only": {
+      "prints_between_15_and_16_utc": 17165,
+      "begin_first_trade": "2021-11-18T15:00:00.914000+00:00",
+      "end_last_trade": "2021-11-18T15:59:59.712000+00:00",
+      "low_price_btc": "0.06978700",
+      "high_price_btc": "0.07047300"
+    },
+    "order_book_available_for_exact_day": false,
+    "free_access_probes": {
+      "Tardis Nov18 spot quotes and book_snapshot_5": "401 without subscription key",
+      "Binance Data Vision Nov18 spot bookTicker and bookDepth": "404"
+    }
+  },
+  "original_width_same_day": {
+    "day": "2021-11-01 15:00:00 through 15:59:59 UTC",
+    "official_trade_rows": 6226,
+    "top_book_rows_including_last_pre_open_quote": 17260,
+    "lowest_official_trade_price_btc": "0.07042200",
+    "highest_official_trade_price_btc": "0.07072900",
+    "lowest_observed_ask_btc": "0.07042",
+    "highest_observed_bid_btc": "0.070728",
+    "greatest_conditional_buy_limit_btc": "0.07002100",
+    "lowest_conditional_sell_limit_btc": "0.07112300",
+    "public_prices_ever_reached_any_projected_limit": false,
+    "interpretation": "The entire observed session price envelope stays inside every projected buy and sell limit. The check uses all published prints and books over this witness hour without relying on a guessed order lifetime or queue."
+  },
+  "additional_source_files": {
+    "trade_common.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/core/data_type/common.py",
+      "sha256": "b06a787e9ca30d07d9a319a1daa8bcdced727d5be84cacef32893c76e07b680b"
+    },
+    "exchange_base.pyx": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/connector/exchange_base.pyx",
+      "sha256": "59f690bb28a57eebc3f2285fc2fd14e05d833ec81c130cbd20db0f011b658ad2"
+    },
+    "binance_exchange.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/connector/exchange/binance/binance_exchange.py",
+      "sha256": "6a88ef4dfbe2dc53f3cf7f465b76454daa7626fc81822147928cb4f21e5d41f7"
+    }
+  },
+  "settings": {
+    "test_start": "2021-11-01T15:00:00+00:00",
+    "test_end": "2021-11-01T16:00:00+00:00",
+    "warmup_seconds": 600,
+    "admit_and_cancel_latency_us": 250000,
+    "source_parameters": {
+      "exchange": "binance",
+      "order_amount": "0.1000",
+      "order_refresh_time": "60",
+      "min_spread": "0",
+      "risk_factor": "1.11",
+      "order_amount_shape_factor": "0"
+    },
+    "levels": "SingleOrderLevelModel emits one quote each side",
+    "hanging_orders": "IgnoreHangingOrdersModel",
+    "original_controls_kept": "Risk factor 1.11, 60 s refresh/delay, price optimization with observed depth, 200 rolling indicator samples, one-hour interpretation.",
+    "starting_balances": {
+      "ETH": "240",
+      "BTC": "16.9110000"
+    },
+    "fee_wallet_BNB": "1",
+    "fee_rate": "0.00075",
+    "fee_model": "Regular-user 0.1% baseline, BNB deduction 25% discount, latest prior official BNBBTC trade for valuation. Fee units are modeled amounts. Private exchange fee and exact rounding were unavailable.",
+    "fee_source": "https://www.binance.com/en-AU/support/faq/detail/115000583311"
+  },
+  "replay_evidence": {
+    "counts": {
+      "admit": 87,
+      "cancel": 23,
+      "maker_would_cross": 9
+    },
+    "selected_result": "session ended before first closed cycle",
+    "native_post_session_cancellations": [
+      {
+        "event": "cancel",
+        "id": "order-95",
+        "ack_us": 1635782454250000
+      }
+    ],
+    "last_control_receipt_boundary_utc": "2021-11-01T16:00:55+00:00",
+    "outstanding_orders": [],
+    "end_balances": {
+      "ETH": "240.22530000",
+      "BTC": "16.8951032685000000"
+    },
+    "BNB_end_balance": "0.9601049478836390770059116309",
+    "amounts": {
+      "ETH_residual": "0.22530000",
+      "BTC_trade_cash": "-0.0158967315000000",
+      "BTC_fee_equivalent": "0.000346862367075000000",
+      "BNB_fee_units": "0.03989505211636092299408836950",
+      "spot_funding": "0",
+      "verified_native_trade_id_count": 132
+    },
+    "depth_volume_queries": {
+      "count": 190,
+      "beyond_best": 1
+    },
+    "marks": {
+      "gross_marked_trade_delta_BTC": "0.0000225159000000",
+      "fee_net_marked_trade_delta_BTC": "-0.000324346467075000000",
+      "max_marked_drawdown_delta_only_BTC": "0.000356258942075000000",
+      "net_marks_basis": "Inventory delta only, priced at public BBO with modeled paid BTC-equivalent fees. Existing wallet holdings, BNB balance drift, and hypothetical liquidation fees excluded."
+    },
+    "final_causal_book": {
+      "received": 1635782454420764,
+      "exchange": 1635782454411000,
+      "bid": "0.070658",
+      "ask": "0.070663",
+      "bid_qty": "0.0105",
+      "ask_qty": "3.95"
+    }
+  },
+  "first_isolated_FIFO_matched_level": {
+    "scope": "One fully paired ETH tranche inside a larger non-flat wallet. This is a fill-accounting diagnostic.",
+    "matched_at_utc": "2021-11-01T15:02:08.111651+00:00",
+    "amounts": {
+      "ETH_matched": "0.10000000",
+      "gross_BTC": "-0.0000031845000000",
+      "fees_BTC": "0.000010571238375000000",
+      "net_BTC": "-0.000013755738375000000"
+    },
+    "fills": [
+      {
+        "opening_order": "order-2",
+        "source_open_direction": "SELL",
+        "open_trade_id": 306440038,
+        "open_price": "0.07045900",
+        "open_model_us": 1635778800344335,
+        "closing_order": "order-3",
+        "close_trade_id": 306440231,
+        "close_price": "0.07049000",
+        "close_model_us": 1635778895146217,
+        "ETH_matched": "0.0108",
+        "gross_BTC": "-3.34800E-7",
+        "fees_BTC": "0.00000114168690000",
+        "net_BTC": "-0.00000147648690000"
+      },
+      {
+        "opening_order": "order-2",
+        "source_open_direction": "SELL",
+        "open_trade_id": 306440038,
+        "open_price": "0.07045900",
+        "open_model_us": 1635778800344335,
+        "closing_order": "order-3",
+        "close_trade_id": 306440232,
+        "close_price": "0.07049000",
+        "close_model_us": 1635778896378549,
+        "ETH_matched": "0.0029",
+        "gross_BTC": "-8.9900E-8",
+        "fees_BTC": "3.0656407500E-7",
+        "net_BTC": "-3.9646407500E-7"
+      },
+      {
+        "opening_order": "order-2",
+        "source_open_direction": "SELL",
+        "open_trade_id": 306440038,
+        "open_price": "0.07045900",
+        "open_model_us": 1635778800344335,
+        "closing_order": "order-3",
+        "close_trade_id": 306440241,
+        "close_price": "0.07049000",
+        "close_model_us": 1635778902941605,
+        "ETH_matched": "0.0018",
+        "gross_BTC": "-5.5800E-8",
+        "fees_BTC": "1.9028115000E-7",
+        "net_BTC": "-2.4608115000E-7"
+      },
+      {
+        "opening_order": "order-2",
+        "source_open_direction": "SELL",
+        "open_trade_id": 306440038,
+        "open_price": "0.07045900",
+        "open_model_us": 1635778800344335,
+        "closing_order": "order-5",
+        "close_trade_id": 306440277,
+        "close_price": "0.07049100",
+        "close_model_us": 1635778928111651,
+        "ETH_matched": "0.08450000",
+        "gross_BTC": "-0.0000027040000000",
+        "fees_BTC": "0.000008932706250000000",
+        "net_BTC": "-0.000011636706250000000"
+      }
+    ],
+    "raw_independent_receipts": {
+      "archives": {
+        "binance-ethbtc-native-899.jsonl.gz": {
+          "size_bytes": 60467,
+          "sha256": "4f0198424b3196e3181209cd0bf18d3b51efdb614ba80e5adeb4dba55a52b498",
+          "url": "https://api.tardis.dev/v1/data-feeds/binance?from=2021-11-01&offset=899&filters=%5B%7B%22channel%22%3A%22trade%22%2C%22symbols%22%3A%5B%22ethbtc%22%5D%7D%2C%7B%22channel%22%3A%22bookTicker%22%2C%22symbols%22%3A%5B%22ethbtc%22%5D%7D%2C%7B%22channel%22%3A%22depth%22%2C%22symbols%22%3A%5B%22ethbtc%22%5D%7D%5D",
+          "required_header": "Accept-Encoding: gzip"
+        },
+        "binance-ethbtc-native-900.jsonl.gz": {
+          "size_bytes": 53596,
+          "sha256": "9c8a3619cd4fe8dc534531590866569899a61db118b2638c84920916c1218e7d",
+          "url": "https://api.tardis.dev/v1/data-feeds/binance?from=2021-11-01&offset=900&filters=%5B%7B%22channel%22%3A%22trade%22%2C%22symbols%22%3A%5B%22ethbtc%22%5D%7D%2C%7B%22channel%22%3A%22bookTicker%22%2C%22symbols%22%3A%5B%22ethbtc%22%5D%7D%2C%7B%22channel%22%3A%22depth%22%2C%22symbols%22%3A%5B%22ethbtc%22%5D%7D%5D",
+          "required_header": "Accept-Encoding: gzip"
+        },
+        "binance-ethbtc-native-901.jsonl.gz": {
+          "size_bytes": 39882,
+          "sha256": "abb870fd9fa5eddc47246bb341ad2239050a002a4ef4a309f671e1dbb326ff82",
+          "url": "https://api.tardis.dev/v1/data-feeds/binance?from=2021-11-01&offset=901&filters=%5B%7B%22channel%22%3A%22trade%22%2C%22symbols%22%3A%5B%22ethbtc%22%5D%7D%2C%7B%22channel%22%3A%22bookTicker%22%2C%22symbols%22%3A%5B%22ethbtc%22%5D%7D%2C%7B%22channel%22%3A%22depth%22%2C%22symbols%22%3A%5B%22ethbtc%22%5D%7D%5D",
+          "required_header": "Accept-Encoding: gzip"
+        },
+        "binance-ethbtc-native-902.jsonl.gz": {
+          "size_bytes": 57212,
+          "sha256": "ce6d7e85592c36cc919853cbba2cd5b990afdae6bc442a6050e1ccb88447f7d2",
+          "url": "https://api.tardis.dev/v1/data-feeds/binance?from=2021-11-01&offset=902&filters=%5B%7B%22channel%22%3A%22trade%22%2C%22symbols%22%3A%5B%22ethbtc%22%5D%7D%2C%7B%22channel%22%3A%22bookTicker%22%2C%22symbols%22%3A%5B%22ethbtc%22%5D%7D%2C%7B%22channel%22%3A%22depth%22%2C%22symbols%22%3A%5B%22ethbtc%22%5D%7D%5D",
+          "required_header": "Accept-Encoding: gzip"
+        },
+        "binance-ethbtc-native-959.jsonl.gz": {
+          "size_bytes": 52905,
+          "sha256": "31e4b3cdce4d91f6415be6738d7166a92b9acca4bc19a64bd83bf25c010f2cdc",
+          "url": "https://api.tardis.dev/v1/data-feeds/binance?from=2021-11-01&offset=959&filters=%5B%7B%22channel%22%3A%22trade%22%2C%22symbols%22%3A%5B%22ethbtc%22%5D%7D%2C%7B%22channel%22%3A%22bookTicker%22%2C%22symbols%22%3A%5B%22ethbtc%22%5D%7D%2C%7B%22channel%22%3A%22depth%22%2C%22symbols%22%3A%5B%22ethbtc%22%5D%7D%5D",
+          "required_header": "Accept-Encoding: gzip"
+        },
+        "binance-ethbtc-native-960.jsonl.gz": {
+          "size_bytes": 51052,
+          "sha256": "ff1a1214226487f283f011db9aaa658c19b93ae8369330e58d8868caeb01a461",
+          "url": "https://api.tardis.dev/v1/data-feeds/binance?from=2021-11-01&offset=960&filters=%5B%7B%22channel%22%3A%22trade%22%2C%22symbols%22%3A%5B%22ethbtc%22%5D%7D%2C%7B%22channel%22%3A%22bookTicker%22%2C%22symbols%22%3A%5B%22ethbtc%22%5D%7D%2C%7B%22channel%22%3A%22depth%22%2C%22symbols%22%3A%5B%22ethbtc%22%5D%7D%5D",
+          "required_header": "Accept-Encoding: gzip"
+        }
+      },
+      "frame_matches": {
+        "306440038": {
+          "collector_time": "2021-11-01T15:00:00.3443359Z",
+          "frame": {
+            "e": "trade",
+            "E": 1635778800341,
+            "s": "ETHBTC",
+            "t": 306440038,
+            "p": "0.07046100",
+            "q": "0.42020000",
+            "b": 2406803540,
+            "a": 2406803530,
+            "T": 1635778800338,
+            "m": false,
+            "M": true
+          }
+        },
+        "306440231": {
+          "collector_time": "2021-11-01T15:01:35.1462172Z",
+          "frame": {
+            "e": "trade",
+            "E": 1635778895141,
+            "s": "ETHBTC",
+            "t": 306440231,
+            "p": "0.07048700",
+            "q": "0.01080000",
+            "b": 2406806936,
+            "a": 2406806939,
+            "T": 1635778895141,
+            "m": true,
+            "M": true
+          }
+        },
+        "306440232": {
+          "collector_time": "2021-11-01T15:01:36.3785496Z",
+          "frame": {
+            "e": "trade",
+            "E": 1635778896374,
+            "s": "ETHBTC",
+            "t": 306440232,
+            "p": "0.07048400",
+            "q": "0.00290000",
+            "b": 2406806933,
+            "a": 2406806977,
+            "T": 1635778896373,
+            "m": true,
+            "M": true
+          }
+        },
+        "306440241": {
+          "collector_time": "2021-11-01T15:01:42.9416054Z",
+          "frame": {
+            "e": "trade",
+            "E": 1635778902937,
+            "s": "ETHBTC",
+            "t": 306440241,
+            "p": "0.07048800",
+            "q": "0.00180000",
+            "b": 2406807184,
+            "a": 2406807187,
+            "T": 1635778902936,
+            "m": true,
+            "M": true
+          }
+        },
+        "306440277": {
+          "collector_time": "2021-11-01T15:02:08.1116514Z",
+          "frame": {
+            "e": "trade",
+            "E": 1635778928106,
+            "s": "ETHBTC",
+            "t": 306440277,
+            "p": "0.07048800",
+            "q": "0.16730000",
+            "b": 2406808146,
+            "a": 2406808159,
+            "T": 1635778928106,
+            "m": true,
+            "M": true
+          }
+        }
+      },
+      "independent_best_book_at_selected_acks": {
+        "order-2": {
+          "collector_time": "2021-11-01T14:59:59.8611612Z",
+          "frame": {
+            "u": 4405584455,
+            "s": "ETHBTC",
+            "b": "0.07044600",
+            "B": "0.04540000",
+            "a": "0.07045700",
+            "A": "0.89290000"
+          }
+        },
+        "order-3": {
+          "collector_time": "2021-11-01T15:01:00.8087027Z",
+          "frame": {
+            "u": 4405589286,
+            "s": "ETHBTC",
+            "b": "0.07049800",
+            "B": "5.05000000",
+            "a": "0.07049900",
+            "A": "0.82210000"
+          }
+        },
+        "order-5": {
+          "collector_time": "2021-11-01T15:02:02.2475262Z",
+          "frame": {
+            "u": 4405592730,
+            "s": "ETHBTC",
+            "b": "0.07049900",
+            "B": "3.77170000",
+            "a": "0.07050000",
+            "A": "1.90000000"
+          }
+        }
+      },
+      "selected_orders": {
+        "order-3": {
+          "event": "admit",
+          "id": "order-3",
+          "ack_us": 1635778861250000,
+          "decision_us": 1635778861000000,
+          "decision_book": {
+            "received": 1635778860845393,
+            "exchange": 1635778860840000,
+            "bid": "0.070498",
+            "ask": "0.070499",
+            "bid_qty": "5.05",
+            "ask_qty": "0.8221"
+          },
+          "book": {
+            "received": 1635778860845393,
+            "exchange": 1635778860840000,
+            "bid": "0.070498",
+            "ask": "0.070499",
+            "bid_qty": "5.05",
+            "ask_qty": "0.8221"
+          },
+          "wire": {
+            "symbol": "ETHBTC",
+            "side": "BUY",
+            "quantity": "0.10000000",
+            "type": "LIMIT_MAKER",
+            "newClientOrderId": "order-3",
+            "price": "0.07049000"
+          }
+        },
+        "order-5": {
+          "event": "admit",
+          "id": "order-5",
+          "ack_us": 1635778922250000,
+          "decision_us": 1635778922000000,
+          "decision_book": {
+            "received": 1635778921470038,
+            "exchange": 1635778921464000,
+            "bid": "0.070499",
+            "ask": "0.0705",
+            "bid_qty": "4.6936",
+            "ask_qty": "2.7926"
+          },
+          "book": {
+            "received": 1635778922070199,
+            "exchange": 1635778922064000,
+            "bid": "0.070499",
+            "ask": "0.0705",
+            "bid_qty": "4.6686",
+            "ask_qty": "2.7926"
+          },
+          "wire": {
+            "symbol": "ETHBTC",
+            "side": "BUY",
+            "quantity": "0.10000000",
+            "type": "LIMIT_MAKER",
+            "newClientOrderId": "order-5",
+            "price": "0.07049100"
+          }
+        },
+        "order-2": {
+          "event": "admit",
+          "id": "order-2",
+          "ack_us": 1635778800250000,
+          "decision_us": 1635778800000000,
+          "decision_book": {
+            "received": 1635778799919801,
+            "exchange": 1635778799915000,
+            "bid": "0.070446",
+            "ask": "0.070457",
+            "bid_qty": "0.0454",
+            "ask_qty": "0.8929"
+          },
+          "book": {
+            "received": 1635778799919801,
+            "exchange": 1635778799915000,
+            "bid": "0.070446",
+            "ask": "0.070457",
+            "bid_qty": "0.0454",
+            "ask_qty": "0.8929"
+          },
+          "wire": {
+            "symbol": "ETHBTC",
+            "side": "SELL",
+            "quantity": "0.10000000",
+            "type": "LIMIT_MAKER",
+            "newClientOrderId": "order-2",
+            "price": "0.07045900"
+          }
+        }
+      }
+    }
+  },
+  "whole_window_FIFO_only": {
+    "scope": "Allocations, not independent trade samples. Unmatched ETH remains exposed.",
+    "matched_amounts": {
+      "ETH_matched": "3.16300000",
+      "gross_BTC": "0.0000017534000000",
+      "fees_BTC": "0.000334938503400000000",
+      "net_BTC": "-0.000333185103400000000"
+    },
+    "matched_fragments": 125,
+    "open_lots": [
+      {
+        "order": "order-79",
+        "direction": "BUY",
+        "at_us": 1635781830019382,
+        "event_us": 1635781830014000,
+        "qty": "0.10000000",
+        "price": "0.07053300",
+        "printed_price": "0.070532",
+        "printed_qty": "0.2126",
+        "trade_id": 306445466,
+        "taker_side": "sell",
+        "fee_bnb": "0.0006063703576341127922971114168",
+        "fee_btc_equivalent": "0.000005289975000000000",
+        "bnb_conversion_trade": [
+          1635781829844000,
+          165936998,
+          "0.00872400",
+          "3.26000000"
+        ],
+        "ETH_inventory_delta": "0.52830000",
+        "BTC_cash_delta": "-0.0372736265000000",
+        "order_remaining": "0E-8",
+        "remaining": "0.02530000"
+      },
+      {
+        "order": "order-85",
+        "direction": "BUY",
+        "at_us": 1635782038040053,
+        "event_us": 1635782038035000,
+        "qty": "0.0262",
+        "price": "0.07052400",
+        "printed_price": "0.070518",
+        "printed_qty": "0.0262",
+        "trade_id": 306445741,
+        "taker_side": "sell",
+        "fee_bnb": "0.0001587759624197983501374885426",
+        "fee_btc_equivalent": "0.00000138579660000",
+        "bnb_conversion_trade": [
+          1635782037872000,
+          165937175,
+          "0.00872800",
+          "0.23000000"
+        ],
+        "ETH_inventory_delta": "0.35450000",
+        "BTC_cash_delta": "-0.0250171553000000",
+        "order_remaining": "0.07380000",
+        "remaining": "0.0262"
+      },
+      {
+        "order": "order-85",
+        "direction": "BUY",
+        "at_us": 1635782039089793,
+        "event_us": 1635782039084000,
+        "qty": "0.0065",
+        "price": "0.07052400",
+        "printed_price": "0.070518",
+        "printed_qty": "0.0065",
+        "trade_id": 306445742,
+        "taker_side": "sell",
+        "fee_bnb": "0.00003938195876288659793814432990",
+        "fee_btc_equivalent": "3.4380450000E-7",
+        "bnb_conversion_trade": [
+          1635782038404000,
+          165937179,
+          "0.00873000",
+          "0.09800000"
+        ],
+        "ETH_inventory_delta": "0.36100000",
+        "BTC_cash_delta": "-0.0254755613000000",
+        "order_remaining": "0.06730000",
+        "remaining": "0.0065"
+      },
+      {
+        "order": "order-85",
+        "direction": "BUY",
+        "at_us": 1635782044145140,
+        "event_us": 1635782044139000,
+        "qty": "0.0229",
+        "price": "0.07052400",
+        "printed_price": "0.07052",
+        "printed_qty": "0.0229",
+        "trade_id": 306445747,
+        "taker_side": "sell",
+        "fee_bnb": "0.0001387297789485740465009735425",
+        "fee_btc_equivalent": "0.00000121124970000",
+        "bnb_conversion_trade": [
+          1635782042928000,
+          165937184,
+          "0.00873100",
+          "0.14300000"
+        ],
+        "ETH_inventory_delta": "0.38390000",
+        "BTC_cash_delta": "-0.0270905609000000",
+        "order_remaining": "0.04440000",
+        "remaining": "0.0229"
+      },
+      {
+        "order": "order-85",
+        "direction": "BUY",
+        "at_us": 1635782044147590,
+        "event_us": 1635782044143000,
+        "qty": "0.0229",
+        "price": "0.07052400",
+        "printed_price": "0.07052",
+        "printed_qty": "0.0229",
+        "trade_id": 306445748,
+        "taker_side": "sell",
+        "fee_bnb": "0.0001387297789485740465009735425",
+        "fee_btc_equivalent": "0.00000121124970000",
+        "bnb_conversion_trade": [
+          1635782042928000,
+          165937184,
+          "0.00873100",
+          "0.14300000"
+        ],
+        "ETH_inventory_delta": "0.40680000",
+        "BTC_cash_delta": "-0.0287055605000000",
+        "order_remaining": "0.02150000",
+        "remaining": "0.0229"
+      },
+      {
+        "order": "order-85",
+        "direction": "BUY",
+        "at_us": 1635782057017743,
+        "event_us": 1635782057012000,
+        "qty": "0.02150000",
+        "price": "0.07052400",
+        "printed_price": "0.070523",
+        "printed_qty": "0.0709",
+        "trade_id": 306445763,
+        "taker_side": "sell",
+        "fee_bnb": "0.0001302484824189668995533157714",
+        "fee_btc_equivalent": "0.000001137199500000000",
+        "bnb_conversion_trade": [
+          1635782055601000,
+          165937195,
+          "0.00873100",
+          "0.83000000"
+        ],
+        "ETH_inventory_delta": "0.32830000",
+        "BTC_cash_delta": "-0.0231690265000000",
+        "order_remaining": "0E-8",
+        "remaining": "0.02150000"
+      },
+      {
+        "order": "order-89",
+        "direction": "BUY",
+        "at_us": 1635782211039794,
+        "event_us": 1635782211034000,
+        "qty": "0.10000000",
+        "price": "0.07061600",
+        "printed_price": "0.070615",
+        "printed_qty": "0.5007",
+        "trade_id": 306445987,
+        "taker_side": "sell",
+        "fee_bnb": "0.0006064582617657162487117828925",
+        "fee_btc_equivalent": "0.000005296200000000000",
+        "bnb_conversion_trade": [
+          1635782210448000,
+          165937334,
+          "0.00873300",
+          "0.05800000"
+        ],
+        "ETH_inventory_delta": "0.32830000",
+        "BTC_cash_delta": "-0.0231727265000000",
+        "order_remaining": "0E-8",
+        "remaining": "0.10000000"
+      }
+    ]
+  },
+  "archive_inputs": {
+    "ETHBTC-trades-2021-11-18.zip": {
+      "url": "https://data.binance.vision/data/spot/daily/trades/ETHBTC/ETHBTC-trades-2021-11-18.zip",
+      "sha256": "7c739a3c139c6e7473f7c99e349450e5e463355b8570fe7789d950e18540dfbf"
+    },
+    "ETHBTC-trades-2021-11-01.zip": {
+      "url": "https://data.binance.vision/data/spot/daily/trades/ETHBTC/ETHBTC-trades-2021-11-01.zip",
+      "sha256": "6ae68b4505aab15610ee523e679da48502016bcd5f102ebf665e7e6c867e8b4e"
+    },
+    "ETHBTC-quotes-2021-11-01.csv.gz": {
+      "url": "https://datasets.tardis.dev/v1/binance/quotes/2021/11/01/ETHBTC.csv.gz",
+      "sha256": "46f7d7eafac2cd4e43984b274f7afa4c16eb876e42a8457aa6782a35dde3281b"
+    },
+    "ETHBTC-trades-2021-11-01.csv.gz": {
+      "url": "https://datasets.tardis.dev/v1/binance/trades/2021/11/01/ETHBTC.csv.gz",
+      "sha256": "f6ad26641d285c0c30146e611bd1edee35e0b25f4a6276268d4d9799b5db9563"
+    },
+    "spot-exchange-info-20211121.json": {
+      "url": "https://web.archive.org/web/20211121030201id_/https://api.binance.com/api/v3/exchangeInfo",
+      "sha256": "210683ab16830557ed21ebd884b730651b892bb375bb1051a9ad3f56e659daab"
+    },
+    "ETHBTC-book5-2021-11-01.csv.gz": {
+      "url": "https://datasets.tardis.dev/v1/binance/book_snapshot_5/2021/11/01/ETHBTC.csv.gz",
+      "sha256": "d9cadc736049873878d2e16c7d215563f7382c1d809bd88f5dfe2faa58ca8029"
+    },
+    "BNBBTC-trades-2021-11-01.zip": {
+      "url": "https://data.binance.vision/data/spot/daily/trades/BNBBTC/BNBBTC-trades-2021-11-01.zip",
+      "sha256": "ac95091fe4150aaae844c3c0647e16efdcb6222e2b624b96bd56ba865b3dc599"
+    }
+  },
+  "venue_rules": {
+    "captured_utc": "2021-11-21T03:02:01+00:00",
+    "exchange_server_time_utc": "2021-11-21T03:02:01.469000+00:00",
+    "price_tick": "0.00000100",
+    "quantity_step": "0.00010000",
+    "minimum_btc_value": "0.00010000",
+    "scope": "Nearest verified rule snapshot used for quantization. Exact original or substituted replay day rules were unavailable."
+  },
+  "limits": [
+    "Exact projected strategy branches, public market chronologies and exchange order payloads are reproduced. Actual venue acknowledgment, counterfactual placement in the queue, reported 2021 fee tier, and author deployment remain unavailable.",
+    "A spot cancellation does not liquidate holdings. The residual cannot be counted as a verified closed system trade.",
+    "Exact November 18 order book and author timezone are still unavailable. Broader results from any authored deployment remain unmeasured."
+  ],
+  "lightweight_artifacts": {
+    "replay5991.py": "573f91976ec4fdccbd3066e329487bc894621aea3932e3007b2498ba692fe9f3",
+    "verify5991.py": "b0b21340b6d49fc0b65d1e6065d688322b2452efea709c2732c8265f06e0dab2",
+    "exact-action5991.json": "adb3ff412dcdca4dcedfd4ceb2e630728e6a0cb5d294d2dfda4ba85a76b859ad"
+  }
+}

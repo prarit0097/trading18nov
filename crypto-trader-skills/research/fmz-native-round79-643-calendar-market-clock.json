@@ -1,0 +1,1108 @@
+{
+  "schema": "fmz_calendar_hedge_archived_market_and_source_controls_v1",
+  "coverage": [
+    [
+      643,
+      "Pending - original calendar hedge helper, warmup and BTC/ETH settings",
+      "Independent archival replay verifies 948286 messages across nine dated BSV/BTC/ETH market lanes. The public venue day provides 24 nonempty H1 bars per contract, while the source needs 51 for all three maturities. BTC/ETH-only funds fixtures reach a hardcoded BSV account lookup and fail. The original two-file helper package and execution/fee basis remain absent. Verified source diagnostics add no scored trades."
+    ]
+  ],
+  "results": [],
+  "metrics": {
+    "settled_trades": null,
+    "win_rate": null,
+    "gross_pnl": null,
+    "net_pnl": null,
+    "drawdown": null
+  },
+  "source": {
+    "id": 643,
+    "strategy_id": 157635,
+    "publisher": "https://www.fmz.com/strategy/157635",
+    "source_sha256": "125808d890147d2898263d46fad0377c607d135dd6ebe27b463c72b6ed0bce47",
+    "javascript_sha256": "e4558b8f326c331b7413056c911b5155c090d6479ee970df39a171d2abd3e119",
+    "existing_package": "Original 5.62 KB ZIP in author site, WordPress Download Manager ID 23363, advertised as two JavaScript files. Public article and five landing pages remain verified by R63; R78 exact replay and index checks of two date variants saw 404/empty capture indexes. No payload or exact export definitions have been authenticated. The botvs_tools link in #4855 identifies a distinct package whose binary remains unrecovered.",
+    "prior_evidence": [
+      "fmz-native-round63-643-calendar-template.json",
+      "fmz-native-round78-4855-turtle-template.json"
+    ],
+    "required_exports": [
+      "set_params",
+      "retry_get_account",
+      "get_exchange_id",
+      "perform_limited_order",
+      "get_ChinaTimeString"
+    ],
+    "package_redirect": "https://www.pcclean.io/45gd",
+    "authored_defaults": {
+      "product": "OKEx BSV/USD inverse futures",
+      "account_info_key": "bsv",
+      "contract_dictionary_key": "Futures_OKCoin_BSV_USD",
+      "contract_face_value_per_BSV_contract_USD": 10,
+      "order_size_contracts": 100,
+      "configured_leverage": 10,
+      "starting_margin_risk_min_exclusive": 10,
+      "gap_open_fraction_min_exclusive": 0.02,
+      "convergence_exit_fraction_max_exclusive": 0.003,
+      "wait_ms": 3000,
+      "max_order_wait_ms": 10000,
+      "period": "H1",
+      "minimum_rows_for_each_of_three_contracts": 51,
+      "mean_bars": 30
+    }
+  },
+  "recorded_market": {
+    "venue": "OKEx dated futures",
+    "day": "2019-08-01 UTC",
+    "source_catalog": "https://api.tardis.dev/v1/exchanges/okex-futures",
+    "source_catalog_sha256": "5de7f202b0d00fad4908124d07a9df8da10fa4a20e69758dd577ccd2d93467a9",
+    "dated_instrument_evidence": {
+      "BSV-USD-190802": {
+        "id": "BSV-USD-190802",
+        "type": "future",
+        "availableSince": "2019-07-19T00:00:00.000Z",
+        "availableTo": "2019-08-03T00:00:00.000Z"
+      },
+      "BSV-USD-190809": {
+        "id": "BSV-USD-190809",
+        "type": "future",
+        "availableSince": "2019-07-26T00:00:00.000Z",
+        "availableTo": "2019-08-10T00:00:00.000Z"
+      },
+      "BSV-USD-190927": {
+        "id": "BSV-USD-190927",
+        "type": "future",
+        "availableSince": "2019-06-14T00:00:00.000Z",
+        "availableTo": "2019-09-28T00:00:00.000Z"
+      },
+      "BTC-USD-190802": {
+        "id": "BTC-USD-190802",
+        "type": "future",
+        "availableSince": "2019-07-19T00:00:00.000Z",
+        "availableTo": "2019-08-03T00:00:00.000Z"
+      },
+      "BTC-USD-190809": {
+        "id": "BTC-USD-190809",
+        "type": "future",
+        "availableSince": "2019-07-26T00:00:00.000Z",
+        "availableTo": "2019-08-10T00:00:00.000Z"
+      },
+      "BTC-USD-190927": {
+        "id": "BTC-USD-190927",
+        "type": "future",
+        "availableSince": "2019-06-14T00:00:00.000Z",
+        "availableTo": "2019-09-28T00:00:00.000Z"
+      },
+      "ETH-USD-190802": {
+        "id": "ETH-USD-190802",
+        "type": "future",
+        "availableSince": "2019-07-19T00:00:00.000Z",
+        "availableTo": "2019-08-03T00:00:00.000Z"
+      },
+      "ETH-USD-190809": {
+        "id": "ETH-USD-190809",
+        "type": "future",
+        "availableSince": "2019-07-26T00:00:00.000Z",
+        "availableTo": "2019-08-10T00:00:00.000Z"
+      },
+      "ETH-USD-190927": {
+        "id": "ETH-USD-190927",
+        "type": "future",
+        "availableSince": "2019-06-14T00:00:00.000Z",
+        "availableTo": "2019-09-28T00:00:00.000Z"
+      }
+    },
+    "messages_verified": 948286,
+    "lanes": [
+      {
+        "asset": "BSV",
+        "role": "this_week",
+        "kind": "trades",
+        "instrument": "BSV-USD-190802",
+        "url": "https://datasets.tardis.dev/v1/okex-futures/trades/2019/08/01/BSV-USD-190802.csv.gz",
+        "file": "BSV-this_week-trades.csv",
+        "records": 8758,
+        "sha256": "a8c2d5e782123bcd1aea33d938c6f9fcadaf82d43d14db3dec7d73c6a000cd5b",
+        "last_received_us": 1564703978710755
+      },
+      {
+        "asset": "BSV",
+        "role": "this_week",
+        "kind": "quotes",
+        "instrument": "BSV-USD-190802",
+        "url": "https://datasets.tardis.dev/v1/okex-futures/quotes/2019/08/01/BSV-USD-190802.csv.gz",
+        "file": "BSV-this_week-quotes.csv",
+        "records": 1953,
+        "sha256": "b1ad548446adaa026d26be3b5246f156442f0037c787b1ca8c4571db8f3efd99",
+        "last_received_us": 1564618499774121
+      },
+      {
+        "asset": "BSV",
+        "role": "next_week",
+        "kind": "trades",
+        "instrument": "BSV-USD-190809",
+        "url": "https://datasets.tardis.dev/v1/okex-futures/trades/2019/08/01/BSV-USD-190809.csv.gz",
+        "file": "BSV-next_week-trades.csv",
+        "records": 8114,
+        "sha256": "a89c25f41015517fba1f3f11a67318e5dc75e631a89d2c07783226085ca3591f",
+        "last_received_us": 1564703987817258
+      },
+      {
+        "asset": "BSV",
+        "role": "next_week",
+        "kind": "quotes",
+        "instrument": "BSV-USD-190809",
+        "url": "https://datasets.tardis.dev/v1/okex-futures/quotes/2019/08/01/BSV-USD-190809.csv.gz",
+        "file": "BSV-next_week-quotes.csv",
+        "records": 2223,
+        "sha256": "89a336000309fc3f053e64e8b883f027e372a7b75ee839ec3926f00d39459998",
+        "last_received_us": 1564618497886564
+      },
+      {
+        "asset": "BSV",
+        "role": "quarter",
+        "kind": "trades",
+        "instrument": "BSV-USD-190927",
+        "url": "https://datasets.tardis.dev/v1/okex-futures/trades/2019/08/01/BSV-USD-190927.csv.gz",
+        "file": "BSV-quarter-trades.csv",
+        "records": 26428,
+        "sha256": "164288e77f9fa412caed9a22e47c2548423dd409309c20352f274b0940fbb8e8",
+        "last_received_us": 1564703990689524
+      },
+      {
+        "asset": "BSV",
+        "role": "quarter",
+        "kind": "quotes",
+        "instrument": "BSV-USD-190927",
+        "url": "https://datasets.tardis.dev/v1/okex-futures/quotes/2019/08/01/BSV-USD-190927.csv.gz",
+        "file": "BSV-quarter-quotes.csv",
+        "records": 2654,
+        "sha256": "ca93f0c424022349ca191e187a86aa88c49d5c663e186fa2ba691181bc27f90d",
+        "last_received_us": 1564618499261311
+      },
+      {
+        "asset": "BTC",
+        "role": "this_week",
+        "kind": "trades",
+        "instrument": "BTC-USD-190802",
+        "url": "https://datasets.tardis.dev/v1/okex-futures/trades/2019/08/01/BTC-USD-190802.csv.gz",
+        "file": "BTC-this_week-trades.csv",
+        "records": 95093,
+        "sha256": "913240608578afbe1757b6365baf21744fd903fa16a798ff488293b4529ab9f9",
+        "last_received_us": 1564703980360642
+      },
+      {
+        "asset": "BTC",
+        "role": "this_week",
+        "kind": "quotes",
+        "instrument": "BTC-USD-190802",
+        "url": "https://datasets.tardis.dev/v1/okex-futures/quotes/2019/08/01/BTC-USD-190802.csv.gz",
+        "file": "BTC-this_week-quotes.csv",
+        "records": 5667,
+        "sha256": "85380212237d50ef0e6d1da1cfe9bb00d5e46b65b40abd0f60ccc00481a413d8",
+        "last_received_us": 1564618499997960
+      },
+      {
+        "asset": "BTC",
+        "role": "next_week",
+        "kind": "trades",
+        "instrument": "BTC-USD-190809",
+        "url": "https://datasets.tardis.dev/v1/okex-futures/trades/2019/08/01/BTC-USD-190809.csv.gz",
+        "file": "BTC-next_week-trades.csv",
+        "records": 25636,
+        "sha256": "31409faf9132f15f34f11784a29a31d28b3be6d1ba71e757219adc4df8978b38",
+        "last_received_us": 1564703971355536
+      },
+      {
+        "asset": "BTC",
+        "role": "next_week",
+        "kind": "quotes",
+        "instrument": "BTC-USD-190809",
+        "url": "https://datasets.tardis.dev/v1/okex-futures/quotes/2019/08/01/BTC-USD-190809.csv.gz",
+        "file": "BTC-next_week-quotes.csv",
+        "records": 3897,
+        "sha256": "08f501ac6799e9d9def4818d7cf1d8f089760073ee7e79d926a782f3e4f429e4",
+        "last_received_us": 1564618499797017
+      },
+      {
+        "asset": "BTC",
+        "role": "quarter",
+        "kind": "trades",
+        "instrument": "BTC-USD-190927",
+        "url": "https://datasets.tardis.dev/v1/okex-futures/trades/2019/08/01/BTC-USD-190927.csv.gz",
+        "file": "BTC-quarter-trades.csv",
+        "records": 427982,
+        "sha256": "6af6657bcc0750edb5d867d371d8a882580f8b2a679170832f6ea5510ebe4c75",
+        "last_received_us": 1564703999954789
+      },
+      {
+        "asset": "BTC",
+        "role": "quarter",
+        "kind": "quotes",
+        "instrument": "BTC-USD-190927",
+        "url": "https://datasets.tardis.dev/v1/okex-futures/quotes/2019/08/01/BTC-USD-190927.csv.gz",
+        "file": "BTC-quarter-quotes.csv",
+        "records": 6438,
+        "sha256": "cd6a2c20b6fe61e0c4bfc25b99a26240fbd14f49d1518f1c24cf03fd304160c3",
+        "last_received_us": 1564618499900270
+      },
+      {
+        "asset": "ETH",
+        "role": "this_week",
+        "kind": "trades",
+        "instrument": "ETH-USD-190802",
+        "url": "https://datasets.tardis.dev/v1/okex-futures/trades/2019/08/01/ETH-USD-190802.csv.gz",
+        "file": "ETH-this_week-trades.csv",
+        "records": 44826,
+        "sha256": "807e557cbcfb524675d4e20ead103cbf20311798886038322c6f3698cfb41557",
+        "last_received_us": 1564703976639702
+      },
+      {
+        "asset": "ETH",
+        "role": "this_week",
+        "kind": "quotes",
+        "instrument": "ETH-USD-190802",
+        "url": "https://datasets.tardis.dev/v1/okex-futures/quotes/2019/08/01/ETH-USD-190802.csv.gz",
+        "file": "ETH-this_week-quotes.csv",
+        "records": 4633,
+        "sha256": "2ed5a7dfbf5855c9cc77596becfa04ff6bbf50fd1fe3967f1175cb4e6a3457d0",
+        "last_received_us": 1564618499775908
+      },
+      {
+        "asset": "ETH",
+        "role": "next_week",
+        "kind": "trades",
+        "instrument": "ETH-USD-190809",
+        "url": "https://datasets.tardis.dev/v1/okex-futures/trades/2019/08/01/ETH-USD-190809.csv.gz",
+        "file": "ETH-next_week-trades.csv",
+        "records": 16413,
+        "sha256": "9c9955d678db83887cd249319756aca18974e48d468f9e68f838c66f737b99c2",
+        "last_received_us": 1564703987115874
+      },
+      {
+        "asset": "ETH",
+        "role": "next_week",
+        "kind": "quotes",
+        "instrument": "ETH-USD-190809",
+        "url": "https://datasets.tardis.dev/v1/okex-futures/quotes/2019/08/01/ETH-USD-190809.csv.gz",
+        "file": "ETH-next_week-quotes.csv",
+        "records": 4151,
+        "sha256": "19e8f3a660d09644979ee836b734b88833a9eefe2958bd835231441717467e8c",
+        "last_received_us": 1564618499660027
+      },
+      {
+        "asset": "ETH",
+        "role": "quarter",
+        "kind": "trades",
+        "instrument": "ETH-USD-190927",
+        "url": "https://datasets.tardis.dev/v1/okex-futures/trades/2019/08/01/ETH-USD-190927.csv.gz",
+        "file": "ETH-quarter-trades.csv",
+        "records": 257772,
+        "sha256": "45ff81221d6bafbff9a31b1c4c87c20dda173cfcb6770f03b3cd083f78f8bd67",
+        "last_received_us": 1564703998713162
+      },
+      {
+        "asset": "ETH",
+        "role": "quarter",
+        "kind": "quotes",
+        "instrument": "ETH-USD-190927",
+        "url": "https://datasets.tardis.dev/v1/okex-futures/quotes/2019/08/01/ETH-USD-190927.csv.gz",
+        "file": "ETH-quarter-quotes.csv",
+        "records": 5648,
+        "sha256": "a8b32447c0a32b5208e83711335e2729c204a87bf58bc8ea16a4ffac3845220a",
+        "last_received_us": 1564618499971031
+      }
+    ],
+    "inputs_and_limits": "2019-08-01 UTC, 9 distinct OKEx dated inverse-futures lanes. All received trades through the day and quote events for first 15 minutes. A defensible market read uses strictly earlier receive time; the 5-minute cut uses no future bars. Quote timestamps refer to latest recorded top changes and their differences do not alone prove stale market data. No market orders, fills, signed lifecycle or P&L.",
+    "per_asset": {
+      "BSV": {
+        "trade_hours": {
+          "this_week": {
+            "signed_trade_rows": 8758,
+            "first_receive_utc": "2019-08-01T00:00:12.827853+00:00",
+            "last_receive_utc": "2019-08-01T23:59:38.710755+00:00",
+            "nonempty_h1_bars": 24,
+            "nonempty_h1_bars_available_before_first_five_min_cut": 1,
+            "empty_utc_hour_indices": [],
+            "exchange_event_rows_outside_received_day": {
+              "earlier": 0,
+              "later": 0
+            },
+            "minimum_additional_distinct_H1_records_to_reach_51_from_single_day": 27
+          },
+          "next_week": {
+            "signed_trade_rows": 8114,
+            "first_receive_utc": "2019-08-01T00:00:27.578054+00:00",
+            "last_receive_utc": "2019-08-01T23:59:47.817258+00:00",
+            "nonempty_h1_bars": 24,
+            "nonempty_h1_bars_available_before_first_five_min_cut": 1,
+            "empty_utc_hour_indices": [],
+            "exchange_event_rows_outside_received_day": {
+              "earlier": 0,
+              "later": 0
+            },
+            "minimum_additional_distinct_H1_records_to_reach_51_from_single_day": 27
+          },
+          "quarter": {
+            "signed_trade_rows": 26428,
+            "first_receive_utc": "2019-08-01T00:00:02.166583+00:00",
+            "last_receive_utc": "2019-08-01T23:59:50.689524+00:00",
+            "nonempty_h1_bars": 24,
+            "nonempty_h1_bars_available_before_first_five_min_cut": 1,
+            "empty_utc_hour_indices": [],
+            "exchange_event_rows_outside_received_day": {
+              "earlier": 0,
+              "later": 0
+            },
+            "minimum_additional_distinct_H1_records_to_reach_51_from_single_day": 27
+          }
+        },
+        "quote_counts": {
+          "this_week": {
+            "observed": 1953,
+            "valid": 1953,
+            "excluded_values": {}
+          },
+          "next_week": {
+            "observed": 2223,
+            "valid": 2223,
+            "excluded_values": {}
+          },
+          "quarter": {
+            "observed": 2654,
+            "valid": 2654,
+            "excluded_values": {}
+          }
+        },
+        "causal_five_minute_snapshot": {
+          "cut_receive_utc": "2019-08-01T00:05:00.000000+00:00",
+          "cross_role_latest_update_spread_us": 848120,
+          "roles": {
+            "this_week": {
+              "exchange": "okex-futures",
+              "symbol": "BSV-USD-190802",
+              "timestamp": "1564617899341000",
+              "local_timestamp": "1564617899481214",
+              "ask_amount": "55",
+              "ask_price": "148.08",
+              "bid_price": "147.66",
+              "bid_amount": "74"
+            },
+            "next_week": {
+              "exchange": "okex-futures",
+              "symbol": "BSV-USD-190809",
+              "timestamp": "1564617898493000",
+              "local_timestamp": "1564617898633094",
+              "ask_amount": "104",
+              "ask_price": "148.77",
+              "bid_price": "148.45",
+              "bid_amount": "64"
+            },
+            "quarter": {
+              "exchange": "okex-futures",
+              "symbol": "BSV-USD-190927",
+              "timestamp": "1564617899120000",
+              "local_timestamp": "1564617899261421",
+              "ask_amount": "114",
+              "ask_price": "149.5",
+              "bid_price": "149.32",
+              "bid_amount": "2"
+            }
+          },
+          "direction_capacity_diagnostics": [
+            {
+              "buy_role": "this_week",
+              "short_role": "next_week",
+              "max_same_cut_displayed_contracts": "55",
+              "short_bid_minus_buy_ask_usd": "0.37"
+            },
+            {
+              "buy_role": "this_week",
+              "short_role": "quarter",
+              "max_same_cut_displayed_contracts": "2",
+              "short_bid_minus_buy_ask_usd": "1.24"
+            },
+            {
+              "buy_role": "next_week",
+              "short_role": "this_week",
+              "max_same_cut_displayed_contracts": "74",
+              "short_bid_minus_buy_ask_usd": "-1.11"
+            },
+            {
+              "buy_role": "next_week",
+              "short_role": "quarter",
+              "max_same_cut_displayed_contracts": "2",
+              "short_bid_minus_buy_ask_usd": "0.55"
+            },
+            {
+              "buy_role": "quarter",
+              "short_role": "this_week",
+              "max_same_cut_displayed_contracts": "74",
+              "short_bid_minus_buy_ask_usd": "-1.84"
+            },
+            {
+              "buy_role": "quarter",
+              "short_role": "next_week",
+              "max_same_cut_displayed_contracts": "64",
+              "short_bid_minus_buy_ask_usd": "-1.05"
+            }
+          ]
+        },
+        "diagnostic_3s_clock_15m": {
+          "observed_cutoffs": 281,
+          "maximum_latest_valid_quote_timestamp_difference_us": 10219087,
+          "cuts_top_capacity_at_least_100_this_week_long_next_week_short": 9,
+          "capacity_100_scope": "Authored amount for BSV. BTC/ETH counts are descriptive common-unit comparisons and do not stand for author presets."
+        }
+      },
+      "BTC": {
+        "trade_hours": {
+          "this_week": {
+            "signed_trade_rows": 95093,
+            "first_receive_utc": "2019-08-01T00:00:01.861534+00:00",
+            "last_receive_utc": "2019-08-01T23:59:40.360642+00:00",
+            "nonempty_h1_bars": 24,
+            "nonempty_h1_bars_available_before_first_five_min_cut": 1,
+            "empty_utc_hour_indices": [],
+            "exchange_event_rows_outside_received_day": {
+              "earlier": 0,
+              "later": 0
+            },
+            "minimum_additional_distinct_H1_records_to_reach_51_from_single_day": 27
+          },
+          "next_week": {
+            "signed_trade_rows": 25636,
+            "first_receive_utc": "2019-08-01T00:00:18.751661+00:00",
+            "last_receive_utc": "2019-08-01T23:59:31.355536+00:00",
+            "nonempty_h1_bars": 24,
+            "nonempty_h1_bars_available_before_first_five_min_cut": 1,
+            "empty_utc_hour_indices": [],
+            "exchange_event_rows_outside_received_day": {
+              "earlier": 0,
+              "later": 0
+            },
+            "minimum_additional_distinct_H1_records_to_reach_51_from_single_day": 27
+          },
+          "quarter": {
+            "signed_trade_rows": 427982,
+            "first_receive_utc": "2019-08-01T00:00:01.861742+00:00",
+            "last_receive_utc": "2019-08-01T23:59:59.954789+00:00",
+            "nonempty_h1_bars": 24,
+            "nonempty_h1_bars_available_before_first_five_min_cut": 1,
+            "empty_utc_hour_indices": [],
+            "exchange_event_rows_outside_received_day": {
+              "earlier": 0,
+              "later": 0
+            },
+            "minimum_additional_distinct_H1_records_to_reach_51_from_single_day": 27
+          }
+        },
+        "quote_counts": {
+          "this_week": {
+            "observed": 5667,
+            "valid": 5667,
+            "excluded_values": {}
+          },
+          "next_week": {
+            "observed": 3897,
+            "valid": 3897,
+            "excluded_values": {}
+          },
+          "quarter": {
+            "observed": 6438,
+            "valid": 6438,
+            "excluded_values": {}
+          }
+        },
+        "causal_five_minute_snapshot": {
+          "cut_receive_utc": "2019-08-01T00:05:00.000000+00:00",
+          "cross_role_latest_update_spread_us": 153520,
+          "roles": {
+            "this_week": {
+              "exchange": "okex-futures",
+              "symbol": "BTC-USD-190802",
+              "timestamp": "1564617899622000",
+              "local_timestamp": "1564617899762212",
+              "ask_amount": "5",
+              "ask_price": "10118.51",
+              "bid_price": "10116.78",
+              "bid_amount": "42"
+            },
+            "next_week": {
+              "exchange": "okex-futures",
+              "symbol": "BTC-USD-190809",
+              "timestamp": "1564617899505000",
+              "local_timestamp": "1564617899741457",
+              "ask_amount": "10",
+              "ask_price": "10140.29",
+              "bid_price": "10136.63",
+              "bid_amount": "78"
+            },
+            "quarter": {
+              "exchange": "okex-futures",
+              "symbol": "BTC-USD-190927",
+              "timestamp": "1564617899754000",
+              "local_timestamp": "1564617899894977",
+              "ask_amount": "717",
+              "ask_price": "10232.41",
+              "bid_price": "10232.4",
+              "bid_amount": "47"
+            }
+          },
+          "direction_capacity_diagnostics": [
+            {
+              "buy_role": "this_week",
+              "short_role": "next_week",
+              "max_same_cut_displayed_contracts": "5",
+              "short_bid_minus_buy_ask_usd": "18.12"
+            },
+            {
+              "buy_role": "this_week",
+              "short_role": "quarter",
+              "max_same_cut_displayed_contracts": "5",
+              "short_bid_minus_buy_ask_usd": "113.89"
+            },
+            {
+              "buy_role": "next_week",
+              "short_role": "this_week",
+              "max_same_cut_displayed_contracts": "10",
+              "short_bid_minus_buy_ask_usd": "-23.51"
+            },
+            {
+              "buy_role": "next_week",
+              "short_role": "quarter",
+              "max_same_cut_displayed_contracts": "10",
+              "short_bid_minus_buy_ask_usd": "92.11"
+            },
+            {
+              "buy_role": "quarter",
+              "short_role": "this_week",
+              "max_same_cut_displayed_contracts": "42",
+              "short_bid_minus_buy_ask_usd": "-115.63"
+            },
+            {
+              "buy_role": "quarter",
+              "short_role": "next_week",
+              "max_same_cut_displayed_contracts": "78",
+              "short_bid_minus_buy_ask_usd": "-95.78"
+            }
+          ]
+        },
+        "diagnostic_3s_clock_15m": {
+          "observed_cutoffs": 281,
+          "maximum_latest_valid_quote_timestamp_difference_us": 3078489,
+          "cuts_top_capacity_at_least_100_this_week_long_next_week_short": 1,
+          "capacity_100_scope": "Authored amount for BSV. BTC/ETH counts are descriptive common-unit comparisons and do not stand for author presets."
+        }
+      },
+      "ETH": {
+        "trade_hours": {
+          "this_week": {
+            "signed_trade_rows": 44826,
+            "first_receive_utc": "2019-08-01T00:00:01.861877+00:00",
+            "last_receive_utc": "2019-08-01T23:59:36.639702+00:00",
+            "nonempty_h1_bars": 24,
+            "nonempty_h1_bars_available_before_first_five_min_cut": 1,
+            "empty_utc_hour_indices": [],
+            "exchange_event_rows_outside_received_day": {
+              "earlier": 0,
+              "later": 0
+            },
+            "minimum_additional_distinct_H1_records_to_reach_51_from_single_day": 27
+          },
+          "next_week": {
+            "signed_trade_rows": 16413,
+            "first_receive_utc": "2019-08-01T00:00:05.258290+00:00",
+            "last_receive_utc": "2019-08-01T23:59:47.115874+00:00",
+            "nonempty_h1_bars": 24,
+            "nonempty_h1_bars_available_before_first_five_min_cut": 1,
+            "empty_utc_hour_indices": [],
+            "exchange_event_rows_outside_received_day": {
+              "earlier": 0,
+              "later": 0
+            },
+            "minimum_additional_distinct_H1_records_to_reach_51_from_single_day": 27
+          },
+          "quarter": {
+            "signed_trade_rows": 257772,
+            "first_receive_utc": "2019-08-01T00:00:01.862030+00:00",
+            "last_receive_utc": "2019-08-01T23:59:58.713162+00:00",
+            "nonempty_h1_bars": 24,
+            "nonempty_h1_bars_available_before_first_five_min_cut": 1,
+            "empty_utc_hour_indices": [],
+            "exchange_event_rows_outside_received_day": {
+              "earlier": 0,
+              "later": 0
+            },
+            "minimum_additional_distinct_H1_records_to_reach_51_from_single_day": 27
+          }
+        },
+        "quote_counts": {
+          "this_week": {
+            "observed": 4633,
+            "valid": 4633,
+            "excluded_values": {}
+          },
+          "next_week": {
+            "observed": 4151,
+            "valid": 4151,
+            "excluded_values": {}
+          },
+          "quarter": {
+            "observed": 5648,
+            "valid": 5648,
+            "excluded_values": {}
+          }
+        },
+        "causal_five_minute_snapshot": {
+          "cut_receive_utc": "2019-08-01T00:05:00.000000+00:00",
+          "cross_role_latest_update_spread_us": 150273,
+          "roles": {
+            "this_week": {
+              "exchange": "okex-futures",
+              "symbol": "ETH-USD-190802",
+              "timestamp": "1564617899762000",
+              "local_timestamp": "1564617899904858",
+              "ask_amount": "49",
+              "ask_price": "218.78",
+              "bid_price": "218.664",
+              "bid_amount": "171"
+            },
+            "next_week": {
+              "exchange": "okex-futures",
+              "symbol": "ETH-USD-190809",
+              "timestamp": "1564617899626000",
+              "local_timestamp": "1564617899764783",
+              "ask_amount": "158",
+              "ask_price": "219.078",
+              "bid_price": "218.839",
+              "bid_amount": "92"
+            },
+            "quarter": {
+              "exchange": "okex-futures",
+              "symbol": "ETH-USD-190927",
+              "timestamp": "1564617899775000",
+              "local_timestamp": "1564617899915056",
+              "ask_amount": "929",
+              "ask_price": "220.506",
+              "bid_price": "220.505",
+              "bid_amount": "36"
+            }
+          },
+          "direction_capacity_diagnostics": [
+            {
+              "buy_role": "this_week",
+              "short_role": "next_week",
+              "max_same_cut_displayed_contracts": "49",
+              "short_bid_minus_buy_ask_usd": "0.059"
+            },
+            {
+              "buy_role": "this_week",
+              "short_role": "quarter",
+              "max_same_cut_displayed_contracts": "36",
+              "short_bid_minus_buy_ask_usd": "1.725"
+            },
+            {
+              "buy_role": "next_week",
+              "short_role": "this_week",
+              "max_same_cut_displayed_contracts": "158",
+              "short_bid_minus_buy_ask_usd": "-0.414"
+            },
+            {
+              "buy_role": "next_week",
+              "short_role": "quarter",
+              "max_same_cut_displayed_contracts": "36",
+              "short_bid_minus_buy_ask_usd": "1.427"
+            },
+            {
+              "buy_role": "quarter",
+              "short_role": "this_week",
+              "max_same_cut_displayed_contracts": "171",
+              "short_bid_minus_buy_ask_usd": "-1.842"
+            },
+            {
+              "buy_role": "quarter",
+              "short_role": "next_week",
+              "max_same_cut_displayed_contracts": "92",
+              "short_bid_minus_buy_ask_usd": "-1.667"
+            }
+          ]
+        },
+        "diagnostic_3s_clock_15m": {
+          "observed_cutoffs": 281,
+          "maximum_latest_valid_quote_timestamp_difference_us": 3382183,
+          "cuts_top_capacity_at_least_100_this_week_long_next_week_short": 66,
+          "capacity_100_scope": "Authored amount for BSV. BTC/ETH counts are descriptive common-unit comparisons and do not stand for author presets."
+        }
+      }
+    },
+    "first_request_gate": "The source visits this_week, next_week, then quarter in order and stops at the first record count of 50 or less. The five-minute historical cut offers only the in-progress first hour on modern hourly grouping. Even granting every real first-day hour to each lane gives 24 per instrument, a 27-hour count shortfall each."
+  },
+  "runtime_diagnostics": {
+    "without_template": {
+      "type": "ReferenceError",
+      "message": "$ is not defined"
+    },
+    "btc_and_eth_only_legacy_account_test": {
+      "BTC": {
+        "type": "TypeError",
+        "message": "Cannot read properties of undefined (reading 'account_rights')"
+      },
+      "ETH": {
+        "type": "TypeError",
+        "message": "Cannot read properties of undefined (reading 'account_rights')"
+      }
+    },
+    "untouched_coin_scope": "When the actual response has only BTC or only ETH information, with synthetic 51-row histories and compatible helper signatures, the source still dereferences account.Info.info.bsv and throws before ordering. An account returning other assets could change that symptom; BSV-only sizing/account lookup remains static in the document. No alternate executable presets recovered.",
+    "controlled_second_leg_failures": {
+      "simulated_position_after_each_loop": [
+        37,
+        37,
+        74,
+        0
+      ],
+      "helper_calls": [
+        {
+          "loop": 0,
+          "role": "this_week",
+          "action": "buy",
+          "direction": "buy",
+          "price": 100,
+          "quantity": 100,
+          "flag": false,
+          "kind": "futures",
+          "returned": 37
+        },
+        {
+          "loop": 0,
+          "role": "next_week",
+          "action": "buy",
+          "direction": "sell",
+          "price": 103,
+          "quantity": 37,
+          "flag": true,
+          "kind": "futures",
+          "returned": 0
+        },
+        {
+          "loop": 2,
+          "role": "this_week",
+          "action": "buy",
+          "direction": "buy",
+          "price": 100,
+          "quantity": 100,
+          "flag": false,
+          "kind": "futures",
+          "returned": 37
+        },
+        {
+          "loop": 2,
+          "role": "next_week",
+          "action": "buy",
+          "direction": "sell",
+          "price": 103,
+          "quantity": 37,
+          "flag": true,
+          "kind": "futures",
+          "returned": 0
+        },
+        {
+          "loop": 3,
+          "role": "quarter",
+          "action": "sell",
+          "direction": "closebuy",
+          "price": 100,
+          "quantity": 0,
+          "flag": true,
+          "kind": "futures",
+          "returned": 0
+        },
+        {
+          "loop": 3,
+          "role": "next_week",
+          "action": "sell",
+          "direction": "closebuy",
+          "price": 100,
+          "quantity": 0,
+          "flag": true,
+          "kind": "futures",
+          "returned": 0
+        },
+        {
+          "loop": 3,
+          "role": "this_week",
+          "action": "sell",
+          "direction": "closebuy",
+          "price": 99.9,
+          "quantity": 74,
+          "flag": true,
+          "kind": "futures",
+          "returned": 74
+        }
+      ],
+      "result": "With the first leg returning 37 and the opposing helper returning zero, the source does not check the second result. While the spread stays wide, the open branch preempts the final unmatched-position handler. At risk rate 10 it places no new orders but also skips forced trimming. At a later positive-risk reevaluation it adds another 37. Once spreads fall below entry thresholds, the imbalance handler emits zero-quantity close intents for empty quarter and next-week positions before reaching the 74-contract current-week fixture position. These intents expose which decisions depend on the missing helper. Actual exchange outcomes are unknown."
+    },
+    "controlled_null_contract_selection": "When selection silently returns null and leaves the previous instrument active, the source ignores the return and obtains next_week data again while assigning it to quarter variables. This is a controlled failure fixture whose unchanged-instrument behavior matches current FMZ API documentation. It does not establish a real 2019 alias rejection."
+  },
+  "historical_fee_evidence": {
+    "venue_announcement": "https://www.okx.com/en-us/help/futures-trading-liquidation-mode-settings-and-fees-update",
+    "announcement_date": "2019-06-06",
+    "initial_full_liquidation_change_effective": "2019-06-17T04:00:00Z",
+    "official_image_files": {
+      "step": {
+        "url": "https://static.okx.com/cdn/assets/plugins/announcements/contentful/360030318632.jpg",
+        "sha256": "d9f7d36913c23afa78987d4416dc889795e2ca5495ffe2540c87f1f7ec4614ec"
+      },
+      "change": {
+        "url": "https://static.okx.com/cdn/assets/plugins/announcements/contentful/360030318752.jpg",
+        "sha256": "ab0e4abaa940defcc50d4835733c33ad5d8dcaedcf5dca21e5ffb4cdd6bc5dd3"
+      }
+    },
+    "published_Lv1_rates": {
+      "partial_liquidation_maker_pct": "0.020",
+      "partial_liquidation_taker_pct": "0.050",
+      "initial_full_liquidation_maker_pct": "0.024",
+      "initial_full_liquidation_taker_pct": "0.060"
+    },
+    "rate_binding": "The venue announced weekly increases for the old full liquidation mode until double the partial mode. The strategy selects leverage and reads risk but does not set liquidation mode. The source does not identify the original account fee tier or maker/taker classifications. The table rates are starting values, not a recovered fee at the selected August quote.",
+    "conditional_formula": "Current official inverse expiry formula is applied here solely to illustrate fee units, fee = absolute contracts times USD face times rate divided by fill price, paid in base coin.",
+    "inverse_fee_formula_source": "https://www.okx.com/help/trading-fee-rules-faq",
+    "conditional_55_contract_current_NW_open_both_legs_at_displayed_prices": {
+      "observed_prices_usd": {
+        "current_week_buy_USD": "148.08",
+        "next_week_sell_USD": "148.45"
+      },
+      "maximum_same_cut_displayed_contracts": "55",
+      "base_equivalents_BSV": [
+        "3.714208535926526202052944354",
+        "3.704951162007409902324014820"
+      ],
+      "total_two_opening_fees_by_assumed_common_rate_basis_BSV": {
+        "0.0002": "0.001483831939586787220875391835",
+        "0.0005": "0.003709579848966968052188479587",
+        "0.00024": "0.001780598327504144665050470202",
+        "0.0006": "0.004451495818760361662626175504"
+      },
+      "scope": "A mathematical unit check if equal 55-contract legs execute at those observed prices under a selected fee rate on both. Quote capacity is insufficient for both requested 100-contract legs at that instant, and no actual fill, maker/taker status, or trade result is asserted."
+    }
+  },
+  "other_public_history_attempts": {
+    "FMZ_exact_2019_H1_queries": [
+      {
+        "name": "fmz-BTC-this_week-native",
+        "status": 500,
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&depth=5&trades=0&custom=0&period=3600000&from=1564358400&to=1564704000&eid=Futures_OKCoin&symbol=BTC-USD-190802",
+        "sha256": "c5796580056d9ef9638b5ff5698c28e8433f67072e4d9b6d1c3dc1c8db847099",
+        "bytes": 40,
+        "error_body": "Futures_OKCoin.BTC-USD-190802 not found\n"
+      },
+      {
+        "name": "fmz-BTC-this_week-alias",
+        "status": 500,
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&depth=5&trades=0&custom=0&period=3600000&from=1564358400&to=1564704000&eid=Futures_OKCoin&symbol=BTC_USD.this_week",
+        "sha256": "cab7a7318732b4bc8a84a937385a669949f417d49cddc2fb1334ff3ce38cadf7",
+        "bytes": 43,
+        "error_body": "Futures_OKCoin.BTC_USD.this_week not found\n"
+      },
+      {
+        "name": "fmz-BTC-next_week-native",
+        "status": 500,
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&depth=5&trades=0&custom=0&period=3600000&from=1564358400&to=1564704000&eid=Futures_OKCoin&symbol=BTC-USD-190809",
+        "sha256": "3be531bf5ae094e397c5e6660c85a43eea645f0ad7c34c46a96472e637b1b2a1",
+        "bytes": 40,
+        "error_body": "Futures_OKCoin.BTC-USD-190809 not found\n"
+      },
+      {
+        "name": "fmz-BTC-next_week-alias",
+        "status": 500,
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&depth=5&trades=0&custom=0&period=3600000&from=1564358400&to=1564704000&eid=Futures_OKCoin&symbol=BTC_USD.next_week",
+        "sha256": "f47086c5737e77a15190d3abd7a480ae728e5a314051a589cffe71d5cd044676",
+        "bytes": 43,
+        "error_body": "Futures_OKCoin.BTC_USD.next_week not found\n"
+      },
+      {
+        "name": "fmz-BTC-quarter-native",
+        "status": 500,
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&depth=5&trades=0&custom=0&period=3600000&from=1564358400&to=1564704000&eid=Futures_OKCoin&symbol=BTC-USD-190927",
+        "sha256": "f663c6d201916208138dcf336986936e9d5d43ea5aec1961dac48013b16a192b",
+        "bytes": 40,
+        "error_body": "Futures_OKCoin.BTC-USD-190927 not found\n"
+      },
+      {
+        "name": "fmz-BTC-quarter-alias",
+        "status": 500,
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&depth=5&trades=0&custom=0&period=3600000&from=1564358400&to=1564704000&eid=Futures_OKCoin&symbol=BTC_USD.quarter",
+        "sha256": "d03194604d6cd5734f5cd22a358b609cd0162e6007f20bb8e5aa45ee876dd828",
+        "bytes": 41,
+        "error_body": "Futures_OKCoin.BTC_USD.quarter not found\n"
+      },
+      {
+        "name": "fmz-ETH-this_week-native",
+        "status": 500,
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&depth=5&trades=0&custom=0&period=3600000&from=1564358400&to=1564704000&eid=Futures_OKCoin&symbol=ETH-USD-190802",
+        "sha256": "896cbc1c32b949fa7d44c747c457142b7e88de87c08c001c0231a74c51066473",
+        "bytes": 40,
+        "error_body": "Futures_OKCoin.ETH-USD-190802 not found\n"
+      },
+      {
+        "name": "fmz-ETH-this_week-alias",
+        "status": 500,
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&depth=5&trades=0&custom=0&period=3600000&from=1564358400&to=1564704000&eid=Futures_OKCoin&symbol=ETH_USD.this_week",
+        "sha256": "d9de135295493a1d7e3de2ee58995dfa48e415980f195ef6a4b80a6592a69d28",
+        "bytes": 43,
+        "error_body": "Futures_OKCoin.ETH_USD.this_week not found\n"
+      },
+      {
+        "name": "fmz-ETH-next_week-native",
+        "status": 500,
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&depth=5&trades=0&custom=0&period=3600000&from=1564358400&to=1564704000&eid=Futures_OKCoin&symbol=ETH-USD-190809",
+        "sha256": "d15bbac2da222c83b6183750aeea6a0beda8804ba3e95279a256ed5b4fd33ace",
+        "bytes": 40,
+        "error_body": "Futures_OKCoin.ETH-USD-190809 not found\n"
+      },
+      {
+        "name": "fmz-ETH-next_week-alias",
+        "status": 500,
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&depth=5&trades=0&custom=0&period=3600000&from=1564358400&to=1564704000&eid=Futures_OKCoin&symbol=ETH_USD.next_week",
+        "sha256": "577f6dad277763bbadf6e60fca7b944e57fea4a4e390451ef6cc901183f3ebd0",
+        "bytes": 43,
+        "error_body": "Futures_OKCoin.ETH_USD.next_week not found\n"
+      },
+      {
+        "name": "fmz-ETH-quarter-native",
+        "status": 500,
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&depth=5&trades=0&custom=0&period=3600000&from=1564358400&to=1564704000&eid=Futures_OKCoin&symbol=ETH-USD-190927",
+        "sha256": "08c806538021f45cb0e15ac752b0d340296f336fd5c4d5d58b32d6228d422dac",
+        "bytes": 40,
+        "error_body": "Futures_OKCoin.ETH-USD-190927 not found\n"
+      },
+      {
+        "name": "fmz-ETH-quarter-alias",
+        "status": 500,
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&depth=5&trades=0&custom=0&period=3600000&from=1564358400&to=1564704000&eid=Futures_OKCoin&symbol=ETH_USD.quarter",
+        "sha256": "333ff62d109666fc8561ae7cad4eb60af36f1e1a463bb9d452f1e00993c3c134",
+        "bytes": 41,
+        "error_body": "Futures_OKCoin.ETH_USD.quarter not found\n"
+      },
+      {
+        "name": "fmz-BSV-this_week-native",
+        "status": 500,
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&depth=5&trades=0&custom=0&period=3600000&from=1564358400&to=1564704000&eid=Futures_OKCoin&symbol=BSV-USD-190802",
+        "sha256": "330c5099787a6273fc10aa59930bd279ad7662af3d88265ce7c2d2b60a436c71",
+        "bytes": 40,
+        "error_body": "Futures_OKCoin.BSV-USD-190802 not found\n"
+      },
+      {
+        "name": "fmz-BSV-this_week-alias",
+        "status": 500,
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&depth=5&trades=0&custom=0&period=3600000&from=1564358400&to=1564704000&eid=Futures_OKCoin&symbol=BSV_USD.this_week",
+        "sha256": "a5a8ff860fe485bf73937d06aa1b27ab7e681742233ad552977f0ac817e32e6d",
+        "bytes": 43,
+        "error_body": "Futures_OKCoin.BSV_USD.this_week not found\n"
+      },
+      {
+        "name": "fmz-BSV-next_week-native",
+        "status": 500,
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&depth=5&trades=0&custom=0&period=3600000&from=1564358400&to=1564704000&eid=Futures_OKCoin&symbol=BSV-USD-190809",
+        "sha256": "2423aa0eb90e89941d35cab2392ffdab3f7bbca514a6f7a4d956551d1d2d0f12",
+        "bytes": 40,
+        "error_body": "Futures_OKCoin.BSV-USD-190809 not found\n"
+      },
+      {
+        "name": "fmz-BSV-next_week-alias",
+        "status": 500,
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&depth=5&trades=0&custom=0&period=3600000&from=1564358400&to=1564704000&eid=Futures_OKCoin&symbol=BSV_USD.next_week",
+        "sha256": "03aef8f2417c7f22fbcdab7ced5422b205248848ebe41b4391b62d818dad7777",
+        "bytes": 43,
+        "error_body": "Futures_OKCoin.BSV_USD.next_week not found\n"
+      },
+      {
+        "name": "fmz-BSV-quarter-native",
+        "status": 500,
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&depth=5&trades=0&custom=0&period=3600000&from=1564358400&to=1564704000&eid=Futures_OKCoin&symbol=BSV-USD-190927",
+        "sha256": "ff777fbab10c60156b9a1f320ce915265212e079e2f24044d91b2b24280130ee",
+        "bytes": 40,
+        "error_body": "Futures_OKCoin.BSV-USD-190927 not found\n"
+      },
+      {
+        "name": "fmz-BSV-quarter-alias",
+        "status": 500,
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&depth=5&trades=0&custom=0&period=3600000&from=1564358400&to=1564704000&eid=Futures_OKCoin&symbol=BSV_USD.quarter",
+        "sha256": "c44921c819fe456181f00bc8c77f76684ff2cfc629039bf8155feae6684b6df4",
+        "bytes": 41,
+        "error_body": "Futures_OKCoin.BSV_USD.quarter not found\n"
+      },
+      {
+        "name": "fmz-BTC-root",
+        "status": 500,
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&depth=5&trades=0&custom=0&period=3600000&from=1564358400&to=1564704000&eid=Futures_OKCoin&symbol=BTC_USD",
+        "sha256": "5e65b1955233d0114e3e86f4bb5fbddf9cee25cae90bbce6bb6497815ecbd83f",
+        "bytes": 33,
+        "error_body": "Futures_OKCoin.BTC_USD not found\n"
+      },
+      {
+        "name": "fmz-ETH-root",
+        "status": 500,
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&depth=5&trades=0&custom=0&period=3600000&from=1564358400&to=1564704000&eid=Futures_OKCoin&symbol=ETH_USD",
+        "sha256": "22fbb8b39b961bbbca3600f7ed991e3b155f4adf7aaa8404e92546aec4b84307",
+        "bytes": 33,
+        "error_body": "Futures_OKCoin.ETH_USD not found\n"
+      },
+      {
+        "name": "fmz-BSV-root",
+        "status": 500,
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&depth=5&trades=0&custom=0&period=3600000&from=1564358400&to=1564704000&eid=Futures_OKCoin&symbol=BSV_USD",
+        "sha256": "0c53189985aaa6599514fd41802b70b5bf2dfb626d971dfc9783563cc8c13267",
+        "bytes": 33,
+        "error_body": "Futures_OKCoin.BSV_USD not found\n"
+      }
+    ],
+    "public_contemporaneous_FMZ_notebooks": {
+      "article": "https://www.fmz.com/bbs-topic/4394",
+      "files": [
+        {
+          "name": "published-research-python-notebook",
+          "status": 200,
+          "url": "https://www.fmz.com/upload/asset/6e4a71cc771a3af0a333.ipynb",
+          "sha256": "3913a2000ea518df90e9d115b0b375154b08286c8750c2a39a48e8ed7a7b311f",
+          "bytes": 60109,
+          "outputs": 19,
+          "cells": 27,
+          "attachment_period_evidence": []
+        },
+        {
+          "name": "published-research-javascript-notebook",
+          "status": 200,
+          "url": "https://www.fmz.com/upload/asset/6ef2e05165fae955606c.ipynb",
+          "sha256": "23a3d5017948f922dee57a17701b6357a135892e29972646dd248199c39171be",
+          "bytes": 16484,
+          "outputs": 18,
+          "cells": 26,
+          "attachment_period_evidence": []
+        }
+      ],
+      "scope": "The examples use Sep 19–28, 2019 and BTC/USD quarter against separate OKEx BTC/USDT spot in 15-minute periods. They include two quarter ticker outputs per notebook and no requested H1 series across the three August maturities."
+    },
+    "public_venue_archive_begins_later": "https://www.okx.com/historical-data"
+  },
+  "sources": {
+    "market_recorder_coverage": "https://docs.tardis.dev/historical-data-details/okex-futures",
+    "public_first_day_policy": "https://docs.tardis.dev/downloadable-csv-files",
+    "contract_switch_return": "https://www.fmz.com/syntax-guide/fun/futures/exchange.setcontracttype"
+  },
+  "remaining_requirements": "Recover the exact executable helper exports and original BTC or ETH account/contract presets, a continuous synchronized H1 warmup and paired fill/expiry evidence, and historical fee tier, liquidation mode and per-leg liquidity class. No alternate market or invented order responses supply performance.",
+  "reproduction": {
+    "commands": [
+      "python collect_643_tardis.py scratch",
+      "python verify_643_market.py scratch",
+      "node verify_643_runtime.cjs scratch"
+    ],
+    "market_proof_sha256": "ff6a147916dc3a44b61ccca8d447e1d85fa36a918d094c56c58cbf343a9617e1",
+    "runtime_proof_sha256": "bfcb9683aa80ef58bd15c82536a17ff49964f7f063ea24c6394c944c4359f270",
+    "published_script_sha256": {
+      "collect_643_tardis.py": "d52047698ca459bbf563229a79d19cc4bd1b6add7638b74ca29f1dbff5b40523",
+      "verify_643_market.py": "c3f687fee371c224a6baadfa5c050d82bec07fb599b6af274953573128cc98ad",
+      "verify_643_runtime.cjs": "805e01c0cd4b0f0812cfd2b0e1e6d21c9776e2bcc4ab926b68c8bc91d30ef8fe"
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "coverage": [
+    [
+      245,
+      "Tested · two source-native Deribit historical hedge closures",
+      "Unchanged FMZ code ran on three fixed first-of-month production quote archives. May and June 2021 source-interactive option sale and automatic delta hedge fully closed. Both lost after modeled fees and observed signed funding. April retained a $10 short. Original Testnet account execution and other diagnostics remain pending and unscored."
+    ]
+  ],
+  "results": [
+    {
+      "id": 245,
+      "group": "Unchanged FMZ Deribit dynamic hedge · original leg and native closure · primary",
+      "period": "2021-05-01 02:10:10.100 to 07:29:40.100 UTC",
+      "market": "Deribit BTC-25JUN21-12000-C option plus BTC-PERPETUAL",
+      "quote_currency": "BTC",
+      "exit": "Operator-issued source sellOption at fixed 07:29:30 UTC. Original threshold hedge then bought back full BTC perpetual short without an external order.",
+      "interval": "10-second original polling loop, 0.002 BTC configured trigger, 100 ms modeled arrivals. 0.1 BTC staged wallet. Drawdown is measured using the one realized episode endpoint and starting BTC wallet; the source report also gives intrahold marked drawdown separately.",
+      "trades": 1,
+      "unsettled": 0,
+      "gross_wins": 0,
+      "fee_wins": 0,
+      "net_wins": 0,
+      "gross": -0.0008910788099351259,
+      "fees": 7.976936592062838e-05,
+      "after_fees": -0.0009708481758557543,
+      "net": -0.000970657430572427,
+      "execution": 0,
+      "funding": 1.9074528332725348e-07,
+      "gross_dd": 0.0008910788099351259,
+      "fee_dd": 0.0009708481758557543,
+      "net_dd": 0.000970657430572427,
+      "net_dd_pct": 0.00970657430572427,
+      "realized_gross": -0.0008910788099351259,
+      "realized_after_fees": -0.0009708481758557543,
+      "realized_net": -0.000970657430572427
+    },
+    {
+      "id": 245,
+      "group": "Unchanged FMZ Deribit dynamic hedge · original leg and native closure · primary",
+      "period": "2021-06-01 02:10:10.100 to 07:29:40.100 UTC",
+      "market": "Deribit BTC-25JUN21-12000-C option plus BTC-PERPETUAL",
+      "quote_currency": "BTC",
+      "exit": "Operator-issued source sellOption at fixed 07:29:30 UTC. Original threshold hedge then bought back full BTC perpetual short without an external order.",
+      "interval": "10-second original polling loop, 0.002 BTC configured trigger, 100 ms modeled arrivals. 0.1 BTC staged wallet. Drawdown is measured using the one realized episode endpoint and starting BTC wallet; the source report also gives intrahold marked drawdown separately.",
+      "trades": 1,
+      "unsettled": 0,
+      "gross_wins": 0,
+      "fee_wins": 0,
+      "net_wins": 0,
+      "gross": -0.0013588331337114484,
+      "fees": 9.143808441415994e-05,
+      "after_fees": -0.0014502712181256084,
+      "net": -0.001447330511866965,
+      "execution": 0,
+      "funding": 2.9407062586434385e-06,
+      "gross_dd": 0.0013588331337114484,
+      "fee_dd": 0.0014502712181256084,
+      "net_dd": 0.001447330511866965,
+      "net_dd_pct": 0.01447330511866965,
+      "realized_gross": -0.0013588331337114484,
+      "realized_after_fees": -0.0014502712181256084,
+      "realized_net": -0.001447330511866965
+    }
+  ],
+  "source_report": {
+    "path": "fmz-native-round79-245-deribit-control-evidence.json",
+    "sha256": "cfa34e86f7e49e93e7b4a3b67492d4a7890fe93ff6841c91f41eacefadc76e4a"
+  },
+  "scope": "Only the two fully closed 0.002 BTC / 100 ms primary production replay cases contribute workbook statistics. No original Testnet trade is claimed."
+}
