@@ -1,0 +1,465 @@
+{
+  "id": 3854,
+  "coverage": [
+    [
+      3854,
+      "Tested \u00b7 native 60/10/5, one explicit BTC spot minute configuration",
+      "All three exact publisher bodies and official FMZ SMA/precision helpers completed one causal book-backed BTCUSDT spot cycle. Source defaults retained. Original deployment timeframe and wallet unavailable."
+    ]
+  ],
+  "metrics_ledger": {
+    "id": 3854,
+    "group": "FMZ 60/10/5 MA via exact spot framework",
+    "market": "Binance BTCUSDT spot",
+    "quote_currency": "USDT",
+    "period": "2019-04-01 01:00:02.750 to 01:02:01.500 UTC",
+    "exit": "Unchanged native Cover at closed-bar below MA5. BTC fee debited on buy, full net inventory 0.4995 BTC sold.",
+    "interval": "Explicit 1m Native GetRecords configuration. 0.5s publisher poll and modeled 250ms transport.",
+    "trades": 1,
+    "unsettled": 0,
+    "gross_wins": 0,
+    "fee_wins": 0,
+    "net_wins": 0,
+    "gross": -1.28231757996,
+    "fees": 4.11831641272,
+    "after_fees": -5.40063399268,
+    "net": -5.40063399268,
+    "execution": 0,
+    "funding": 0,
+    "gross_dd": 1.28231757996,
+    "fee_dd": 5.40063399268,
+    "net_dd": 5.40063399268,
+    "net_dd_pct": 0.000540063399268,
+    "realized_gross": -1.28231757996,
+    "realized_after_fees": -5.40063399268,
+    "realized_net": -5.40063399268
+  },
+  "scope": "One tested native long cycle on disclosed historical Binance spot configuration. Original 2017 deployment, candle period and wallet remain unavailable.",
+  "source": {
+    "strategy": "https://www.fmz.com/strategy/47144",
+    "framework": "https://www.fmz.com/strategy/30861",
+    "plot": "https://www.fmz.com/strategy/27293",
+    "framework_guide": "https://www.fmz.com/bbs-topic/634",
+    "source_digests": {
+      "fmz3854-source.js": "acbcafe09bcb8b5a39ade8440a5fc6fcc3c01edcf7080f482e523f63bc6e428c",
+      "framework-source.js": "e1662fb81837ead2d420b6a43ce80e6f271f63d5ab3b0af83cc611ba9773233f",
+      "plot-source.js": "f4fdbe70eb627f5cca89ff01c13f737bc72622b6e191f4b1b9503cc115cca71a"
+    },
+    "published_defaults": {
+      "ma60": 60,
+      "ma10": 10,
+      "ma5": 5,
+      "OpMode": 0,
+      "MaxSpace": 0.5,
+      "SlidePrice": 0.1,
+      "MaxAmount": 0.8,
+      "RetryDelay": 500,
+      "Interval": 500,
+      "_minStock": 0.01
+    },
+    "parameter_labels": "60/10/5-day labels. The functions accept Lookback counts and GetRecords() has a platform-configured period. One-minute explicit alternate compatible with default execution engine.",
+    "config_docs": "https://www.fmz.com/lang/en/syntax-guide/fun/market/exchange.getrecords",
+    "binance_host_period_support": "https://www.fmz.com/syntax-guide/exchanges/cex/binance",
+    "math": "https://github.com/fmzquant/backtest_javascript/blob/fdf1a5fa55c800fcd3d796ab3c1c98e541d82345/backtest_javascript_wasm.js",
+    "math_sha256": "423ee34ab945fdfc165ee3f539c5ae1891cf51bac6d94c48a0373f64b5732e5d",
+    "math_behavior": "Only official pure TA.MA/Std, _N and exponent helper loaded from pinned artifact. _N standardizes floating point before truncation and returns exactly 4119.05 for 4119.15\u22120.1. Preliminary raw-binary helper would issue off-grid 4119.0499; strict-control model rejects those three attempts then generates a valid quote. Primary results use exact official helper. 2019 live docker binaries not available.",
+    "price_filter_docs": "https://github.com/binance/binance-spot-api-docs/blob/master/filters.md"
+  },
+  "run": {
+    "market_select": "April 1, 2019, earliest free first-of-month Binance spot archive after Tardis coverage start 2019-03-30. Six-hour prefix before observing P&L, first chronological native flat-to-flat cycle with 10,000 USDT and no BTC. Only prior 120 one-minute candles for warmup. No parameter tuning.",
+    "quote_gate": "250ms prospective transport and 2s max snapshot age. Used all requested quantity at depth inside unchanged limit; aborted rather than making up a fill if narrow limit is not fully marketable. Archive is sampled, exact counterfactual match remains conditional on that historical book and modeled timing. Actual unrelated market prints are availability/provenance witnesses.",
+    "native_mode": "Source Offlining included main, plotting, Trend task registry, Trade loop, status and matched-close paths. Paper host emits no external requests and disables optional manual interactive inputs.",
+    "forming_record": "Using last visible genuine trade timestamp as start of visible current minute, completed prior candles from Binance, and a forming placeholder known from last captured trade. Exact signal compares [-2] and [-3], not forming bar.",
+    "spot_inventory": "Mode 0 can request either direction, but absence of initial BTC protects from sell short on normal spot. Initial short trade intents cannot be filled off inventory. An actual owned BTC sale with repurchase is a separate profile.",
+    "clocked_source_commands": [
+      {
+        "type": 2,
+        "qty": "0.5",
+        "now": 1554077701500000,
+        "coin": 0,
+        "forming": 1554077700000,
+        "closed": 1554077640000
+      },
+      {
+        "type": 1,
+        "qty": "0.5",
+        "now": 1554080402500000,
+        "coin": 0,
+        "forming": 1554080400000,
+        "closed": 1554080340000
+      },
+      {
+        "type": 5,
+        "qty": 0,
+        "now": 1554080521250000,
+        "coin": "0.4995",
+        "forming": 1554080520000,
+        "closed": 1554080460000
+      }
+    ],
+    "open_and_exit": [
+      {
+        "id": 1,
+        "side": "BUY",
+        "placed_us": 1554080402500000,
+        "arrival_us": 1554080402750000,
+        "quote_received_us": 1554080402400666,
+        "depth_received_us": 1554080402400666,
+        "limit": "4121.74",
+        "quantity": "0.5",
+        "weighted_price": "4121.65956008",
+        "gross_cash": "2060.82978004",
+        "fee": "0.0005",
+        "fee_currency": "BTC",
+        "depth_fills": [
+          {
+            "price": "4121.64",
+            "available": "0.010998",
+            "amount": "0.010998"
+          },
+          {
+            "price": "4121.66",
+            "available": "10.7",
+            "amount": "0.489002"
+          }
+        ],
+        "resulting_quote": "7939.17021996",
+        "resulting_base": "0.4995",
+        "signal": {
+          "forming": 1554080400000,
+          "completed": {
+            "Time": 1554080340000,
+            "Open": 4119,
+            "High": "4121.7",
+            "Low": "4115.29",
+            "Close": "4121.69",
+            "Volume": "48.601698"
+          },
+          "prior": {
+            "Time": 1554080280000,
+            "Open": "4118.77",
+            "High": 4121,
+            "Low": "4118.77",
+            "Close": "4119.83",
+            "Volume": "16.414104"
+          },
+          "lastKnownPrint": [
+            1554080402400208,
+            1554080401414000,
+            109359393,
+            "buy",
+            "4119.88",
+            "0.010998"
+          ]
+        }
+      },
+      {
+        "id": 2,
+        "side": "SELL",
+        "placed_us": 1554080521250000,
+        "arrival_us": 1554080521500000,
+        "quote_received_us": 1554080521088000,
+        "depth_received_us": 1554080521088000,
+        "limit": "4119.05",
+        "quantity": "0.4995",
+        "weighted_price": "4119.092357717718",
+        "gross_cash": "2057.48663268",
+        "fee": "2.0574866326800003",
+        "fee_currency": "USDT",
+        "depth_fills": [
+          {
+            "price": "4119.15",
+            "available": "0.019628",
+            "amount": "0.019628"
+          },
+          {
+            "price": "4119.09",
+            "available": "2.95671",
+            "amount": "0.479872"
+          }
+        ],
+        "resulting_quote": "9994.59936600732",
+        "resulting_base": 0,
+        "signal": {
+          "forming": 1554080520000,
+          "completed": {
+            "Time": 1554080460000,
+            "Open": "4121.16",
+            "High": "4121.99",
+            "Low": "4119.09",
+            "Close": "4120.06",
+            "Volume": "22.84748"
+          },
+          "prior": {
+            "Time": 1554080400000,
+            "Open": "4119.9",
+            "High": "4121.69",
+            "Low": "4118.62",
+            "Close": "4120.78",
+            "Volume": "19.7604"
+          },
+          "lastKnownPrint": [
+            1554080520980440,
+            1554080520859000,
+            109359809,
+            "sell",
+            "4119.84",
+            "0.6746"
+          ]
+        }
+      }
+    ],
+    "independent_exact_close_bar_math": [
+      {
+        "forming_start_utc": "2019-04-01T01:00:00+00:00",
+        "last_closed_candle": {
+          "Time": 1554080340000,
+          "Open": "4119.0",
+          "High": "4121.7",
+          "Low": "4115.29",
+          "Close": "4121.69",
+          "Volume": "48.601698"
+        },
+        "prior_closed_candle": {
+          "Time": 1554080280000,
+          "Open": "4118.77",
+          "High": "4121.0",
+          "Low": "4118.77",
+          "Close": "4119.83",
+          "Volume": "16.414104"
+        },
+        "current_SMA": {
+          "MA5": "4119.898",
+          "MA10": "4119.688",
+          "MA60": "4105.280333333333333333333333333333333333"
+        },
+        "prior_SMA": {
+          "MA5": "4119.296",
+          "MA10": "4119.742",
+          "MA60": "4104.984666666666666666666666666666666667"
+        }
+      },
+      {
+        "forming_start_utc": "2019-04-01T01:02:00+00:00",
+        "last_closed_candle": {
+          "Time": 1554080460000,
+          "Open": "4121.16",
+          "High": "4121.99",
+          "Low": "4119.09",
+          "Close": "4120.06",
+          "Volume": "22.84748"
+        },
+        "prior_closed_candle": {
+          "Time": 1554080400000,
+          "Open": "4119.9",
+          "High": "4121.69",
+          "Low": "4118.62",
+          "Close": "4120.78",
+          "Volume": "19.7604"
+        },
+        "current_SMA": {
+          "MA5": "4120.228",
+          "MA10": "4119.965",
+          "MA60": "4105.8765"
+        },
+        "prior_SMA": {
+          "MA5": "4120.416",
+          "MA10": "4119.866",
+          "MA60": "4105.591666666666666666666666666666666667"
+        }
+      }
+    ],
+    "raw_book_and_signed_trade_proofs": [
+      {
+        "exact_archived_exchange_depth_update": {
+          "provider_receive": "2019-04-01T01:00:02.4006669Z",
+          "native_event_ms": 1554080401956,
+          "U": 472895163,
+          "u": 472895206
+        },
+        "raw_level_witnesses": [
+          {
+            "consumed_level": {
+              "price": "4121.64",
+              "available": "0.010998",
+              "amount": "0.010998"
+            },
+            "last_raw_change": "2019-04-01T01:00:02.4006669Z",
+            "update_id": 472895206,
+            "exchange_event_ms": 1554080401956
+          },
+          {
+            "consumed_level": {
+              "price": "4121.66",
+              "available": "10.7",
+              "amount": "0.489002"
+            },
+            "last_raw_change": "2019-04-01T01:00:02.4006669Z",
+            "update_id": 472895206,
+            "exchange_event_ms": 1554080401956
+          }
+        ],
+        "actual_predecision_signed_market_trade": {
+          "capture": "2019-04-01T01:00:02.4002086Z",
+          "raw": {
+            "e": "trade",
+            "E": 1554080401420,
+            "s": "BTCUSDT",
+            "t": 109359393,
+            "p": "4119.88000000",
+            "q": "0.01099800",
+            "b": 302930447,
+            "a": 302930446,
+            "T": 1554080401414,
+            "m": false,
+            "M": true
+          }
+        },
+        "same_official_aggregate_trade": [
+          "99390982",
+          "4119.88000000",
+          "0.01099800",
+          "109359393",
+          "109359393",
+          "1554080401414",
+          "False",
+          "True"
+        ]
+      },
+      {
+        "exact_archived_exchange_depth_update": {
+          "provider_receive": "2019-04-01T01:02:01.0880008Z",
+          "native_event_ms": 1554080520966,
+          "U": 472898407,
+          "u": 472898452
+        },
+        "raw_level_witnesses": [
+          {
+            "consumed_level": {
+              "price": "4119.15",
+              "available": "0.019628",
+              "amount": "0.019628"
+            },
+            "last_raw_change": "2019-04-01T01:01:56.0943633Z",
+            "update_id": 472898301,
+            "exchange_event_ms": 1554080515965
+          },
+          {
+            "consumed_level": {
+              "price": "4119.09",
+              "available": "2.95671",
+              "amount": "0.479872"
+            },
+            "last_raw_change": "2019-04-01T01:01:50.0930286Z",
+            "update_id": 472898160,
+            "exchange_event_ms": 1554080509966
+          }
+        ],
+        "actual_predecision_signed_market_trade": {
+          "capture": "2019-04-01T01:02:00.9804405Z",
+          "raw": {
+            "e": "trade",
+            "E": 1554080520866,
+            "s": "BTCUSDT",
+            "t": 109359809,
+            "p": "4119.84000000",
+            "q": "0.67460000",
+            "b": 302932330,
+            "a": 302932331,
+            "T": 1554080520859,
+            "m": true,
+            "M": true
+          }
+        },
+        "same_official_aggregate_trade": [
+          "99391387",
+          "4119.84000000",
+          "0.67460000",
+          "109359809",
+          "109359809",
+          "1554080520859",
+          "True",
+          "True"
+        ]
+      }
+    ],
+    "terminal_state": {
+      "state": 11,
+      "remaining": 0
+    },
+    "terminal_coin": 0
+  },
+  "economics": {
+    "start_quote": 10000,
+    "maker_taker_fee_rate": "0.001",
+    "dated_Binance_general_schedule": "https://www.binance.com/en/support/announcement/detail/360007480472",
+    "fee_asset_rule": "https://www.binance.com/en/academy/articles/how-to-calculate-transaction-fees-on-binance",
+    "opening_base_fee": "0.0005",
+    "opening_fee_quote_equiv_at_fill": "2.06082978004",
+    "closing_fee_quote": "2.05748663268",
+    "gross_PnL_USDT": "-1.28231757996",
+    "total_fees_USDT": "4.11831641272",
+    "net_PnL_USDT": "-5.40063399268",
+    "realized_metrics_scope": "Gross isolates price change only for the matched net quantity. Base commission translated at opening volume weighted fill. The recorded proceeds already include depth and spread. Funding is zero for spot.",
+    "closed_net_drawdown_USDT": "5.40063399268",
+    "marked_depth_drawdown": {
+      "net": "5.65122143440",
+      "gross": "1.53315585996",
+      "points": 121,
+      "basis": "Across historical L25 snapshots after opening, value actual registered BTC at intervening bid-depth liquidation proceeds with modeled fee. Closed equity stats remain separate."
+    }
+  },
+  "reproduction": {
+    "data": {
+      "candles-20190331.zip": {
+        "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2019-03-31.zip",
+        "sha256": "734f0b39cc5e4332a4170e5a6763b279c5c01c591a27bdb112b27e1d400716ff"
+      },
+      "candles-20190401.zip": {
+        "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2019-04-01.zip",
+        "sha256": "0d8da936978a35df23cd7d2fa63ec77300a81ed856944d9b4470722d128da351"
+      },
+      "agg-20190401.zip": {
+        "url": "https://data.binance.vision/data/spot/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2019-04-01.zip",
+        "sha256": "df6f2485932100b70ef9372473dac534d44b4ad695f62fa293dfe70a2450c709"
+      },
+      "tardis-l25.csv.gz": {
+        "url": "https://datasets.tardis.dev/v1/binance/book_snapshot_25/2019/04/01/BTCUSDT.csv.gz",
+        "sha256": "b3c7d2af4ea1b54ae00a238a16fe59627ab6a4665070ea3a571f42e599ca1564"
+      },
+      "tardis-trades.csv.gz": {
+        "url": "https://datasets.tardis.dev/v1/binance/trades/2019/04/01/BTCUSDT.csv.gz",
+        "sha256": "9ac85a6e2d6f4699fcb308f20e2f06fc2ad4f7244910319abac82874a11cedf6"
+      }
+    },
+    "input_extract_sha256": "41e590279c0f4310dc2e79b754d2ae2348ac75e410c0a37685607df43032a0c4",
+    "official_raw_archive": "https://api.tardis.dev/v1/data-feeds/binance?from=2019-04-01",
+    "official_raw_offsets": [
+      59,
+      60,
+      61,
+      62,
+      63
+    ],
+    "raw_filters": [
+      "depth",
+      "depthSnapshot",
+      "trade",
+      "aggTrade"
+    ],
+    "raw_sha256": {
+      "raw-minute59.jsonl": "45a3e7b804e16a9221832e6763a04f2b6fb3af8af98b902dd3518541124629c9",
+      "raw-minute60.jsonl": "b878f8f79076758aeb72c190704815ccf0d9831edcc826f32a33cf48d2973507",
+      "raw-minute61.jsonl": "38342c8468417d1fc1b16caf5ecf52f40be216044b77a692fe19da718d1ffd81",
+      "raw-minute62.jsonl": "5a9ec9c8083938860fdafce1c9685b8258058926fa5584785693968f6462cdbb",
+      "raw-minute63.jsonl": "807a4e34f8b2af4b20940125e8dd4669c0f68709ee5cb30960a4a1928d5ea6a0"
+    },
+    "deterministic_native_receipt_sha256": "214881106006f57afde624de531a7a061eb0af25a6dd166233e0b4c59012199e",
+    "programs": {
+      "acquire3854.py": "50686334da4140347e0a51052ec21955658dbb2f4d7ae1fd0426de6b6af46e04",
+      "stage3854.py": "49db3a788adad86c673949b91b38c5cae1dfca6afd8abe8346f195de356455ce",
+      "replay3854.cjs": "0b0060bbbc613287ccc79e59b935b081d28d01d5a254d74e92b71552d744b577",
+      "verify3854.py": "130bbe58dd84424f5e2ced1c4bc087b4ad8a97ef6673aa5bcd9b0b231ba4c3a9"
+    }
+  }
+}
