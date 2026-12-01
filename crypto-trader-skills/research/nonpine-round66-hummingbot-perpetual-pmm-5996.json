@@ -1,0 +1,435 @@
+{
+  "coverage": [
+    [
+      5996,
+      "Pending · exact V1 startup and dated BTC/ETH perp shadow",
+      "The only ETH startup fixture bypasses derivative validation and uses Binance spot. The strategy does not initialize on that spot-equivalent host. The verified conditional Binance USD-M replay preserves its size and spreads, matches exact dated futures books, trade prints and cross-checked funding, and logs price eligibility without creating or assuming actual fills. A viable author deployment and net outcomes remain unverified."
+    ]
+  ],
+  "results": [],
+  "pinned_commit": "3351adad0a09f6a57a202219d3e52fe794672421",
+  "pinned_commit_utc": "2026-11-18T13:29:45Z",
+  "source_files": {
+    "start.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy/perpetual_market_making/start.py",
+      "sha256": "23bb1b075f349cc269603731788f2ed44ef4a80148377d364c68cf0b693a8972"
+    },
+    "perpetual_market_making.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy/perpetual_market_making/perpetual_market_making.py",
+      "sha256": "8386f15e58b4890f5ad0fc46c49f4992c21ad63d7997eccb25e4f065ef9c48e6"
+    },
+    "perpetual_market_making_config_map.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy/perpetual_market_making/perpetual_market_making_config_map.py",
+      "sha256": "d88c6578416a83a9256788d58fc89cadba7afdaccea620039fd79e1b8a5b00ae"
+    },
+    "data_types.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy/perpetual_market_making/data_types.py",
+      "sha256": "77138d49b5b36e51be60a145ff51d3bdd3c4a977a481594cbc70212f07971b35"
+    },
+    "strategy-template.yml": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/templates/conf_perpetual_market_making_strategy_TEMPLATE.yml",
+      "sha256": "474fc116d3c9b4494cde9bc814f17380a4ee8214f96e7cc500a4123235f87609"
+    },
+    "test_perpetual_market_making.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/test/hummingbot/strategy/perpetual_market_making/test_perpetual_market_making.py",
+      "sha256": "5bfbe786657fd9044fc4ea3e8df330ac3d825a3edc15f5eac0a90b02ba28fddb"
+    },
+    "test_perpetual_market_making_start.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/test/hummingbot/strategy/perpetual_market_making/test_perpetual_market_making_start.py",
+      "sha256": "4ddef0ed9ec5920822fc7531337c92377bf0b1ac969049f27aa612fb29c6a880"
+    },
+    "configure_tests.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/test/hummingbot/strategy/__init__.py",
+      "sha256": "39e3d5dcedf981c6dae4f83ad5e3d657fc74d25dd4e8dc8dd1f4be0c475d5a49"
+    },
+    "market_trading_pair_tuple.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/strategy/market_trading_pair_tuple.py",
+      "sha256": "3b4567defd1847e7a7a11b5dc4cbe8dbc4d6b97d55db8f080cb5551471a4219b"
+    },
+    "trade_common.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/core/data_type/common.py",
+      "sha256": "b06a787e9ca30d07d9a319a1daa8bcdced727d5be84cacef32893c76e07b680b"
+    },
+    "config_validators.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/client/config/config_validators.py",
+      "sha256": "1d1886a6dc74cd238da9f3eaa222ae09dd78a393c17cbd5e21154808bf034408"
+    },
+    "connector_base.pyx": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/connector/connector_base.pyx",
+      "sha256": "81a8b6af73c59f524630c6784a9d7855d8474be8c6172fd605df0aa311c65010"
+    },
+    "exchange_base.pyx": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/connector/exchange_base.pyx",
+      "sha256": "59f690bb28a57eebc3f2285fc2fd14e05d833ec81c130cbd20db0f011b658ad2"
+    },
+    "exchange_py_base.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/connector/exchange_py_base.py",
+      "sha256": "f566952170cce7dd3305d7e5f218d32c512bba4adba52b7c2b82e021d59501e9"
+    },
+    "binance_exchange.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/connector/exchange/binance/binance_exchange.py",
+      "sha256": "6a88ef4dfbe2dc53f3cf7f465b76454daa7626fc81822147928cb4f21e5d41f7"
+    },
+    "binance_perpetual_constants.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/connector/derivative/binance_perpetual/binance_perpetual_constants.py",
+      "sha256": "87b01351593360da9d61ccc97cad94b781949d6332c8b371693d105b1e38d100"
+    },
+    "binance_perpetual_derivative.py": {
+      "url": "https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/hummingbot/connector/derivative/binance_perpetual/binance_perpetual_derivative.py",
+      "sha256": "38aa4dd903f184c1cfeeb2c43114964494975d45cd77b383a7bab9b391876edd"
+    }
+  },
+  "public_tape_files": {
+    "BTCUSDT-quotes.csv.gz": {
+      "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2026/11/01/BTCUSDT.csv.gz",
+      "sha256": "d06e2c9e412b2de4b38c1880a515a7cf85a9aea4c02966fa5f900762e155788b"
+    },
+    "BTCUSDT-trades-2026-11-01.zip": {
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/BTCUSDT/BTCUSDT-trades-2026-11-01.zip",
+      "sha256": "c7f849fc2fcad5d090883163b1ec7817b4c2804662ebaedd85e3df7689e9aff5"
+    },
+    "BTCUSDT-tardis-trades.csv.gz": {
+      "url": "https://datasets.tardis.dev/v1/binance-futures/trades/2026/11/01/BTCUSDT.csv.gz",
+      "sha256": "635a750afca5659cf7848487a1a8105e9dd8a38ce57254689b77ee7ec596efc4"
+    },
+    "BTCUSDT-funding.json": {
+      "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&startTime=1793491200000&endTime=1793577599999",
+      "sha256": "d9e6a7662117a982345a3ee81ca0467cde29783502a36ef219ea89d5ea05679a"
+    },
+    "BTCUSDT-fundingRate-2026-11.zip": {
+      "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2026-11.zip",
+      "sha256": "984610400ab023b5f275c6cb8fcc748270d56738524f70809111349d462fe6d2"
+    },
+    "ETHUSDT-quotes.csv.gz": {
+      "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2026/11/01/ETHUSDT.csv.gz",
+      "sha256": "798bbed224a71fef1e4ece89d2c5255d6cd0526efd43c01d1f55b3b4a26cec7b"
+    },
+    "ETHUSDT-trades-2026-11-01.zip": {
+      "url": "https://data.binance.vision/data/futures/um/daily/trades/ETHUSDT/ETHUSDT-trades-2026-11-01.zip",
+      "sha256": "3beed8f03701f718bc43c75b922e3b117591d724eff05b60fab3d702c499596a"
+    },
+    "ETHUSDT-tardis-trades.csv.gz": {
+      "url": "https://datasets.tardis.dev/v1/binance-futures/trades/2026/11/01/ETHUSDT.csv.gz",
+      "sha256": "4379645aa8e5c0172a284e3d138629bcb1348296b10bf794f1fb9ff98a5627bb"
+    },
+    "ETHUSDT-funding.json": {
+      "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=ETHUSDT&startTime=1793491200000&endTime=1793577599999",
+      "sha256": "537ad8d20c1f2ca42c30d50faa13fb285fd4312a31a18ae4706922e4f19bb1a1"
+    },
+    "ETHUSDT-fundingRate-2026-11.zip": {
+      "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2026-11.zip",
+      "sha256": "6ae184c75e02e5f3e58daa7d540d83a1dcbd56cc029d89070dc03830b2bc51bd"
+    }
+  },
+  "venue_precision_metadata": {
+    "filename": "binance-futures-rules-20261031.json",
+    "url": "https://web.archive.org/web/20261031014945id_/https://fapi.binance.com/fapi/v1/exchangeInfo",
+    "sha256": "eb5f3908625ff68bc938190e627eecef60dd7f6f07ae31b9550db62a10c94eb1",
+    "server_time": "2026-10-30T09:29:36.477000+00:00",
+    "archive_timestamp": "2026-10-31T01:49:45+00:00",
+    "rules": {
+      "BTCUSDT": {
+        "tick": "0.10",
+        "step": "0.001",
+        "minimum_qty": "0.001",
+        "minimum_notional": "50"
+      },
+      "ETHUSDT": {
+        "tick": "0.01",
+        "step": "0.001",
+        "minimum_qty": "0.001",
+        "minimum_notional": "20"
+      }
+    }
+  },
+  "publisher_startup_and_fixture_checks": {
+    "published_template_version": 6,
+    "template_trading_fields_null": true,
+    "required_commands_and_parameters_without_defaults": [
+      "derivative",
+      "market",
+      "leverage",
+      "bid_spread",
+      "ask_spread",
+      "order_refresh_time",
+      "order_amount"
+    ],
+    "actual_venue_field_in_upstream_start_test": "binance",
+    "upstream_start_test_pair": "ETH-USDT",
+    "upstream_start_test_passes_exact_constructor_assertions": true,
+    "spot_rejected_by_normal_perpetual_connector_validator": true,
+    "spot_fixture_orders_before_position_mode_confirmation": 0,
+    "strategy_clock_start_error_in_spot_fixture": "'Spot' object has no attribute 'set_leverage'",
+    "tenth_tick_error_in_spot_fixture": "'Spot' object has no attribute 'set_leverage'",
+    "start_test_settings": {
+      "position_mode": "ONEWAY",
+      "leverage": "5",
+      "bid_spread": "0.01",
+      "ask_spread": "0.02",
+      "order_amount_in_base_units": "1",
+      "order_refresh_time_seconds": 60.0,
+      "order_refresh_tolerance": "0",
+      "stop_loss_spread": "0",
+      "stop_loss_slippage_buffer": "0.005",
+      "long_profit_taking_spread": "0",
+      "short_profit_taking_spread": "0",
+      "filled_order_delay_seconds": 60
+    },
+    "separate_execution_unit_fixture": {
+      "pair": "COINALPHA-HBOT",
+      "test_clock_start": "2019-01-01T00:00:00+00:00",
+      "reference_price": 100,
+      "leverage": 10,
+      "bid_spread": "0.5",
+      "ask_spread": "0.4",
+      "quantity_base": "100",
+      "fixture_paper_prices_and_positions_only": true
+    }
+  },
+  "binance_wire_intercept": {
+    "normal_open": {
+      "symbol": "ETHUSDT",
+      "side": "SELL",
+      "quantity": "1",
+      "type": "LIMIT",
+      "newClientOrderId": "offline-fixture",
+      "price": "2250",
+      "timeInForce": "GTC"
+    },
+    "oneway_exit": {
+      "symbol": "ETHUSDT",
+      "side": "SELL",
+      "quantity": "1",
+      "type": "LIMIT",
+      "newClientOrderId": "offline-fixture",
+      "price": "2250",
+      "timeInForce": "GTC",
+      "reduceOnly": "true"
+    },
+    "contrast_control_post_only": {
+      "symbol": "ETHUSDT",
+      "side": "SELL",
+      "quantity": "1",
+      "type": "LIMIT",
+      "newClientOrderId": "offline-fixture",
+      "price": "2250",
+      "timeInForce": "GTX"
+    },
+    "api_transport": "Intercepted locally, no account, credentials, or network"
+  },
+  "causal_public_tape": {
+    "BTCUSDT": {
+      "settled_funding": [
+        {
+          "time": "2026-11-01T00:00:00+00:00",
+          "settled_rate": "0.00010000",
+          "settlement_mark": "77528.51118333",
+          "archive_rate_crosschecked": true
+        },
+        {
+          "time": "2026-11-01T08:00:00.003000+00:00",
+          "settled_rate": "0.00010000",
+          "settlement_mark": "77930.10000000",
+          "archive_rate_crosschecked": true
+        },
+        {
+          "time": "2026-11-01T16:00:00+00:00",
+          "settled_rate": "0.00010000",
+          "settlement_mark": "77950.92810145",
+          "archive_rate_crosschecked": true
+        }
+      ],
+      "conditional_venue_replay": {
+        "native_control_ticks_and_tape_records": {
+          "quote_records": 1439821,
+          "trade_records": 1190740,
+          "maximum_causal_quote_age_us": 1311469,
+          "control_ticks": 86389,
+          "order_intents": 2304,
+          "buy_intents": 1152,
+          "sell_intents": 1152,
+          "canceled_intents": 2302,
+          "shadow_active_at_end": 2,
+          "final_partial_second_print_records_outside_decision_loop": 3,
+          "final_partial_second_quote_records_outside_decision_loop": 16
+        },
+        "full_daily_archive_trade_reconciliation": {
+          "fully_reconciled_trade_rows": 1190743,
+          "collector_precedes_event_rows": 0,
+          "trade_id_gaps": 6420,
+          "trade_id_slots_skipped": 6607,
+          "collector_only_rows": 0,
+          "official_only_rows": 0
+        },
+        "observed_first_and_last_trade_ids": [
+          8224000617,
+          8225197963
+        ],
+        "cancellation_ages_seconds": {
+          "60": 1954,
+          "120": 228,
+          "180": 74,
+          "240": 32,
+          "300": 6,
+          "360": 6,
+          "420": 2
+        },
+        "observed_price_interaction_with_shadow_quotes": {
+          "closest_quote_gap_usdt": "569.50",
+          "closest_print_gap_usdt": "568.40",
+          "quote_at_or_beyond": 0,
+          "quote_strict_through": 0,
+          "print_at_or_beyond": 0,
+          "print_strict_through": 0,
+          "strict_print_at_least_one_base_unit": 0
+        },
+        "first_price_interaction": null,
+        "first_order_intents": [
+          {
+            "time": "2026-11-01T00:00:11+00:00",
+            "bid": "77508.6",
+            "ask": "77508.7",
+            "mid": "77508.65",
+            "side": "BUY",
+            "limit": "76733.50",
+            "amount": "1.000",
+            "strategy_type": "LIMIT"
+          },
+          {
+            "time": "2026-11-01T00:00:11+00:00",
+            "bid": "77508.6",
+            "ask": "77508.7",
+            "mid": "77508.65",
+            "side": "SELL",
+            "limit": "79058.80",
+            "amount": "1.000",
+            "strategy_type": "LIMIT"
+          }
+        ],
+        "exit_protocol_from_synthetic_long_at_first_historical_book": {
+          "held_long_amount": "1",
+          "losing_position_entry_fixture": "77508.80",
+          "stop_even_at_zero_percent_setting": true,
+          "stop_limit_price_with_point_five_pct_buffer": "77121.20",
+          "take_profit_price_of_separate_winning_long_fixture": "77508.50",
+          "close_order_type": "LIMIT",
+          "held_inventory_is_synthetic": true
+        }
+      }
+    },
+    "ETHUSDT": {
+      "settled_funding": [
+        {
+          "time": "2026-11-01T00:00:00+00:00",
+          "settled_rate": "-0.00003076",
+          "settlement_mark": "2254.54000000",
+          "archive_rate_crosschecked": true
+        },
+        {
+          "time": "2026-11-01T08:00:00.003000+00:00",
+          "settled_rate": "0.00001499",
+          "settlement_mark": "2269.16563964",
+          "archive_rate_crosschecked": true
+        },
+        {
+          "time": "2026-11-01T16:00:00+00:00",
+          "settled_rate": "-0.00001034",
+          "settlement_mark": "2265.78263566",
+          "archive_rate_crosschecked": true
+        }
+      ],
+      "conditional_venue_replay": {
+        "native_control_ticks_and_tape_records": {
+          "quote_records": 1542490,
+          "trade_records": 1580256,
+          "maximum_causal_quote_age_us": 895636,
+          "control_ticks": 86389,
+          "order_intents": 2610,
+          "buy_intents": 1305,
+          "sell_intents": 1305,
+          "canceled_intents": 2608,
+          "shadow_active_at_end": 2,
+          "final_partial_second_print_records_outside_decision_loop": 2,
+          "final_partial_second_quote_records_outside_decision_loop": 18
+        },
+        "full_daily_archive_trade_reconciliation": {
+          "fully_reconciled_trade_rows": 1580258,
+          "collector_precedes_event_rows": 0,
+          "trade_id_gaps": 7187,
+          "trade_id_slots_skipped": 7369,
+          "collector_only_rows": 0,
+          "official_only_rows": 0
+        },
+        "observed_first_and_last_trade_ids": [
+          8921717928,
+          8923305552
+        ],
+        "cancellation_ages_seconds": {
+          "60": 2416,
+          "120": 160,
+          "180": 28,
+          "240": 4
+        },
+        "observed_price_interaction_with_shadow_quotes": {
+          "closest_quote_gap_usdt": "9.32",
+          "closest_print_gap_usdt": "8.14",
+          "quote_at_or_beyond": 0,
+          "quote_strict_through": 0,
+          "print_at_or_beyond": 0,
+          "print_strict_through": 0,
+          "strict_print_at_least_one_base_unit": 0
+        },
+        "first_price_interaction": null,
+        "first_order_intents": [
+          {
+            "time": "2026-11-01T00:00:11+00:00",
+            "bid": "2253.9",
+            "ask": "2253.91",
+            "mid": "2253.905",
+            "side": "BUY",
+            "limit": "2231.36",
+            "amount": "1.000",
+            "strategy_type": "LIMIT"
+          },
+          {
+            "time": "2026-11-01T00:00:11+00:00",
+            "bid": "2253.9",
+            "ask": "2253.91",
+            "mid": "2253.905",
+            "side": "SELL",
+            "limit": "2298.98",
+            "amount": "1.000",
+            "strategy_type": "LIMIT"
+          }
+        ],
+        "exit_protocol_from_synthetic_long_at_first_historical_book": {
+          "held_long_amount": "1",
+          "losing_position_entry_fixture": "2253.92",
+          "stop_even_at_zero_percent_setting": true,
+          "stop_limit_price_with_point_five_pct_buffer": "2242.65",
+          "take_profit_price_of_separate_winning_long_fixture": "2253.89",
+          "close_order_type": "LIMIT",
+          "held_inventory_is_synthetic": true
+        }
+      }
+    }
+  },
+  "scope": {
+    "conditional_scope": "The ETH starter test's spot connector is explicitly replaced with Binance USD-M. The BTC scope also substitutes the asset. Other numeric parameters are unchanged, including a full 1 base unit per order, 5x, 60-second refresh and 1%/2% bid/ask. Published position balances and capital are unspecified. We provide an identified offline budget pass-through and start flat.",
+    "causal_market_order_assumptions": "Quotes are available only after the archived local receipt timestamp. Official trades are indexed by exchange execution timestamp and strictly increasing IDs. A pinned independent collector tape is reconciled to each observed trade ID. Discontinuities are recorded and prevent a complete tape claim. Comparison starts strictly after virtual order creation. The native strategy sets one-second control ticks from 00:00:11–23:59:59Z. Every order and cancellation is locally acknowledged immediately. Orders remain unfilled for an explicit shadow scope, where tape price eligibility is measured. The source config uses ordinary LIMIT and filters crossing orders at decision time.",
+    "funding": "Three actual settled rates per symbol are joined exactly between official monthly archive and official timestamp-limited funding endpoint. Marks are from the funding endpoint. Conditional shadow has no executed positions. Funding is market data only, with no claimed cash-flow and no estimated fee tier.",
+    "historical_filters": "The exchange filter endpoint was captured on October 31 with earlier serverTime. Its lot/tick/minimum are used for the November 1 market tape. This is a dated adjacent rules witness, not a historical order admission or margin receipt.",
+    "coverage_missing": "No published market-valid BTC/ETH deployment, starting margin, per-order account fills, fee regime, cancellations, traded-position funding, or realized portfolio provided. An illustrative PAXG GRVT setup and COINALPHA-HBOT tests cannot attribute BTC/ETH P&L."
+  },
+  "public_references": {
+    "publisher_strategy": "https://hummingbot.org/strategies/v1-strategies/perpetual-market-making/",
+    "publisher_partially_specified_grvt_example": "https://hummingbot.org/blog/trading-on-grvt-with-hummingbot-a-complete-bot-development-guide/#setting-up-perpetual_market_making",
+    "publisher_demo": "https://www.youtube.com/watch?v=IclhZWtKiSA",
+    "binance_funding_api": "https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Get-Funding-Rate-History",
+    "binance_public_trade_archive": "https://github.com/binance/binance-public-data",
+    "tardis_quote_schema": "https://docs.tardis.dev/downloadable-csv-files/data-types#quotes"
+  },
+  "runtime": {
+    "pyyaml": "6.0.3"
+  }
+}

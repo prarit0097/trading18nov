@@ -1,0 +1,2327 @@
+{
+  "id": 1102,
+  "status": "tested_bounded_same_contract_hypothetical_account",
+  "title": "Bybit inverse perpetual dynamic grid",
+  "source": {
+    "pinned_revision": "7853bb2bf262c4567ac238d3552d97f0e50cb801",
+    "archive_sha256": "4cfa2c92bdaf900a845976e63fb4c91824b223a2f7850cabd85d4a70cd237b7b",
+    "executed_body_sha256": "19a6e089968127898dc09f99d777eb53e69233de1b9985a5f09e31dbd2eb5970",
+    "fmz_publisher": "https://www.fmz.com/strategy/365406",
+    "archive_and_publisher_match": true,
+    "prior_capture": "fmz-native-round57-1102-bybit-grid.json",
+    "original_grid_args": {
+      "GridPercentage": 0.05,
+      "StartPositionRate": 0.3,
+      "EndPositionRate": 0.7,
+      "StartPrice": 24000,
+      "EndPrice": 60000,
+      "MinOrderCoinSize": 0.001,
+      "CoinSymbol": "BTC",
+      "MinOrderAmount": 5,
+      "Reset": false
+    }
+  },
+  "scope": {
+    "market": "Bybit BTCUSD inverse perpetual",
+    "interval_utc": [
+      "2022-06-01T00:10:00Z",
+      "2022-06-01T00:55:00Z"
+    ],
+    "scope_selection": "Predeclared before forward execution. June 1 is the available sample month start after strategy publication.",
+    "boot_portfolio": "0.12 BTC research seed. A synthetic short of 1,475 contracts at $31,796 follows 61.3378% target BTC allocation at the causal start book. This is inherited inventory without an entry fill.",
+    "physical_account_model": "One USD per contract, net inverse position, BTC wallet, harmonic cost basis and 1× research collateral envelope. Equity uses archived venue marks.",
+    "market_and_fill_model": {
+      "madeFee": 0.0001,
+      "closeReserve": 0.0006,
+      "leverage": 1,
+      "priceLimit": 0.03,
+      "freshQuoteAge": 1000000
+    },
+    "funding_applied": false,
+    "reason_no_funding": "Archive identifies 08:00 UTC as the next nominal funding event, after cutoff."
+  },
+  "provenance": {
+    "prepared_market_data_sha256": "c4744feec868287f03b121a6b2c5781b316a02553b893cacd9b3054ecf2b1e6f",
+    "model_receipt_sha256": "c6d3c2bbe84a6cfa5563fde55a2da11c43f92f903f1eca8dfd35f02f7564440e",
+    "independent_verifier_receipt_sha256": "27c0f14728e2774ba78889ac936f55e158f29b4975c829cd773cda1773798521",
+    "archive_inputs": {
+      "quotes": {
+        "artifact": "quotes.csv.gz",
+        "sha256": "9e4b38290d8968741630967ee213d63269f4b9a44974ea30b3092330c55a7110",
+        "archive_or_range_bytes": 12266195,
+        "rows_used": 50347,
+        "first_used_utc_us": 1654042170019411,
+        "end_verified_utc_us": 1654044900119345,
+        "url": "https://datasets.tardis.dev/v1/bybit/quotes/2022/06/01/BTCUSD.csv.gz"
+      },
+      "book": {
+        "artifact": "l2.csv.gz",
+        "sha256": "75bfd7380df34434ccc8e2ecf92242e841b878d886e6e3974de6a6aedd405320",
+        "archive_or_range_bytes": 59484370,
+        "rows_used": 232978,
+        "first_used_utc_us": 1654042170019411,
+        "end_verified_utc_us": 1654044900059530,
+        "url": "https://datasets.tardis.dev/v1/bybit/incremental_book_L2/2022/06/01/BTCUSD.csv.gz"
+      },
+      "trades": {
+        "artifact": "trades.csv.gz",
+        "sha256": "61a1d06e0e7db8f4acbe3b369725d6528cb129e73dc0ac830a5e79c9dd6b544b",
+        "archive_or_range_bytes": 9816636,
+        "rows_used": 7358,
+        "first_used_utc_us": 1654042171000606,
+        "end_verified_utc_us": 1654044901799664,
+        "url": "https://datasets.tardis.dev/v1/bybit/trades/2022/06/01/BTCUSD.csv.gz"
+      },
+      "official_trade_crosscheck": {
+        "artifact": "official.csv.gz",
+        "sha256": "26633627a45c4d5f68fe37836c5dfa36cfc10de97a7983210e8622071db2e0e1",
+        "archive_or_range_bytes": 13470621,
+        "rows_used": 7358,
+        "first_used_utc_us": 1654042171000606,
+        "end_verified_utc_us": 1654044901000000,
+        "url": "https://public.bybit.com/trading/BTCUSD/BTCUSD2022-06-01.csv.gz"
+      },
+      "marks": {
+        "artifact": "ticker.csv.gz",
+        "sha256": "479fe0ae953a5f7bc1f6ca79de343567f7a7ae08bac1dafcdf2a1812f3136b37",
+        "archive_or_range_bytes": 3645169,
+        "rows_used": 7364,
+        "first_used_utc_us": 1654042170899165,
+        "end_verified_utc_us": 1654044900599134,
+        "url": "https://datasets.tardis.dev/v1/bybit/derivative_ticker/2022/06/01/BTCUSD.csv.gz"
+      }
+    },
+    "venue_rules": {
+      "inverse_pnl": "https://www.bybit.com/en/help-center/article/Profit-Loss-calculations-Inverse-Contracts",
+      "post_only": "https://www.bybit.com/en/help-center/article/Post-Only-Order",
+      "historic_fee_update": "https://www.bybit.com/fr-FR/learn/bybit-vip/bybit-vip-trading-fees",
+      "legacy_api": "https://github.com/bybit-exchange/api-connectors/blob/master/swagger-gen/javascript/README.md",
+      "tardis_bybit_capture": "https://docs.tardis.dev/historical-data-details/bybit"
+    }
+  },
+  "limitations": [
+    "The strategy used a hypothetical portfolio. The original author deployment account and execution remain unavailable.",
+    "PostOnly orders passed causal book checks. Fills required later opposite trades beyond the posted price and used at most the observed print quantities. Touch-only fills and the true queue are unresolved.",
+    "We matched all staged trades against the official trade ID, quantity, side, price and enclosing UTC second.",
+    "Three strategy orders reduced short exposure. The closed ledger allocates later opening maker fees pro rata. Initial inherited inventory has no modeled fee.",
+    "The source display assumes a 2.5 bps rebate. The actual simulated wallet applies the March 2022 modeled non-VIP fee of 1 bp.",
+    "One net short and two unfilled orders remain. All delay cases share the same realized outcomes and count as a single bounded market scope.",
+    "The closed curve follows reductions. The full marked curve includes the residual short and archived mark updates."
+  ],
+  "results": [
+    {
+      "latency_ms": 100,
+      "seed": {
+        "start_wallet_btc": 0.12,
+        "seed_entry_price": 31796,
+        "short_usd_qty": 1475,
+        "base_asset_share": 0.6133777777777777,
+        "quote": [
+          1654042199999389,
+          1654042199961599,
+          1654042199999389,
+          63592,
+          63593,
+          33015,
+          326669
+        ],
+        "absolute_mark_pnl_is_from_initial_equity": 0.11995025866833675
+      },
+      "raw_causal_checks": {
+        "delay_ms": 100,
+        "verified_post_only_orders": 16,
+        "verified_strict_fill_fragments": 8,
+        "verified_mark_observations": 8187,
+        "closed_groups_with_pro_rata_maker_fees": [
+          {
+            "id": "sim-1",
+            "closed_quantity": 5,
+            "fill_visible_us": 1654042293404264,
+            "gross": "4.1156485418939521177395850E-7",
+            "fees_allocated": "1.576640494434459054646359537E-8",
+            "net": "3.957984492450506212274949046E-7"
+          },
+          {
+            "id": "sim-5",
+            "closed_quantity": 5,
+            "fill_visible_us": 1654042902100016,
+            "gross": "4.1168218321145472279671885E-7",
+            "fees_allocated": "1.581969913842179358188771323E-8",
+            "net": "3.958624840730329292148311368E-7"
+          },
+          {
+            "id": "sim-13",
+            "closed_quantity": 5,
+            "fill_visible_us": 1654044558300878,
+            "gross": "-2.8236160730553525283034610E-7",
+            "fees_allocated": "1.590782769786483721657525766E-8",
+            "net": "-2.982694350034000900469213577E-7"
+          }
+        ]
+      },
+      "closed_win_rate": 0.6666666666666666,
+      "closed_pool_pnl": {
+        "id": 1102,
+        "group": "Authored FMZ inverse Bybit grid / primary",
+        "period": "2022-06-01 00:10–00:55 UTC",
+        "market": "Bybit BTCUSD inverse perpetual",
+        "quote_currency": "BTC",
+        "exit": "Filled reduce-side limit orders, including reductions in the inherited short",
+        "interval": "100 ms modeled API delay, 3-second source polling",
+        "trades": 3,
+        "unsettled": 1,
+        "gross_wins": 2,
+        "fee_wins": 2,
+        "net_wins": 2,
+        "gross": 5.408854300953147e-07,
+        "fees": 4.749393178063122e-08,
+        "after_fees": 4.933914983146834e-07,
+        "net": 4.933914983146834e-07,
+        "execution": 0,
+        "funding": 0,
+        "gross_dd": 2.8236160730553527e-07,
+        "fee_dd": 2.982694350034001e-07,
+        "net_dd": 2.982694350034001e-07,
+        "net_dd_pct": 2.485562227340728e-06,
+        "realized_gross": 5.408854300953641e-07,
+        "realized_after_fees": 4.3087277939764837e-07,
+        "realized_net": 4.3087277939764837e-07
+      },
+      "portfolio_and_execution": {
+        "closed_reduction_orders": 3,
+        "net_wins": 2,
+        "matched_contract_qty": 35,
+        "rejected_post_only": 0,
+        "public_trades_at_pending_order_price": 21,
+        "captured_book_resnapshots": 0,
+        "total_maker_fees_btc": 1.1001265069771576e-07,
+        "realized_gross_btc": 5.408854300953641e-07,
+        "realized_less_all_fees_btc": 4.3087277939764837e-07,
+        "mark_equity_btc": 0.11986817134383075,
+        "marked_net_btc": -8.208732450599998e-05,
+        "marked_dd_ratio": 0.003364754791900519,
+        "min_collateral_headroom_btc": 0.07295663669775704,
+        "max_required_margin_btc": 0.04691822181081842,
+        "cutoff_size": -1480,
+        "cutoff_entry": 31796.80170868341,
+        "unsettled_orders": 2,
+        "source_boot_and_filled_ledger_writes": 8
+      },
+      "final_source_bookkeeping": {
+        "initTime": 1654042200400,
+        "initAssets": 3815.004726380677,
+        "initPrice": 31789,
+        "buyAmount": 15,
+        "buyPrice": 31759.861099757913,
+        "sellAmount": 15,
+        "sellPrice": 31849.861491676336,
+        "transactions": [
+          [
+            -1475,
+            31789
+          ],
+          [
+            -5,
+            31873
+          ]
+        ]
+      },
+      "public_print_confirmed_fill_fragments": [
+        {
+          "id": "sim-1",
+          "side": 1,
+          "qty": 5,
+          "price": 31713,
+          "old_pos": -1475,
+          "old_entry": 31796,
+          "closed_qty": 5,
+          "gross": 4.115648541894095e-07,
+          "fee": 1.5766404944344592e-08,
+          "public_trade": [
+            1654042293404264,
+            1654042293316000,
+            1654042293404264,
+            -1,
+            63425,
+            30,
+            "ad1d11dd-e8c4-5009-b0b7-f588e39dae6e"
+          ],
+          "ex_submission_us": 1654042204000000,
+          "remaining": 0,
+          "net": 3.9579844924506487e-07
+        },
+        {
+          "id": "sim-4",
+          "side": -1,
+          "qty": 5,
+          "price": 31803,
+          "old_pos": -1470,
+          "old_entry": 31796,
+          "closed_qty": 0,
+          "gross": 0,
+          "fee": 1.5721787252774896e-08,
+          "public_trade": [
+            1654042589201019,
+            1654042589110000,
+            1654042589201019,
+            1,
+            63608,
+            30,
+            "b49c1b74-73ea-50f1-baf8-f6a9e248026f"
+          ],
+          "ex_submission_us": 1654042297800000,
+          "remaining": 0,
+          "net": -1.5721787252774896e-08
+        },
+        {
+          "id": "sim-5",
+          "side": 1,
+          "qty": 5,
+          "price": 31713,
+          "old_pos": -1475,
+          "old_entry": 31796.02372360843,
+          "closed_qty": 5,
+          "gross": 4.116821832114771e-07,
+          "fee": 1.5766404944344592e-08,
+          "public_trade": [
+            1654042902100016,
+            1654042902041000,
+            1654042902100016,
+            -1,
+            63425,
+            2169,
+            "b16a660a-80c9-5033-9fb8-ac14bcf6aa29"
+          ],
+          "ex_submission_us": 1654042596000000,
+          "remaining": 0,
+          "net": 3.959157782671325e-07
+        },
+        {
+          "id": "sim-8",
+          "side": -1,
+          "qty": 3,
+          "price": 31803,
+          "old_pos": -1470,
+          "old_entry": 31796.02372360843,
+          "closed_qty": 0,
+          "gross": 0,
+          "fee": 9.433072351664937e-09,
+          "public_trade": [
+            1654043288501123,
+            1654043288403000,
+            1654043288501123,
+            1,
+            63609,
+            3,
+            "344ae41f-9215-54e5-89d9-a0f3390183ff"
+          ],
+          "ex_submission_us": 1654042906800000,
+          "remaining": 2,
+          "net": -9.433072351664937e-09
+        },
+        {
+          "id": "sim-8",
+          "side": -1,
+          "qty": 2,
+          "price": 31803,
+          "old_pos": -1473,
+          "old_entry": 31796.03792880028,
+          "closed_qty": 0,
+          "gross": 0,
+          "fee": 6.288714901109959e-09,
+          "public_trade": [
+            1654043288501123,
+            1654043288403000,
+            1654043288501123,
+            1,
+            63610,
+            5,
+            "75aa0f21-b162-50d7-bb9b-1dbef72a16a9"
+          ],
+          "ex_submission_us": 1654042906800000,
+          "remaining": 0,
+          "net": -6.288714901109959e-09
+        },
+        {
+          "id": "sim-10",
+          "side": -1,
+          "qty": 5,
+          "price": 31873,
+          "old_pos": -1475,
+          "old_entry": 31796.04736683307,
+          "closed_qty": 0,
+          "gross": 0,
+          "fee": 1.568725880839582e-08,
+          "public_trade": [
+            1654043738700545,
+            1654043738585000,
+            1654043738700545,
+            1,
+            63747,
+            50,
+            "786d2db4-e12b-5a27-b2b7-2ffc4797d89e"
+          ],
+          "ex_submission_us": 1654043295000000,
+          "remaining": 0,
+          "net": -1.568725880839582e-08
+        },
+        {
+          "id": "sim-12",
+          "side": -1,
+          "qty": 5,
+          "price": 31944,
+          "old_pos": -1480,
+          "old_entry": 31796.306716389165,
+          "closed_qty": 0,
+          "gross": 0,
+          "fee": 1.5652391685449537e-08,
+          "public_trade": [
+            1654044026600872,
+            1654044026544000,
+            1654044026600872,
+            1,
+            63889,
+            2800,
+            "29da63a2-cb0a-576f-b2c2-d4c2602ffe94"
+          ],
+          "ex_submission_us": 1654043745200000,
+          "remaining": 0,
+          "net": -1.5652391685449537e-08
+        },
+        {
+          "id": "sim-13",
+          "side": 1,
+          "qty": 5,
+          "price": 31854,
+          "old_pos": -1485,
+          "old_entry": 31796.80170868341,
+          "closed_qty": 5,
+          "gross": -2.8236160730552246e-07,
+          "fee": 1.5696615809631444e-08,
+          "public_trade": [
+            1654044558300878,
+            1654044558256000,
+            1654044558300878,
+            -1,
+            63706,
+            10,
+            "17737f01-9f42-58dd-8c62-0c6c199f851c"
+          ],
+          "ex_submission_us": 1654044031000000,
+          "remaining": 0,
+          "net": -2.980582231151539e-07
+        }
+      ],
+      "order_acknowledgements": [
+        {
+          "id": "sim-1",
+          "side": 1,
+          "qty": 5,
+          "limit": 31713,
+          "remaining": 5,
+          "accepted": 1654042204000000,
+          "status": "New",
+          "observed_bbo": [
+            31789,
+            31789.5
+          ],
+          "quote_bbo": {
+            "bid_price": "31789",
+            "ask_price": "31789.5"
+          },
+          "bbo_delta": [
+            0,
+            0
+          ],
+          "visibleQueueAtSubmit": null,
+          "ahead": null,
+          "snapshotAt": 0,
+          "rejectedPriceRange": false,
+          "postOnlyCross": false,
+          "observed_book_index": 2477
+        },
+        {
+          "id": "sim-2",
+          "side": -1,
+          "qty": 5,
+          "limit": 31873,
+          "remaining": 5,
+          "accepted": 1654042204100000,
+          "status": "New",
+          "observed_bbo": [
+            31789,
+            31789.5
+          ],
+          "quote_bbo": {
+            "bid_price": "31789",
+            "ask_price": "31789.5"
+          },
+          "bbo_delta": [
+            0,
+            0
+          ],
+          "visibleQueueAtSubmit": null,
+          "ahead": null,
+          "snapshotAt": 0,
+          "rejectedPriceRange": false,
+          "postOnlyCross": false,
+          "observed_book_index": 2479
+        },
+        {
+          "id": "sim-3",
+          "side": 1,
+          "qty": 5,
+          "limit": 31643,
+          "remaining": 5,
+          "accepted": 1654042297700000,
+          "status": "New",
+          "observed_bbo": [
+            31717.5,
+            31718
+          ],
+          "quote_bbo": {
+            "bid_price": "31717.5",
+            "ask_price": "31718"
+          },
+          "bbo_delta": [
+            0,
+            0
+          ],
+          "visibleQueueAtSubmit": null,
+          "ahead": null,
+          "snapshotAt": 0,
+          "rejectedPriceRange": false,
+          "postOnlyCross": false,
+          "observed_book_index": 11380
+        },
+        {
+          "id": "sim-4",
+          "side": -1,
+          "qty": 5,
+          "limit": 31803,
+          "remaining": 5,
+          "accepted": 1654042297800000,
+          "status": "New",
+          "observed_bbo": [
+            31717.5,
+            31718
+          ],
+          "quote_bbo": {
+            "bid_price": "31717.5",
+            "ask_price": "31718"
+          },
+          "bbo_delta": [
+            0,
+            0
+          ],
+          "visibleQueueAtSubmit": null,
+          "ahead": null,
+          "snapshotAt": 0,
+          "rejectedPriceRange": false,
+          "postOnlyCross": false,
+          "observed_book_index": 11394
+        },
+        {
+          "id": "sim-5",
+          "side": 1,
+          "qty": 5,
+          "limit": 31713,
+          "remaining": 5,
+          "accepted": 1654042596000000,
+          "status": "New",
+          "observed_bbo": [
+            31834.5,
+            31835
+          ],
+          "quote_bbo": {
+            "bid_price": "31834.5",
+            "ask_price": "31835"
+          },
+          "bbo_delta": [
+            0,
+            0
+          ],
+          "visibleQueueAtSubmit": null,
+          "ahead": null,
+          "snapshotAt": 0,
+          "rejectedPriceRange": false,
+          "postOnlyCross": false,
+          "observed_book_index": 41864
+        },
+        {
+          "id": "sim-6",
+          "side": -1,
+          "qty": 5,
+          "limit": 31873,
+          "remaining": 5,
+          "accepted": 1654042596100000,
+          "status": "New",
+          "observed_bbo": [
+            31834.5,
+            31835
+          ],
+          "quote_bbo": {
+            "bid_price": "31834.5",
+            "ask_price": "31835"
+          },
+          "bbo_delta": [
+            0,
+            0
+          ],
+          "visibleQueueAtSubmit": null,
+          "ahead": null,
+          "snapshotAt": 0,
+          "rejectedPriceRange": false,
+          "postOnlyCross": false,
+          "observed_book_index": 41874
+        },
+        {
+          "id": "sim-7",
+          "side": 1,
+          "qty": 5,
+          "limit": 31642,
+          "remaining": 5,
+          "accepted": 1654042906700000,
+          "status": "New",
+          "observed_bbo": [
+            31704,
+            31704.5
+          ],
+          "quote_bbo": {
+            "bid_price": "31704",
+            "ask_price": "31704.5"
+          },
+          "bbo_delta": [
+            0,
+            0
+          ],
+          "visibleQueueAtSubmit": null,
+          "ahead": null,
+          "snapshotAt": 0,
+          "rejectedPriceRange": false,
+          "postOnlyCross": false,
+          "observed_book_index": 71319
+        },
+        {
+          "id": "sim-8",
+          "side": -1,
+          "qty": 5,
+          "limit": 31803,
+          "remaining": 5,
+          "accepted": 1654042906800000,
+          "status": "New",
+          "observed_bbo": [
+            31704,
+            31704.5
+          ],
+          "quote_bbo": {
+            "bid_price": "31704",
+            "ask_price": "31704.5"
+          },
+          "bbo_delta": [
+            0,
+            0
+          ],
+          "visibleQueueAtSubmit": null,
+          "ahead": null,
+          "snapshotAt": 0,
+          "rejectedPriceRange": false,
+          "postOnlyCross": false,
+          "observed_book_index": 71322
+        },
+        {
+          "id": "sim-9",
+          "side": 1,
+          "qty": 5,
+          "limit": 31713,
+          "remaining": 5,
+          "accepted": 1654043294900000,
+          "status": "New",
+          "observed_bbo": [
+            31807.5,
+            31808
+          ],
+          "quote_bbo": {
+            "bid_price": "31807.5",
+            "ask_price": "31808"
+          },
+          "bbo_delta": [
+            0,
+            0
+          ],
+          "visibleQueueAtSubmit": null,
+          "ahead": null,
+          "snapshotAt": 0,
+          "rejectedPriceRange": false,
+          "postOnlyCross": false,
+          "observed_book_index": 108762
+        },
+        {
+          "id": "sim-10",
+          "side": -1,
+          "qty": 5,
+          "limit": 31873,
+          "remaining": 5,
+          "accepted": 1654043295000000,
+          "status": "New",
+          "observed_bbo": [
+            31807.5,
+            31808
+          ],
+          "quote_bbo": {
+            "bid_price": "31807.5",
+            "ask_price": "31808"
+          },
+          "bbo_delta": [
+            0,
+            0
+          ],
+          "visibleQueueAtSubmit": null,
+          "ahead": null,
+          "snapshotAt": 0,
+          "rejectedPriceRange": false,
+          "postOnlyCross": false,
+          "observed_book_index": 108764
+        },
+        {
+          "id": "sim-11",
+          "side": 1,
+          "qty": 5,
+          "limit": 31784,
+          "remaining": 5,
+          "accepted": 1654043745100000,
+          "status": "New",
+          "observed_bbo": [
+            31874.5,
+            31875
+          ],
+          "quote_bbo": {
+            "bid_price": "31874.5",
+            "ask_price": "31875"
+          },
+          "bbo_delta": [
+            0,
+            0
+          ],
+          "visibleQueueAtSubmit": null,
+          "ahead": null,
+          "snapshotAt": 0,
+          "rejectedPriceRange": false,
+          "postOnlyCross": false,
+          "observed_book_index": 146329
+        },
+        {
+          "id": "sim-12",
+          "side": -1,
+          "qty": 5,
+          "limit": 31944,
+          "remaining": 5,
+          "accepted": 1654043745200000,
+          "status": "New",
+          "observed_bbo": [
+            31874.5,
+            31875
+          ],
+          "quote_bbo": {
+            "bid_price": "31874.5",
+            "ask_price": "31875"
+          },
+          "bbo_delta": [
+            0,
+            0
+          ],
+          "visibleQueueAtSubmit": null,
+          "ahead": null,
+          "snapshotAt": 0,
+          "rejectedPriceRange": false,
+          "postOnlyCross": false,
+          "observed_book_index": 146339
+        },
+        {
+          "id": "sim-13",
+          "side": 1,
+          "qty": 5,
+          "limit": 31854,
+          "remaining": 5,
+          "accepted": 1654044031000000,
+          "status": "New",
+          "observed_bbo": [
+            31947,
+            31947.5
+          ],
+          "quote_bbo": {
+            "bid_price": "31947",
+            "ask_price": "31947.5"
+          },
+          "bbo_delta": [
+            0,
+            0
+          ],
+          "visibleQueueAtSubmit": null,
+          "ahead": null,
+          "snapshotAt": 0,
+          "rejectedPriceRange": false,
+          "postOnlyCross": false,
+          "observed_book_index": 170681
+        },
+        {
+          "id": "sim-14",
+          "side": -1,
+          "qty": 5,
+          "limit": 32014,
+          "remaining": 5,
+          "accepted": 1654044031100000,
+          "status": "New",
+          "observed_bbo": [
+            31947,
+            31947.5
+          ],
+          "quote_bbo": {
+            "bid_price": "31947",
+            "ask_price": "31947.5"
+          },
+          "bbo_delta": [
+            0,
+            0
+          ],
+          "visibleQueueAtSubmit": null,
+          "ahead": null,
+          "snapshotAt": 0,
+          "rejectedPriceRange": false,
+          "postOnlyCross": false,
+          "observed_book_index": 170688
+        },
+        {
+          "id": "sim-15",
+          "side": 1,
+          "qty": 5,
+          "limit": 31784,
+          "remaining": 5,
+          "accepted": 1654044564900000,
+          "status": "New",
+          "observed_bbo": [
+            31856,
+            31856.5
+          ],
+          "quote_bbo": {
+            "bid_price": "31856",
+            "ask_price": "31856.5"
+          },
+          "bbo_delta": [
+            0,
+            0
+          ],
+          "visibleQueueAtSubmit": null,
+          "ahead": null,
+          "snapshotAt": 0,
+          "rejectedPriceRange": false,
+          "postOnlyCross": false,
+          "observed_book_index": 212482
+        },
+        {
+          "id": "sim-16",
+          "side": -1,
+          "qty": 5,
+          "limit": 31944,
+          "remaining": 5,
+          "accepted": 1654044565000000,
+          "status": "New",
+          "observed_bbo": [
+            31856,
+            31856.5
+          ],
+          "quote_bbo": {
+            "bid_price": "31856",
+            "ask_price": "31856.5"
+          },
+          "bbo_delta": [
+            0,
+            0
+          ],
+          "visibleQueueAtSubmit": null,
+          "ahead": null,
+          "snapshotAt": 0,
+          "rejectedPriceRange": false,
+          "postOnlyCross": false,
+          "observed_book_index": 212482
+        }
+      ]
+    },
+    {
+      "latency_ms": 50,
+      "seed": {
+        "start_wallet_btc": 0.12,
+        "seed_entry_price": 31796,
+        "short_usd_qty": 1475,
+        "base_asset_share": 0.6133777777777777,
+        "quote": [
+          1654042199999389,
+          1654042199961599,
+          1654042199999389,
+          63592,
+          63593,
+          33015,
+          326669
+        ],
+        "absolute_mark_pnl_is_from_initial_equity": 0.11995025866833675
+      },
+      "raw_causal_checks": {
+        "delay_ms": 50,
+        "verified_post_only_orders": 16,
+        "verified_strict_fill_fragments": 8,
+        "verified_mark_observations": 8202,
+        "closed_groups_with_pro_rata_maker_fees": [
+          {
+            "id": "sim-1",
+            "closed_quantity": 5,
+            "fill_visible_us": 1654042293404264,
+            "gross": "4.1156485418939521177395850E-7",
+            "fees_allocated": "1.576640494434459054646359537E-8",
+            "net": "3.957984492450506212274949046E-7"
+          },
+          {
+            "id": "sim-5",
+            "closed_quantity": 5,
+            "fill_visible_us": 1654042902100016,
+            "gross": "4.1168218321145472279671885E-7",
+            "fees_allocated": "1.581969913842179358188771323E-8",
+            "net": "3.958624840730329292148311368E-7"
+          },
+          {
+            "id": "sim-13",
+            "closed_quantity": 5,
+            "fill_visible_us": 1654044558300878,
+            "gross": "-2.8236160730553525283034610E-7",
+            "fees_allocated": "1.590782769786483721657525766E-8",
+            "net": "-2.982694350034000900469213577E-7"
+          }
+        ]
+      },
+      "closed_win_rate": 0.6666666666666666,
+      "closed_pool_pnl": {
+        "id": 1102,
+        "group": "Authored FMZ inverse Bybit grid / sensitivity",
+        "period": "2022-06-01 00:10–00:55 UTC",
+        "market": "Bybit BTCUSD inverse perpetual",
+        "quote_currency": "BTC",
+        "exit": "Filled reduce-side limit orders, including reductions in the inherited short",
+        "interval": "50 ms modeled API delay, 3-second source polling",
+        "trades": 3,
+        "unsettled": 1,
+        "gross_wins": 2,
+        "fee_wins": 2,
+        "net_wins": 2,
+        "gross": 5.408854300953147e-07,
+        "fees": 4.749393178063122e-08,
+        "after_fees": 4.933914983146834e-07,
+        "net": 4.933914983146834e-07,
+        "execution": 0,
+        "funding": 0,
+        "gross_dd": 2.8236160730553527e-07,
+        "fee_dd": 2.982694350034001e-07,
+        "net_dd": 2.982694350034001e-07,
+        "net_dd_pct": 2.485562227340728e-06,
+        "realized_gross": 5.408854300953641e-07,
+        "realized_after_fees": 4.3087277939764837e-07,
+        "realized_net": 4.3087277939764837e-07
+      },
+      "portfolio_and_execution": {
+        "closed_reduction_orders": 3,
+        "net_wins": 2,
+        "matched_contract_qty": 35,
+        "rejected_post_only": 0,
+        "public_trades_at_pending_order_price": 21,
+        "captured_book_resnapshots": 0,
+        "total_maker_fees_btc": 1.1001265069771576e-07,
+        "realized_gross_btc": 5.408854300953641e-07,
+        "realized_less_all_fees_btc": 4.3087277939764837e-07,
+        "mark_equity_btc": 0.11986817134383075,
+        "marked_net_btc": -8.208732450599998e-05,
+        "marked_dd_ratio": 0.003364754791900519,
+        "min_collateral_headroom_btc": 0.07295663669775704,
+        "max_required_margin_btc": 0.04691822181081842,
+        "cutoff_size": -1480,
+        "cutoff_entry": 31796.80170868341,
+        "unsettled_orders": 2,
+        "source_boot_and_filled_ledger_writes": 8
+      },
+      "final_source_bookkeeping": {
+        "initTime": 1654042200200,
+        "initAssets": 3815.52,
+        "initPrice": 31796,
+        "buyAmount": 15,
+        "buyPrice": 31759.861099757913,
+        "sellAmount": 15,
+        "sellPrice": 31849.861491676336,
+        "transactions": [
+          [
+            -1475,
+            31796
+          ],
+          [
+            -5,
+            31873
+          ]
+        ]
+      },
+      "public_print_confirmed_fill_fragments": [
+        {
+          "id": "sim-1",
+          "side": 1,
+          "qty": 5,
+          "price": 31713,
+          "old_pos": -1475,
+          "old_entry": 31796,
+          "closed_qty": 5,
+          "gross": 4.115648541894095e-07,
+          "fee": 1.5766404944344592e-08,
+          "public_trade": [
+            1654042293404264,
+            1654042293316000,
+            1654042293404264,
+            -1,
+            63425,
+            30,
+            "ad1d11dd-e8c4-5009-b0b7-f588e39dae6e"
+          ],
+          "ex_submission_us": 1654042203500000,
+          "remaining": 0,
+          "net": 3.9579844924506487e-07
+        },
+        {
+          "id": "sim-4",
+          "side": -1,
+          "qty": 5,
+          "price": 31803,
+          "old_pos": -1470,
+          "old_entry": 31796,
+          "closed_qty": 0,
+          "gross": 0,
+          "fee": 1.5721787252774896e-08,
+          "public_trade": [
+            1654042589201019,
+            1654042589110000,
+            1654042589201019,
+            1,
+            63608,
+            30,
+            "b49c1b74-73ea-50f1-baf8-f6a9e248026f"
+          ],
+          "ex_submission_us": 1654042298450000,
+          "remaining": 0,
+          "net": -1.5721787252774896e-08
+        },
+        {
+          "id": "sim-5",
+          "side": 1,
+          "qty": 5,
+          "price": 31713,
+          "old_pos": -1475,
+          "old_entry": 31796.02372360843,
+          "closed_qty": 5,
+          "gross": 4.116821832114771e-07,
+          "fee": 1.5766404944344592e-08,
+          "public_trade": [
+            1654042902100016,
+            1654042902041000,
+            1654042902100016,
+            -1,
+            63425,
+            2169,
+            "b16a660a-80c9-5033-9fb8-ac14bcf6aa29"
+          ],
+          "ex_submission_us": 1654042594600000,
+          "remaining": 0,
+          "net": 3.959157782671325e-07
+        },
+        {
+          "id": "sim-8",
+          "side": -1,
+          "qty": 3,
+          "price": 31803,
+          "old_pos": -1470,
+          "old_entry": 31796.02372360843,
+          "closed_qty": 0,
+          "gross": 0,
+          "fee": 9.433072351664937e-09,
+          "public_trade": [
+            1654043288501123,
+            1654043288403000,
+            1654043288501123,
+            1,
+            63609,
+            3,
+            "344ae41f-9215-54e5-89d9-a0f3390183ff"
+          ],
+          "ex_submission_us": 1654042906100000,
+          "remaining": 2,
+          "net": -9.433072351664937e-09
+        },
+        {
+          "id": "sim-8",
+          "side": -1,
+          "qty": 2,
+          "price": 31803,
+          "old_pos": -1473,
+          "old_entry": 31796.03792880028,
+          "closed_qty": 0,
+          "gross": 0,
+          "fee": 6.288714901109959e-09,
+          "public_trade": [
+            1654043288501123,
+            1654043288403000,
+            1654043288501123,
+            1,
+            63610,
+            5,
+            "75aa0f21-b162-50d7-bb9b-1dbef72a16a9"
+          ],
+          "ex_submission_us": 1654042906100000,
+          "remaining": 0,
+          "net": -6.288714901109959e-09
+        },
+        {
+          "id": "sim-10",
+          "side": -1,
+          "qty": 5,
+          "price": 31873,
+          "old_pos": -1475,
+          "old_entry": 31796.04736683307,
+          "closed_qty": 0,
+          "gross": 0,
+          "fee": 1.568725880839582e-08,
+          "public_trade": [
+            1654043738700545,
+            1654043738585000,
+            1654043738700545,
+            1,
+            63747,
+            50,
+            "786d2db4-e12b-5a27-b2b7-2ffc4797d89e"
+          ],
+          "ex_submission_us": 1654043293800000,
+          "remaining": 0,
+          "net": -1.568725880839582e-08
+        },
+        {
+          "id": "sim-12",
+          "side": -1,
+          "qty": 5,
+          "price": 31944,
+          "old_pos": -1480,
+          "old_entry": 31796.306716389165,
+          "closed_qty": 0,
+          "gross": 0,
+          "fee": 1.5652391685449537e-08,
+          "public_trade": [
+            1654044026600872,
+            1654044026544000,
+            1654044026600872,
+            1,
+            63889,
+            2800,
+            "29da63a2-cb0a-576f-b2c2-d4c2602ffe94"
+          ],
+          "ex_submission_us": 1654043742500000,
+          "remaining": 0,
+          "net": -1.5652391685449537e-08
+        },
+        {
+          "id": "sim-13",
+          "side": 1,
+          "qty": 5,
+          "price": 31854,
+          "old_pos": -1485,
+          "old_entry": 31796.80170868341,
+          "closed_qty": 5,
+          "gross": -2.8236160730552246e-07,
+          "fee": 1.5696615809631444e-08,
+          "public_trade": [
+            1654044558300878,
+            1654044558256000,
+            1654044558300878,
+            -1,
+            63706,
+            10,
+            "17737f01-9f42-58dd-8c62-0c6c199f851c"
+          ],
+          "ex_submission_us": 1654044032550000,
+          "remaining": 0,
+          "net": -2.980582231151539e-07
+        }
+      ],
+      "order_acknowledgements": [
+        {
+          "id": "sim-1",
+          "side": 1,
+          "qty": 5,
+          "limit": 31713,
+          "remaining": 5,
+          "accepted": 1654042203500000,
+          "status": "New",
+          "observed_bbo": [
+            31789,
+            31789.5
+          ],
+          "quote_bbo": {
+            "bid_price": "31789",
+            "ask_price": "31789.5"
+          },
+          "bbo_delta": [
+            0,
+            0
+          ],
+          "visibleQueueAtSubmit": null,
+          "ahead": null,
+          "snapshotAt": 0,
+          "rejectedPriceRange": false,
+          "postOnlyCross": false,
+          "observed_book_index": 2464
+        },
+        {
+          "id": "sim-2",
+          "side": -1,
+          "qty": 5,
+          "limit": 31873,
+          "remaining": 5,
+          "accepted": 1654042203550000,
+          "status": "New",
+          "observed_bbo": [
+            31789,
+            31789.5
+          ],
+          "quote_bbo": {
+            "bid_price": "31789",
+            "ask_price": "31789.5"
+          },
+          "bbo_delta": [
+            0,
+            0
+          ],
+          "visibleQueueAtSubmit": null,
+          "ahead": null,
+          "snapshotAt": 0,
+          "rejectedPriceRange": false,
+          "postOnlyCross": false,
+          "observed_book_index": 2464
+        },
+        {
+          "id": "sim-3",
+          "side": 1,
+          "qty": 5,
+          "limit": 31643,
+          "remaining": 5,
+          "accepted": 1654042298400000,
+          "status": "New",
+          "observed_bbo": [
+            31713,
+            31713.5
+          ],
+          "quote_bbo": {
+            "bid_price": "31713",
+            "ask_price": "31713.5"
+          },
+          "bbo_delta": [
+            0,
+            0
+          ],
+          "visibleQueueAtSubmit": null,
+          "ahead": null,
+          "snapshotAt": 0,
+          "rejectedPriceRange": false,
+          "postOnlyCross": false,
+          "observed_book_index": 11694
+        },
+        {
+          "id": "sim-4",
+          "side": -1,
+          "qty": 5,
+          "limit": 31803,
+          "remaining": 5,
+          "accepted": 1654042298450000,
+          "status": "New",
+          "observed_bbo": [
+            31713,
+            31713.5
+          ],
+          "quote_bbo": {
+            "bid_price": "31713",
+            "ask_price": "31713.5"
+          },
+          "bbo_delta": [
+            0,
+            0
+          ],
+          "visibleQueueAtSubmit": null,
+          "ahead": null,
+          "snapshotAt": 0,
+          "rejectedPriceRange": false,
+          "postOnlyCross": false,
+          "observed_book_index": 11704
+        },
+        {
+          "id": "sim-5",
+          "side": 1,
+          "qty": 5,
+          "limit": 31713,
+          "remaining": 5,
+          "accepted": 1654042594600000,
+          "status": "New",
+          "observed_bbo": [
+            31825,
+            31825.5
+          ],
+          "quote_bbo": {
+            "bid_price": "31825",
+            "ask_price": "31825.5"
+          },
+          "bbo_delta": [
+            0,
+            0
+          ],
+          "visibleQueueAtSubmit": null,
+          "ahead": null,
+          "snapshotAt": 0,
+          "rejectedPriceRange": false,
+          "postOnlyCross": false,
+          "observed_book_index": 41593
+        },
+        {
+          "id": "sim-6",
+          "side": -1,
+          "qty": 5,
+          "limit": 31873,
+          "remaining": 5,
+          "accepted": 1654042594650000,
+          "status": "New",
+          "observed_bbo": [
+            31825,
+            31825.5
+          ],
+          "quote_bbo": {
+            "bid_price": "31825",
+            "ask_price": "31825.5"
+          },
+          "bbo_delta": [
+            0,
+            0
+          ],
+          "visibleQueueAtSubmit": null,
+          "ahead": null,
+          "snapshotAt": 0,
+          "rejectedPriceRange": false,
+          "postOnlyCross": false,
+          "observed_book_index": 41594
+        },
+        {
+          "id": "sim-7",
+          "side": 1,
+          "qty": 5,
+          "limit": 31642,
+          "remaining": 5,
+          "accepted": 1654042906050000,
+          "status": "New",
+          "observed_bbo": [
+            31704,
+            31704.5
+          ],
+          "quote_bbo": {
+            "bid_price": "31704",
+            "ask_price": "31704.5"
+          },
+          "bbo_delta": [
+            0,
+            0
+          ],
+          "visibleQueueAtSubmit": null,
+          "ahead": null,
+          "snapshotAt": 0,
+          "rejectedPriceRange": false,
+          "postOnlyCross": false,
+          "observed_book_index": 71265
+        },
+        {
+          "id": "sim-8",
+          "side": -1,
+          "qty": 5,
+          "limit": 31803,
+          "remaining": 5,
+          "accepted": 1654042906100000,
+          "status": "New",
+          "observed_bbo": [
+            31704,
+            31704.5
+          ],
+          "quote_bbo": {
+            "bid_price": "31704",
+            "ask_price": "31704.5"
+          },
+          "bbo_delta": [
+            0,
+            0
+          ],
+          "visibleQueueAtSubmit": null,
+          "ahead": null,
+          "snapshotAt": 0,
+          "rejectedPriceRange": false,
+          "postOnlyCross": false,
+          "observed_book_index": 71271
+        },
+        {
+          "id": "sim-9",
+          "side": 1,
+          "qty": 5,
+          "limit": 31713,
+          "remaining": 5,
+          "accepted": 1654043293750000,
+          "status": "New",
+          "observed_bbo": [
+            31807.5,
+            31808
+          ],
+          "quote_bbo": {
+            "bid_price": "31807.5",
+            "ask_price": "31808"
+          },
+          "bbo_delta": [
+            0,
+            0
+          ],
+          "visibleQueueAtSubmit": null,
+          "ahead": null,
+          "snapshotAt": 0,
+          "rejectedPriceRange": false,
+          "postOnlyCross": false,
+          "observed_book_index": 108651
+        },
+        {
+          "id": "sim-10",
+          "side": -1,
+          "qty": 5,
+          "limit": 31873,
+          "remaining": 5,
+          "accepted": 1654043293800000,
+          "status": "New",
+          "observed_bbo": [
+            31807.5,
+            31808
+          ],
+          "quote_bbo": {
+            "bid_price": "31807.5",
+            "ask_price": "31808"
+          },
+          "bbo_delta": [
+            0,
+            0
+          ],
+          "visibleQueueAtSubmit": null,
+          "ahead": null,
+          "snapshotAt": 0,
+          "rejectedPriceRange": false,
+          "postOnlyCross": false,
+          "observed_book_index": 108660
+        },
+        {
+          "id": "sim-11",
+          "side": 1,
+          "qty": 5,
+          "limit": 31784,
+          "remaining": 5,
+          "accepted": 1654043742450000,
+          "status": "New",
+          "observed_bbo": [
+            31874.5,
+            31875
+          ],
+          "quote_bbo": {
+            "bid_price": "31874.5",
+            "ask_price": "31875"
+          },
+          "bbo_delta": [
+            0,
+            0
+          ],
+          "visibleQueueAtSubmit": null,
+          "ahead": null,
+          "snapshotAt": 0,
+          "rejectedPriceRange": false,
+          "postOnlyCross": false,
+          "observed_book_index": 146111
+        },
+        {
+          "id": "sim-12",
+          "side": -1,
+          "qty": 5,
+          "limit": 31944,
+          "remaining": 5,
+          "accepted": 1654043742500000,
+          "status": "New",
+          "observed_bbo": [
+            31874.5,
+            31875
+          ],
+          "quote_bbo": {
+            "bid_price": "31874.5",
+            "ask_price": "31875"
+          },
+          "bbo_delta": [
+            0,
+            0
+          ],
+          "visibleQueueAtSubmit": null,
+          "ahead": null,
+          "snapshotAt": 0,
+          "rejectedPriceRange": false,
+          "postOnlyCross": false,
+          "observed_book_index": 146116
+        },
+        {
+          "id": "sim-13",
+          "side": 1,
+          "qty": 5,
+          "limit": 31854,
+          "remaining": 5,
+          "accepted": 1654044032550000,
+          "status": "New",
+          "observed_bbo": [
+            31938.5,
+            31939
+          ],
+          "quote_bbo": {
+            "bid_price": "31938.5",
+            "ask_price": "31939"
+          },
+          "bbo_delta": [
+            0,
+            0
+          ],
+          "visibleQueueAtSubmit": null,
+          "ahead": null,
+          "snapshotAt": 0,
+          "rejectedPriceRange": false,
+          "postOnlyCross": false,
+          "observed_book_index": 171089
+        },
+        {
+          "id": "sim-14",
+          "side": -1,
+          "qty": 5,
+          "limit": 32014,
+          "remaining": 5,
+          "accepted": 1654044032600000,
+          "status": "New",
+          "observed_bbo": [
+            31938.5,
+            31939
+          ],
+          "quote_bbo": {
+            "bid_price": "31938.5",
+            "ask_price": "31939"
+          },
+          "bbo_delta": [
+            0,
+            0
+          ],
+          "visibleQueueAtSubmit": null,
+          "ahead": null,
+          "snapshotAt": 0,
+          "rejectedPriceRange": false,
+          "postOnlyCross": false,
+          "observed_book_index": 171095
+        },
+        {
+          "id": "sim-15",
+          "side": 1,
+          "qty": 5,
+          "limit": 31784,
+          "remaining": 5,
+          "accepted": 1654044563600000,
+          "status": "New",
+          "observed_bbo": [
+            31856,
+            31856.5
+          ],
+          "quote_bbo": {
+            "bid_price": "31856",
+            "ask_price": "31856.5"
+          },
+          "bbo_delta": [
+            0,
+            0
+          ],
+          "visibleQueueAtSubmit": null,
+          "ahead": null,
+          "snapshotAt": 0,
+          "rejectedPriceRange": false,
+          "postOnlyCross": false,
+          "observed_book_index": 212434
+        },
+        {
+          "id": "sim-16",
+          "side": -1,
+          "qty": 5,
+          "limit": 31944,
+          "remaining": 5,
+          "accepted": 1654044563650000,
+          "status": "New",
+          "observed_bbo": [
+            31856,
+            31856.5
+          ],
+          "quote_bbo": {
+            "bid_price": "31856",
+            "ask_price": "31856.5"
+          },
+          "bbo_delta": [
+            0,
+            0
+          ],
+          "visibleQueueAtSubmit": null,
+          "ahead": null,
+          "snapshotAt": 0,
+          "rejectedPriceRange": false,
+          "postOnlyCross": false,
+          "observed_book_index": 212436
+        }
+      ]
+    },
+    {
+      "latency_ms": 200,
+      "seed": {
+        "start_wallet_btc": 0.12,
+        "seed_entry_price": 31796,
+        "short_usd_qty": 1475,
+        "base_asset_share": 0.6133777777777777,
+        "quote": [
+          1654042199999389,
+          1654042199961599,
+          1654042199999389,
+          63592,
+          63593,
+          33015,
+          326669
+        ],
+        "absolute_mark_pnl_is_from_initial_equity": 0.11995025866833675
+      },
+      "raw_causal_checks": {
+        "delay_ms": 200,
+        "verified_post_only_orders": 16,
+        "verified_strict_fill_fragments": 8,
+        "verified_mark_observations": 8158,
+        "closed_groups_with_pro_rata_maker_fees": [
+          {
+            "id": "sim-1",
+            "closed_quantity": 5,
+            "fill_visible_us": 1654042293404264,
+            "gross": "4.1156485418939521177395850E-7",
+            "fees_allocated": "1.576640494434459054646359537E-8",
+            "net": "3.957984492450506212274949046E-7"
+          },
+          {
+            "id": "sim-5",
+            "closed_quantity": 5,
+            "fill_visible_us": 1654042902100016,
+            "gross": "4.1168218321145472279671885E-7",
+            "fees_allocated": "1.581969913842179358188771323E-8",
+            "net": "3.958624840730329292148311368E-7"
+          },
+          {
+            "id": "sim-13",
+            "closed_quantity": 5,
+            "fill_visible_us": 1654044558300878,
+            "gross": "-2.8236160730553525283034610E-7",
+            "fees_allocated": "1.590782769786483721657525766E-8",
+            "net": "-2.982694350034000900469213577E-7"
+          }
+        ]
+      },
+      "closed_win_rate": 0.6666666666666666,
+      "closed_pool_pnl": {
+        "id": 1102,
+        "group": "Authored FMZ inverse Bybit grid / sensitivity",
+        "period": "2022-06-01 00:10–00:55 UTC",
+        "market": "Bybit BTCUSD inverse perpetual",
+        "quote_currency": "BTC",
+        "exit": "Filled reduce-side limit orders, including reductions in the inherited short",
+        "interval": "200 ms modeled API delay, 3-second source polling",
+        "trades": 3,
+        "unsettled": 1,
+        "gross_wins": 2,
+        "fee_wins": 2,
+        "net_wins": 2,
+        "gross": 5.408854300953147e-07,
+        "fees": 4.749393178063122e-08,
+        "after_fees": 4.933914983146834e-07,
+        "net": 4.933914983146834e-07,
+        "execution": 0,
+        "funding": 0,
+        "gross_dd": 2.8236160730553527e-07,
+        "fee_dd": 2.982694350034001e-07,
+        "net_dd": 2.982694350034001e-07,
+        "net_dd_pct": 2.485562227340728e-06,
+        "realized_gross": 5.408854300953641e-07,
+        "realized_after_fees": 4.3087277939764837e-07,
+        "realized_net": 4.3087277939764837e-07
+      },
+      "portfolio_and_execution": {
+        "closed_reduction_orders": 3,
+        "net_wins": 2,
+        "matched_contract_qty": 35,
+        "rejected_post_only": 0,
+        "public_trades_at_pending_order_price": 21,
+        "captured_book_resnapshots": 0,
+        "total_maker_fees_btc": 1.1001265069771576e-07,
+        "realized_gross_btc": 5.408854300953641e-07,
+        "realized_less_all_fees_btc": 4.3087277939764837e-07,
+        "mark_equity_btc": 0.11986817134383075,
+        "marked_net_btc": -8.208732450599998e-05,
+        "marked_dd_ratio": 0.003364754791900519,
+        "min_collateral_headroom_btc": 0.07295663669775704,
+        "max_required_margin_btc": 0.04691822181081842,
+        "cutoff_size": -1480,
+        "cutoff_entry": 31796.80170868341,
+        "unsettled_orders": 2,
+        "source_boot_and_filled_ledger_writes": 8
+      },
+      "final_source_bookkeeping": {
+        "initTime": 1654042200800,
+        "initAssets": 3815.004726380677,
+        "initPrice": 31789,
+        "buyAmount": 15,
+        "buyPrice": 31759.861099757913,
+        "sellAmount": 15,
+        "sellPrice": 31849.861491676336,
+        "transactions": [
+          [
+            -1475,
+            31789
+          ],
+          [
+            -5,
+            31873
+          ]
+        ]
+      },
+      "public_print_confirmed_fill_fragments": [
+        {
+          "id": "sim-1",
+          "side": 1,
+          "qty": 5,
+          "price": 31713,
+          "old_pos": -1475,
+          "old_entry": 31796,
+          "closed_qty": 5,
+          "gross": 4.115648541894095e-07,
+          "fee": 1.5766404944344592e-08,
+          "public_trade": [
+            1654042293404264,
+            1654042293316000,
+            1654042293404264,
+            -1,
+            63425,
+            30,
+            "ad1d11dd-e8c4-5009-b0b7-f588e39dae6e"
+          ],
+          "ex_submission_us": 1654042205000000,
+          "remaining": 0,
+          "net": 3.9579844924506487e-07
+        },
+        {
+          "id": "sim-4",
+          "side": -1,
+          "qty": 5,
+          "price": 31803,
+          "old_pos": -1470,
+          "old_entry": 31796,
+          "closed_qty": 0,
+          "gross": 0,
+          "fee": 1.5721787252774896e-08,
+          "public_trade": [
+            1654042589201019,
+            1654042589110000,
+            1654042589201019,
+            1,
+            63608,
+            30,
+            "b49c1b74-73ea-50f1-baf8-f6a9e248026f"
+          ],
+          "ex_submission_us": 1654042299400000,
+          "remaining": 0,
+          "net": -1.5721787252774896e-08
+        },
+        {
+          "id": "sim-5",
+          "side": 1,
+          "qty": 5,
+          "price": 31713,
+          "old_pos": -1475,
+          "old_entry": 31796.02372360843,
+          "closed_qty": 5,
+          "gross": 4.116821832114771e-07,
+          "fee": 1.5766404944344592e-08,
+          "public_trade": [
+            1654042902100016,
+            1654042902041000,
+            1654042902100016,
+            -1,
+            63425,
+            2169,
+            "b16a660a-80c9-5033-9fb8-ac14bcf6aa29"
+          ],
+          "ex_submission_us": 1654042595000000,
+          "remaining": 0,
+          "net": 3.959157782671325e-07
+        },
+        {
+          "id": "sim-8",
+          "side": -1,
+          "qty": 3,
+          "price": 31803,
+          "old_pos": -1470,
+          "old_entry": 31796.02372360843,
+          "closed_qty": 0,
+          "gross": 0,
+          "fee": 9.433072351664937e-09,
+          "public_trade": [
+            1654043288501123,
+            1654043288403000,
+            1654043288501123,
+            1,
+            63609,
+            3,
+            "344ae41f-9215-54e5-89d9-a0f3390183ff"
+          ],
+          "ex_submission_us": 1654042907000000,
+          "remaining": 2,
+          "net": -9.433072351664937e-09
+        },
+        {
+          "id": "sim-8",
+          "side": -1,
+          "qty": 2,
+          "price": 31803,
+          "old_pos": -1473,
+          "old_entry": 31796.03792880028,
+          "closed_qty": 0,
+          "gross": 0,
+          "fee": 6.288714901109959e-09,
+          "public_trade": [
+            1654043288501123,
+            1654043288403000,
+            1654043288501123,
+            1,
+            63610,
+            5,
+            "75aa0f21-b162-50d7-bb9b-1dbef72a16a9"
+          ],
+          "ex_submission_us": 1654042907000000,
+          "remaining": 0,
+          "net": -6.288714901109959e-09
+        },
+        {
+          "id": "sim-10",
+          "side": -1,
+          "qty": 5,
+          "price": 31873,
+          "old_pos": -1475,
+          "old_entry": 31796.04736683307,
+          "closed_qty": 0,
+          "gross": 0,
+          "fee": 1.568725880839582e-08,
+          "public_trade": [
+            1654043738700545,
+            1654043738585000,
+            1654043738700545,
+            1,
+            63747,
+            50,
+            "786d2db4-e12b-5a27-b2b7-2ffc4797d89e"
+          ],
+          "ex_submission_us": 1654043295600000,
+          "remaining": 0,
+          "net": -1.568725880839582e-08
+        },
+        {
+          "id": "sim-12",
+          "side": -1,
+          "qty": 5,
+          "price": 31944,
+          "old_pos": -1480,
+          "old_entry": 31796.306716389165,
+          "closed_qty": 0,
+          "gross": 0,
+          "fee": 1.5652391685449537e-08,
+          "public_trade": [
+            1654044026600872,
+            1654044026544000,
+            1654044026600872,
+            1,
+            63889,
+            2800,
+            "29da63a2-cb0a-576f-b2c2-d4c2602ffe94"
+          ],
+          "ex_submission_us": 1654043745000000,
+          "remaining": 0,
+          "net": -1.5652391685449537e-08
+        },
+        {
+          "id": "sim-13",
+          "side": 1,
+          "qty": 5,
+          "price": 31854,
+          "old_pos": -1485,
+          "old_entry": 31796.80170868341,
+          "closed_qty": 5,
+          "gross": -2.8236160730552246e-07,
+          "fee": 1.5696615809631444e-08,
+          "public_trade": [
+            1654044558300878,
+            1654044558256000,
+            1654044558300878,
+            -1,
+            63706,
+            10,
+            "17737f01-9f42-58dd-8c62-0c6c199f851c"
+          ],
+          "ex_submission_us": 1654044034200000,
+          "remaining": 0,
+          "net": -2.980582231151539e-07
+        }
+      ],
+      "order_acknowledgements": [
+        {
+          "id": "sim-1",
+          "side": 1,
+          "qty": 5,
+          "limit": 31713,
+          "remaining": 5,
+          "accepted": 1654042205000000,
+          "status": "New",
+          "observed_bbo": [
+            31789,
+            31789.5
+          ],
+          "quote_bbo": {
+            "bid_price": "31789",
+            "ask_price": "31789.5"
+          },
+          "bbo_delta": [
+            0,
+            0
+          ],
+          "visibleQueueAtSubmit": null,
+          "ahead": null,
+          "snapshotAt": 0,
+          "rejectedPriceRange": false,
+          "postOnlyCross": false,
+          "observed_book_index": 2511
+        },
+        {
+          "id": "sim-2",
+          "side": -1,
+          "qty": 5,
+          "limit": 31873,
+          "remaining": 5,
+          "accepted": 1654042205200000,
+          "status": "New",
+          "observed_bbo": [
+            31789,
+            31789.5
+          ],
+          "quote_bbo": {
+            "bid_price": "31789",
+            "ask_price": "31789.5"
+          },
+          "bbo_delta": [
+            0,
+            0
+          ],
+          "visibleQueueAtSubmit": null,
+          "ahead": null,
+          "snapshotAt": 0,
+          "rejectedPriceRange": false,
+          "postOnlyCross": false,
+          "observed_book_index": 2515
+        },
+        {
+          "id": "sim-3",
+          "side": 1,
+          "qty": 5,
+          "limit": 31643,
+          "remaining": 5,
+          "accepted": 1654042299200000,
+          "status": "New",
+          "observed_bbo": [
+            31713,
+            31713.5
+          ],
+          "quote_bbo": {
+            "bid_price": "31713",
+            "ask_price": "31713.5"
+          },
+          "bbo_delta": [
+            0,
+            0
+          ],
+          "visibleQueueAtSubmit": null,
+          "ahead": null,
+          "snapshotAt": 0,
+          "rejectedPriceRange": false,
+          "postOnlyCross": false,
+          "observed_book_index": 11778
+        },
+        {
+          "id": "sim-4",
+          "side": -1,
+          "qty": 5,
+          "limit": 31803,
+          "remaining": 5,
+          "accepted": 1654042299400000,
+          "status": "New",
+          "observed_bbo": [
+            31713,
+            31713.5
+          ],
+          "quote_bbo": {
+            "bid_price": "31713",
+            "ask_price": "31713.5"
+          },
+          "bbo_delta": [
+            0,
+            0
+          ],
+          "visibleQueueAtSubmit": null,
+          "ahead": null,
+          "snapshotAt": 0,
+          "rejectedPriceRange": false,
+          "postOnlyCross": false,
+          "observed_book_index": 11791
+        },
+        {
+          "id": "sim-5",
+          "side": 1,
+          "qty": 5,
+          "limit": 31713,
+          "remaining": 5,
+          "accepted": 1654042595000000,
+          "status": "New",
+          "observed_bbo": [
+            31825,
+            31825.5
+          ],
+          "quote_bbo": {
+            "bid_price": "31825",
+            "ask_price": "31825.5"
+          },
+          "bbo_delta": [
+            0,
+            0
+          ],
+          "visibleQueueAtSubmit": null,
+          "ahead": null,
+          "snapshotAt": 0,
+          "rejectedPriceRange": false,
+          "postOnlyCross": false,
+          "observed_book_index": 41605
+        },
+        {
+          "id": "sim-6",
+          "side": -1,
+          "qty": 5,
+          "limit": 31873,
+          "remaining": 5,
+          "accepted": 1654042595200000,
+          "status": "New",
+          "observed_bbo": [
+            31834.5,
+            31835
+          ],
+          "quote_bbo": {
+            "bid_price": "31834.5",
+            "ask_price": "31835"
+          },
+          "bbo_delta": [
+            0,
+            0
+          ],
+          "visibleQueueAtSubmit": null,
+          "ahead": null,
+          "snapshotAt": 0,
+          "rejectedPriceRange": false,
+          "postOnlyCross": false,
+          "observed_book_index": 41763
+        },
+        {
+          "id": "sim-7",
+          "side": 1,
+          "qty": 5,
+          "limit": 31642,
+          "remaining": 5,
+          "accepted": 1654042906800000,
+          "status": "New",
+          "observed_bbo": [
+            31704,
+            31704.5
+          ],
+          "quote_bbo": {
+            "bid_price": "31704",
+            "ask_price": "31704.5"
+          },
+          "bbo_delta": [
+            0,
+            0
+          ],
+          "visibleQueueAtSubmit": null,
+          "ahead": null,
+          "snapshotAt": 0,
+          "rejectedPriceRange": false,
+          "postOnlyCross": false,
+          "observed_book_index": 71322
+        },
+        {
+          "id": "sim-8",
+          "side": -1,
+          "qty": 5,
+          "limit": 31803,
+          "remaining": 5,
+          "accepted": 1654042907000000,
+          "status": "New",
+          "observed_bbo": [
+            31704,
+            31704.5
+          ],
+          "quote_bbo": {
+            "bid_price": "31704",
+            "ask_price": "31704.5"
+          },
+          "bbo_delta": [
+            0,
+            0
+          ],
+          "visibleQueueAtSubmit": null,
+          "ahead": null,
+          "snapshotAt": 0,
+          "rejectedPriceRange": false,
+          "postOnlyCross": false,
+          "observed_book_index": 71331
+        },
+        {
+          "id": "sim-9",
+          "side": 1,
+          "qty": 5,
+          "limit": 31713,
+          "remaining": 5,
+          "accepted": 1654043295400000,
+          "status": "New",
+          "observed_bbo": [
+            31807.5,
+            31808
+          ],
+          "quote_bbo": {
+            "bid_price": "31807.5",
+            "ask_price": "31808"
+          },
+          "bbo_delta": [
+            0,
+            0
+          ],
+          "visibleQueueAtSubmit": null,
+          "ahead": null,
+          "snapshotAt": 0,
+          "rejectedPriceRange": false,
+          "postOnlyCross": false,
+          "observed_book_index": 108810
+        },
+        {
+          "id": "sim-10",
+          "side": -1,
+          "qty": 5,
+          "limit": 31873,
+          "remaining": 5,
+          "accepted": 1654043295600000,
+          "status": "New",
+          "observed_bbo": [
+            31807.5,
+            31808
+          ],
+          "quote_bbo": {
+            "bid_price": "31807.5",
+            "ask_price": "31808"
+          },
+          "bbo_delta": [
+            0,
+            0
+          ],
+          "visibleQueueAtSubmit": null,
+          "ahead": null,
+          "snapshotAt": 0,
+          "rejectedPriceRange": false,
+          "postOnlyCross": false,
+          "observed_book_index": 108824
+        },
+        {
+          "id": "sim-11",
+          "side": 1,
+          "qty": 5,
+          "limit": 31784,
+          "remaining": 5,
+          "accepted": 1654043744800000,
+          "status": "New",
+          "observed_bbo": [
+            31874.5,
+            31875
+          ],
+          "quote_bbo": {
+            "bid_price": "31874.5",
+            "ask_price": "31875"
+          },
+          "bbo_delta": [
+            0,
+            0
+          ],
+          "visibleQueueAtSubmit": null,
+          "ahead": null,
+          "snapshotAt": 0,
+          "rejectedPriceRange": false,
+          "postOnlyCross": false,
+          "observed_book_index": 146291
+        },
+        {
+          "id": "sim-12",
+          "side": -1,
+          "qty": 5,
+          "limit": 31944,
+          "remaining": 5,
+          "accepted": 1654043745000000,
+          "status": "New",
+          "observed_bbo": [
+            31874.5,
+            31875
+          ],
+          "quote_bbo": {
+            "bid_price": "31874.5",
+            "ask_price": "31875"
+          },
+          "bbo_delta": [
+            0,
+            0
+          ],
+          "visibleQueueAtSubmit": null,
+          "ahead": null,
+          "snapshotAt": 0,
+          "rejectedPriceRange": false,
+          "postOnlyCross": false,
+          "observed_book_index": 146312
+        },
+        {
+          "id": "sim-13",
+          "side": 1,
+          "qty": 5,
+          "limit": 31854,
+          "remaining": 5,
+          "accepted": 1654044034200000,
+          "status": "New",
+          "observed_bbo": [
+            31938.5,
+            31939
+          ],
+          "quote_bbo": {
+            "bid_price": "31938.5",
+            "ask_price": "31939"
+          },
+          "bbo_delta": [
+            0,
+            0
+          ],
+          "visibleQueueAtSubmit": null,
+          "ahead": null,
+          "snapshotAt": 0,
+          "rejectedPriceRange": false,
+          "postOnlyCross": false,
+          "observed_book_index": 171199
+        },
+        {
+          "id": "sim-14",
+          "side": -1,
+          "qty": 5,
+          "limit": 32014,
+          "remaining": 5,
+          "accepted": 1654044034400000,
+          "status": "New",
+          "observed_bbo": [
+            31938.5,
+            31939
+          ],
+          "quote_bbo": {
+            "bid_price": "31938.5",
+            "ask_price": "31939"
+          },
+          "bbo_delta": [
+            0,
+            0
+          ],
+          "visibleQueueAtSubmit": null,
+          "ahead": null,
+          "snapshotAt": 0,
+          "rejectedPriceRange": false,
+          "postOnlyCross": false,
+          "observed_book_index": 171208
+        },
+        {
+          "id": "sim-15",
+          "side": 1,
+          "qty": 5,
+          "limit": 31784,
+          "remaining": 5,
+          "accepted": 1654044563600000,
+          "status": "New",
+          "observed_bbo": [
+            31856,
+            31856.5
+          ],
+          "quote_bbo": {
+            "bid_price": "31856",
+            "ask_price": "31856.5"
+          },
+          "bbo_delta": [
+            0,
+            0
+          ],
+          "visibleQueueAtSubmit": null,
+          "ahead": null,
+          "snapshotAt": 0,
+          "rejectedPriceRange": false,
+          "postOnlyCross": false,
+          "observed_book_index": 212434
+        },
+        {
+          "id": "sim-16",
+          "side": -1,
+          "qty": 5,
+          "limit": 31944,
+          "remaining": 5,
+          "accepted": 1654044563800000,
+          "status": "New",
+          "observed_bbo": [
+            31856,
+            31856.5
+          ],
+          "quote_bbo": {
+            "bid_price": "31856",
+            "ask_price": "31856.5"
+          },
+          "bbo_delta": [
+            0,
+            0
+          ],
+          "visibleQueueAtSubmit": null,
+          "ahead": null,
+          "snapshotAt": 0,
+          "rejectedPriceRange": false,
+          "postOnlyCross": false,
+          "observed_book_index": 212441
+        }
+      ]
+    }
+  ]
+}

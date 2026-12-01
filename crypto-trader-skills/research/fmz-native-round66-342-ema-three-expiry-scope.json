@@ -1,0 +1,394 @@
+{
+  "coverage": [
+    [
+      342,
+      "Pending - published BSV deployment and missing execution template",
+      "Published BSV-only contract-sizing and account fields, missing execution helpers, and native archived diagnostics prevent an original BTC/ETH lifecycle. 2020-06-01 weekly/next-week/quarter market archives are present, and the unchanged program and contemporaneous FMZ EMA implementation ran offline against that input. BTC/ETH win rate, P&L and drawdown remain unmeasured."
+    ]
+  ],
+  "results": [],
+  "metrics": {
+    "completedTrades": null,
+    "winRate": null,
+    "grossPnl": null,
+    "netPnl": null,
+    "maxDrawdown": null
+  },
+  "source": {
+    "id": 342,
+    "name": "EMA\u8d8b\u52bf\u8ddf\u8e2a\u5f53\u5468\u6b21\u5468\u5b63\u5ea6",
+    "source": "https://github.com/fmzquant/strategies/blob/7853bb2bf262c4567ac238d3552d97f0e50cb801/EMA%E8%B6%8B%E5%8A%BF%E8%B7%9F%E8%B8%AA%E5%BD%93%E5%91%A8%E6%AC%A1%E5%91%A8%E5%AD%A3%E5%BA%A6.md",
+    "original_status": "FMZ native offline replay pending",
+    "original_reason": "Deployment or host API references $, _G",
+    "status": "FMZ native offline replay pending",
+    "reason": "Deployment or host API references $, _G",
+    "selected_report": null,
+    "checks": [],
+    "pinned_document_sha256": "81e7baac44a858c33a0990f7a2184efdfa1028aa220c2e0f9ec9256f714cf399",
+    "review_disposition": "Pinned source hash verified. Prior dependency retained."
+  },
+  "publisher_url": "https://www.fmz.com/strategy/203272",
+  "publisher_public_profile": "https://www.fmz.com/user/2ce5bc56eb9d4182b7db23f6c3c93064",
+  "publisher_has_one_public_strategy": true,
+  "publisher_public_simulator_comment": "A user reports legacy account.Info.info absence in FMZ simulation.",
+  "dated_market_archive_docs": "https://docs.tardis.dev/historical-data-details/okex-futures",
+  "fmz_original_indicator": "https://www.fmz.com/bbs-topic/409",
+  "observations": {
+    "date_utc": "2020-06-01",
+    "contract_selection": "200605 this_week, 200612 next_week, 200626 quarter under each BTC, ETH and BSV prefix",
+    "pricing_data": "USD quoted inverse futures trades and BBO. Trade aggregation uses exchange timestamps and only messages already received by the decision time.",
+    "samples": "Settled 15m history plus an actual in-progress bar at each +3/+30/+90s diagnostic pulse. Require 61 bars on all three legs and latest valid BBO local receive within 3 s. Earlier day data used as warmup.",
+    "validation": "Compared native unmodified EMA cross requests to independently computed Decimal EMA7 and EMA30 with seeded averages and matched original limit price choice. The original ordered if/else-if permits only one open or exit per poll, prioritizing this_week ahead of next_week and quarter.",
+    "setup": "Source decision code unchanged. Offline diagnostic placeholders implement no order fills or venue mutation. The legacy BSV account values are structural stand-ins for exercising this program.",
+    "tests": "Native BTC and ETH accounts expose their own coin. A separate deliberate BSV account alias allows the authored sizing line to execute for non-BSV symbols, and its unresolved coin key is recorded.",
+    "strategy_scope": "Hardcoded BSV account target and a single BSV key in all five published configuration tables, zero published argument overrides. BTC/ETH are input diagnostics."
+  },
+  "archival_evidence": {
+    "author_matches_pin": true,
+    "pin_sha256": "81e7baac44a858c33a0990f7a2184efdfa1028aa220c2e0f9ec9256f714cf399",
+    "canonical_source_sha256": "39cd9e7d9b88cfd947bd9f733e3f109ef7ad2f264477ff1a6162a1d4e2074b9c",
+    "official_ta_sha256": "a6b8ac7e2e9688561ae273ef97e72864eefb78cce74b21e9159eb662a0807788",
+    "source_clock_sha256": "431532b943d3b01acaf7fe918700d87991c16648bea839fd691dc2984a23a858",
+    "archives": {
+      "BSV-USD-200605.csv.gz": {
+        "sha256": "125f1539375e9dd493487eec350ca2d0fe6544fbc160e50bb7e376cdcb76dc33",
+        "bytes": 276831,
+        "rows": 18284,
+        "url": "https://datasets.tardis.dev/v1/okex-futures/trades/2020/06/01/BSV-USD-200605.csv.gz",
+        "first_received": 1590969603155563,
+        "last_received": 1591055998239538,
+        "non_window_prints_discarded": 0
+      },
+      "BSV-USD-200605-quotes.csv.gz": {
+        "sha256": "0e44f3c55aa3f057acfa4dbd9f195122c93f635aafa55bc33dbe16a70fdb3a1d",
+        "bytes": 6676388,
+        "rows": 562102,
+        "url": "https://datasets.tardis.dev/v1/okex-futures/quotes/2020/06/01/BSV-USD-200605.csv.gz",
+        "first_received": 1590969602437598,
+        "last_received": 1591055999963037
+      },
+      "BSV-USD-200612.csv.gz": {
+        "sha256": "39c2fca8e3527ac61bdac2bf96c7307b61c241eda1c16d445426c16ffe233242",
+        "bytes": 268054,
+        "rows": 17782,
+        "url": "https://datasets.tardis.dev/v1/okex-futures/trades/2020/06/01/BSV-USD-200612.csv.gz",
+        "first_received": 1590969601665377,
+        "last_received": 1591055997686428,
+        "non_window_prints_discarded": 0
+      },
+      "BSV-USD-200612-quotes.csv.gz": {
+        "sha256": "96497871b06d096658eb803105409fbe4095261da0a6bf61979e482d61e8052f",
+        "bytes": 10610841,
+        "rows": 885815,
+        "url": "https://datasets.tardis.dev/v1/okex-futures/quotes/2020/06/01/BSV-USD-200612.csv.gz",
+        "first_received": 1590969602437711,
+        "last_received": 1591055999960321
+      },
+      "BSV-USD-200626.csv.gz": {
+        "sha256": "f81c307ba250ed9546459b8378d5351ab12c0f87519592c65a65213e351df565",
+        "bytes": 595458,
+        "rows": 45553,
+        "url": "https://datasets.tardis.dev/v1/okex-futures/trades/2020/06/01/BSV-USD-200626.csv.gz",
+        "first_received": 1590969604150941,
+        "last_received": 1591055996495538,
+        "non_window_prints_discarded": 0
+      },
+      "BSV-USD-200626-quotes.csv.gz": {
+        "sha256": "eaadae067f3b2281b996a03d98fc7b03db03021f0b813f32e365b4eaefc0ed8b",
+        "bytes": 9600493,
+        "rows": 845329,
+        "url": "https://datasets.tardis.dev/v1/okex-futures/quotes/2020/06/01/BSV-USD-200626.csv.gz",
+        "first_received": 1590969602437439,
+        "last_received": 1591055999987815
+      },
+      "BTC-USD-200605.csv.gz": {
+        "sha256": "3a8697dcb45f01d1c8c5177d15f8dd2a92f045da311f17f44053a75ef63a68f5",
+        "bytes": 1146421,
+        "rows": 84275,
+        "url": "https://datasets.tardis.dev/v1/okex-futures/trades/2020/06/01/BTC-USD-200605.csv.gz",
+        "first_received": 1590969601786028,
+        "last_received": 1591055999604382,
+        "non_window_prints_discarded": 0
+      },
+      "BTC-USD-200605-quotes.csv.gz": {
+        "sha256": "cb84428066e21e6ca944e9d12ccf54fd23b6e42d71fa23890d8b16f459342f2c",
+        "bytes": 11869509,
+        "rows": 984124,
+        "url": "https://datasets.tardis.dev/v1/okex-futures/quotes/2020/06/01/BTC-USD-200605.csv.gz",
+        "first_received": 1590969601745117,
+        "last_received": 1591055999987730
+      },
+      "BTC-USD-200612.csv.gz": {
+        "sha256": "064bd74dfa00ccda3cbf721fa30e54b55184d2c8d04c43dd6f495f64ddd7fca4",
+        "bytes": 803815,
+        "rows": 53112,
+        "url": "https://datasets.tardis.dev/v1/okex-futures/trades/2020/06/01/BTC-USD-200612.csv.gz",
+        "first_received": 1590969602041194,
+        "last_received": 1591055999051168,
+        "non_window_prints_discarded": 0
+      },
+      "BTC-USD-200612-quotes.csv.gz": {
+        "sha256": "610047ada6bf43027320ecde84053583ac857d2cf10c3c206d8300b34e7d3838",
+        "bytes": 12404442,
+        "rows": 1018109,
+        "url": "https://datasets.tardis.dev/v1/okex-futures/quotes/2020/06/01/BTC-USD-200612.csv.gz",
+        "first_received": 1590969601465650,
+        "last_received": 1591055999998728
+      },
+      "BTC-USD-200626.csv.gz": {
+        "sha256": "532d59a111b90346b7cd1ffa5d2e41884154c637e5ab1942af4ff9e53b76a90d",
+        "bytes": 5648994,
+        "rows": 519946,
+        "url": "https://datasets.tardis.dev/v1/okex-futures/trades/2020/06/01/BTC-USD-200626.csv.gz",
+        "first_received": 1590969601786492,
+        "last_received": 1591055999895841,
+        "non_window_prints_discarded": 0
+      },
+      "BTC-USD-200626-quotes.csv.gz": {
+        "sha256": "bdec8e8df0d44d8697f7a9b8a4e5260f1c8fc5d5278b96a0462404fb0bee7bcc",
+        "bytes": 12947711,
+        "rows": 1070377,
+        "url": "https://datasets.tardis.dev/v1/okex-futures/quotes/2020/06/01/BTC-USD-200626.csv.gz",
+        "first_received": 1590969602460619,
+        "last_received": 1591055999996368
+      },
+      "ETH-USD-200605.csv.gz": {
+        "sha256": "370b330b9fd5614af9d0f0d348a5672bc4dc532ec0bd54dc53c70e4eaec8a8d0",
+        "bytes": 1218116,
+        "rows": 87909,
+        "url": "https://datasets.tardis.dev/v1/okex-futures/trades/2020/06/01/ETH-USD-200605.csv.gz",
+        "first_received": 1590969602193161,
+        "last_received": 1591055997401275,
+        "non_window_prints_discarded": 0
+      },
+      "ETH-USD-200605-quotes.csv.gz": {
+        "sha256": "e4f41ef75733cf83dcf82993f523675a089b052f15181d4137836cf513f76f30",
+        "bytes": 6830546,
+        "rows": 551244,
+        "url": "https://datasets.tardis.dev/v1/okex-futures/quotes/2020/06/01/ETH-USD-200605.csv.gz",
+        "first_received": 1590969601504739,
+        "last_received": 1591055999664659
+      },
+      "ETH-USD-200612.csv.gz": {
+        "sha256": "52826f3a314e8608b0eba4fb306fadff9e7aaf94651d165fbef06e10b69b72e9",
+        "bytes": 494554,
+        "rows": 30532,
+        "url": "https://datasets.tardis.dev/v1/okex-futures/trades/2020/06/01/ETH-USD-200612.csv.gz",
+        "first_received": 1590969601379164,
+        "last_received": 1591055999042176,
+        "non_window_prints_discarded": 0
+      },
+      "ETH-USD-200612-quotes.csv.gz": {
+        "sha256": "756ed9a2f27a6b2282ee0dc94020cc65b16e02d5518ee5ec480930484b58c0b6",
+        "bytes": 5366920,
+        "rows": 425362,
+        "url": "https://datasets.tardis.dev/v1/okex-futures/quotes/2020/06/01/ETH-USD-200612.csv.gz",
+        "first_received": 1590969601742470,
+        "last_received": 1591055999846885
+      },
+      "ETH-USD-200626.csv.gz": {
+        "sha256": "0def19f2a3da7212f33be0d039c6c9bc47913c2ef3d5c188090ada1a8c85f5e9",
+        "bytes": 5689048,
+        "rows": 498588,
+        "url": "https://datasets.tardis.dev/v1/okex-futures/trades/2020/06/01/ETH-USD-200626.csv.gz",
+        "first_received": 1590969601379239,
+        "last_received": 1591055999011045,
+        "non_window_prints_discarded": 0
+      },
+      "ETH-USD-200626-quotes.csv.gz": {
+        "sha256": "68841ec73ecdd699ea6db3e6df5362ff5b4d1918ab38cb7706e3c0a42d738b60",
+        "bytes": 15425399,
+        "rows": 1250678,
+        "url": "https://datasets.tardis.dev/v1/okex-futures/quotes/2020/06/01/ETH-USD-200626.csv.gz",
+        "first_received": 1590969601745925,
+        "last_received": 1591055999973430
+      }
+    },
+    "candidates_per_asset": 108,
+    "skips": {
+      "BSV": 32,
+      "BTC": 30,
+      "ETH": 36
+    }
+  },
+  "same_day_native": {
+    "primary_and_repeat_sha256": "9485125c7aa3454ac054614ab78893270cfa665c0d7bbb79a258cf565ea5582b",
+    "validated_scope_counts": {
+      "BSV": {
+        "valid_market_pulses": 76,
+        "account_scope_rejections": 0,
+        "unscored_requests": 4,
+        "alias_only_count": 0
+      },
+      "BTC": {
+        "valid_market_pulses": 78,
+        "account_scope_rejections": 78,
+        "unscored_requests": 4,
+        "alias_only_count": 78
+      },
+      "ETH": {
+        "valid_market_pulses": 72,
+        "account_scope_rejections": 72,
+        "unscored_requests": 3,
+        "alias_only_count": 72
+      }
+    },
+    "captured_unscored_requests": [
+      {
+        "asset": "BSV",
+        "asof": "2020-06-01T15:45:30+00:00",
+        "interval_alias_control": false,
+        "market": "BSV-USD-200605",
+        "leg": "this_week",
+        "side": "sell",
+        "price": 193.57,
+        "qty": 2.4267916666666665,
+        "missing_deployment_size": false,
+        "direction": "sell"
+      },
+      {
+        "asset": "BSV",
+        "asof": "2020-06-01T15:46:30+00:00",
+        "interval_alias_control": false,
+        "market": "BSV-USD-200605",
+        "leg": "this_week",
+        "side": "sell",
+        "price": 193.42,
+        "qty": 2.4255,
+        "missing_deployment_size": false,
+        "direction": "sell"
+      },
+      {
+        "asset": "BSV",
+        "asof": "2020-06-01T16:15:30+00:00",
+        "interval_alias_control": false,
+        "market": "BSV-USD-200605",
+        "leg": "this_week",
+        "side": "buy",
+        "price": 194.49,
+        "qty": 2.4382083333333338,
+        "missing_deployment_size": false,
+        "direction": "buy"
+      },
+      {
+        "asset": "BSV",
+        "asof": "2020-06-01T16:16:30+00:00",
+        "interval_alias_control": false,
+        "market": "BSV-USD-200605",
+        "leg": "this_week",
+        "side": "buy",
+        "price": 194.44,
+        "qty": 2.4367916666666662,
+        "missing_deployment_size": false,
+        "direction": "buy"
+      },
+      {
+        "asset": "BTC",
+        "asof": "2020-06-01T15:30:30+00:00",
+        "interval_alias_control": true,
+        "market": "BTC-USD-200605",
+        "leg": "this_week",
+        "side": "sell",
+        "price": 9544.57,
+        "qty": null,
+        "missing_deployment_size": true,
+        "direction": "sell"
+      },
+      {
+        "asset": "BTC",
+        "asof": "2020-06-01T15:31:30+00:00",
+        "interval_alias_control": true,
+        "market": "BTC-USD-200605",
+        "leg": "this_week",
+        "side": "sell",
+        "price": 9559.54,
+        "qty": null,
+        "missing_deployment_size": true,
+        "direction": "sell"
+      },
+      {
+        "asset": "BTC",
+        "asof": "2020-06-01T16:15:30+00:00",
+        "interval_alias_control": true,
+        "market": "BTC-USD-200605",
+        "leg": "this_week",
+        "side": "buy",
+        "price": 9596.76,
+        "qty": null,
+        "missing_deployment_size": true,
+        "direction": "buy"
+      },
+      {
+        "asset": "BTC",
+        "asof": "2020-06-01T16:16:30+00:00",
+        "interval_alias_control": true,
+        "market": "BTC-USD-200605",
+        "leg": "this_week",
+        "side": "buy",
+        "price": 9596.19,
+        "qty": null,
+        "missing_deployment_size": true,
+        "direction": "buy"
+      },
+      {
+        "asset": "ETH",
+        "asof": "2020-06-01T20:15:03+00:00",
+        "interval_alias_control": true,
+        "market": "ETH-USD-200612",
+        "leg": "next_week",
+        "side": "sell",
+        "price": 238.675,
+        "qty": null,
+        "missing_deployment_size": true,
+        "direction": "sell"
+      },
+      {
+        "asset": "ETH",
+        "asof": "2020-06-01T20:15:30+00:00",
+        "interval_alias_control": true,
+        "market": "ETH-USD-200612",
+        "leg": "next_week",
+        "side": "sell",
+        "price": 238.611,
+        "qty": null,
+        "missing_deployment_size": true,
+        "direction": "sell"
+      },
+      {
+        "asset": "ETH",
+        "asof": "2020-06-01T20:31:30+00:00",
+        "interval_alias_control": true,
+        "market": "ETH-USD-200612",
+        "leg": "next_week",
+        "side": "buy",
+        "price": 240.581,
+        "qty": null,
+        "missing_deployment_size": true,
+        "direction": "buy"
+      }
+    ],
+    "quarter_stop_prints_equal_first_week_reference": 226
+  },
+  "template_search": {
+    "tested_declared_names": [
+      "set_params",
+      "retry_get_account",
+      "get_exchange_id",
+      "perform_limited_order"
+    ],
+    "matched_entries": [],
+    "upstream_markdown_documents_scanned": 5807,
+    "related_different_template": "https://www.fmz.com/strategy/203258 documents OpenLong under a different publisher, and does not establish these four functions.",
+    "previous_recovered_clock_report_sha256": "adabb3434a8836895c8fdf5b4849b252c952663ed6a3e1b929981e09fa558e6c"
+  },
+  "btc_eth_disposition_candidate": {
+    "eligible_for_original_public_deployment": false,
+    "remaining_for_exact_BSV_scoring": "Recover the author execution template body for the original legacy account host and confirm archived order/settlement rules.",
+    "remaining_for_BTC_ETH_scoring": "Find author-supplied BTC/ETH compatibility maps and account target variant or explicitly authorize an adaptation as separate scope."
+  },
+  "scripts": {
+    "stage_market.py": "7c02cc1e838313fdb660fdc0955abeed4cfcf4f92198cd552e3a2959a6b54e20",
+    "audit.cjs": "386b7af6b7e680f732fe4356a62558a9f87e337b5e470054935f6c24f716a1c4",
+    "helpers.py": "74dbe2c5ccd869e1c9f93a6a8ac0c6f8630c23239e52c3a3a6a21e667074c942"
+  }
+}

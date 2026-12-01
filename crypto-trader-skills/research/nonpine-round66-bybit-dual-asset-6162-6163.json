@@ -1,0 +1,198 @@
+{
+  "classification": "Historical public illustration terms plus independently checked settlement price bounds",
+  "coverage": [
+    [
+      6162,
+      "Pending · dated BTC Buy Low illustration and payout branch verified",
+      "Bybit published a Dec 11 2023 success screen for 15 USDT, three days and 34.38% displayed APR, tied to the $40,500 target. Dated venue market data bounds the historical USDT payout model. The credited amount, exact confirmed APR precision and environment are unpublished."
+    ],
+    [
+      6163,
+      "Pending · dated BTC Sell High illustration and payout branch verified",
+      "Bybit published Dec 11 2023 active order details for 0.00015000 BTC, three days, $42,500 target and 89.19% displayed APR. Dated venue market data bounds conversion to USDT. The credited amount, exact confirmed APR precision and environment are unpublished."
+    ]
+  ],
+  "results": [],
+  "historical_models": {
+    "buy_low": {
+      "direction": "BuyLow",
+      "term_days": 3,
+      "target_usdt_per_btc": "40500",
+      "public_displayed_apr_percent": "34.38",
+      "amount": "15",
+      "initial_asset": "USDT",
+      "resolved_payout_coin": "USDT",
+      "formula_payout_usdt_at_displayed_rate": "15.04238630136986301369863013",
+      "formula_payout_usdt_with_apr_display_precision_sensitivity": [
+        "15.04237397260273972602739726",
+        "15.04239863013698630136986301"
+      ],
+      "original_asset_holding_usdt_range": [
+        "15",
+        "15"
+      ],
+      "formula_edge_vs_holding_usdt_range": [
+        "0.04237397260273972602739726",
+        "0.04239863013698630136986301"
+      ],
+      "credited_amount_observed": null,
+      "order_displayed_utc": "2023-12-11T09:52:00Z",
+      "maturity_displayed_to_minute_utc": "2023-12-15T07:59:00Z",
+      "auto_reinvest_displayed": true,
+      "success_state_displayed": true,
+      "pre_confirmation_apr_percent": "33.93",
+      "pre_confirmation_spot_display_usdt": "42298.8"
+    },
+    "sell_high": {
+      "direction": "SellHigh",
+      "term_days": 3,
+      "target_usdt_per_btc": "42500",
+      "public_displayed_apr_percent": "89.19",
+      "amount": "0.00015000",
+      "initial_asset": "BTC",
+      "resolved_payout_coin": "USDT",
+      "formula_payout_usdt_at_displayed_rate": "6.421733116438356164383561643",
+      "formula_payout_usdt_with_apr_display_precision_sensitivity": [
+        "6.421727876712328767123287669",
+        "6.421738356164383561643835617"
+      ],
+      "original_asset_holding_usdt_range": [
+        "6.3924225000",
+        "6.4054485000"
+      ],
+      "formula_edge_vs_holding_usdt_range": [
+        "0.016279376712328767123287669",
+        "0.029315856164383561643835617"
+      ],
+      "credited_amount_observed": null,
+      "order_displayed_utc": "2023-12-11T08:41:00Z",
+      "maturity_displayed_to_minute_utc": "2023-12-15T07:59:00Z",
+      "auto_reinvest_displayed": false,
+      "initial_estimated_proceeds_btc": "0.00015109",
+      "display_note": "Estimate was shown in active BTC order details and is separate from eventual USDT formula payout."
+    }
+  },
+  "model_scope": {
+    "instrument": "Bybit BTC/USDT Dual Asset, first illustrated term only",
+    "market_condition": "All observed Bybit spot prints and all official 1-minute high/low bars were above both targets during the documented averaging window.",
+    "market_reference": "The min and max agree between the Bybit print archive and 30 Bybit 1-minute candles, and total traded BTC agrees. Exact exchange sampling weights are unpublished. Arithmetic and volume-weighted averages are evidence checks rather than a purported booked settlement price.",
+    "payoff_assumption": "Displayed APR ± 0.01 percentage point, three contractual yield days and documented simple interest. Cashflow intervals do not include unobserved payout rounding, fees or account credits.",
+    "authorship_gap": "Historical screenshots show success or active order details and independently corroborate the Buy Low confirmation market price. They do not identify a production environment or show a completed credit. UUID and incidental account details are omitted.",
+    "no_continuation": "Buy Low auto-reinvestment was displayed for 08:05 UTC. The historical model stops at the first maturity.",
+    "eth_gap": "No dated historical ETH completed order was recovered. Current expired BTC and ETH products did not return strike or rate."
+  },
+  "data_sources": {
+    "dated_guide": {
+      "url": "https://web.archive.org/web/20250313010853id_/https://www.bybit.com/en/help-center/article/How-to-Get-Started-With-Dual-Asset",
+      "sha256": "7a417520717dea2a23ca81b9c8881fee1cb832ecad8c683574255fe562b8e71a"
+    },
+    "localization_crosscheck": {
+      "url": "https://web.archive.org/web/20250314065628id_/https://www.bybit.com/zh-MY/help-center/article/How-to-Get-Started-With-Dual-Asset",
+      "sha256": "e5723fd1228d7d67d0323de755e9a805b57219a605304d4d9fff1d6918cf92ac"
+    },
+    "images": {
+      "buy_low_confirm": {
+        "url": "https://www.bybithelp.com/en-US/servlet/rtaImage?eid=ka0J1000000L8k6&feoid=00N5g00000dTTNB&refid=0EM5g00000666ts",
+        "same_media_ref_in_english_guide": "https://www.bybithelp.com/en-US/servlet/rtaImage?eid=ka0J1000000L8jo&feoid=00N5g00000dTTNB&refid=0EM5g00000666ts",
+        "sha256": "124dd55ed4684d7e767bd5381cd9b87ba4e6c2ff8d50ac1f4c4ad0535b6faa07"
+      },
+      "buy_low_success": {
+        "url": "https://www.bybithelp.com/en-US/servlet/rtaImage?eid=ka0J1000000L8k6&feoid=00N5g00000dTTNB&refid=0EM5g00000666tx",
+        "same_media_ref_in_english_guide": "https://www.bybithelp.com/en-US/servlet/rtaImage?eid=ka0J1000000L8jo&feoid=00N5g00000dTTNB&refid=0EM5g00000666tx",
+        "sha256": "558924250fcdb22a68fd764adbfac760dfdb20fe4d4d532b955dba72f0c164b1"
+      },
+      "sell_high_order_details": {
+        "url": "https://www.bybithelp.com/en-US/servlet/rtaImage?eid=ka0J1000000L8k6&feoid=00N5g00000dTTNB&refid=0EM5g00000666Lc",
+        "same_media_ref_in_english_guide": "https://www.bybithelp.com/en-US/servlet/rtaImage?eid=ka0J1000000L8jo&feoid=00N5g00000dTTNB&refid=0EM5g00000666Lc",
+        "sha256": "fb958863b26ffd0ce936e9466d150297dcd7440a1e23deed2776394aa8830085"
+      }
+    },
+    "rulebook_2024": {
+      "url": "https://web.archive.org/web/20240803130006id_/https://www.bybit.com/en/help-center/article/Introduction-to-Dual-Asset",
+      "sha256": "c0cf484f50a01a35eb09de9ecf2a4ba295f435061394760426187f1f26ca6c66"
+    },
+    "old_prints": {
+      "url": "https://public.bybit.com/spot/BTCUSDT/BTCUSDT_2023-12-15.csv.gz",
+      "window_utc": [
+        "2023-12-15T07:30:00Z",
+        "2023-12-15T08:00:00Z"
+      ],
+      "trade_count": 1942,
+      "low": "42616.15",
+      "high": "42702.99",
+      "arithmetic_print_average": "42655.07956230690010298661174",
+      "volume_weighted_print_average": "42657.80332022161906985765073",
+      "volume_btc": "68.105511",
+      "first_print_utc": "2023-12-15T07:30:00.313000Z",
+      "last_print_utc": "2023-12-15T07:59:57.142000Z",
+      "sha256": "096b1c2f0fe68ee3216e6af52def3ca12da60179780ef15948ea375ee5cd9e43"
+    },
+    "same_minute_order_market": {
+      "url": "https://public.bybit.com/spot/BTCUSDT/BTCUSDT_2023-12-11.csv.gz",
+      "window_utc": [
+        "2023-12-11T09:52:00Z",
+        "2023-12-11T09:53:00Z"
+      ],
+      "trade_count": 115,
+      "low": "42296.15",
+      "high": "42307.38",
+      "arithmetic_print_average": "42302.10460869565217391304348",
+      "volume_weighted_print_average": "42302.95238113004099426538355",
+      "volume_btc": "3.318269",
+      "first_print_utc": "2023-12-11T09:52:01.998000Z",
+      "last_print_utc": "2023-12-11T09:52:55.648000Z",
+      "sha256": "9da025d88680339675aae589dcdff9a71c1c987aac9ccf1c6060d74f7ea93ea8"
+    },
+    "same_window_spot_klines": {
+      "endpoint": "https://api.bybit.com/v5/market/kline",
+      "params": {
+        "category": "spot",
+        "symbol": "BTCUSDT",
+        "interval": "1",
+        "start": 1702625400000,
+        "end": 1702627199999,
+        "limit": 30
+      },
+      "sha256": "2e208d23c8664958708cda57027c6bc03afc5c31668b382516d1bd69e955f6a8"
+    }
+  },
+  "matured_public_endpoint_control": {
+    "observations": [
+      {
+        "product_id": "164344",
+        "asset_pair": "BTC/USDT",
+        "subscription_end_utc": "2026-11-30T23:59:59Z",
+        "reported_end_utc": "2026-12-01T07:59:59Z",
+        "product_status_before": "SoldOut",
+        "product_status_after": "SoldOut",
+        "quotes_before_error": 180008,
+        "quotes_after_error": 180008,
+        "spot_min_max_control": [
+          "60547.8",
+          "60755"
+        ],
+        "notice": "Public spot price range cannot bind a target or APR for this product."
+      },
+      {
+        "product_id": "164345",
+        "asset_pair": "ETH/USDT",
+        "subscription_end_utc": "2026-11-30T23:59:59Z",
+        "reported_end_utc": "2026-12-01T07:59:59Z",
+        "product_status_before": "SoldOut",
+        "product_status_after": null,
+        "quotes_before_error": 180008,
+        "quotes_after_error": 180008,
+        "spot_min_max_control": [
+          "1699.47",
+          "1704.87"
+        ],
+        "notice": "Public spot price range cannot bind a target or APR for this product."
+      }
+    ],
+    "raw_capture_sha256": {
+      "products-before-0800.json": "502a484009da92e029e2657a4e459136f3fd5496c3b1fd7b6d596f660a49469a",
+      "quotes-expiring-before.json": "e811eadabc725b4cd4099b2e7d4d9a0888d1d09582c6fe6725147fef15ed55db",
+      "public-after-0800.json": "4aeef65c8f7b1a2a6c9d32c895c363fc1a586ba81c13b634623b230e15cb21c2"
+    }
+  }
+}

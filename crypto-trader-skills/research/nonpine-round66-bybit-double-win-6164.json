@@ -1,0 +1,248 @@
+{
+  "id": 6164,
+  "classification": "Dated BTC Double-Win publisher illustration with exact terms and robust modeled close",
+  "primary_scope": "Four dated BTC spend legs with one shared July 10, 2026 maturity. No early redemption is modeled.",
+  "source_scope": {
+    "guide_archive": {
+      "url": "https://web.archive.org/web/20260809221000id_/https://www.bybit.com/zh-MY/help-center/article/How-to-Get-Started-With-Double-Win",
+      "sha256": "dd4a5d75f276fcc3cbb07972c31cfb8cc950f1068079627dbb0ab55c0a849eb9"
+    },
+    "order_history_image": {
+      "url": "https://www.bybit.com/common-static/cht-static/help-center-svc/article/455500135fe098521421760d07e1e939.png",
+      "sha256": "fb8fdeff039760f9f3e586942d55a6ee0a9d4c4fd6b2d1f823cdbf3d6c098117"
+    },
+    "sample_origin": "Terms are transcribed from Bybit’s public active-order illustration. No environment indicator or completed order receipt is available for these four rows. Account-related fields are excluded.",
+    "independently_corroborated_entry": "All displayed order entry prices fall inside the respective Bybit BTCUSDT three-minute ranges. Order A entry 62,878.24 is outside the matching inverse range. This supports the USDT index interpretation but does not authenticate the illustration account.",
+    "rules": "https://www.bybit.com/en/help-center/article/FAQ-Double-Win",
+    "source_declares_separate_product_fees": false
+  },
+  "market_evidence": {
+    "index_window_utc": [
+      "2026-07-10T07:30:00Z",
+      "2026-07-10T08:00:00Z"
+    ],
+    "data_sha256": "817efd88b89faea6be11139d628c839755e6a44e7a77527fc61c671b2b64d12a",
+    "entry_index_controls_sha256": "da3aa2274223413e4f2a02b9d28f819ddd237b0b7a6d21fdab731886de323c31",
+    "indexes": {
+      "BTCUSDT": {
+        "url": "https://api.bybit.com/v5/market/index-price-kline?category=linear&symbol=BTCUSDT&interval=1&start=1783668600000&end=1783670399999&limit=30",
+        "bars": 30,
+        "global_low": "63907.42",
+        "global_high": "63999.97",
+        "second_mean_lower_bound": "63941.881",
+        "second_mean_upper_bound": "63954.36533333333333333333333"
+      },
+      "BTCUSD": {
+        "url": "https://api.bybit.com/v5/market/index-price-kline?category=inverse&symbol=BTCUSD&interval=1&start=1783668600000&end=1783670399999&limit=30",
+        "bars": 30,
+        "global_low": "63872.37",
+        "global_high": "63964.54",
+        "second_mean_lower_bound": "63906.598",
+        "second_mean_upper_bound": "63918.67966666666666666666667"
+      }
+    },
+    "joint_second_average_interval": [
+      "63906.598",
+      "63954.36533333333333333333333"
+    ],
+    "interval_proof": "Each of the 30 minutes contributes 60 observations to the documented every-second settlement arithmetic mean. Summed minute lows / 30 and summed minute highs / 30 bound a second-weighted average from that feed.",
+    "same_time_options_delivery_witness": {
+      "product": "Bybit BTC options with USDT settlement",
+      "records": [
+        {
+          "url": "https://api.bybit.com/v5/market/delivery-price?category=option&symbol=BTC-10JUL26-62000-C-USDT",
+          "contract": "BTC-10JUL26-62000-C-USDT",
+          "delivery_price": "63949.44558382"
+        },
+        {
+          "url": "https://api.bybit.com/v5/market/delivery-price?category=option&symbol=BTC-10JUL26-63000-C-USDT",
+          "contract": "BTC-10JUL26-63000-C-USDT",
+          "delivery_price": "63949.44558382"
+        },
+        {
+          "url": "https://api.bybit.com/v5/market/delivery-price?category=option&symbol=BTC-10JUL26-64000-C-USDT",
+          "contract": "BTC-10JUL26-64000-C-USDT",
+          "delivery_price": "63949.44558382"
+        }
+      ],
+      "public_option_price": "63949.44558382",
+      "rules": "https://www.bybit.com/en/help-center/article/Introduction-to-Bybit-Options",
+      "scope": "Independently settled option price sits inside linear index bounds and outside inverse bounds. It is the model anchor only. The Double-Win order reference is unpublished."
+    }
+  },
+  "modeled_order_outcomes": [
+    {
+      "label": "A",
+      "displayed_status": "Active",
+      "displayed_created_utc": "2026-07-09T10:27:01Z",
+      "maturity_utc": "2026-07-10T08:00:00Z",
+      "stake_usdt": "500",
+      "entry_index_displayed": "62878.24",
+      "lower": "62678.24",
+      "upper": "63078.24",
+      "leverage_displayed": "9.54",
+      "entry_index_crosscheck": {
+        "linear": {
+          "price_range": [
+            "62876.25",
+            "62894.85"
+          ],
+          "displayed_entry_within": true
+        },
+        "inverse": {
+          "price_range": [
+            "62823.73",
+            "62840.43"
+          ],
+          "displayed_entry_within": false
+        }
+      },
+      "modeled_branch": "upper break",
+      "modeled_profit_usdt_at_anchor": "66.09044138037896735023117695",
+      "modeled_payout_usdt_at_anchor": "566.0904413803789673502311770",
+      "modeled_profit_bounds": [
+        "62.77411501975882276603161921",
+        "66.53332642050201574768420126"
+      ],
+      "credited_payout_observed": null
+    },
+    {
+      "label": "B",
+      "displayed_status": "Active",
+      "displayed_created_utc": "2026-07-09T07:56:10Z",
+      "maturity_utc": "2026-07-10T08:00:00Z",
+      "stake_usdt": "100",
+      "entry_index_displayed": "63052.85",
+      "lower": "62552.85",
+      "upper": "63552.85",
+      "leverage_displayed": "24.57",
+      "entry_index_crosscheck": {
+        "linear": {
+          "price_range": [
+            "62981.3",
+            "63122.99"
+          ],
+          "displayed_entry_within": true
+        },
+        "inverse": {
+          "price_range": [
+            "62933.95",
+            "63072.85"
+          ],
+          "displayed_entry_within": true
+        }
+      },
+      "modeled_branch": "upper break",
+      "modeled_profit_usdt_at_anchor": "15.45426335916203629177745336",
+      "modeled_payout_usdt_at_anchor": "115.4542633591620362917774534",
+      "modeled_profit_bounds": [
+        "13.77899790413914676338975954",
+        "15.65234068457386673771817333"
+      ],
+      "credited_payout_observed": null
+    },
+    {
+      "label": "C",
+      "displayed_status": "Active",
+      "displayed_created_utc": "2026-07-09T07:56:06Z",
+      "maturity_utc": "2026-07-10T08:00:00Z",
+      "stake_usdt": "100",
+      "entry_index_displayed": "63052.85",
+      "lower": "62552.85",
+      "upper": "63552.85",
+      "leverage_displayed": "24.57",
+      "entry_index_crosscheck": {
+        "linear": {
+          "price_range": [
+            "62981.3",
+            "63122.99"
+          ],
+          "displayed_entry_within": true
+        },
+        "inverse": {
+          "price_range": [
+            "62933.95",
+            "63072.85"
+          ],
+          "displayed_entry_within": true
+        }
+      },
+      "modeled_branch": "upper break",
+      "modeled_profit_usdt_at_anchor": "15.45426335916203629177745336",
+      "modeled_payout_usdt_at_anchor": "115.4542633591620362917774534",
+      "modeled_profit_bounds": [
+        "13.77899790413914676338975954",
+        "15.65234068457386673771817333"
+      ],
+      "credited_payout_observed": null
+    },
+    {
+      "label": "D",
+      "displayed_status": "Active",
+      "displayed_created_utc": "2026-07-09T07:47:15Z",
+      "maturity_utc": "2026-07-10T08:00:00Z",
+      "stake_usdt": "100",
+      "entry_index_displayed": "63111.51",
+      "lower": "62611.51",
+      "upper": "63611.51",
+      "leverage_displayed": "24.56",
+      "entry_index_crosscheck": {
+        "linear": {
+          "price_range": [
+            "63049.46",
+            "63271.69"
+          ],
+          "displayed_entry_within": true
+        },
+        "inverse": {
+          "price_range": [
+            "62993.23",
+            "63220.27"
+          ],
+          "displayed_entry_within": true
+        }
+      },
+      "modeled_branch": "upper break",
+      "modeled_profit_usdt_at_anchor": "13.15084671341123037620237576",
+      "modeled_payout_usdt_at_anchor": "113.1508467134112303762023758",
+      "modeled_profit_bounds": [
+        "11.47874674524504325756110098",
+        "13.34773251345119139123750948"
+      ],
+      "credited_payout_observed": null
+    }
+  ],
+  "portfolio": {
+    "stake_usdt": 800,
+    "expanded_rounding_and_index_sensitivity_usdt": [
+      "101.8108575732821595503722393",
+      "111.1857403031009406143580574"
+    ],
+    "average_index_option_anchor_usdt": "63949.44558382",
+    "modeled_profit_at_anchor_usdt": "110.1498148121142703099884594",
+    "modeled_total_payout_at_anchor_usdt": "910.1498148121142703099884594",
+    "separate_product_fees_usdt": 0,
+    "historical_credited_payout_usdt": null,
+    "trade_count_rule": "One maturity cohort of four positively related legs. No independent win-rate estimate.",
+    "drawdown": "The terminal cashflow of the modeled cohort is positive. No pre-expiry position value or early redemption series was available."
+  },
+  "public_current_api_control": {
+    "BTC": {
+      "url": "https://api.bybit.com/v5/earn/advance/product?category=DoubleWin&coin=BTC",
+      "returned_offers": 9,
+      "field_limit": "Product metadata covers expiry and some range buffers. It does not return prior individual locked leverage, settlement reference or credited proceeds."
+    },
+    "ETH": {
+      "url": "https://api.bybit.com/v5/earn/advance/product?category=DoubleWin&coin=ETH",
+      "returned_offers": 8,
+      "field_limit": "Product metadata covers expiry and some range buffers. It does not return prior individual locked leverage, settlement reference or credited proceeds."
+    }
+  },
+  "excluded_controls": [
+    "October 2023 BTC example in an older guide was linked to a visible testnet asset route.",
+    "December 2023 active BTC example was illustrated as a possible early redemption, with no completed receipt.",
+    "September 2024 BTC example remains a confirmation-stage forecast and lacks a successful linked fill.",
+    "The Double-Win authenticated order-document sample is explicitly testnet and has blank settlement price and P&L.",
+    "ETH is a public supported asset. No equivalently complete dated ETH term set was recovered."
+  ]
+}
