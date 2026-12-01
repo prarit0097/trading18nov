@@ -1,0 +1,175 @@
+{
+  "coverage": [
+    [
+      4650,
+      "Pending · pinned Pine v4 legacy SMA unresolved in deterministic runtime",
+      "Both Piner 0.13.0 backends run the unchanged executable on 311 verified UTC BTC candles but produce no finite long limit and place no trades. An isolated control returns zero values from v4 bare sma and 309 finite values from namespaced ta.sma on the same data. This is an execution compatibility gap. The original FMZ long-close order quantity remains unavailable."
+    ]
+  ],
+  "notes": [
+    "The original archive contains an FMZ backtest metadata block that the third-party lexer cannot read. Excluding that non-Pine metadata retains the exact executable, including Pine v4 and the unqualified sma call. No trading code was changed.",
+    "Targeted previous v6 controls isolate qty=0 closure behavior behind manually created entries. Since the original long trigger is undefined here, those controls cannot qualify this unchanged script.",
+    "Prior September close and short chart markers are date/side evidence only. The decisive missing authored field is a positive executed close quantity tied to a native closing order receipt. No FMZ settlement P&L can be attributed."
+  ],
+  "reproduction_files": {
+    "build_bars4650.py": "4fb9ed8e9022599d562f0bcfa81cbbccfa18fd0452145ce03d0a6d7800841049",
+    "exact_probe.mjs": "7e7528649688430403b184cdd4110d25dbf3b690083f30270c17415cad323c4f",
+    "piner-exact-source-probe.json": "c73b940c83dda4ab1a8301923c4be244ad7be3f76137b79897ac08ab54ac8d6a",
+    "preregistration.md": "bde48b2d049bb7a720a7917bb27eaa602d314166c3e83a05667e66622e0e9c32"
+  },
+  "results": [],
+  "runtime_receipt": {
+    "aliases": [
+      {
+        "backend": "js",
+        "bare_sma_finite": 0,
+        "independently_computed_first_sma": 16631.55,
+        "input_control_finite": 311,
+        "namespaced_sma_finite": 309
+      },
+      {
+        "backend": "interp",
+        "bare_sma_finite": 0,
+        "independently_computed_first_sma": 16631.55,
+        "input_control_finite": 311,
+        "namespaced_sma_finite": 309
+      }
+    ],
+    "archivedPineSha256": "9ef8c4bcbcb5e8c309609cc083599a47c482e44d5b67a4059b2f5e5b97b5c512",
+    "backends": [
+      {
+        "backend": "js",
+        "closedTrades": [],
+        "compile_diagnostics": [],
+        "openTradeCount": 0,
+        "plotFiniteCounts": [
+          {
+            "candles": 311,
+            "finite": 0,
+            "title": "plot 0"
+          },
+          {
+            "candles": 311,
+            "finite": 0,
+            "title": "plot 1"
+          },
+          {
+            "candles": 311,
+            "finite": 0,
+            "title": "plot 2"
+          }
+        ],
+        "stage": "complete"
+      },
+      {
+        "backend": "interp",
+        "closedTrades": [],
+        "compile_diagnostics": [],
+        "openTradeCount": 0,
+        "plotFiniteCounts": [
+          {
+            "candles": 311,
+            "finite": 0,
+            "title": "plot 0"
+          },
+          {
+            "candles": 311,
+            "finite": 0,
+            "title": "plot 1"
+          },
+          {
+            "candles": 311,
+            "finite": 0,
+            "title": "plot 2"
+          }
+        ],
+        "stage": "complete"
+      }
+    ],
+    "candles": 311,
+    "executableSha256": "44123d733161b0b8ba74ebaf8013384102a65c00fbea5f1a53ec2b938b7578fe",
+    "first": 1672531200000,
+    "last": 1699315200000,
+    "market": [
+      {
+        "filename": "BTCUSDT-1h-2023-01.zip",
+        "sha256": "b9ac60cc3ffc1e16db96ca2314120ff7531988108ebef1733ee54234f4fedf7f",
+        "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-01.zip"
+      },
+      {
+        "filename": "BTCUSDT-1h-2023-02.zip",
+        "sha256": "1ace9802f4da961db025a7b76a6171ef2c516c5307e5dee24267182f059110e0",
+        "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-02.zip"
+      },
+      {
+        "filename": "BTCUSDT-1h-2023-03.zip",
+        "sha256": "35f0068cc41887ea11960c4bb10e251a404fef5ad4cb4c88699cc2419b6bc38b",
+        "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-03.zip"
+      },
+      {
+        "filename": "BTCUSDT-1h-2023-04.zip",
+        "sha256": "ed6f0a84d1b2ed8f73fbdd4df10703e2ab49864fc4d657b0d8a9464a49dd4a29",
+        "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-04.zip"
+      },
+      {
+        "filename": "BTCUSDT-1h-2023-05.zip",
+        "sha256": "2f278ad3ea09cc42e577ad7185de74391a1eb09b9d9836d375e2c540aef1667f",
+        "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-05.zip"
+      },
+      {
+        "filename": "BTCUSDT-1h-2023-06.zip",
+        "sha256": "19bd435cdf58b426642c24a0df3b5fa755433f52a8c39f05dc5cfdeffa453aa0",
+        "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-06.zip"
+      },
+      {
+        "filename": "BTCUSDT-1h-2023-07.zip",
+        "sha256": "ae9ebc03dff2bdeb805a1401b5cf1256b2b84283f5f9d92b1f454f33b223f499",
+        "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-07.zip"
+      },
+      {
+        "filename": "BTCUSDT-1h-2023-08.zip",
+        "sha256": "599daa607ff593666036fe742d8272de6e0e9d284cd7d41d6585cf53baa20ca2",
+        "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-08.zip"
+      },
+      {
+        "filename": "BTCUSDT-1h-2023-09.zip",
+        "sha256": "7849f82af86aabcb9a79f64d0527480f22117656a68f98280fe8b840a6ee1339",
+        "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-09.zip"
+      },
+      {
+        "filename": "BTCUSDT-1h-2023-10.zip",
+        "sha256": "bbf0ef273c80f696ed9eb129a257812162487486692f124b9631ec38a924f6ae",
+        "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-10.zip"
+      },
+      {
+        "filename": "BTCUSDT-1h-2023-11.zip",
+        "sha256": "26f1a2870f57925303edcf75581f0a33ff5e145c2126e15afc5fc1b400522428",
+        "url": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2023-11.zip"
+      }
+    ],
+    "metadataComment": {
+      "error": "LexError",
+      "message": "Lex error at 6:13: unexpected character \"{\""
+    },
+    "model": {
+      "commissionType": "percent",
+      "commissionValue": 0.01,
+      "initialCapital": 50000,
+      "marginLong": 10,
+      "marginShort": 10,
+      "pyramiding": 0
+    },
+    "pinnedMdSha256": "f76283aab8d7edaf96390e79f1ef205368dd728826ed3a7b063084c9f229af7c",
+    "runtime": {
+      "moduleSha256": "9a4699655d9f5d0ad105b14cf68b60d6fa1cc8a608ed85b11deebaccbaccbdea",
+      "name": "@heyphat/piner",
+      "version": "0.13.0"
+    }
+  },
+  "sources": {
+    "original_capture": "https://web.archive.org/web/20231206180135id_/https://www.fmz.com/strategy/431665",
+    "piner": "https://github.com/heyphat/piner",
+    "piner_release": "https://registry.npmjs.org/@heyphat/piner/-/piner-0.13.0.tgz",
+    "publisher": "https://www.fmz.com/strategy/431665"
+  }
+}

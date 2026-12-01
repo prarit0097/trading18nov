@@ -1,0 +1,196 @@
+{
+  "all_source_arguments": {
+    "Interval": 2,
+    "LogInterval": 600,
+    "delta": 0.01,
+    "init_fund": 10000,
+    "percent": "0.4,0.4",
+    "slip": 0.03,
+    "symbols": "BTC,ETH"
+  },
+  "archive_metadata_evidence": {
+    "evidence_sha256": "b5bae911189fe85495d3b73d86e5f19f5432cc13357d0217aa898f6af3428784",
+    "legacy_v1_capture": "https://web.archive.org/web/20220124072845id_/https://api.binance.com/api/v1/exchangeInfo",
+    "limits": {
+      "BTC": {
+        "LOT_SIZE": {
+          "filterType": "LOT_SIZE",
+          "maxQty": "9000.00000000",
+          "minQty": "0.00001000",
+          "stepSize": "0.00001000"
+        },
+        "MIN_NOTIONAL": {
+          "applyToMarket": true,
+          "avgPriceMins": 5,
+          "filterType": "MIN_NOTIONAL",
+          "minNotional": "10.00000000"
+        },
+        "PRICE_FILTER": {
+          "filterType": "PRICE_FILTER",
+          "maxPrice": "1000000.00000000",
+          "minPrice": "0.01000000",
+          "tickSize": "0.01000000"
+        }
+      },
+      "ETH": {
+        "LOT_SIZE": {
+          "filterType": "LOT_SIZE",
+          "maxQty": "9000.00000000",
+          "minQty": "0.00010000",
+          "stepSize": "0.00010000"
+        },
+        "MIN_NOTIONAL": {
+          "applyToMarket": true,
+          "avgPriceMins": 5,
+          "filterType": "MIN_NOTIONAL",
+          "minNotional": "10.00000000"
+        },
+        "PRICE_FILTER": {
+          "filterType": "PRICE_FILTER",
+          "maxPrice": "1000000.00000000",
+          "minPrice": "0.01000000",
+          "tickSize": "0.01000000"
+        }
+      }
+    },
+    "november_v3_capture": "https://web.archive.org/web/20211121030201id_/https://api.binance.com/api/v3/exchangeInfo"
+  },
+  "archives": {
+    "BTC": {
+      "bytes": 8047325,
+      "equal_event_receive_rows": 1,
+      "first_receive_us": 1640995202253298,
+      "last_receive_us": 1641081599983365,
+      "rows": 547624,
+      "sha256": "a8843d5bb9d64d5c71a50cef0388d37bece0e2c685d19ade4352f39336766658",
+      "url": "https://datasets.tardis.dev/v1/binance/quotes/2022/01/01/BTCUSDT.csv.gz"
+    },
+    "ETH": {
+      "bytes": 6826153,
+      "equal_event_receive_rows": 1,
+      "first_receive_us": 1640995202355744,
+      "last_receive_us": 1641081599985481,
+      "rows": 469466,
+      "sha256": "8fa6e264d026df5f642fd1e8da047b64d983a642f66a43d2c188c18dd22eeb77",
+      "url": "https://datasets.tardis.dev/v1/binance/quotes/2022/01/01/ETHUSDT.csv.gz"
+    }
+  },
+  "configuration_proof": {
+    "initial_fund_scope": "The published init_fund parameter changes the displayed baseline only. Quantities come from the offline account's free and locked asset balances.",
+    "order_method_sites": [
+      [
+        "Process",
+        "Sell",
+        166,
+        "exchange.Sell(float(ticker[sbs[i]]['bidPrice']) * (1 - slip), amount)"
+      ],
+      [
+        "Process",
+        "Buy",
+        175,
+        "exchange.Buy(float(ticker[sbs[i]]['bidPrice']) * (1 + slip), amount)"
+      ]
+    ],
+    "terminal_scope": "At the fixed positive target and NAV the sell formula gives quantity held minus target value divided by current midpoint, rounded down. The source has no distinct exit or liquidation method. A zero target at positive delta only supports reductions of existing inventory because it cannot pass the buy weight threshold."
+  },
+  "coverage": [
+    [
+      4925,
+      "Pending · authored BTC/ETH filter verified, no full basket exit",
+      "The pinned strategy accepts BTC and ETH using its symbols/percent arguments. The fixed January 2022 Binance replay completed 43,170 polls and modeled one BTC sale and one ETH buy at the first poll, with no opposite fill later. Positive targets retain both assets. The published init_fund changes reporting and supplies no inventory."
+    ]
+  ],
+  "exact_source_run": {
+    "elapsed_polls": 43170,
+    "final_bch_gate": null,
+    "latency_us": 100000,
+    "opening_bid_ask_mids": {
+      "BTC": "46250.005",
+      "ETH": "3684.845"
+    },
+    "opening_holdings": {
+      "BTC": "0.08972972002921945630059931885",
+      "ETH": "1.044820067058451576660619375"
+    },
+    "opening_mark_usdt": "10000.00000000000000000000000",
+    "original_order_calls": [
+      {
+        "amount": "0.00324",
+        "asset": "BTC",
+        "book_event_us": 1640995260077000,
+        "book_receive_us": 1640995260081739,
+        "decision_us": 1640995260000000,
+        "displayed_price": "46250",
+        "displayed_qty": "0.26634",
+        "fee": "0.14985000",
+        "fee_asset": "USDT",
+        "fee_usdt": "0.14985000",
+        "limit": "44862.50",
+        "seek_us": 1640995260100000,
+        "side": "SELL",
+        "state": "modeled_immediate_displayed_fill",
+        "value_usdt": "149.85000"
+      },
+      {
+        "amount": "0.0407",
+        "asset": "ETH",
+        "book_event_us": 1640995260077000,
+        "book_receive_us": 1640995260083043,
+        "decision_us": 1640995260000000,
+        "displayed_price": "3684.84",
+        "displayed_qty": "11.55",
+        "fee": "0.0000407",
+        "fee_asset": "ETH",
+        "fee_usdt": "0.149972988",
+        "limit": "3795.38",
+        "seek_us": 1640995260100000,
+        "side": "BUY",
+        "state": "modeled_immediate_displayed_fill",
+        "value_usdt": "149.972988"
+      }
+    ],
+    "retained_cash_usdt": "1999.72716200",
+    "retained_holdings": {
+      "BTC": "0.08648972002921945630059931885",
+      "ETH": "1.085479367058451576660619375"
+    },
+    "sampled_mid_mark_max_dd_pct": "0.01666026631198686481644481733",
+    "sampled_mid_mark_max_dd_usdt": "169.92203237389947629980848",
+    "source_first_profit_number": 0.0,
+    "starting_cash": "2000",
+    "stop": {
+      "arguments": [],
+      "reason": "EndReplay",
+      "timestamp_us": 1641081598000000
+    },
+    "terminal_unrealized_mark_usdt": "10215.12846447651178488479088"
+  },
+  "lifecycle": {
+    "both_assets_flat": false,
+    "flatness_scope": "No manual or end-of-day sale is assumed. The source calls share a modeled poll latency, with distinct top-of-book capacity in each market.",
+    "modeled_immediate_fills": 2,
+    "same_asset_both_sides": {
+      "BTC": false,
+      "ETH": false
+    }
+  },
+  "modeled_initial_holdings_at_opening_marks_usdt": {
+    "BTC": 4150,
+    "ETH": 3850,
+    "USDT": 2000
+  },
+  "preregistration_sha256": "6d2ea5ce74c83710c2b63bfae62a2e32457dfefbfdb8855c4c23a0f270a20607",
+  "published_argument_changes": {
+    "init_fund": 10000,
+    "percent": "0.4,0.4",
+    "symbols": "BTC,ETH"
+  },
+  "references": {
+    "binance_filters": "https://developers.binance.com/en/docs/products/spot/filters",
+    "fmz_precision": "https://www.fmz.com/syntax-guide/fun/exchange/exchange.setprecision",
+    "publisher": "https://www.fmz.com/strategy/329093"
+  },
+  "results": [],
+  "source_revision": "57d89c3870303002ea4a70f4af9ca251aaf28e15f0b88bf953da9da7b17b93ad",
+  "strategy_id": 4925
+}

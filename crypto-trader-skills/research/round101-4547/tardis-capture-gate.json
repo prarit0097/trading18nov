@@ -1,0 +1,129 @@
+{
+  "as_of_utc": "2026-12-01T17:00:21.480931+00:00",
+  "requests": {
+    "metadata": {
+      "url": "https://api.tardis.dev/v1/exchanges/binance-futures",
+      "status": 200,
+      "content_type": "application/json",
+      "response_prefix_sha256": "53ded7dac2f9a1dd096e1209af780118c82b77e5c58bd0a3931d8a34eb67d1c7",
+      "bytes_read": 396643,
+      "dataset_entries": [
+        {
+          "id": "BTCUSDT",
+          "type": "perpetual",
+          "dataTypes": [
+            "trades",
+            "incremental_book_L2",
+            "quotes",
+            "book_snapshot_5",
+            "book_snapshot_25",
+            "derivative_ticker",
+            "liquidations",
+            "book_ticker"
+          ],
+          "availableSince": "2019-11-17T00:00:00.000Z",
+          "availableTo": "2026-12-01T00:00:00.000Z"
+        },
+        {
+          "id": "ETHUSDT",
+          "type": "perpetual",
+          "dataTypes": [
+            "trades",
+            "incremental_book_L2",
+            "quotes",
+            "book_snapshot_5",
+            "book_snapshot_25",
+            "derivative_ticker",
+            "liquidations",
+            "book_ticker"
+          ],
+          "availableSince": "2019-11-27T00:00:00.000Z",
+          "availableTo": "2026-12-01T00:00:00.000Z"
+        }
+      ],
+      "datasets_date_start": null,
+      "available_channels": [
+        "trade",
+        "depth",
+        "depthSnapshot",
+        "bookTicker",
+        "forceOrder",
+        "ticker",
+        "markPrice",
+        "premiumIndex",
+        "indexConstituents",
+        "openInterest",
+        "fundingInfo",
+        "fundingRate",
+        "insuranceBalance",
+        "aggTrade",
+        "compositeIndex",
+        "assetIndex",
+        "topLongShortAccountRatio",
+        "topLongShortPositionRatio",
+        "globalLongShortAccountRatio",
+        "takerlongshortRatio",
+        "!contractInfo",
+        "tradingSession",
+        "recentTrades"
+      ]
+    },
+    "target": {
+      "url": "https://api.tardis.dev/v1/data-feeds/binance-futures?from=2022-06-14T00%3A15%3A00.000Z&filters=%5B%7B%22channel%22%3A%22depth%22%2C%22symbols%22%3A%5B%22btcusdt%22%2C%22ethusdt%22%5D%7D%2C%7B%22channel%22%3A%22bookTicker%22%2C%22symbols%22%3A%5B%22btcusdt%22%2C%22ethusdt%22%5D%7D%5D&offset=0",
+      "error": "The read operation timed out"
+    },
+    "control": {
+      "url": "https://api.tardis.dev/v1/data-feeds/binance-futures?from=2022-06-01T00%3A15%3A00.000Z&filters=%5B%7B%22channel%22%3A%22depth%22%2C%22symbols%22%3A%5B%22btcusdt%22%2C%22ethusdt%22%5D%7D%2C%7B%22channel%22%3A%22bookTicker%22%2C%22symbols%22%3A%5B%22btcusdt%22%2C%22ethusdt%22%5D%7D%5D&offset=0",
+      "status": 406,
+      "content_type": "application/json",
+      "error_sha256": "ec4bd0ed42607ec69d356409c1dd28fc063a220bdea6266b54c77f9f1db6d19e",
+      "error": "{\n  \"code\": 400,\n  \"message\": \"Please set Accept-Encoding request header to include \\\"zstd\\\" or \\\"gzip\\\"\"\n}"
+    }
+  },
+  "gzip_and_range_requests": {
+    "target_native": {
+      "url": "https://api.tardis.dev/v1/data-feeds/binance-futures?from=2022-06-14T00%3A15%3A00.000Z&filters=%5B%7B%22channel%22%3A%22depth%22%2C%22symbols%22%3A%5B%22btcusdt%22%2C%22ethusdt%22%5D%7D%2C%7B%22channel%22%3A%22bookTicker%22%2C%22symbols%22%3A%5B%22btcusdt%22%2C%22ethusdt%22%5D%7D%5D&offset=0",
+      "status": 401,
+      "error": "{\n  \"code\": 10,\n  \"message\": \"For unauthorized requests, only historical market data for the first day of each month is available (data for '2022-06-14T00:15:00.000Z' has been requested).\"\n}"
+    },
+    "target_csv": {
+      "url": "https://datasets.tardis.dev/v1/binance-futures/book_snapshot_5/2022/06/14/BTCUSDT.csv.gz",
+      "status": 401,
+      "error": "{\n  \"code\": 10,\n  \"message\": \"For unauthorized requests, only historical CSV market datasets for the first day of each month are available (dataset for '2022-06-14' has been requested).\",\n  \"providedParams\": {\n    \"exchange\": \"binance-futures\",\n    \"dataType\": \"book_snapshot_5\",\n    \"year\": \"2022\",\n    \"month\": \"06\",\n    \"day\": \"14\",\n    \"symbol\": \"BTCUSDT\"\n  }\n}"
+    },
+    "control_native": {
+      "url": "https://api.tardis.dev/v1/data-feeds/binance-futures?from=2022-06-01T00%3A15%3A00.000Z&filters=%5B%7B%22channel%22%3A%22depth%22%2C%22symbols%22%3A%5B%22btcusdt%22%2C%22ethusdt%22%5D%7D%2C%7B%22channel%22%3A%22bookTicker%22%2C%22symbols%22%3A%5B%22btcusdt%22%2C%22ethusdt%22%5D%7D%5D&offset=0",
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json",
+        "Content-Encoding": "gzip",
+        "Content-Range": null
+      },
+      "bounded_response_prefix_sha256": "78552c2aae15023d5b6965ecc3d8887927807897ad812366793ad8aa4c7724d5",
+      "bounded_response_prefix_bytes": 4096,
+      "first_record": "2022-06-01T00:15:00.0034687Z {\"stream\":\"ethusdt@depth@0ms\",\"data\":{\"e\":\"depthUpdate\",\"E\":1654042500001,\"T\":1654042499990,\"s\":\"ETHUSDT\",\"U\":1562402929241,\"u\":1562402930318,\"pu\":1562402929029,\"b\":[[\"1768.17\",\"0.573\"],[\"1878.05\",\"0.048\"],[\"1915.38\",\"14.241\"],[\"1930.07\",\"0.000\"],[\"1933.43\",\"0.000\"],[\"1933.45\",\"4.489\"],[\"1934.28\",\"2.902\"],[\"1937.50\",\"0.000\"]],\"a\":[[\"1934.77\",\"0.000\"],[\"1936.13\",\"0.000\"],[\"1937.82\",\"85.858\"],[\"1937.83\",\"212.863\"],[\"1938.82\",\"10.838\"],[\"1940.02\",\"0.000\"],[\"1941.45\",\"15.480\"],[\"1941.97\",\"0.000\"]]}}"
+    },
+    "control_csv": {
+      "url": "https://datasets.tardis.dev/v1/binance-futures/book_snapshot_5/2022/06/01/BTCUSDT.csv.gz",
+      "status": 206,
+      "headers": {
+        "Content-Type": "text/csv",
+        "Content-Encoding": null,
+        "Content-Range": "bytes 0-4095/46493416"
+      },
+      "bounded_response_prefix_sha256": "7ac0736da6cd1c74552eb0d6aa685bef84822eab71a2a5ba51d852818cdc859f",
+      "bounded_response_prefix_bytes": 4096,
+      "gzip_magic": "1f8b"
+    }
+  },
+  "scope": {
+    "market_archive_docs": "https://docs.tardis.dev/historical-data-details/binance-futures",
+    "api_sample_day_rule": "https://docs.tardis.dev/api/http-api-reference",
+    "csv_sample_day_rule": "https://docs.tardis.dev/downloadable-csv-files/api",
+    "classic_contract_switch_reference": "https://www.fmz.com/bbs-topic/5447",
+    "classic_contract_switch_pattern_reference": "https://www.fmz.com/bbs-topic/9190",
+    "author_statement": "https://www.fmz.com/bbs-topic/9431",
+    "remaining_gate": "Time-aligned full asks as exposed by the attested build of the 2022 FMZ Binance Futures GetDepth adapter after SetCurrency, including exact type conversion, ask count and order. Quote and snapshot availability in a catalog does not bind those values.",
+    "results": []
+  }
+}
