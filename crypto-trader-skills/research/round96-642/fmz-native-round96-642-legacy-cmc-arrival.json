@@ -1,0 +1,1533 @@
+{
+  "id": 642,
+  "title": "OKEX spot and weekly futures hedge",
+  "coverage": "Pending · Public BTC/ETH weekly spot-futures market screens and exact legacy FX dependency diagnostics. No source-faithful historical closed hedge or score.",
+  "results": [],
+  "metrics": null,
+  "sources": {
+    "author_source": "https://www.fmz.com/strategy/157269",
+    "author_snapshot": "https://web.archive.org/web/20190818113203id_/https://www.fmz.com/strategy/157269",
+    "fmz_dated_api_reference": "https://www.fmz.com/bbs-topic/5447",
+    "fmz_current_http_query": "https://www.fmz.com/lang/en/syntax-guide/fun/global/httpquery",
+    "fmz_current_retry": "https://www.fmz.com/syntax-guide/fun/global/_c",
+    "fmz_weekly_alias": "https://www.fmz.com/syntax-guide/fun/futures/exchange.setcontracttype",
+    "coinmarketcap_legacy_migration": "https://pro.coinmarketcap.com/migrate/",
+    "okx_2019_weekly_delivery_clock": "https://www.okx.com/en-us/help/launch-of-futures-contract-daily-settlement-and-adjustments-of-perpetual-swap-settlement-and-funding-time",
+    "tardis_spot_archive_docs": "https://docs.tardis.dev/historical-data-details/okex",
+    "tardis_futures_archive_docs": "https://docs.tardis.dev/historical-data-details/okex-futures"
+  },
+  "source_pins": {
+    "original_markdown_sha256": "15796d64a8ac503d51cc215f13c64e8ac0201746b10817f1b7e3133625634f6f",
+    "normalized_javascript_sha256": "89881d651795063dcd41ddeb2289c588cc115fe679cb98878bf0b8ba5d29d4df"
+  },
+  "published_defaults": {
+    "contract_alias": "this_week",
+    "spot": [
+      "BTC-USDT",
+      "ETH-USDT"
+    ],
+    "futures": "Matching dated USD inverse",
+    "leverage": 10,
+    "desired_profit_fraction": 0.01,
+    "fee_factor_per_leg": 0.001,
+    "entry_strictly_greater_than_fraction": 0.015,
+    "close_at_or_below_fraction": 0.001,
+    "settlement_cut_utc_2019_11_01": "2019-11-01T08:00:00Z"
+  },
+  "new_before_legacy_retirement": {
+    "profiles": [
+      {
+        "spot": "BTC-USDT",
+        "futures": "BTC-USD-191101",
+        "start": "2019-11-01T00:00:00.000000+00:00",
+        "stop_exclusive": "2019-11-01T08:00:00.000000+00:00",
+        "receive_first": "2019-11-01T00:00:02.981067+00:00",
+        "receive_last": "2019-11-01T07:59:58.985224+00:00",
+        "market_counts": {
+          "okex-futures_trades_received": 27067,
+          "okex_trades_received": 49611
+        },
+        "profiles": {
+          "3s": {
+            "joint_fresh_receive_times": 30646,
+            "possible_within_retrospective_bar": 0,
+            "guaranteed_within_retrospective_bar": 0,
+            "entry_at_previous_interval_close_assuming_availability": 0,
+            "close_possible_within_retrospective_bar": 1102,
+            "largest_possible_abs": {
+              "local_receive_utc": "2019-11-01T03:25:08.263878+00:00",
+              "spot": {
+                "received": "2019-11-01T03:25:08.106973+00:00",
+                "event": "2019-11-01T03:25:07.879000+00:00",
+                "price": 9072.4,
+                "id": "2470480735"
+              },
+              "future": {
+                "received": "2019-11-01T03:25:08.263878+00:00",
+                "event": "2019-11-01T03:25:08.055000+00:00",
+                "price": 9084.31,
+                "id": "1624844"
+              },
+              "cmc_low": 1.0081437015,
+              "cmc_high": 1.0101793534,
+              "basis_interval": [
+                -0.008777234027527503,
+                -0.0067757490171338475
+              ],
+              "required_cmc_below_for_premium": 0.9865150470989478,
+              "required_cmc_above_for_discount": 1.016561190665413,
+              "abs_basis": 0.008777234027527503
+            },
+            "first_possible": null,
+            "first_guaranteed": null,
+            "first_previous_close": null,
+            "observed_1m_buckets": 478
+          },
+          "15s": {
+            "joint_fresh_receive_times": 41581,
+            "possible_within_retrospective_bar": 0,
+            "guaranteed_within_retrospective_bar": 0,
+            "entry_at_previous_interval_close_assuming_availability": 0,
+            "close_possible_within_retrospective_bar": 1557,
+            "largest_possible_abs": {
+              "local_receive_utc": "2019-11-01T03:25:08.263878+00:00",
+              "spot": {
+                "received": "2019-11-01T03:25:08.106973+00:00",
+                "event": "2019-11-01T03:25:07.879000+00:00",
+                "price": 9072.4,
+                "id": "2470480735"
+              },
+              "future": {
+                "received": "2019-11-01T03:25:08.263878+00:00",
+                "event": "2019-11-01T03:25:08.055000+00:00",
+                "price": 9084.31,
+                "id": "1624844"
+              },
+              "cmc_low": 1.0081437015,
+              "cmc_high": 1.0101793534,
+              "basis_interval": [
+                -0.008777234027527503,
+                -0.0067757490171338475
+              ],
+              "required_cmc_below_for_premium": 0.9865150470989478,
+              "required_cmc_above_for_discount": 1.016561190665413,
+              "abs_basis": 0.008777234027527503
+            },
+            "first_possible": null,
+            "first_guaranteed": null,
+            "first_previous_close": null,
+            "observed_1m_buckets": 479
+          }
+        },
+        "legacy_cmc_retired_for_day": false
+      },
+      {
+        "spot": "ETH-USDT",
+        "futures": "ETH-USD-191101",
+        "start": "2019-11-01T00:00:00.000000+00:00",
+        "stop_exclusive": "2019-11-01T08:00:00.000000+00:00",
+        "receive_first": "2019-11-01T00:00:08.928995+00:00",
+        "receive_last": "2019-11-01T07:59:59.774675+00:00",
+        "market_counts": {
+          "okex_trades_received": 38510,
+          "okex-futures_trades_received": 10641
+        },
+        "profiles": {
+          "3s": {
+            "joint_fresh_receive_times": 11275,
+            "possible_within_retrospective_bar": 0,
+            "guaranteed_within_retrospective_bar": 0,
+            "entry_at_previous_interval_close_assuming_availability": 0,
+            "close_possible_within_retrospective_bar": 458,
+            "largest_possible_abs": {
+              "local_receive_utc": "2019-11-01T03:28:38.508717+00:00",
+              "spot": {
+                "received": "2019-11-01T03:28:38.282143+00:00",
+                "event": "2019-11-01T03:28:38.076000+00:00",
+                "price": 180.38,
+                "id": "2542006264"
+              },
+              "future": {
+                "received": "2019-11-01T03:28:38.508717+00:00",
+                "event": "2019-11-01T03:28:38.372000+00:00",
+                "price": 180.676,
+                "id": "710757"
+              },
+              "cmc_low": 1.0081437015,
+              "cmc_high": 1.0101793534,
+              "basis_interval": [
+                -0.00845233395263123,
+                -0.0064501929013836
+              ],
+              "required_cmc_below_for_premium": 0.9868384040916357,
+              "required_cmc_above_for_discount": 1.0168943960944266,
+              "abs_basis": 0.00845233395263123
+            },
+            "first_possible": null,
+            "first_guaranteed": null,
+            "first_previous_close": null,
+            "observed_1m_buckets": 457
+          },
+          "15s": {
+            "joint_fresh_receive_times": 17451,
+            "possible_within_retrospective_bar": 0,
+            "guaranteed_within_retrospective_bar": 0,
+            "entry_at_previous_interval_close_assuming_availability": 0,
+            "close_possible_within_retrospective_bar": 767,
+            "largest_possible_abs": {
+              "local_receive_utc": "2019-11-01T03:28:38.508717+00:00",
+              "spot": {
+                "received": "2019-11-01T03:28:38.282143+00:00",
+                "event": "2019-11-01T03:28:38.076000+00:00",
+                "price": 180.38,
+                "id": "2542006264"
+              },
+              "future": {
+                "received": "2019-11-01T03:28:38.508717+00:00",
+                "event": "2019-11-01T03:28:38.372000+00:00",
+                "price": 180.676,
+                "id": "710757"
+              },
+              "cmc_low": 1.0081437015,
+              "cmc_high": 1.0101793534,
+              "basis_interval": [
+                -0.00845233395263123,
+                -0.0064501929013836
+              ],
+              "required_cmc_below_for_premium": 0.9868384040916357,
+              "required_cmc_above_for_discount": 1.0168943960944266,
+              "abs_basis": 0.00845233395263123
+            },
+            "first_possible": null,
+            "first_guaranteed": null,
+            "first_previous_close": null,
+            "observed_1m_buckets": 477
+          }
+        },
+        "legacy_cmc_retired_for_day": false
+      },
+      {
+        "spot": "BTC-USDT",
+        "futures": "BTC-USD-191108",
+        "start": "2019-11-01T08:00:00.000000+00:00",
+        "stop_exclusive": "2019-11-02T00:00:00.000000+00:00",
+        "receive_first": "2019-11-01T08:00:00.282045+00:00",
+        "receive_last": "2019-11-01T23:59:51.231005+00:00",
+        "market_counts": {
+          "okex-futures_trades_received": 79919,
+          "okex_trades_received": 153277
+        },
+        "profiles": {
+          "3s": {
+            "joint_fresh_receive_times": 109860,
+            "possible_within_retrospective_bar": 0,
+            "guaranteed_within_retrospective_bar": 0,
+            "entry_at_previous_interval_close_assuming_availability": 0,
+            "close_possible_within_retrospective_bar": 60177,
+            "largest_possible_abs": {
+              "local_receive_utc": "2019-11-01T13:17:39.757272+00:00",
+              "spot": {
+                "received": "2019-11-01T13:17:39.746445+00:00",
+                "event": "2019-11-01T13:17:39.471000+00:00",
+                "price": 9113.4,
+                "id": "2473624110"
+              },
+              "future": {
+                "received": "2019-11-01T13:17:39.757272+00:00",
+                "event": "2019-11-01T13:17:39.618000+00:00",
+                "price": 9130.46,
+                "id": "532405"
+              },
+              "cmc_low": 1.0069948088,
+              "cmc_high": 1.0094850856,
+              "basis_interval": [
+                -0.007541584278247138,
+                -0.005087255669957935
+              ],
+              "required_cmc_below_for_premium": 0.9870659790633637,
+              "required_cmc_above_for_discount": 1.0171289022835677,
+              "abs_basis": 0.007541584278247138
+            },
+            "first_possible": null,
+            "first_guaranteed": null,
+            "first_previous_close": null,
+            "observed_1m_buckets": 941
+          },
+          "15s": {
+            "joint_fresh_receive_times": 127616,
+            "possible_within_retrospective_bar": 0,
+            "guaranteed_within_retrospective_bar": 0,
+            "entry_at_previous_interval_close_assuming_availability": 0,
+            "close_possible_within_retrospective_bar": 69659,
+            "largest_possible_abs": {
+              "local_receive_utc": "2019-11-01T13:17:51.190851+00:00",
+              "spot": {
+                "received": "2019-11-01T13:17:48.881210+00:00",
+                "event": "2019-11-01T13:17:47.754000+00:00",
+                "price": 9081.0,
+                "id": "2473626981"
+              },
+              "future": {
+                "received": "2019-11-01T13:17:51.190851+00:00",
+                "event": "2019-11-01T13:17:50.407000+00:00",
+                "price": 9097.9,
+                "id": "532758"
+              },
+              "cmc_low": 1.0069948088,
+              "cmc_high": 1.0094850856,
+              "basis_interval": [
+                -0.007552421712481716,
+                -0.00509811990493747
+              ],
+              "required_cmc_below_for_premium": 0.9870552005133874,
+              "required_cmc_above_for_discount": 1.0171177954528814,
+              "abs_basis": 0.007552421712481716
+            },
+            "first_possible": null,
+            "first_guaranteed": null,
+            "first_previous_close": null,
+            "observed_1m_buckets": 951
+          }
+        },
+        "legacy_cmc_retired_for_day": false
+      },
+      {
+        "spot": "ETH-USDT",
+        "futures": "ETH-USD-191108",
+        "start": "2019-11-01T08:00:00.000000+00:00",
+        "stop_exclusive": "2019-11-02T00:00:00.000000+00:00",
+        "receive_first": "2019-11-01T08:00:26.246344+00:00",
+        "receive_last": "2019-11-01T23:59:54.117638+00:00",
+        "market_counts": {
+          "okex_trades_received": 132397,
+          "okex-futures_trades_received": 43485
+        },
+        "profiles": {
+          "3s": {
+            "joint_fresh_receive_times": 55034,
+            "possible_within_retrospective_bar": 0,
+            "guaranteed_within_retrospective_bar": 0,
+            "entry_at_previous_interval_close_assuming_availability": 0,
+            "close_possible_within_retrospective_bar": 29189,
+            "largest_possible_abs": {
+              "local_receive_utc": "2019-11-01T16:00:22.449609+00:00",
+              "spot": {
+                "received": "2019-11-01T16:00:22.437087+00:00",
+                "event": "2019-11-01T16:00:20.615000+00:00",
+                "price": 178.2,
+                "id": "2545020252"
+              },
+              "future": {
+                "received": "2019-11-01T16:00:22.449609+00:00",
+                "event": "2019-11-01T16:00:20.778000+00:00",
+                "price": 177.073,
+                "id": "197600"
+              },
+              "cmc_low": 1.005913669,
+              "cmc_high": 1.007212167,
+              "basis_interval": [
+                -0.013439593068068967,
+                -0.012166077502310801
+              ],
+              "required_cmc_below_for_premium": 0.9789907835884849,
+              "required_cmc_above_for_discount": 1.008807761768845,
+              "abs_basis": 0.013439593068068967
+            },
+            "first_possible": null,
+            "first_guaranteed": null,
+            "first_previous_close": null,
+            "observed_1m_buckets": 946
+          },
+          "15s": {
+            "joint_fresh_receive_times": 71987,
+            "possible_within_retrospective_bar": 0,
+            "guaranteed_within_retrospective_bar": 0,
+            "entry_at_previous_interval_close_assuming_availability": 0,
+            "close_possible_within_retrospective_bar": 38231,
+            "largest_possible_abs": {
+              "local_receive_utc": "2019-11-01T16:00:22.449609+00:00",
+              "spot": {
+                "received": "2019-11-01T16:00:22.437087+00:00",
+                "event": "2019-11-01T16:00:20.615000+00:00",
+                "price": 178.2,
+                "id": "2545020252"
+              },
+              "future": {
+                "received": "2019-11-01T16:00:22.449609+00:00",
+                "event": "2019-11-01T16:00:20.778000+00:00",
+                "price": 177.073,
+                "id": "197600"
+              },
+              "cmc_low": 1.005913669,
+              "cmc_high": 1.007212167,
+              "basis_interval": [
+                -0.013439593068068967,
+                -0.012166077502310801
+              ],
+              "required_cmc_below_for_premium": 0.9789907835884849,
+              "required_cmc_above_for_discount": 1.008807761768845,
+              "abs_basis": 0.013439593068068967
+            },
+            "first_possible": null,
+            "first_guaranteed": null,
+            "first_previous_close": null,
+            "observed_1m_buckets": 955
+          }
+        },
+        "legacy_cmc_retired_for_day": false
+      },
+      {
+        "spot": "BTC-USDT",
+        "futures": "BTC-USD-191206",
+        "start": "2019-12-01T00:00:00.000000+00:00",
+        "stop_exclusive": "2019-12-02T00:00:00.000000+00:00",
+        "receive_first": "2019-12-01T00:00:01.805450+00:00",
+        "receive_last": "2019-12-01T23:59:58.041890+00:00",
+        "market_counts": {
+          "okex-futures_trades_received": 90215,
+          "okex_trades_received": 203253
+        },
+        "profiles": {
+          "3s": {
+            "joint_fresh_receive_times": 124540,
+            "possible_within_retrospective_bar": 0,
+            "guaranteed_within_retrospective_bar": 0,
+            "entry_at_previous_interval_close_assuming_availability": 0,
+            "close_possible_within_retrospective_bar": 61805,
+            "largest_possible_abs": {
+              "local_receive_utc": "2019-12-01T07:03:02.357788+00:00",
+              "spot": {
+                "received": "2019-12-01T07:03:02.225528+00:00",
+                "event": "2019-12-01T07:03:01.942000+00:00",
+                "price": 7300.7,
+                "id": "2674838999"
+              },
+              "future": {
+                "received": "2019-12-01T07:03:02.357788+00:00",
+                "event": "2019-12-01T07:03:02.207000+00:00",
+                "price": 7306.83,
+                "id": "522975"
+              },
+              "cmc_low": 0.9967403834,
+              "cmc_high": 1.0145680987,
+              "basis_interval": [
+                -0.013531327472396382,
+                0.004112667833785055
+              ],
+              "required_cmc_below_for_premium": 0.9860489118359054,
+              "required_cmc_above_for_discount": 1.016080858389283,
+              "abs_basis": 0.013531327472396382
+            },
+            "first_possible": null,
+            "first_guaranteed": null,
+            "first_previous_close": null,
+            "observed_1m_buckets": 1432
+          },
+          "15s": {
+            "joint_fresh_receive_times": 151945,
+            "possible_within_retrospective_bar": 0,
+            "guaranteed_within_retrospective_bar": 0,
+            "entry_at_previous_interval_close_assuming_availability": 0,
+            "close_possible_within_retrospective_bar": 77267,
+            "largest_possible_abs": {
+              "local_receive_utc": "2019-12-01T07:03:02.357788+00:00",
+              "spot": {
+                "received": "2019-12-01T07:03:02.225528+00:00",
+                "event": "2019-12-01T07:03:01.942000+00:00",
+                "price": 7300.7,
+                "id": "2674838999"
+              },
+              "future": {
+                "received": "2019-12-01T07:03:02.357788+00:00",
+                "event": "2019-12-01T07:03:02.207000+00:00",
+                "price": 7306.83,
+                "id": "522975"
+              },
+              "cmc_low": 0.9967403834,
+              "cmc_high": 1.0145680987,
+              "basis_interval": [
+                -0.013531327472396382,
+                0.004112667833785055
+              ],
+              "required_cmc_below_for_premium": 0.9860489118359054,
+              "required_cmc_above_for_discount": 1.016080858389283,
+              "abs_basis": 0.013531327472396382
+            },
+            "first_possible": null,
+            "first_guaranteed": null,
+            "first_previous_close": null,
+            "observed_1m_buckets": 1440
+          }
+        },
+        "legacy_cmc_retired_for_day": false
+      },
+      {
+        "spot": "ETH-USDT",
+        "futures": "ETH-USD-191206",
+        "start": "2019-12-01T00:00:00.000000+00:00",
+        "stop_exclusive": "2019-12-02T00:00:00.000000+00:00",
+        "receive_first": "2019-12-01T00:00:02.079484+00:00",
+        "receive_last": "2019-12-01T23:59:59.808174+00:00",
+        "market_counts": {
+          "okex-futures_trades_received": 37984,
+          "okex_trades_received": 152945
+        },
+        "profiles": {
+          "3s": {
+            "joint_fresh_receive_times": 50810,
+            "possible_within_retrospective_bar": 0,
+            "guaranteed_within_retrospective_bar": 0,
+            "entry_at_previous_interval_close_assuming_availability": 0,
+            "close_possible_within_retrospective_bar": 23331,
+            "largest_possible_abs": {
+              "local_receive_utc": "2019-12-01T07:03:55.853571+00:00",
+              "spot": {
+                "received": "2019-12-01T07:03:55.853571+00:00",
+                "event": "2019-12-01T07:03:55.676000+00:00",
+                "price": 147.35,
+                "id": "2713249277"
+              },
+              "future": {
+                "received": "2019-12-01T07:03:53.078170+00:00",
+                "event": "2019-12-01T07:03:52.944000+00:00",
+                "price": 147.461,
+                "id": "247575"
+              },
+              "cmc_low": 0.9967403834,
+              "cmc_high": 1.0145680987,
+              "basis_interval": [
+                -0.013616424829866913,
+                0.0040260484235443705
+              ],
+              "required_cmc_below_for_premium": 0.9859638506889367,
+              "required_cmc_above_for_discount": 1.0159932065474828,
+              "abs_basis": 0.013616424829866913
+            },
+            "first_possible": null,
+            "first_guaranteed": null,
+            "first_previous_close": null,
+            "observed_1m_buckets": 1347
+          },
+          "15s": {
+            "joint_fresh_receive_times": 71395,
+            "possible_within_retrospective_bar": 0,
+            "guaranteed_within_retrospective_bar": 0,
+            "entry_at_previous_interval_close_assuming_availability": 0,
+            "close_possible_within_retrospective_bar": 34649,
+            "largest_possible_abs": {
+              "local_receive_utc": "2019-12-01T07:05:40.623158+00:00",
+              "spot": {
+                "received": "2019-12-01T07:05:40.623158+00:00",
+                "event": "2019-12-01T07:05:40.443000+00:00",
+                "price": 147.5,
+                "id": "2713254408"
+              },
+              "future": {
+                "received": "2019-12-01T07:05:31.234077+00:00",
+                "event": "2019-12-01T07:05:31.095000+00:00",
+                "price": 147.585,
+                "id": "247587"
+              },
+              "cmc_low": 0.9967403834,
+              "cmc_high": 1.0145680987,
+              "basis_interval": [
+                -0.013790920029407072,
+                0.0038484321999234794
+              ],
+              "required_cmc_below_for_premium": 0.9857894297403358,
+              "required_cmc_above_for_discount": 1.0158134732857267,
+              "abs_basis": 0.013790920029407072
+            },
+            "first_possible": null,
+            "first_guaranteed": null,
+            "first_previous_close": null,
+            "observed_1m_buckets": 1427
+          }
+        },
+        "legacy_cmc_retired_for_day": false
+      },
+      {
+        "spot": "BTC-USDT",
+        "futures": "BTC-USD-200306",
+        "start": "2020-03-01T00:00:00.000000+00:00",
+        "stop_exclusive": "2020-03-02T00:00:00.000000+00:00",
+        "receive_first": "2020-03-01T00:00:02.056197+00:00",
+        "receive_last": "2020-03-01T23:59:58.991419+00:00",
+        "market_counts": {
+          "okex-futures_trades_received": 129764,
+          "okex_trades_received": 422115
+        },
+        "profiles": {
+          "3s": {
+            "joint_fresh_receive_times": 445938,
+            "possible_within_retrospective_bar": 0,
+            "guaranteed_within_retrospective_bar": 0,
+            "entry_at_previous_interval_close_assuming_availability": 0,
+            "close_possible_within_retrospective_bar": 211361,
+            "largest_possible_abs": {
+              "local_receive_utc": "2020-03-01T12:00:41.079294+00:00",
+              "spot": {
+                "received": "2020-03-01T12:00:41.037453+00:00",
+                "event": "2020-03-01T12:00:40.933000+00:00",
+                "price": 8684.1,
+                "id": "16544910"
+              },
+              "future": {
+                "received": "2020-03-01T12:00:41.079294+00:00",
+                "event": "2020-03-01T12:00:40.945000+00:00",
+                "price": 8743.0,
+                "id": "713820"
+              },
+              "cmc_low": 0.9972817817,
+              "cmc_high": 1.0027700961,
+              "basis_interval": [
+                0.004001330395562386,
+                0.009526624309821985
+              ],
+              "required_cmc_below_for_premium": 0.9919039512958483,
+              "required_cmc_above_for_discount": 1.022114223924148,
+              "abs_basis": 0.009526624309821985
+            },
+            "first_possible": null,
+            "first_guaranteed": null,
+            "first_previous_close": null,
+            "observed_1m_buckets": 1436
+          },
+          "15s": {
+            "joint_fresh_receive_times": 539747,
+            "possible_within_retrospective_bar": 0,
+            "guaranteed_within_retrospective_bar": 0,
+            "entry_at_previous_interval_close_assuming_availability": 0,
+            "close_possible_within_retrospective_bar": 247552,
+            "largest_possible_abs": {
+              "local_receive_utc": "2020-03-01T12:00:41.079294+00:00",
+              "spot": {
+                "received": "2020-03-01T12:00:41.037453+00:00",
+                "event": "2020-03-01T12:00:40.933000+00:00",
+                "price": 8684.1,
+                "id": "16544910"
+              },
+              "future": {
+                "received": "2020-03-01T12:00:41.079294+00:00",
+                "event": "2020-03-01T12:00:40.945000+00:00",
+                "price": 8743.0,
+                "id": "713820"
+              },
+              "cmc_low": 0.9972817817,
+              "cmc_high": 1.0027700961,
+              "basis_interval": [
+                0.004001330395562386,
+                0.009526624309821985
+              ],
+              "required_cmc_below_for_premium": 0.9919039512958483,
+              "required_cmc_above_for_discount": 1.022114223924148,
+              "abs_basis": 0.009526624309821985
+            },
+            "first_possible": null,
+            "first_guaranteed": null,
+            "first_previous_close": null,
+            "observed_1m_buckets": 1438
+          }
+        },
+        "legacy_cmc_retired_for_day": false
+      },
+      {
+        "spot": "ETH-USDT",
+        "futures": "ETH-USD-200306",
+        "start": "2020-03-01T00:00:00.000000+00:00",
+        "stop_exclusive": "2020-03-02T00:00:00.000000+00:00",
+        "receive_first": "2020-03-01T00:00:01.810060+00:00",
+        "receive_last": "2020-03-01T23:59:59.967337+00:00",
+        "market_counts": {
+          "okex-futures_trades_received": 125332,
+          "okex_trades_received": 253436
+        },
+        "profiles": {
+          "3s": {
+            "joint_fresh_receive_times": 331333,
+            "possible_within_retrospective_bar": 0,
+            "guaranteed_within_retrospective_bar": 0,
+            "entry_at_previous_interval_close_assuming_availability": 0,
+            "close_possible_within_retrospective_bar": 176384,
+            "largest_possible_abs": {
+              "local_receive_utc": "2020-03-01T12:01:15.519295+00:00",
+              "spot": {
+                "received": "2020-03-01T12:01:15.504847+00:00",
+                "event": "2020-03-01T12:01:15.405000+00:00",
+                "price": 226.03,
+                "id": "9106863"
+              },
+              "future": {
+                "received": "2020-03-01T12:01:15.519295+00:00",
+                "event": "2020-03-01T12:01:15.419000+00:00",
+                "price": 227.646,
+                "id": "474024"
+              },
+              "cmc_low": 0.9972817817,
+              "cmc_high": 1.0027700961,
+              "basis_interval": [
+                0.004367299490788623,
+                0.009894607433071467
+              ],
+              "required_cmc_below_for_premium": 0.9922655107685474,
+              "required_cmc_above_for_discount": 1.0224867953604828,
+              "abs_basis": 0.009894607433071467
+            },
+            "first_possible": null,
+            "first_guaranteed": null,
+            "first_previous_close": null,
+            "observed_1m_buckets": 1438
+          },
+          "15s": {
+            "joint_fresh_receive_times": 375339,
+            "possible_within_retrospective_bar": 0,
+            "guaranteed_within_retrospective_bar": 0,
+            "entry_at_previous_interval_close_assuming_availability": 0,
+            "close_possible_within_retrospective_bar": 198147,
+            "largest_possible_abs": {
+              "local_receive_utc": "2020-03-01T12:01:15.519295+00:00",
+              "spot": {
+                "received": "2020-03-01T12:01:15.504847+00:00",
+                "event": "2020-03-01T12:01:15.405000+00:00",
+                "price": 226.03,
+                "id": "9106863"
+              },
+              "future": {
+                "received": "2020-03-01T12:01:15.519295+00:00",
+                "event": "2020-03-01T12:01:15.419000+00:00",
+                "price": 227.646,
+                "id": "474024"
+              },
+              "cmc_low": 0.9972817817,
+              "cmc_high": 1.0027700961,
+              "basis_interval": [
+                0.004367299490788623,
+                0.009894607433071467
+              ],
+              "required_cmc_below_for_premium": 0.9922655107685474,
+              "required_cmc_above_for_discount": 1.0224867953604828,
+              "abs_basis": 0.009894607433071467
+            },
+            "first_possible": null,
+            "first_guaranteed": null,
+            "first_previous_close": null,
+            "observed_1m_buckets": 1440
+          }
+        },
+        "legacy_cmc_retired_for_day": false
+      }
+    ],
+    "aggregate": {
+      "3s": {
+        "paired_receive_times": 1159436,
+        "possible_gate_receive_times": 0,
+        "previous_bar_close_proxy_gate_receive_times": 0,
+        "maximum_absolute_adjusted_basis_fraction": 0.013616424829866913
+      },
+      "15s": {
+        "paired_receive_times": 1397061,
+        "possible_gate_receive_times": 0,
+        "previous_bar_close_proxy_gate_receive_times": 0,
+        "maximum_absolute_adjusted_basis_fraction": 0.013790920029407072
+      }
+    },
+    "scope": "2019-11-01 expiration split at documented Friday 08:00 UTC, 2019-12-01 and 2020-03-01. Sequential observed spot/futures executions were causally paired by receive time per asset. Recency applies to both exchange event time and archive receive time. Candidate counts are pair-observation counts within each separate staleness profile. Age profiles overlap.",
+    "conversion_limit": "Same-day CMC retrospective 15m low and high form a conditional envelope. Previous bar close is a second timing proxy without proven publication or as-requested CMC identity. Venue executions proxy for the last ticker and archive clocks proxy for author receipt. Missing prints and stale samples limit coverage. No inferred direct legacy feed values."
+  },
+  "after_legacy_retirement_control": {
+    "profiles": [
+      {
+        "spot": "BTC-USDT",
+        "futures": "BTC-USD-200403",
+        "start": "2020-04-01T00:00:00.000000+00:00",
+        "stop_exclusive": "2020-04-02T00:00:00.000000+00:00",
+        "receive_first": "2020-04-01T00:00:03.974834+00:00",
+        "receive_last": "2020-04-01T23:59:59.246903+00:00",
+        "market_counts": {
+          "okex_trades_received": 741101,
+          "okex-futures_trades_received": 112254
+        },
+        "profiles": {
+          "3s": {
+            "joint_fresh_receive_times": 699895,
+            "possible_within_retrospective_bar": 53076,
+            "guaranteed_within_retrospective_bar": 18182,
+            "entry_at_previous_interval_close_assuming_availability": 34710,
+            "close_possible_within_retrospective_bar": 158045,
+            "largest_possible_abs": {
+              "local_receive_utc": "2020-04-01T22:32:20.292357+00:00",
+              "spot": {
+                "received": "2020-04-01T22:32:20.292357+00:00",
+                "event": "2020-04-01T22:32:20.183000+00:00",
+                "price": 6536.9,
+                "id": "46828644"
+              },
+              "future": {
+                "received": "2020-04-01T22:32:18.504996+00:00",
+                "event": "2020-04-01T22:32:17.873000+00:00",
+                "price": 6582.36,
+                "id": "1056588"
+              },
+              "cmc_low": 0.9742148364,
+              "cmc_high": 0.9974453738,
+              "basis_interval": [
+                0.009533347087006927,
+                0.03360606831830504
+              ],
+              "required_cmc_below_for_premium": 0.9920732677327733,
+              "required_cmc_above_for_discount": 1.0222886972068679,
+              "abs_basis": 0.03360606831830504
+            },
+            "first_possible": {
+              "local_receive_utc": "2020-04-01T12:06:30.453802+00:00",
+              "spot": {
+                "received": "2020-04-01T12:06:30.453802+00:00",
+                "event": "2020-04-01T12:06:30.191000+00:00",
+                "price": 6222.6,
+                "id": "46481911"
+              },
+              "future": {
+                "received": "2020-04-01T12:06:30.434244+00:00",
+                "event": "2020-04-01T12:06:30.320000+00:00",
+                "price": 6183.8,
+                "id": "1011555"
+              },
+              "cmc_low": 1.0037652244,
+              "cmc_high": 1.0090377416,
+              "basis_interval": [
+                -0.015136279528595642,
+                -0.009963047004082237
+              ],
+              "required_cmc_below_for_premium": 0.9790784869834874,
+              "required_cmc_above_for_discount": 1.008898136333238
+            },
+            "first_guaranteed": {
+              "local_receive_utc": "2020-04-01T22:45:00.055757+00:00",
+              "spot": {
+                "received": "2020-04-01T22:45:00.055757+00:00",
+                "event": "2020-04-01T22:44:59.953000+00:00",
+                "price": 6566.4,
+                "id": "46853566"
+              },
+              "future": {
+                "received": "2020-04-01T22:44:59.532500+00:00",
+                "event": "2020-04-01T22:44:59.413000+00:00",
+                "price": 6578.64,
+                "id": "1060853"
+              },
+              "cmc_low": 0.9775819639,
+              "cmc_high": 0.9797687084,
+              "basis_interval": [
+                0.022551574160601717,
+                0.02483891078641398
+              ],
+              "required_cmc_below_for_premium": 0.9870581626479996,
+              "required_cmc_above_for_discount": 1.0171208478047913
+            },
+            "first_previous_close": {
+              "local_receive_utc": "2020-04-01T22:45:00.055757+00:00",
+              "spot": {
+                "received": "2020-04-01T22:45:00.055757+00:00",
+                "event": "2020-04-01T22:44:59.953000+00:00",
+                "price": 6566.4,
+                "id": "46853566"
+              },
+              "future": {
+                "received": "2020-04-01T22:44:59.532500+00:00",
+                "event": "2020-04-01T22:44:59.413000+00:00",
+                "price": 6578.64,
+                "id": "1060853"
+              },
+              "cmc_low": 0.9742148364,
+              "cmc_high": 0.9742148364,
+              "basis_interval": [
+                0.028381007612131137,
+                0.028381007612131137
+              ],
+              "required_cmc_below_for_premium": 0.9870581626479996,
+              "required_cmc_above_for_discount": 1.0171208478047913
+            },
+            "observed_1m_buckets": 1439
+          },
+          "15s": {
+            "joint_fresh_receive_times": 844201,
+            "possible_within_retrospective_bar": 54649,
+            "guaranteed_within_retrospective_bar": 18936,
+            "entry_at_previous_interval_close_assuming_availability": 36200,
+            "close_possible_within_retrospective_bar": 191470,
+            "largest_possible_abs": {
+              "local_receive_utc": "2020-04-01T22:32:20.292357+00:00",
+              "spot": {
+                "received": "2020-04-01T22:32:20.292357+00:00",
+                "event": "2020-04-01T22:32:20.183000+00:00",
+                "price": 6536.9,
+                "id": "46828644"
+              },
+              "future": {
+                "received": "2020-04-01T22:32:18.504996+00:00",
+                "event": "2020-04-01T22:32:17.873000+00:00",
+                "price": 6582.36,
+                "id": "1056588"
+              },
+              "cmc_low": 0.9742148364,
+              "cmc_high": 0.9974453738,
+              "basis_interval": [
+                0.009533347087006927,
+                0.03360606831830504
+              ],
+              "required_cmc_below_for_premium": 0.9920732677327733,
+              "required_cmc_above_for_discount": 1.0222886972068679,
+              "abs_basis": 0.03360606831830504
+            },
+            "first_possible": {
+              "local_receive_utc": "2020-04-01T12:06:30.453802+00:00",
+              "spot": {
+                "received": "2020-04-01T12:06:30.453802+00:00",
+                "event": "2020-04-01T12:06:30.191000+00:00",
+                "price": 6222.6,
+                "id": "46481911"
+              },
+              "future": {
+                "received": "2020-04-01T12:06:30.434244+00:00",
+                "event": "2020-04-01T12:06:30.320000+00:00",
+                "price": 6183.8,
+                "id": "1011555"
+              },
+              "cmc_low": 1.0037652244,
+              "cmc_high": 1.0090377416,
+              "basis_interval": [
+                -0.015136279528595642,
+                -0.009963047004082237
+              ],
+              "required_cmc_below_for_premium": 0.9790784869834874,
+              "required_cmc_above_for_discount": 1.008898136333238
+            },
+            "first_guaranteed": {
+              "local_receive_utc": "2020-04-01T22:45:00.055757+00:00",
+              "spot": {
+                "received": "2020-04-01T22:45:00.055757+00:00",
+                "event": "2020-04-01T22:44:59.953000+00:00",
+                "price": 6566.4,
+                "id": "46853566"
+              },
+              "future": {
+                "received": "2020-04-01T22:44:59.532500+00:00",
+                "event": "2020-04-01T22:44:59.413000+00:00",
+                "price": 6578.64,
+                "id": "1060853"
+              },
+              "cmc_low": 0.9775819639,
+              "cmc_high": 0.9797687084,
+              "basis_interval": [
+                0.022551574160601717,
+                0.02483891078641398
+              ],
+              "required_cmc_below_for_premium": 0.9870581626479996,
+              "required_cmc_above_for_discount": 1.0171208478047913
+            },
+            "first_previous_close": {
+              "local_receive_utc": "2020-04-01T22:45:00.055757+00:00",
+              "spot": {
+                "received": "2020-04-01T22:45:00.055757+00:00",
+                "event": "2020-04-01T22:44:59.953000+00:00",
+                "price": 6566.4,
+                "id": "46853566"
+              },
+              "future": {
+                "received": "2020-04-01T22:44:59.532500+00:00",
+                "event": "2020-04-01T22:44:59.413000+00:00",
+                "price": 6578.64,
+                "id": "1060853"
+              },
+              "cmc_low": 0.9742148364,
+              "cmc_high": 0.9742148364,
+              "basis_interval": [
+                0.028381007612131137,
+                0.028381007612131137
+              ],
+              "required_cmc_below_for_premium": 0.9870581626479996,
+              "required_cmc_above_for_discount": 1.0171208478047913
+            },
+            "observed_1m_buckets": 1440
+          }
+        },
+        "legacy_cmc_retired_for_day": true
+      },
+      {
+        "spot": "ETH-USDT",
+        "futures": "ETH-USD-200403",
+        "start": "2020-04-01T00:00:00.000000+00:00",
+        "stop_exclusive": "2020-04-02T00:00:00.000000+00:00",
+        "receive_first": "2020-04-01T00:00:01.546151+00:00",
+        "receive_last": "2020-04-01T23:59:59.615887+00:00",
+        "market_counts": {
+          "okex-futures_trades_received": 35366,
+          "okex_trades_received": 93574
+        },
+        "profiles": {
+          "3s": {
+            "joint_fresh_receive_times": 84404,
+            "possible_within_retrospective_bar": 8347,
+            "guaranteed_within_retrospective_bar": 1554,
+            "entry_at_previous_interval_close_assuming_availability": 2716,
+            "close_possible_within_retrospective_bar": 14649,
+            "largest_possible_abs": {
+              "local_receive_utc": "2020-04-01T22:40:01.852447+00:00",
+              "spot": {
+                "received": "2020-04-01T22:40:01.852447+00:00",
+                "event": "2020-04-01T22:40:01.751000+00:00",
+                "price": 134.44,
+                "id": "18845207"
+              },
+              "future": {
+                "received": "2020-04-01T22:40:01.261987+00:00",
+                "event": "2020-04-01T22:40:01.112000+00:00",
+                "price": 134.909,
+                "id": "366913"
+              },
+              "cmc_low": 0.9742148364,
+              "cmc_high": 0.9974453738,
+              "basis_interval": [
+                0.0060586488589819965,
+                0.030048514539200433
+              ],
+              "required_cmc_below_for_premium": 0.9886586650993796,
+              "required_cmc_above_for_discount": 1.018770096523726,
+              "abs_basis": 0.030048514539200433
+            },
+            "first_possible": {
+              "local_receive_utc": "2020-04-01T22:30:00.285458+00:00",
+              "spot": {
+                "received": "2020-04-01T22:30:00.285458+00:00",
+                "event": "2020-04-01T22:30:00.185000+00:00",
+                "price": 133.32,
+                "id": "18841536"
+              },
+              "future": {
+                "received": "2020-04-01T22:29:59.222416+00:00",
+                "event": "2020-04-01T22:29:59.098000+00:00",
+                "price": 133.461,
+                "id": "365720"
+              },
+              "cmc_low": 0.9742148364,
+              "cmc_high": 0.9974453738,
+              "basis_interval": [
+                0.003621483497201039,
+                0.027553234007160032
+              ],
+              "required_cmc_below_for_premium": 0.9862636509956417,
+              "required_cmc_above_for_discount": 1.0163021378279962
+            },
+            "first_guaranteed": {
+              "local_receive_utc": "2020-04-01T22:45:01.778110+00:00",
+              "spot": {
+                "received": "2020-04-01T22:45:01.778110+00:00",
+                "event": "2020-04-01T22:45:01.676000+00:00",
+                "price": 134.23,
+                "id": "18847181"
+              },
+              "future": {
+                "received": "2020-04-01T22:44:59.368083+00:00",
+                "event": "2020-04-01T22:44:59.251000+00:00",
+                "price": 134.393,
+                "id": "367591"
+              },
+              "cmc_low": 0.9775819639,
+              "cmc_high": 0.9797687084,
+              "basis_interval": [
+                0.021888456961968172,
+                0.0241743102667491
+              ],
+              "required_cmc_below_for_premium": 0.9864180626664991,
+              "required_cmc_above_for_discount": 1.0164612523923822
+            },
+            "first_previous_close": {
+              "local_receive_utc": "2020-04-01T22:45:01.778110+00:00",
+              "spot": {
+                "received": "2020-04-01T22:45:01.778110+00:00",
+                "event": "2020-04-01T22:45:01.676000+00:00",
+                "price": 134.23,
+                "id": "18847181"
+              },
+              "future": {
+                "received": "2020-04-01T22:44:59.368083+00:00",
+                "event": "2020-04-01T22:44:59.251000+00:00",
+                "price": 134.393,
+                "id": "367591"
+              },
+              "cmc_low": 0.9742148364,
+              "cmc_high": 0.9742148364,
+              "basis_interval": [
+                0.02771411006864488,
+                0.02771411006864488
+              ],
+              "required_cmc_below_for_premium": 0.9864180626664991,
+              "required_cmc_above_for_discount": 1.0164612523923822
+            },
+            "observed_1m_buckets": 1327
+          },
+          "15s": {
+            "joint_fresh_receive_times": 115282,
+            "possible_within_retrospective_bar": 9732,
+            "guaranteed_within_retrospective_bar": 2344,
+            "entry_at_previous_interval_close_assuming_availability": 4472,
+            "close_possible_within_retrospective_bar": 21044,
+            "largest_possible_abs": {
+              "local_receive_utc": "2020-04-01T22:40:01.852447+00:00",
+              "spot": {
+                "received": "2020-04-01T22:40:01.852447+00:00",
+                "event": "2020-04-01T22:40:01.751000+00:00",
+                "price": 134.44,
+                "id": "18845207"
+              },
+              "future": {
+                "received": "2020-04-01T22:40:01.261987+00:00",
+                "event": "2020-04-01T22:40:01.112000+00:00",
+                "price": 134.909,
+                "id": "366913"
+              },
+              "cmc_low": 0.9742148364,
+              "cmc_high": 0.9974453738,
+              "basis_interval": [
+                0.0060586488589819965,
+                0.030048514539200433
+              ],
+              "required_cmc_below_for_premium": 0.9886586650993796,
+              "required_cmc_above_for_discount": 1.018770096523726,
+              "abs_basis": 0.030048514539200433
+            },
+            "first_possible": {
+              "local_receive_utc": "2020-04-01T22:30:00.285458+00:00",
+              "spot": {
+                "received": "2020-04-01T22:30:00.285458+00:00",
+                "event": "2020-04-01T22:30:00.185000+00:00",
+                "price": 133.32,
+                "id": "18841536"
+              },
+              "future": {
+                "received": "2020-04-01T22:29:59.222416+00:00",
+                "event": "2020-04-01T22:29:59.098000+00:00",
+                "price": 133.461,
+                "id": "365720"
+              },
+              "cmc_low": 0.9742148364,
+              "cmc_high": 0.9974453738,
+              "basis_interval": [
+                0.003621483497201039,
+                0.027553234007160032
+              ],
+              "required_cmc_below_for_premium": 0.9862636509956417,
+              "required_cmc_above_for_discount": 1.0163021378279962
+            },
+            "first_guaranteed": {
+              "local_receive_utc": "2020-04-01T22:45:01.778110+00:00",
+              "spot": {
+                "received": "2020-04-01T22:45:01.778110+00:00",
+                "event": "2020-04-01T22:45:01.676000+00:00",
+                "price": 134.23,
+                "id": "18847181"
+              },
+              "future": {
+                "received": "2020-04-01T22:44:59.368083+00:00",
+                "event": "2020-04-01T22:44:59.251000+00:00",
+                "price": 134.393,
+                "id": "367591"
+              },
+              "cmc_low": 0.9775819639,
+              "cmc_high": 0.9797687084,
+              "basis_interval": [
+                0.021888456961968172,
+                0.0241743102667491
+              ],
+              "required_cmc_below_for_premium": 0.9864180626664991,
+              "required_cmc_above_for_discount": 1.0164612523923822
+            },
+            "first_previous_close": {
+              "local_receive_utc": "2020-04-01T22:45:01.778110+00:00",
+              "spot": {
+                "received": "2020-04-01T22:45:01.778110+00:00",
+                "event": "2020-04-01T22:45:01.676000+00:00",
+                "price": 134.23,
+                "id": "18847181"
+              },
+              "future": {
+                "received": "2020-04-01T22:44:59.368083+00:00",
+                "event": "2020-04-01T22:44:59.251000+00:00",
+                "price": 134.393,
+                "id": "367591"
+              },
+              "cmc_low": 0.9742148364,
+              "cmc_high": 0.9742148364,
+              "basis_interval": [
+                0.02771411006864488,
+                0.02771411006864488
+              ],
+              "required_cmc_below_for_premium": 0.9864180626664991,
+              "required_cmc_above_for_discount": 1.0164612523923822
+            },
+            "observed_1m_buckets": 1412
+          }
+        },
+        "legacy_cmc_retired_for_day": true
+      }
+    ],
+    "raw_public_venue_ticker_witnesses": [
+      {
+        "spot_symbol": "BTC-USDT",
+        "future_symbol": "BTC-USD-200403",
+        "sample_utc": "2020-04-01T22:45:00.055757+00:00",
+        "ticker_max_event_age_us": 724757,
+        "observed_spot_ticker": {
+          "received_utc": "2020-04-01T22:44:59.5025448Z",
+          "event_utc": "2020-04-01T22:44:59.331Z",
+          "last": "6566.2",
+          "bid": "6564.4",
+          "ask": "6564.8",
+          "bid_size": "2.12284083",
+          "ask_size": "0.02926771"
+        },
+        "observed_future_ticker": {
+          "received_utc": "2020-04-01T22:44:59.5970117Z",
+          "event_utc": "2020-04-01T22:44:59.423Z",
+          "last": "6578.64",
+          "bid": "6570",
+          "ask": "6573.41",
+          "bid_size": "2",
+          "ask_size": "144"
+        },
+        "retrospective_provider_fx_range": [
+          "0.9775819639",
+          "0.9797687084"
+        ],
+        "fee_excluded_last_basis_fraction_bounds": [
+          "0.02258272007678312734044859727",
+          "0.02487012637262154535670852839"
+        ],
+        "fee_excluded_taking_best_quotes_fraction_bounds": [
+          "0.02145750804121132013554113940",
+          "0.02374239736014040131848432426"
+        ],
+        "fee_excluded_taking_best_quotes_fraction_at_fx_one": "0.0007921033390202291006580550816"
+      },
+      {
+        "spot_symbol": "ETH-USDT",
+        "future_symbol": "ETH-USD-200403",
+        "sample_utc": "2020-04-01T22:45:01.778110+00:00",
+        "ticker_max_event_age_us": 2511110,
+        "observed_spot_ticker": {
+          "received_utc": "2020-04-01T22:44:59.9283780Z",
+          "event_utc": "2020-04-01T22:44:59.772Z",
+          "last": "134.21",
+          "bid": "134.1",
+          "ask": "134.11",
+          "bid_size": "2.072228",
+          "ask_size": "2"
+        },
+        "observed_future_ticker": {
+          "received_utc": "2020-04-01T22:44:59.4312536Z",
+          "event_utc": "2020-04-01T22:44:59.267Z",
+          "last": "134.393",
+          "bid": "134.247",
+          "ask": "134.27",
+          "bid_size": "26",
+          "ask_size": "100"
+        },
+        "retrospective_provider_fx_range": [
+          "0.9775819639",
+          "0.9797687084"
+        ],
+        "fee_excluded_last_basis_fraction_bounds": [
+          "0.02204073897626820662625724766",
+          "0.02432693291934806230746621191"
+        ],
+        "fee_excluded_taking_best_quotes_fraction_bounds": [
+          "0.02169169202088402993140349695",
+          "0.02397710518389826016723439757"
+        ],
+        "fee_excluded_taking_best_quotes_fraction_at_fx_one": "0.001021549474312131832078144807"
+      }
+    ],
+    "legacy_migration_date": "2020-03-05",
+    "migration_receipt_note": "The indexed first-party CoinMarketCap migration FAQ contains the dated shutdown statement. The same URL currently fetched directly returned a marketing shell without the dated text. The shell and exact original endpoint requests have separate fingerprints.",
+    "disposition": "The April 1 observed BTC/ETH premium crossed the numeric threshold only with the retrospective low FX regime at the paired witness. The retired input leaves these as counterfactual opportunity observations. Archived BBO is displayed venue ticker size and carries no assumed fills. The source premium branch also supplies a futures Buy method after sell direction."
+  },
+  "host_semantics": {
+    "source_pin": "15796d64a8ac503d51cc215f13c64e8ac0201746b10817f1b7e3133625634f6f",
+    "normalized_strategy_pin": "89881d651795063dcd41ddeb2289c588cc115fe679cb98878bf0b8ba5d29d4df",
+    "original_cmc_url": "https://api.coinmarketcap.com/v2/ticker/825/",
+    "controls": [
+      {
+        "scenario": "historical_FMZ_native_Dummy_Data",
+        "source_exception": "SyntaxError",
+        "market_calls": 0,
+        "physical_reads": 1
+      },
+      {
+        "scenario": "FMZ_transport_empty_string",
+        "source_exception": "SyntaxError",
+        "market_calls": 0,
+        "physical_reads": 1
+      },
+      {
+        "scenario": "http_error_HTML_body",
+        "source_exception": "SyntaxError",
+        "market_calls": 0,
+        "physical_reads": 1
+      },
+      {
+        "scenario": "wrong_schema_JSON_body",
+        "source_exception": "TypeError",
+        "market_calls": 0,
+        "physical_reads": 1
+      },
+      {
+        "scenario": "current_FMZ_native_same_url_cache",
+        "source_ratios": [
+          1.002,
+          1.002
+        ],
+        "http_calls": 2,
+        "physical_reads": 1
+      },
+      {
+        "scenario": "explicit_timed_recorded_responses_positive_control",
+        "source_ratios": [
+          1.002,
+          1.012
+        ],
+        "http_calls": 2,
+        "physical_reads": 2
+      }
+    ],
+    "scopes": "Original source VM with explicit host behavior fixtures. No order adapter or network exposed to the VM."
+  },
+  "public_request_receipts": {
+    "legacy-cmc-original": {
+      "url": "https://api.coinmarketcap.com/v2/ticker/825/",
+      "http_status": 403,
+      "content_type": "text/html",
+      "bytes": 919,
+      "sha256": "f0282c76eed4bb59c5c0bac99d31eb5161b2c857753b657bc95733bdbb2e27f8",
+      "shape": "HTML"
+    },
+    "cmc-migration-page": {
+      "url": "https://pro.coinmarketcap.com/migrate/",
+      "http_status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 12148,
+      "sha256": "12b030d3361d0018cca18878a8bca9cb5ec1e154cbd236e95123e906be0408dc",
+      "shape": "no dated migration text in this response"
+    },
+    "apr01-okex-1364": {
+      "url": "https://api.tardis.dev/v1/data-feeds/okex?from=2020-04-01&offset=1364&filters=%5B%7B%22channel%22%3A+%22spot%2Fticker%22%2C+%22symbols%22%3A+%5B%22BTC-USDT%22%2C+%22ETH-USDT%22%5D%7D%2C+%7B%22channel%22%3A+%22spot%2Fdepth%22%2C+%22symbols%22%3A+%5B%22BTC-USDT%22%2C+%22ETH-USDT%22%5D%7D%5D",
+      "http_status": 200,
+      "content_type": "application/json",
+      "bytes": 1181110,
+      "sha256": "210f39021ba0847496648c1f0a64a19ae0e22d05455fe2096e233fba37abf5e5",
+      "shape": "line stream or text"
+    },
+    "apr01-okex-1365": {
+      "url": "https://api.tardis.dev/v1/data-feeds/okex?from=2020-04-01&offset=1365&filters=%5B%7B%22channel%22%3A+%22spot%2Fticker%22%2C+%22symbols%22%3A+%5B%22BTC-USDT%22%2C+%22ETH-USDT%22%5D%7D%2C+%7B%22channel%22%3A+%22spot%2Fdepth%22%2C+%22symbols%22%3A+%5B%22BTC-USDT%22%2C+%22ETH-USDT%22%5D%7D%5D",
+      "http_status": 200,
+      "content_type": "application/json",
+      "bytes": 1316714,
+      "sha256": "2c6ca0c8a4a40a47f9c713bc48e7c990d3291881ce7d748f8fe3a7c449b3abd2",
+      "shape": "line stream or text"
+    },
+    "apr01-okex-1366": {
+      "url": "https://api.tardis.dev/v1/data-feeds/okex?from=2020-04-01&offset=1366&filters=%5B%7B%22channel%22%3A+%22spot%2Fticker%22%2C+%22symbols%22%3A+%5B%22BTC-USDT%22%2C+%22ETH-USDT%22%5D%7D%2C+%7B%22channel%22%3A+%22spot%2Fdepth%22%2C+%22symbols%22%3A+%5B%22BTC-USDT%22%2C+%22ETH-USDT%22%5D%7D%5D",
+      "http_status": 200,
+      "content_type": "application/json",
+      "bytes": 1195140,
+      "sha256": "6e0e5afc31facaf5fe201d77d1cc6e80e87ee92bdf3b6cc307d60caf44b170d9",
+      "shape": "line stream or text"
+    },
+    "apr01-okex-futures-1364": {
+      "url": "https://api.tardis.dev/v1/data-feeds/okex-futures?from=2020-04-01&offset=1364&filters=%5B%7B%22channel%22%3A+%22futures%2Fticker%22%2C+%22symbols%22%3A+%5B%22BTC-USD-200403%22%2C+%22ETH-USD-200403%22%5D%7D%2C+%7B%22channel%22%3A+%22futures%2Fdepth%22%2C+%22symbols%22%3A+%5B%22BTC-USD-200403%22%2C+%22ETH-USD-200403%22%5D%7D%5D",
+      "http_status": 200,
+      "content_type": "application/json",
+      "bytes": 58798,
+      "sha256": "f09f36d9a8c3836dab25a7003835f25d396bd66fa0fb5651bfa70301ca1d221e",
+      "shape": "line stream or text"
+    },
+    "apr01-okex-futures-1365": {
+      "url": "https://api.tardis.dev/v1/data-feeds/okex-futures?from=2020-04-01&offset=1365&filters=%5B%7B%22channel%22%3A+%22futures%2Fticker%22%2C+%22symbols%22%3A+%5B%22BTC-USD-200403%22%2C+%22ETH-USD-200403%22%5D%7D%2C+%7B%22channel%22%3A+%22futures%2Fdepth%22%2C+%22symbols%22%3A+%5B%22BTC-USD-200403%22%2C+%22ETH-USD-200403%22%5D%7D%5D",
+      "http_status": 200,
+      "content_type": "application/json",
+      "bytes": 83965,
+      "sha256": "f6c192ad40db088aec0d37ea9a46bdb3b813ce59b9f9c34b56148b737108d900",
+      "shape": "line stream or text"
+    },
+    "apr01-okex-futures-1366": {
+      "url": "https://api.tardis.dev/v1/data-feeds/okex-futures?from=2020-04-01&offset=1366&filters=%5B%7B%22channel%22%3A+%22futures%2Fticker%22%2C+%22symbols%22%3A+%5B%22BTC-USD-200403%22%2C+%22ETH-USD-200403%22%5D%7D%2C+%7B%22channel%22%3A+%22futures%2Fdepth%22%2C+%22symbols%22%3A+%5B%22BTC-USD-200403%22%2C+%22ETH-USD-200403%22%5D%7D%5D",
+      "http_status": 200,
+      "content_type": "application/json",
+      "bytes": 48382,
+      "sha256": "f6572e7100da0219039484cfb6e148e4896d6792f6bb67ec42b1ac1ccced8b08",
+      "shape": "line stream or text"
+    }
+  },
+  "independent_check": {
+    "verified_market_sha256": "e9c30a2e0f203c7cc77474d2351e046f186e506a113f98ad4b2ac28ae0858c7d",
+    "independent_vector_checks": 20,
+    "profiles": [
+      {
+        "date": "2019-11-01",
+        "future": "BTC-USD-191101",
+        "staleness": "3s",
+        "observations": 30646,
+        "possible_envelope_gates": 0
+      },
+      {
+        "date": "2019-11-01",
+        "future": "BTC-USD-191101",
+        "staleness": "15s",
+        "observations": 41581,
+        "possible_envelope_gates": 0
+      },
+      {
+        "date": "2019-11-01",
+        "future": "ETH-USD-191101",
+        "staleness": "3s",
+        "observations": 11275,
+        "possible_envelope_gates": 0
+      },
+      {
+        "date": "2019-11-01",
+        "future": "ETH-USD-191101",
+        "staleness": "15s",
+        "observations": 17451,
+        "possible_envelope_gates": 0
+      },
+      {
+        "date": "2019-11-01",
+        "future": "BTC-USD-191108",
+        "staleness": "3s",
+        "observations": 109860,
+        "possible_envelope_gates": 0
+      },
+      {
+        "date": "2019-11-01",
+        "future": "BTC-USD-191108",
+        "staleness": "15s",
+        "observations": 127616,
+        "possible_envelope_gates": 0
+      },
+      {
+        "date": "2019-11-01",
+        "future": "ETH-USD-191108",
+        "staleness": "3s",
+        "observations": 55034,
+        "possible_envelope_gates": 0
+      },
+      {
+        "date": "2019-11-01",
+        "future": "ETH-USD-191108",
+        "staleness": "15s",
+        "observations": 71987,
+        "possible_envelope_gates": 0
+      },
+      {
+        "date": "2019-12-01",
+        "future": "BTC-USD-191206",
+        "staleness": "3s",
+        "observations": 124540,
+        "possible_envelope_gates": 0
+      },
+      {
+        "date": "2019-12-01",
+        "future": "BTC-USD-191206",
+        "staleness": "15s",
+        "observations": 151945,
+        "possible_envelope_gates": 0
+      },
+      {
+        "date": "2019-12-01",
+        "future": "ETH-USD-191206",
+        "staleness": "3s",
+        "observations": 50810,
+        "possible_envelope_gates": 0
+      },
+      {
+        "date": "2019-12-01",
+        "future": "ETH-USD-191206",
+        "staleness": "15s",
+        "observations": 71395,
+        "possible_envelope_gates": 0
+      },
+      {
+        "date": "2020-03-01",
+        "future": "BTC-USD-200306",
+        "staleness": "3s",
+        "observations": 445938,
+        "possible_envelope_gates": 0
+      },
+      {
+        "date": "2020-03-01",
+        "future": "BTC-USD-200306",
+        "staleness": "15s",
+        "observations": 539747,
+        "possible_envelope_gates": 0
+      },
+      {
+        "date": "2020-03-01",
+        "future": "ETH-USD-200306",
+        "staleness": "3s",
+        "observations": 331333,
+        "possible_envelope_gates": 0
+      },
+      {
+        "date": "2020-03-01",
+        "future": "ETH-USD-200306",
+        "staleness": "15s",
+        "observations": 375339,
+        "possible_envelope_gates": 0
+      },
+      {
+        "date": "2020-04-01",
+        "future": "BTC-USD-200403",
+        "staleness": "3s",
+        "observations": 699895,
+        "possible_envelope_gates": 53076
+      },
+      {
+        "date": "2020-04-01",
+        "future": "BTC-USD-200403",
+        "staleness": "15s",
+        "observations": 844201,
+        "possible_envelope_gates": 54649
+      },
+      {
+        "date": "2020-04-01",
+        "future": "ETH-USD-200403",
+        "staleness": "3s",
+        "observations": 84404,
+        "possible_envelope_gates": 8347
+      },
+      {
+        "date": "2020-04-01",
+        "future": "ETH-USD-200403",
+        "staleness": "15s",
+        "observations": 115282,
+        "possible_envelope_gates": 9732
+      }
+    ]
+  },
+  "previous_checkpoint_dependency": "R82 sampled 67 near-expiry raw pairs and tested both rollover state branches. Exact official 2019 delivery price and original executable position state remain unproved. No terminal economic inference was made from a final print or index proxy.",
+  "remaining_exact_evidence": "A continuous timestamped single-token legacy CMC response and original FMZ receipt path through an eligible setup, source-compatible spot/futures fill state with position and cost evidence, and terminal exact weekly delivery or paired unwind. Proxy ranges and provider prices are insufficient to score P&L or drawdown.",
+  "file_proofs": {
+    "fetch_642_monthstart.py": "f4bed834d25c14a0c6bb622372e6bbd00c5db11bc132dbdd04ac4c1e310cdae6",
+    "scan_642_monthstart.py": "5042cfaf17525902c4acfb464e45bff7366d52a1ae14e8645499b03bcc099451",
+    "independent_642_monthstart.py": "851127b34e1319fb5553053143c02bae9c41b26e607368a7acf2411ee6e47fdf",
+    "verify_642_fx_runtime.cjs": "ab676514180a738639f505f900f1bcfb1604f16f3218c50b7953f1dedff129fc",
+    "fetch_642_bbo.py": "8723af41ef6d98afba01e047bbc36d4c58e1aa0109b437aff9eb1ea65db6a049",
+    "verify_642_bbo.py": "b2fd66ffe01cfd2b39eff3fc879e0ba68a7ff214cc6aaae4ad9364c5168528e9",
+    "build_642_checkpoint.py": "efe34e387851be49ccde5880aff85a2b198f9dac1d89f77b34fa027c2b43fc5c",
+    "inputs642.json": "516bb71d3f5781ecc6bd0a5e20fe9700591dec9186271b93d5619f6e3bd8f1bb",
+    "market642.json": "e9c30a2e0f203c7cc77474d2351e046f186e506a113f98ad4b2ac28ae0858c7d",
+    "independent642.json": "85546777898f55c6b4e74b6cf58d8651549dc8efb669885aa6bdadbf0fc910ed",
+    "targeted642.json": "955c70a7436f510638522317751a192af8e30ff6b9790e1bfeb6c84763bb34cf",
+    "runtime642.json": "3f6bb641808669f897eecabd83798ba24a1117d65a7e1cd931ff51c27cac7d0a",
+    "bbo642.json": "8c9a980542eb92be099c6dcc8ce47cbe3abaf30eda817208dc0f873fa8c64ed7"
+  }
+}

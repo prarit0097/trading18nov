@@ -1,0 +1,50 @@
+{
+  "source_pin": "15796d64a8ac503d51cc215f13c64e8ac0201746b10817f1b7e3133625634f6f",
+  "normalized_strategy_pin": "89881d651795063dcd41ddeb2289c588cc115fe679cb98878bf0b8ba5d29d4df",
+  "original_cmc_url": "https://api.coinmarketcap.com/v2/ticker/825/",
+  "controls": [
+    {
+      "scenario": "historical_FMZ_native_Dummy_Data",
+      "source_exception": "SyntaxError",
+      "market_calls": 0,
+      "physical_reads": 1
+    },
+    {
+      "scenario": "FMZ_transport_empty_string",
+      "source_exception": "SyntaxError",
+      "market_calls": 0,
+      "physical_reads": 1
+    },
+    {
+      "scenario": "http_error_HTML_body",
+      "source_exception": "SyntaxError",
+      "market_calls": 0,
+      "physical_reads": 1
+    },
+    {
+      "scenario": "wrong_schema_JSON_body",
+      "source_exception": "TypeError",
+      "market_calls": 0,
+      "physical_reads": 1
+    },
+    {
+      "scenario": "current_FMZ_native_same_url_cache",
+      "source_ratios": [
+        1.002,
+        1.002
+      ],
+      "http_calls": 2,
+      "physical_reads": 1
+    },
+    {
+      "scenario": "explicit_timed_recorded_responses_positive_control",
+      "source_ratios": [
+        1.002,
+        1.012
+      ],
+      "http_calls": 2,
+      "physical_reads": 2
+    }
+  ],
+  "scopes": "Original source VM with explicit host behavior fixtures. No order adapter or network exposed to the VM."
+}

@@ -1,0 +1,486 @@
+{
+  "status": "pending_no_score",
+  "mode": "offline unchanged-source fault probes, official schema examples and explicitly synthetic depth diagnostic",
+  "scope": "FMEX inverse BTCUSD_P only. No source-supported ETH claim. Neither documented exchange snippets nor mock orders are a complete archival tape or a settlement ledger.",
+  "prior_score_method_status": "No closed lifecycle inferred from any earlier diagnostic. A source failure is distinct from a working strategy with zero fills.",
+  "strategies": [
+    {
+      "workbook_id": 358,
+      "published": "https://www.fmz.com/strategy/171560",
+      "metrics": {
+        "verified_closed_trades": null,
+        "win_rate": null,
+        "pre_fee_pnl": null,
+        "after_fee_pnl": null,
+        "rebate_pnl": null,
+        "mining_reward": null,
+        "drawdown": null
+      },
+      "remaining": [
+        "Pinned host/helper lineage requires a documented calcDepth(depth) returning both prices and efficiency slots, and a traceable source for depth, Amount and CoverProfit. Neither older #359 helper supplies the return interface.",
+        "For legacy #358, find the actual order-entry and later exit tape plus attributable fee/rebate and transaction unlock credits. Previous startup replay stopped before confirmed fills."
+      ]
+    },
+    {
+      "workbook_id": 359,
+      "published": "https://www.fmz.com/strategy/171042",
+      "metrics": {
+        "verified_closed_trades": null,
+        "win_rate": null,
+        "pre_fee_pnl": null,
+        "after_fee_pnl": null,
+        "rebate_pnl": null,
+        "mining_reward": null,
+        "drawdown": null
+      },
+      "remaining": [
+        "Legacy needs at least 11 real levels on each side and separately published settlement, eligibility, and reward allocations.",
+        "Pinned default allocation cannot progress. A deployment-specific Amount setting or original working revision needs actual publication/provenance. An alternate nonzero integer block alone does not prove valid depth coverage or cap enforcement.",
+        "Need chronological full depth, queue/fills and attributed reward snapshot/settlement. One documented snapshot plus update cannot identify random ranks and allocation of any 5-minute cycle."
+      ]
+    }
+  ],
+  "proof": {
+    "native_documented_depth": {
+      "initial": {
+        "Asks": [
+          {
+            "Price": 9291.5,
+            "Amount": 48417
+          },
+          {
+            "Price": 9292,
+            "Amount": 477
+          }
+        ],
+        "Bids": [
+          {
+            "Price": 9291,
+            "Amount": 28800
+          },
+          {
+            "Price": 9290.5,
+            "Amount": 34
+          },
+          {
+            "Price": 9290,
+            "Amount": 20
+          }
+        ]
+      },
+      "updated": {
+        "Asks": [
+          {
+            "Price": 9291.5,
+            "Amount": 48417
+          },
+          {
+            "Price": 9292,
+            "Amount": 477
+          },
+          {
+            "Price": 9294,
+            "Amount": 4057
+          },
+          {
+            "Price": 9296,
+            "Amount": 4621
+          },
+          {
+            "Price": 9298,
+            "Amount": 237
+          }
+        ],
+        "Bids": [
+          {
+            "Price": 9291,
+            "Amount": 28800
+          },
+          {
+            "Price": 9290.5,
+            "Amount": 34
+          },
+          {
+            "Price": 9290,
+            "Amount": 20
+          }
+        ]
+      },
+      "elapsed_ms": 66
+    },
+    "exact_original_358": {
+      "results": {
+        "default_onTick": {
+          "error": "calcDepth is not defined",
+          "error_code": null
+        },
+        "depth_type": {
+          "value": "undefined"
+        },
+        "calc_depth_type": {
+          "value": "undefined"
+        },
+        "amount_type": {
+          "value": "undefined"
+        },
+        "cover_profit_type": {
+          "value": "undefined"
+        }
+      },
+      "calls": []
+    },
+    "exact_legacy_359_book_input": {
+      "results": {
+        "native_before": {
+          "error": "Cannot read properties of undefined (reading 'Price')",
+          "error_code": null
+        },
+        "native_after": {
+          "error": "Cannot read properties of undefined (reading 'Price')",
+          "error_code": null
+        }
+      },
+      "calls": []
+    },
+    "exact_original_359_book_input": {
+      "results": {
+        "native_before": {
+          "error": "Cannot read properties of undefined (reading 'Amount')",
+          "error_code": null
+        },
+        "native_after": {
+          "error": "Cannot read properties of undefined (reading 'Amount')",
+          "error_code": null
+        }
+      },
+      "calls": []
+    },
+    "deliberately_synthetic_depth_diagnostic": {
+      "description": "Public BTCUSD_P top only, no authored strategy admission or score. Every deeper row here is synthetic.",
+      "gapped": {
+        "Asks": [
+          {
+            "Price": 9291.5,
+            "Amount": 48417
+          },
+          {
+            "Price": 9292.5,
+            "Amount": 100000
+          },
+          {
+            "Price": 9293,
+            "Amount": 100000
+          },
+          {
+            "Price": 9293.5,
+            "Amount": 100000
+          },
+          {
+            "Price": 9294,
+            "Amount": 100000
+          },
+          {
+            "Price": 9294.5,
+            "Amount": 100000
+          },
+          {
+            "Price": 9295,
+            "Amount": 100000
+          },
+          {
+            "Price": 9295.5,
+            "Amount": 100000
+          },
+          {
+            "Price": 9296,
+            "Amount": 100000
+          },
+          {
+            "Price": 9296.5,
+            "Amount": 100000
+          },
+          {
+            "Price": 9297,
+            "Amount": 100000
+          },
+          {
+            "Price": 9297.5,
+            "Amount": 100000
+          },
+          {
+            "Price": 9298,
+            "Amount": 100000
+          },
+          {
+            "Price": 9298.5,
+            "Amount": 100000
+          },
+          {
+            "Price": 9299,
+            "Amount": 100000
+          },
+          {
+            "Price": 9299.5,
+            "Amount": 100000
+          }
+        ],
+        "Bids": [
+          {
+            "Price": 9291,
+            "Amount": 28800
+          },
+          {
+            "Price": 9290.5,
+            "Amount": 100000
+          },
+          {
+            "Price": 9290,
+            "Amount": 100000
+          },
+          {
+            "Price": 9289.5,
+            "Amount": 100000
+          },
+          {
+            "Price": 9289,
+            "Amount": 100000
+          },
+          {
+            "Price": 9288.5,
+            "Amount": 100000
+          },
+          {
+            "Price": 9288,
+            "Amount": 100000
+          },
+          {
+            "Price": 9287.5,
+            "Amount": 100000
+          },
+          {
+            "Price": 9287,
+            "Amount": 100000
+          },
+          {
+            "Price": 9286.5,
+            "Amount": 100000
+          },
+          {
+            "Price": 9286,
+            "Amount": 100000
+          },
+          {
+            "Price": 9285.5,
+            "Amount": 100000
+          },
+          {
+            "Price": 9285,
+            "Amount": 100000
+          },
+          {
+            "Price": 9284.5,
+            "Amount": 100000
+          },
+          {
+            "Price": 9284,
+            "Amount": 100000
+          },
+          {
+            "Price": 9283.5,
+            "Amount": 100000
+          }
+        ]
+      },
+      "defaultFull": {
+        "results": {
+          "native_logic_on_synthetic_full_depth": {
+            "error": "Script execution timed out after 200ms",
+            "error_code": "ERR_SCRIPT_EXECUTION_TIMEOUT"
+          }
+        },
+        "calls": []
+      },
+      "oldShape": {
+        "results": {
+          "helper_results": {
+            "value": [
+              9292,
+              9291
+            ]
+          }
+        },
+        "calls": []
+      },
+      "altered": {
+        "results": {
+          "helper_result": {
+            "value": "undefined"
+          },
+          "allocation": {
+            "value": {
+              "grid_levels": 31,
+              "first_30_buy_levels": 14,
+              "scheduled_size": 101,
+              "per_side_factor": 0.5000000000000002,
+              "allocated_empty_prices": 1
+            }
+          },
+          "submit": {
+            "value": {
+              "avg_efficiency": 44.90460399846213,
+              "largest_tracked_buy": 100,
+              "issued_contracts": 101,
+              "ui_simulated_candidate_points": 44.90460399846213,
+              "same_per_level_policy_normalization": 89.80920799692426
+            }
+          }
+        },
+        "calls": [
+          [
+            "Sell",
+            9292,
+            1
+          ],
+          [
+            "Buy",
+            9291,
+            100
+          ]
+        ]
+      }
+    }
+  },
+  "source_scan": {
+    "distinct_title_selected_blobs": 22,
+    "tree_refs": {
+      "recent": "7853bb2bf262c4567ac238d3552d97f0e50cb801",
+      "initial": "276639d2f093ece1c8d933c9368b87985cbf2fdb",
+      "reintroduced": "e66fc89c051f5f26aa04a0b563f11a0d06552566"
+    },
+    "helper_candidates": [
+      {
+        "path": "FMEX\u7b80\u5355\u6392\u5e8f\u6316\u77ff\u673a\u5668\u4eba.md",
+        "blob": "7357b7343eba4f52009b8c367d037dd42afce515",
+        "source_sha256": "6e92795ff56562500264bd6af470875280c947f5646db37cdcf87d54a6fc3fa5",
+        "helper_arguments": "",
+        "return_expressions": []
+      },
+      {
+        "path": "FMEX\u7b80\u5355\u6302\u5355\u6316\u77ff\u673a\u5668\u4eba.md",
+        "blob": "d51b75b9e6479063046b5da26d756d95d11a4801",
+        "source_sha256": "87848a39bd7f193b58844a48bb2d7ed05f8c40f4421d227bcfcddd294b91cfe5",
+        "helper_arguments": "depth",
+        "return_expressions": [
+          "[depthInfo.asks[max_asks][3]-0.5, depthInfo.bids[max_bids][3]+0.5] //\u7531\u4e8e\u65e0\u6cd5\u786e\u5b9a\u8fb9\u754c\u5f52\u5c5e\uff0c\u6240\u4ee5\u5728\u6700\u5927\u8fb9\u754c\u4ef7\u683c\u5904-0.5"
+        ]
+      },
+      {
+        "path": "FMEX\u7b80\u5355\u6392\u5e8f\u6316\u77ff\u673a\u5668\u4eba.md",
+        "blob": "e402c38ab42a8a41f1860a928bc1d832ab6787cc",
+        "source_sha256": "5093c0f0c4d158bf34680c875b9fb25e75ca5f6714129e228c4b8bf4ac8d34d2",
+        "helper_arguments": "depth",
+        "return_expressions": [
+          "[depthInfo.asks[max_asks][1], depthInfo.bids[max_bids][1]]"
+        ]
+      },
+      {
+        "path": "fcoin-\u591a\u7a7a\u529b\u91cf\u6392\u5e8f.md",
+        "blob": "9c578560a28e8dca374bcf57bdde4ee963992fc6",
+        "source_sha256": "4a586f4bfa340475c14b1f4bb8e95ea749c5a99a5189c27957a6267547eb9be0",
+        "helper_arguments": "orders",
+        "return_expressions": [
+          "allAmount;"
+        ]
+      },
+      {
+        "path": "FMEX\u7b80\u5355\u6392\u5e8f\u6316\u77ff\u673a\u5668\u4eba.md",
+        "blob": "c39a978a1999ed7729ee4bf965c1282068a58c5e",
+        "source_sha256": "d20ff0acdda12e05357b02e0fd33be91eaf10141df98e3060d4187c31d989914",
+        "helper_arguments": "",
+        "return_expressions": []
+      }
+    ],
+    "limit": "Repository filename keyword candidates only, not a search of every file body or a proof that no private host include existed."
+  },
+  "dates_and_isolated_fee_examples": {
+    "book_snapshot": "2020-02-04T02:11:00.172+00:00",
+    "book_update": "2020-02-04T02:11:00.238+00:00",
+    "market_fill": {
+      "id": 849758102002,
+      "created": "2020-02-04T07:43:24.215+00:00",
+      "update": "2020-02-04T07:43:24.232+00:00",
+      "size": 1,
+      "price": 9288.0,
+      "fee_btc": 4.8449612403e-08,
+      "implied_rate": 0.000449999999999064
+    },
+    "position_example": {
+      "update": "2020-02-04T07:48:27.384+00:00",
+      "entry": 9278.5,
+      "quantity": 1,
+      "realized_pnl_btc": -4.8499218623e-08,
+      "fee_rate": 0.00045,
+      "coincides_with_entry_fee_only": true
+    },
+    "maker_fill": {
+      "created": "2019-08-20T04:32:14.853+00:00",
+      "price": 13403.0,
+      "size": 994.0,
+      "fee_btc": -1.8540625233156e-05,
+      "implied_rate": -0.00024999999999998976
+    },
+    "attribution": "Separate publisher API examples with differing timestamps/prices. Position realized-PnL example matches its own entry commission and is no proof of a close, transfer or #358/#359 reward. No assumed joins."
+  },
+  "author_rank_policy_comparison": {
+    "url": "https://www.fmz.com/digest-topic/5843",
+    "publication_html_sha256": "85c78064d3ad7854f2a3d58b38b103db6bd89cf3fa70738b061cab184a6b624a",
+    "primary_text_present": {
+      "1/288": true,
+      "1/100": true,
+      "1/4": true,
+      "1/40": true,
+      "1/50": true,
+      "\u968f\u673a\u9009\u53d6": true
+    },
+    "publication_date": "2020-07-03",
+    "source_relation": "Same author explanatory FMZ article, distinct from testnet-account settlement evidence.",
+    "cycles_per_day": 288,
+    "have_same_rank_weights_in_both_ledgers": true,
+    "rank_factor_sum_per_side": 0.5,
+    "display_normalization_divided_by_policy_same_rank_and_account_share": 0.5,
+    "magnitude_scope": "Pure equal-rank/participant-share denominator comparison. Synthetic grid output includes candidates that the replacement threshold never sent. No implication the sample date used July terms, that the displayed rank survived an actual insertion, or that any credit was earned."
+  },
+  "prior_complementary_proof": {
+    "path": "..\\..\\round83\\fmex358\\fmz-native-round83-358-fmex-fee-reward-lifecycle.json",
+    "sha256": "bae5f82ac63a2b1e0fe3470db7c2f6f7b9e353e016ebe9c2971e578f3c01bdcc"
+  },
+  "input_provenance": {
+    "sources": {
+      "358-pinned": {
+        "document": "../../round64/fmex358_359/358.md",
+        "document_sha256": "bdaffc6f2dbb3fba2ebfd9877a4ef80fa3310c550d4b17e7881f3b0470932ae4",
+        "code_sha256": "c03e9dff2e80f041083537259934140e12fcbc05662ba04865d36656147ed1ac"
+      },
+      "359-pinned": {
+        "document": "../../round64/fmex358_359/359.md",
+        "document_sha256": "6e92795ff56562500264bd6af470875280c947f5646db37cdcf87d54a6fc3fa5",
+        "code_sha256": "0a8d58f2fe197e4a76e04725193c2114ee6b376b1b956736b3e919424c98381d"
+      },
+      "359-legacy": {
+        "document": "../../round70/fmex358/359-276639d2f093ece1c8d933c9368b87985cbf2fdb.md",
+        "document_sha256": "5093c0f0c4d158bf34680c875b9fb25e75ca5f6714129e228c4b8bf4ac8d34d2",
+        "code_sha256": "a7640a44b44268ff6fc95de50d7da6693a4acaf5a771dbbcab8101ab6c59a140"
+      }
+    },
+    "issuer_archive": "https://web.archive.org/web/20200311155348id_/https://developer.fmex.com/zh.html",
+    "issuer_html_sha256": "f2b82fad3eb9f0d40811008d6d72d37efcafd92eaa48f8388cb1329d631510ca"
+  },
+  "artifact_hashes": {
+    "fetch_fmex358359r97.py": "e522eebe8911c9e54373d716137448c8940afdc959fdd5ee9efefa2ec1c4b47c",
+    "fmex-source-scan-r97.json": "dc0d73ad9bbfb415c0c3d0ef5d9e57941ef9e80f407aaea020b4e542423e9987",
+    "stage_fmex358359r97.py": "b4545f9d317ba2aa8350796105a39f26df28c6f1e932e54cf9c619f80504109b",
+    "fixtures358359r97.json": "f72852a486729e6a4170fb5b25964cb3c23f94fc208e9f670edfda9c21361ed5",
+    "verify-source358359r97.cjs": "6d268c17efb9f18bdf015ad4adbc13fe8e382d25f5acac0949c490a36b16cd20",
+    "execution358359r97.json": "82c35bf39e2841b37d0fa3a925982bf0bd7a8150c0d72ae58cdaeb7b2dfd437d"
+  }
+}

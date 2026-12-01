@@ -1,0 +1,818 @@
+{
+  "coverage": [
+    [
+      5462,
+      "Tested · July backtest with offline order-ID helper",
+      "Executed the archived July logic unchanged in an offline mock host. Two compliant 16-character ID helpers produce identical BTC and ETH closed cycles. Independent raw quotes, signed trades and funding inputs verify the modeled scope. Original helper and actual hosted fills remain unavailable."
+    ]
+  ],
+  "results": [
+    {
+      "id": 5462,
+      "currency": "USDT",
+      "market": "Binance BTCUSDT USD-M",
+      "group": "FMZ JS / July Martingale grid",
+      "period": "2022-08-01 UTC",
+      "exit": "Source profit pullback closes full long",
+      "interval": "60 ms loop",
+      "archive_interval": "BBO + signed trades",
+      "order_family": "Market orders",
+      "repairs": "Offline order ID helper and ACK model, 4 bp taker per fill",
+      "trades": 1,
+      "unsettled": 0,
+      "gross_wins": 1,
+      "fee_wins": 1,
+      "net_wins": 1,
+      "gross": 3.6708,
+      "fees": 0.29708144,
+      "after_fees": 3.37371856,
+      "execution": 0,
+      "funding": -0.01865072,
+      "net": 3.35506784,
+      "gross_dd": 0.0,
+      "fee_dd": 0.0,
+      "net_dd": 0.0,
+      "net_dd_pct": 0.0,
+      "realized_gross": 3.6708,
+      "realized_after_fees": 3.37371856,
+      "realized_net": 3.35506784
+    },
+    {
+      "id": 5462,
+      "currency": "USDT",
+      "market": "Binance ETHUSDT USD-M",
+      "group": "FMZ JS / July Martingale grid",
+      "period": "2022-08-01 UTC",
+      "exit": "Source profit pullback closes full long",
+      "interval": "60 ms loop",
+      "archive_interval": "BBO + signed trades",
+      "order_family": "Market orders",
+      "repairs": "Offline order ID helper and ACK model, 4 bp taker per fill",
+      "trades": 1,
+      "unsettled": 0,
+      "gross_wins": 1,
+      "fee_wins": 1,
+      "net_wins": 1,
+      "gross": 1.01421,
+      "fees": 0.079472764,
+      "after_fees": 0.934737236,
+      "execution": 0,
+      "funding": 0.0,
+      "net": 0.934737236,
+      "gross_dd": 0.0,
+      "fee_dd": 0.0,
+      "net_dd": 0.0,
+      "net_dd_pct": 0.0,
+      "realized_gross": 1.01421,
+      "realized_after_fees": 0.934737236,
+      "realized_net": 0.934737236
+    }
+  ],
+  "details": {
+    "BTCUSDT": {
+      "remote_hex_sha256": "d50cc198234a44f1af670feadc3f2db2580f6149f6b2a3c08ca02d10dd132a83",
+      "remote_base36_sha256": "82ede6c0bdb954daa4d95421d43de2d7e5728ab54db9412dc53cc22efd2da07e",
+      "missing_helper_sha256": "34de3d7686b0b560c75a01306f648ea7b772ac1ccefb6d01acde89bb24a4e68e",
+      "cache_sha256": "96995b26cc1b9a22695d2b63f84a909ae6a5fd5a2a0b2e65beef064b53d70c45",
+      "cache_control": {
+        "result": {
+          "id": 5462,
+          "currency": "USDT",
+          "market": "Binance BTCUSDT USD-M",
+          "group": "FMZ JS / July Martingale grid",
+          "period": "2022-08-01 UTC",
+          "exit": "Source profit pullback closes full long",
+          "interval": "60 ms loop",
+          "archive_interval": "BBO + signed trades",
+          "order_family": "Market orders",
+          "repairs": "Offline order ID helper and ACK model, 4 bp taker per fill",
+          "trades": 1,
+          "unsettled": 0,
+          "gross_wins": 1,
+          "fee_wins": 1,
+          "net_wins": 1,
+          "gross": "4.5524",
+          "fees": "0.29751344",
+          "after_fees": "4.25488656",
+          "execution": 0,
+          "funding": "-0.01865072",
+          "net": "4.23623584",
+          "gross_dd": "0",
+          "fee_dd": "0",
+          "net_dd": "0",
+          "net_dd_pct": "0",
+          "realized_gross": "4.5524",
+          "realized_after_fees": "4.25488656",
+          "realized_net": "4.23623584"
+        },
+        "last_us": 1659362810245002,
+        "state": "source-defined full flat",
+        "host_error": null,
+        "remaining": 0
+      },
+      "model_start_us": 1659312060000000,
+      "model_close_us": 1659362569769669,
+      "marked_drawdown_usdt": "5.264264368639999",
+      "max_margin_usdt": "18.682",
+      "independent_decision_reconstruction": {
+        "symbol": "BTCUSDT",
+        "profile": "hex-remote",
+        "first_size": "0.004",
+        "position_before_close": "0.016",
+        "cash": {
+          "gross": "3.6708000000000465",
+          "fees": "0.29708144000000003",
+          "funding": "-0.018650720000000003",
+          "net": "3.3550678400000464",
+          "same_fill_net_at_source_ui_0.075pct": "3.0951215800000464"
+        },
+        "quote_checked_order_count": 4,
+        "decisions": [
+          {
+            "intent_us": 1659338248637943,
+            "order_side": "BUY",
+            "quantity": "0.004",
+            "source_position_profit_usdt": "-0.5251305333199998",
+            "armed_profit_usdt_for_sell_or_grid_price_for_buy": "23133.7596",
+            "source_polled_extremum_usdt": "-0.596562547280002",
+            "trailing_or_rebound_threshold_usdt": "-0.5488375434976018",
+            "source_GetPosition_clock_us": 1659338248537943
+          },
+          {
+            "intent_us": 1659351135325855,
+            "order_side": "BUY",
+            "quantity": "0.008",
+            "source_position_profit_usdt": "-1.6540000000000001",
+            "armed_profit_usdt_for_sell_or_grid_price_for_buy": "22989.8284",
+            "source_polled_extremum_usdt": "-1.8121664359199932",
+            "trailing_or_rebound_threshold_usdt": "-1.6671931210463937",
+            "source_GetPosition_clock_us": 1659351135225855
+          },
+          {
+            "intent_us": 1659362569642124,
+            "order_side": "SELL",
+            "quantity": "0.016",
+            "source_position_profit_usdt": "3.7760144896000276",
+            "armed_profit_usdt_for_sell_or_grid_price_for_buy": "3.7318720000000005",
+            "source_polled_extremum_usdt": "4.123600000000035",
+            "trailing_or_rebound_threshold_usdt": "3.7937120000000326",
+            "source_GetPosition_clock_us": 1659362569542124
+          }
+        ]
+      },
+      "same_fill_net_at_7_5_bp_usdt": "3.095121580",
+      "order_evidence": {
+        "agg_trades_zip_sha256": "2f3173c387574a17cdb611acb15339b1c1f1348afc7cd86f0c84ab9a06eacf55",
+        "quotes_sha256": "a73e609281a1a2623aed945f53d486c9810595bef19d3b9f5f4c8296b73e9799",
+        "L5_sha256": "f920aca5c5bd815471fb0e1863f264d170aad0046472d22c519da15e69a17d51",
+        "order_quotes": [
+          {
+            "agent_receipt_us": 1659312061317943,
+            "venue_quote_us": 1659312061315000,
+            "modeled_price": "23273.5",
+            "available_quantity": "9.517",
+            "signed_signal_trade": [
+              "1389252497",
+              "23273.40",
+              "0.017",
+              "2646845008",
+              "2646845009",
+              "1659312061091",
+              "true"
+            ],
+            "independent_L5_within_1s": {
+              "receipt_us": 1659312060909644,
+              "venue_us": 1659312060906000,
+              "price": "23273.5",
+              "size": "0.792"
+            }
+          },
+          {
+            "agent_receipt_us": 1659338248765855,
+            "venue_quote_us": 1659338248758000,
+            "modeled_price": 23127,
+            "available_quantity": "0.063",
+            "signed_signal_trade": [
+              "1389524274",
+              "23128.60",
+              "0.114",
+              "2647619673",
+              "2647619674",
+              "1659338248438",
+              "false"
+            ],
+            "independent_L5_within_1s": {
+              "receipt_us": 1659338248765855,
+              "venue_us": 1659338248758000,
+              "price": "23127",
+              "size": "0.063"
+            }
+          },
+          {
+            "agent_receipt_us": 1659351135442124,
+            "venue_quote_us": 1659351135430000,
+            "modeled_price": "22989.3",
+            "available_quantity": "4.683",
+            "signed_signal_trade": [
+              "1389714694",
+              "22989.20",
+              "0.094",
+              "2648182969",
+              "2648182974",
+              "1659351135303",
+              "true"
+            ],
+            "independent_L5_within_1s": {
+              "receipt_us": 1659351135334175,
+              "venue_us": 1659351135330000,
+              "price": "22989.3",
+              "size": "1.096"
+            }
+          },
+          {
+            "agent_receipt_us": 1659362569769669,
+            "venue_quote_us": 1659362569756000,
+            "modeled_price": "23324.2",
+            "available_quantity": "3.675",
+            "signed_signal_trade": [
+              "1390016793",
+              "23324.20",
+              "0.337",
+              "2649029383",
+              "2649029392",
+              "1659362569590",
+              "true"
+            ],
+            "independent_L5_within_1s": {
+              "receipt_us": 1659362569002308,
+              "venue_us": 1659362568997000,
+              "price": "23324.2",
+              "size": "0.151"
+            }
+          }
+        ]
+      },
+      "funding_witness": {
+        "funding_history_sha256": "0ea1e50a1691b0266b9d654bef362d9908c6f9d51fa2839df437942023401a55",
+        "monthly_sha256": "6f4f0c6c84c05694b4b4a5c085776730fd4059723eecd98ee6ffeb3fde4da811",
+        "model_mark_bound_daily_minute_sha256": "a2a32ead4c03120a9859f96986da9bcd45f8168264f910cb808ef4f5910d6444",
+        "mark_origin": "Last received archival derivative mark. Official historical funding API blank mark field."
+      },
+      "orders": [
+        {
+          "intent_us": 1659312061200000,
+          "direction": "buy",
+          "method": "Buy",
+          "quantity": "0.004",
+          "position_before": 0,
+          "previous_print": [
+            1659312061105933,
+            1659312061094000,
+            2646845009,
+            "23273.4",
+            "0.005",
+            -1
+          ],
+          "decision_mark": [
+            1659312061078046,
+            1659312061001000,
+            1659340800000000,
+            "0.0001",
+            "23273.3"
+          ],
+          "position_upnl_before": 0,
+          "wave_max_upnl": null,
+          "quote": [
+            1659312061317943,
+            1659312061315000,
+            "23273.3",
+            "0.003",
+            "23273.5",
+            "9.517"
+          ],
+          "request": {
+            "symbol": "BTCUSDT",
+            "side": "BUY",
+            "positionSide": "LONG",
+            "type": "MARKET",
+            "quantity": "0.004",
+            "newClientOrderId": "x-WcsXtG5x_aaaaaaaaaaaaaaa1"
+          },
+          "depth": "9.517",
+          "price": "23273.5",
+          "fee_usdt": "0.0372376",
+          "realized_gross_usdt": 0,
+          "wallet_usdt": "499.9627624",
+          "position_after": "0.004",
+          "entry_after": "23273.5"
+        },
+        {
+          "intent_us": 1659338248637943,
+          "direction": "buy",
+          "method": "Buy",
+          "quantity": "0.004",
+          "position_before": "0.004",
+          "previous_print": [
+            1659338248627164,
+            1659338248438000,
+            2647619673,
+            "23128.6",
+            "0.001",
+            1
+          ],
+          "decision_mark": [
+            1659338248433384,
+            1659338248428000,
+            1659340800000000,
+            "0.0001",
+            "23142.21736667"
+          ],
+          "position_upnl_before": "-0.5251305333199998",
+          "wave_max_upnl": "0.7388000000000029",
+          "quote": [
+            1659338248765855,
+            1659338248758000,
+            23126,
+            "0.201",
+            23127,
+            "0.063"
+          ],
+          "request": {
+            "symbol": "BTCUSDT",
+            "side": "BUY",
+            "positionSide": "LONG",
+            "type": "MARKET",
+            "quantity": "0.004",
+            "newClientOrderId": "x-WcsXtG5x_aaaaaaaaaaaaaaa2"
+          },
+          "depth": "0.063",
+          "price": 23127,
+          "fee_usdt": "0.0370032",
+          "realized_gross_usdt": 0,
+          "wallet_usdt": "499.92575919999996",
+          "position_after": "0.008",
+          "entry_after": "23200.25"
+        },
+        {
+          "intent_us": 1659351135325855,
+          "direction": "buy",
+          "method": "Buy",
+          "quantity": "0.008",
+          "position_before": "0.008",
+          "previous_print": [
+            1659351135321370,
+            1659351135303000,
+            2648182970,
+            "22989.2",
+            "0.021",
+            -1
+          ],
+          "decision_mark": [
+            1659351135084517,
+            1659351135000000,
+            1659369600000000,
+            "0.0001",
+            "22993.5"
+          ],
+          "position_upnl_before": "-1.6540000000000001",
+          "wave_max_upnl": "1.331600000000006",
+          "quote": [
+            1659351135442124,
+            1659351135430000,
+            "22989.2",
+            "4.562",
+            "22989.3",
+            "4.683"
+          ],
+          "request": {
+            "symbol": "BTCUSDT",
+            "side": "BUY",
+            "positionSide": "LONG",
+            "type": "MARKET",
+            "quantity": "0.008",
+            "newClientOrderId": "x-WcsXtG5x_aaaaaaaaaaaaaaa3"
+          },
+          "depth": "4.683",
+          "price": "22989.3",
+          "fee_usdt": "0.07356576000000001",
+          "realized_gross_usdt": 0,
+          "wallet_usdt": "499.83354271999997",
+          "position_after": "0.016",
+          "entry_after": "23094.775"
+        },
+        {
+          "intent_us": 1659362569642124,
+          "direction": "closebuy",
+          "method": "Sell",
+          "quantity": "0.016",
+          "position_before": "0.016",
+          "previous_print": [
+            1659362569607325,
+            1659362569599000,
+            2649029385,
+            "23324.2",
+            "0.011",
+            -1
+          ],
+          "decision_mark": [
+            1659362569381995,
+            1659362569358000,
+            1659369600000000,
+            "0.00008102",
+            "23330.7759056"
+          ],
+          "position_upnl_before": "3.7760144895999694",
+          "wave_max_upnl": "4.123599999999977",
+          "quote": [
+            1659362569769669,
+            1659362569756000,
+            "23324.2",
+            "3.675",
+            "23324.3",
+            "6.82"
+          ],
+          "request": {
+            "symbol": "BTCUSDT",
+            "side": "SELL",
+            "positionSide": "LONG",
+            "type": "MARKET",
+            "quantity": "0.016",
+            "newClientOrderId": "x-WcsXtG5x_aaaaaaaaaaaaaaa4"
+          },
+          "depth": "3.675",
+          "price": "23324.2",
+          "fee_usdt": "0.14927488000000003",
+          "realized_gross_usdt": "3.6707999999999883",
+          "wallet_usdt": "503.35506783999995",
+          "position_after": 0,
+          "entry_after": 0
+        }
+      ],
+      "funding": [
+        {
+          "time_us": 1659340800019000,
+          "mark": [
+            1659340799085230,
+            1659340799009000,
+            1659340800000000,
+            "0.0001",
+            "23313.4"
+          ],
+          "quantity": "0.008",
+          "rate": "0.0001",
+          "credit": "-0.018650720000000003"
+        }
+      ]
+    },
+    "ETHUSDT": {
+      "remote_hex_sha256": "1942fe5dec885dde345a20762aa5bd045047e816f17b51f38bb5bf109bcf999a",
+      "remote_base36_sha256": "b8971f14f3b8e5ba9e8452fd77075e64c7200a2889081e42a5672527121cb5c4",
+      "missing_helper_sha256": "005616521b06f07cbb53078cbc7d645b396ef5f6a0e3556dd9af16b7291b0438",
+      "cache_sha256": "703f7fc62cb15e855796cac1996c3c4970fa3ec5bd462326f63f617ee919b855",
+      "cache_control": {
+        "result": {
+          "id": 5462,
+          "currency": "USDT",
+          "market": "Binance ETHUSDT USD-M",
+          "group": "FMZ JS / July Martingale grid",
+          "period": "2022-08-01 UTC",
+          "exit": "Source profit pullback closes full long",
+          "interval": "60 ms loop",
+          "archive_interval": "BBO + signed trades",
+          "order_family": "Market orders",
+          "repairs": "Offline order ID helper and ACK model, 4 bp taker per fill",
+          "trades": 1,
+          "unsettled": 0,
+          "gross_wins": 1,
+          "fee_wins": 1,
+          "net_wins": 1,
+          "gross": "0.96819",
+          "fees": "0.079472292",
+          "after_fees": "0.888717708",
+          "execution": 0,
+          "funding": "0",
+          "net": "0.888717708",
+          "gross_dd": "0",
+          "fee_dd": "0",
+          "net_dd": "0",
+          "net_dd_pct": "0",
+          "realized_gross": "0.96819",
+          "realized_after_fees": "0.888717708",
+          "realized_net": "0.888717708"
+        },
+        "last_us": 1659316807230570,
+        "state": "source-defined full flat",
+        "host_error": null,
+        "remaining": 0
+      },
+      "model_start_us": 1659312060000000,
+      "model_close_us": 1659316808393768,
+      "marked_drawdown_usdt": "0.470123749259983",
+      "max_margin_usdt": "4.997287435773",
+      "independent_decision_reconstruction": {
+        "symbol": "ETHUSDT",
+        "profile": "hex-remote",
+        "first_size": "0.059",
+        "position_before_close": "0.059",
+        "cash": {
+          "gross": "1.0142099999999898",
+          "fees": "0.079472764",
+          "funding": 0,
+          "net": "0.9347372359999898",
+          "same_fill_net_at_source_ui_0.075pct": "0.8651985674999898"
+        },
+        "quote_checked_order_count": 2,
+        "decisions": [
+          {
+            "intent_us": 1659316808272347,
+            "order_side": "SELL",
+            "quantity": "0.059",
+            "source_position_profit_usdt": "1.0224699999999955",
+            "armed_profit_usdt_for_sell_or_grid_price_for_buy": "0.9984864999999999",
+            "source_polled_extremum_usdt": "1.111898715459989",
+            "trailing_or_rebound_threshold_usdt": "1.02294681822319",
+            "source_GetPosition_clock_us": 1659316808172347
+          }
+        ]
+      },
+      "same_fill_net_at_7_5_bp_usdt": "0.8651985675",
+      "order_evidence": {
+        "agg_trades_zip_sha256": "c8896cfffd5308bd72a6277744bcc62c45db1ad0d192f227131acab41d1b2450",
+        "quotes_sha256": "1dce33b203e3052854fead14ff8dbbfcd895e4ad47d2a65d2cbccff885ff003e",
+        "L5_sha256": "af1b8286c08ce77f7033203e4358c91d66bd4c930ea7b86c3f7e779b6973bfe0",
+        "order_quotes": [
+          {
+            "agent_receipt_us": 1659312061312347,
+            "venue_quote_us": 1659312061307000,
+            "modeled_price": "1675.15",
+            "available_quantity": "11.053",
+            "signed_signal_trade": [
+              "980876406",
+              "1675.35",
+              "0.010",
+              "1999197658",
+              "1999197658",
+              "1659312061179",
+              "true"
+            ],
+            "independent_L5_within_1s": {
+              "receipt_us": 1659312061312347,
+              "venue_us": 1659312061307000,
+              "price": "1675.15",
+              "size": "11.053"
+            }
+          },
+          {
+            "agent_receipt_us": 1659316808393768,
+            "venue_quote_us": 1659316808391000,
+            "modeled_price": "1692.34",
+            "available_quantity": "2.404",
+            "signed_signal_trade": [
+              "980950983",
+              "1692.35",
+              "0.541",
+              "1999396798",
+              "1999396798",
+              "1659316808135",
+              "false"
+            ],
+            "independent_L5_within_1s": {
+              "receipt_us": 1659316807988932,
+              "venue_us": 1659316807986000,
+              "price": "1692.34",
+              "size": "22.549"
+            }
+          }
+        ]
+      },
+      "funding_witness": {
+        "funding_history_sha256": "de08460f5baa5dc14201b042e00e9358972c7229a3f7be071637aaca78a20303",
+        "monthly_sha256": "a2680549de5e087566f4d323b3a812c2b9863528c6bc49b0e551cb42c381bb4d",
+        "model_mark_bound_daily_minute_sha256": "5d6efe9fd24911d854d778ba0e987ce410bc48cb67a6c18e20ce9c46cf657d48",
+        "mark_origin": "Last received archival derivative mark. Official historical funding API blank mark field."
+      },
+      "orders": [
+        {
+          "intent_us": 1659312061200000,
+          "direction": "buy",
+          "method": "Buy",
+          "quantity": "0.059",
+          "position_before": 0,
+          "previous_print": [
+            1659312061195433,
+            1659312061179000,
+            1999197658,
+            "1675.35",
+            "0.01",
+            -1
+          ],
+          "decision_mark": [
+            1659312061078854,
+            1659312061001000,
+            1659340800000000,
+            "0.00009775",
+            "1675.47"
+          ],
+          "position_upnl_before": 0,
+          "wave_max_upnl": null,
+          "quote": [
+            1659312061312347,
+            1659312061307000,
+            "1675.04",
+            "0.234",
+            "1675.15",
+            "11.053"
+          ],
+          "request": {
+            "symbol": "ETHUSDT",
+            "side": "BUY",
+            "positionSide": "LONG",
+            "type": "MARKET",
+            "quantity": "0.059",
+            "newClientOrderId": "x-WcsXtG5x_aaaaaaaaaaaaaaa1"
+          },
+          "depth": "11.053",
+          "price": "1675.15",
+          "fee_usdt": "0.03953354",
+          "realized_gross_usdt": 0,
+          "wallet_usdt": "499.96046646",
+          "position_after": "0.059",
+          "entry_after": "1675.15"
+        },
+        {
+          "intent_us": 1659316808272347,
+          "direction": "closebuy",
+          "method": "Sell",
+          "quantity": "0.059",
+          "position_before": "0.059",
+          "previous_print": [
+            1659316808147506,
+            1659316808135000,
+            1999396798,
+            "1692.35",
+            "0.541",
+            1
+          ],
+          "decision_mark": [
+            1659316808069554,
+            1659316808025000,
+            1659340800000000,
+            "0.00009758",
+            "1692.48"
+          ],
+          "position_upnl_before": "1.0224699999999955",
+          "wave_max_upnl": "1.111898715459989",
+          "quote": [
+            1659316808393768,
+            1659316808391000,
+            "1692.34",
+            "2.404",
+            "1692.35",
+            "29.689"
+          ],
+          "request": {
+            "symbol": "ETHUSDT",
+            "side": "SELL",
+            "positionSide": "LONG",
+            "type": "MARKET",
+            "quantity": "0.059",
+            "newClientOrderId": "x-WcsXtG5x_aaaaaaaaaaaaaaa2"
+          },
+          "depth": "2.404",
+          "price": "1692.34",
+          "fee_usdt": "0.039939223999999995",
+          "realized_gross_usdt": "1.0142099999999898",
+          "wallet_usdt": "500.934737236",
+          "position_after": 0,
+          "entry_after": 0
+        }
+      ],
+      "funding": []
+    }
+  },
+  "source_identity": {
+    "archived_markdown_sha256": "39c29783036482360dccb096040c988c976e4c92ee83bc63d0a0bd413256fdda",
+    "source_sha256": "763036d5e4dd0fdf02604c95a37c358b0f8c893b7aa3ae5312345576243d8e60",
+    "archived_fmz_executable_sha256": "763036d5e4dd0fdf02604c95a37c358b0f8c893b7aa3ae5312345576243d8e60",
+    "date": "2022-07-17",
+    "official_publication": "https://www.fmz.com/strategy/345080"
+  },
+  "quote_and_funding_inputs": {
+    "feeds": {
+      "BTCUSDT": {
+        "quotes": {
+          "bytes": 28986111,
+          "sha256": "a73e609281a1a2623aed945f53d486c9810595bef19d3b9f5f4c8296b73e9799",
+          "binary_sha256": "0eee1c38974ada8f3dd475c126c81b81b308090d4aebf9cf91a9f1128e91f17c",
+          "rows": 2010944,
+          "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2022/08/01/BTCUSDT.csv.gz"
+        },
+        "trades": {
+          "bytes": 44486906,
+          "sha256": "72b8f32233d7d5a0544df0267b35a0fb1d3e9270925e363c5f6047043e9c18df",
+          "binary_sha256": "9dd783efe4c9ec6595b1b68b33ab5573ce87181715b7dad2f08aad172e7da457",
+          "rows": 4196160,
+          "url": "https://datasets.tardis.dev/v1/binance-futures/trades/2022/08/01/BTCUSDT.csv.gz"
+        },
+        "derivative_ticker": {
+          "bytes": 3001052,
+          "sha256": "2f9cdcb3d01b373fceaddbb5167711542a8dd5aaebcae026fe88c7518ec81229",
+          "binary_sha256": "e028ffdb0533f8c5f5d7ef7c333df9722d1fddbb1dfa5db16a7c18f764040be2",
+          "rows": 189099,
+          "url": "https://datasets.tardis.dev/v1/binance-futures/derivative_ticker/2022/08/01/BTCUSDT.csv.gz"
+        }
+      },
+      "ETHUSDT": {
+        "quotes": {
+          "bytes": 26744965,
+          "sha256": "1dce33b203e3052854fead14ff8dbbfcd895e4ad47d2a65d2cbccff885ff003e",
+          "binary_sha256": "6e85fa944aeb5e412c799604c7d0fcac196b198e765d827aadb20d6f3d16260d",
+          "rows": 1794141,
+          "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2022/08/01/ETHUSDT.csv.gz"
+        },
+        "trades": {
+          "bytes": 50102074,
+          "sha256": "c178d60955dfeb941ee7cd7c4abbbe15a7aad54188ecd7fee7c18def44b258aa",
+          "binary_sha256": "683c6c87dd60d22c74f828409c02621206bbe9b600694e2077ca4f50b5a77293",
+          "rows": 4487162,
+          "url": "https://datasets.tardis.dev/v1/binance-futures/trades/2022/08/01/ETHUSDT.csv.gz"
+        },
+        "derivative_ticker": {
+          "bytes": 3040324,
+          "sha256": "9ead917d3d3ec5d4feece041d001051cc897f309f69d57ae913389eb2b1dfd06",
+          "binary_sha256": "8ef03956c25e2af2c9b307a400d75f38e02345ba0a9b6197aa8fb62c37c40b56",
+          "rows": 200208,
+          "url": "https://datasets.tardis.dev/v1/binance-futures/derivative_ticker/2022/08/01/ETHUSDT.csv.gz"
+        }
+      }
+    },
+    "funding": {
+      "BTCUSDT": {
+        "source_sha256": "6f4f0c6c84c05694b4b4a5c085776730fd4059723eecd98ee6ffeb3fde4da811",
+        "all_rows": 93,
+        "rows": [
+          {
+            "calc_time": "1659312000010",
+            "funding_interval_hours": "8",
+            "last_funding_rate": "0.00010000"
+          },
+          {
+            "calc_time": "1659340800019",
+            "funding_interval_hours": "8",
+            "last_funding_rate": "0.00010000"
+          },
+          {
+            "calc_time": "1659369600017",
+            "funding_interval_hours": "8",
+            "last_funding_rate": "0.00006449"
+          },
+          {
+            "calc_time": "1659398400000",
+            "funding_interval_hours": "8",
+            "last_funding_rate": "0.00010000"
+          }
+        ],
+        "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2022-08.zip"
+      },
+      "ETHUSDT": {
+        "source_sha256": "a2680549de5e087566f4d323b3a812c2b9863528c6bc49b0e551cb42c381bb4d",
+        "all_rows": 93,
+        "rows": [
+          {
+            "calc_time": "1659312000010",
+            "funding_interval_hours": "8",
+            "last_funding_rate": "0.00009823"
+          },
+          {
+            "calc_time": "1659340800019",
+            "funding_interval_hours": "8",
+            "last_funding_rate": "0.00010000"
+          },
+          {
+            "calc_time": "1659369600017",
+            "funding_interval_hours": "8",
+            "last_funding_rate": "0.00006285"
+          },
+          {
+            "calc_time": "1659398400000",
+            "funding_interval_hours": "8",
+            "last_funding_rate": "0.00010000"
+          }
+        ],
+        "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2022-08.zip"
+      }
+    }
+  },
+  "independent_poll_receipt_sha256": "08fd9ace295eda36dd9c4af437eea0f4f7809c9fc5f3f363c960b037276458d9",
+  "compatibility_model": {
+    "scope": "The source text and all published parameters remain unchanged. A test-only helper supplies unique 16-character client ID suffixes in the isolated host. Missing-helper controls do not reach the mock exchange. The host accepts only long-side market requests and the documented read-only route responses.",
+    "settings": "500 USDT synthetic starting equity, default 20x source leverage, 4 basis points per taker fill, 100 ms order latency, 100 ms ticker latency and 200 ms account or position latency.",
+    "execution": "First archival received BBO after modeled order receipt, with sufficient displayed size. Separate L5 snapshots corroborate quotes. An ACK response and the wallet fills are simulated. The spread is already in the modeled execution prices. Additional market impact, exact live queue and native order/fee records remain unavailable.",
+    "valuation": "One completed long cycle per market. Closed drawdown is zero for each single winning cycle. Marked drawdown in the supplemental fields uses archived derivative marks at each source polling or valuation event. The supplementary source-display 7.5 bp rate keeps the modeled fills fixed and only changes commission."
+  },
+  "primary_references": {
+    "venue_client_id_and_ack": "https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/New-Order",
+    "fmz_uuid_api": "https://www.fmz.com/syntax-guide/fun/global/uuid",
+    "binance_public_archive": "https://github.com/binance/binance-public-data"
+  }
+}
