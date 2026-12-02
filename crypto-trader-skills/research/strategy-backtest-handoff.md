@@ -4,9 +4,10 @@ The requested cutoff for Codex work is **2 December 2026 at 10:00 p.m. IST (16:3
 
 ## Checkpoint
 
-The original backlog was 785. **773 entries have a disposition (98.47%) and 12 remain pending (1.53%).** The workbook covers 6,184 catalogue entries, including 5,821 tested and 351 excluded or represented by existing reports. Rounds 157 and 158 added verified results for four strategies. Round 157 added three Exness and Binance BTCUSDT historical simulations. Round 158 verified one completed Ribbon ETH autocall on Ethereum mainnet. The original FMZ and OKX executions for these alternate scopes remain unresolved.
+The original backlog had 785 entries. The workbook marks **469 tested, 304 excluded with a recorded reason, and 12 pending (1.53%)** within that exact list. The excluded entries include standalone utilities, examples, and duplicates. Tested entries include documented alternate historical scopes and verified no-trade cases. The workbook covers 6,184 catalogue entries, including 5,821 tested and 351 excluded or represented by existing reports. Rounds 157 and 158 added verified results for four strategies. Round 157 added three Exness and Binance BTCUSDT historical simulations. Round 158 verified one completed Ribbon ETH autocall on Ethereum mainnet. The original FMZ and OKX executions for these alternate scopes remain unresolved.
 
 - [Workbook](../outputs/01a1df70-6789-76b0-9431-f0c905a7987a/stratergies.xlsx)
+- [Original 785-entry cohort](remaining-backtest-round6-coverage.json)
 - [Round 159 audit and pending strategy IDs](remaining-backtest-round159-coverage.json)
 - [Round 158 audit and decision history](remaining-backtest-round158-coverage.json)
 - [Round 157 audit and decision history](remaining-backtest-round157-coverage.json)
