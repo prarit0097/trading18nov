@@ -1,0 +1,94 @@
+{
+  "round": 141,
+  "ids": [
+    6162,
+    6163
+  ],
+  "coverage": [
+    [
+      6162,
+      "Pending · fixing input archive and issuer methodology boundary checked",
+      "The issuer specifies an average Bybit Spot price over the 30 minutes before settlement and leaves the input sampling and weighting unspecified. Both Dec 2 spot-trade archives returned HTTP 404 with prior-day controls 200. The public BTC branch bounds and standard policy do not establish the exact fixing, offer charges, order or credit."
+    ],
+    [
+      6163,
+      "Pending · fixing input archive and issuer methodology boundary checked",
+      "Bybit's Dec 2 ETH spot tick archive returned HTTP 404 with a prior-day control 200. The previously established public ETH branch bounds stand. No exact issuer fixing, final acceptance, applied charge or Funding credit was observed."
+    ]
+  ],
+  "results": [],
+  "frozen_offers": [
+    {
+      "id": 6162,
+      "pair": "BTCUSDT",
+      "asset_direction": "Buy Low",
+      "product_id": "164308"
+    },
+    {
+      "id": 6163,
+      "pair": "ETHUSDT",
+      "asset_direction": "Sell High",
+      "product_id": "164529"
+    }
+  ],
+  "clock": {
+    "advertised_nominal_window_utc": [
+      "2026-12-02T07:30:00Z",
+      "2026-12-02T08:00:00Z"
+    ],
+    "catalogue_settlement_utc": "2026-12-02T07:59:59Z",
+    "literal_prior_30m_to_catalogue_time_utc": [
+      "2026-12-02T07:29:59Z",
+      "2026-12-02T07:59:59Z"
+    ],
+    "note": "The one-second difference is preserved. The issuer's public terms did not establish which timestamp the fixing sampler uses or endpoint inclusivity."
+  },
+  "issuer_sources": {
+    "settlement_help": "https://www.bybit.com/en/help-center/article/Introduction-to-Dual-Asset",
+    "finding": "The Dual Asset reference is the Bybit Spot market price. Issuer help describes an average over 30 minutes. It does not expose the exact input stream, per-second or other cadence, weighting, no-trade treatment, boundary inclusivity or rounding rules.",
+    "derivative_index_endpoint": "https://bybit-exchange.github.io/docs/v5/market/index-kline",
+    "index_endpoint_scope": "One-minute minimum OHLC interval, linear/inverse only. The separate derivative index is not an established input to the Dual Asset fixing.",
+    "other_product_method_disclosures": [
+      "https://www.bybit.com/en/help-center/article/FAQ-Discount-Buy",
+      "https://www.bybit.com/en/help-center/article/Introduction-to-Bybit-Odds"
+    ],
+    "separate_product_scope": "Discount Buy explicitly uses an underlying perpetual index sampled at one-second cadence. Odds explicitly uses a one-second arithmetic index mean. These documents describe their own separate products, and no evidence links their calculation to these Dual Asset offers.",
+    "fee_policy": {
+      "prior_round": 119,
+      "effective_date": "2026-07-22",
+      "section": 7,
+      "pdf": "https://www.bybit.com/common-static/compliance/legal/BYBIT/bf25b3dc46f6202a02c4f14b54682151.pdf",
+      "prior_sha256": "2fc8cb63eb8277a4b6b3d3a07c0bf3fdb7fd7859d799bb64d9429792cf690ecf",
+      "finding": "No separate subscription or redemption fee under standard terms, with issuer power to disclose offer-specific exceptions before subscription. Actual accepted order fee fields were unavailable."
+    }
+  },
+  "public_spot_archive_head": [
+    {
+      "url": "https://public.bybit.com/spot/BTCUSDT/BTCUSDT_2026-12-02.csv.gz",
+      "status": 404,
+      "http_date": "Wed, 02 Dec 2026 13:56:48 GMT"
+    },
+    {
+      "url": "https://public.bybit.com/spot/ETHUSDT/ETHUSDT_2026-12-02.csv.gz",
+      "status": 404,
+      "http_date": "Wed, 02 Dec 2026 13:56:48 GMT"
+    },
+    {
+      "url": "https://public.bybit.com/spot/BTCUSDT/BTCUSDT_2026-12-01.csv.gz",
+      "status": 200,
+      "http_date": "Wed, 02 Dec 2026 13:56:23 GMT",
+      "last_modified": "Wed, 02 Dec 2026 02:01:28 GMT",
+      "content_length": 7091974,
+      "etag": "ea1118c995070dd8d294cdfe61a38efe"
+    },
+    {
+      "url": "https://public.bybit.com/spot/ETHUSDT/ETHUSDT_2026-12-01.csv.gz",
+      "status": 200,
+      "http_date": "Wed, 02 Dec 2026 13:56:24 GMT",
+      "last_modified": "Wed, 02 Dec 2026 02:01:18 GMT",
+      "content_length": 3214520,
+      "etag": "3c4bfc92d262b3cb52f5f012173b645c"
+    }
+  ],
+  "scope": "Archive observations are as of the reported retrieval and are consistent with a daily publication lag. Prior-day archive objects were not downloaded. Even a complete same-day spot trades file cannot determine the issuer fixing without its sampling and weighting definition or actual fixing field. No matured quote, authenticated endpoint or submission was used."
+}

@@ -1,0 +1,41 @@
+{
+  "coverage": [
+    [
+      642,
+      "Pending \u00b7 legacy parser and archived client examples verified",
+      "Nine pinned public legacy client trees and 25 files supplied no saved Tether endpoint response. Running the original helper against a published BTC example showed that the parser accepts the right shape without verifying token identity. It rejects both the indexed legacy quote list and the modern array shape. Exact historical Tether input and executable paired lifecycle remain unresolved."
+    ]
+  ],
+  "results": [],
+  "control_origin": "https://raw.githubusercontent.com/barnumbirr/coinmarketcap/867c75b1d8defd2d0a59460fa9476b23ef9d03fe/README.md",
+  "control_summary": "Published Bitcoin example, asset ID 1. Its last_updated field is 168 seconds later than the metadata timestamp. These documented example fields are not proof of a historical Tether rate or time; the parser test is independent of the market.",
+  "controls": [
+    {
+      "name": "archived_single_token_BTC",
+      "value": 9265.84,
+      "queries": [
+        "https://api.coinmarketcap.com/v2/ticker/825/"
+      ]
+    },
+    {
+      "name": "legacy_indexed_list_shape",
+      "error": "TypeError",
+      "queries": [
+        "https://api.coinmarketcap.com/v2/ticker/825/"
+      ]
+    },
+    {
+      "name": "modern_array_shape",
+      "error": "TypeError",
+      "queries": [
+        "https://api.coinmarketcap.com/v2/ticker/825/"
+      ]
+    }
+  ],
+  "evidence_sha256": {
+    "btc-single-item-doc-example.json": "12c2be242f3a64d68a647368a4173282f7d60ce0261c6d1f2fb9682de485817f",
+    "cmc-parser-shape-control.json": "4fd7c7e418bd902c4ff2ed22714101e3b83184964e14ca012fc6c395f601c37f",
+    "legacy-client-content-receipts.json": "fab41fe52de234b948777a78931c85093812d58f755d2970656dca7688ce8c96",
+    "legacy-client-trees.json": "5eef11411d79dcbf64b55068ab6190c54d63696356efbd54afbfbf5bc6013e4b"
+  }
+}

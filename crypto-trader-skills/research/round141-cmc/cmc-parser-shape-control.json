@@ -1,0 +1,32 @@
+{
+  "source_sha256": "15796d64a8ac503d51cc215f13c64e8ac0201746b10817f1b7e3133625634f6f",
+  "helper_sha256": "5d376a5417dab175392e68bd78996649baaddccc7d64311d9e29edfe98f14dd0",
+  "control_sha256": "12c2be242f3a64d68a647368a4173282f7d60ce0261c6d1f2fb9682de485817f",
+  "scope": "Parser-only controls. Each HttpQuery response was supplied locally. The single-token example belongs to BTC and supplies no Tether quote or market outcome.",
+  "btc_asset_id": 1,
+  "sample_field_difference_seconds": 168,
+  "original_helper_checks_returned_asset_identity": false,
+  "controls": [
+    {
+      "name": "archived_single_token_BTC",
+      "value": 9265.84,
+      "queries": [
+        "https://api.coinmarketcap.com/v2/ticker/825/"
+      ]
+    },
+    {
+      "name": "legacy_indexed_list_shape",
+      "error": "TypeError",
+      "queries": [
+        "https://api.coinmarketcap.com/v2/ticker/825/"
+      ]
+    },
+    {
+      "name": "modern_array_shape",
+      "error": "TypeError",
+      "queries": [
+        "https://api.coinmarketcap.com/v2/ticker/825/"
+      ]
+    }
+  ]
+}
