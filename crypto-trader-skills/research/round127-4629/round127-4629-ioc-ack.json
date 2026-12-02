@@ -1,0 +1,185 @@
+{
+  "strategy_id": 4629,
+  "status": "Pending · original January capture and IOC acknowledgement limits verified",
+  "coverage": [
+    [
+      4629,
+      "Pending · original January capture and IOC acknowledgement limits verified",
+      "A January 27, 2022 FMZ capture preserves the same original executable. Binance's November 2021 specification defaults to ACK and documents immediate terminal status for special limit orders with RESULT. The exact source logs the same requested 0.004 ETH across injected zero, partial and full fill outcomes, then refreshes quantity from a later account position. The original signed request, accepted quantity and attributable fills are still missing."
+    ]
+  ],
+  "results": [],
+  "source_evidence": {
+    "january_fmz_capture": {
+      "url": "https://web.archive.org/web/20220127143046id_/https://www.fmz.com/strategy/322094",
+      "sha256": "0a350de7b1a797bbab0e99e2bc29f11ab80b41a8ee738dab2c212b06df2d382e",
+      "normalized_code_sha256": "a9dec930fa8c870d83c910634c0114186268f304cea063b4d7ce633cc2d6c87f",
+      "executable_lines": 584,
+      "public_robot_link_found": false
+    },
+    "november_binance_futures_specification": {
+      "url": "https://web.archive.org/web/20211103091620id_/https://binance-docs.github.io/apidocs/futures/en/",
+      "sha256": "c5517aeb999a9e40a2066696c64cfbb2dd6a2fb9dd4de819ecd15ce070e230ad",
+      "new_order_response": "ACK default. Explicit RESULT returns terminal results for special limit-order time in force.",
+      "query_order": "Order ID, original quantity, status and executed quantity.",
+      "account_trade_list": "Order ID, fill quantity, fill price, commission, realized PnL and fill time."
+    },
+    "prior_conditional_trace_sha256": "978383a9b16434d73b9e105eb7d9157f5565d51f2ba21fcdff607e8680f33ab6",
+    "inherited_quote_manifest_sha256": "d57932b126418588688b99d3bbc990e21f103c7e74272c398e72e5ab8b3254cb",
+    "inherited_eth_quote_slice_sha256": "172fc736aa4c04704400eaecc8e4e677fe9de2a31c952af3bdbf9fec658ae660"
+  },
+  "offline_diagnostic": {
+    "scope": "The exact archived Process, Trade and UpdateAccount consume the conditional November 1 first exit inputs, a fixture FMZ host and hypothetical venue receipts. No new historical fill inference is made.",
+    "exit_intent_utc": "2021-11-01T00:33:20+00:00",
+    "eth_quote_exchange_microseconds": 1635726799957000,
+    "eth_quote_receipt_microseconds": 1635726799965198,
+    "cases": {
+      "ack_then_zero_fill": {
+        "authored_request_fields": {
+          "symbol": "ETHUSDT",
+          "side": "BUY",
+          "type": "LIMIT",
+          "timeInForce": "IOC",
+          "quantity": "0.004",
+          "price": "4317.3",
+          "timestamp": "1635726800000.0"
+        },
+        "injected_reply": {
+          "status": "NEW",
+          "origQty": "0.004",
+          "executedQty": "0"
+        },
+        "authored_trade_log": [
+          [
+            2,
+            4317.3,
+            0.004,
+            "ETH"
+          ]
+        ],
+        "authored_attempt_counters": {
+          "tradeNumber": 1,
+          "buyNumber": 0,
+          "sellNumber": 1,
+          "tradeVolume": 17.2692
+        },
+        "author_trade_return_is_python_builtin_id": true,
+        "position_held_until_update_account": "-0.004",
+        "hypothetical_terminal_status": "EXPIRED",
+        "hypothetical_executed_quantity": "0",
+        "position_after_injected_account_update": "-0.004",
+        "hypothetical_position_is_flat": false
+      },
+      "ack_then_partial_fill": {
+        "authored_request_fields": {
+          "symbol": "ETHUSDT",
+          "side": "BUY",
+          "type": "LIMIT",
+          "timeInForce": "IOC",
+          "quantity": "0.004",
+          "price": "4317.3",
+          "timestamp": "1635726800000.0"
+        },
+        "injected_reply": {
+          "status": "NEW",
+          "origQty": "0.004",
+          "executedQty": "0"
+        },
+        "authored_trade_log": [
+          [
+            2,
+            4317.3,
+            0.004,
+            "ETH"
+          ]
+        ],
+        "authored_attempt_counters": {
+          "tradeNumber": 1,
+          "buyNumber": 0,
+          "sellNumber": 1,
+          "tradeVolume": 17.2692
+        },
+        "author_trade_return_is_python_builtin_id": true,
+        "position_held_until_update_account": "-0.004",
+        "hypothetical_terminal_status": "EXPIRED",
+        "hypothetical_executed_quantity": "0.002",
+        "position_after_injected_account_update": "-0.002",
+        "hypothetical_position_is_flat": false
+      },
+      "ack_then_full_fill": {
+        "authored_request_fields": {
+          "symbol": "ETHUSDT",
+          "side": "BUY",
+          "type": "LIMIT",
+          "timeInForce": "IOC",
+          "quantity": "0.004",
+          "price": "4317.3",
+          "timestamp": "1635726800000.0"
+        },
+        "injected_reply": {
+          "status": "NEW",
+          "origQty": "0.004",
+          "executedQty": "0"
+        },
+        "authored_trade_log": [
+          [
+            2,
+            4317.3,
+            0.004,
+            "ETH"
+          ]
+        ],
+        "authored_attempt_counters": {
+          "tradeNumber": 1,
+          "buyNumber": 0,
+          "sellNumber": 1,
+          "tradeVolume": 17.2692
+        },
+        "author_trade_return_is_python_builtin_id": true,
+        "position_held_until_update_account": "-0.004",
+        "hypothetical_terminal_status": "FILLED",
+        "hypothetical_executed_quantity": "0.004",
+        "position_after_injected_account_update": "0.0",
+        "hypothetical_position_is_flat": true
+      },
+      "counterfactual_terminal_reply": {
+        "authored_request_fields": {
+          "symbol": "ETHUSDT",
+          "side": "BUY",
+          "type": "LIMIT",
+          "timeInForce": "IOC",
+          "quantity": "0.004",
+          "price": "4317.3",
+          "timestamp": "1635726800000.0"
+        },
+        "injected_reply": {
+          "status": "EXPIRED",
+          "origQty": "0.004",
+          "executedQty": "0"
+        },
+        "authored_trade_log": [
+          [
+            2,
+            4317.3,
+            0.004,
+            "ETH"
+          ]
+        ],
+        "authored_attempt_counters": {
+          "tradeNumber": 1,
+          "buyNumber": 0,
+          "sellNumber": 1,
+          "tradeVolume": 17.2692
+        },
+        "author_trade_return_is_python_builtin_id": true,
+        "position_held_until_update_account": "-0.004",
+        "hypothetical_terminal_status": "EXPIRED",
+        "hypothetical_executed_quantity": "0",
+        "position_after_injected_account_update": "-0.004",
+        "hypothetical_position_is_flat": false
+      }
+    },
+    "separating_evidence": "The order log records the requested quantity for every non-None return. The built-in id return is not an exchange ID. An explicit post-order zero position supports a flat observation, while order-linked fills are needed to attribute the close."
+  },
+  "next_distinct_route": "Recover an attributable November 2021 FMZ wire trace with order IDs and original account seed or contemporaneous venue order and user-trade rows joined by account, symbol and order ID. Require signed sides and quantities and consecutive one-way positions to link the opening and closing fills."
+}

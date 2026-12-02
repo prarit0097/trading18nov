@@ -1,0 +1,297 @@
+{
+  "round": 127,
+  "strategy_ids": [
+    10,
+    11,
+    358,
+    359
+  ],
+  "coverage": [
+    [
+      10,
+      "Pending · issuer restart disclosure and archival order schema verified",
+      "The signed March disclosure describes a proposed withdrawal split. The adapter documents a closed-order schema. Original short-unlock settings, the March 1 conversion rate, executable BTCUSD_P records and matched credits remain unavailable."
+    ],
+    [
+      11,
+      "Pending · issuer restart disclosure and archival order schema verified",
+      "The signed March disclosure describes a proposed withdrawal split. The adapter documents a closed-order schema. Original long-unlock settings, the March 1 conversion rate, executable BTCUSD_P records and matched credits remain unavailable."
+    ],
+    [
+      358,
+      "Pending · dated order schema recovered; helper and reward unverified",
+      "October 2019 adapter history documents closed-order status, quantity and fees at order level. The four-value helper, chronological executions and attributable mining credit remain unavailable."
+    ],
+    [
+      359,
+      "Pending · dated depth schema recovered; timed cover and reward unverified",
+      "The November 2019 REST adapter preserves millisecond depth timestamps, and its WebSocket adapter truncates depth timestamps to seconds. An executable book sequence, timed cover and attributable mining credit remain unavailable."
+    ]
+  ],
+  "source_facts": {
+    "issuer_restart_disclosure": {
+      "source": "issuer-disclosure-capture",
+      "article_id": "360044154214",
+      "signed_date": "2020-03-06",
+      "zendesk_timestamp_utc": "2020-03-08T11:20:18Z",
+      "archive_capture_utc": "2020-11-26T21:12:42Z",
+      "previous_round_108_status": 429,
+      "reported_fmex_aggregate_book_assets_usdt": 4180000,
+      "proposed_direct_withdrawal_share_of_old_assets": 0.5,
+      "proposed_remaining_share_via_contract_fee_contributions": 0.5,
+      "new_deposits_unaffected_under_proposal": true,
+      "limit": "The proposal states an aggregate book balance, a provisional withdrawal split and a conditional restart. Individual entitlements, actual posted balances and the BTCUSD_P matching-engine halt, funding and closure are unresolved."
+    },
+    "issuer_march_recovery_republication": {
+      "source": "issuer-march-recovery-republication",
+      "linked_original_article_id": "360044351974",
+      "wayback_availability_timestamp_queried": "20200312",
+      "wayback_result": "No snapshot in the availability response for that exact original URL.",
+      "rule": "Halt-time FMex contract equity excluded unrealized P&L and was converted at the March 1 market average into FUSD.",
+      "limit": "The republished notice supplies no numerical fixing, exact contract closure event or account-linked BTC credit. This corroborates the conversion basis recovered in round 112 under article 360046078873."
+    },
+    "issuer_october_interview": {
+      "source": "issuer-interview-2019-10-18",
+      "date": "2019-10-18",
+      "rule_context": "The founder described adjustable mining production under the October proposal.",
+      "limit": "The interview predates the indexed November 4 Sustainable Mining 2.0 notice and gives no executable reward schedule or postings."
+    },
+    "legal_filing": {
+      "source": "sina-pdf-2021-04-24",
+      "filing": "Yonyou Network (600588), April 2021 revised offering feedback response",
+      "pages_1_based": [
+        152,
+        153,
+        154,
+        158,
+        159
+      ],
+      "observations": "The filing records a July 2020 civil damages claim connected to FCoin, reports the case as in progress, and names February 17 in the account of FCoin closure. A contemporaneous report describes the jurisdiction transfer from Ningbo Beilun to Beijing Chaoyang.",
+      "limit": "A claim and referral supply neither a merits judgment nor a FMex BTCUSD_P settlement receipt. The public index responses yielded no scoped record linking these strategies to a closed position or credit."
+    },
+    "dated_legacy_goex_fmex_adapter": {
+      "rest": "legacy-sdk-rest",
+      "websocket": "legacy-sdk-ws",
+      "pinned_commit": "59b361522394e101ccd7555106c32f93e1c5e263",
+      "closed_order_feature_utc": "2019-10-26T14:14:08Z",
+      "rest_book_clock_fix_utc": "2019-11-18T02:56:20Z",
+      "public_depth": "REST L20/L150 reads exchange ts in milliseconds. The testnet-default WebSocket code converts depth ts to whole seconds and carries no verified sequence or checksum.",
+      "public_trades": "The wrapper reads trade ID, side, amount, price and timestamp from the public response. Its declared since argument is unused, giving no SDK historical backfill mechanism.",
+      "closed_orders": "Signed /v3/contracts/orders/closed has range, symbol, offsetId and limit filters. Parsed fields include order ID, quantity, cumulative executed quantity, limit price, fee, creation timestamp and status. It omits individual match time and execution price.",
+      "limit": "A dated schema and provenance route can help identify an archived response. These files supply neither dated order/book messages nor settlement, funding and reward records. They do not establish FMZ bridge parity or recover the #358 helper."
+    }
+  },
+  "source_receipts": {
+    "issuer-disclosure-capture": {
+      "url": "https://web.archive.org/web/20201126211242id_/https://fnotice.zendesk.com/hc/zh-cn/articles/360044154214-FCoin-FMex%E6%95%B0%E6%8D%AE%E6%8A%AB%E9%9C%B2%E5%8F%8A%E9%87%8D%E5%90%AF%E8%BF%9B%E5%B1%95%E5%85%AC%E5%91%8A",
+      "final_url": "https://web.archive.org/web/20201126211242id_/https://fnotice.zendesk.com/hc/zh-cn/articles/360044154214-FCoin-FMex%E6%95%B0%E6%8D%AE%E6%8A%AB%E9%9C%B2%E5%8F%8A%E9%87%8D%E5%90%AF%E8%BF%9B%E5%B1%95%E5%85%AC%E5%91%8A",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 31309,
+      "sha256": "4e80fc4ca78ba39cade43105d5eda058fd23fa17d883db3c89a3ca087771194b",
+      "pdf_signature": false
+    },
+    "issuer-march-recovery-republication": {
+      "url": "https://www.odaily.news/zh-CN/newsflash/185231",
+      "final_url": "https://www.odaily.news/zh-CN/newsflash/185231",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 157514,
+      "sha256": "d423da8c1d9fb9bf03bdda26b2695ca9ba90cb1e87fda54b35df79ec9a93ff9f",
+      "pdf_signature": false
+    },
+    "issuer-march-linked": {
+      "url": "https://fcoin.zendesk.com/hc/zh-cn/articles/360044351974",
+      "final_url": "https://fcoin.zendesk.com/hc/zh-cn/articles/360044351974",
+      "status": 403,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 5530,
+      "sha256": "f359064096768036bb56a40e09c52463456ba9b955b33c5a8e4511818db6aeae",
+      "pdf_signature": false
+    },
+    "issuer-march-linked-capture-index": {
+      "url": "https://archive.org/wayback/available?url=https%3A%2F%2Ffcoin.zendesk.com%2Fhc%2Fzh-cn%2Farticles%2F360044351974&timestamp=20200312",
+      "final_url": "https://archive.org/wayback/available?url=https%3A%2F%2Ffcoin.zendesk.com%2Fhc%2Fzh-cn%2Farticles%2F360044351974&timestamp=20200312",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 118,
+      "sha256": "d1f45346e9dd949a8edea38392dc8a7de5c44911f8b0f58afc80b76dca16ac1b",
+      "pdf_signature": false
+    },
+    "issuer-interview-2019-10-18": {
+      "url": "https://www.xsgou.com/coin/2019/1018/165691.html",
+      "final_url": "https://www.xsgou.com/coin/2019/1018/165691.html",
+      "status": 200,
+      "content_type": "text/html",
+      "bytes": 30185,
+      "sha256": "53a2401b8b58559dd28d8a63ce0ed62914056171c338794cf428da592997c29b",
+      "pdf_signature": false
+    },
+    "legal-report": {
+      "url": "https://www.jiemian.com/article/4725154.html",
+      "final_url": "https://www.jiemian.com/article/4725154.html",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 90112,
+      "sha256": "7bc7ed6ae422990da4f04cb248db04b414d9e997c9d368f522c8a2e515328e9d",
+      "pdf_signature": false
+    },
+    "court-disclosure-announcement": {
+      "url": "https://static.cninfo.com.cn/finalpage/2020-09-26/1208497480.PDF",
+      "final_url": "https://static.cninfo.com.cn/finalpage/2020-09-26/1208497480.PDF",
+      "status": 200,
+      "content_type": "application/pdf",
+      "bytes": 172431,
+      "sha256": "9eca1cad2702ef132bd047da257d466cfc156b87cadf50d3c2d016adaefc0692",
+      "pdf_signature": true
+    },
+    "sina-2021-04-24": {
+      "url": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=7111567&stockid=600588",
+      "final_url": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=7111567&stockid=600588",
+      "status": 200,
+      "content_type": "text/html; charset=gbk",
+      "bytes": 491221,
+      "sha256": "336d533fafac50f6d917681ec98ea9a586a72f2bcdceb602d7bf23deee8eec75",
+      "pdf_signature": false
+    },
+    "sina-pdf-2021-04-24": {
+      "url": "https://file.finance.sina.com.cn/211.154.219.97:9494/MRGG/CNSESH_STOCK/2021/2021-4/2021-04-24/7111567.PDF",
+      "final_url": "https://file.finance.sina.com.cn/211.154.219.97:9494/MRGG/CNSESH_STOCK/2021/2021-4/2021-04-24/7111567.PDF",
+      "status": 200,
+      "content_type": "application/pdf",
+      "bytes": 3191212,
+      "sha256": "625ae6d110b720a8f6e68cad92a2f59dc10d0fd9216d099a03b4cc71af414eb4",
+      "pdf_signature": true
+    },
+    "sina-pdf-2020-09-05": {
+      "url": "https://file.finance.sina.com.cn/211.154.219.97:9494/MRGG/CNSESH_STOCK/2020/2020-9/2020-09-05/6592796.PDF",
+      "final_url": "https://file.finance.sina.com.cn/211.154.219.97:9494/MRGG/CNSESH_STOCK/2020/2020-9/2020-09-05/6592796.PDF",
+      "status": 200,
+      "content_type": "application/pdf",
+      "bytes": 1776769,
+      "sha256": "28a47b9d31e4d253aeeb76d7db794a5b3ad45a961f00fae84f94a9fc58cffa1c",
+      "pdf_signature": true
+    },
+    "legacy-sdk-rest": {
+      "url": "https://raw.githubusercontent.com/guotie/GoEx/59b361522394e101ccd7555106c32f93e1c5e263/fmex/fmex_swap.go",
+      "final_url": "https://raw.githubusercontent.com/guotie/GoEx/59b361522394e101ccd7555106c32f93e1c5e263/fmex/fmex_swap.go",
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 22032,
+      "sha256": "f35780aede011c2dd668bcc53d9fd7d7706338d52e7d403fd385f8f77a4efa05",
+      "pdf_signature": false
+    },
+    "legacy-sdk-ws": {
+      "url": "https://raw.githubusercontent.com/guotie/GoEx/59b361522394e101ccd7555106c32f93e1c5e263/fmex/fmex_ws.go",
+      "final_url": "https://raw.githubusercontent.com/guotie/GoEx/59b361522394e101ccd7555106c32f93e1c5e263/fmex/fmex_ws.go",
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 7912,
+      "sha256": "4e1feef7bf2e4ceb2656ed753ba1ed25367ca5062277e90145f05f1dcd490450",
+      "pdf_signature": false
+    },
+    "legacy-sdk-order-history-commit": {
+      "url": "https://api.github.com/repos/guotie/GoEx/commits/2dceae898362f8e7362352bee03f7ddab9766cd6",
+      "final_url": "https://api.github.com/repos/guotie/GoEx/commits/2dceae898362f8e7362352bee03f7ddab9766cd6",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 15238,
+      "sha256": "2c4d38004e4afabc6835148684a1c34d3950962c9e9c827d27dfceddcd07e47d",
+      "pdf_signature": false
+    },
+    "legacy-sdk-rest-clock-commit": {
+      "url": "https://api.github.com/repos/guotie/GoEx/commits/f16e932851edf1963b56eab2aa959ce6b6976053",
+      "final_url": "https://api.github.com/repos/guotie/GoEx/commits/f16e932851edf1963b56eab2aa959ce6b6976053",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 5651,
+      "sha256": "af9ddf59adcae457922951a1c695e2f041b933ea99e120a4e4c5dd9ec5f2f741",
+      "pdf_signature": false
+    },
+    "legacy-sdk-tree": {
+      "url": "https://api.github.com/repos/guotie/GoEx/contents/fmex?ref=59b361522394e101ccd7555106c32f93e1c5e263",
+      "final_url": "https://api.github.com/repos/guotie/GoEx/contents/fmex?ref=59b361522394e101ccd7555106c32f93e1c5e263",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 3716,
+      "sha256": "ee7c53c206a908e169f40f2a7600767af83a74afeeab5012340baeb54927602b",
+      "pdf_signature": false
+    },
+    "sse-2020-09-05": {
+      "url": "https://static.sse.com.cn/disclosure/listedinfo/announcement/c/2020-09-05/600588_20200905_16.pdf",
+      "final_url": "https://static.sse.com.cn/disclosure/listedinfo/announcement/c/2020-09-05/600588_20200905_16.pdf",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 7373,
+      "sha256": "079b094041ab0107fb7c51c42e35bf16604bc922263140e77b4a5a05c83a93d8",
+      "pdf_signature": false
+    },
+    "sse-2020-09-26": {
+      "url": "https://static.sse.com.cn/disclosure/listedinfo/announcement/c/2020-09-26/600588_20200926_2.pdf",
+      "final_url": "https://static.sse.com.cn/disclosure/listedinfo/announcement/c/2020-09-26/600588_20200926_2.pdf",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 7373,
+      "sha256": "079b094041ab0107fb7c51c42e35bf16604bc922263140e77b4a5a05c83a93d8",
+      "pdf_signature": false
+    },
+    "sse-2021-04-24": {
+      "url": "https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2021-04-24/600588_20210424_2.pdf",
+      "final_url": "https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2021-04-24/600588_20210424_2.pdf",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 7373,
+      "sha256": "079b094041ab0107fb7c51c42e35bf16604bc922263140e77b4a5a05c83a93d8",
+      "pdf_signature": false
+    },
+    "sse-2021-07-22": {
+      "url": "https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2021-07-22/600588_20210722_2_tTA72EFn.pdf",
+      "final_url": "https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2021-07-22/600588_20210722_2_tTA72EFn.pdf",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 7373,
+      "sha256": "fe7553e5895b13609421548b7eb4b7709c3979a72978448c1ab5be89234d64ad",
+      "pdf_signature": false
+    },
+    "sse-2021-09-04": {
+      "url": "https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2021-09-04/600588_20210904_6_oRCzoa8L.pdf",
+      "final_url": "https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2021-09-04/600588_20210904_6_oRCzoa8L.pdf",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 7373,
+      "sha256": "079b094041ab0107fb7c51c42e35bf16604bc922263140e77b4a5a05c83a93d8",
+      "pdf_signature": false
+    },
+    "court-case-db": {
+      "url": "https://rmfyalk.court.gov.cn/",
+      "final_url": "https://rmfyalk.court.gov.cn/",
+      "status": 200,
+      "content_type": "text/html",
+      "bytes": 8555,
+      "sha256": "e6cd8f9ab0f0a450b780f4e45984439bea7b8e98870ef276dbfb5a1c7929b718",
+      "pdf_signature": false
+    },
+    "court-judgments-db": {
+      "url": "https://wenshu.court.gov.cn/",
+      "final_url": "https://wenshu.court.gov.cn/",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 22309,
+      "sha256": "5fea658f6607d8e025cef527a0d5bc5c05f2fe9d38b7c317846186ca0c4f11d9",
+      "pdf_signature": false
+    },
+    "court-insolvency-db": {
+      "url": "https://pccz.court.gov.cn/pcajxxw/index/xxwsy",
+      "final_url": "https://pccz.court.gov.cn/pcajxxw/index/xxwsy",
+      "status": 200,
+      "content_type": "text/html;charset=UTF-8",
+      "bytes": 228272,
+      "sha256": "95c6d371844285360ed2825c620df25ef7ebd5adec48a2f85cd6a9ff11e5f55c",
+      "pdf_signature": false
+    }
+  },
+  "next_evidence": "Locate an existing dated public native BTCUSD_P event and account-reconciliation archive joining market sequence, admitted order, fills, fees, funding, terminal position and attributable reward or FUSD debit/BTC credit. Recover original #10/#11 bands, the issuer's March 1 fixing and the pinned #358 four-slot helper before scoring the relevant variants.",
+  "reproduction": "Run python verify_round127_fmex.py --captures <capture-folder> --output <report.json> with pypdf and beautifulsoup4 installed. The verifier checks captured bytes and relevant fields against local HTTP receipts. Capture commands are python collect_round127_fmex.py and python collect_round127_fmex_sdk.py.",
+  "results": [],
+  "exclusions": []
+}

@@ -1,0 +1,356 @@
+{
+  "schema": "fmz_cross_venue_source_and_early_market_diagnostic_v1",
+  "coverage": [
+    [
+      4807,
+      "Pending \u00b7 earlier native BTC/CNY captures lack paired executable depth",
+      "The January 29, 2017 OKCoin China homepage retained a last price of CNY 6,374.00. Huobi\u2019s BTC/CNY book page captured 6m55s earlier has empty sides, as does OKCoin\u2019s February 15 market page. The earliest GitHub version has identical order branches and parameter values. Inventory, paired quotes with sizes, fills and unwind remain unverified."
+    ],
+    [
+      5141,
+      "Pending \u00b7 same-author unit convention and local retry boundary verified",
+      "Two dated editions of the author\u2019s Boll+MABoll sibling use available quote cash for native FMZ market buys and base stocks for market sells. The January 2020 source mirrored on Gitee retains both missing imports. Offline fixtures show a false result can still produce a hedge row, and a failure during notification can lead to a repeated request. The original wrappers, upstream balance history and matched venue fills and fees remain unverified."
+    ]
+  ],
+  "results": [],
+  "strategy_4807": {
+    "git_history_first_revision": "5ac7b446ef37b75852fe99200919ab213bab0cee",
+    "git_history_first_revision_utc": "2018-12-08T04:40:55Z",
+    "old_code_equals_pinned": true,
+    "six_exported_argument_values_equal": true,
+    "source_body_sha256": "49011090fefe430b2c37c522b7637b4af8849c1d482a6e6f864a5342f8607434",
+    "orders": [
+      {
+        "direction": 1,
+        "ordered_calls": [
+          "Huobi Sell via Go",
+          "OKCoin Buy directly"
+        ]
+      },
+      {
+        "direction": 2,
+        "ordered_calls": [
+          "Huobi Buy via Go",
+          "OKCoin Sell directly"
+        ]
+      }
+    ],
+    "reverse_branch": "Runs only when the first branch made no submission in that polling cycle. Uses current quotes, inventory and its own threshold, with no linkage to earlier order IDs or fill sizes.",
+    "active_fill_acknowledgement_or_cancel": false,
+    "okcoin_home_capture_utc": "2017-01-29T11:14:47Z",
+    "okcoin_cny_home_last_price": "6374.00",
+    "okcoin_home_price_clock": "Archive retrieval timestamp only. The last-price HTML value has no independent event timestamp, price levels or sizes.",
+    "huobi_book_capture_utc": "2017-01-29T11:07:52Z",
+    "huobi_book_capture_precedes_okcoin_seconds": 415,
+    "huobi_book_rows": {
+      "buy_box": 0,
+      "sell_box": 0
+    },
+    "okcoin_market_capture_utc": "2017-02-15T08:56:58Z",
+    "okcoin_market_rows": {
+      "depth_buy_context": 0,
+      "depth_sell_context": 0
+    },
+    "asset_boundary": "OKCoin identifies the versioned pushmarket.js asset and Huobi identifies a client depth module. The chosen public archive indexes do not list these versioned depth scripts. That result does not establish archive-wide absence.",
+    "fmz_history_boundary": "Four exact 300-second requests around publication returned instrument not found, two per venue. These are bounded route responses."
+  },
+  "strategy_5141": {
+    "git_history_first_revision": "276639d2f093ece1c8d933c9368b87985cbf2fdb",
+    "git_history_first_revision_utc": "2020-01-02T09:51:10Z",
+    "author_sibling_publisher": "https://www.fmz.com/strategy/146391",
+    "author_sibling_git_2019_utc": "2019-07-09T04:09:54Z",
+    "author_sibling_git_2020_utc": "2020-06-04T08:20:35Z",
+    "author_sibling_amount_expressions": {
+      "git-boll-2019": {
+        "market_buy_amounts": [
+          "account.Balance",
+          "account.Balance*0.1"
+        ],
+        "market_sell_amounts": [
+          "account.Stocks",
+          "account.Stocks*0.1"
+        ]
+      },
+      "git-boll-2020": {
+        "market_buy_amounts": [
+          "account.Balance*0.1"
+        ],
+        "market_sell_amounts": [
+          "account.Stocks*0.1"
+        ]
+      }
+    },
+    "source_tree_entries": 329,
+    "mirror_equals_earliest_export": true,
+    "offline_false_return": {
+      "synthetic": true,
+      "buy_wrapper_return": false,
+      "calls": [
+        [
+          "ETH",
+          -0.5
+        ]
+      ],
+      "notifications": [
+        "WeChat",
+        "DingTalk"
+      ],
+      "persisted_hedge_rows": [
+        [
+          "ETH",
+          -0.5,
+          0,
+          "offline"
+        ]
+      ]
+    },
+    "offline_notification_retry": {
+      "synthetic": true,
+      "buy_wrapper_return": false,
+      "calls": [
+        [
+          "ETH",
+          -0.5
+        ],
+        [
+          "ETH",
+          -0.5
+        ]
+      ],
+      "notifications": [
+        "WeChat",
+        "WeChat",
+        "DingTalk"
+      ],
+      "persisted_hedge_rows": [
+        [
+          "ETH",
+          -0.5,
+          0,
+          "offline"
+        ]
+      ]
+    },
+    "unit_boundary": "The sibling uses native FMZ methods. It provides a same-author quote/base convention without identifying the actual Huobiapi implementation, its order type, price conversion or handling of signed input.",
+    "retry_boundary": "The fixture explicitly closes the failed sqlite connection to roll back its transaction before retry. It tests the caller\u2019s lack of a durable admission receipt, without assuming wrapper idempotency or real venue acceptance."
+  },
+  "sources": {
+    "fmz-5141": {
+      "url": "https://www.fmz.com/strategy/178194",
+      "status": 200,
+      "final_url": "https://www.fmz.com/strategy/178194",
+      "bytes": 691554,
+      "sha256": "dffeb587f354b4443436850f2686c60be2b746e9a0253afb376db53c4b9e12a4"
+    },
+    "fmz-author-5141": {
+      "url": "https://www.fmz.com/user/1530bf1b64a9dcb0ce2ccd49a4ec23f0",
+      "status": 200,
+      "final_url": "https://www.fmz.com/user/1530bf1b64a9dcb0ce2ccd49a4ec23f0",
+      "bytes": 482725,
+      "sha256": "885d11f31f76f8b8b60d88744b0eac66d24ebaef73c2a101582a3d6b1423e159"
+    },
+    "fmz-boll": {
+      "url": "https://www.fmz.com/strategy/146391",
+      "status": 200,
+      "final_url": "https://www.fmz.com/strategy/146391",
+      "bytes": 731578,
+      "sha256": "7265836943e8324bbe8f69a386cf147af9c712b1b7678c14275af100b7a9a842"
+    },
+    "fmz-market-maker": {
+      "url": "https://www.fmz.com/strategy/146238",
+      "status": 200,
+      "final_url": "https://www.fmz.com/strategy/146238",
+      "bytes": 689071,
+      "sha256": "6484ce96681fae4c8477c163ae6e78baec29fa8ff23c1272d94a4d24574ed39a"
+    },
+    "git-history-5141": {
+      "url": "https://api.github.com/repos/fmzquant/strategies/commits?per_page=30&path=%E7%AE%80%E5%8D%95%E7%9A%84%E5%81%9A%E5%B8%82%E5%AF%B9%E5%86%B2%E5%8A%9F%E8%83%BD.md",
+      "status": 200,
+      "final_url": "https://api.github.com/repos/fmzquant/strategies/commits?per_page=30&path=%E7%AE%80%E5%8D%95%E7%9A%84%E5%81%9A%E5%B8%82%E5%AF%B9%E5%86%B2%E5%8A%9F%E8%83%BD.md",
+      "bytes": 2812,
+      "sha256": "5ec529dedd8fd10a6ca38c375d3f34de2e3f967467d7b54e1798e45a8c580da7"
+    },
+    "git-5141-old-tree": {
+      "url": "https://api.github.com/repos/fmzquant/strategies/git/trees/276639d2f093ece1c8d933c9368b87985cbf2fdb?recursive=1",
+      "status": 200,
+      "final_url": "https://api.github.com/repos/fmzquant/strategies/git/trees/276639d2f093ece1c8d933c9368b87985cbf2fdb?recursive=1",
+      "bytes": 82701,
+      "sha256": "47950107d6afb1cfce6da14219e0c99529b755c903e5a66c284f8a3dff603623"
+    },
+    "git-5141-old": {
+      "url": "https://raw.githubusercontent.com/fmzquant/strategies/276639d2f093ece1c8d933c9368b87985cbf2fdb/%E7%AE%80%E5%8D%95%E7%9A%84%E5%81%9A%E5%B8%82%E5%AF%B9%E5%86%B2%E5%8A%9F%E8%83%BD.md",
+      "status": 200,
+      "final_url": "https://raw.githubusercontent.com/fmzquant/strategies/276639d2f093ece1c8d933c9368b87985cbf2fdb/%E7%AE%80%E5%8D%95%E7%9A%84%E5%81%9A%E5%B8%82%E5%AF%B9%E5%86%B2%E5%8A%9F%E8%83%BD.md",
+      "bytes": 3207,
+      "sha256": "413ef09e9c263560a7d0be125ba5d5dab07aa3cb16d927859c27406d1a3a24e0"
+    },
+    "git-pinned-5141": {
+      "url": "https://raw.githubusercontent.com/fmzquant/strategies/7853bb2bf262c4567ac238d3552d97f0e50cb801/%E7%AE%80%E5%8D%95%E7%9A%84%E5%81%9A%E5%B8%82%E5%AF%B9%E5%86%B2%E5%8A%9F%E8%83%BD.md",
+      "status": 200,
+      "final_url": "https://raw.githubusercontent.com/fmzquant/strategies/7853bb2bf262c4567ac238d3552d97f0e50cb801/%E7%AE%80%E5%8D%95%E7%9A%84%E5%81%9A%E5%B8%82%E5%AF%B9%E5%86%B2%E5%8A%9F%E8%83%BD.md",
+      "bytes": 3196,
+      "sha256": "7ad9ece11b07d423ba777d502ed1f5a029e4282a498784b33fe3b67b2ac7911b"
+    },
+    "gitee-mirror-5141": {
+      "url": "https://gitee.com/hebrt/strategies/raw/master/%E7%AE%80%E5%8D%95%E7%9A%84%E5%81%9A%E5%B8%82%E5%AF%B9%E5%86%B2%E5%8A%9F%E8%83%BD.md",
+      "status": 200,
+      "final_url": "https://raw.giteeusercontent.com/hebrt/strategies/raw/master/%E7%AE%80%E5%8D%95%E7%9A%84%E5%81%9A%E5%B8%82%E5%AF%B9%E5%86%B2%E5%8A%9F%E8%83%BD.md?signature=Cvm_xc3Z_Eca0FKyiJTZUArf38p9IDmpsFE5lz2wj_fT8H3N8JAU4aSjbz1Kg5T_4DuoxFlZ5-X85GmztbvRCFz2T_pOHCAENJNB_VJ3I_mpAsaFtv_hkOp75jm-D7YBhLYm14wrtJ6TpM_CoPLEHkNhKHs6yL9i656shh5c56YgrRFiMXp54Lt3GCd-0sRea2-z87Bjtj8Siwa45lWuWE45JyS7HEs9wK6p6RjUKyZZHoldQUlD5T3jLXNR9_xbldE0d9OB52Cc1kElDPnooETpfLPu9N_j_Hp06-41YIbomMvyI4tIzvxJdw_E-g%3D%3D",
+      "bytes": 3207,
+      "sha256": "413ef09e9c263560a7d0be125ba5d5dab07aa3cb16d927859c27406d1a3a24e0"
+    },
+    "git-boll-history": {
+      "url": "https://api.github.com/repos/fmzquant/strategies/commits?per_page=30&path=boll%2Bmaboll.md",
+      "status": 200,
+      "final_url": "https://api.github.com/repos/fmzquant/strategies/commits?per_page=30&path=boll%2Bmaboll.md",
+      "bytes": 4170,
+      "sha256": "7f88f0c394a94747dbc9e2927c0d3b5821695f10ec808b3020cabdac59cddfdc"
+    },
+    "git-boll-2019": {
+      "url": "https://raw.githubusercontent.com/fmzquant/strategies/758dab0c914f007dcb1f0b44ed7724a9a4b4ec6f/boll%2Bmaboll.md",
+      "status": 200,
+      "final_url": "https://raw.githubusercontent.com/fmzquant/strategies/758dab0c914f007dcb1f0b44ed7724a9a4b4ec6f/boll%2Bmaboll.md",
+      "bytes": 2301,
+      "sha256": "db1429ed363897304f6f503b30ccf04ef43edde9cf45b811d04a57a7601d5e91"
+    },
+    "git-boll-2020": {
+      "url": "https://raw.githubusercontent.com/fmzquant/strategies/243db7e816558a875b22361fd12a3eeb29f64d54/boll%2Bmaboll.md",
+      "status": 200,
+      "final_url": "https://raw.githubusercontent.com/fmzquant/strategies/243db7e816558a875b22361fd12a3eeb29f64d54/boll%2Bmaboll.md",
+      "bytes": 2342,
+      "sha256": "da5e5ca01a66ffc038cb5808206d5a685c4054fdd2cfc62fc143b57c63790498"
+    },
+    "fmz-4807": {
+      "url": "https://www.fmz.com/strategy/30573",
+      "status": 200,
+      "final_url": "https://www.fmz.com/strategy/30573",
+      "bytes": 750997,
+      "sha256": "28bc37a1304eb6b9e787242ab52572ddbf705d1af29ed179777a287b23530889"
+    },
+    "git-history-4807": {
+      "url": "https://api.github.com/repos/fmzquant/strategies/commits?per_page=30&path=%E6%AF%94%E7%89%B9%E5%B8%81%E7%8E%B0%E8%B4%A7%E9%98%B6%E6%A2%AF%E5%B7%AE%E4%BB%B7%E5%AF%B9%E5%86%B2.md",
+      "status": 200,
+      "final_url": "https://api.github.com/repos/fmzquant/strategies/commits?per_page=30&path=%E6%AF%94%E7%89%B9%E5%B8%81%E7%8E%B0%E8%B4%A7%E9%98%B6%E6%A2%AF%E5%B7%AE%E4%BB%B7%E5%AF%B9%E5%86%B2.md",
+      "bytes": 2812,
+      "sha256": "c9cf358909df303d174bb0427888aa033e8e2b0ded04238790a7981e39e537e7"
+    },
+    "git-4807-old": {
+      "url": "https://raw.githubusercontent.com/fmzquant/strategies/5ac7b446ef37b75852fe99200919ab213bab0cee/%E6%AF%94%E7%89%B9%E5%B8%81%E7%8E%B0%E8%B4%A7%E9%98%B6%E6%A2%AF%E5%B7%AE%E4%BB%B7%E5%AF%B9%E5%86%B2.md",
+      "status": 200,
+      "final_url": "https://raw.githubusercontent.com/fmzquant/strategies/5ac7b446ef37b75852fe99200919ab213bab0cee/%E6%AF%94%E7%89%B9%E5%B8%81%E7%8E%B0%E8%B4%A7%E9%98%B6%E6%A2%AF%E5%B7%AE%E4%BB%B7%E5%AF%B9%E5%86%B2.md",
+      "bytes": 18530,
+      "sha256": "ef6b23b7f629b5e5e9476cfcc612e7f1bc564920179dd5c04554dcc4f9ccd00f"
+    },
+    "git-pinned-4807": {
+      "url": "https://raw.githubusercontent.com/fmzquant/strategies/7853bb2bf262c4567ac238d3552d97f0e50cb801/%E6%AF%94%E7%89%B9%E5%B8%81%E7%8E%B0%E8%B4%A7%E9%98%B6%E6%A2%AF%E5%B7%AE%E4%BB%B7%E5%AF%B9%E5%86%B2.md",
+      "status": 200,
+      "final_url": "https://raw.githubusercontent.com/fmzquant/strategies/7853bb2bf262c4567ac238d3552d97f0e50cb801/%E6%AF%94%E7%89%B9%E5%B8%81%E7%8E%B0%E8%B4%A7%E9%98%B6%E6%A2%AF%E5%B7%AE%E4%BB%B7%E5%AF%B9%E5%86%B2.md",
+      "bytes": 18530,
+      "sha256": "ad0bc27bd7f17da91b102207736ded174081ddccd08b749997f70094242df436"
+    },
+    "git-4807-latest-mirror": {
+      "url": "https://raw.githubusercontent.com/fmzquant/strategies/c8182b234935139452bb0fc259bd4c19ffc7b580/%E6%AF%94%E7%89%B9%E5%B8%81%E7%8E%B0%E8%B4%A7%E9%98%B6%E6%A2%AF%E5%B7%AE%E4%BB%B7%E5%AF%B9%E5%86%B2.md",
+      "status": 200,
+      "final_url": "https://raw.githubusercontent.com/fmzquant/strategies/c8182b234935139452bb0fc259bd4c19ffc7b580/%E6%AF%94%E7%89%B9%E5%B8%81%E7%8E%B0%E8%B4%A7%E9%98%B6%E6%A2%AF%E5%B7%AE%E4%BB%B7%E5%AF%B9%E5%86%B2.md",
+      "bytes": 18530,
+      "sha256": "ad0bc27bd7f17da91b102207736ded174081ddccd08b749997f70094242df436"
+    },
+    "january29-home": {
+      "url": "https://web.archive.org/web/20170129111447id_/https://www.okcoin.cn/",
+      "status": 200,
+      "final_url": "https://web.archive.org/web/20170129111447id_/https://www.okcoin.cn/",
+      "bytes": 48293,
+      "sha256": "dd4d8221abcffc208528390c8e1863e7397f449c2ffc6af9634ee4e25c1ee699"
+    },
+    "okcoin-feb15": {
+      "url": "https://web.archive.org/web/20170215085658id_/https://www.okcoin.cn/market-btc.html",
+      "status": 200,
+      "final_url": "https://web.archive.org/web/20170215085658id_/https://www.okcoin.cn/market-btc.html",
+      "bytes": 57629,
+      "sha256": "61f467360d8fb9edc9b26a560d76f63c8b88700cfb94b515b8a9694010c8d29e"
+    },
+    "huobi-market-cny-btc-jan29": {
+      "url": "https://web.archive.org/web/20170129110752id_/https://www.huobi.com/market/cny_btc",
+      "status": 200,
+      "final_url": "https://web.archive.org/web/20170129110752id_/https://www.huobi.com/market/cny_btc",
+      "bytes": 22930,
+      "sha256": "f61000d35b73ecc5dee976fb15c03dd232bdb5c773dee45b6c5a218a5bd634e2"
+    },
+    "pushmarket-index": {
+      "url": "https://archive.org/wayback/available?url=https%3A%2F%2Fimg.okcoin.cn%2Fv_20170210004%2Fjs%2Fmarket%2Fpushmarket.js&timestamp=20170215085658",
+      "status": 200,
+      "final_url": "https://archive.org/wayback/available?url=https%3A%2F%2Fimg.okcoin.cn%2Fv_20170210004%2Fjs%2Fmarket%2Fpushmarket.js&timestamp=20170215085658",
+      "bytes": 127,
+      "sha256": "5c1e4b3187724274f502a51453c64a25c2d71fd608d41ba2c3d526fd741365f6"
+    },
+    "pushmarket-feb15": {
+      "url": "https://web.archive.org/web/20170215085658id_/https://img.okcoin.cn/v_20170210004/js/market/pushmarket.js",
+      "status": 404,
+      "final_url": "https://web.archive.org/web/20170215085658id_/https://img.okcoin.cn/v_20170210004/js/market/pushmarket.js",
+      "bytes": 4655,
+      "sha256": "7c372dc4ddc987f8985ba39c03c392d1ec47526e2cfcbf756ada8e2691915d23"
+    },
+    "huobi-depth-module-index": {
+      "url": "https://archive.org/wayback/available?url=https%3A%2F%2Fstatic.huobi.com%2Fexchange%2Fdist%2Fscript%2Fdev%2Fpage_trade_depth.js%3Fhbver%3D2017012501&timestamp=20170129110752",
+      "status": 200,
+      "final_url": "https://archive.org/wayback/available?url=https%3A%2F%2Fstatic.huobi.com%2Fexchange%2Fdist%2Fscript%2Fdev%2Fpage_trade_depth.js%3Fhbver%3D2017012501&timestamp=20170129110752",
+      "bytes": 228,
+      "sha256": "39fa2dae36855e94e0ed28b07cea8ea8b1d80de5e3712e5a105fc728f33e7761"
+    },
+    "huobi-depth-module-bare-index": {
+      "url": "https://archive.org/wayback/available?url=https%3A%2F%2Fstatic.huobi.com%2Fexchange%2Fdist%2Fscript%2Fdev%2Fpage_trade_depth.js&timestamp=20170129110752",
+      "status": 200,
+      "final_url": "https://archive.org/wayback/available?url=https%3A%2F%2Fstatic.huobi.com%2Fexchange%2Fdist%2Fscript%2Fdev%2Fpage_trade_depth.js&timestamp=20170129110752",
+      "bytes": 137,
+      "sha256": "20562ad7c132a315bf9b3e474e57f7b0948b3811a8d1c0735eb29003e9c41c4e"
+    },
+    "w-huobi-depth-jan": {
+      "url": "https://archive.org/wayback/available?url=https%3A%2F%2Fapi.huobi.com%2Fstaticmarket%2Fdepth_btc_json.js&timestamp=20170106155755",
+      "status": 200,
+      "final_url": "https://archive.org/wayback/available?url=https%3A%2F%2Fapi.huobi.com%2Fstaticmarket%2Fdepth_btc_json.js&timestamp=20170106155755",
+      "bytes": 303,
+      "sha256": "f0ffe0efa2165fdb95d850ce31722325c72ce4c219e93c37aa387383a3c48eb3"
+    },
+    "w-okcoin-index-jan": {
+      "url": "https://archive.org/wayback/available?url=https%3A%2F%2Fwww.okcoin.cn%2Fmarket-btc.html&timestamp=20170106155755",
+      "status": 200,
+      "final_url": "https://archive.org/wayback/available?url=https%3A%2F%2Fwww.okcoin.cn%2Fmarket-btc.html&timestamp=20170106155755",
+      "bytes": 273,
+      "sha256": "203b0797a1076d31d01b4f1894edbc3bc6a28105ff4a20da71f0bd84a40cb2b6"
+    },
+    "w-okcoin-book-jan": {
+      "url": "https://archive.org/wayback/available?url=https%3A%2F%2Fwww.okcoin.cn%2Fapi%2Fv1%2Fdepth.do%3Fsymbol%3Dbtc_cny&timestamp=20170106155755",
+      "status": 200,
+      "final_url": "https://archive.org/wayback/available?url=https%3A%2F%2Fwww.okcoin.cn%2Fapi%2Fv1%2Fdepth.do%3Fsymbol%3Dbtc_cny&timestamp=20170106155755",
+      "bytes": 120,
+      "sha256": "46da4e856083d7df35cc3702b476f85790ec152b1f2b37c4f85e59f288c2311f"
+    },
+    "feeder-fmz-okcoin-pre-date": {
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=OKCoin&depth=5&trades=1&custom=0&period=1000&symbol=BTC_CNY&from=1483660800&to=1483661100",
+      "status": 500,
+      "final_url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=OKCoin&depth=5&trades=1&custom=0&period=1000&symbol=BTC_CNY&from=1483660800&to=1483661100",
+      "bytes": 25,
+      "sha256": "6d20ecbb3a39a939e115d63e351446b77f2eaa5f3a43ee92dac7898f72c2ec1b"
+    },
+    "feeder-fmz-okcoin-post-date": {
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=OKCoin&depth=5&trades=1&custom=0&period=1000&symbol=BTC_CNY&from=1483718400&to=1483718700",
+      "status": 500,
+      "final_url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=OKCoin&depth=5&trades=1&custom=0&period=1000&symbol=BTC_CNY&from=1483718400&to=1483718700",
+      "bytes": 25,
+      "sha256": "6d20ecbb3a39a939e115d63e351446b77f2eaa5f3a43ee92dac7898f72c2ec1b"
+    },
+    "feeder-fmz-huobi-pre-date": {
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Huobi&depth=5&trades=1&custom=0&period=1000&symbol=BTC_CNY&from=1483660800&to=1483661100",
+      "status": 500,
+      "final_url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Huobi&depth=5&trades=1&custom=0&period=1000&symbol=BTC_CNY&from=1483660800&to=1483661100",
+      "bytes": 24,
+      "sha256": "8759fbfc862a8feb1018240b4520f9118903e6d2d0609491fa7c4d802bc116ce"
+    },
+    "feeder-fmz-huobi-post-date": {
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Huobi&depth=5&trades=1&custom=0&period=1000&symbol=BTC_CNY&from=1483718400&to=1483718700",
+      "status": 500,
+      "final_url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Huobi&depth=5&trades=1&custom=0&period=1000&symbol=BTC_CNY&from=1483718400&to=1483718700",
+      "bytes": 24,
+      "sha256": "8759fbfc862a8feb1018240b4520f9118903e6d2d0609491fa7c4d802bc116ce"
+    }
+  }
+}

@@ -1,0 +1,382 @@
+{
+  "id": 2954,
+  "coverage": [
+    [
+      2954,
+      "Tested \u00b7 full historical BTC opening-gap cycle",
+      "The separately budgeted October 2\u20139 window with authored weekly and To Date controls modeled one fully closed 1.786 BTC long. Both exchange-clock price rules give the same fills. Gross, modeled fees, historical funding and realized drawdown are linked to the verified row. The separate evidence also reports minute-mark drawdown. Three other windows remain diagnostic."
+    ]
+  ],
+  "results": [
+    {
+      "id": 2954,
+      "period": "2023-10-02 to 2023-10-09 UTC",
+      "group": "Pine / ZigZag opening-gap model",
+      "market": "Binance USD-M BTCUSDT perpetual",
+      "quote_currency": "USDT",
+      "exit": "Authored To Date market close",
+      "trades": 1,
+      "unsettled": 0,
+      "gross_wins": 0,
+      "fee_wins": 0,
+      "net_wins": 0,
+      "gross": -143.2372,
+      "fees": 39.92252944,
+      "after_fees": -183.15972944,
+      "execution": 0.0,
+      "funding": -10.502503266853848,
+      "net": -193.66223270685384,
+      "gross_dd": 143.2372,
+      "fee_dd": 183.15972944,
+      "net_dd": 193.66223270685384,
+      "net_dd_pct": 0.003873244654137077,
+      "realized_gross": -143.2372,
+      "realized_after_fees": -183.15972944,
+      "realized_net": -193.66223270685384,
+      "interval": "1d decision / 40 ms model",
+      "archive_interval": "Trade and BBO events / 1m marks",
+      "order_family": "Stop entry + date-based close",
+      "pine_source_version": 2
+    }
+  ],
+  "qualifying_case_sha256": "7afeb751cb4f4813bdb60e29396fedb854d201799fd3a76a287d6438ab729e47",
+  "child_plan_sha256": "a9c0f712a38b2eb760b9b7602411269eb41d6b3858421ff043eb452c92e688d3",
+  "initial_prequote_screen_sha256": "c1c605f781d393369edd6240099400e262ea86362191de876b91f8f6fed55d5f",
+  "independent_review_sha256": {
+    "october2954-official-4bp.json": "0b2b17a60440dbc163bb218d7c1147153f5a38173426f70c38754d91f5578362",
+    "october2954-official-5bp.json": "d74483aae188784cbbc6a35bafc39de4fed29a2b8f9f0f5e6d19cc43ef462f85",
+    "october2954-chronology-audit.json": "486e80530c4a30188b0cc67a2fcffd8bc3ca1493af8e6e4ca12dc4c17fce9435"
+  },
+  "fee_model_rate": "0.0004",
+  "fee_sensitivity_rate": "0.0005",
+  "net_at_5_bp_usdt": "-203.6428650668538484630",
+  "minimum_held_mark": "27162.12949084",
+  "entry_initial_margin_10pct": "4997.4780400000000",
+  "drawdown_model": "Workbook uses realized P&L at the close. This report also retains sampled peak-to-valley drawdown from the official minute marks, fill fees and funding events.",
+  "sampled_marked_drawdown": {
+    "gross_usdt": "2330.19420000000",
+    "after_fees_usdt": "2330.194200000000000",
+    "net_usdt": "2333.1801958769745730208",
+    "net_fraction": "0.04583339328478585376336098411"
+  },
+  "funding_archive_sha256": "03105cc140150bffca834bcccbddc6cfee245e079d2df1759653243bd6e92448",
+  "mark_archive_sha256": "515848caafbd72c51e60fada274af8fff339f74fb80fa9ca22e28e2837e2aaee",
+  "prior_funding_api_sha256": "95ef243586f163c1121a8f1ef3cfdb9c22ef8e0a83a4b7a46f67ac47a96d2984",
+  "funding_events": {
+    "1696204800000": {
+      "rate": "0.00005831",
+      "mark": "27981.40000000",
+      "mark_source": "official minute mark open",
+      "held": false,
+      "within_15_seconds": true,
+      "cashflow": "-2.9140294451240000000",
+      "cashflow_range": [
+        "-2.9151125183880000000",
+        "-2.9128946289043952610"
+      ]
+    },
+    "1696233600000": {
+      "rate": "0.00000728",
+      "mark": "28299",
+      "mark_source": "official minute mark open",
+      "held": true,
+      "within_15_seconds": false,
+      "cashflow": "-0.36794586192",
+      "cashflow_range": [
+        "-0.36819290144",
+        "-0.3676778658769427120"
+      ]
+    },
+    "1696262400000": {
+      "rate": "-0.00001477",
+      "mark": "28027.05361569",
+      "mark_source": "official minute mark open",
+      "held": true,
+      "within_15_seconds": false,
+      "cashflow": "0.7393318132800819618",
+      "cashflow_range": [
+        "0.7384248380241208602",
+        "0.7396601391900000000"
+      ]
+    },
+    "1696291200000": {
+      "rate": "0.00004172",
+      "mark": "27478.28842745",
+      "mark_source": "official minute mark open",
+      "held": true,
+      "within_15_seconds": false,
+      "cashflow": "-2.0474600290430802040",
+      "cashflow_range": [
+        "-2.0492640798000000000",
+        "-2.0474533673853454776"
+      ]
+    },
+    "1696320000000": {
+      "rate": "0.00001667",
+      "mark": "27528",
+      "mark_source": "official minute mark open",
+      "held": true,
+      "within_15_seconds": false,
+      "cashflow": "-0.81958068336",
+      "cashflow_range": [
+        "-0.8199826137300000000",
+        "-0.8195449562160000000"
+      ]
+    },
+    "1696348800000": {
+      "rate": "0.00002500",
+      "mark": "27334.74590842",
+      "mark_source": "official minute mark open",
+      "held": true,
+      "within_15_seconds": false,
+      "cashflow": "-1.2204964048109530000",
+      "cashflow_range": [
+        "-1.2204964048109530000",
+        "-1.2197678869881770000"
+      ]
+    },
+    "1696377600000": {
+      "rate": "0.00006031",
+      "mark": "27414.53297070",
+      "mark_source": "official minute mark open",
+      "held": true,
+      "within_15_seconds": false,
+      "cashflow": "-2.9529196834647697620",
+      "cashflow_range": [
+        "-2.9529606666231021656",
+        "-2.9515568685373786818"
+      ]
+    },
+    "1696406400000": {
+      "rate": "0.00006200",
+      "mark": "27441.90000000",
+      "mark_source": "official minute mark open",
+      "held": true,
+      "within_15_seconds": false,
+      "cashflow": "-3.0386964708000000000",
+      "cashflow_range": [
+        "-3.03870754400",
+        "-3.0380902638019681600"
+      ]
+    },
+    "1696435200000": {
+      "rate": "-0.00002857",
+      "mark": "27390.15863004",
+      "mark_source": "official minute mark open",
+      "held": true,
+      "within_15_seconds": false,
+      "cashflow": "1.3976107820595936408",
+      "cashflow_range": [
+        "1.3974671758678394048",
+        "1.3978374074920000000"
+      ]
+    },
+    "1696464000000": {
+      "rate": "-0.00003807",
+      "mark": "27764.37527255",
+      "mark_source": "official minute mark open",
+      "held": true,
+      "within_15_seconds": false,
+      "cashflow": "1.8877837231939976010",
+      "cashflow_range": [
+        "1.8877089270059144838",
+        "1.8885809228220000000"
+      ]
+    },
+    "1696492800000": {
+      "rate": "-0.00004268",
+      "mark": "27595.40000000",
+      "mark_source": "official minute mark open",
+      "held": true,
+      "within_15_seconds": false,
+      "cashflow": "2.1035002061920000000",
+      "cashflow_range": [
+        "2.1029513755360000000",
+        "2.1035611873760000000"
+      ]
+    },
+    "1696521600001": {
+      "rate": "-0.00002302",
+      "mark": "27540",
+      "mark_source": "official minute mark open",
+      "held": true,
+      "within_15_seconds": false,
+      "cashflow": "1.13227184880",
+      "cashflow_range": [
+        "1.1320594020103192760",
+        "1.1331434596640000000"
+      ]
+    },
+    "1696550400000": {
+      "rate": "-0.00001106",
+      "mark": "27398.30000000",
+      "mark_source": "official minute mark open",
+      "held": true,
+      "within_15_seconds": false,
+      "cashflow": "0.5412030036280000000",
+      "cashflow_range": [
+        "0.5411101637760000000",
+        "0.54133534980"
+      ]
+    },
+    "1696579200000": {
+      "rate": "0.00001436",
+      "mark": "27626.82137179",
+      "mark_source": "official minute mark open",
+      "held": true,
+      "within_15_seconds": false,
+      "cashflow": "-0.7085439826494432584",
+      "cashflow_range": [
+        "-0.7087986703025095024",
+        "-0.7084771414579127600"
+      ]
+    },
+    "1696608000000": {
+      "rate": "-0.00003149",
+      "mark": "27926.88251099",
+      "mark_source": "official minute mark open",
+      "held": true,
+      "within_15_seconds": false,
+      "cashflow": "1.5706397090641401286",
+      "cashflow_range": [
+        "1.5705115361241702572",
+        "1.5719117424300000000"
+      ]
+    },
+    "1696636800000": {
+      "rate": "0.00002124",
+      "mark": "27917.12965385",
+      "mark_source": "official minute mark open",
+      "held": true,
+      "within_15_seconds": false,
+      "cashflow": "-1.0590262632521243640",
+      "cashflow_range": [
+        "-1.0592337788640000000",
+        "-1.0590182022799651464"
+      ]
+    },
+    "1696665600000": {
+      "rate": "0.00002849",
+      "mark": "27879.60000000",
+      "mark_source": "official minute mark open",
+      "held": true,
+      "within_15_seconds": false,
+      "cashflow": "-1.4186015899440000000",
+      "cashflow_range": [
+        "-1.4186015899440000000",
+        "-1.4184735649626724028"
+      ]
+    },
+    "1696694400000": {
+      "rate": "0.00002083",
+      "mark": "27926.79759524",
+      "mark_source": "official minute mark open",
+      "held": true,
+      "within_15_seconds": false,
+      "cashflow": "-1.0389433363212046712",
+      "cashflow_range": [
+        "-1.0391591995880000000",
+        "-1.0389433363212046712"
+      ]
+    },
+    "1696723200000": {
+      "rate": "0.00000314",
+      "mark": "27943",
+      "mark_source": "official minute mark open",
+      "held": true,
+      "within_15_seconds": false,
+      "cashflow": "-0.15670546172",
+      "cashflow_range": [
+        "-0.1567060225240000000",
+        "-0.1566936848360000000"
+      ]
+    },
+    "1696752000001": {
+      "rate": "0.00000974",
+      "mark": "27893.05385897",
+      "mark_source": "official minute mark open",
+      "held": true,
+      "within_15_seconds": false,
+      "cashflow": "-0.4852175234312528908",
+      "cashflow_range": [
+        "-0.4852175234312528908",
+        "-0.4851730974200000000"
+      ]
+    },
+    "1696780800000": {
+      "rate": "0.00005163",
+      "mark": "27883.60000000",
+      "mark_source": "official minute mark open",
+      "held": true,
+      "within_15_seconds": false,
+      "cashflow": "-2.5711796586480000000",
+      "cashflow_range": [
+        "-2.5716407145480000000",
+        "-2.5705644153485964114"
+      ]
+    },
+    "1696809600000": {
+      "rate": "0.00003992",
+      "mark": "27904.73729804",
+      "mark_source": "official minute mark open",
+      "held": true,
+      "within_15_seconds": true,
+      "cashflow": "-1.9895274037068336448",
+      "cashflow_range": [
+        "-1.9895390038880000000",
+        "-1.9892903133826374576"
+      ]
+    }
+  },
+  "funding_combined_sensitivity_usdt": [
+    "-13.4233798135374532768",
+    "-8.5054044426581634232"
+  ],
+  "net_combined_sensitivity_usdt": [
+    "-196.5831092535374532768",
+    "-191.6651338826581634232"
+  ],
+  "clock_sensitivity": {
+    "entry": {
+      "both_clock_quote": [
+        "3319366868716",
+        "1696204800063",
+        "1696204800059",
+        "27981.40000000",
+        "3.95400000"
+      ],
+      "transaction_only_quote": [
+        "3319366870942",
+        "1696204800076",
+        "1696204800070",
+        "27981.40000000",
+        "3.55900000"
+      ],
+      "same_price_and_full_liquidity": true,
+      "qty": "1.786"
+    },
+    "exit": {
+      "both_clock_quote": [
+        "3341900348345",
+        "1696809600045",
+        "1696809600040",
+        "27901.20000000",
+        "7.83800000"
+      ],
+      "transaction_only_quote": [
+        "3341900348345",
+        "1696809600045",
+        "1696809600040",
+        "27901.20000000",
+        "7.83800000"
+      ],
+      "same_price_and_full_liquidity": true,
+      "qty": "1.786"
+    }
+  },
+  "position_start_btc": "0",
+  "position_end_btc": "0",
+  "terminal_equity_usdt": "49806.3377672931461515370",
+  "realized_drawdown_usdt": "193.6622327068538484630",
+  "scope": "Independent historical Binance model using published strategy controls. Original FMZ broker performance and real execution were not attested."
+}
