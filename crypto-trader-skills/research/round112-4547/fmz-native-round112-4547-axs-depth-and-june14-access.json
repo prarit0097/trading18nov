@@ -1,0 +1,232 @@
+{
+  "strategy_id": 4547,
+  "coverage": [
+    [
+      4547,
+      "Pending · native June AXS depth supports a modeled long close",
+      "Signed 51-market ranks and real Binance USDⓈ-M AXS book events support a modeled 20-AXS long and reversal close on June 1 with full displayed quantity. The historical scanner, deployed FMZ adapter, actual fills and account fee remain unverified. CryptoStruct separately lists both needed June 14 BTC/ETH tick files, which require paid access."
+    ]
+  ],
+  "results": [],
+  "source_revision": "7853bb2bf262c4567ac238d3552d97f0e50cb801",
+  "pinned_sources_sha256": {
+    "4547": [
+      "6774fdfc28cc9593e36ab71235d0320e0896ea50",
+      "f6eb906d702d6514a6734cf87241c3eb07fb6a4b8d8eb21ebaa6a622eb61e567"
+    ],
+    "4548": [
+      "a8d9c3394892e7d0a6f08fb23fcb62fbe3e42f4c",
+      "2b694e154e59323fc5f8adff0d7c789232f27809e1c2fa5e000cc98ab833f001"
+    ],
+    "4549": [
+      "5291112dc774b584cf9f4a2d2f865d2ccc659c6c",
+      "f7fd5696da7eb77c39a76d5ff3995746e153b148f3a9c71bab990a7981faf0ea"
+    ]
+  },
+  "source_defaults": {
+    "leverage": 1,
+    "tickInterval": 3000,
+    "orderValue": 50,
+    "bfCount": 168,
+    "isFlag": 0,
+    "stopSurplus": 3,
+    "stopSurplusCount": 50
+  },
+  "signed_candle_manifest_sha256": "73c48c88925bf32e9453130281d00bcf9f21358c568330f044501a255fa6c2dc",
+  "axs_candle_sha256": "819fe4f01aa580fcfa94bceb43de5c5e9cfb29eb39d5147e7e7161f453c36836",
+  "selector_output_sha256": "4eb556c56bd733b360a0dc8dfa476c4f0fecc0766c21665c11498ed157de4a3a",
+  "conditional_axs_long_close": {
+    "entry_sizing": {
+      "quantity_decimal_places": 0,
+      "price_decimal_places": 2,
+      "ask_levels_visible_to_callback": 996,
+      "best_ask_at_depth_poll": [
+        "23.86000",
+        "594"
+      ],
+      "best_bid_price_at_depth_poll": "23.85000",
+      "continuity": {
+        "snapshot_exchange_ms": 1654041600055,
+        "snapshot_received_us": 1654041601048134,
+        "snapshot_start_ask_levels": 1000,
+        "snapshot_start_bid_levels": 1000,
+        "applied_native_depth_updates": 352,
+        "last_depth_update_id": 1562359898285
+      }
+    },
+    "decisions": [
+      {
+        "symbol": "AXS_USDT",
+        "initPrice": 19.1,
+        "close": 23.69,
+        "side": 1,
+        "chg": 0.24031413612565442,
+        "decision_utc": "2022-06-01T00:00:00.500000+00:00",
+        "decision_ms": 1654041600500,
+        "bar_open_ms": 1654040700000,
+        "scenario_decision_ms": 1654041615000
+      },
+      {
+        "symbol": "AXS_USDT",
+        "initPrice": 19.27,
+        "close": 23.8,
+        "side": 1,
+        "chg": 0.23508043591074215,
+        "decision_utc": "2022-06-01T00:15:00.500000+00:00",
+        "decision_ms": 1654042500500,
+        "bar_open_ms": 1654041600000,
+        "scenario_decision_ms": 1654042515000
+      },
+      {
+        "symbol": "AXS_USDT",
+        "initPrice": 19.47,
+        "close": 23.1,
+        "side": 1,
+        "chg": 0.18644067796610184,
+        "decision_utc": "2022-06-01T00:30:00.500000+00:00",
+        "decision_ms": 1654043400500,
+        "bar_open_ms": 1654042500000,
+        "scenario_decision_ms": 1654043415000
+      }
+    ],
+    "position_state": {
+      "entry_reference_price": 23.69,
+      "initial_side": 1,
+      "take_profit_flag_after_high_upper_bound": 0,
+      "closed_leg_terminal_quantity": "0",
+      "whole_strategy_terminal_position_verified": false
+    },
+    "no_take_profit": {
+      "verified_signed_candle_high_upper_bound": "23.88000",
+      "rounded_entry_for_trigger": 23.86,
+      "threshold_fraction": "0.03"
+    },
+    "orders": [
+      {
+        "direction": "buy",
+        "market_sentinel": -1,
+        "scenario_submitted_ms": 1654041615000,
+        "modeled_arrival_ms": 1654041615040,
+        "base_quantity": "20.0",
+        "displayed_cross_price": "23.86000",
+        "fee_usdt": "0.1908800000",
+        "venue_bbo": {
+          "exchange_time_ms": 1654041615012,
+          "received_us": 1654041615025296,
+          "observer_update_id": 1562359900228,
+          "exchange_time_update_id": 1562359901490,
+          "bid": "23.85000",
+          "ask": "23.86000",
+          "bid_size": "1173",
+          "ask_size": "594"
+        }
+      },
+      {
+        "direction": "closebuy",
+        "market_sentinel": -1,
+        "scenario_submitted_ms": 1654043415000,
+        "modeled_arrival_ms": 1654043415040,
+        "base_quantity": "20.0",
+        "displayed_cross_price": "22.99000",
+        "fee_usdt": "0.1839200000",
+        "venue_bbo": {
+          "exchange_time_ms": 1654043414960,
+          "received_us": 1654043414976321,
+          "observer_update_id": 1562453593223,
+          "exchange_time_update_id": 1562453593223,
+          "bid": "22.99000",
+          "ask": "23.00000",
+          "bid_size": "376",
+          "ask_size": "497"
+        }
+      }
+    ],
+    "starting_balance_usdt": "1000",
+    "gross_usdt": "-17.40000",
+    "modeled_commission_usdt": "0.3748000000",
+    "fee_fraction": "0.0004",
+    "end_equity_usdt": "982.2252000000",
+    "net_usdt": "-17.7748000000",
+    "candidate_quote_is_actual": true,
+    "order_acceptance_or_fill_observed": false,
+    "funding": {
+      "signed_schedule_sha256": "3a6757c3af29a6f571831e2c09cdb11e3e78f865d4522613397a4479ddf0de0d",
+      "prior_ms": 1654041600000,
+      "next_ms": 1654070400011,
+      "usd_cashflow": "0",
+      "signed_archive": "https://data.binance.vision/data/futures/um/monthly/fundingRate/AXSUSDT/AXSUSDT-fundingRate-2022-06.zip",
+      "public_rest_matches_both_rates": true
+    },
+    "marked_drawdown": {
+      "signed_archive_sha256": "9d057b497a91a8a2f589ed883743ef8013067216994ba606ca137fc8a3707cb5",
+      "complete_mark_minutes": 29,
+      "closing_mark_peak_to_trough_usdt": "22.6909094000",
+      "closing_mark_peak_to_trough_fraction": "0.0226909094",
+      "signed_candle_archive": "https://data.binance.vision/data/futures/um/daily/markPriceKlines/AXSUSDT/1m/AXSUSDT-1m-2022-06-01.zip",
+      "cadence": "Complete one-minute marks fully inside modeled exposure plus initial and terminal equity. Intraminute drawdown is unmeasured."
+    },
+    "clock_assumptions": {
+      "simulated_scanner_delay_ms": 15000,
+      "simulated_route_delay_ms": 40,
+      "trading_candle_period_ms": 900000,
+      "causality": "Use only completed signed candles for selection and delivered native depth for sizing. For both marketable order witnesses, exchange-clock and received-clock best prices and displayed sizes agree at both execution cutoffs. A 15-second scanner delay is a stated sensitivity, not the author's measured timing."
+    }
+  },
+  "native_receipts": {
+    "0": {
+      "source_url": "https://api.tardis.dev/v1/data-feeds/binance-futures?from=2022-06-01&offset=0&filters=%5B%7B%22channel%22%3A%22depthSnapshot%22%2C%22symbols%22%3A%5B%22axsusdt%22%5D%7D%2C%7B%22channel%22%3A%22depth%22%2C%22symbols%22%3A%5B%22axsusdt%22%5D%7D%2C%7B%22channel%22%3A%22bookTicker%22%2C%22symbols%22%3A%5B%22axsusdt%22%5D%7D%2C%7B%22channel%22%3A%22trade%22%2C%22symbols%22%3A%5B%22axsusdt%22%5D%7D%5D",
+      "sha256": "333956d68f12b83e73213425e747b794c73ad748cdf40d9f7cddb4319ca17840"
+    },
+    "30": {
+      "source_url": "https://api.tardis.dev/v1/data-feeds/binance-futures?from=2022-06-01&offset=30&filters=%5B%7B%22channel%22%3A%22depthSnapshot%22%2C%22symbols%22%3A%5B%22axsusdt%22%5D%7D%2C%7B%22channel%22%3A%22depth%22%2C%22symbols%22%3A%5B%22axsusdt%22%5D%7D%2C%7B%22channel%22%3A%22bookTicker%22%2C%22symbols%22%3A%5B%22axsusdt%22%5D%7D%2C%7B%22channel%22%3A%22trade%22%2C%22symbols%22%3A%5B%22axsusdt%22%5D%7D%5D",
+      "sha256": "f1081d0af54081ddcd06b222dfa9d5c7f2317b260529634807d36b1743fa5543"
+    }
+  },
+  "june14_btc_eth_catalogue": {
+    "instruments": {
+      "BTCUSDT": {
+        "instrument_id": 67824,
+        "compressed_bytes": 1686881401,
+        "capture_start_day": "2021-02-08",
+        "calendar_url": "https://cryptostruct.com/api/instrument/67824/calendar?month=2022-06",
+        "days_url": "https://cryptostruct.com/api/instrument/67824/days?limit=4&before=2022-06-16",
+        "search_url": "https://cryptostruct.com/api/search?q=BTCUSDT&venue=binance_swap&class=perpetual"
+      },
+      "ETHUSDT": {
+        "instrument_id": 67825,
+        "compressed_bytes": 1588888423,
+        "capture_start_day": "2021-02-08",
+        "calendar_url": "https://cryptostruct.com/api/instrument/67825/calendar?month=2022-06",
+        "days_url": "https://cryptostruct.com/api/instrument/67825/days?limit=4&before=2022-06-16",
+        "search_url": "https://cryptostruct.com/api/search?q=ETHUSDT&venue=binance_swap&class=perpetual"
+      }
+    },
+    "quote_total_eur": "2.00",
+    "date": "2022-06-14",
+    "free_sample_on_target_day": false,
+    "captured_response_sha256": {
+      "cs-search-btcusdt.json": "e05634d9b8afcccfaac8f6c066461b603950ac0b3a6a35117f18cc80439a2e75",
+      "cs-calendar-67824.json": "4005edbe740e9c5460401486d4ea481e2a8ebbf691e4131e96321d4bab9d56cb",
+      "cs-days-67824.json": "e5289417dcc75a21368c385147d8ec28acab32d44368c6a978837e25b7eb817e",
+      "cs-search-ethusdt.json": "ab162fd71eae472580832be5903dcb92c8c1adac5e2e6ec4f49672d0a00fb315",
+      "cs-calendar-67825.json": "52cd58ec89c0b081b6a3dd60936aa7334e1ff4b9483adf814d51879e13ccd9ad",
+      "cs-days-67825.json": "c8c1ee102db1a95e3c48b1db2ec91fa210bbdd832a0e315320a41914b488d5f2",
+      "cs-samples.json": "3523cb781e391da03fba1646796e6bae1b1ad07795a4ac22628b48aea9ff09d7",
+      "cs-quote-june14.json": "06ae752ab595588b40ecc595400c3c2e185a72fb067c8a91a6482abf685dda07"
+    },
+    "quote_url": "https://cryptostruct.com/api/quote",
+    "documentation": "https://cryptostruct.com/docs/api",
+    "qualification": "Keyless file catalogue and price quote only. The named June 14 L2 file payloads were not delivered, and continuous coverage at the four BTC/ETH decisions has not been inspected."
+  },
+  "sources": {
+    "tardis_native_feed": "https://docs.tardis.dev/historical-data-details/binance-futures",
+    "dated_regular_taker_fee": "https://www.binance.com/en/support/announcement/detail/88ee9834fef947de96e01b77e888414e",
+    "signed_binance_market_archive": "https://github.com/binance/binance-public-data",
+    "fmz": "https://www.fmz.com/strategy/363409"
+  },
+  "limits": [
+    "June 1 is a different market and day from the June 14 BTC/ETH witness. First-day selection was chosen using published 51-market ranking and free order-book availability before inspecting the AXS book.",
+    "FMZ contract retention, BUSD zero, 1,000 USDT base wallet and the numerical precision wrapper are explicit scenario assumptions. Exchange book display supports capacity at the modeled time. Exchange acknowledgements, queue behavior, competing orders, market impact and author receipts are absent.",
+    "Source then attempts to size the reverse short. The existing long close is complete in the scenario, but the new short and overall terminal portfolio are outside this witness. No scored strategy row is created."
+  ]
+}

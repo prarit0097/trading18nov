@@ -1,0 +1,68 @@
+{
+  "strategy_id": 5141,
+  "status": "Pending \u00b7 original balance and Huobi adapter history required",
+  "author_date_displayed": "2019-12-12 14:32:00",
+  "issuer_2019_order_boundary": {
+    "market_buy_amount_unit": "Quote currency order value",
+    "limit_and_market_sell_amount_unit": "Base currency order size",
+    "admission": "Symbol reference distinguishes minimum amount and minimum value. API documents invalid-order amount errors.",
+    "fill_proof": "Per-order match results join to order ID, trade ID, filled amount and fee. The issuer documents a separate user-specific fee lookup."
+  },
+  "pinned_official_sdk_comparison": "2019-10-29 issuer Python revision exposes create_order and get_match_results_by_order_id, no Huobiapi module and no Buy or Sell methods in TradeClient. This does not recover the author wrapper.",
+  "original_amount_boundary": "The balance delta is in units of the original asset. The d<0 branch passes that signed delta unchanged to Buy. Submission requires evidence that the wrapper normalizes the sign and uses suitable order-type units. The small venue balance order, quote market and wrapper are unavailable.",
+  "original_receipt_boundary": "The script discards both wrapper return values and records hedge.status=0 without order ID, amount filled or venue timestamp. It invokes wrappers before the sqlite commit. A hedge record alone cannot establish admission or fill.",
+  "publisher_boundary": "An independent publisher comment reports the missing api import. The same author market-making publication also imports api without revealing the dependency or binding the original venue.",
+  "sources": {
+    "publisher": {
+      "url": "https://www.fmz.com/strategy/178194",
+      "http": 200,
+      "final_url": "https://www.fmz.com/strategy/178194",
+      "bytes": 691555,
+      "sha256": "e6521ef14a205f64a1226b6fce91de98c96fe560653fbe793a1156e2e8e64f62"
+    },
+    "author": {
+      "url": "https://www.fmz.com/user/1530bf1b64a9dcb0ce2ccd49a4ec23f0",
+      "http": 200,
+      "final_url": "https://www.fmz.com/user/1530bf1b64a9dcb0ce2ccd49a4ec23f0",
+      "bytes": 482726,
+      "sha256": "71c65794e2a589401eac98d0adbbca6429199c68951c945de9406ecafc9b034e"
+    },
+    "legacy-docs": {
+      "url": "https://web.archive.org/web/20191212143200id_/https://huobiapi.github.io/docs/spot/v1/en/",
+      "http": 200,
+      "final_url": "https://web.archive.org/web/20191119103919id_/https://huobiapi.github.io/docs/spot/v1/en/",
+      "bytes": 401807,
+      "sha256": "79a448b45c5fbaa2b2a9ddef635dc10f5be80bd52dfca344c57355696c8bb772"
+    },
+    "official-python-commit": {
+      "url": "https://api.github.com/repos/HuobiRDCenter/huobi_Python/commits?until=2019-12-12T14%3A32%3A00Z&per_page=1",
+      "http": 200,
+      "final_url": "https://api.github.com/repos/HuobiRDCenter/huobi_Python/commits?until=2019-12-12T14%3A32%3A00Z&per_page=1",
+      "bytes": 3556,
+      "sha256": "142d7658c56b8d7396aa244e7995d17fedc75e224a0e918835141237893914a7"
+    },
+    "old-sdk-tree": {
+      "url": "https://api.github.com/repos/HuobiRDCenter/huobi_Python/git/trees/21bbb0d4407e981e57d3c2284e95f2ec3fe33d1b?recursive=1",
+      "http": 200,
+      "final_url": "https://api.github.com/repos/HuobiRDCenter/huobi_Python/git/trees/21bbb0d4407e981e57d3c2284e95f2ec3fe33d1b?recursive=1",
+      "bytes": 71295,
+      "sha256": "22507537135b7a59d404e9121230bae75a2e7a99a074f78ca70291d0abb799e6"
+    },
+    "old-sdk-trade": {
+      "url": "https://raw.githubusercontent.com/HuobiRDCenter/huobi_Python/21bbb0d4407e981e57d3c2284e95f2ec3fe33d1b/huobi/client/trade.py",
+      "http": 200,
+      "final_url": "https://raw.githubusercontent.com/HuobiRDCenter/huobi_Python/21bbb0d4407e981e57d3c2284e95f2ec3fe33d1b/huobi/client/trade.py",
+      "bytes": 19912,
+      "sha256": "e1efb9620095c260fa63a8a8917739640712cc356457d184e053e9b02eb13efc"
+    },
+    "sibling": {
+      "url": "https://www.fmz.com/strategy/146238",
+      "http": 200,
+      "final_url": "https://www.fmz.com/strategy/146238",
+      "bytes": 689072,
+      "sha256": "5210d8d323db837c0aa3c0c29fb868ac59e3dbd6939a70cdf7a3214863edb372"
+    }
+  },
+  "original_document_sha256": "7ad9ece11b07d423ba777d502ed1f5a029e4282a498784b33fe3b67b2ac7911b",
+  "results": []
+}

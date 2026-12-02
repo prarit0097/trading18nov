@@ -1,0 +1,1434 @@
+{
+  "id": 39,
+  "coverage": [
+    [
+      39,
+      "Pending · New Kraken multi-venue receipt-time tests",
+      "4 new route-days produced 8,382,980 usable receipt-time polls and 691,182 usable fixed polls. The largest raw gap was 0.00025219 BTC per ETH and the largest two-clock fresh gap was 0.00025219. 0 fresh event polls exceeded the authored 0.0007 threshold. These are alternate venue settings and original account mapping and settled orders remain unresolved."
+    ]
+  ],
+  "results": [],
+  "protocol_sha256": "e3cc86f328e1a4048366b3860f35eaa073419e627fdc343258ae0d79bfaee37c",
+  "screen_engine_sha256": "b6f2e89151171dc1eb0730a1e0221fd6e768779b86e21af2d5500138341ee14a",
+  "fixed_days": [
+    "2021-01-01",
+    "2022-07-01"
+  ],
+  "scope": "Full-day Kraken direct quotes with Binance or OKEx synthetic quotes. This market gate does not settle orders or infer fees.",
+  "scan": {
+    "scope": "The date and venue matrix was fixed before screening. A differs from B/C, which share one exchange. One screen uses receive-time 500ms UTC ticks. One screens every unique received BBO change time, using same-lane row order for exact-time ties. The strict sensitivity requires both exchange-event and local-receipt ages at most five seconds. This is a diagnostic restriction rather than a source gate, and an old quote timestamp does not prove a market outage. These are signals and capacities only.",
+    "threshold_strict_btc_per_eth": 0.0007,
+    "numpy_version": "2.2.2",
+    "routes": [
+      {
+        "day": "2021-01-01",
+        "route": [
+          [
+            "kraken",
+            "ETH/XBT"
+          ],
+          [
+            "binance",
+            "ETHUSDT"
+          ],
+          [
+            "binance",
+            "BTCUSDT"
+          ]
+        ],
+        "utc_500ms": {
+          "valid": 172795,
+          "valid_both_clocks_within_5s": 160721,
+          "both": [
+            {
+              "direction": "direct sell",
+              "raw_trigger_polls": 0,
+              "trigger_polls_exchange_causal_and_5s_last_update": 0,
+              "max_gap": {
+                "asof_utc": "2021-01-01T17:32:01.000000+00:00",
+                "gap_btc_per_eth": 6.275871457831622e-05,
+                "direction": "direct sell",
+                "lanes": [
+                  {
+                    "recv": 1609522320956180,
+                    "exch": 1609522320865860,
+                    "ask_size": 7.15550109,
+                    "ask": 0.02507,
+                    "bid": 0.02505,
+                    "bid_size": 24.7514527
+                  },
+                  {
+                    "recv": 1609522320991647,
+                    "exch": 1609522320798000,
+                    "ask_size": 18.86726,
+                    "ask": 730.5,
+                    "bid": 730.0,
+                    "bid_size": 340.64625
+                  },
+                  {
+                    "recv": 1609522320704912,
+                    "exch": 1609522320698000,
+                    "ask_size": 1.684407,
+                    "ask": 29234.93,
+                    "bid": 29234.92,
+                    "bid_size": 0.006838
+                  }
+                ],
+                "all_exchange_clock_le_cut": true,
+                "oldest_latest_update_age_us": 295088
+              },
+              "max_both_clocks_recent_gap": {
+                "asof_utc": "2021-01-01T17:32:01.000000+00:00",
+                "gap_btc_per_eth": 6.275871457831622e-05,
+                "direction": "direct sell",
+                "lanes": [
+                  {
+                    "recv": 1609522320956180,
+                    "exch": 1609522320865860,
+                    "ask_size": 7.15550109,
+                    "ask": 0.02507,
+                    "bid": 0.02505,
+                    "bid_size": 24.7514527
+                  },
+                  {
+                    "recv": 1609522320991647,
+                    "exch": 1609522320798000,
+                    "ask_size": 18.86726,
+                    "ask": 730.5,
+                    "bid": 730.0,
+                    "bid_size": 340.64625
+                  },
+                  {
+                    "recv": 1609522320704912,
+                    "exch": 1609522320698000,
+                    "ask_size": 1.684407,
+                    "ask": 29234.93,
+                    "bid": 29234.92,
+                    "bid_size": 0.006838
+                  }
+                ],
+                "all_exchange_clock_le_cut": true,
+                "oldest_latest_update_age_us": 295088
+              },
+              "earliest_strict_witnesses": []
+            },
+            {
+              "direction": "direct buy",
+              "raw_trigger_polls": 0,
+              "trigger_polls_exchange_causal_and_5s_last_update": 0,
+              "max_gap": {
+                "asof_utc": "2021-01-01T11:45:39.000000+00:00",
+                "gap_btc_per_eth": 4.463679319470157e-05,
+                "direction": "direct buy",
+                "lanes": [
+                  {
+                    "recv": 1609501536932373,
+                    "exch": 1609501536831112,
+                    "ask_size": 0.00335834,
+                    "ask": 0.02524,
+                    "bid": 0.02523,
+                    "bid_size": 100.27891848
+                  },
+                  {
+                    "recv": 1609501538923410,
+                    "exch": 1609501538919000,
+                    "ask_size": 43.7,
+                    "ask": 739.53,
+                    "bid": 739.52,
+                    "bid_size": 1.02465
+                  },
+                  {
+                    "recv": 1609501538924330,
+                    "exch": 1609501538919000,
+                    "ask_size": 0.765881,
+                    "ask": 29247.8,
+                    "bid": 29247.79,
+                    "bid_size": 0.25
+                  }
+                ],
+                "all_exchange_clock_le_cut": true,
+                "oldest_latest_update_age_us": 2067627
+              },
+              "max_both_clocks_recent_gap": {
+                "asof_utc": "2021-01-01T11:45:39.000000+00:00",
+                "gap_btc_per_eth": 4.463679319470157e-05,
+                "direction": "direct buy",
+                "lanes": [
+                  {
+                    "recv": 1609501536932373,
+                    "exch": 1609501536831112,
+                    "ask_size": 0.00335834,
+                    "ask": 0.02524,
+                    "bid": 0.02523,
+                    "bid_size": 100.27891848
+                  },
+                  {
+                    "recv": 1609501538923410,
+                    "exch": 1609501538919000,
+                    "ask_size": 43.7,
+                    "ask": 739.53,
+                    "bid": 739.52,
+                    "bid_size": 1.02465
+                  },
+                  {
+                    "recv": 1609501538924330,
+                    "exch": 1609501538919000,
+                    "ask_size": 0.765881,
+                    "ask": 29247.8,
+                    "bid": 29247.79,
+                    "bid_size": 0.25
+                  }
+                ],
+                "all_exchange_clock_le_cut": true,
+                "oldest_latest_update_age_us": 2067627
+              },
+              "earliest_strict_witnesses": []
+            }
+          ]
+        },
+        "market_change_clock": {
+          "valid": 1312239,
+          "valid_both_clocks_within_5s": 1242655,
+          "both": [
+            {
+              "direction": "direct sell",
+              "raw_trigger_polls": 0,
+              "trigger_polls_exchange_causal_and_5s_last_update": 0,
+              "max_gap": {
+                "asof_utc": "2021-01-01T08:22:11.922593+00:00",
+                "gap_btc_per_eth": 6.932426049140183e-05,
+                "direction": "direct sell",
+                "lanes": [
+                  {
+                    "recv": 1609489331922593,
+                    "exch": 1609489329043581,
+                    "ask_size": 3.10506916,
+                    "ask": 0.02518,
+                    "bid": 0.02517,
+                    "bid_size": 0.7
+                  },
+                  {
+                    "recv": 1609489331832365,
+                    "exch": 1609489331828000,
+                    "ask_size": 14.68103,
+                    "ask": 725.34,
+                    "bid": 725.32,
+                    "bid_size": 8.4
+                  },
+                  {
+                    "recv": 1609489331833589,
+                    "exch": 1609489331829000,
+                    "ask_size": 0.245634,
+                    "ask": 28898.51,
+                    "bid": 28897.23,
+                    "bid_size": 0.25614
+                  }
+                ],
+                "all_exchange_clock_le_cut": true,
+                "oldest_latest_update_age_us": 90228
+              },
+              "max_both_clocks_recent_gap": {
+                "asof_utc": "2021-01-01T08:22:11.922593+00:00",
+                "gap_btc_per_eth": 6.932426049140183e-05,
+                "direction": "direct sell",
+                "lanes": [
+                  {
+                    "recv": 1609489331922593,
+                    "exch": 1609489329043581,
+                    "ask_size": 3.10506916,
+                    "ask": 0.02518,
+                    "bid": 0.02517,
+                    "bid_size": 0.7
+                  },
+                  {
+                    "recv": 1609489331832365,
+                    "exch": 1609489331828000,
+                    "ask_size": 14.68103,
+                    "ask": 725.34,
+                    "bid": 725.32,
+                    "bid_size": 8.4
+                  },
+                  {
+                    "recv": 1609489331833589,
+                    "exch": 1609489331829000,
+                    "ask_size": 0.245634,
+                    "ask": 28898.51,
+                    "bid": 28897.23,
+                    "bid_size": 0.25614
+                  }
+                ],
+                "all_exchange_clock_le_cut": true,
+                "oldest_latest_update_age_us": 90228
+              },
+              "earliest_strict_witnesses": []
+            },
+            {
+              "direction": "direct buy",
+              "raw_trigger_polls": 0,
+              "trigger_polls_exchange_causal_and_5s_last_update": 0,
+              "max_gap": {
+                "asof_utc": "2021-01-01T12:42:17.798284+00:00",
+                "gap_btc_per_eth": 4.90400933713768e-05,
+                "direction": "direct buy",
+                "lanes": [
+                  {
+                    "recv": 1609504935821478,
+                    "exch": 1609504935726591,
+                    "ask_size": 41.68605296,
+                    "ask": 0.02511,
+                    "bid": 0.0251,
+                    "bid_size": 66.57802554
+                  },
+                  {
+                    "recv": 1609504937484598,
+                    "exch": 1609504937481000,
+                    "ask_size": 50.77421,
+                    "ask": 741.54,
+                    "bid": 741.53,
+                    "bid_size": 0.00052
+                  },
+                  {
+                    "recv": 1609504937798284,
+                    "exch": 1609504937781000,
+                    "ask_size": 0.458949,
+                    "ask": 29473.7,
+                    "bid": 29473.69,
+                    "bid_size": 0.10621
+                  }
+                ],
+                "all_exchange_clock_le_cut": true,
+                "oldest_latest_update_age_us": 1976806
+              },
+              "max_both_clocks_recent_gap": {
+                "asof_utc": "2021-01-01T12:42:17.798284+00:00",
+                "gap_btc_per_eth": 4.90400933713768e-05,
+                "direction": "direct buy",
+                "lanes": [
+                  {
+                    "recv": 1609504935821478,
+                    "exch": 1609504935726591,
+                    "ask_size": 41.68605296,
+                    "ask": 0.02511,
+                    "bid": 0.0251,
+                    "bid_size": 66.57802554
+                  },
+                  {
+                    "recv": 1609504937484598,
+                    "exch": 1609504937481000,
+                    "ask_size": 50.77421,
+                    "ask": 741.54,
+                    "bid": 741.53,
+                    "bid_size": 0.00052
+                  },
+                  {
+                    "recv": 1609504937798284,
+                    "exch": 1609504937781000,
+                    "ask_size": 0.458949,
+                    "ask": 29473.7,
+                    "bid": 29473.69,
+                    "bid_size": 0.10621
+                  }
+                ],
+                "all_exchange_clock_le_cut": true,
+                "oldest_latest_update_age_us": 1976806
+              },
+              "earliest_strict_witnesses": []
+            }
+          ]
+        }
+      },
+      {
+        "day": "2021-01-01",
+        "route": [
+          [
+            "kraken",
+            "ETH/XBT"
+          ],
+          [
+            "okex",
+            "ETH-USDT"
+          ],
+          [
+            "okex",
+            "BTC-USDT"
+          ]
+        ],
+        "utc_500ms": {
+          "valid": 172795,
+          "valid_both_clocks_within_5s": 158570,
+          "both": [
+            {
+              "direction": "direct sell",
+              "raw_trigger_polls": 0,
+              "trigger_polls_exchange_causal_and_5s_last_update": 0,
+              "max_gap": {
+                "asof_utc": "2021-01-01T08:22:11.000000+00:00",
+                "gap_btc_per_eth": 5.809053851104848e-05,
+                "direction": "direct sell",
+                "lanes": [
+                  {
+                    "recv": 1609489329427893,
+                    "exch": 1609489328127076,
+                    "ask_size": 3.10506916,
+                    "ask": 0.02518,
+                    "bid": 0.02516,
+                    "bid_size": 16.3
+                  },
+                  {
+                    "recv": 1609489330969167,
+                    "exch": 1609489330829000,
+                    "ask_size": 18.720062,
+                    "ask": 725.4,
+                    "bid": 725.39,
+                    "bid_size": 7.03065
+                  },
+                  {
+                    "recv": 1609489330972647,
+                    "exch": 1609489330916000,
+                    "ask_size": 0.02925005,
+                    "ask": 28903.0,
+                    "bid": 28898.2,
+                    "bid_size": 0.01
+                  }
+                ],
+                "all_exchange_clock_le_cut": true,
+                "oldest_latest_update_age_us": 1572107
+              },
+              "max_both_clocks_recent_gap": {
+                "asof_utc": "2021-01-01T08:22:11.000000+00:00",
+                "gap_btc_per_eth": 5.809053851104848e-05,
+                "direction": "direct sell",
+                "lanes": [
+                  {
+                    "recv": 1609489329427893,
+                    "exch": 1609489328127076,
+                    "ask_size": 3.10506916,
+                    "ask": 0.02518,
+                    "bid": 0.02516,
+                    "bid_size": 16.3
+                  },
+                  {
+                    "recv": 1609489330969167,
+                    "exch": 1609489330829000,
+                    "ask_size": 18.720062,
+                    "ask": 725.4,
+                    "bid": 725.39,
+                    "bid_size": 7.03065
+                  },
+                  {
+                    "recv": 1609489330972647,
+                    "exch": 1609489330916000,
+                    "ask_size": 0.02925005,
+                    "ask": 28903.0,
+                    "bid": 28898.2,
+                    "bid_size": 0.01
+                  }
+                ],
+                "all_exchange_clock_le_cut": true,
+                "oldest_latest_update_age_us": 1572107
+              },
+              "earliest_strict_witnesses": []
+            },
+            {
+              "direction": "direct buy",
+              "raw_trigger_polls": 0,
+              "trigger_polls_exchange_causal_and_5s_last_update": 0,
+              "max_gap": {
+                "asof_utc": "2021-01-01T07:10:28.500000+00:00",
+                "gap_btc_per_eth": 5.143935979140535e-05,
+                "direction": "direct buy",
+                "lanes": [
+                  {
+                    "recv": 1609485028172985,
+                    "exch": 1609485025505842,
+                    "ask_size": 60.179,
+                    "ask": 0.02543,
+                    "bid": 0.02542,
+                    "bid_size": 2.93986643
+                  },
+                  {
+                    "recv": 1609485028489396,
+                    "exch": 1609485028433000,
+                    "ask_size": 1.206996,
+                    "ask": 734.91,
+                    "bid": 734.9,
+                    "bid_size": 0.44
+                  },
+                  {
+                    "recv": 1609485028495998,
+                    "exch": 1609485028467000,
+                    "ask_size": 0.03591627,
+                    "ask": 28840.6,
+                    "bid": 28836.7,
+                    "bid_size": 0.04908068
+                  }
+                ],
+                "all_exchange_clock_le_cut": true,
+                "oldest_latest_update_age_us": 327015
+              },
+              "max_both_clocks_recent_gap": {
+                "asof_utc": "2021-01-01T07:10:28.500000+00:00",
+                "gap_btc_per_eth": 5.143935979140535e-05,
+                "direction": "direct buy",
+                "lanes": [
+                  {
+                    "recv": 1609485028172985,
+                    "exch": 1609485025505842,
+                    "ask_size": 60.179,
+                    "ask": 0.02543,
+                    "bid": 0.02542,
+                    "bid_size": 2.93986643
+                  },
+                  {
+                    "recv": 1609485028489396,
+                    "exch": 1609485028433000,
+                    "ask_size": 1.206996,
+                    "ask": 734.91,
+                    "bid": 734.9,
+                    "bid_size": 0.44
+                  },
+                  {
+                    "recv": 1609485028495998,
+                    "exch": 1609485028467000,
+                    "ask_size": 0.03591627,
+                    "ask": 28840.6,
+                    "bid": 28836.7,
+                    "bid_size": 0.04908068
+                  }
+                ],
+                "all_exchange_clock_le_cut": true,
+                "oldest_latest_update_age_us": 327015
+              },
+              "earliest_strict_witnesses": []
+            }
+          ]
+        },
+        "market_change_clock": {
+          "valid": 2126753,
+          "valid_both_clocks_within_5s": 2007877,
+          "both": [
+            {
+              "direction": "direct sell",
+              "raw_trigger_polls": 0,
+              "trigger_polls_exchange_causal_and_5s_last_update": 0,
+              "max_gap": {
+                "asof_utc": "2021-01-01T08:22:10.544993+00:00",
+                "gap_btc_per_eth": 6.399053398561949e-05,
+                "direction": "direct sell",
+                "lanes": [
+                  {
+                    "recv": 1609489329427893,
+                    "exch": 1609489328127076,
+                    "ask_size": 3.10506916,
+                    "ask": 0.02518,
+                    "bid": 0.02516,
+                    "bid_size": 16.3
+                  },
+                  {
+                    "recv": 1609489330544993,
+                    "exch": 1609489330419000,
+                    "ask_size": 1.0733,
+                    "ask": 725.36,
+                    "bid": 725.34,
+                    "bid_size": 0.013944
+                  },
+                  {
+                    "recv": 1609489330531769,
+                    "exch": 1609489330475000,
+                    "ask_size": 0.02830643,
+                    "ask": 28906.5,
+                    "bid": 28903.4,
+                    "bid_size": 0.02290311
+                  }
+                ],
+                "all_exchange_clock_le_cut": true,
+                "oldest_latest_update_age_us": 1117100
+              },
+              "max_both_clocks_recent_gap": {
+                "asof_utc": "2021-01-01T08:22:10.544993+00:00",
+                "gap_btc_per_eth": 6.399053398561949e-05,
+                "direction": "direct sell",
+                "lanes": [
+                  {
+                    "recv": 1609489329427893,
+                    "exch": 1609489328127076,
+                    "ask_size": 3.10506916,
+                    "ask": 0.02518,
+                    "bid": 0.02516,
+                    "bid_size": 16.3
+                  },
+                  {
+                    "recv": 1609489330544993,
+                    "exch": 1609489330419000,
+                    "ask_size": 1.0733,
+                    "ask": 725.36,
+                    "bid": 725.34,
+                    "bid_size": 0.013944
+                  },
+                  {
+                    "recv": 1609489330531769,
+                    "exch": 1609489330475000,
+                    "ask_size": 0.02830643,
+                    "ask": 28906.5,
+                    "bid": 28903.4,
+                    "bid_size": 0.02290311
+                  }
+                ],
+                "all_exchange_clock_le_cut": true,
+                "oldest_latest_update_age_us": 1117100
+              },
+              "earliest_strict_witnesses": []
+            },
+            {
+              "direction": "direct buy",
+              "raw_trigger_polls": 0,
+              "trigger_polls_exchange_causal_and_5s_last_update": 0,
+              "max_gap": {
+                "asof_utc": "2021-01-01T07:08:44.526613+00:00",
+                "gap_btc_per_eth": 9.046632124352222e-05,
+                "direction": "direct buy",
+                "lanes": [
+                  {
+                    "recv": 1609484924351933,
+                    "exch": 1609484922930737,
+                    "ask_size": 2.0,
+                    "ask": 0.02538,
+                    "bid": 0.02537,
+                    "bid_size": 27.93019983
+                  },
+                  {
+                    "recv": 1609484924515302,
+                    "exch": 1609484924432000,
+                    "ask_size": 4.659949,
+                    "ask": 737.38,
+                    "bid": 737.37,
+                    "bid_size": 0.1
+                  },
+                  {
+                    "recv": 1609484924526613,
+                    "exch": 1609484924498000,
+                    "ask_size": 0.12590461,
+                    "ask": 28950.0,
+                    "bid": 28879.8,
+                    "bid_size": 5.59098832
+                  }
+                ],
+                "all_exchange_clock_le_cut": true,
+                "oldest_latest_update_age_us": 174680
+              },
+              "max_both_clocks_recent_gap": {
+                "asof_utc": "2021-01-01T07:08:44.526613+00:00",
+                "gap_btc_per_eth": 9.046632124352222e-05,
+                "direction": "direct buy",
+                "lanes": [
+                  {
+                    "recv": 1609484924351933,
+                    "exch": 1609484922930737,
+                    "ask_size": 2.0,
+                    "ask": 0.02538,
+                    "bid": 0.02537,
+                    "bid_size": 27.93019983
+                  },
+                  {
+                    "recv": 1609484924515302,
+                    "exch": 1609484924432000,
+                    "ask_size": 4.659949,
+                    "ask": 737.38,
+                    "bid": 737.37,
+                    "bid_size": 0.1
+                  },
+                  {
+                    "recv": 1609484924526613,
+                    "exch": 1609484924498000,
+                    "ask_size": 0.12590461,
+                    "ask": 28950.0,
+                    "bid": 28879.8,
+                    "bid_size": 5.59098832
+                  }
+                ],
+                "all_exchange_clock_le_cut": true,
+                "oldest_latest_update_age_us": 174680
+              },
+              "earliest_strict_witnesses": []
+            }
+          ]
+        }
+      },
+      {
+        "day": "2022-07-01",
+        "route": [
+          [
+            "kraken",
+            "ETH/XBT"
+          ],
+          [
+            "binance",
+            "ETHUSDT"
+          ],
+          [
+            "binance",
+            "BTCUSDT"
+          ]
+        ],
+        "utc_500ms": {
+          "valid": 172796,
+          "valid_both_clocks_within_5s": 145865,
+          "both": [
+            {
+              "direction": "direct sell",
+              "raw_trigger_polls": 0,
+              "trigger_polls_exchange_causal_and_5s_last_update": 0,
+              "max_gap": {
+                "asof_utc": "2022-07-01T00:28:40.500000+00:00",
+                "gap_btc_per_eth": 0.0001074626865671599,
+                "direction": "direct sell",
+                "lanes": [
+                  {
+                    "recv": 1656635320450298,
+                    "exch": 1656635320126668,
+                    "ask_size": 1.45,
+                    "ask": 0.05371,
+                    "bid": 0.0537,
+                    "bid_size": 0.01000745
+                  },
+                  {
+                    "recv": 1656635320477084,
+                    "exch": 1656635320470000,
+                    "ask_size": 0.1162,
+                    "ask": 1077.21,
+                    "bid": 1076.93,
+                    "bid_size": 9.2621
+                  },
+                  {
+                    "recv": 1656635320477732,
+                    "exch": 1656635320469000,
+                    "ask_size": 0.15207,
+                    "ask": 20105.83,
+                    "bid": 20100.0,
+                    "bid_size": 0.79013
+                  }
+                ],
+                "all_exchange_clock_le_cut": true,
+                "oldest_latest_update_age_us": 49702
+              },
+              "max_both_clocks_recent_gap": {
+                "asof_utc": "2022-07-01T00:28:40.500000+00:00",
+                "gap_btc_per_eth": 0.0001074626865671599,
+                "direction": "direct sell",
+                "lanes": [
+                  {
+                    "recv": 1656635320450298,
+                    "exch": 1656635320126668,
+                    "ask_size": 1.45,
+                    "ask": 0.05371,
+                    "bid": 0.0537,
+                    "bid_size": 0.01000745
+                  },
+                  {
+                    "recv": 1656635320477084,
+                    "exch": 1656635320470000,
+                    "ask_size": 0.1162,
+                    "ask": 1077.21,
+                    "bid": 1076.93,
+                    "bid_size": 9.2621
+                  },
+                  {
+                    "recv": 1656635320477732,
+                    "exch": 1656635320469000,
+                    "ask_size": 0.15207,
+                    "ask": 20105.83,
+                    "bid": 20100.0,
+                    "bid_size": 0.79013
+                  }
+                ],
+                "all_exchange_clock_le_cut": true,
+                "oldest_latest_update_age_us": 49702
+              },
+              "earliest_strict_witnesses": []
+            },
+            {
+              "direction": "direct buy",
+              "raw_trigger_polls": 0,
+              "trigger_polls_exchange_causal_and_5s_last_update": 0,
+              "max_gap": {
+                "asof_utc": "2022-07-01T00:25:18.000000+00:00",
+                "gap_btc_per_eth": 0.00015823660750400453,
+                "direction": "direct buy",
+                "lanes": [
+                  {
+                    "recv": 1656635117999870,
+                    "exch": 1656635117688654,
+                    "ask_size": 0.00010068,
+                    "ask": 0.05366,
+                    "bid": 0.05362,
+                    "bid_size": 0.05145169
+                  },
+                  {
+                    "recv": 1656635117998168,
+                    "exch": 1656635117991000,
+                    "ask_size": 7.7237,
+                    "ask": 1064.57,
+                    "bid": 1064.43,
+                    "bid_size": 42.9883
+                  },
+                  {
+                    "recv": 1656635117995222,
+                    "exch": 1656635117990000,
+                    "ask_size": 0.01461,
+                    "ask": 19778.24,
+                    "bid": 19777.72,
+                    "bid_size": 0.23848
+                  }
+                ],
+                "all_exchange_clock_le_cut": true,
+                "oldest_latest_update_age_us": 4778
+              },
+              "max_both_clocks_recent_gap": {
+                "asof_utc": "2022-07-01T00:25:18.000000+00:00",
+                "gap_btc_per_eth": 0.00015823660750400453,
+                "direction": "direct buy",
+                "lanes": [
+                  {
+                    "recv": 1656635117999870,
+                    "exch": 1656635117688654,
+                    "ask_size": 0.00010068,
+                    "ask": 0.05366,
+                    "bid": 0.05362,
+                    "bid_size": 0.05145169
+                  },
+                  {
+                    "recv": 1656635117998168,
+                    "exch": 1656635117991000,
+                    "ask_size": 7.7237,
+                    "ask": 1064.57,
+                    "bid": 1064.43,
+                    "bid_size": 42.9883
+                  },
+                  {
+                    "recv": 1656635117995222,
+                    "exch": 1656635117990000,
+                    "ask_size": 0.01461,
+                    "ask": 19778.24,
+                    "bid": 19777.72,
+                    "bid_size": 0.23848
+                  }
+                ],
+                "all_exchange_clock_le_cut": true,
+                "oldest_latest_update_age_us": 4778
+              },
+              "earliest_strict_witnesses": []
+            }
+          ]
+        },
+        "market_change_clock": {
+          "valid": 1539139,
+          "valid_both_clocks_within_5s": 1344292,
+          "both": [
+            {
+              "direction": "direct sell",
+              "raw_trigger_polls": 0,
+              "trigger_polls_exchange_causal_and_5s_last_update": 0,
+              "max_gap": {
+                "asof_utc": "2022-07-01T00:32:05.055061+00:00",
+                "gap_btc_per_eth": 0.00015159028219156878,
+                "direction": "direct sell",
+                "lanes": [
+                  {
+                    "recv": 1656635525018800,
+                    "exch": 1656635524913210,
+                    "ask_size": 1.07078766,
+                    "ask": 0.05341,
+                    "bid": 0.0534,
+                    "bid_size": 2.17439466
+                  },
+                  {
+                    "recv": 1656635524948370,
+                    "exch": 1656635524939000,
+                    "ask_size": 0.8657,
+                    "ask": 1111.74,
+                    "bid": 1111.07,
+                    "bid_size": 4.55
+                  },
+                  {
+                    "recv": 1656635525055061,
+                    "exch": 1656635525039000,
+                    "ask_size": 0.07785,
+                    "ask": 20878.38,
+                    "bid": 20878.37,
+                    "bid_size": 0.08643
+                  }
+                ],
+                "all_exchange_clock_le_cut": true,
+                "oldest_latest_update_age_us": 106691
+              },
+              "max_both_clocks_recent_gap": {
+                "asof_utc": "2022-07-01T00:32:05.055061+00:00",
+                "gap_btc_per_eth": 0.00015159028219156878,
+                "direction": "direct sell",
+                "lanes": [
+                  {
+                    "recv": 1656635525018800,
+                    "exch": 1656635524913210,
+                    "ask_size": 1.07078766,
+                    "ask": 0.05341,
+                    "bid": 0.0534,
+                    "bid_size": 2.17439466
+                  },
+                  {
+                    "recv": 1656635524948370,
+                    "exch": 1656635524939000,
+                    "ask_size": 0.8657,
+                    "ask": 1111.74,
+                    "bid": 1111.07,
+                    "bid_size": 4.55
+                  },
+                  {
+                    "recv": 1656635525055061,
+                    "exch": 1656635525039000,
+                    "ask_size": 0.07785,
+                    "ask": 20878.38,
+                    "bid": 20878.37,
+                    "bid_size": 0.08643
+                  }
+                ],
+                "all_exchange_clock_le_cut": true,
+                "oldest_latest_update_age_us": 106691
+              },
+              "earliest_strict_witnesses": []
+            },
+            {
+              "direction": "direct buy",
+              "raw_trigger_polls": 0,
+              "trigger_polls_exchange_causal_and_5s_last_update": 0,
+              "max_gap": {
+                "asof_utc": "2022-07-01T00:25:17.798649+00:00",
+                "gap_btc_per_eth": 0.00019645553374374874,
+                "direction": "direct buy",
+                "lanes": [
+                  {
+                    "recv": 1656635117770128,
+                    "exch": 1656635117490362,
+                    "ask_size": 0.06002238,
+                    "ask": 0.05363,
+                    "bid": 0.05361,
+                    "bid_size": 2.06004482
+                  },
+                  {
+                    "recv": 1656635117798649,
+                    "exch": 1656635117791000,
+                    "ask_size": 9.9336,
+                    "ask": 1064.57,
+                    "bid": 1064.43,
+                    "bid_size": 48.0665
+                  },
+                  {
+                    "recv": 1656635117698572,
+                    "exch": 1656635117690000,
+                    "ask_size": 0.40682,
+                    "ask": 19775.22,
+                    "bid": 19774.99,
+                    "bid_size": 0.99614
+                  }
+                ],
+                "all_exchange_clock_le_cut": true,
+                "oldest_latest_update_age_us": 100077
+              },
+              "max_both_clocks_recent_gap": {
+                "asof_utc": "2022-07-01T00:25:17.798649+00:00",
+                "gap_btc_per_eth": 0.00019645553374374874,
+                "direction": "direct buy",
+                "lanes": [
+                  {
+                    "recv": 1656635117770128,
+                    "exch": 1656635117490362,
+                    "ask_size": 0.06002238,
+                    "ask": 0.05363,
+                    "bid": 0.05361,
+                    "bid_size": 2.06004482
+                  },
+                  {
+                    "recv": 1656635117798649,
+                    "exch": 1656635117791000,
+                    "ask_size": 9.9336,
+                    "ask": 1064.57,
+                    "bid": 1064.43,
+                    "bid_size": 48.0665
+                  },
+                  {
+                    "recv": 1656635117698572,
+                    "exch": 1656635117690000,
+                    "ask_size": 0.40682,
+                    "ask": 19775.22,
+                    "bid": 19774.99,
+                    "bid_size": 0.99614
+                  }
+                ],
+                "all_exchange_clock_le_cut": true,
+                "oldest_latest_update_age_us": 100077
+              },
+              "earliest_strict_witnesses": []
+            }
+          ]
+        }
+      },
+      {
+        "day": "2022-07-01",
+        "route": [
+          [
+            "kraken",
+            "ETH/XBT"
+          ],
+          [
+            "okex",
+            "ETH-USDT"
+          ],
+          [
+            "okex",
+            "BTC-USDT"
+          ]
+        ],
+        "utc_500ms": {
+          "valid": 172796,
+          "valid_both_clocks_within_5s": 145816,
+          "both": [
+            {
+              "direction": "direct sell",
+              "raw_trigger_polls": 0,
+              "trigger_polls_exchange_causal_and_5s_last_update": 0,
+              "max_gap": {
+                "asof_utc": "2022-07-01T00:29:22.000000+00:00",
+                "gap_btc_per_eth": 0.0001942741716194768,
+                "direction": "direct sell",
+                "lanes": [
+                  {
+                    "recv": 1656635361192267,
+                    "exch": 1656635361100520,
+                    "ask_size": 0.306,
+                    "ask": 0.05344,
+                    "bid": 0.0534,
+                    "bid_size": 2.2
+                  },
+                  {
+                    "recv": 1656635361989030,
+                    "exch": 1656635360944000,
+                    "ask_size": 11.371822,
+                    "ask": 1095.74,
+                    "bid": 1094.79,
+                    "bid_size": 5.085194
+                  },
+                  {
+                    "recv": 1656635361997270,
+                    "exch": 1656635361924000,
+                    "ask_size": 0.00976432,
+                    "ask": 20597.8,
+                    "bid": 20594.4,
+                    "bid_size": 0.5502911
+                  }
+                ],
+                "all_exchange_clock_le_cut": true,
+                "oldest_latest_update_age_us": 807733
+              },
+              "max_both_clocks_recent_gap": {
+                "asof_utc": "2022-07-01T00:29:22.000000+00:00",
+                "gap_btc_per_eth": 0.0001942741716194768,
+                "direction": "direct sell",
+                "lanes": [
+                  {
+                    "recv": 1656635361192267,
+                    "exch": 1656635361100520,
+                    "ask_size": 0.306,
+                    "ask": 0.05344,
+                    "bid": 0.0534,
+                    "bid_size": 2.2
+                  },
+                  {
+                    "recv": 1656635361989030,
+                    "exch": 1656635360944000,
+                    "ask_size": 11.371822,
+                    "ask": 1095.74,
+                    "bid": 1094.79,
+                    "bid_size": 5.085194
+                  },
+                  {
+                    "recv": 1656635361997270,
+                    "exch": 1656635361924000,
+                    "ask_size": 0.00976432,
+                    "ask": 20597.8,
+                    "bid": 20594.4,
+                    "bid_size": 0.5502911
+                  }
+                ],
+                "all_exchange_clock_le_cut": true,
+                "oldest_latest_update_age_us": 807733
+              },
+              "earliest_strict_witnesses": []
+            },
+            {
+              "direction": "direct buy",
+              "raw_trigger_polls": 0,
+              "trigger_polls_exchange_causal_and_5s_last_update": 0,
+              "max_gap": {
+                "asof_utc": "2022-07-01T00:29:33.000000+00:00",
+                "gap_btc_per_eth": 0.00013596978479433336,
+                "direction": "direct buy",
+                "lanes": [
+                  {
+                    "recv": 1656635372950484,
+                    "exch": 1656635372857949,
+                    "ask_size": 1.02002618,
+                    "ask": 0.05348,
+                    "bid": 0.05342,
+                    "bid_size": 11.962577
+                  },
+                  {
+                    "recv": 1656635372998155,
+                    "exch": 1656635370395000,
+                    "ask_size": 0.472843,
+                    "ask": 1104.68,
+                    "bid": 1104.43,
+                    "bid_size": 0.602223
+                  },
+                  {
+                    "recv": 1656635372987270,
+                    "exch": 1656635372984000,
+                    "ask_size": 0.2701,
+                    "ask": 20598.9,
+                    "bid": 20595.0,
+                    "bid_size": 1.983e-05
+                  }
+                ],
+                "all_exchange_clock_le_cut": true,
+                "oldest_latest_update_age_us": 49516
+              },
+              "max_both_clocks_recent_gap": {
+                "asof_utc": "2022-07-01T00:29:33.000000+00:00",
+                "gap_btc_per_eth": 0.00013596978479433336,
+                "direction": "direct buy",
+                "lanes": [
+                  {
+                    "recv": 1656635372950484,
+                    "exch": 1656635372857949,
+                    "ask_size": 1.02002618,
+                    "ask": 0.05348,
+                    "bid": 0.05342,
+                    "bid_size": 11.962577
+                  },
+                  {
+                    "recv": 1656635372998155,
+                    "exch": 1656635370395000,
+                    "ask_size": 0.472843,
+                    "ask": 1104.68,
+                    "bid": 1104.43,
+                    "bid_size": 0.602223
+                  },
+                  {
+                    "recv": 1656635372987270,
+                    "exch": 1656635372984000,
+                    "ask_size": 0.2701,
+                    "ask": 20598.9,
+                    "bid": 20595.0,
+                    "bid_size": 1.983e-05
+                  }
+                ],
+                "all_exchange_clock_le_cut": true,
+                "oldest_latest_update_age_us": 49516
+              },
+              "earliest_strict_witnesses": []
+            }
+          ]
+        },
+        "market_change_clock": {
+          "valid": 3404849,
+          "valid_both_clocks_within_5s": 3060666,
+          "both": [
+            {
+              "direction": "direct sell",
+              "raw_trigger_polls": 0,
+              "trigger_polls_exchange_causal_and_5s_last_update": 0,
+              "max_gap": {
+                "asof_utc": "2022-07-01T00:29:24.347013+00:00",
+                "gap_btc_per_eth": 0.0002521892606868331,
+                "direction": "direct sell",
+                "lanes": [
+                  {
+                    "recv": 1656635363088811,
+                    "exch": 1656635362988986,
+                    "ask_size": 0.03113369,
+                    "ask": 0.05343,
+                    "bid": 0.05341,
+                    "bid_size": 0.33
+                  },
+                  {
+                    "recv": 1656635364320395,
+                    "exch": 1656635362739000,
+                    "ask_size": 2.752644,
+                    "ask": 1099.16,
+                    "bid": 1099.12,
+                    "bid_size": 1.38
+                  },
+                  {
+                    "recv": 1656635364347013,
+                    "exch": 1656635364327000,
+                    "ask_size": 0.00236574,
+                    "ask": 20677.9,
+                    "bid": 20677.3,
+                    "bid_size": 0.08969454
+                  }
+                ],
+                "all_exchange_clock_le_cut": true,
+                "oldest_latest_update_age_us": 1258202
+              },
+              "max_both_clocks_recent_gap": {
+                "asof_utc": "2022-07-01T00:29:24.347013+00:00",
+                "gap_btc_per_eth": 0.0002521892606868331,
+                "direction": "direct sell",
+                "lanes": [
+                  {
+                    "recv": 1656635363088811,
+                    "exch": 1656635362988986,
+                    "ask_size": 0.03113369,
+                    "ask": 0.05343,
+                    "bid": 0.05341,
+                    "bid_size": 0.33
+                  },
+                  {
+                    "recv": 1656635364320395,
+                    "exch": 1656635362739000,
+                    "ask_size": 2.752644,
+                    "ask": 1099.16,
+                    "bid": 1099.12,
+                    "bid_size": 1.38
+                  },
+                  {
+                    "recv": 1656635364347013,
+                    "exch": 1656635364327000,
+                    "ask_size": 0.00236574,
+                    "ask": 20677.9,
+                    "bid": 20677.3,
+                    "bid_size": 0.08969454
+                  }
+                ],
+                "all_exchange_clock_le_cut": true,
+                "oldest_latest_update_age_us": 1258202
+              },
+              "earliest_strict_witnesses": []
+            },
+            {
+              "direction": "direct buy",
+              "raw_trigger_polls": 0,
+              "trigger_polls_exchange_causal_and_5s_last_update": 0,
+              "max_gap": {
+                "asof_utc": "2022-07-01T00:29:33.155360+00:00",
+                "gap_btc_per_eth": 0.00023220723673031407,
+                "direction": "direct buy",
+                "lanes": [
+                  {
+                    "recv": 1656635373022729,
+                    "exch": 1656635372921412,
+                    "ask_size": 45.61833406,
+                    "ask": 0.05345,
+                    "bid": 0.05342,
+                    "bid_size": 11.962577
+                  },
+                  {
+                    "recv": 1656635373155360,
+                    "exch": 1656635370531000,
+                    "ask_size": 1.848903,
+                    "ask": 1105.92,
+                    "bid": 1105.73,
+                    "bid_size": 0.0012
+                  },
+                  {
+                    "recv": 1656635373139100,
+                    "exch": 1656635373129000,
+                    "ask_size": 0.10586,
+                    "ask": 20597.7,
+                    "bid": 20597.6,
+                    "bid_size": 0.12369472
+                  }
+                ],
+                "all_exchange_clock_le_cut": true,
+                "oldest_latest_update_age_us": 132631
+              },
+              "max_both_clocks_recent_gap": {
+                "asof_utc": "2022-07-01T00:29:33.155360+00:00",
+                "gap_btc_per_eth": 0.00023220723673031407,
+                "direction": "direct buy",
+                "lanes": [
+                  {
+                    "recv": 1656635373022729,
+                    "exch": 1656635372921412,
+                    "ask_size": 45.61833406,
+                    "ask": 0.05345,
+                    "bid": 0.05342,
+                    "bid_size": 11.962577
+                  },
+                  {
+                    "recv": 1656635373155360,
+                    "exch": 1656635370531000,
+                    "ask_size": 1.848903,
+                    "ask": 1105.92,
+                    "bid": 1105.73,
+                    "bid_size": 0.0012
+                  },
+                  {
+                    "recv": 1656635373139100,
+                    "exch": 1656635373129000,
+                    "ask_size": 0.10586,
+                    "ask": 20597.7,
+                    "bid": 20597.6,
+                    "bid_size": 0.12369472
+                  }
+                ],
+                "all_exchange_clock_le_cut": true,
+                "oldest_latest_update_age_us": 132631
+              },
+              "earliest_strict_witnesses": []
+            }
+          ]
+        }
+      }
+    ],
+    "feed_manifest": [
+      {
+        "day": "2021-01-01",
+        "venue": "kraken",
+        "symbol": "ETH/XBT",
+        "url": "https://datasets.tardis.dev/v1/kraken/quotes/2021/01/01/ETH%2FXBT.csv.gz",
+        "http": 200,
+        "file": "2021-01-01-kraken-ETHXBT-quotes.csv.gz",
+        "bytes": 2778666,
+        "sha256": "f7d75096d8ab1c2698866caabc098f2c453b351281458928d0e21e4d59b36a08",
+        "has_quote_rows": true,
+        "message_count": 185832,
+        "exchange_ahead_of_receive_rows": 0
+      },
+      {
+        "day": "2021-01-01",
+        "venue": "binance",
+        "symbol": "ETHUSDT",
+        "url": "https://datasets.tardis.dev/v1/binance/quotes/2021/01/01/ETHUSDT.csv.gz",
+        "http": 200,
+        "file": "2021-01-01-binance-ETHUSDT-quotes.csv.gz",
+        "bytes": 7981345,
+        "sha256": "fd7d5f47f33a0824f46f687fe7ec87445bdbe12fbf9f16fbccb4dfbddf94ace2",
+        "has_quote_rows": true,
+        "message_count": 517339,
+        "exchange_ahead_of_receive_rows": 0
+      },
+      {
+        "day": "2021-01-01",
+        "venue": "binance",
+        "symbol": "BTCUSDT",
+        "url": "https://datasets.tardis.dev/v1/binance/quotes/2021/01/01/BTCUSDT.csv.gz",
+        "http": 200,
+        "file": "2021-01-01-binance-BTCUSDT-quotes.csv.gz",
+        "bytes": 9690710,
+        "sha256": "743f829702dd38dca3a43bf720005f4b6912b0c8e999231d29892e256bac2b9a",
+        "has_quote_rows": true,
+        "message_count": 609093,
+        "exchange_ahead_of_receive_rows": 0
+      },
+      {
+        "day": "2021-01-01",
+        "venue": "okex",
+        "symbol": "ETH-USDT",
+        "url": "https://datasets.tardis.dev/v1/okex/quotes/2021/01/01/ETH-USDT.csv.gz",
+        "http": 200,
+        "file": "2021-01-01-okex-ETH-USDT-quotes.csv.gz",
+        "bytes": 11568953,
+        "sha256": "923ca94fcb7146c1a611f667989a403307770b525ac03556fb0ab01859f7f25e",
+        "has_quote_rows": true,
+        "message_count": 952598,
+        "exchange_ahead_of_receive_rows": 0
+      },
+      {
+        "day": "2021-01-01",
+        "venue": "okex",
+        "symbol": "BTC-USDT",
+        "url": "https://datasets.tardis.dev/v1/okex/quotes/2021/01/01/BTC-USDT.csv.gz",
+        "http": 200,
+        "file": "2021-01-01-okex-BTC-USDT-quotes.csv.gz",
+        "bytes": 13026776,
+        "sha256": "c3180070e4646ff1a4e8e5fc591ffffaaa686b6f9b08fb38c0d62c5707022ff5",
+        "has_quote_rows": true,
+        "message_count": 988348,
+        "exchange_ahead_of_receive_rows": 0
+      },
+      {
+        "day": "2022-07-01",
+        "venue": "kraken",
+        "symbol": "ETH/XBT",
+        "url": "https://datasets.tardis.dev/v1/kraken/quotes/2022/07/01/ETH%2FXBT.csv.gz",
+        "http": 200,
+        "file": "2022-07-01-kraken-ETHXBT-quotes.csv.gz",
+        "bytes": 1857541,
+        "sha256": "ea04dff7ce06cf27ec69b645a8c39f400846bd1116a3f4390e92bf88cdfc42a7",
+        "has_quote_rows": true,
+        "message_count": 125382,
+        "exchange_ahead_of_receive_rows": 0
+      },
+      {
+        "day": "2022-07-01",
+        "venue": "binance",
+        "symbol": "ETHUSDT",
+        "url": "https://datasets.tardis.dev/v1/binance/quotes/2022/07/01/ETHUSDT.csv.gz",
+        "http": 200,
+        "file": "2022-07-01-binance-ETHUSDT-quotes.csv.gz",
+        "bytes": 10846741,
+        "sha256": "200a4473a2f381dcd178c5aac60af885948bef3afb78cabc2562f9b3c54a9555",
+        "has_quote_rows": true,
+        "message_count": 673082,
+        "exchange_ahead_of_receive_rows": 0
+      },
+      {
+        "day": "2022-07-01",
+        "venue": "binance",
+        "symbol": "BTCUSDT",
+        "url": "https://datasets.tardis.dev/v1/binance/quotes/2022/07/01/BTCUSDT.csv.gz",
+        "http": 200,
+        "file": "2022-07-01-binance-BTCUSDT-quotes.csv.gz",
+        "bytes": 12004523,
+        "sha256": "b0cf0af48a39bad09d08f5b0105c32c0b9f503cd194a5c3d3ddcc31e67087a37",
+        "has_quote_rows": true,
+        "message_count": 740698,
+        "exchange_ahead_of_receive_rows": 0
+      },
+      {
+        "day": "2022-07-01",
+        "venue": "okex",
+        "symbol": "ETH-USDT",
+        "url": "https://datasets.tardis.dev/v1/okex/quotes/2022/07/01/ETH-USDT.csv.gz",
+        "http": 200,
+        "file": "2022-07-01-okex-ETH-USDT-quotes.csv.gz",
+        "bytes": 24807541,
+        "sha256": "72ca2e1e7e7686108bb55e713c7a5dd8ceaad2a12b4543607e99640a7c913590",
+        "has_quote_rows": true,
+        "message_count": 1890353,
+        "exchange_ahead_of_receive_rows": 0
+      },
+      {
+        "day": "2022-07-01",
+        "venue": "okex",
+        "symbol": "BTC-USDT",
+        "url": "https://datasets.tardis.dev/v1/okex/quotes/2022/07/01/BTC-USDT.csv.gz",
+        "http": 200,
+        "file": "2022-07-01-okex-BTC-USDT-quotes.csv.gz",
+        "bytes": 19070709,
+        "sha256": "3e4c86b67fc213e30f5f6a39977965bcfd715df33e23d380e08be5f439b8e63f",
+        "has_quote_rows": true,
+        "message_count": 1389813,
+        "exchange_ahead_of_receive_rows": 0
+      }
+    ],
+    "counts": {
+      "route_days": 4,
+      "recorded_bbo_messages": 8072538,
+      "usable_500ms_polls": 691182,
+      "usable_event_polls": 8382980,
+      "raw_500ms_threshold_polls": 0,
+      "raw_all_event_threshold_polls": 0,
+      "event_threshold_polls_causal_5s": 0
+    }
+  }
+}

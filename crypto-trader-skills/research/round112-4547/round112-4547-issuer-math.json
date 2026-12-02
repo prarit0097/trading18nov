@@ -1,0 +1,118 @@
+{
+  "strategy_id": 4547,
+  "input_report_sha256": "e4a18e59b83e60b381d3077c9032103cf90a24c6b242b008da56497064cc897a",
+  "dated_rules": [
+    {
+      "url": "https://web.archive.org/web/20220318130953id_/https://fapi.binance.com/fapi/v1/exchangeInfo",
+      "raw_sha256": "daf896e7a75b375e88d7b9abe5ace6d2bd9c8ea58df59442e30074e761a9a1a5",
+      "server_time_ms": 1647604838598,
+      "filters": {
+        "PRICE_FILTER": {
+          "minPrice": "0.08000",
+          "maxPrice": "6989",
+          "filterType": "PRICE_FILTER",
+          "tickSize": "0.01000"
+        },
+        "LOT_SIZE": {
+          "stepSize": "1",
+          "filterType": "LOT_SIZE",
+          "maxQty": "10000000",
+          "minQty": "1"
+        },
+        "MARKET_LOT_SIZE": {
+          "stepSize": "1",
+          "filterType": "MARKET_LOT_SIZE",
+          "maxQty": "8000",
+          "minQty": "1"
+        },
+        "MAX_NUM_ORDERS": {
+          "limit": 200,
+          "filterType": "MAX_NUM_ORDERS"
+        },
+        "MAX_NUM_ALGO_ORDERS": {
+          "limit": 10,
+          "filterType": "MAX_NUM_ALGO_ORDERS"
+        },
+        "MIN_NOTIONAL": {
+          "notional": "5",
+          "filterType": "MIN_NOTIONAL"
+        },
+        "PERCENT_PRICE": {
+          "multiplierDown": "0.9000",
+          "multiplierUp": "1.1000",
+          "multiplierDecimal": "4",
+          "filterType": "PERCENT_PRICE"
+        }
+      }
+    },
+    {
+      "url": "https://web.archive.org/web/20220908123350id_/https://fapi.binance.com/fapi/v1/exchangeInfo",
+      "raw_sha256": "dd768217d89740e2fdf7a5a5617a2532e051d7ce5917706784f800e962c5fbe7",
+      "server_time_ms": 1662638416395,
+      "filters": {
+        "PRICE_FILTER": {
+          "minPrice": "0.08000",
+          "maxPrice": "6989",
+          "filterType": "PRICE_FILTER",
+          "tickSize": "0.01000"
+        },
+        "LOT_SIZE": {
+          "stepSize": "1",
+          "filterType": "LOT_SIZE",
+          "maxQty": "10000000",
+          "minQty": "1"
+        },
+        "MARKET_LOT_SIZE": {
+          "stepSize": "1",
+          "filterType": "MARKET_LOT_SIZE",
+          "maxQty": "8000",
+          "minQty": "1"
+        },
+        "MAX_NUM_ORDERS": {
+          "limit": 200,
+          "filterType": "MAX_NUM_ORDERS"
+        },
+        "MAX_NUM_ALGO_ORDERS": {
+          "limit": 10,
+          "filterType": "MAX_NUM_ALGO_ORDERS"
+        },
+        "MIN_NOTIONAL": {
+          "notional": "5",
+          "filterType": "MIN_NOTIONAL"
+        },
+        "PERCENT_PRICE": {
+          "multiplierDown": "0.9000",
+          "multiplierUp": "1.1000",
+          "multiplierDecimal": "4",
+          "filterType": "PERCENT_PRICE"
+        }
+      }
+    }
+  ],
+  "mark_receipt": {
+    "url": "https://data.binance.vision/data/futures/um/daily/markPriceKlines/AXSUSDT/1m/AXSUSDT-1m-2022-06-01.zip",
+    "sha256": "9d057b497a91a8a2f589ed883743ef8013067216994ba606ca137fc8a3707cb5"
+  },
+  "funding_receipt": {
+    "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/AXSUSDT/AXSUSDT-fundingRate-2022-06.zip",
+    "sha256": "3a6757c3af29a6f571831e2c09cdb11e3e78f865d4522613397a4479ddf0de0d"
+  },
+  "audit": {
+    "modeled_order_arrivals_utc": [
+      "2022-06-01T00:00:15.040000+00:00",
+      "2022-06-01T00:30:15.040000+00:00"
+    ],
+    "quantity": "20.0",
+    "entry_ask": "23.86000",
+    "exit_bid": "22.99000",
+    "gross_usdt": "-17.400000",
+    "modeled_fees_usdt": "0.3748000000",
+    "funding_usdt": "0",
+    "net_usdt": "-17.7748000000",
+    "complete_mark_candle_count": 29,
+    "published_mark_drawdown_usdt": "22.6909094000",
+    "mark_close_count_during_exposure": 30,
+    "drawdown_including_entry_minutes_close_usdt": "22.6909094000",
+    "scope": "Diagnostics only. Bracketing filters agree, and the funding schedule excludes the modeled holding interval. Calculations assume the observed top quote is executable for the modeled size and the regular 4 bp taker fee. Actual FMZ clock, submitted orders, account fees and whole portfolio remain unverified."
+  }
+}

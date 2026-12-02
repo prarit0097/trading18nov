@@ -1,0 +1,109 @@
+{
+  "strategy_id": 1201,
+  "results": [],
+  "coverage": [
+    [
+      1201,
+      "Pending · public chart and catalogue contain no Argus score series",
+      "The FMZ serialized publication and secondary catalogue expose only the strategy and two raster illustrations. The original PNG chunks have no ancillary payload. A March 2022 reader reports 404, and the public Datadata query and trade-tick schema do not identify legacy Argus scores. Exact hourly observations and arrival times remain unrecovered."
+    ]
+  ],
+  "receipts": {
+    "publisher-current.html": {
+      "url": "https://www.fmz.com/strategy/201665",
+      "sha256": "4bfcfc3092aa3e841b59657edda71913b5b93f2682bf28e0d0bb300d84c9302e",
+      "bytes": 690429
+    },
+    "author-chart.png": {
+      "url": "https://www.fmz.com/upload/asset/2440e3472cba14cd778.png",
+      "sha256": "0e23627ecbfd523955cdacd476ccdb61e3a6d313cfa5a20c383aacbe6aafa50a",
+      "bytes": 227764
+    },
+    "author-provider.png": {
+      "url": "https://www.fmz.com/upload/asset/18bc0cc19ceb00d6bc9.png",
+      "sha256": "43c91abf6cf6962e5d67136a1d1325c8ebd6008b84566073e76b242c3fc7dd3e",
+      "bytes": 374565
+    },
+    "catalogue-strategy.html": {
+      "url": "https://blog.simonliu.cn/html/strategies/en/strategies/s-c9937155/",
+      "sha256": "043d445c4cf38d86ea03f395620fdaf3ca9c109dc1db8ad39c2f259d91b2651f",
+      "bytes": 13566
+    },
+    "datadata-zero.html": {
+      "url": "https://www.datadata.com/1285055670",
+      "sha256": "a32ccdb4b8ac736702840b662ef4f99f043622ecc44cad61a8a446fca237b474",
+      "bytes": 160790
+    },
+    "datadata-kline.html": {
+      "url": "https://www.datadata.com/queries/fzv7-CXRUHGbuN5JeZ8hDirZ2n",
+      "sha256": "bc077eeef96b242d7cabe7bcade880f0103052415210ad3cd1ac63e5f044ac4a",
+      "bytes": 290422
+    }
+  },
+  "publication": {
+    "strategy_fmz_id": 201665,
+    "share_assets": [
+      "/upload/asset/18bc0cc19ceb00d6bc9.png?width=1300",
+      "/upload/asset/2440e3472cba14cd778.png?width=1300"
+    ],
+    "structured_attachments": [],
+    "argus_history_string_count": 1,
+    "public_404_reader_timestamp": "2022-03-16 21:34:56",
+    "timestamp_timezone": "FMZ display timezone unverified",
+    "comment_scope": "Public reader report without diagnostic context; it does not identify first outage."
+  },
+  "raster_checks": {
+    "author-chart.png": {
+      "dimensions": [
+        2482,
+        1224
+      ],
+      "crc_checked_chunks_by_type": {
+        "IHDR": 1,
+        "IDAT": 28,
+        "IEND": 1
+      },
+      "bytes_after_IEND": 0,
+      "ancillary_chunks": 0
+    },
+    "author-provider.png": {
+      "dimensions": [
+        1670,
+        1632
+      ],
+      "crc_checked_chunks_by_type": {
+        "IHDR": 1,
+        "IDAT": 46,
+        "IEND": 1
+      },
+      "bytes_after_IEND": 0,
+      "ancillary_chunks": 0
+    }
+  },
+  "secondary_catalogue": {
+    "attributed_to_fmz_original": true,
+    "structured_attachments": [],
+    "source_repeats_history_request": true
+  },
+  "datadata_route": {
+    "same_public_display_name": "Zero",
+    "same_identity_established": false,
+    "public_query": "kline show",
+    "public_datasource": "crypto tick",
+    "public_datasource_url": "https://www.datadata.com/datasources/a030-tick",
+    "public_schema_witness": "Rendered public page; a direct raw fetch was rate limited.",
+    "columns": [
+      "timestamp",
+      "symbol",
+      "event",
+      "data"
+    ],
+    "event_values": [
+      "depth",
+      "trades"
+    ],
+    "public_tables_group": "Binance/OKX market feeds",
+    "legacy_argus_score_found": false
+  },
+  "qualification_boundary": "Require exact original BTC probabilities for the 2019-10-01–2020-04-21 replay plus provider availability or capture time, separate from last-news time. No Wayback host probe was repeated."
+}

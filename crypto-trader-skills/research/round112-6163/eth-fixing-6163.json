@@ -1,0 +1,51 @@
+{
+  "id": 6163,
+  "product_id": "164529",
+  "windows": {
+    "nominal_30_minutes": {
+      "rows": 30,
+      "low": "1664.64",
+      "high": "1680.77",
+      "modeled_currency": "ETH"
+    },
+    "enclosing_31_minutes": {
+      "rows": 31,
+      "low": "1664.64",
+      "high": "1680.77",
+      "modeled_currency": "ETH"
+    }
+  },
+  "inputs": [
+    {
+      "url": "https://api.bybit.com/v5/market/kline?category=spot&symbol=ETHUSDT&interval=1&start=1796196540000&end=1796198399999&limit=100",
+      "file": "december-fixing-api.bybit.com.json",
+      "sha256": "f6fc1649b43782129771a63508d8797c6c0d15920d4201590c4e4b6a27abfafe",
+      "rows": 31
+    },
+    {
+      "url": "https://api.bybitglobal.com/v5/market/kline?category=spot&symbol=ETHUSDT&interval=1&start=1796196540000&end=1796198399999&limit=100",
+      "file": "december-fixing-api.bybitglobal.com.json",
+      "sha256": "52d0aa85565e99ef9340a33a6d055492db176359d75a9a98c886e78788f99b3d",
+      "rows": 31
+    }
+  ],
+  "prior_sha256": "b7f5c68612cc607accae6bb8b379269a73859f61cde72c98eee81b85ff8eb6de",
+  "modeled_currency": "ETH",
+  "conditional_payout_at_offered_rate": "0.009075237092958904109589041100",
+  "rounding_and_charges": "Arithmetic before venue rounding on an assumed unchanged accepted rate and standard fee terms.",
+  "expected_credit_at_utc": "2026-12-02T08:19:59+00:00",
+  "scope": "The market envelope can establish a payout branch for the frozen public quote. Confirmed APY, actual order and credited amount require an attributable account record.",
+  "coverage": [
+    [
+      6163,
+      "Pending \u00b7 spot fixing checked; accepted subscription and credit outstanding",
+      "The public pre-expiry offer has been compared with both closed spot candle windows. The verified branch or unresolved crossing is listed in the report. Actual confirmed APY, settled order and linked funding credit remain unavailable."
+    ]
+  ],
+  "results": [],
+  "references": [
+    "https://www.bybit.com/en/help-center/article/FAQ-Dual-Asset",
+    "https://bybit-exchange.github.io/docs/v5/finance/advanced-earn/dual-asset/create-order",
+    "https://bybit-exchange.github.io/docs/v5/market/kline"
+  ]
+}
