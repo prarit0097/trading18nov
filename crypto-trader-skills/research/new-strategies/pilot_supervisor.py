@@ -10,7 +10,7 @@ import time
 
 from account_preflight import HOLDS, authenticated
 from passive_preflight import PINNED, RULE, newest, original, passive_preflight
-from pilot_delta_broker import DeltaPilotBroker, demo, result, wallet_identity
+from pilot_delta_broker import DeltaPilotBroker, PinnedMCP, demo, result, wallet_identity
 from pilot_lifecycle import Pilot, SYMBOLS, exclusive, require
 
 VERSION = PINNED["passive_quotes"]
@@ -25,10 +25,19 @@ class Connected:
     """Route the synchronous coordinator's reads and writes through one connected MCP session."""
     def __init__(self, call, loop):
         self.call, self.loop = call, loop
+        self.use_new_session = False
 
     async def run(self, action):
+        if self.use_new_session:
+            return await PinnedMCP().run(action)
         future = asyncio.run_coroutine_threadsafe(action(self.call), self.loop)
-        return await asyncio.wrap_future(future)
+        try:
+            return await asyncio.wrap_future(future)
+        except (Exception, asyncio.CancelledError):
+            # Never replay the operation with the lost reply. Only a subsequent
+            # coordinator operation, beginning with reconciliation, can reconnect.
+            self.use_new_session = True
+            raise
 
     def request(self, action, timeout=22):
         async def bounded():
