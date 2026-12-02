@@ -1,0 +1,131 @@
+{
+  "schema": "fmz.native.strategy-coverage.v1",
+  "coverage": {
+    "id": 39,
+    "historical_market_reruns": 0,
+    "new_order_attempts": 0
+  },
+  "results": [
+    {
+      "id": 39,
+      "status": "Pending · original 2019 release verifies generic pair roles",
+      "reason": "The full August 22, 2019 archive matches all three later upstream source exports and gives pair roles without venue IDs or an embedded preset. A same-day capture of a different LTC triangle preserves explicit OKEX venue IDs. Original A/B account mapping, applied fees and completed fills remain unverified."
+    }
+  ],
+  "source": {
+    "release": "https://www.fmz.com/strategy/144257",
+    "release_date": "2019-04-16",
+    "original_archive": {
+      "url": "https://web.archive.org/web/20190822122453id_/https://www.fmz.com/strategy/144257",
+      "bytes": 10029,
+      "sha256": "9b001680999e42d81b606497b9a2fcae1a9da8634998cbfa4ec9df5800feeec7"
+    },
+    "archive_discovery": {
+      "url": "https://archive.org/wayback/available?url=https%3A%2F%2Fwww.fmz.com%2Fstrategy%2F144257&timestamp=20190501",
+      "bytes": 263,
+      "sha256": "70655499294bf711d91895a8b26a28baf436d0d63d43a51c1b5e2b3aa3ce9618"
+    },
+    "normalized_source_lines": 59,
+    "normalized_source_sha256": "84a22f49893b5000140fafd5cde4eccf30ceddc8b3b0d5d9f5ef211c1abe59c0",
+    "normalization": "HTML entity decoding, LF line endings and trimming trailing per-line whitespace and outer blank lines.",
+    "pair_roles": {
+      "A": "ETH_BTC",
+      "B": "ETH_USDT",
+      "C": "BTC_USDT in the same physical spot account as B"
+    },
+    "strict_trigger_btc_per_eth": "0.0007",
+    "amount_eth": "0.1",
+    "loop_tail_sleep_ms": 500,
+    "github_revisions": [
+      {
+        "url": "https://raw.githubusercontent.com/fmzquant/strategies/7853bb2bf262c4567ac238d3552d97f0e50cb801/60%E8%A1%8C%E4%B8%89%E8%A7%92%E5%AF%B9%E5%86%B2%E7%AD%96%E7%95%A5%E6%95%99%E5%AD%A6.md",
+        "bytes": 4195,
+        "sha256": "256e03f1cbd2f4338bda518c9ce5a1c43dab2a5f60d4852b5dca21261d277c3f",
+        "commit": "7853bb2bf262c4567ac238d3552d97f0e50cb801",
+        "date": "2025-04-30T03:10:28Z"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/fmzquant/strategies/c8182b234935139452bb0fc259bd4c19ffc7b580/60%E8%A1%8C%E4%B8%89%E8%A7%92%E5%AF%B9%E5%86%B2%E7%AD%96%E7%95%A5%E6%95%99%E5%AD%A6.md",
+        "bytes": 4179,
+        "sha256": "5259a92b11cdb15d767eab8b9f734738b9b922d25a5861ea19dfb99d88f20696",
+        "commit": "c8182b234935139452bb0fc259bd4c19ffc7b580",
+        "date": "2023-07-14T10:39:48Z"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/fmzquant/strategies/1d48e31bb824f2c47186b1ecbca183a8ce2c1846/60%E8%A1%8C%E4%B8%89%E8%A7%92%E5%AF%B9%E5%86%B2%E7%AD%96%E7%95%A5%E6%95%99%E5%AD%A6.md",
+        "bytes": 4190,
+        "sha256": "c88acc1bf370154e2595d2c05eac3d9f52520f7db29e5241a1b963a756406dab",
+        "commit": "1d48e31bb824f2c47186b1ecbca183a8ce2c1846",
+        "date": "2023-04-18T15:12:35Z"
+      }
+    ],
+    "older_mirror": {
+      "url": "https://raw.githubusercontent.com/hyxxsfwy/FMZ-Strategies/05ebc4f0458d061de047782e37c8504c366b702a/60%E8%A1%8C%E4%B8%89%E8%A7%92%E5%AF%B9%E5%86%B2%E7%AD%96%E7%95%A5%EF%BC%88%E6%95%99%E5%AD%A6%EF%BC%89.md",
+      "bytes": 4196,
+      "sha256": "5f3ab64e1e2689f16fbbf700cd06651fc509ab862e44022831375ccc6d3090b2",
+      "mirror_head_date": "2022-03-09T08:09:19Z"
+    }
+  },
+  "positive_archive_control": {
+    "url": "https://web.archive.org/web/20190822110418id_/https://www.fmz.com/strategy/149489",
+    "bytes": 7892,
+    "sha256": "50a88a0b5e1c131e28350bc9132105013d6ee001ad95c1ba401d5dd17c4d8e1b",
+    "date": "2019-05-25",
+    "author": "shoujing",
+    "saved_venues": [
+      {
+        "eid": "OKEX",
+        "currency": "BTC_USDT",
+        "balance": 10000,
+        "stocks": 3
+      },
+      {
+        "eid": "OKEX",
+        "currency": "LTC_USDT",
+        "balance": 10000,
+        "stocks": 3
+      },
+      {
+        "eid": "OKEX",
+        "currency": "LTC_BTC",
+        "balance": 10000,
+        "stocks": 3
+      }
+    ],
+    "scope": "A same-day FMZ strategy capture preserves a saved exchange list. This is a different single-venue LTC strategy by a different author."
+  },
+  "supporting_sources": {
+    "contemporaneous_fmz_branded_tutorial": {
+      "page": "https://jingyan.baidu.com/article/91f5db1b69526a1c7e05e340.html",
+      "dated": "2019-04-20",
+      "image": {
+        "url": "https://exp-picture.cdn.bcebos.com/0fb94656d53da82451360e66306651598440cb77.jpg",
+        "bytes": 197272,
+        "sha256": "3afe269d4871f44d01335d4588a09beb15df7ee666cfccd97625696d126a676b"
+      },
+      "observation": "Image shows the source excerpt and Copy and Backtest button. No exchange selection or result is visible."
+    },
+    "dated_fmz_platform_guide": {
+      "url": "https://raw.githubusercontent.com/wwbustb/fmz-docs/be91049c2a5d436cc9049e1b4228ef474a50077f/doc/getting_started.rst",
+      "bytes": 12079,
+      "sha256": "0c42814fdaf1186810c509a7c56d7c74adfc363674fbb1607f72897b6bacaa7c",
+      "observation": "Lists several supported exchange adapters and explains that saved backtest configuration can be embedded in source. The adapter list does not associate a venue with this release."
+    },
+    "author_sibling": {
+      "url": "https://www.fmz.com/strategy/144406",
+      "observation": "The April 17 exchange-named sibling is an OKEX futures calendar spread with two contracts. Its venue does not bind this spot triangle."
+    },
+    "reader_comment": {
+      "url": "https://www.fmz.com/strategy/144257",
+      "observation": "The later reader error 50011 is consistent with OKX rate limiting. It includes no lane identity and no author configuration."
+    }
+  },
+  "remaining_requirements": [
+    "Author/export evidence identifying distinct A/B physical venues, pair adapters and applicable account fees.",
+    "Enough synchronized historical depth and eligible causal execution to identify all three settled legs and account for shared holdings once."
+  ],
+  "prior_market_checks": [
+    "fmz-native-round81-39-triangle-receipt-clock.json",
+    "round98-39/fmz-native-round100-39-kraken-route-screen.json"
+  ]
+}

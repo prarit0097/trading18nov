@@ -1,0 +1,1796 @@
+{
+  "id": 2954,
+  "results": [],
+  "metrics": [],
+  "coverage": [
+    [
+      2954,
+      "Pending - native FMZ weekly, hourly and funding feeds recovered",
+      "Public FMZ BTC and ETH feeds supply hourly bars and UTC Thursday weeks. BTC terminal OHLC matches the publisher, with a 0.089 BTC hourly volume discrepancy. The public form defaults to Short=false while the historical chart shows short fills. Original weekly pivot availability, zero-quantity order treatment, saved overrides and sequenced fills remain unresolved."
+    ]
+  ],
+  "publisher_url": "https://www.fmz.com/strategy/430572",
+  "publisher_html_sha256": "670c6380fdc0c7feaa9b894b824807810189ea4ce94fc85e0cbcfd3a70daa68a",
+  "publisher_public_defaults": {
+    "Long": true,
+    "Short": false,
+    "Capital, %": 100,
+    "Timeframe for ZigZag": "W",
+    "Show ZigZag": false,
+    "Show Background": false,
+    "From Year": 1900,
+    "To Year": 2100,
+    "From Month": 1,
+    "To Month": 12,
+    "From day": 1,
+    "To day": 31
+  },
+  "source_archive_sha256": "dcff70ee9a791c692b4a102b90ef28f0f5b7ee8336442bc0db7b8b61925ab070",
+  "publisher_chart_sha256": "ed099604f8541a3a733814fcbcc6391c4d82f3d147bd61ff65ed85ba15c3ba36",
+  "periods": {
+    "utc8_window_first_hour": "2022-10-22T16:00:00+00:00",
+    "exclusive_end": "2023-04-13T16:00:00+00:00",
+    "warmup_first_hour": "2022-05-01T00:00:00+00:00",
+    "utc8_window_hours": 4152,
+    "weekly_open_count": 51,
+    "weekly_phase": "Thursday 00:00 UTC",
+    "boundary": "The API includes a row for the requested hourly end and returns full daily or weekly bars even when the end falls inside the final bin. Its first weekly row begins before the requested start and is partial."
+  },
+  "terminal": {
+    "open_utc": "2023-04-13T00:00:00+00:00",
+    "causal_prefix_end_utc_exclusive": "2023-04-13T16:00:00+00:00",
+    "ohlcv": {
+      "hourly": [
+        "29874.9",
+        "30648.9",
+        "29836.7",
+        "30422.5",
+        "320672.549"
+      ],
+      "minute": [
+        "29874.9",
+        "30648.9",
+        "29836.7",
+        "30422.5",
+        "320672.549"
+      ],
+      "publisher": [
+        "29874.9",
+        "30648.9",
+        "29836.7",
+        "30422.5",
+        "320672.46"
+      ]
+    },
+    "volume_delta_btc": {
+      "hourly": "0.089",
+      "minute": "0.089"
+    }
+  },
+  "binance_hourly_crosscheck": {
+    "overlap": 8345,
+    "equal_fields": {
+      "open": 8345,
+      "high": 8345,
+      "low": 8344,
+      "close": 8344,
+      "volume": 8344
+    },
+    "verified_archive_sha256": {
+      "BTCUSDT-1h-2022-05.zip": "b1512041ade711819be114fee30668fbdd2783b73fa55607991ae14d1d43653f",
+      "BTCUSDT-1h-2022-06.zip": "1006ae5b8b4704da69f8f14fb4711d075d689fcf44cd0a98317df97953f1332d",
+      "BTCUSDT-1h-2022-07.zip": "72060f8608459b04817f652cbb945be28afef0ae54ccf38113911c194630c184",
+      "BTCUSDT-1h-2022-08.zip": "a1ad9eafd3dfecccfbc60c07de33ec2f7c33eab96f8ec04f88360b73b55dad76",
+      "BTCUSDT-1h-2022-09.zip": "92753ae32ed042ab7f10b90e3b9a49ddafc695c8e60eb563713855c73e2e6e82",
+      "BTCUSDT-1h-2022-10.zip": "d85a5f4bdbe93df2babdecf3b37f866655fa23c3fb31eeca96c3e3f6a1e9b872",
+      "BTCUSDT-1h-2022-11.zip": "e9b3f3b1929e3f6f255269c2d2eb564d9d9bcacbfc16651888e95765df383888",
+      "BTCUSDT-1h-2022-12.zip": "d313c2cb509cba13eff6538829245aedc993f18eff4a7bd48fe0eb6c3a9fa158",
+      "BTCUSDT-1h-2023-01.zip": "b9ac60cc3ffc1e16db96ca2314120ff7531988108ebef1733ee54234f4fedf7f",
+      "BTCUSDT-1h-2023-02.zip": "1ace9802f4da961db025a7b76a6171ef2c516c5307e5dee24267182f059110e0",
+      "BTCUSDT-1h-2023-03.zip": "35f0068cc41887ea11960c4bb10e251a404fef5ad4cb4c88699cc2419b6bc38b",
+      "BTCUSDT-1h-2023-04.zip": "ed6f0a84d1b2ed8f73fbdd4df10703e2ab49864fc4d657b0d8a9464a49dd4a29"
+    }
+  },
+  "binance_funding_crosscheck": {
+    "rows": 520,
+    "rate_mismatches": [
+      {
+        "utc": "2022-10-22T16:00:00+00:00",
+        "binance": "-0.00000319",
+        "fmz": "-0.00000318"
+      },
+      {
+        "utc": "2022-10-25T16:00:00+00:00",
+        "binance": "-0.00000166",
+        "fmz": "-0.00000165"
+      },
+      {
+        "utc": "2022-10-27T08:00:00+00:00",
+        "binance": "-0.00002276",
+        "fmz": "-0.00002275"
+      },
+      {
+        "utc": "2022-10-28T00:00:00+00:00",
+        "binance": "-0.00001228",
+        "fmz": "-0.00001227"
+      },
+      {
+        "utc": "2022-10-28T16:00:00+00:00",
+        "binance": "-0.00002629",
+        "fmz": "-0.00002628"
+      },
+      {
+        "utc": "2022-10-30T00:00:00+00:00",
+        "binance": "-0.00002515",
+        "fmz": "-0.00002514"
+      },
+      {
+        "utc": "2022-10-31T16:00:00+00:00",
+        "binance": "-0.00000434",
+        "fmz": "-0.00000433"
+      },
+      {
+        "utc": "2022-11-01T08:00:00+00:00",
+        "binance": "-0.00001088",
+        "fmz": "-0.00001087"
+      },
+      {
+        "utc": "2022-11-08T08:00:00+00:00",
+        "binance": "-0.00000788",
+        "fmz": "-0.00000787"
+      },
+      {
+        "utc": "2022-11-09T00:00:00+00:00",
+        "binance": "-0.00013884",
+        "fmz": "-0.00013883"
+      },
+      {
+        "utc": "2022-11-09T16:00:00+00:00",
+        "binance": "-0.00032976",
+        "fmz": "-0.00032975"
+      },
+      {
+        "utc": "2022-11-10T00:00:00+00:00",
+        "binance": "-0.00119172",
+        "fmz": "-0.00119171"
+      },
+      {
+        "utc": "2022-11-10T08:00:00+00:00",
+        "binance": "-0.00111953",
+        "fmz": "-0.00111952"
+      },
+      {
+        "utc": "2022-11-10T16:00:00+00:00",
+        "binance": "-0.00023833",
+        "fmz": "-0.00023832"
+      },
+      {
+        "utc": "2022-11-11T00:00:00+00:00",
+        "binance": "-0.00019452",
+        "fmz": "-0.00019451"
+      },
+      {
+        "utc": "2022-11-11T08:00:00+00:00",
+        "binance": "-0.00007277",
+        "fmz": "-0.00007276"
+      },
+      {
+        "utc": "2022-11-11T16:00:00+00:00",
+        "binance": "-0.00005802",
+        "fmz": "-0.00005801"
+      },
+      {
+        "utc": "2022-11-12T08:00:00+00:00",
+        "binance": "-0.00002406",
+        "fmz": "-0.00002405"
+      },
+      {
+        "utc": "2022-11-13T08:00:00+00:00",
+        "binance": "-0.00007357",
+        "fmz": "-0.00007356"
+      },
+      {
+        "utc": "2022-11-14T00:00:00+00:00",
+        "binance": "-0.00003809",
+        "fmz": "-0.00003808"
+      },
+      {
+        "utc": "2022-11-14T08:00:00+00:00",
+        "binance": "-0.00007645",
+        "fmz": "-0.00007644"
+      },
+      {
+        "utc": "2022-11-14T16:00:00+00:00",
+        "binance": "-0.00001132",
+        "fmz": "-0.00001131"
+      },
+      {
+        "utc": "2022-11-15T00:00:00+00:00",
+        "binance": "-0.00010925",
+        "fmz": "-0.00010924"
+      },
+      {
+        "utc": "2022-11-15T08:00:00+00:00",
+        "binance": "-0.00017664",
+        "fmz": "-0.00017663"
+      },
+      {
+        "utc": "2022-11-16T00:00:00+00:00",
+        "binance": "-0.00013216",
+        "fmz": "-0.00013215"
+      },
+      {
+        "utc": "2022-11-16T16:00:00+00:00",
+        "binance": "-0.00006617",
+        "fmz": "-0.00006616"
+      },
+      {
+        "utc": "2022-11-17T00:00:00+00:00",
+        "binance": "-0.00004542",
+        "fmz": "-0.00004541"
+      },
+      {
+        "utc": "2022-11-17T08:00:00+00:00",
+        "binance": "-0.00005138",
+        "fmz": "-0.00005137"
+      },
+      {
+        "utc": "2022-11-17T16:00:00+00:00",
+        "binance": "-0.00002701",
+        "fmz": "-0.000027"
+      },
+      {
+        "utc": "2022-11-18T00:00:00+00:00",
+        "binance": "-0.00002836",
+        "fmz": "-0.00002835"
+      },
+      {
+        "utc": "2022-11-19T16:00:00+00:00",
+        "binance": "-0.00001169",
+        "fmz": "-0.00001168"
+      },
+      {
+        "utc": "2022-11-20T00:00:00+00:00",
+        "binance": "-0.00000779",
+        "fmz": "-0.00000778"
+      },
+      {
+        "utc": "2022-11-20T16:00:00+00:00",
+        "binance": "-0.00000979",
+        "fmz": "-0.00000978"
+      },
+      {
+        "utc": "2022-11-21T08:00:00+00:00",
+        "binance": "-0.00001218",
+        "fmz": "-0.00001217"
+      },
+      {
+        "utc": "2022-11-22T00:00:00+00:00",
+        "binance": "-0.00007485",
+        "fmz": "-0.00007484"
+      },
+      {
+        "utc": "2022-11-23T16:00:00+00:00",
+        "binance": "-0.00000390",
+        "fmz": "-0.00000389"
+      },
+      {
+        "utc": "2022-11-26T08:00:00+00:00",
+        "binance": "-0.00002455",
+        "fmz": "-0.00002454"
+      },
+      {
+        "utc": "2022-11-27T08:00:00+00:00",
+        "binance": "-0.00003066",
+        "fmz": "-0.00003065"
+      },
+      {
+        "utc": "2022-11-29T08:00:00+00:00",
+        "binance": "-0.00000385",
+        "fmz": "-0.00000384"
+      },
+      {
+        "utc": "2022-12-01T08:00:00+00:00",
+        "binance": "-0.00005001",
+        "fmz": "-0.00005"
+      },
+      {
+        "utc": "2022-12-02T16:00:00+00:00",
+        "binance": "-0.00003753",
+        "fmz": "-0.00003752"
+      },
+      {
+        "utc": "2022-12-05T08:00:00+00:00",
+        "binance": "-0.00004218",
+        "fmz": "-0.00004217"
+      },
+      {
+        "utc": "2022-12-07T16:00:00+00:00",
+        "binance": "-0.00001492",
+        "fmz": "-0.00001491"
+      },
+      {
+        "utc": "2022-12-10T00:00:00+00:00",
+        "binance": "-0.00001669",
+        "fmz": "-0.00001668"
+      },
+      {
+        "utc": "2022-12-10T08:00:00+00:00",
+        "binance": "-0.00000687",
+        "fmz": "-0.00000686"
+      },
+      {
+        "utc": "2022-12-12T16:00:00+00:00",
+        "binance": "-0.00001670",
+        "fmz": "-0.00001669"
+      },
+      {
+        "utc": "2022-12-16T16:00:00+00:00",
+        "binance": "-0.00001987",
+        "fmz": "-0.00001986"
+      },
+      {
+        "utc": "2022-12-18T16:00:00+00:00",
+        "binance": "-0.00000647",
+        "fmz": "-0.00000646"
+      },
+      {
+        "utc": "2022-12-20T08:00:00+00:00",
+        "binance": "-1.2E-7",
+        "fmz": "-1.1E-7"
+      },
+      {
+        "utc": "2022-12-26T08:00:00+00:00",
+        "binance": "-0.00005064",
+        "fmz": "-0.00005063"
+      },
+      {
+        "utc": "2023-01-02T00:00:00+00:00",
+        "binance": "-0.00001488",
+        "fmz": "-0.00001487"
+      },
+      {
+        "utc": "2023-01-02T08:00:00+00:00",
+        "binance": "-0.00004356",
+        "fmz": "-0.00004355"
+      },
+      {
+        "utc": "2023-01-09T08:00:00+00:00",
+        "binance": "-0.00000666",
+        "fmz": "-0.00000665"
+      },
+      {
+        "utc": "2023-01-11T16:00:00+00:00",
+        "binance": "-0.00000211",
+        "fmz": "-0.0000021"
+      },
+      {
+        "utc": "2023-02-25T16:00:00+00:00",
+        "binance": "-4.8E-7",
+        "fmz": "-4.7E-7"
+      },
+      {
+        "utc": "2023-03-03T08:00:00+00:00",
+        "binance": "-0.00004203",
+        "fmz": "-0.00004202"
+      },
+      {
+        "utc": "2023-03-03T16:00:00+00:00",
+        "binance": "-0.00000226",
+        "fmz": "-0.00000225"
+      },
+      {
+        "utc": "2023-03-10T00:00:00+00:00",
+        "binance": "-0.00008895",
+        "fmz": "-0.00008894"
+      },
+      {
+        "utc": "2023-03-10T16:00:00+00:00",
+        "binance": "-0.00001647",
+        "fmz": "-0.00001646"
+      },
+      {
+        "utc": "2023-03-11T08:00:00+00:00",
+        "binance": "-0.00002296",
+        "fmz": "-0.00002295"
+      },
+      {
+        "utc": "2023-03-11T16:00:00+00:00",
+        "binance": "-0.00002341",
+        "fmz": "-0.0000234"
+      },
+      {
+        "utc": "2023-03-12T16:00:00+00:00",
+        "binance": "-0.00004068",
+        "fmz": "-0.00004067"
+      },
+      {
+        "utc": "2023-03-23T08:00:00+00:00",
+        "binance": "-0.00001090",
+        "fmz": "-0.00001089"
+      },
+      {
+        "utc": "2023-03-25T00:00:00+00:00",
+        "binance": "-0.00000310",
+        "fmz": "-0.00000309"
+      },
+      {
+        "utc": "2023-03-26T08:00:00+00:00",
+        "binance": "-0.00003326",
+        "fmz": "-0.00003325"
+      },
+      {
+        "utc": "2023-03-27T16:00:00+00:00",
+        "binance": "-0.00000396",
+        "fmz": "-0.00000395"
+      },
+      {
+        "utc": "2023-03-28T00:00:00+00:00",
+        "binance": "-0.00001428",
+        "fmz": "-0.00001427"
+      },
+      {
+        "utc": "2023-03-31T00:00:00+00:00",
+        "binance": "-0.00002712",
+        "fmz": "-0.00002711"
+      },
+      {
+        "utc": "2023-04-03T08:00:00+00:00",
+        "binance": "-0.00001240",
+        "fmz": "-0.00001239"
+      },
+      {
+        "utc": "2023-04-04T00:00:00+00:00",
+        "binance": "-0.00006009",
+        "fmz": "-0.00006008"
+      },
+      {
+        "utc": "2023-04-04T08:00:00+00:00",
+        "binance": "-0.00001357",
+        "fmz": "-0.00001356"
+      },
+      {
+        "utc": "2023-04-04T16:00:00+00:00",
+        "binance": "-0.00001276",
+        "fmz": "-0.00001275"
+      },
+      {
+        "utc": "2023-04-06T16:00:00+00:00",
+        "binance": "-0.00002975",
+        "fmz": "-0.00002974"
+      },
+      {
+        "utc": "2023-04-07T08:00:00+00:00",
+        "binance": "-0.00001473",
+        "fmz": "-0.00001472"
+      },
+      {
+        "utc": "2023-04-09T08:00:00+00:00",
+        "binance": "-0.00000904",
+        "fmz": "-0.00000903"
+      },
+      {
+        "utc": "2023-04-09T16:00:00+00:00",
+        "binance": "-0.00000853",
+        "fmz": "-0.00000852"
+      }
+    ],
+    "verified_archive_sha256": {
+      "BTCUSDT-fundingRate-2022-05.zip": "bced8a5013d09742b96682e6fd01ad4456213515a03d7586ec2b1f2689af5255",
+      "BTCUSDT-fundingRate-2022-06.zip": "0cd0708f8903829eb46f98cf60f4b2516c986e1ccddf6620a5912b48e16baf93",
+      "BTCUSDT-fundingRate-2022-07.zip": "29d58cce0cd45f74c6a112039835c6d9ee5a7e60e7c38c2503beb7930453a4fe",
+      "BTCUSDT-fundingRate-2022-08.zip": "6f4f0c6c84c05694b4b4a5c085776730fd4059723eecd98ee6ffeb3fde4da811",
+      "BTCUSDT-fundingRate-2022-09.zip": "d62cd4e13009de37add446dc4f63ead4c56dcc4955a1e60f6726bcadc5a68fa9",
+      "BTCUSDT-fundingRate-2022-10.zip": "ad9efed10d4ca1567b865d7a158790977cec1b925395634217069df6696c8bc9",
+      "BTCUSDT-fundingRate-2022-11.zip": "8febe5bec1a029e993bbf27490761f8c47c32849bf7dd13441b2b2f6ec1ffb51",
+      "BTCUSDT-fundingRate-2022-12.zip": "4218c78331bcc4dbeb5768fa112242a880971c1f2cfd1d3f32aaa26ca34069af",
+      "BTCUSDT-fundingRate-2023-01.zip": "05e3df32f28d0d50f4c5a280adee9368b4a66fc68c6ddca1b3277087ac0d19f5",
+      "BTCUSDT-fundingRate-2023-02.zip": "5227accd9aaa59f71f5e682abffb58be5f99573ed208ab968b1704c81ac11345",
+      "BTCUSDT-fundingRate-2023-03.zip": "ab022adff9b853d2f33cf80154e77c770f57c3392f0bbc36564b2e2cdbd0e872",
+      "BTCUSDT-fundingRate-2023-04.zip": "2931039d26818edc65d4faefba84945fd1ba52989dd58fb127dc3cd7a12c7fbf"
+    }
+  },
+  "candidate_closed_week_pivots": [
+    {
+      "week_open_utc": "2022-05-19T00:00:00+00:00",
+      "known_at_utc": "2022-05-26T00:00:00+00:00",
+      "type": "low",
+      "usdt": "26631"
+    },
+    {
+      "week_open_utc": "2022-06-09T00:00:00+00:00",
+      "known_at_utc": "2022-06-16T00:00:00+00:00",
+      "type": "high",
+      "usdt": "31780"
+    },
+    {
+      "week_open_utc": "2022-06-23T00:00:00+00:00",
+      "known_at_utc": "2022-06-30T00:00:00+00:00",
+      "type": "low",
+      "usdt": "17593.2"
+    },
+    {
+      "week_open_utc": "2022-07-07T00:00:00+00:00",
+      "known_at_utc": "2022-07-14T00:00:00+00:00",
+      "type": "high",
+      "usdt": "22579.9"
+    },
+    {
+      "week_open_utc": "2022-07-14T00:00:00+00:00",
+      "known_at_utc": "2022-07-21T00:00:00+00:00",
+      "type": "low",
+      "usdt": "18901"
+    },
+    {
+      "week_open_utc": "2022-07-21T00:00:00+00:00",
+      "known_at_utc": "2022-07-28T00:00:00+00:00",
+      "type": "high",
+      "usdt": "24277"
+    },
+    {
+      "week_open_utc": "2022-08-04T00:00:00+00:00",
+      "known_at_utc": "2022-08-11T00:00:00+00:00",
+      "type": "low",
+      "usdt": "22370"
+    },
+    {
+      "week_open_utc": "2022-08-11T00:00:00+00:00",
+      "known_at_utc": "2022-08-18T00:00:00+00:00",
+      "type": "high",
+      "usdt": "25200"
+    },
+    {
+      "week_open_utc": "2022-09-08T00:00:00+00:00",
+      "known_at_utc": "2022-09-15T00:00:00+00:00",
+      "type": "low",
+      "usdt": "18500"
+    },
+    {
+      "week_open_utc": "2022-09-15T00:00:00+00:00",
+      "known_at_utc": "2022-09-22T00:00:00+00:00",
+      "type": "high",
+      "usdt": "22850"
+    },
+    {
+      "week_open_utc": "2022-09-22T00:00:00+00:00",
+      "known_at_utc": "2022-09-29T00:00:00+00:00",
+      "type": "low",
+      "usdt": "18084.3"
+    },
+    {
+      "week_open_utc": "2022-10-06T00:00:00+00:00",
+      "known_at_utc": "2022-10-13T00:00:00+00:00",
+      "type": "high",
+      "usdt": "20500"
+    },
+    {
+      "week_open_utc": "2022-10-20T00:00:00+00:00",
+      "known_at_utc": "2022-10-27T00:00:00+00:00",
+      "type": "low",
+      "usdt": "17917.8"
+    },
+    {
+      "week_open_utc": "2022-10-27T00:00:00+00:00",
+      "known_at_utc": "2022-11-03T00:00:00+00:00",
+      "type": "high",
+      "usdt": "21088"
+    },
+    {
+      "week_open_utc": "2022-11-10T00:00:00+00:00",
+      "known_at_utc": "2022-11-17T00:00:00+00:00",
+      "type": "low",
+      "usdt": "15462.6"
+    },
+    {
+      "week_open_utc": "2022-11-17T00:00:00+00:00",
+      "known_at_utc": "2022-11-24T00:00:00+00:00",
+      "type": "high",
+      "usdt": "18230"
+    },
+    {
+      "week_open_utc": "2022-11-24T00:00:00+00:00",
+      "known_at_utc": "2022-12-01T00:00:00+00:00",
+      "type": "low",
+      "usdt": "15443.2"
+    },
+    {
+      "week_open_utc": "2022-12-01T00:00:00+00:00",
+      "known_at_utc": "2022-12-08T00:00:00+00:00",
+      "type": "high",
+      "usdt": "17430"
+    },
+    {
+      "week_open_utc": "2022-12-08T00:00:00+00:00",
+      "known_at_utc": "2022-12-15T00:00:00+00:00",
+      "type": "low",
+      "usdt": "16655"
+    },
+    {
+      "week_open_utc": "2022-12-15T00:00:00+00:00",
+      "known_at_utc": "2022-12-22T00:00:00+00:00",
+      "type": "high",
+      "usdt": "18400"
+    },
+    {
+      "week_open_utc": "2022-12-29T00:00:00+00:00",
+      "known_at_utc": "2023-01-05T00:00:00+00:00",
+      "type": "low",
+      "usdt": "16320"
+    },
+    {
+      "week_open_utc": "2023-02-02T00:00:00+00:00",
+      "known_at_utc": "2023-02-09T00:00:00+00:00",
+      "type": "high",
+      "usdt": "24281.4"
+    },
+    {
+      "week_open_utc": "2023-02-09T00:00:00+00:00",
+      "known_at_utc": "2023-02-16T00:00:00+00:00",
+      "type": "low",
+      "usdt": "21338"
+    },
+    {
+      "week_open_utc": "2023-02-16T00:00:00+00:00",
+      "known_at_utc": "2023-02-23T00:00:00+00:00",
+      "type": "high",
+      "usdt": "25347.6"
+    },
+    {
+      "week_open_utc": "2023-03-09T00:00:00+00:00",
+      "known_at_utc": "2023-03-16T00:00:00+00:00",
+      "type": "low",
+      "usdt": "19521.6"
+    },
+    {
+      "week_open_utc": "2023-03-30T00:00:00+00:00",
+      "known_at_utc": "2023-04-06T00:00:00+00:00",
+      "type": "high",
+      "usdt": "29184.8"
+    },
+    {
+      "week_open_utc": "2023-04-06T00:00:00+00:00",
+      "known_at_utc": "2023-04-13T00:00:00+00:00",
+      "type": "low",
+      "usdt": "27166"
+    }
+  ],
+  "scope": "Public native bars establish the market history and Thursday boundaries. Candidate pivots use the pinned formula on complete weeks and record when the final inputs become knowable. The saved runtime merge policy, strategy-specific fee model and order settings remain unavailable.",
+  "sources": [
+    {
+      "label": "fmz-btc-1h",
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Futures_Binance&depth=5&trades=0&custom=0&period=3600000&symbol=BTC_USDT.swap&from=1651363200&to=1681401600",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "file": "fmz-btc-1h.body",
+      "sha256": "27065659ad61e581acbf25edfa8d92f52f2a0b5372260845474369ed0318335e",
+      "bytes": 440649,
+      "keys": [
+        "detail",
+        "schema",
+        "data",
+        "executionTimeMs"
+      ],
+      "detail": {
+        "symbol": "BTC_USDT.swap",
+        "alias": "BTCUSDT",
+        "baseCurrency": "BTC",
+        "basePrecision": 3,
+        "quoteCurrency": "USDT",
+        "quotePrecision": 1,
+        "marginCurrency": "USDT",
+        "minQty": 0.001,
+        "maxQty": 1000,
+        "minNotional": 0,
+        "maxNotional": 1.7976931348623157e+308,
+        "priceTick": 0.1,
+        "volumeTick": 0.001,
+        "eid": "Futures_Binance",
+        "contractType": "swap",
+        "marginLevel": 10,
+        "volumeMultiple": 1
+      },
+      "rows": 8345,
+      "first": [
+        [
+          1651363200000,
+          376144,
+          377856,
+          374377,
+          376607,
+          15995309
+        ],
+        [
+          1651366800000,
+          376607,
+          380571,
+          373500,
+          379141,
+          21282478
+        ]
+      ],
+      "last": [
+        [
+          1681398000000,
+          304283,
+          306489,
+          302855,
+          304225,
+          45298733
+        ],
+        [
+          1681401600000,
+          304226,
+          304657,
+          303270,
+          303430,
+          8848705
+        ]
+      ],
+      "stable_detail_schema_data_sha256": "5ad27adc475ade865a498169378eeadbdabd680be3b36b3c897f2cf8bb35c089"
+    },
+    {
+      "label": "fmz-btc-1d",
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Futures_Binance&depth=5&trades=0&custom=0&period=86400000&symbol=BTC_USDT.swap&from=1651363200&to=1681401600",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "file": "fmz-btc-1d.body",
+      "sha256": "308bb39fa64bb7e95deacc8fd1833e287e9729482717c1d75585faf4b6e04e43",
+      "bytes": 19258,
+      "keys": [
+        "detail",
+        "schema",
+        "data",
+        "executionTimeMs"
+      ],
+      "detail": {
+        "symbol": "BTC_USDT.swap",
+        "alias": "BTCUSDT",
+        "baseCurrency": "BTC",
+        "basePrecision": 3,
+        "quoteCurrency": "USDT",
+        "quotePrecision": 1,
+        "marginCurrency": "USDT",
+        "minQty": 0.001,
+        "maxQty": 1000,
+        "minNotional": 0,
+        "maxNotional": 1.7976931348623157e+308,
+        "priceTick": 0.1,
+        "volumeTick": 0.001,
+        "eid": "Futures_Binance",
+        "contractType": "swap",
+        "marginLevel": 10,
+        "volumeMultiple": 1
+      },
+      "rows": 348,
+      "first": [
+        [
+          1651363200000,
+          376144,
+          386806,
+          373500,
+          384405,
+          236549462
+        ],
+        [
+          1651449600000,
+          384402,
+          392220,
+          380322,
+          385256,
+          336845365
+        ]
+      ],
+      "last": [
+        [
+          1681257600000,
+          301851,
+          304800,
+          296200,
+          298750,
+          563668430
+        ],
+        [
+          1681344000000,
+          298749,
+          306489,
+          298367,
+          303627,
+          436182494
+        ]
+      ],
+      "stable_detail_schema_data_sha256": "1dbc587cc5b61b6a289758ae1aca74034c65df201fe7a21bb1d932a9fcd0d70a"
+    },
+    {
+      "label": "fmz-btc-1w",
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Futures_Binance&depth=5&trades=0&custom=0&period=604800000&symbol=BTC_USDT.swap&from=1651363200&to=1681401600",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "file": "fmz-btc-1w.body",
+      "sha256": "1bb21073bbfedfb49532a86bbacfbbd2f28983a2d1fd86c09ebf0ff296c8fb1f",
+      "bytes": 3247,
+      "keys": [
+        "detail",
+        "schema",
+        "data",
+        "executionTimeMs"
+      ],
+      "detail": {
+        "symbol": "BTC_USDT.swap",
+        "alias": "BTCUSDT",
+        "baseCurrency": "BTC",
+        "basePrecision": 3,
+        "quoteCurrency": "USDT",
+        "quotePrecision": 1,
+        "marginCurrency": "USDT",
+        "minQty": 0.001,
+        "maxQty": 1000,
+        "minNotional": 0,
+        "maxNotional": 1.7976931348623157e+308,
+        "priceTick": 0.1,
+        "volumeTick": 0.001,
+        "eid": "Futures_Binance",
+        "contractType": "swap",
+        "marginLevel": 10,
+        "volumeMultiple": 1
+      },
+      "rows": 51,
+      "first": [
+        [
+          1651104000000,
+          376144,
+          400717,
+          373500,
+          396840,
+          1246879867
+        ],
+        [
+          1651708800000,
+          396841,
+          398450,
+          276510,
+          290747,
+          4650160302
+        ]
+      ],
+      "last": [
+        [
+          1680739200000,
+          281540,
+          305640,
+          276842,
+          298750,
+          2812867246
+        ],
+        [
+          1681344000000,
+          298749,
+          306489,
+          298367,
+          303627,
+          436182494
+        ]
+      ],
+      "stable_detail_schema_data_sha256": "f122213bdd1f7eb5ceacbdda043d55084fc21f5e76afb4795a27f83cc91b852b"
+    },
+    {
+      "label": "fmz-eth-1h",
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Futures_Binance&depth=5&trades=0&custom=0&period=3600000&symbol=ETH_USDT.swap&from=1651363200&to=1681401600",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "file": "fmz-eth-1h.body",
+      "sha256": "f50a1b03fae93aa2f89815a39d12a7ce3549be6a6f0afc1b7ef245d45966ea4c",
+      "bytes": 448793,
+      "keys": [
+        "detail",
+        "schema",
+        "data",
+        "executionTimeMs"
+      ],
+      "detail": {
+        "symbol": "ETH_USDT.swap",
+        "alias": "ETHUSDT",
+        "baseCurrency": "ETH",
+        "basePrecision": 3,
+        "quoteCurrency": "USDT",
+        "quotePrecision": 2,
+        "marginCurrency": "USDT",
+        "minQty": 0.001,
+        "maxQty": 10000,
+        "minNotional": 0,
+        "maxNotional": 1.7976931348623157e+308,
+        "priceTick": 0.01,
+        "volumeTick": 0.001,
+        "eid": "Futures_Binance",
+        "contractType": "swap",
+        "marginLevel": 10,
+        "volumeMultiple": 1
+      },
+      "rows": 8345,
+      "first": [
+        [
+          1651363200000,
+          272510,
+          274527,
+          271450,
+          273418,
+          94084168
+        ],
+        [
+          1651366800000,
+          273418,
+          277500,
+          272222,
+          276762,
+          85149434
+        ]
+      ],
+      "last": [
+        [
+          1681398000000,
+          200066,
+          200270,
+          198950,
+          199683,
+          200396290
+        ],
+        [
+          1681401600000,
+          199684,
+          200043,
+          199501,
+          199522,
+          48984252
+        ]
+      ],
+      "stable_detail_schema_data_sha256": "7f4092202518f3bb9318801f79b1838f867ed6aba93bcd11e98ccc9e57cb332e"
+    },
+    {
+      "label": "fmz-eth-1d",
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Futures_Binance&depth=5&trades=0&custom=0&period=86400000&symbol=ETH_USDT.swap&from=1651363200&to=1681401600",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "file": "fmz-eth-1d.body",
+      "sha256": "f476d70d79bb8084a42f75cde681eac171fe6b141928a889e7fe79b224c1ff5e",
+      "bytes": 19601,
+      "keys": [
+        "detail",
+        "schema",
+        "data",
+        "executionTimeMs"
+      ],
+      "detail": {
+        "symbol": "ETH_USDT.swap",
+        "alias": "ETHUSDT",
+        "baseCurrency": "ETH",
+        "basePrecision": 3,
+        "quoteCurrency": "USDT",
+        "quotePrecision": 2,
+        "marginCurrency": "USDT",
+        "minQty": 0.001,
+        "maxQty": 10000,
+        "minNotional": 0,
+        "maxNotional": 1.7976931348623157e+308,
+        "priceTick": 0.01,
+        "volumeTick": 0.001,
+        "eid": "Futures_Binance",
+        "contractType": "swap",
+        "marginLevel": 10,
+        "volumeMultiple": 1
+      },
+      "rows": 348,
+      "first": [
+        [
+          1651363200000,
+          272510,
+          284900,
+          271450,
+          282338,
+          1217450891
+        ],
+        [
+          1651449600000,
+          282338,
+          288215,
+          277497,
+          285516,
+          1598694150
+        ]
+      ],
+      "last": [
+        [
+          1681257600000,
+          188889,
+          193300,
+          185038,
+          191686,
+          5177985751
+        ],
+        [
+          1681344000000,
+          191686,
+          202500,
+          189801,
+          201180,
+          5944851519
+        ]
+      ],
+      "stable_detail_schema_data_sha256": "e6754efe3ff334db190383e6e28ec1222bec7d913cf8cb89e5533ddc8cc6af81"
+    },
+    {
+      "label": "fmz-eth-1w",
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Futures_Binance&depth=5&trades=0&custom=0&period=604800000&symbol=ETH_USDT.swap&from=1651363200&to=1681401600",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "file": "fmz-eth-1w.body",
+      "sha256": "8dd10fece569af05f6ef850d4a72947ce749ba337cb001ccd26b8d668d458e91",
+      "bytes": 3297,
+      "keys": [
+        "detail",
+        "schema",
+        "data",
+        "executionTimeMs"
+      ],
+      "detail": {
+        "symbol": "ETH_USDT.swap",
+        "alias": "ETHUSDT",
+        "baseCurrency": "ETH",
+        "basePrecision": 3,
+        "quoteCurrency": "USDT",
+        "quotePrecision": 2,
+        "marginCurrency": "USDT",
+        "minQty": 0.001,
+        "maxQty": 10000,
+        "minNotional": 0,
+        "maxNotional": 1.7976931348623157e+308,
+        "priceTick": 0.01,
+        "volumeTick": 0.001,
+        "eid": "Futures_Binance",
+        "contractType": "swap",
+        "marginLevel": 10,
+        "volumeMultiple": 1
+      },
+      "rows": 51,
+      "first": [
+        [
+          1651104000000,
+          272510,
+          296500,
+          271450,
+          293976,
+          5703633208
+        ],
+        [
+          1651708800000,
+          293976,
+          295579,
+          200200,
+          208398,
+          21491812829
+        ]
+      ],
+      "last": [
+        [
+          1680739200000,
+          190749,
+          193800,
+          182031,
+          191686,
+          20352990266
+        ],
+        [
+          1681344000000,
+          191686,
+          202500,
+          189801,
+          201180,
+          5944851519
+        ]
+      ],
+      "stable_detail_schema_data_sha256": "fef0311e9d74f298351811511d74f0d6ca56793136eebeff3dfb25ca5094b1d3"
+    },
+    {
+      "label": "fmz-btc-1h-utc8-window",
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Futures_Binance&depth=5&trades=0&custom=0&period=3600000&symbol=BTC_USDT.swap&from=1666454400&to=1681401600",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "file": "fmz-btc-1h-utc8-window.body",
+      "sha256": "4f4ab527d0890320d5b40410289424354f7399f1d31bba9b30960d94133ac96a",
+      "bytes": 219185,
+      "keys": [
+        "detail",
+        "schema",
+        "data",
+        "executionTimeMs"
+      ],
+      "detail": {
+        "symbol": "BTC_USDT.swap",
+        "alias": "BTCUSDT",
+        "baseCurrency": "BTC",
+        "basePrecision": 3,
+        "quoteCurrency": "USDT",
+        "quotePrecision": 1,
+        "marginCurrency": "USDT",
+        "minQty": 0.001,
+        "maxQty": 1000,
+        "minNotional": 0,
+        "maxNotional": 1.7976931348623157e+308,
+        "priceTick": 0.1,
+        "volumeTick": 0.001,
+        "eid": "Futures_Binance",
+        "contractType": "swap",
+        "marginLevel": 10,
+        "volumeMultiple": 1
+      },
+      "rows": 4153,
+      "first": [
+        [
+          1666454400000,
+          192238,
+          192368,
+          191620,
+          191850,
+          12876535
+        ],
+        [
+          1666458000000,
+          191850,
+          192016,
+          191350,
+          191419,
+          11796555
+        ]
+      ],
+      "last": [
+        [
+          1681398000000,
+          304283,
+          306489,
+          302855,
+          304225,
+          45298733
+        ],
+        [
+          1681401600000,
+          304226,
+          304657,
+          303270,
+          303430,
+          8848705
+        ]
+      ],
+      "stable_detail_schema_data_sha256": "54560785ff4b4a51f5fa74e5bf38b5c180aa9ba29fc7c9a47b8b3cfacfb8cd5f"
+    },
+    {
+      "label": "fmz-btc-1h-utc-window",
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Futures_Binance&depth=5&trades=0&custom=0&period=3600000&symbol=BTC_USDT.swap&from=1666483200&to=1681430400",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "file": "fmz-btc-1h-utc-window.body",
+      "sha256": "83a2ce912b9dce745da26b3c093c0df1ec6a44897b3940452b096ce9910bf23e",
+      "bytes": 219189,
+      "keys": [
+        "detail",
+        "schema",
+        "data",
+        "executionTimeMs"
+      ],
+      "detail": {
+        "symbol": "BTC_USDT.swap",
+        "alias": "BTCUSDT",
+        "baseCurrency": "BTC",
+        "basePrecision": 3,
+        "quoteCurrency": "USDT",
+        "quotePrecision": 1,
+        "marginCurrency": "USDT",
+        "minQty": 0.001,
+        "maxQty": 1000,
+        "minNotional": 0,
+        "maxNotional": 1.7976931348623157e+308,
+        "priceTick": 0.1,
+        "volumeTick": 0.001,
+        "eid": "Futures_Binance",
+        "contractType": "swap",
+        "marginLevel": 10,
+        "volumeMultiple": 1
+      },
+      "rows": 4153,
+      "first": [
+        [
+          1666483200000,
+          191951,
+          192111,
+          191795,
+          191866,
+          5039486
+        ],
+        [
+          1666486800000,
+          191865,
+          191935,
+          191550,
+          191705,
+          5137043
+        ]
+      ],
+      "last": [
+        [
+          1681426800000,
+          302878,
+          303800,
+          302620,
+          303627,
+          7863663
+        ],
+        [
+          1681430400000,
+          303627,
+          303703,
+          303341,
+          303471,
+          2340624
+        ]
+      ],
+      "stable_detail_schema_data_sha256": "a7aed60c87ea6248877684021d3f3009b38234cb5da2c5ea87c1a222e2bc04f8"
+    },
+    {
+      "label": "fmz-btc-funding",
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Futures_Binance&depth=5&trades=0&custom=0&period=3600000&symbol=BTC_USDT.funding&from=1666454400&to=1681401600",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "file": "fmz-btc-funding.body",
+      "sha256": "8156bf3630b68e92c1c5313dfe8312d9ef0df1ddb6ab2bc8a252f8419107df53",
+      "bytes": 20984,
+      "keys": [
+        "detail",
+        "schema",
+        "data",
+        "executionTimeMs"
+      ],
+      "detail": {
+        "symbol": "BTC_USDT.funding",
+        "alias": "BTC_USDT.funding",
+        "baseCurrency": "BTC",
+        "basePrecision": 8,
+        "quoteCurrency": "USDT",
+        "quotePrecision": 8,
+        "marginCurrency": "",
+        "minQty": 1,
+        "maxQty": 10000,
+        "minNotional": 1,
+        "maxNotional": 100000000,
+        "priceTick": 1e-08,
+        "volumeTick": 1e-08,
+        "eid": "Futures_Binance",
+        "marginLevel": 10
+      },
+      "rows": 520,
+      "first": [
+        [
+          1666454400000,
+          -318,
+          -318,
+          -318,
+          -318,
+          0
+        ],
+        [
+          1666483200025,
+          4152,
+          4152,
+          4152,
+          4152,
+          0
+        ]
+      ],
+      "last": [
+        [
+          1681372800010,
+          4427,
+          4427,
+          4427,
+          4427,
+          0
+        ],
+        [
+          1681401600000,
+          10000,
+          10000,
+          10000,
+          10000,
+          0
+        ]
+      ],
+      "stable_detail_schema_data_sha256": "28ac40a8d245878cde2e8af25092484c52c3c336398198cc85003ae68bd2ecd3"
+    },
+    {
+      "label": "fmz-btc-index",
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Futures_Binance&depth=5&trades=0&custom=0&period=3600000&symbol=BTC_USDT.index&from=1666454400&to=1681401600",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "file": "fmz-btc-index.body",
+      "sha256": "ea7115cb574ed1b2f4ff09891a71a84b32a31b18fab33f71a39a33853d529775",
+      "bytes": 191483,
+      "keys": [
+        "detail",
+        "schema",
+        "data",
+        "executionTimeMs"
+      ],
+      "detail": {
+        "symbol": "BTC_USDT.index",
+        "alias": "BTCUSDT",
+        "baseCurrency": "BTC",
+        "basePrecision": 3,
+        "quoteCurrency": "USDT",
+        "quotePrecision": 1,
+        "marginCurrency": "USDT",
+        "minQty": 0.001,
+        "maxQty": 1000,
+        "minNotional": 0,
+        "maxNotional": 1.7976931348623157e+308,
+        "priceTick": 0.1,
+        "volumeTick": 0.001,
+        "eid": "Futures_Binance",
+        "contractType": "index",
+        "marginLevel": 10,
+        "volumeMultiple": 1
+      },
+      "rows": 4153,
+      "first": [
+        [
+          1666454400000,
+          192339,
+          192459,
+          191750,
+          191924,
+          0
+        ],
+        [
+          1666458000000,
+          191924,
+          192062,
+          191468,
+          191498,
+          0
+        ]
+      ],
+      "last": [
+        [
+          1681398000000,
+          304393,
+          305792,
+          303028,
+          304401,
+          0
+        ],
+        [
+          1681401600000,
+          304401,
+          304712,
+          303450,
+          303560,
+          0
+        ]
+      ],
+      "stable_detail_schema_data_sha256": "3f3af88ab00599bb724551a0fcf619c2e9f5ecc80d5cb8378660a81fd4a2e05b"
+    },
+    {
+      "label": "fmz-btc-mark",
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Futures_Binance&depth=5&trades=0&custom=0&period=3600000&symbol=BTC_USDT.mark&from=1666454400&to=1681401600",
+      "status": 500,
+      "content_type": "text/plain; charset=utf-8",
+      "file": "fmz-btc-mark.body",
+      "sha256": "861e8da1df28306478517d501f3887497aa48eae131fd360471cb000f09b8b1a",
+      "bytes": 40,
+      "response_excerpt": "Futures_Binance.BTC_USDT.mark not found\n"
+    },
+    {
+      "label": "fmz-eth-funding",
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Futures_Binance&depth=5&trades=0&custom=0&period=3600000&symbol=ETH_USDT.funding&from=1666454400&to=1681401600",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "file": "fmz-eth-funding.body",
+      "sha256": "a5b4c1e4fd96e4925b2abe4a87cc60ddbd6ffccb3658a89bd74470ec2bba1846",
+      "bytes": 21220,
+      "keys": [
+        "detail",
+        "schema",
+        "data",
+        "executionTimeMs"
+      ],
+      "detail": {
+        "symbol": "ETH_USDT.funding",
+        "alias": "ETH_USDT.funding",
+        "baseCurrency": "ETH",
+        "basePrecision": 8,
+        "quoteCurrency": "USDT",
+        "quotePrecision": 8,
+        "marginCurrency": "",
+        "minQty": 1,
+        "maxQty": 10000,
+        "minNotional": 1,
+        "maxNotional": 100000000,
+        "priceTick": 1e-08,
+        "volumeTick": 1e-08,
+        "eid": "Futures_Binance",
+        "marginLevel": 10
+      },
+      "rows": 520,
+      "first": [
+        [
+          1666454400000,
+          -3725,
+          -3725,
+          -3725,
+          -3725,
+          0
+        ],
+        [
+          1666483200025,
+          1025,
+          1025,
+          1025,
+          1025,
+          0
+        ]
+      ],
+      "last": [
+        [
+          1681372800010,
+          10000,
+          10000,
+          10000,
+          10000,
+          0
+        ],
+        [
+          1681401600000,
+          10000,
+          10000,
+          10000,
+          10000,
+          0
+        ]
+      ],
+      "stable_detail_schema_data_sha256": "04b52aea688ac14a435130d0ebfb82d4da567ea50dd68738ab16d887281558f0"
+    },
+    {
+      "label": "fmz-eth-index",
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Futures_Binance&depth=5&trades=0&custom=0&period=3600000&symbol=ETH_USDT.index&from=1666454400&to=1681401600",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "file": "fmz-eth-index.body",
+      "sha256": "88600cca82ecf6221caaf178bde03d42cad0c5e10824416869db849ba80a0530",
+      "bytes": 191485,
+      "keys": [
+        "detail",
+        "schema",
+        "data",
+        "executionTimeMs"
+      ],
+      "detail": {
+        "symbol": "ETH_USDT.index",
+        "alias": "ETHUSDT",
+        "baseCurrency": "ETH",
+        "basePrecision": 3,
+        "quoteCurrency": "USDT",
+        "quotePrecision": 2,
+        "marginCurrency": "USDT",
+        "minQty": 0.001,
+        "maxQty": 10000,
+        "minNotional": 0,
+        "maxNotional": 1.7976931348623157e+308,
+        "priceTick": 0.01,
+        "volumeTick": 0.001,
+        "eid": "Futures_Binance",
+        "contractType": "index",
+        "marginLevel": 10,
+        "volumeMultiple": 1
+      },
+      "rows": 4153,
+      "first": [
+        [
+          1666454400000,
+          131614,
+          131959,
+          131381,
+          131485,
+          0
+        ],
+        [
+          1666458000000,
+          131485,
+          131510,
+          131085,
+          131141,
+          0
+        ]
+      ],
+      "last": [
+        [
+          1681398000000,
+          200090,
+          200288,
+          199027,
+          199707,
+          0
+        ],
+        [
+          1681401600000,
+          199707,
+          200003,
+          199518,
+          199524,
+          0
+        ]
+      ],
+      "stable_detail_schema_data_sha256": "05328e45981cb07a39f94bac03d981b3f89d1acd0cf32ae02c9c4c5e2f7a2ba4"
+    },
+    {
+      "label": "fmz-eth-mark",
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Futures_Binance&depth=5&trades=0&custom=0&period=3600000&symbol=ETH_USDT.mark&from=1666454400&to=1681401600",
+      "status": 500,
+      "content_type": "text/plain; charset=utf-8",
+      "file": "fmz-eth-mark.body",
+      "sha256": "0799011023553af14e3bd721e6bbe374192d7485255f008061876a8b27f4ffcb",
+      "bytes": 40,
+      "response_excerpt": "Futures_Binance.ETH_USDT.mark not found\n"
+    },
+    {
+      "label": "fmz-btc-1w-fill",
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=fill&eid=Futures_Binance&depth=5&trades=0&custom=0&period=604800000&symbol=BTC_USDT.swap&from=1651363200&to=1681401600",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "file": "fmz-btc-1w-fill.body",
+      "sha256": "fcf3ff854b041f44c29dea671fffdb0dbbd966016151342b319e17e78af81df9",
+      "bytes": 3246,
+      "keys": [
+        "detail",
+        "schema",
+        "data",
+        "executionTimeMs"
+      ],
+      "detail": {
+        "symbol": "BTC_USDT.swap",
+        "alias": "BTCUSDT",
+        "baseCurrency": "BTC",
+        "basePrecision": 3,
+        "quoteCurrency": "USDT",
+        "quotePrecision": 1,
+        "marginCurrency": "USDT",
+        "minQty": 0.001,
+        "maxQty": 1000,
+        "minNotional": 0,
+        "maxNotional": 1.7976931348623157e+308,
+        "priceTick": 0.1,
+        "volumeTick": 0.001,
+        "eid": "Futures_Binance",
+        "contractType": "swap",
+        "marginLevel": 10,
+        "volumeMultiple": 1
+      },
+      "rows": 51,
+      "first": [
+        [
+          1651104000000,
+          376144,
+          400717,
+          373500,
+          396840,
+          1246879867
+        ],
+        [
+          1651708800000,
+          396841,
+          398450,
+          276510,
+          290747,
+          4650160302
+        ]
+      ],
+      "last": [
+        [
+          1680739200000,
+          281540,
+          305640,
+          276842,
+          298750,
+          2812867246
+        ],
+        [
+          1681344000000,
+          298749,
+          306489,
+          298367,
+          303627,
+          436182494
+        ]
+      ],
+      "stable_detail_schema_data_sha256": "f122213bdd1f7eb5ceacbdda043d55084fc21f5e76afb4795a27f83cc91b852b"
+    },
+    {
+      "label": "fmz-btc-1m-terminal",
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Futures_Binance&depth=5&trades=0&custom=0&period=60000&symbol=BTC_USDT.swap&from=1681344000&to=1681401600",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "file": "fmz-btc-1m-terminal.body",
+      "sha256": "8fd4267dd7a14fc2f580ccb78de2af4fe3c6c477e79d8cdb311133826ce2c062",
+      "bytes": 49251,
+      "keys": [
+        "detail",
+        "schema",
+        "data",
+        "executionTimeMs"
+      ],
+      "detail": {
+        "symbol": "BTC_USDT.swap",
+        "alias": "BTCUSDT",
+        "baseCurrency": "BTC",
+        "basePrecision": 3,
+        "quoteCurrency": "USDT",
+        "quotePrecision": 1,
+        "marginCurrency": "USDT",
+        "minQty": 0.001,
+        "maxQty": 1000,
+        "minNotional": 0,
+        "maxNotional": 1.7976931348623157e+308,
+        "priceTick": 0.1,
+        "volumeTick": 0.001,
+        "eid": "Futures_Binance",
+        "contractType": "swap",
+        "marginLevel": 10,
+        "volumeMultiple": 1
+      },
+      "rows": 961,
+      "first": [
+        [
+          1681344000000,
+          298749,
+          298790,
+          298749,
+          298761,
+          156076
+        ],
+        [
+          1681344060000,
+          298761,
+          298821,
+          298761,
+          298816,
+          91045
+        ]
+      ],
+      "last": [
+        [
+          1681401540000,
+          304199,
+          304298,
+          304199,
+          304225,
+          234574
+        ],
+        [
+          1681401600000,
+          304226,
+          304349,
+          304185,
+          304185,
+          499565
+        ]
+      ],
+      "stable_detail_schema_data_sha256": "aab1eac4f2bbbf9ef7e729122373347d07652861f2a87fe3d63b6ad59abda1aa"
+    },
+    {
+      "label": "fmz-btc-1d-terminal-minus1sec",
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Futures_Binance&depth=5&trades=0&custom=0&period=86400000&symbol=BTC_USDT.swap&from=1681344000&to=1681401599",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "file": "fmz-btc-1d-terminal-minus1sec.body",
+      "sha256": "6fe6b062dc9f5f90f802e23eaaf9547417251b6b42c2215f096baa9cd662fe84",
+      "bytes": 496,
+      "keys": [
+        "detail",
+        "schema",
+        "data",
+        "executionTimeMs"
+      ],
+      "detail": {
+        "symbol": "BTC_USDT.swap",
+        "alias": "BTCUSDT",
+        "baseCurrency": "BTC",
+        "basePrecision": 3,
+        "quoteCurrency": "USDT",
+        "quotePrecision": 1,
+        "marginCurrency": "USDT",
+        "minQty": 0.001,
+        "maxQty": 1000,
+        "minNotional": 0,
+        "maxNotional": 1.7976931348623157e+308,
+        "priceTick": 0.1,
+        "volumeTick": 0.001,
+        "eid": "Futures_Binance",
+        "contractType": "swap",
+        "marginLevel": 10,
+        "volumeMultiple": 1
+      },
+      "rows": 1,
+      "first": [
+        [
+          1681344000000,
+          298749,
+          306489,
+          298367,
+          303627,
+          436182494
+        ]
+      ],
+      "last": [
+        [
+          1681344000000,
+          298749,
+          306489,
+          298367,
+          303627,
+          436182494
+        ]
+      ],
+      "stable_detail_schema_data_sha256": "6db4049c2373dbc3607e87cc03e1b8f41ac3555c346f538d98bfb293e099b6fd"
+    },
+    {
+      "label": "fmz-btc-1w-terminal-minus1sec",
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Futures_Binance&depth=5&trades=0&custom=0&period=604800000&symbol=BTC_USDT.swap&from=1681344000&to=1681401599",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "file": "fmz-btc-1w-terminal-minus1sec.body",
+      "sha256": "392116e02eca5862e16d2fc1d07c0fce2bd2dce84e9c90157d927a76150766fa",
+      "bytes": 496,
+      "keys": [
+        "detail",
+        "schema",
+        "data",
+        "executionTimeMs"
+      ],
+      "detail": {
+        "symbol": "BTC_USDT.swap",
+        "alias": "BTCUSDT",
+        "baseCurrency": "BTC",
+        "basePrecision": 3,
+        "quoteCurrency": "USDT",
+        "quotePrecision": 1,
+        "marginCurrency": "USDT",
+        "minQty": 0.001,
+        "maxQty": 1000,
+        "minNotional": 0,
+        "maxNotional": 1.7976931348623157e+308,
+        "priceTick": 0.1,
+        "volumeTick": 0.001,
+        "eid": "Futures_Binance",
+        "contractType": "swap",
+        "marginLevel": 10,
+        "volumeMultiple": 1
+      },
+      "rows": 1,
+      "first": [
+        [
+          1681344000000,
+          298749,
+          306489,
+          298367,
+          303627,
+          436182494
+        ]
+      ],
+      "last": [
+        [
+          1681344000000,
+          298749,
+          306489,
+          298367,
+          303627,
+          436182494
+        ]
+      ],
+      "stable_detail_schema_data_sha256": "6db4049c2373dbc3607e87cc03e1b8f41ac3555c346f538d98bfb293e099b6fd"
+    }
+  ]
+}

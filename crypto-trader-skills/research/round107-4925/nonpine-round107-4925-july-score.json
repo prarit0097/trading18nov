@@ -1,0 +1,231 @@
+{
+  "strategy_id": 4925,
+  "coverage": [
+    [
+      4925,
+      "Tested \u00b7 verified July ETH lot offsets",
+      "July 1 Binance spot source replay completed two fully offset ETH lots. Both won after modeled fees. All 18 modeled limits pass two same-day venue rule witnesses and causal issuer-trade bounds. Four additional date outcomes remain in the report."
+    ]
+  ],
+  "results": [
+    {
+      "id": 4925,
+      "period": "2022-07-01 UTC",
+      "group": "FMZ / source portfolio replay",
+      "market": "Binance Spot BTCUSDT + ETHUSDT",
+      "exit": "Full source FIFO ETH lot offset",
+      "trades": 2,
+      "unsettled": 7,
+      "gross_wins": 2,
+      "fee_wins": 2,
+      "net_wins": 2,
+      "gross": 1.734875412,
+      "fees": 0.353981200144,
+      "after_fees": 1.380894211856,
+      "execution": 0.0,
+      "funding": 0.0,
+      "net": 1.380894211856,
+      "gross_dd": 0.0,
+      "fee_dd": 0.0,
+      "net_dd": 0.0,
+      "net_dd_pct": 0.0,
+      "realized_gross": 4.0128947754,
+      "realized_after_fees": 3.2249236817,
+      "realized_net": 3.2249236817,
+      "interval": "2s polls",
+      "archive_interval": "Causal quote updates and native aggregate trades",
+      "order_family": "Marketable limit",
+      "currency": "USDT"
+    }
+  ],
+  "completed_lots": [
+    {
+      "opening_order": 1,
+      "opened_utc": "2022-07-01T00:01:00.100000+00:00",
+      "exit_orders": [
+        3,
+        7,
+        8,
+        11,
+        13,
+        14
+      ],
+      "closed_utc": "2022-07-01T17:39:00.100000+00:00",
+      "fully_offset_eth": "0.1404594",
+      "gross": "1.459168624",
+      "fees": "0.3011050267460000000000000000",
+      "net": "1.158063597254000000000000000"
+    },
+    {
+      "opening_order": 4,
+      "opened_utc": "2022-07-01T03:52:22.100000+00:00",
+      "exit_orders": [
+        14,
+        16
+      ],
+      "closed_utc": "2022-07-01T20:18:58.100000+00:00",
+      "fully_offset_eth": "0.0245754",
+      "gross": "0.275706788",
+      "fees": "0.05287617339800000000000000001",
+      "net": "0.2228306146020000000000000000"
+    }
+  ],
+  "opening_lots_unsettled": {
+    "BTC": 2,
+    "ETH": 5
+  },
+  "all_realized_context": {
+    "gross_usdt": "4.0128947754",
+    "fees_usdt": "0.7879710937",
+    "net_usdt": "3.2249236817",
+    "scope": "All matched slices and every paid fill fee, including those on remaining lots."
+  },
+  "wallet_context": {
+    "marked_drawdown_ratio": "0.06562216162320741296969031329",
+    "marked_drawdown_usdt": "682.080224885123378654786659",
+    "terminal_mid_mark_usdt": "9870.970112878015508346639722"
+  },
+  "all_registered_sessions": [
+    {
+      "all_fill_fees_usdt_equivalent": "0.7879710937",
+      "complete_offsets": {
+        "ETH": 2
+      },
+      "date_utc": "2022-07-01",
+      "matched_legs": {
+        "BTC": {
+          "allocated_fee_usdt": "0.2043528022018000000000000000",
+          "count": 2,
+          "gross_usdt": "2.0810414754",
+          "net_usdt": "1.876688673198200000000000000"
+        },
+        "ETH": {
+          "allocated_fee_usdt": "0.3673334088738738738738738739",
+          "count": 9,
+          "gross_usdt": "1.931853300",
+          "net_usdt": "1.564519891126126126126126126"
+        }
+      },
+      "modeled_fills": 18,
+      "order_intents": 18,
+      "polls": 43170,
+      "sha256": "c73d699e26bc532e73bf6521babef8d573e3cf1c3e506119632f21706fd10b95",
+      "stop": {
+        "arguments": [],
+        "reason": "EndReplay",
+        "timestamp_us": 1656719998000000
+      },
+      "terminal_mid_mark_usdt": "9870.970112878015508346639722",
+      "wallet_drawdown_ratio": "0.06562216162320741296969031329",
+      "wallet_drawdown_usdt": "682.080224885123378654786659"
+    },
+    {
+      "all_fill_fees_usdt_equivalent": "0.303678217",
+      "complete_offsets": {},
+      "date_utc": "2022-08-01",
+      "matched_legs": {
+        "ETH": {
+          "allocated_fee_usdt": "0.1010580722222222222222222222",
+          "count": 2,
+          "gross_usdt": "0.463950",
+          "net_usdt": "0.3628919277777777777777777778"
+        }
+      },
+      "modeled_fills": 8,
+      "order_intents": 8,
+      "polls": 43170,
+      "sha256": "3c3d3108ced23b5afb74c535cfd384985269fe09c0fdb36968eda6793cd919d4",
+      "stop": {
+        "arguments": [],
+        "reason": "EndReplay",
+        "timestamp_us": 1659398398000000
+      },
+      "terminal_mid_mark_usdt": "9888.943158806871889139076033",
+      "wallet_drawdown_ratio": "0.03240829137136350397050028738",
+      "wallet_drawdown_usdt": "327.302722910907364047147255"
+    },
+    {
+      "all_fill_fees_usdt_equivalent": "0.256945649",
+      "complete_offsets": {},
+      "date_utc": "2022-09-01",
+      "matched_legs": {
+        "ETH": {
+          "allocated_fee_usdt": "0.1000381419459459459459459460",
+          "count": 2,
+          "gross_usdt": "-0.027692",
+          "net_usdt": "-0.1277301419459459459459459460"
+        }
+      },
+      "modeled_fills": 6,
+      "order_intents": 7,
+      "polls": 30729,
+      "sha256": "e468f7712bff926b27fa8e1ad117cca542eb60129ef8a42a4ef524de83aaf5e6",
+      "stop": {
+        "arguments": [],
+        "reason": "UnresolvedFill",
+        "timestamp_us": 1662051918000000
+      },
+      "terminal_mid_mark_usdt": "9928.806907377012640905691796",
+      "wallet_drawdown_ratio": "0.02716294813384419411332327103",
+      "wallet_drawdown_usdt": "274.439187402403510674359471"
+    },
+    {
+      "all_fill_fees_usdt_equivalent": "0.174773130",
+      "complete_offsets": {},
+      "date_utc": "2022-10-01",
+      "matched_legs": {},
+      "modeled_fills": 3,
+      "order_intents": 3,
+      "polls": 43170,
+      "sha256": "aa7cfd71c03ff3b8979e3904f8cf30818445af904ec660750c4d85bf4748c4bb",
+      "stop": {
+        "arguments": [],
+        "reason": "EndReplay",
+        "timestamp_us": 1664668798000000
+      },
+      "terminal_mid_mark_usdt": "9930.112169806705040724691827",
+      "wallet_drawdown_ratio": "0.01484623344185216252582231411",
+      "wallet_drawdown_usdt": "148.919503042487049706749652"
+    },
+    {
+      "all_fill_fees_usdt_equivalent": "0.201087204",
+      "complete_offsets": {},
+      "date_utc": "2022-11-01",
+      "matched_legs": {
+        "ETH": {
+          "allocated_fee_usdt": "0.05222221987987987987987987988",
+          "count": 1,
+          "gross_usdt": "0.338415",
+          "net_usdt": "0.2861927801201201201201201201"
+        }
+      },
+      "modeled_fills": 4,
+      "order_intents": 4,
+      "polls": 43170,
+      "sha256": "0c85b1ea2a7e4c7ca509056105f0cf02f8c8b27090f164ac998ce76e99d876e1",
+      "stop": {
+        "arguments": [],
+        "reason": "EndReplay",
+        "timestamp_us": 1667347198000000
+      },
+      "terminal_mid_mark_usdt": "10019.35419650842805943759971",
+      "wallet_drawdown_ratio": "0.01859714277009065645349055679",
+      "wallet_drawdown_usdt": "188.605548314597398541126228"
+    }
+  ],
+  "input_sha256": {
+    "protocol.md": "bb9a4f8a9b37f12f822d72ea26e96e250b966289a4167619c9e97c8e92b4d0f9",
+    "archive-receipts.json": "5db6bcecf347b9cbc10583595f2cbc022fd49220641eba775a6865f05c00aa9b",
+    "halfyear-audit.json": "47f94c43c944a2841c7ff7e91e31d8e5a2609452616c1ed468d8d8a051f46c3c",
+    "july-venue-audit.json": "ed5b73214d362fc5ded748c84a6336d24b235b1e94098d66be295f56371c55f1",
+    "july-exact-prefix-witnesses.json": "2a15862cb289b9bb8fdcecec95100c0f91dbde3d8f946aeea82a2a45425a3e1c",
+    "july-trade-receipts.json": "d8b72e7f8c88cca12f662955b8ae8e78fa063fb1acff0704f3eedb848091dfbe",
+    "historical-filter-witnesses.json": "f057ee3b6b9cd85917e53c879f405f5a7412292b2c81cc121f837c0c064df2d8"
+  },
+  "scope": [
+    "Two fully offset opening ETH lots belong in the score. Residual and partial lots remain outside those trade metrics. Wallet marks include BTC, ETH and outstanding inventory.",
+    "The two late-day official exchangeInfo captures agree on BTC and ETH. Intraday rule continuity and 100 ms arrival are model assumptions. Issuer prints independently bound the percentage-price filter, and observed bid/ask and displayed size support modeled execution.",
+    "The model charges the regular undiscounted 0.1% spot taker fee on both July legs. The BTC zero-fee program began July 8. Spot incurs no futures funding. The observed fill prices already include the quoted side of the spread.",
+    "Strategy-side calls were replayed offline. The resulting win rate describes only the two completed modeled fills grouped by opening lot."
+  ]
+}
