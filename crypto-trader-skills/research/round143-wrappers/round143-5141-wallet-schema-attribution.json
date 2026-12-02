@@ -1,0 +1,133 @@
+{
+  "round": 143,
+  "authored_source": "https://www.fmz.com/strategy/178194",
+  "dated_code_controls": [
+    {
+      "repo": "https://github.com/PiggyPiggyRun/ZTuoExchange_framework-1",
+      "commit": "de698ed8462eaf65d757b19f0d0ddff43c36df15",
+      "last_commit_date": "2020-08-13T12:55:12+08:00",
+      "tree_entries": 950,
+      "wrapper_basename_matches": [],
+      "sources": [
+        {
+          "source": "https://github.com/PiggyPiggyRun/ZTuoExchange_framework-1/blob/de698ed8462eaf65d757b19f0d0ddff43c36df15/core/src/main/java/cn/ztuo/bitrade/entity/MemberWallet.java",
+          "sha256": "aaf65735d51f89d1f403a5990915e49d92f79fa9881ed73574a8b04d2bedf5f1",
+          "line_witnesses": {
+            "private Coin coin;": [
+              26
+            ],
+            "private BigDecimal balance;": [
+              31
+            ],
+            "private BigDecimal frozenBalance;": [
+              36
+            ]
+          }
+        },
+        {
+          "source": "https://github.com/PiggyPiggyRun/ZTuoExchange_framework-1/blob/de698ed8462eaf65d757b19f0d0ddff43c36df15/core/src/main/java/cn/ztuo/bitrade/entity/Coin.java",
+          "sha256": "a1a030a39843406db08f669128dacf7a3c11e9dcd4c08fea16545e64dc809fc8",
+          "line_witnesses": {
+            "private String unit;": [
+              38
+            ]
+          }
+        },
+        {
+          "source": "https://github.com/PiggyPiggyRun/ZTuoExchange_framework-1/blob/de698ed8462eaf65d757b19f0d0ddff43c36df15/ucenter-api/src/main/java/cn/ztuo/bitrade/controller/AssetController.java",
+          "sha256": "47ebd0ba29611afa08ca4ad94f379e8c3c286181c4d4ebc355c575fb340087aa",
+          "line_witnesses": {
+            "@RequestMapping(\"wallet\")": [
+              56
+            ],
+            "findAllByMemberId(member.getId())": [
+              58
+            ],
+            "@SessionAttribute(SESSION_MEMBER)": [
+              57,
+              84,
+              100,
+              120,
+              127,
+              139
+            ],
+            "mr.setData(wallets)": [
+              70
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "repo": "https://github.com/bitwaitcom/bitwaitcom.github.io",
+      "commit": "b33e8d5d924e48a31e568060360ad1af522b2079",
+      "last_commit_date": "2026-07-22T11:12:00+08:00",
+      "tree_entries": 1126,
+      "wrapper_basename_matches": [],
+      "sources": [
+        {
+          "source": "https://github.com/bitwaitcom/bitwaitcom.github.io/blob/b33e8d5d924e48a31e568060360ad1af522b2079/core/src/main/java/com/bitwait/bitrade/entity/MemberWallet.java",
+          "sha256": "5f0358b532ade91f473cb555c001eac6acc9672d795d284fb37e80d7900152b3",
+          "line_witnesses": {
+            "private Coin coin;": [
+              27
+            ],
+            "private BigDecimal balance;": [
+              32
+            ],
+            "private BigDecimal frozenBalance;": [
+              37
+            ]
+          }
+        },
+        {
+          "source": "https://github.com/bitwaitcom/bitwaitcom.github.io/blob/b33e8d5d924e48a31e568060360ad1af522b2079/core/src/main/java/com/bitwait/bitrade/entity/Coin.java",
+          "sha256": "a762747423a85a2beb28424dfaccdbf738859daf8c60e516a1068e6229955527",
+          "line_witnesses": {
+            "private String unit;": [
+              39
+            ]
+          }
+        },
+        {
+          "source": "https://github.com/bitwaitcom/bitwaitcom.github.io/blob/b33e8d5d924e48a31e568060360ad1af522b2079/ucenter-api/src/main/java/com/bitwait/bitrade/controller/AssetController.java",
+          "sha256": "8c2f92805cb412d6857e1f25d001a61c33fb08d7831875946eb98c34ae090490",
+          "line_witnesses": {
+            "@RequestMapping(\"wallet\")": [
+              87
+            ],
+            "findAllByMemberId(member.getId())": [
+              89,
+              386
+            ],
+            "@SessionAttribute(SESSION_MEMBER)": [
+              88,
+              130,
+              147,
+              164,
+              176,
+              215,
+              252,
+              277,
+              320,
+              385
+            ],
+            "mr.setData(wallets)": [
+              116
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "observation": "Each pinned Java distribution supplies the exact nested balance field names used by the strategy and obtains its wallet list using a member session. These are different published repositories with similar code, so the schema is consistent with this software family and cannot uniquely identify a deployment.",
+  "scope": "Only public source was inspected. No wallet request and no execution. These sources do not establish the 2019 deployment, Python wrapper or historic balances.",
+  "coverage": [
+    [
+      5141,
+      "Pending · balance schema matches multiple code distributions",
+      "The published balance gate matches Coin, balance and frozenBalance fields in two version-pinned Bitrade-family distributions. Both use a member session and the schema alone cannot identify the original deployment. Original wrappers, dated inventory and accepted hedge fills remain missing."
+    ]
+  ],
+  "results": []
+}
