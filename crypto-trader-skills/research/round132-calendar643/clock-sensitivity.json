@@ -1,0 +1,27 @@
+{
+  "max_latest_change_age_us_by_expiry": {
+    "BTC-USD-260703": 19194000,
+    "BTC-USD-260710": 48494000,
+    "BTC-USD-260925": 22195000
+  },
+  "subset_by_max_allowed_native_and_receipt_age_seconds": {
+    "5": {
+      "polls": 26467,
+      "directional_checks": 158802,
+      "max_ratio": 0.0009438954286504796,
+      "hits": 0
+    },
+    "10": {
+      "polls": 28179,
+      "directional_checks": 169074,
+      "max_ratio": 0.0009438954286504796,
+      "hits": 0
+    }
+  },
+  "independent_quote_timing_bound_pm5s_and_optional_forming_hour": {
+    "polls": 28799,
+    "max_ratio": 0.011136487475644108,
+    "hits_upper_bound": 0
+  },
+  "bounded_scope": "A recorded valid BBO remains the most recent changed state until a later update. The stricter subsets independently require both native event and receipt age. The separate conservative bound allows each expiry quote to be selected independently within five seconds of a modeled poll, using the predecessor quote, and either a completed hour or forming hour close anywhere in that hour’s observed high-low. Later states enter this bound only as adverse possibilities. No claim is made about actual GetDepth latency."
+}

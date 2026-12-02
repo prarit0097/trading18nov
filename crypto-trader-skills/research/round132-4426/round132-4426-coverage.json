@@ -1,0 +1,87 @@
+{
+  "id": 4426,
+  "round": 132,
+  "coverage": [
+    [
+      4426,
+      "Tested · dated Binance opening minimum, zero admissions",
+      "BTC and ETH were selected via the published symbol setting. On 2,880 dated five-second polls, 1,730 BTC order intents failed source sizing and all 1,736 submitted ETH orders fell below Binance’s dated minimum. Two bookkeeping attribute repairs let the source complete; the unmodified source throws after its first rejection."
+    ]
+  ],
+  "results": [
+    {
+      "id": 4426,
+      "period": "2023-12-01 00:00–04:00 UTC",
+      "market": "Binance USD-M BTCUSDT perpetual",
+      "group": "FMZ source replay / Binance hedge",
+      "interval": "5s",
+      "archive_interval": "Native quotes",
+      "order_family": "Limit + immediate cancel",
+      "exit": "No opening order passed size or venue floor",
+      "trades": 0,
+      "unsettled": 0,
+      "gross_wins": 0,
+      "fee_wins": 0,
+      "net_wins": 0,
+      "gross": 0,
+      "fees": 0,
+      "after_fees": 0,
+      "execution": 0,
+      "funding": 0,
+      "net": 0,
+      "gross_dd": 0,
+      "fee_dd": 0,
+      "net_dd": 0,
+      "net_dd_pct": 0,
+      "realized_gross": 0,
+      "realized_after_fees": 0,
+      "realized_net": 0,
+      "quote_currency": "USDT",
+      "repairs": [
+        "Two dictionary counter accesses"
+      ]
+    },
+    {
+      "id": 4426,
+      "period": "2023-12-01 00:00–04:00 UTC",
+      "market": "Binance USD-M ETHUSDT perpetual",
+      "group": "FMZ source replay / Binance hedge",
+      "interval": "5s",
+      "archive_interval": "Native quotes",
+      "order_family": "Limit + immediate cancel",
+      "exit": "No opening order passed size or venue floor",
+      "trades": 0,
+      "unsettled": 0,
+      "gross_wins": 0,
+      "fee_wins": 0,
+      "net_wins": 0,
+      "gross": 0,
+      "fees": 0,
+      "after_fees": 0,
+      "execution": 0,
+      "funding": 0,
+      "net": 0,
+      "gross_dd": 0,
+      "fee_dd": 0,
+      "net_dd": 0,
+      "net_dd_pct": 0,
+      "realized_gross": 0,
+      "realized_after_fees": 0,
+      "realized_net": 0,
+      "quote_currency": "USDT",
+      "repairs": [
+        "Two dictionary counter accesses"
+      ]
+    }
+  ],
+  "report_sha256": "f2582c1f3bb88900b0730acf840e22ac32604a9cbe034a55ea4efb43fcb17a1f",
+  "report": "round132-4426-historical-admission.json",
+  "scope": "This is a flat-account historical test for the publisher's configurable BTC/ETH sub-basket after the dated filter change. The prior June 2020 replay retained open inventory. This result measures only the December 2023 window, with no positions, no strategy cash flows and an undefined win rate.",
+  "rule_sources": {
+    "dated_notice": "https://www.binance.com/en/support/announcement/detail/e4384cba297a4bd2a154be644d5d76f9",
+    "notional_calculation": "https://developers.binance.com/en/docs/products/derivatives-trading-usds-futures/common-definition#min_notional",
+    "rejection": "https://developers.binance.com/en/docs/products/derivatives-trading-usds-futures/error-code#-4164-min_notional",
+    "source": "https://www.fmz.com/strategy/201963",
+    "truncation": "https://www.fmz.com/bbs-topic/5447"
+  }
+}

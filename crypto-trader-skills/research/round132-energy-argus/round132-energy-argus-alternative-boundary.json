@@ -1,0 +1,241 @@
+{
+  "round": 132,
+  "coverage": [
+    [
+      1013,
+      "Pending \u00b7 original 2015 DWTI publication and FMZ port differences verified",
+      "The original Pine v2 strategy uses the same unqualified USOIL daily and 4-hour gate and a 240-minute AMEX:DWTI chart. The FMZ BTC port changes StochRSI smoothing from 3/3 to 14/14 and removes explicit order sizes and close calls. An FXCM exporter source tree contains no archived prices. Original USOIL binding and timed market input remain missing."
+    ],
+    [
+      1201,
+      "Pending \u00b7 separate Arquivo.pt history check found no Argus scores",
+      "Arquivo.pt returned zero captures for the original and legacy hourly history URLs and the landing page from 2018 through 2021. Its same-period positive control returned archived records. The past score sequence and availability remain missing."
+    ]
+  ],
+  "results": [],
+  "reference_cases": {
+    "1013": {
+      "publisher": "https://www.fmz.com/strategy/426474",
+      "pinned_source": "https://raw.githubusercontent.com/fmzquant/strategies/7853bb2bf262c4567ac238d3552d97f0e50cb801/Trading-Strategy-Following-Dual-Timeframe-Trends.md",
+      "document_sha256": "368304b010df2a54a5dc8af6a7c238af568fd3221d459cd78cb143cffaf42219",
+      "reference_calls": [
+        [
+          "USOIL",
+          "D"
+        ],
+        [
+          "USOIL",
+          "240"
+        ]
+      ],
+      "authored_traded_chart": {
+        "eid": "Futures_Binance",
+        "currency": "BTC_USDT"
+      }
+    },
+    "2248": {
+      "publisher": "https://www.fmz.com/strategy/432892",
+      "pinned_source": "https://raw.githubusercontent.com/fmzquant/strategies/7853bb2bf262c4567ac238d3552d97f0e50cb801/%E5%8F%8C%E8%BD%A8%E7%B3%BB%E7%BB%9F%E5%8A%A8%E9%87%8F%E4%BA%A4%E6%98%93%E7%AD%96%E7%95%A5Dual-track-System-Momentum-Trading-Strategy.md",
+      "document_sha256": "214b356a2221021f5c4f85087c5c75c81384a8f7313a7d5fc49004d9426e1d0c",
+      "reference_calls": [
+        [
+          "USOIL",
+          "D"
+        ],
+        [
+          "USOIL",
+          "240"
+        ]
+      ],
+      "authored_traded_chart": {
+        "eid": "Futures_Binance",
+        "currency": "BTC_USDT"
+      }
+    },
+    "3845": {
+      "publisher": "https://www.fmz.com/strategy/439065",
+      "pinned_source": "https://raw.githubusercontent.com/fmzquant/strategies/7853bb2bf262c4567ac238d3552d97f0e50cb801/%E5%A4%9A%E5%9B%A0%E5%AD%90%E9%A9%B1%E5%8A%A8%E8%B6%8B%E5%8A%BF%E8%BF%BD%E8%B8%AA%E7%AD%96%E7%95%A5Multifactor-Driven-Trend-Trading-Strategy.md",
+      "document_sha256": "d2cb6ab96f7af90578cb38787eba29d3410872d191963e7bc992ca4136efb090",
+      "reference_calls": [
+        [
+          "NGAS",
+          "D"
+        ],
+        [
+          "NGAS",
+          "240"
+        ]
+      ],
+      "authored_traded_chart": {
+        "eid": "Futures_Binance",
+        "currency": "BTC_USDT"
+      }
+    },
+    "4021": {
+      "publisher": "https://www.fmz.com/strategy/426558",
+      "pinned_source": "https://raw.githubusercontent.com/fmzquant/strategies/7853bb2bf262c4567ac238d3552d97f0e50cb801/%E5%A4%9A%E6%97%B6%E6%AE%B5MACD-StochRSI%E7%BB%84%E5%90%88%E7%AD%96%E7%95%A5Multi-Timeframe-MACD-StochRSI-Combo-Strategy.md",
+      "document_sha256": "6a2514b6109866ad2b5bd44438222741c88f7e7e25355a0acdb9152001e46834",
+      "reference_calls": [
+        [
+          "NGAS",
+          "D"
+        ],
+        [
+          "NGAS",
+          "240"
+        ]
+      ],
+      "authored_traded_chart": {
+        "eid": "Futures_Binance",
+        "currency": "BTC_USDT"
+      }
+    }
+  },
+  "original_dwti": {
+    "publisher": "RicardoSantos",
+    "publication_utc": "2015-12-12T11:14:22.320573+00:00",
+    "saved_chart": "AMEX:DWTI",
+    "interval_minutes": 240,
+    "pine_version": 2,
+    "unqualified_reference": "USOIL",
+    "public_script_url": "https://www.tradingview.com/script/lBUPkGLN-RS-Khizon-DWTI-Strategy-V0/",
+    "author_source_sha256": "e0ce3e88869b6fe9468b5c282ba42362767e0026abaf6d74c68adbe50dec04a9",
+    "signal_settings_identical_to_fmz_1013": false,
+    "security_call_text_identical_to_fmz_1013": true,
+    "indicator_input_delta": {
+      "publisher_stoch_rsi_smoothing": [
+        3,
+        3
+      ],
+      "fmz_stoch_rsi_smoothing": [
+        14,
+        14
+      ]
+    },
+    "source_semantic_delta": "TradingView uses explicit entry sizes and conditional close calls. FMZ comments out strategy() and leaves the trade_size value unused, preserving only opposite entries. Both use the unqualified USOIL symbol."
+  },
+  "published_script_receipts": [
+    {
+      "id": "tradingview-DWTI",
+      "url": "https://www.tradingview.com/script/lBUPkGLN-RS-Khizon-DWTI-Strategy-V0/",
+      "status": 200,
+      "final_url": "https://www.tradingview.com/script/lBUPkGLN-RS-Khizon-DWTI-Strategy-V0/",
+      "bytes": 339309,
+      "sha256": "8e33213e1a4f1cdcb84eacf89bad9968bebd5e332884f6de171ef15d84049087",
+      "script_uuid": "lBUPkGLN",
+      "script_sha256": "e0ce3e88869b6fe9468b5c282ba42362767e0026abaf6d74c68adbe50dec04a9",
+      "script_length": 3059,
+      "charts": [
+        "\\\"symbol\\\":\\\"AMEX:DWTI\\\"",
+        "\\\"interval\\\":\\\"240\\\""
+      ]
+    },
+    {
+      "id": "tradingview-DWTI-short",
+      "url": "https://www.tradingview.com/script/lBUPkGLN/",
+      "status": 200,
+      "final_url": "https://www.tradingview.com/script/lBUPkGLN-RS-Khizon-DWTI-Strategy-V0/",
+      "bytes": 339309,
+      "sha256": "8e33213e1a4f1cdcb84eacf89bad9968bebd5e332884f6de171ef15d84049087",
+      "script_uuid": "lBUPkGLN",
+      "script_sha256": "e0ce3e88869b6fe9468b5c282ba42362767e0026abaf6d74c68adbe50dec04a9",
+      "script_length": 3059,
+      "charts": [
+        "\\\"symbol\\\":\\\"AMEX:DWTI\\\"",
+        "\\\"interval\\\":\\\"240\\\""
+      ]
+    },
+    {
+      "id": "tradingview-DWTI-es",
+      "url": "https://es.tradingview.com/script/lBUPkGLN-RS-Khizon-DWTI-Strategy-V0/",
+      "status": 200,
+      "final_url": "https://es.tradingview.com/script/lBUPkGLN-RS-Khizon-DWTI-Strategy-V0/",
+      "bytes": 340556,
+      "sha256": "60b2729bd64618a622dd8b7da519f2d237331142a27e99c81a6498718d53d830",
+      "script_uuid": "lBUPkGLN",
+      "script_sha256": "e0ce3e88869b6fe9468b5c282ba42362767e0026abaf6d74c68adbe50dec04a9",
+      "script_length": 3059,
+      "charts": [
+        "\\\"symbol\\\":\\\"AMEX:DWTI\\\"",
+        "\\\"interval\\\":\\\"240\\\""
+      ]
+    },
+    {
+      "id": "tradingview-DWTI-my",
+      "url": "https://my.tradingview.com/script/lBUPkGLN-RS-Khizon-DWTI-Strategy-V0/",
+      "status": 200,
+      "final_url": "https://my.tradingview.com/script/lBUPkGLN-RS-Khizon-DWTI-Strategy-V0/",
+      "bytes": 334882,
+      "sha256": "f2e864baebb97fad67fd00eaa4f1ca2ddcb5f912ade02f29e8819d60203921c3",
+      "script_uuid": "lBUPkGLN",
+      "script_sha256": "e0ce3e88869b6fe9468b5c282ba42362767e0026abaf6d74c68adbe50dec04a9",
+      "script_length": 3059,
+      "charts": [
+        "\\\"symbol\\\":\\\"AMEX:DWTI\\\"",
+        "\\\"interval\\\":\\\"240\\\""
+      ]
+    }
+  ],
+  "alternate_archive_receipts": [
+    {
+      "name": "arquivo-original",
+      "url": "https://arquivo.pt/textsearch?versionHistory=https%3A%2F%2Fwww.quantinfo.com%2FAPI%2FArgus%2Fhistory%3Fsymbol%3D%25E6%25AF%2594%25E7%2589%25B9%25E5%25B8%2581&from=20180101&to=20211231&maxItems=50",
+      "status": 200,
+      "bytes": 359,
+      "sha256": "3e603b68f2476d951bd652aa4a751ddd45dda68d390c9271872dbe0f4c93701d",
+      "file": "arquivo-original.body",
+      "estimated_results": 0,
+      "returned_results": 0
+    },
+    {
+      "name": "arquivo-legacy",
+      "url": "https://arquivo.pt/textsearch?versionHistory=http%3A%2F%2Fquant.la%2FAPI%2FArgus%2Fhistory%3Fsymbol%3D%25E6%25AF%2594%25E7%2589%25B9%25E5%25B8%2581&from=20180101&to=20211231&maxItems=50",
+      "status": 200,
+      "bytes": 349,
+      "sha256": "bae2c034700b2b02d5a7a4f68cd39fcaf65619c6b6a5cc8dc71a414f2c1a7d84",
+      "file": "arquivo-legacy.body",
+      "estimated_results": 0,
+      "returned_results": 0
+    },
+    {
+      "name": "arquivo-provider",
+      "url": "https://arquivo.pt/textsearch?versionHistory=https%3A%2F%2Fwww.quantinfo.com%2FArgus%2F&from=20180101&to=20211231&maxItems=50",
+      "status": 200,
+      "bytes": 289,
+      "sha256": "54b2bbe95cc0610c06ed014775202cefc0d4706c7a977a5c080ff20341c2b62a",
+      "file": "arquivo-provider.body",
+      "estimated_results": 0,
+      "returned_results": 0
+    },
+    {
+      "name": "arquivo-dated-control",
+      "url": "https://arquivo.pt/textsearch?versionHistory=https%3A%2F%2Fwww.wikipedia.org%2F&from=20180101&to=20211231&maxItems=50",
+      "status": 200,
+      "bytes": 42776,
+      "sha256": "2c4be14b837628eb17253ffdd2d5d4de3cd0cc64c728a0e713d05cb998af3f40",
+      "file": "arquivo-dated-control.body",
+      "estimated_results": 1026,
+      "returned_results": 50
+    },
+    {
+      "name": "fxcm-exporter-catalogue",
+      "url": "https://api.github.com/repos/tariqhamid/FXCMHDD/contents",
+      "status": 200,
+      "bytes": 2169,
+      "sha256": "41cf651f8101ec848cfce4c3166a1146140edb6aab1c3020f98e6a24bdddc2fb",
+      "file": "fxcm-exporter-catalogue.body",
+      "root_entries": [
+        ".gitignore",
+        "HDDBasic",
+        "README.md"
+      ]
+    }
+  ],
+  "fxcm_exporter_tree": {
+    "url": "https://api.github.com/repos/tariqhamid/FXCMHDD/git/trees/d741ae9ad59cf6dc0bef1d218022fe9e308dc43c?recursive=1",
+    "tree_entries": 135,
+    "sha256": "aec5e01a0880356b2f1306c1a4e3e8a66b379446b7dfac1ad5fb7658027584f3",
+    "limits": "Third-party exporter implementation. No native historical price files for the four targets. Prior broker access controls still apply."
+  },
+  "remaining_evidence": "1013/2248/3845/4021 need the original bare-symbol binding and dated D/H4 closes with causal time alignment. The prior published BTC open positions and proxy sensitivity do not identify either. #1201 needs exact original hourly probabilities and availability. This round tested provenance and archive coverage only."
+}

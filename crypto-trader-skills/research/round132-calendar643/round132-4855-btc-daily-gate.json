@@ -1,0 +1,41 @@
+{
+  "round": 132,
+  "id": 4855,
+  "coverage": [
+    [
+      4855,
+      "Pending · dated BTC daily Turtle entry gate verified",
+      "Fifty-one confirmed OKX UTC daily candles and the full July 1 BTC quarter quote tape produce 29 long entry-gate polls and zero short polls. The first ask is 58,398.9 against a 58,420.2 20-day low, with 0.7 contracts displayed. The original botvs_tools library, accepted size, fees and settled lifecycle remain unavailable."
+    ]
+  ],
+  "results": [],
+  "clock_scope": "July 1, 2026 UTC, 00:00:03 to 23:59:57, independent 3-second latest receipt quote clocks. Only previous completed UTC days enter the gate.",
+  "parameters": "The author explicitly supports daily and other host periods. D1 UTC and dated September BTC/USD quarter were fixed for this separate lane before screening. Both treatments of the most recent completed candle return the same extrema in this window.",
+  "lowest20": "58420.2",
+  "highest20": "67786",
+  "polls": 28799,
+  "long_gate_polls": 29,
+  "short_gate_polls": 0,
+  "first_long": {
+    "poll_utc": "2026-07-01T01:12:45+00:00",
+    "exchange_us": 1782868364904000,
+    "receipt_us": 1782868364987801,
+    "bid": "58389.2",
+    "ask": "58398.9",
+    "bid_contracts": "0.2",
+    "ask_contracts": "0.7"
+  },
+  "sources": {
+    "source_pin": "4ab6bfcaef5ef9bae7dba270d7237d94507e360e759b50505dcafc4fc81ae61a",
+    "fmz": "https://www.fmz.com/strategy/157372",
+    "okx_daily": {
+      "url": "https://tr.okx.com/api/v5/market/history-candles?instId=BTC-USD-260925&bar=1Dutc&after=1782864000000&before=1778371200000&limit=60",
+      "sha256": "d71d791946d40e8c279df3187ec67ee0426e5150c63e1b09bd4eca712e1a6fe9"
+    },
+    "quote": {
+      "url": "https://datasets.tardis.dev/v1/okex-futures/quotes/2026/07/01/BTC-USD-260925.csv.gz",
+      "sha256": "ffc93b72088a1bd83c5a8b9d86300afcb4cc1612bc24541d189f5c0bd7b4dab5"
+    }
+  },
+  "limitation": "Market inputs demonstrate a gate crossing, before sizing or calling the missing Botvstools library. Original BTC preset, host period and returned fill state are unknown. No synthetic fallback was used to infer any order, fill or close. Displayed quantity gives no proof of account execution."
+}

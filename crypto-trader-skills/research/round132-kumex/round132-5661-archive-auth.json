@@ -1,0 +1,46 @@
+{
+  "id": 5661,
+  "round": 132,
+  "coverage": [
+    [
+      5661,
+      "Pending · alternate KuMEX history endpoint requires authentication",
+      "Anonymous CoinDesk market metadata and market-specific five-minute requests for the April 2020 timeframe returned HTTP 401, with no rows. The native KuMEX sequence, authored configuration and order lifecycle are still missing."
+    ]
+  ],
+  "results": [],
+  "anonymous_endpoint_receipts": {
+    "market": {
+      "url": "https://data-api.coindesk.com/futures/v2/markets?market=kucoin",
+      "status": 401,
+      "sha256": "e54a34359ebeb4245031b742ee300e3fdd72ccf608d481d57caca1fc16147f17",
+      "bytes": 273
+    },
+    "instrument-native": {
+      "url": "https://data-api.coindesk.com/futures/v1/markets/instruments?market=kucoin&instruments=XBTUSDM",
+      "status": 401,
+      "sha256": "e54a34359ebeb4245031b742ee300e3fdd72ccf608d481d57caca1fc16147f17",
+      "bytes": 273
+    },
+    "instrument-mapped": {
+      "url": "https://data-api.coindesk.com/futures/v1/markets/instruments?market=kucoin&instruments=BTC-USD-PERPETUAL",
+      "status": 401,
+      "sha256": "e54a34359ebeb4245031b742ee300e3fdd72ccf608d481d57caca1fc16147f17",
+      "bytes": 273
+    },
+    "minute-native": {
+      "url": "https://data-api.coindesk.com/futures/v1/historical/minutes?market=kucoin&instrument=XBTUSDM&to_ts=1586952000&aggregate=5&limit=36",
+      "status": 401,
+      "sha256": "e54a34359ebeb4245031b742ee300e3fdd72ccf608d481d57caca1fc16147f17",
+      "bytes": 273
+    },
+    "minute-mapped": {
+      "url": "https://data-api.coindesk.com/futures/v1/historical/minutes?market=kucoin&instrument=BTC-USD-PERPETUAL&to_ts=1586952000&aggregate=5&limit=36",
+      "status": 401,
+      "sha256": "e54a34359ebeb4245031b742ee300e3fdd72ccf608d481d57caca1fc16147f17",
+      "bytes": 273
+    }
+  },
+  "data_provider_docs": "https://developers.coindesk.com/",
+  "scope": "Read-only public endpoint probes. Authentication is required before data coverage can be evaluated. No account, paid subscription or data entitlement was used."
+}

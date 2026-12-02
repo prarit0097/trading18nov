@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "round": 132,
+  "id": 643,
+  "title": "OKEX calendar hedge on three dated BTC expiries",
+  "coverage": [
+    [
+      643,
+      "Tested · configured BTC calendar, zero orders",
+      "Exact FMZ source with author-permitted BTC settings ran all 28,799 causal three-second polls on three dated July OKX expiries with exact 51-hour warmup. No spread reached the 2% entry gate. Separate fixture controls produced both opening and closing leg calls. No orders or positions were opened in the historical window."
+    ]
+  ],
+  "results": [
+    {
+      "id": 643,
+      "period": "2026-07-01 00:00:03–23:59:57 UTC",
+      "group": "FMZ / configured BTC delivery calendar",
+      "market": "OKX BTC-USD-260703 / 260710 / 260925",
+      "quote_currency": "BTC",
+      "exit": "No order or open position",
+      "interval": "3-second polls / 1-hour completed indicator bars",
+      "archive_interval": "OKX 1m candles and prints / native receipt-timestamped BBO",
+      "order_family": "Calendar-spread limit orders",
+      "repairs": "Author-permitted BTC venue and contract settings, original execution logic",
+      "trades": 0,
+      "unsettled": 0,
+      "gross_wins": 0,
+      "fee_wins": 0,
+      "net_wins": 0,
+      "gross": 0,
+      "fees": 0,
+      "after_fees": 0,
+      "execution": 0,
+      "funding": 0,
+      "net": 0,
+      "gross_dd": 0,
+      "fee_dd": 0,
+      "net_dd": 0,
+      "net_dd_pct": 0,
+      "realized_gross": 0,
+      "realized_after_fees": 0,
+      "realized_net": 0
+    }
+  ],
+  "scope": {
+    "configuration": "Author’s source comments explicitly allow exchange and pair configuration and name BTC as supported. The public release ships a BSV preset. This replay sets the BTC account key and BTC symbol precision, minimum-size, step and contract-face entries in a runtime preamble. The 2% entry, 0.3% exit, three-second sleep, 10x margin and 100-contract size parameters remain unchanged. The contract size settings are not used in any historical order. No original BTC parameter snapshot or account history is claimed.",
+    "selection": "July 1 was the selected pre-retirement public first-of-month UTC session with exact date-bound BTC instruments after the December route showed that the weekly maturities had ended. The first evaluated three-second clock follows all three first received quotes.",
+    "hosts_and_clocks": "The replay gives the original JavaScript each lane's latest valid BBO received by the independent poll time and 51 fully completed one-hour records. Positive collateral and flat positions are fixtures with the admission gates open. Stubbed startup, account and time helpers supply descriptive host values. The original Botvstools library is unavailable. The historical run traps any order helper invocation. Separate fixed-quote controls exercise source dispatch and return quantity only, without claiming actual fills. The quote archive is a latest-change stream. A reported 48.494-second maximum age measures the time since the last recorded BBO change. The separate 5- and 10-second subsets and 5-second asynchronous envelope independently check sensitivity. Order marks and equity paths beyond realized trade statistics are outside this run.",
+    "permitted_inference": "Zero historical order submissions, fills, paid costs, unsettled positions and realized trade drawdown in this configured scope. Win rate has no denominator. No finding about original deployment performance or actual execution after a trigger."
+  },
+  "keys": {
+    "roles": {
+      "this_week": "BTC-USD-260703",
+      "next_week": "BTC-USD-260710",
+      "quarter": "BTC-USD-260925"
+    },
+    "polls": 28799,
+    "directional_checks": 172794,
+    "maximum_ratio": "0.0009438954286504796",
+    "venue_quote_rows": 732228,
+    "completed_issuer_raw_minutes_per_leg": 4500,
+    "exact_trade_minute_close_matches": 5206,
+    "invalid_polls": 0
+  },
+  "references": [
+    {
+      "name": "Publisher and author pair-config authorization",
+      "url": "https://www.fmz.com/strategy/157635"
+    },
+    {
+      "name": "FMZ OKX futures roles and coin settlement symbol",
+      "url": "https://www.fmz.com/syntax-guide/exchanges/cex/okx"
+    },
+    {
+      "name": "OKX anonymous market archive specification",
+      "url": "https://www.okx.com/docs-v5/en/#public-data-rest-api-get-historical-market-data"
+    },
+    {
+      "name": "Tardis OKX futures quote archive specification",
+      "url": "https://docs.tardis.dev/historical-data-details/okex-futures"
+    },
+    {
+      "name": "OKX weekly expiry retirement notice",
+      "url": "https://www.okx.com/en-sg/help/okx-to-discontinue-weekly-expiry-dates-for-coin-margined-expiry-futures"
+    }
+  ],
+  "verification": {
+    "source_markdown_sha256": "125808d890147d2898263d46fad0377c607d135dd6ebe27b463c72b6ed0bce47",
+    "source_js_sha256": "e4558b8f326c331b7413056c911b5155c090d6479ee970df39a171d2abd3e119",
+    "receipts": [
+      "market-receipts.json",
+      "candlestick-receipts.json"
+    ],
+    "reports": [
+      "independent-gate.json",
+      "native-proof.json",
+      "clock-sensitivity.json"
+    ],
+    "commands": [
+      "python -B clock_bound.py SCRATCH",
+      "node native.cjs SCRATCH PINNED_643_MARKDOWN"
+    ],
+    "file_sha256": {
+      "clock_bound.py": "f6d770a93fb33d3462e50b50cfec734e1f4e961e41ced48bfd70fbca94a859a2",
+      "independent.py": "66dca31dc4071336309814dc7a3d3aa8fdca92fb072bbe0b7a9b2269f6a0b1f4",
+      "native.cjs": "a8d36474fda06916d5fdec0741dae4925a89d4910ff39224d62950dcc8b9768a",
+      "independent-gate.json": "eef7899cecc6bbd4eeddf8b187a41bf56988a9af605749f122e6007769de4745",
+      "native-proof.json": "81bafce2fdd698875c1ad76b906d2c9e735d9bfc29135400e91f8dc3e4538b62",
+      "clock-sensitivity.json": "69d22d245ce8eb5e3ff8eb34b181276679cfc9718b8c8d9fa50376f0899ab9e0",
+      "market-receipts.json": "79d4f4ee8ab4570d17324bfac7242838069b9089f79308ea4ea728ac34ad1edb",
+      "candlestick-receipts.json": "392f0c87bbe34cf7cdd29e5a1523b45926b2d91cae1f575dace4c4cb8d1646c9"
+    }
+  },
+  "clock_sensitivity": {
+    "max_latest_change_age_us_by_expiry": {
+      "BTC-USD-260703": 19194000,
+      "BTC-USD-260710": 48494000,
+      "BTC-USD-260925": 22195000
+    },
+    "subset_by_max_allowed_native_and_receipt_age_seconds": {
+      "5": {
+        "polls": 26467,
+        "directional_checks": 158802,
+        "max_ratio": 0.0009438954286504796,
+        "hits": 0
+      },
+      "10": {
+        "polls": 28179,
+        "directional_checks": 169074,
+        "max_ratio": 0.0009438954286504796,
+        "hits": 0
+      }
+    },
+    "independent_quote_timing_bound_pm5s_and_optional_forming_hour": {
+      "polls": 28799,
+      "max_ratio": 0.011136487475644108,
+      "hits_upper_bound": 0
+    },
+    "bounded_scope": "A recorded valid BBO remains the most recent changed state until a later update. The stricter subsets independently require both native event and receipt age. The separate conservative bound allows each expiry quote to be selected independently within five seconds of a modeled poll, using the predecessor quote, and either a completed hour or forming hour close anywhere in that hour’s observed high-low. Later states enter this bound only as adverse possibilities. No claim is made about actual GetDepth latency."
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "source_sha256": "e4558b8f326c331b7413056c911b5155c090d6479ee970df39a171d2abd3e119",
+  "document_sha256": "125808d890147d2898263d46fad0377c607d135dd6ebe27b463c72b6ed0bce47",
+  "parameter_scope": "BTC symbol/venue keys and inverse contract face/tick/min settings only. Original source text retained.",
+  "market": {
+    "stats": {
+      "status": 28799,
+      "records": [
+        28799,
+        28799,
+        28799
+      ],
+      "depths": [
+        28799,
+        28799,
+        28799
+      ],
+      "ma": 86397,
+      "waits": 28799,
+      "helperSetup": 1,
+      "orderIntent": 0,
+      "authoredAlerts": 0
+    },
+    "calls": []
+  },
+  "branch_controls": {
+    "entry": {
+      "stats": {
+        "status": 1,
+        "records": [
+          1,
+          1,
+          1
+        ],
+        "depths": [
+          1,
+          1,
+          1
+        ],
+        "ma": 3,
+        "waits": 1,
+        "helperSetup": 1,
+        "orderIntent": 2,
+        "authoredAlerts": 1
+      },
+      "calls": [
+        {
+          "method": "SetDirection",
+          "dir": "buy",
+          "role": "this_week"
+        },
+        {
+          "method": "perform_limited_order",
+          "role": "this_week",
+          "side": "buy",
+          "price": 100,
+          "quantity": 100,
+          "force": false,
+          "direction": "buy"
+        },
+        {
+          "method": "SetDirection",
+          "dir": "sell",
+          "role": "next_week"
+        },
+        {
+          "method": "perform_limited_order",
+          "role": "next_week",
+          "side": "buy",
+          "price": 103,
+          "quantity": 100,
+          "force": true,
+          "direction": "sell"
+        }
+      ]
+    },
+    "exit": {
+      "stats": {
+        "status": 1,
+        "records": [
+          1,
+          1,
+          1
+        ],
+        "depths": [
+          1,
+          1,
+          1
+        ],
+        "ma": 3,
+        "waits": 1,
+        "helperSetup": 1,
+        "orderIntent": 2,
+        "authoredAlerts": 0
+      },
+      "calls": [
+        {
+          "method": "SetDirection",
+          "dir": "closebuy",
+          "role": "this_week"
+        },
+        {
+          "method": "perform_limited_order",
+          "role": "this_week",
+          "side": "sell",
+          "price": 100,
+          "quantity": 100,
+          "force": false,
+          "direction": "closebuy"
+        },
+        {
+          "method": "SetDirection",
+          "dir": "closesell",
+          "role": "next_week"
+        },
+        {
+          "method": "perform_limited_order",
+          "role": "next_week",
+          "side": "sell",
+          "price": 100.1,
+          "quantity": 100,
+          "force": true,
+          "direction": "closesell"
+        }
+      ]
+    }
+  }
+}
