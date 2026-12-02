@@ -1,0 +1,82 @@
+{
+  "round": 159,
+  "strategy_id": 6175,
+  "coverage": [
+    [
+      6175,
+      "Pending \u00b7 post-April Luxor documentation sample fails fixing reconciliation",
+      "The issuer's Aug 12 2024 5 PH/s contract-details example has a settled-state label. Its first-day numbers disagree internally and against the issuer index, and its term loss differs from the reconstructed gross result by 584 satoshis. The fixture supplies no NDF classification, attributable fees or remittance."
+    ]
+  ],
+  "results": [],
+  "sources": {
+    "contract_details_rendered": "https://docs.luxor.tech/platform/api/derivatives/get-contract-details",
+    "list_example_rendered": "https://docs.luxor.tech/platform/api/derivatives/get-contracts",
+    "docs_endpoint_example_host": "example.com",
+    "doc_request_example_contract_id": "1001",
+    "doc_details_response_contract_id": "2",
+    "list_response_example_for_id_1001": {
+      "contract_id": "1001",
+      "status": "ACTIVE",
+      "side": "SELL",
+      "denomination": "BTC",
+      "type": "STANDARD",
+      "start_date": "2025-07-17",
+      "end_date": "2025-10-18",
+      "unit_hashprice": "0.00005049",
+      "daily_hashrate_ph": 20
+    },
+    "scope": "Response values transcribed from public rendered documentation. The Markdown schema gives the authorization requirement and omits the response example. No authenticated API was used."
+  },
+  "native_index": {
+    "prior_pinned_r155_csv_sha256": "4fd7f8c424dcbc11656e98de1da9eb96d68a5074587417dee4ba6d863d9de5ca",
+    "calendar_days": 122,
+    "first_day_fixing_btc_per_ph_day": "0.00071238",
+    "last_day_fixing_btc_per_ph_day": "0.00057997"
+  },
+  "example": {
+    "contract_id": "2",
+    "status": "SETTLED",
+    "side": "BUY",
+    "type": "STANDARD",
+    "trade_date": "2024-08-12",
+    "start_date": "2024-09-01",
+    "end_date": "2024-12-31",
+    "duration_days": 122,
+    "unit_hashprice": "0.0007",
+    "daily_hashrate_ph": 5,
+    "currency_type": "BTC",
+    "currency": "BTC",
+    "most_recent_daily_avg_hashprice": "0.00057997",
+    "expired_gain_loss": "-0.01988824",
+    "notional_value": "0.427",
+    "series": {
+      "hashprice": [
+        {
+          "date": "2024-09-01",
+          "hashprice": "0.0000562"
+        }
+      ],
+      "daily_expired_gain_loss": [
+        {
+          "date": "2024-09-01",
+          "daily_expired_gain_loss": "-0.0000031"
+        }
+      ],
+      "cumulative_gain_loss": [
+        {
+          "date": "2024-09-01",
+          "cumulative_gain_loss": "-0.0000031"
+        }
+      ]
+    }
+  },
+  "independent_computation": {
+    "doc_first_day_formula_from_literal_doc_price_btc": "-0.0032190",
+    "native_day1_formula_btc": "0.00006190",
+    "native_full_term_formula_btc": "-0.01988240",
+    "doc_minus_native_btc": "-0.00000584",
+    "doc_minus_native_satoshis": -584
+  },
+  "qualification": "The fixture does not establish a signed execution, settlement, exact fee or net result. A documentation versus index discrepancy cannot be assigned to charges. The STANDARD flag, separately confirmed as available for both deliverable and non-deliverable trades, does not establish the classification."
+}

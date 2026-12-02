@@ -1,0 +1,666 @@
+{
+  "round": 159,
+  "strategy_id": 1201,
+  "coverage": [
+    [
+      1201,
+      "Pending \u00b7 contemporaneous Argus web snapshots verified",
+      "Three original QuantInfo Argus page captures during the author period contain an empty prediction grid and load current predictions by a separate request once a minute. Sixteen static index ranges for the two public domains yield no Argus API response. Exact hourly BTC values and publication times remain unavailable."
+    ]
+  ],
+  "results": [],
+  "source": {
+    "publisher": "https://www.fmz.com/strategy/201665",
+    "authored_hourly_query": "https://www.quantinfo.com/API/Argus/history?symbol=%E6%AF%94%E7%89%B9%E5%B8%81",
+    "authored_window_as_displayed": [
+      "2019-10-01 00:00:00",
+      "2020-04-21 23:59:00"
+    ],
+    "secondary_current_prediction_query": "https://www.quantinfo.com/API/Argus/predict",
+    "legacy_hostname": "quant.la"
+  },
+  "archive_authority": "https://commoncrawl.org/blog/announcing-the-common-crawl-index",
+  "method": "Binary seek Common Crawl static ZipNum cluster index with bounded public HTTP byte ranges. Verify decompressed member first keys against cluster index keys. Enumerate each entire domain-prefix range, including possible www and other subdomains. Filter Argus URL keys after enumerating the ranges.",
+  "index_counts": {
+    "host_crawl_ranges": 16,
+    "crawls_per_host": 8,
+    "all_domain_records_by_prefix": {
+      "com-quantinfo": 2431,
+      "la-quant": 124
+    },
+    "compressed_index_records_inspected": 99000,
+    "argus_landing_page_records": 3,
+    "argus_api_records": 0
+  },
+  "index_receipts": {
+    "com-quantinfo": [
+      {
+        "crawl": "2019-43",
+        "cluster_index_url": "https://data.commoncrawl.org/cc-index/collections/CC-MAIN-2019-43/indexes/cluster.idx",
+        "cluster_index_bytes": 150482184,
+        "index_range_gets_and_gzip_blocks": 16,
+        "compressed_blocks": [
+          {
+            "cluster_key": "com,quantifisolutions)/stormharbour-selects-quantifi-xl-for-pricing-and-analysing 20191016171330",
+            "block_url": "https://data.commoncrawl.org/cc-index/collections/CC-MAIN-2019-43/indexes/cdx-00120.gz",
+            "compressed_byte_start": 381845634,
+            "compressed_byte_length": 196250,
+            "sha256": "9b3372bccca5347c85e589cca62850b19a73da9ee71c3f03c0792926b4bfc23c",
+            "rows": 3000,
+            "first_key": "com,quantifisolutions)/stormharbour-selects-quantifi-xl-for-pricing-and-analysing",
+            "last_key": "com,quantiserv)/2016/08/11/rudder-stem-housing-in-situ-machining-lng-carrier"
+          },
+          {
+            "cluster_key": "com,quantiserv)/2016/11/02/quantiserv-unveils-its-brand-new-centreless-facing-machine 20191022004555",
+            "block_url": "https://data.commoncrawl.org/cc-index/collections/CC-MAIN-2019-43/indexes/cdx-00120.gz",
+            "compressed_byte_start": 382041884,
+            "compressed_byte_length": 200574,
+            "sha256": "ad4ed98d47ec30346174104effb35b34f7140c29ec29d68f4622e89026eedfbd",
+            "rows": 3000,
+            "first_key": "com,quantiserv)/2016/11/02/quantiserv-unveils-its-brand-new-centreless-facing-machine",
+            "last_key": "com,quantkorea)/xe?mid=news1&page=2"
+          }
+        ],
+        "argus_captures": [
+          {
+            "key": "com,quantinfo)/argus",
+            "time": "20191018171340",
+            "url": "https://www.quantinfo.com/Argus/",
+            "mime": "text/html",
+            "mime-detected": "text/html",
+            "status": "200",
+            "digest": "S7LNSW3IHXCBIJX4UX7JPORBI4OA6H6B",
+            "length": "8889",
+            "offset": "1061804887",
+            "filename": "crawl-data/CC-MAIN-2019-43/segments/1570986684226.55/warc/CC-MAIN-20191018154409-20191018181909-00109.warc.gz",
+            "charset": "UTF-8",
+            "languages": "zho"
+          }
+        ],
+        "all_host_control_rows": 239,
+        "neighboring_index_control_rows": 6000
+      },
+      {
+        "crawl": "2019-47",
+        "cluster_index_url": "https://data.commoncrawl.org/cc-index/collections/CC-MAIN-2019-47/indexes/cluster.idx",
+        "cluster_index_bytes": 130414650,
+        "index_range_gets_and_gzip_blocks": 15,
+        "compressed_blocks": [
+          {
+            "cluster_key": "com,quantifytechnology)/category/news/page/4 20191112031640",
+            "block_url": "https://data.commoncrawl.org/cc-index/collections/CC-MAIN-2019-47/indexes/cdx-00128.gz",
+            "compressed_byte_start": 163818835,
+            "compressed_byte_length": 196220,
+            "sha256": "e01c95f435f603c8ca7a74ac7d9e7636a06454d175c164a8a208188ad8e56158",
+            "rows": 3000,
+            "first_key": "com,quantifytechnology)/category/news/page/4",
+            "last_key": "com,quantitativepeace)/blog/2009/11/bargaining-with-your-right-brain.html?share=email"
+          },
+          {
+            "cluster_key": "com,quantitativepeace)/blog/2009/11/bargaining-with-your-right-brain.html?share=facebook 20191121214808",
+            "block_url": "https://data.commoncrawl.org/cc-index/collections/CC-MAIN-2019-47/indexes/cdx-00128.gz",
+            "compressed_byte_start": 164015055,
+            "compressed_byte_length": 224590,
+            "sha256": "69d10e1eeb39626d832410a2e3176e8baad325273c00e846c808b5b59de809a3",
+            "rows": 3000,
+            "first_key": "com,quantitativepeace)/blog/2009/11/bargaining-with-your-right-brain.html?share=facebook",
+            "last_key": "com,quantnet)/threads/advanced-c-11-c-14-online-certificate-students-intro-thread.24094/post-256583"
+          }
+        ],
+        "argus_captures": [],
+        "all_host_control_rows": 220,
+        "neighboring_index_control_rows": 6000
+      },
+      {
+        "crawl": "2019-51",
+        "cluster_index_url": "https://ds5q9oxwqwsfj.cloudfront.net/cc-index/collections/CC-MAIN-2019-51/indexes/cluster.idx",
+        "cluster_index_bytes": 126789416,
+        "index_range_gets_and_gzip_blocks": 15,
+        "compressed_blocks": [
+          {
+            "cluster_key": "com,quantifisolutions)/tags?tag=counterparty%20credit%20risk&tid=380 20191208205803",
+            "block_url": "https://ds5q9oxwqwsfj.cloudfront.net/cc-index/collections/CC-MAIN-2019-51/indexes/cdx-00126.gz",
+            "compressed_byte_start": 46676847,
+            "compressed_byte_length": 206634,
+            "sha256": "b602e52da281b7bbd2b0bc9dce77110eb57cb4a5b60187440467b441d7aee370",
+            "rows": 3000,
+            "first_key": "com,quantifisolutions)/tags?tag=counterparty%20credit%20risk&tid=380",
+            "last_key": "com,quantitativebioimaging)/it-support"
+          },
+          {
+            "cluster_key": "com,quantitativebioimaging)/qbi2019 20191211105513",
+            "block_url": "https://ds5q9oxwqwsfj.cloudfront.net/cc-index/collections/CC-MAIN-2019-51/indexes/cdx-00126.gz",
+            "compressed_byte_start": 46883481,
+            "compressed_byte_length": 223763,
+            "sha256": "5cf44368a0dffce6d16710dcc0d8c4f0c51af4fed9145b3d4cb92769a14e0e0f",
+            "rows": 3000,
+            "first_key": "com,quantitativebioimaging)/qbi2019",
+            "last_key": "com,quantmre,launch)/security-token-academy-2018-video-the-future-of-security-tokens"
+          }
+        ],
+        "argus_captures": [
+          {
+            "key": "com,quantinfo)/argus",
+            "time": "20191211180036",
+            "url": "https://www.quantinfo.com/Argus/",
+            "mime": "text/html",
+            "mime-detected": "text/html",
+            "status": "200",
+            "digest": "H5XYWUIVSW2JYNPG7GS53IJB2MC5IZH3",
+            "length": "8933",
+            "offset": "845441581",
+            "filename": "crawl-data/CC-MAIN-2019-51/segments/1575540531974.7/warc/CC-MAIN-20191211160056-20191211184056-00109.warc.gz",
+            "charset": "UTF-8",
+            "languages": "zho"
+          }
+        ],
+        "all_host_control_rows": 207,
+        "neighboring_index_control_rows": 6000
+      },
+      {
+        "crawl": "2020-05",
+        "cluster_index_url": "https://data.commoncrawl.org/cc-index/collections/CC-MAIN-2020-05/indexes/cluster.idx",
+        "cluster_index_bytes": 152001282,
+        "index_range_gets_and_gzip_blocks": 17,
+        "compressed_blocks": [
+          {
+            "cluster_key": "com,quantifiedstrategies)/investing-in-the-baltic-real-estate-market-part-2 20200125021101",
+            "block_url": "https://data.commoncrawl.org/cc-index/collections/CC-MAIN-2020-05/indexes/cdx-00127.gz",
+            "compressed_byte_start": 708757065,
+            "compressed_byte_length": 203857,
+            "sha256": "ad375303afc24215463fd9d26ad90f2083683eb1d04b45443bf2912f200e3c97",
+            "rows": 3000,
+            "first_key": "com,quantifiedstrategies)/investing-in-the-baltic-real-estate-market-part-2",
+            "last_key": "com,quantinfo)/article/view/2262.html"
+          },
+          {
+            "cluster_key": "com,quantinfo)/article/view/2264.html 20200120115537",
+            "block_url": "https://data.commoncrawl.org/cc-index/collections/CC-MAIN-2020-05/indexes/cdx-00127.gz",
+            "compressed_byte_start": 708960922,
+            "compressed_byte_length": 200188,
+            "sha256": "d47d5c365187b3399283a5a7e9d11ea1eba4c52d1a87e6f0aa8414544a6bef14",
+            "rows": 3000,
+            "first_key": "com,quantinfo)/article/view/2264.html",
+            "last_key": "com,quantitativeriskmanagement)/risk_management_plan_template.cfm?fp=dztxchfkapqshsbpjzqvjxlglaocrfugol+69y94iu/8eeldjcawsndqov4lp1dddolwwwhcornytq/v9lqcqd1z0cmo242z56gvpgt1v3opg1isn1kywllvmgsj5enkwre9rzmqw7c2/+zz4qthinrsus79bphwtk0wvoppkkkrasjzbjqauruzjpuprwko0wioysp3vmu+wifytnay/rfpim/47zpgfcokgcvbnle=&gtnp=0&gtnp=0&gtpp=0&gtpp=0&kbc=151158&ki=24539138&kld=1061&kld=1061&kp=3&kt=320&ktd=2199023452416&maxads=0&prvtof=c76c3slvryngg+4zu631on4makkmvewyfoefrvkefac=&yep=ls2wbsncnblhqd0a7gfnwbydosppb53nm7zum2xusrspt6f6o1ph35wtppzxkzl8qctkroubekaqmxo30qb/scj8epcasgpe7pkjd8fvrvyzvhtrf64v3gxrjyji2hf2f4jongumkeoot9n/bfndglxonsgblv6j3nqhimnc1tx5utp0f+q68iralmr3hetyjtne0x2psukb06fybg0gj6fjutjoc0iiamljqeije6wamupkd/l9y/z0soz2ym5zl0cpng++arw6agt6wexyq5wliydsmhnhev1eq55k2g84ucymnh6hkd9i21gles/19hw3mpq34wxmtowvpqkck+dtitcikc4as6cyvmpxj7uv9rbxj9ykn8yui5xsln75ujphcj7fybtwuoxwbjlghirkrj5sx42pph7z7sdwpjazr25fdzogngha6h5ppadnq3wp5btnuibcw2s40ligyimcty1qckkh88hnquapbb6cmobilgq8sp2z2v2je3xwx2izazh2jqrvqkp3aqi9wu6/t758gca8tpjcwxze5ybpjl6f4yninm+lxy/x2ndd&yprpnd=wjq4zh6c9k0kkuqpfczolm51dbgjc0czdqe/9z1znp8="
+          },
+          {
+            "cluster_key": "com,quantitativeriskmanagement)/risk_management_plan_template.cfm?fp=hg5iantvz3hv/qd3hqjqxdeg7tgdgj68illgzi3wrg3dlmiuqywo/snwu2eozchcpdf5jqcg3mcvavdjrd6ovgy3owjnuslx9r7q1oyxxqpqv1dga5+9pgs+zxjnlk37naelb1c3a2rtdhksphzxzcvhpxngqinciwds4bktvcwjyzgrfhemyqbo7m32o4yx7ndx1otvnutn9fjx3u2bc8sqm1nmdzvego7fmdh9lha=&gtnp=0&gtnp=0&gtpp=0&gtpp=0&kbc=151158&ki=24539138&kld=1061&kld=1061&kp=4&kt=320&ktd=2199023452416&maxads=0&prvtof=h6icuqrp12aznrdzwt1q/vwbbjnuiualepmlrfoh4/w=&yep=bdn6pc+ht0bz2o3cz/jcnoun+tcycqprm08volcbnaiyjskoea5drohqu85klv0w0qxhuiwyuhztziunfbxetqzrub4n3/2/p8xbwgaieuanjzizpo8eq/snzonamqwa33umnr0uvhdf4z589/5leczm75n63pkrfeqdozyo4ydgmymup7kaa3bawmolgtiecmrscwiasqbkttnbdgybj8mdzpy5tfvry3s7ctrqo/j9za2bwpba6on0uejpoe2oiwesincntnpqggq1m7kslf5fwz5lzt+tnwapsyhkar3d6wxzrxaag0+95lyknkrazpfizraobnary2/omytvapqgc8sz7y07daeipasjiqr7xophq4s9qp9ramptsuor2jcshnxrb9wryrwphqahnsryikaz2mbnq9o794qumrbzgq4euoreht7bsfsf32wgx05/m7yoyyi842nd282shdgkuogkt7gy2jef9itwx224xsri55kxzch7ei9tubvlvdo7s180ogsfji+jb2xzx1yz36rwu3w2o7mk4/xg2ipbudfboupijbd9bopgw+pi&yprpnd=1xahopey7/fwmyndq4rwy7v4f85tuv6ogjrq85kd2d4= 20200120070205",
+            "block_url": "https://data.commoncrawl.org/cc-index/collections/CC-MAIN-2020-05/indexes/cdx-00127.gz",
+            "compressed_byte_start": 709161110,
+            "compressed_byte_length": 211304,
+            "sha256": "5f7b9c680943c0c7673a4b2169da03306db732c6a5a55c48bf8ee6ea3c06896a",
+            "rows": 3000,
+            "first_key": "com,quantitativeriskmanagement)/risk_management_plan_template.cfm?fp=hg5iantvz3hv/qd3hqjqxdeg7tgdgj68illgzi3wrg3dlmiuqywo/snwu2eozchcpdf5jqcg3mcvavdjrd6ovgy3owjnuslx9r7q1oyxxqpqv1dga5+9pgs+zxjnlk37naelb1c3a2rtdhksphzxzcvhpxngqinciwds4bktvcwjyzgrfhemyqbo7m32o4yx7ndx1otvnutn9fjx3u2bc8sqm1nmdzvego7fmdh9lha=&gtnp=0&gtnp=0&gtpp=0&gtpp=0&kbc=151158&ki=24539138&kld=1061&kld=1061&kp=4&kt=320&ktd=2199023452416&maxads=0&prvtof=h6icuqrp12aznrdzwt1q/vwbbjnuiualepmlrfoh4/w=&yep=bdn6pc+ht0bz2o3cz/jcnoun+tcycqprm08volcbnaiyjskoea5drohqu85klv0w0qxhuiwyuhztziunfbxetqzrub4n3/2/p8xbwgaieuanjzizpo8eq/snzonamqwa33umnr0uvhdf4z589/5leczm75n63pkrfeqdozyo4ydgmymup7kaa3bawmolgtiecmrscwiasqbkttnbdgybj8mdzpy5tfvry3s7ctrqo/j9za2bwpba6on0uejpoe2oiwesincntnpqggq1m7kslf5fwz5lzt+tnwapsyhkar3d6wxzrxaag0+95lyknkrazpfizraobnary2/omytvapqgc8sz7y07daeipasjiqr7xophq4s9qp9ramptsuor2jcshnxrb9wryrwphqahnsryikaz2mbnq9o794qumrbzgq4euoreht7bsfsf32wgx05/m7yoyyi842nd282shdgkuogkt7gy2jef9itwx224xsri55kxzch7ei9tubvlvdo7s180ogsfji+jb2xzx1yz36rwu3w2o7mk4/xg2ipbudfboupijbd9bopgw+pi&yprpnd=1xahopey7/fwmyndq4rwy7v4f85tuv6ogjrq85kd2d4=",
+            "last_key": "com,quantmann)/robots.txt"
+          }
+        ],
+        "argus_captures": [
+          {
+            "key": "com,quantinfo)/argus",
+            "time": "20200124030448",
+            "url": "https://www.quantinfo.com/Argus/",
+            "mime": "text/html",
+            "mime-detected": "text/html",
+            "status": "200",
+            "digest": "H5XYWUIVSW2JYNPG7GS53IJB2MC5IZH3",
+            "length": "8936",
+            "offset": "1024324309",
+            "filename": "crawl-data/CC-MAIN-2020-05/segments/1579250614880.58/warc/CC-MAIN-20200124011048-20200124040048-00109.warc.gz",
+            "charset": "UTF-8",
+            "languages": "zho"
+          }
+        ],
+        "all_host_control_rows": 253,
+        "neighboring_index_control_rows": 9000
+      },
+      {
+        "crawl": "2020-10",
+        "cluster_index_url": "https://ds5q9oxwqwsfj.cloudfront.net/cc-index/collections/CC-MAIN-2020-10/indexes/cluster.idx",
+        "cluster_index_bytes": 135806875,
+        "index_range_gets_and_gzip_blocks": 16,
+        "compressed_blocks": [
+          {
+            "cluster_key": "com,quantika14,blog)/blog/2019/06/14/wordpress-fatal-error-allowed-memory-size-of 20200225210319",
+            "block_url": "https://ds5q9oxwqwsfj.cloudfront.net/cc-index/collections/CC-MAIN-2020-10/indexes/cdx-00126.gz",
+            "compressed_byte_start": 297309112,
+            "compressed_byte_length": 180971,
+            "sha256": "7ed1c1cf45500dbc3f4763970c58c039544d29c16e7533c6e3d2d4ac2e9c5050",
+            "rows": 3000,
+            "first_key": "com,quantika14,blog)/blog/2019/06/14/wordpress-fatal-error-allowed-memory-size-of",
+            "last_key": "com,quantiselectronics,shop)/tiny-audio-joy-stereo-dab-radio-zwart.html"
+          },
+          {
+            "cluster_key": "com,quantiselectronics,shop)/tp-link-av500-powerline-adapter-with-ac-pass-through-starter-kit.html 20200217105130",
+            "block_url": "https://ds5q9oxwqwsfj.cloudfront.net/cc-index/collections/CC-MAIN-2020-10/indexes/cdx-00126.gz",
+            "compressed_byte_start": 297490083,
+            "compressed_byte_length": 201058,
+            "sha256": "c9dd498d1faf53b9623639153427de163b82ca62161fc9461c6afaee2f069f1b",
+            "rows": 3000,
+            "first_key": "com,quantiselectronics,shop)/tp-link-av500-powerline-adapter-with-ac-pass-through-starter-kit.html",
+            "last_key": "com,quantized-music)/official-website-sales-nike-air-zoom-pegasus-33-womens-running-shoe-jungle-pack-sp-11095.html"
+          }
+        ],
+        "argus_captures": [],
+        "all_host_control_rows": 225,
+        "neighboring_index_control_rows": 6000
+      },
+      {
+        "crawl": "2020-16",
+        "cluster_index_url": "https://ds5q9oxwqwsfj.cloudfront.net/cc-index/collections/CC-MAIN-2020-16/indexes/cluster.idx",
+        "cluster_index_bytes": 138541430,
+        "index_range_gets_and_gzip_blocks": 16,
+        "compressed_blocks": [
+          {
+            "cluster_key": "com,quantifisolutions)/videos?year=2015 20200403163416",
+            "block_url": "https://ds5q9oxwqwsfj.cloudfront.net/cc-index/collections/CC-MAIN-2020-16/indexes/cdx-00123.gz",
+            "compressed_byte_start": 35887460,
+            "compressed_byte_length": 196363,
+            "sha256": "3ad77bc02eae219a63803cb6f028daa2d921c7077f14c412eab6ead79a8a0060",
+            "rows": 3000,
+            "first_key": "com,quantifisolutions)/videos?year=2015",
+            "last_key": "com,quantiq)/cloud-erp-software"
+          },
+          {
+            "cluster_key": "com,quantiq)/contact 20200331133955",
+            "block_url": "https://ds5q9oxwqwsfj.cloudfront.net/cc-index/collections/CC-MAIN-2020-16/indexes/cdx-00123.gz",
+            "compressed_byte_start": 36083823,
+            "compressed_byte_length": 211670,
+            "sha256": "c44da60e7804e43e5f5039b29ecf6050bba980543155b1f35cbf40ad905d60bf",
+            "rows": 3000,
+            "first_key": "com,quantiq)/contact",
+            "last_key": "com,quantivate)/blog/business-continuity-plan-steps"
+          }
+        ],
+        "argus_captures": [],
+        "all_host_control_rows": 223,
+        "neighboring_index_control_rows": 6000
+      },
+      {
+        "crawl": "2020-24",
+        "cluster_index_url": "https://data.commoncrawl.org/cc-index/collections/CC-MAIN-2020-24/indexes/cluster.idx",
+        "cluster_index_bytes": 144971897,
+        "index_range_gets_and_gzip_blocks": 16,
+        "compressed_blocks": [
+          {
+            "cluster_key": "com,quantifyip)/quantify-ip/contactform.aspx?department= 20200528142740",
+            "block_url": "https://data.commoncrawl.org/cc-index/collections/CC-MAIN-2020-24/indexes/cdx-00124.gz",
+            "compressed_byte_start": 469523714,
+            "compressed_byte_length": 206877,
+            "sha256": "2f91b5c55f91cbc300f77c18b813b6c0e5f367a3b37811f421f2b4ddb157fb90",
+            "rows": 3000,
+            "first_key": "com,quantifyip)/quantify-ip/contactform.aspx?department=",
+            "last_key": "com,quantiselectronics)/coverstory-quantis-electronics-in-media-detail-2?lang=en"
+          },
+          {
+            "cluster_key": "com,quantiselectronics)/coverstory-quantis-electronics-in-media-detail-3?lang=en 20200602013324",
+            "block_url": "https://data.commoncrawl.org/cc-index/collections/CC-MAIN-2020-24/indexes/cdx-00124.gz",
+            "compressed_byte_start": 469730591,
+            "compressed_byte_length": 199703,
+            "sha256": "dd4442fd3668d4dd44b29d3b44da5c3a69e25ed33cdc597570dfafc001ff900d",
+            "rows": 3000,
+            "first_key": "com,quantiselectronics)/coverstory-quantis-electronics-in-media-detail-3?lang=en",
+            "last_key": "com,quantmar)/user/chris_barcinas"
+          }
+        ],
+        "argus_captures": [],
+        "all_host_control_rows": 327,
+        "neighboring_index_control_rows": 6000
+      },
+      {
+        "crawl": "2021-04",
+        "cluster_index_url": "https://data.commoncrawl.org/cc-index/collections/CC-MAIN-2021-04/indexes/cluster.idx",
+        "cluster_index_bytes": 169443636,
+        "index_range_gets_and_gzip_blocks": 16,
+        "compressed_blocks": [
+          {
+            "cluster_key": "com,quantifisolutions)/microservices-the-new-building-blocks-of-financial-technology 20210117004841",
+            "block_url": "https://data.commoncrawl.org/cc-index/collections/CC-MAIN-2021-04/indexes/cdx-00121.gz",
+            "compressed_byte_start": 681905240,
+            "compressed_byte_length": 200832,
+            "sha256": "9e8fb8740bd8a0165ef9b160c41180938eaf4c3c5fa12ce344822e6dd1759b4c",
+            "rows": 3000,
+            "first_key": "com,quantifisolutions)/microservices-the-new-building-blocks-of-financial-technology",
+            "last_key": "com,quantinsti,blog)/divergence-trading"
+          },
+          {
+            "cluster_key": "com,quantinsti,blog)/dynamic-money-management 20210123023410",
+            "block_url": "https://data.commoncrawl.org/cc-index/collections/CC-MAIN-2021-04/indexes/cdx-00121.gz",
+            "compressed_byte_start": 682106072,
+            "compressed_byte_length": 205829,
+            "sha256": "b1d6e8f1e52b51e8420f6b373128bba5061a8745f2704da33aa2a7112a9c0f10",
+            "rows": 3000,
+            "first_key": "com,quantinsti,blog)/dynamic-money-management",
+            "last_key": "com,quantitec)/exterieur/scheinwerfer/bmw/29/scheinwerfer-set-ccfl-standlichtringe-schwarz-bmw-5er-e39"
+          }
+        ],
+        "argus_captures": [],
+        "all_host_control_rows": 737,
+        "neighboring_index_control_rows": 6000
+      }
+    ],
+    "la-quant": [
+      {
+        "crawl": "2019-43",
+        "cluster_index_url": "https://data.commoncrawl.org/cc-index/collections/CC-MAIN-2019-43/indexes/cluster.idx",
+        "cluster_index_bytes": 150482184,
+        "index_range_gets_and_gzip_blocks": 16,
+        "compressed_blocks": [
+          {
+            "cluster_key": "la,qisuu)/du/11/11388/9082228.html 20191018082858",
+            "block_url": "https://data.commoncrawl.org/cc-index/collections/CC-MAIN-2019-43/indexes/cdx-00219.gz",
+            "compressed_byte_start": 466588406,
+            "compressed_byte_length": 172298,
+            "sha256": "052bbc71630b68aba805e293bf3f4473bdcc405de588a148236ddccd870c27f7",
+            "rows": 3000,
+            "first_key": "la,qisuu)/du/11/11388/9082228.html",
+            "last_key": "la,rafa)/42365/tag/posted"
+          },
+          {
+            "cluster_key": "la,rafa)/42365/tag/prayer 20191018082417",
+            "block_url": "https://data.commoncrawl.org/cc-index/collections/CC-MAIN-2019-43/indexes/cdx-00219.gz",
+            "compressed_byte_start": 466760704,
+            "compressed_byte_length": 188921,
+            "sha256": "2ae694eefb9920291fee5de10b95ccc28e7ab0f5f8474a0e6c28f875ea155e8a",
+            "rows": 3000,
+            "first_key": "la,rafa)/42365/tag/prayer",
+            "last_key": "la,rif)/search_item.php?day=19&month=3&year=2019"
+          }
+        ],
+        "argus_captures": [],
+        "all_host_control_rows": 4,
+        "neighboring_index_control_rows": 6000
+      },
+      {
+        "crawl": "2019-47",
+        "cluster_index_url": "https://ds5q9oxwqwsfj.cloudfront.net/cc-index/collections/CC-MAIN-2019-47/indexes/cluster.idx",
+        "cluster_index_bytes": 130414650,
+        "index_range_gets_and_gzip_blocks": 15,
+        "compressed_blocks": [
+          {
+            "cluster_key": "la,qu)/book/3623/10561917.html 20191119170229",
+            "block_url": "https://ds5q9oxwqwsfj.cloudfront.net/cc-index/collections/CC-MAIN-2019-47/indexes/cdx-00223.gz",
+            "compressed_byte_start": 767171477,
+            "compressed_byte_length": 195290,
+            "sha256": "b58aa54809ad51424e56c6347f7ae441aa5fc53a051632cb2505714d13adf7dc",
+            "rows": 3000,
+            "first_key": "la,qu)/book/3623/10561917.html",
+            "last_key": "la,recliners)/collections/traditional-recliners-furniture/products/la-z-boy-james-recliner"
+          },
+          {
+            "cluster_key": "la,recliners)/collections/traditional-recliners-furniture/products/la-z-boy-rowan-recliner 20191121183451",
+            "block_url": "https://ds5q9oxwqwsfj.cloudfront.net/cc-index/collections/CC-MAIN-2019-47/indexes/cdx-00223.gz",
+            "compressed_byte_start": 767366767,
+            "compressed_byte_length": 188849,
+            "sha256": "806a32fbbd6757752f38e9dbe707cc607c7b65a8a16e897cbdcda93b97a32b4a",
+            "rows": 3000,
+            "first_key": "la,recliners)/collections/traditional-recliners-furniture/products/la-z-boy-rowan-recliner",
+            "last_key": "la,rmt)/content/3.html"
+          }
+        ],
+        "argus_captures": [],
+        "all_host_control_rows": 26,
+        "neighboring_index_control_rows": 6000
+      },
+      {
+        "crawl": "2019-51",
+        "cluster_index_url": "https://ds5q9oxwqwsfj.cloudfront.net/cc-index/collections/CC-MAIN-2019-51/indexes/cluster.idx",
+        "cluster_index_bytes": 126789416,
+        "index_range_gets_and_gzip_blocks": 15,
+        "compressed_blocks": [
+          {
+            "cluster_key": "la,qisuu)/du/60/60409 20191208220302",
+            "block_url": "https://ds5q9oxwqwsfj.cloudfront.net/cc-index/collections/CC-MAIN-2019-51/indexes/cdx-00221.gz",
+            "compressed_byte_start": 505757289,
+            "compressed_byte_length": 183544,
+            "sha256": "7160669dd6b0b204bab72d88cbd45f4e45c130f0a9e05bd09d43f0bab41bf256",
+            "rows": 3000,
+            "first_key": "la,qisuu)/du/60/60409",
+            "last_key": "la,rafa)/blog/2014/6/9/it-was-a-pleasure-to-meet-you-"
+          },
+          {
+            "cluster_key": "la,rafa)/blog/2014/7/20/july-down 20191214053025",
+            "block_url": "https://ds5q9oxwqwsfj.cloudfront.net/cc-index/collections/CC-MAIN-2019-51/indexes/cdx-00221.gz",
+            "compressed_byte_start": 505940833,
+            "compressed_byte_length": 195604,
+            "sha256": "af971d07955a90c1693696dd47859617a6cb551654d33ab58e5f1a7104939a28",
+            "rows": 3000,
+            "first_key": "la,rafa)/blog/2014/7/20/july-down",
+            "last_key": "la,rif)/email.php?condition=brand%20new%20with%20box&item_code=136064%20161&item_id=87217&item_name=air%20jordan%203+retro%20fire%20red%202013+(white/fire%20red)&price=us$+200&ref_id=132963&size=11.5&type=picture"
+          }
+        ],
+        "argus_captures": [],
+        "all_host_control_rows": 10,
+        "neighboring_index_control_rows": 6000
+      },
+      {
+        "crawl": "2020-05",
+        "cluster_index_url": "https://data.commoncrawl.org/cc-index/collections/CC-MAIN-2020-05/indexes/cluster.idx",
+        "cluster_index_bytes": 152001282,
+        "index_range_gets_and_gzip_blocks": 16,
+        "compressed_blocks": [
+          {
+            "cluster_key": "la,qingkan)/list-39647 20200121132952",
+            "block_url": "https://data.commoncrawl.org/cc-index/collections/CC-MAIN-2020-05/indexes/cdx-00222.gz",
+            "compressed_byte_start": 340899233,
+            "compressed_byte_length": 190388,
+            "sha256": "5940c8f1fdddc0f2f6185bf8d461a6578c041e12ed185bb41af5af7eb5170a74",
+            "rows": 3000,
+            "first_key": "la,qingkan)/list-39647",
+            "last_key": "la,ranwen)/files/article/90/90302"
+          },
+          {
+            "cluster_key": "la,ranwen)/files/article/90/90331/100367402.html 20200121225349",
+            "block_url": "https://data.commoncrawl.org/cc-index/collections/CC-MAIN-2020-05/indexes/cdx-00222.gz",
+            "compressed_byte_start": 341089621,
+            "compressed_byte_length": 198401,
+            "sha256": "7a35a7e71bb98b5f5336b774b7a011bb1f9e467bac30eb47e7cc8b55cba3b6e5",
+            "rows": 3000,
+            "first_key": "la,ranwen)/files/article/90/90331/100367402.html",
+            "last_key": "la,rif)/search_item.php?sub_category_id=492"
+          }
+        ],
+        "argus_captures": [],
+        "all_host_control_rows": 10,
+        "neighboring_index_control_rows": 6000
+      },
+      {
+        "crawl": "2020-10",
+        "cluster_index_url": "https://ds5q9oxwqwsfj.cloudfront.net/cc-index/collections/CC-MAIN-2020-10/indexes/cluster.idx",
+        "cluster_index_bytes": 135806875,
+        "index_range_gets_and_gzip_blocks": 16,
+        "compressed_blocks": [
+          {
+            "cluster_key": "la,qqxsw,m)/book_123439/48847679.html 20200217012909",
+            "block_url": "https://ds5q9oxwqwsfj.cloudfront.net/cc-index/collections/CC-MAIN-2020-10/indexes/cdx-00226.gz",
+            "compressed_byte_start": 5306096,
+            "compressed_byte_length": 196784,
+            "sha256": "97962730ba4a4197f13653ec5fadb8ee042ba409c79220a0e81d2fdbaac83150",
+            "rows": 3000,
+            "first_key": "la,qqxsw,m)/book_123439/48847679.html",
+            "last_key": "la,revival)/hello-world?replytocom=1"
+          },
+          {
+            "cluster_key": "la,revival)/live-room 20200222133724",
+            "block_url": "https://ds5q9oxwqwsfj.cloudfront.net/cc-index/collections/CC-MAIN-2020-10/indexes/cdx-00226.gz",
+            "compressed_byte_start": 5502880,
+            "compressed_byte_length": 176112,
+            "sha256": "e25d561b2008644a12c26159a2ecc2bb75dd5b93517cc7d30b52610f14d3ecab",
+            "rows": 3000,
+            "first_key": "la,revival)/live-room",
+            "last_key": "la,scherbaum,andreas)/blog/archives/2020/02/c59.html"
+          }
+        ],
+        "argus_captures": [],
+        "all_host_control_rows": 11,
+        "neighboring_index_control_rows": 6000
+      },
+      {
+        "crawl": "2020-16",
+        "cluster_index_url": "https://data.commoncrawl.org/cc-index/collections/CC-MAIN-2020-16/indexes/cluster.idx",
+        "cluster_index_bytes": 138541430,
+        "index_range_gets_and_gzip_blocks": 16,
+        "compressed_blocks": [
+          {
+            "cluster_key": "la,qsw)/book_851/45684848.html 20200406234644",
+            "block_url": "https://data.commoncrawl.org/cc-index/collections/CC-MAIN-2020-16/indexes/cdx-00220.gz",
+            "compressed_byte_start": 757758800,
+            "compressed_byte_length": 204068,
+            "sha256": "e6f7dfc78b4ce89aab03dac10804af1b3e6da05a6a933e4c9a8fee993fd568dd",
+            "rows": 3000,
+            "first_key": "la,qsw)/book_851/45684848.html",
+            "last_key": "la,reunion)/cocksucker-blues"
+          },
+          {
+            "cluster_key": "la,reunion)/contacts 20200329021918",
+            "block_url": "https://data.commoncrawl.org/cc-index/collections/CC-MAIN-2020-16/indexes/cdx-00220.gz",
+            "compressed_byte_start": 757962868,
+            "compressed_byte_length": 183139,
+            "sha256": "1696faaa3c08cbbe44ea98e601aaa9cb5797f3cf0e8480f58a50674e16332a34",
+            "rows": 3000,
+            "first_key": "la,reunion)/contacts",
+            "last_key": "la,sabio)/campuses/culvercity"
+          }
+        ],
+        "argus_captures": [],
+        "all_host_control_rows": 11,
+        "neighboring_index_control_rows": 6000
+      },
+      {
+        "crawl": "2020-24",
+        "cluster_index_url": "https://data.commoncrawl.org/cc-index/collections/CC-MAIN-2020-24/indexes/cluster.idx",
+        "cluster_index_bytes": 144971897,
+        "index_range_gets_and_gzip_blocks": 16,
+        "compressed_blocks": [
+          {
+            "cluster_key": "la,qqks)/info11 20200603030050",
+            "block_url": "https://data.commoncrawl.org/cc-index/collections/CC-MAIN-2020-24/indexes/cdx-00219.gz",
+            "compressed_byte_start": 607938831,
+            "compressed_byte_length": 182110,
+            "sha256": "b167268e765221f75b93abef9c881e8f2c8536823eeedceea0d120872e894461",
+            "rows": 3000,
+            "first_key": "la,qqks)/info11",
+            "last_key": "la,ranwen)/files/article/85/85878/954203229.html"
+          },
+          {
+            "cluster_key": "la,ranwen)/files/article/86/86124 20200607100431",
+            "block_url": "https://data.commoncrawl.org/cc-index/collections/CC-MAIN-2020-24/indexes/cdx-00219.gz",
+            "compressed_byte_start": 608120941,
+            "compressed_byte_length": 197483,
+            "sha256": "e2903484357f831e6008392b128de368bee06248477204d2d66e24776bfb6f1d",
+            "rows": 3000,
+            "first_key": "la,ranwen)/files/article/86/86124",
+            "last_key": "la,rif)/show_item.php?id=69814"
+          }
+        ],
+        "argus_captures": [],
+        "all_host_control_rows": 20,
+        "neighboring_index_control_rows": 6000
+      },
+      {
+        "crawl": "2021-04",
+        "cluster_index_url": "https://data.commoncrawl.org/cc-index/collections/CC-MAIN-2021-04/indexes/cluster.idx",
+        "cluster_index_bytes": 169443636,
+        "index_range_gets_and_gzip_blocks": 16,
+        "compressed_blocks": [
+          {
+            "cluster_key": "la,qu)/book/253494/2400057.html 20210124212623",
+            "block_url": "https://data.commoncrawl.org/cc-index/collections/CC-MAIN-2021-04/indexes/cdx-00217.gz",
+            "compressed_byte_start": 206560581,
+            "compressed_byte_length": 176928,
+            "sha256": "332962eecb58533e2ac2cf8e1e28438c11b806356fd886ea586b1e4e6732faa4",
+            "rows": 3000,
+            "first_key": "la,qu)/book/253494/2400057.html",
+            "last_key": "la,raconteur)/3506/its-naptime-with-jeff-bridges-in-tim-godsalls-super-bowl-ad-for-squarespace"
+          },
+          {
+            "cluster_key": "la,raconteur)/3513/therapy-studios-works-up-a-sweat-for-reebok 20210119011902",
+            "block_url": "https://data.commoncrawl.org/cc-index/collections/CC-MAIN-2021-04/indexes/cdx-00217.gz",
+            "compressed_byte_start": 206737509,
+            "compressed_byte_length": 180378,
+            "sha256": "2ab0f0aa9b7eabe4a192cba9d8d50bf17658da485290228eca0385ddfed51033",
+            "rows": 3000,
+            "first_key": "la,raconteur)/3513/therapy-studios-works-up-a-sweat-for-reebok",
+            "last_key": "la,reaction,blog)/culture/frame?replytocom=1480039"
+          }
+        ],
+        "argus_captures": [],
+        "all_host_control_rows": 32,
+        "neighboring_index_control_rows": 6000
+      }
+    ]
+  },
+  "primary_publisher_html_captures": [
+    {
+      "https_source": "https://www.quantinfo.com/Argus/",
+      "WARC_capture_utc": "2019-10-18T17:13:40Z",
+      "HTTP_Date_utc": "2019-10-18T17:13:40+00:00",
+      "archive_url": "https://ds5q9oxwqwsfj.cloudfront.net/crawl-data/CC-MAIN-2019-43/segments/1570986684226.55/warc/CC-MAIN-20191018154409-20191018181909-00109.warc.gz",
+      "archive_range_start_byte": 1061804887,
+      "archive_range_length_bytes": 8889,
+      "compressed_record_sha256": "00bad14ea7f4e1697d6f55a7547b02cab219177bac7e5c6ec614716122fa62f2",
+      "content_sha256": "983cb851bb96a23e04d9cc46f68a7458c54658bf08a9745278487db8ded24460",
+      "content_size_bytes": 33145,
+      "CDX_verified_payload_base32_sha1": "S7LNSW3IHXCBIJX4UX7JPORBI4OA6H6B",
+      "documented_API_paths": [
+        "https://www.quantinfo.com/API/Argus/news",
+        "https://www.quantinfo.com/API/Argus/predict",
+        "https://www.quantinfo.com/API/Argus/search"
+      ],
+      "prediction_grid_embedded_rows": 0,
+      "literal_BTC_or_Bitcoin_tokens": 0
+    },
+    {
+      "https_source": "https://www.quantinfo.com/Argus/",
+      "WARC_capture_utc": "2019-12-11T18:00:36Z",
+      "HTTP_Date_utc": "2019-12-11T18:00:35+00:00",
+      "archive_url": "https://ds5q9oxwqwsfj.cloudfront.net/crawl-data/CC-MAIN-2019-51/segments/1575540531974.7/warc/CC-MAIN-20191211160056-20191211184056-00109.warc.gz",
+      "archive_range_start_byte": 845441581,
+      "archive_range_length_bytes": 8933,
+      "compressed_record_sha256": "c2d335bd7e62a21df0b0f788b0c2539c26ffd1e6287196cc3930eaaf118b848f",
+      "content_sha256": "a4ca56d49db1569881c893b0ebe9da9fe2ebdd24bcf17087b18955d393f61632",
+      "content_size_bytes": 33237,
+      "CDX_verified_payload_base32_sha1": "H5XYWUIVSW2JYNPG7GS53IJB2MC5IZH3",
+      "documented_API_paths": [
+        "https://www.quantinfo.com/API/Argus/news",
+        "https://www.quantinfo.com/API/Argus/predict",
+        "https://www.quantinfo.com/API/Argus/search"
+      ],
+      "prediction_grid_embedded_rows": 0,
+      "literal_BTC_or_Bitcoin_tokens": 0
+    },
+    {
+      "https_source": "https://www.quantinfo.com/Argus/",
+      "WARC_capture_utc": "2020-01-24T03:04:48Z",
+      "HTTP_Date_utc": "2020-01-24T03:04:47+00:00",
+      "archive_url": "https://ds5q9oxwqwsfj.cloudfront.net/crawl-data/CC-MAIN-2020-05/segments/1579250614880.58/warc/CC-MAIN-20200124011048-20200124040048-00109.warc.gz",
+      "archive_range_start_byte": 1024324309,
+      "archive_range_length_bytes": 8936,
+      "compressed_record_sha256": "af1a8b648e3ffcfa8e87c954f46789972585afe52366cb3423f276b6ffc52d99",
+      "content_sha256": "a4ca56d49db1569881c893b0ebe9da9fe2ebdd24bcf17087b18955d393f61632",
+      "content_size_bytes": 33237,
+      "CDX_verified_payload_base32_sha1": "H5XYWUIVSW2JYNPG7GS53IJB2MC5IZH3",
+      "documented_API_paths": [
+        "https://www.quantinfo.com/API/Argus/news",
+        "https://www.quantinfo.com/API/Argus/predict",
+        "https://www.quantinfo.com/API/Argus/search"
+      ],
+      "prediction_grid_embedded_rows": 0,
+      "literal_BTC_or_Bitcoin_tokens": 0
+    }
+  ],
+  "html_findings": {
+    "prediction_rendering": "The server supplies an empty prediction container. Client code assigns G_Predict only on successful JSON response from the separate predict GET. Calling it once per minute establishes the client refresh interval and gives no observation-level first-availability clock.",
+    "time_definition": "The provider page defines prediction time as the timestamp of the last news item and predict as the probability of a rise. The page capture supplies only the availability of the HTML itself.",
+    "page_comparison": "December and January are byte-identical. The October page has the same prediction behavior, with a footer hyperlink and whitespace difference in the later pages."
+  },
+  "availability_boundary": "These index ranges and HTML bodies establish the provider implementation and page chronology. A dynamically visible BTC prediction could exist outside the captured HTML. There are zero verified hourly BTC /history values or causal per-score availability timestamps in these files.",
+  "supporting_file_sha256": {
+    "cc-static-com-quantinfo-2019-43-through-2021-04.json": "d2a5c46123a7a8ccbe75a2cfdd64defa116255875f52864655808177196e51e0",
+    "cc-static-com-quantinfo-2019-51-through-2020-16-3-ds5q9oxwqwsfj.json": "acfb8676dca03e58cd240722a3472a55ac49b399b47f6635ea302acb9a650cbc",
+    "cc-static-la-quant-2019-43-through-2021-04.json": "dac51df2bb7eaaa55e554d9ac3e41c969bd3043806866abb9825fe92d8f53ec2",
+    "cc-static-la-quant-2019-47-through-2020-10-3-ds5q9oxwqwsfj.json": "b8b99586f7aa16ba94a4560d1ec85dddf8f07db5bc6c6c3db9ef1e00658d2b03",
+    "argus-static-bodies.json": "5182b1fd8cb61c5ec1a9a49c43f0ea9f346e854bf34c5190655fce417397867b",
+    "get-argus-static.py": "3aadb92fc79ae796fa2e693cc16c7b517a63fef2738c891845f1703ec5763fe9",
+    "cc-argus-static.py": "b25f13e350643035362631e193aacafbbf113be9d65bbf440df2b73e68ee6a90"
+  }
+}

@@ -1,0 +1,276 @@
+{
+  "round": 159,
+  "strategy_id": 5141,
+  "coverage": [
+    [
+      5141,
+      "Pending \u00b7 dated companion market-maker source corroborates omitted adapter bodies",
+      "A December 10 same-author FMZ revision and its January 2020 archive share the generic api import, with all 16 operation and worker declarations empty. The sibling leaves the venue unnamed. Its Buy and Sell accept price and amount, while the hedge supplies coin and signed balance delta. Exact wallet and Huobi bindings remain missing."
+    ]
+  ],
+  "results": [],
+  "sources": {
+    "target": "https://www.fmz.com/strategy/178194",
+    "companion": "https://www.fmz.com/strategy/146238",
+    "companion_pinned_catalogue": "https://raw.githubusercontent.com/fmzquant/strategies/7853bb2bf262c4567ac238d3552d97f0e50cb801/%E6%B7%B1%E5%BA%A6%E5%81%9A%E5%B8%82-%E7%9B%98%E5%8F%A3%E6%8E%A7%E5%88%B6-%E6%93%8D%E7%9B%98%E6%9C%BA%E5%99%A8%E4%BA%BA-%E5%81%9A%E5%B8%82%E5%B7%A5%E5%85%B7.md",
+    "archive_revision": "https://archive.softwareheritage.org/api/1/revision/276639d2f093ece1c8d933c9368b87985cbf2fdb/",
+    "archive_content": "https://archive.softwareheritage.org/api/1/content/sha1_git:cbfd0326629c2aaa2ab38815c800cd83c72c783c/raw/"
+  },
+  "companion_chronology": {
+    "author": "3piggy",
+    "created_as_displayed": "2019-05-02 20:50:00",
+    "last_modified_as_displayed": "2019-12-10 13:39:07",
+    "target_last_modified_as_displayed": "2019-12-12 14:39:05",
+    "archive_revision_timestamp": "2020-01-02T17:51:10+08:00",
+    "source_code_crosscheck": "The two archived Python blocks have identical SHA256 after line-ending normalization."
+  },
+  "wallet_and_order_binding_boundary": {
+    "imports_only": "Both publications import api without a namespace. The new sibling neither imports Huobiapi nor calls GetBalance, and no venue host or module implementation appears in its source.",
+    "symbol_precision_fields": [
+      "symbol",
+      "price_precision",
+      "amount_precision"
+    ],
+    "companion_side_signatures": [
+      "Buy(price,amount)",
+      "Sell(price,amount)"
+    ],
+    "hedge_calls": [
+      "Buy(coin,signed_balance_delta)",
+      "Sell(coin,signed_balance_delta)"
+    ],
+    "scope": "The dated sibling clarifies the missing implementation boundary. It cannot establish a shared installed module file, bind either venue, infer balance units, or supply payout, balances, or accepted trades."
+  },
+  "source_verification": {
+    "swh_tree_url": "https://archive.softwareheritage.org/api/1/directory/fd200c94d40e352c171c2f5cbef9b5a9f84377ed/",
+    "swh_tree_rows": 329,
+    "swh_tree_sha256": "192c55539aade61b1e687a73b85642b042ac1a323f1b2b98150fbc5ce1f74b00",
+    "swh_sibling_entry": {
+      "name": "\u6df1\u5ea6\u505a\u5e02 \u76d8\u53e3\u63a7\u5236 \u64cd\u76d8\u673a\u5668\u4eba \u505a\u5e02\u5de5\u5177.md",
+      "target": "cbfd0326629c2aaa2ab38815c800cd83c72c783c",
+      "perms": 33188,
+      "type": "file",
+      "status": "visible",
+      "length": 2436,
+      "dir_id": "fd200c94d40e352c171c2f5cbef9b5a9f84377ed",
+      "checksums": {
+        "sha1": "de8a7e1a8770515cf870325916aa76965121dc8d",
+        "sha1_git": "cbfd0326629c2aaa2ab38815c800cd83c72c783c",
+        "sha256": "9b9bd718ea8a1bd1f7d88b2d755eb7187b03b37c935878453ef3dafdb73fa8b9"
+      },
+      "target_url": "https://archive.softwareheritage.org/api/1/content/sha1_git:cbfd0326629c2aaa2ab38815c800cd83c72c783c/"
+    },
+    "swh_sibling_raw_url": "https://archive.softwareheritage.org/api/1/content/sha1_git:cbfd0326629c2aaa2ab38815c800cd83c72c783c/raw/",
+    "same_author_source_controls": {
+      "sibling-maker-github.md": {
+        "bytes": 2425,
+        "sha256": "5e4f77d1f4286923489df08d2a693963e00f818f4ea2dffe35ae26c347f8ed83",
+        "code_sha256": "748c0857bca88678d242c786157ba6ad4a39ca5c87c41bd6c6cf7f54cfa3e9c0",
+        "imports_api_wildcard": true,
+        "imports_Huobiapi": false,
+        "wallet_call_GetBalance": false,
+        "explicit_external_host_urls_in_code": [],
+        "declarations": [
+          {
+            "name": "GetTicker",
+            "args": "",
+            "body_empty": true
+          },
+          {
+            "name": "GetPV",
+            "args": "",
+            "body_empty": true
+          },
+          {
+            "name": "GetDepth",
+            "args": "",
+            "body_empty": true
+          },
+          {
+            "name": "GetSign",
+            "args": "sign_str",
+            "body_empty": true
+          },
+          {
+            "name": "GetOrders",
+            "args": "",
+            "body_empty": true
+          },
+          {
+            "name": "create_order",
+            "args": "side,price,amount",
+            "body_empty": true
+          },
+          {
+            "name": "CancelOrder",
+            "args": "order_id",
+            "body_empty": true
+          },
+          {
+            "name": "Buy",
+            "args": "price,amount",
+            "body_empty": true
+          },
+          {
+            "name": "Sell",
+            "args": "price,amount",
+            "body_empty": true
+          },
+          {
+            "name": "GetRecords",
+            "args": "symbol,period",
+            "body_empty": true
+          },
+          {
+            "name": "GetPrecision",
+            "args": "",
+            "body_empty": true
+          },
+          {
+            "name": "getrr",
+            "args": "",
+            "body_empty": true
+          },
+          {
+            "name": "ordersend_shortperoid",
+            "args": "",
+            "body_empty": true
+          },
+          {
+            "name": "ordersend_longperoid",
+            "args": "",
+            "body_empty": true
+          },
+          {
+            "name": "send_big_order",
+            "args": "",
+            "body_empty": true
+          },
+          {
+            "name": "cancel",
+            "args": "",
+            "body_empty": true
+          }
+        ],
+        "cmdline_key_positions": [
+          10,
+          11
+        ],
+        "named_precision_fields": [
+          "symbol",
+          "price_precision",
+          "amount_precision"
+        ],
+        "parse_boundary": {
+          "error": "IndentationError",
+          "line_in_code_block": 32
+        }
+      },
+      "sibling-maker-swh.md": {
+        "bytes": 2436,
+        "sha256": "9b9bd718ea8a1bd1f7d88b2d755eb7187b03b37c935878453ef3dafdb73fa8b9",
+        "code_sha256": "748c0857bca88678d242c786157ba6ad4a39ca5c87c41bd6c6cf7f54cfa3e9c0",
+        "imports_api_wildcard": true,
+        "imports_Huobiapi": false,
+        "wallet_call_GetBalance": false,
+        "explicit_external_host_urls_in_code": [],
+        "declarations": [
+          {
+            "name": "GetTicker",
+            "args": "",
+            "body_empty": true
+          },
+          {
+            "name": "GetPV",
+            "args": "",
+            "body_empty": true
+          },
+          {
+            "name": "GetDepth",
+            "args": "",
+            "body_empty": true
+          },
+          {
+            "name": "GetSign",
+            "args": "sign_str",
+            "body_empty": true
+          },
+          {
+            "name": "GetOrders",
+            "args": "",
+            "body_empty": true
+          },
+          {
+            "name": "create_order",
+            "args": "side,price,amount",
+            "body_empty": true
+          },
+          {
+            "name": "CancelOrder",
+            "args": "order_id",
+            "body_empty": true
+          },
+          {
+            "name": "Buy",
+            "args": "price,amount",
+            "body_empty": true
+          },
+          {
+            "name": "Sell",
+            "args": "price,amount",
+            "body_empty": true
+          },
+          {
+            "name": "GetRecords",
+            "args": "symbol,period",
+            "body_empty": true
+          },
+          {
+            "name": "GetPrecision",
+            "args": "",
+            "body_empty": true
+          },
+          {
+            "name": "getrr",
+            "args": "",
+            "body_empty": true
+          },
+          {
+            "name": "ordersend_shortperoid",
+            "args": "",
+            "body_empty": true
+          },
+          {
+            "name": "ordersend_longperoid",
+            "args": "",
+            "body_empty": true
+          },
+          {
+            "name": "send_big_order",
+            "args": "",
+            "body_empty": true
+          },
+          {
+            "name": "cancel",
+            "args": "",
+            "body_empty": true
+          }
+        ],
+        "cmdline_key_positions": [
+          10,
+          11
+        ],
+        "named_precision_fields": [
+          "symbol",
+          "price_precision",
+          "amount_precision"
+        ],
+        "parse_boundary": {
+          "error": "IndentationError",
+          "line_in_code_block": 32
+        }
+      }
+    }
+  },
+  "proof_sha256": "ee718c30de714ec2babe9dae174426efdc2501255d4c9af899180ff336706041"
+}
