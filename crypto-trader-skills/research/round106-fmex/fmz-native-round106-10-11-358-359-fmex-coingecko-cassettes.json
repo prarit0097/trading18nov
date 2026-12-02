@@ -1,0 +1,562 @@
+{
+  "round": 106,
+  "status": "pending",
+  "strategy_ids": [
+    10,
+    11,
+    358,
+    359
+  ],
+  "coverage": [
+    [
+      10,
+      "Pending \u00b7 native ticker verifies published minimum-price pause",
+      "The November 2019 issuer ticker is 7,750 versus the published 9,000 minimum. Exact code pauses and places no new order in one offline pass, including the documented-size directional fixture. Need date-matched ticker updates, manual basis, orders, fills, fees, funding and creditor credit."
+    ],
+    [
+      11,
+      "Pending \u00b7 native ticker verifies published minimum-price pause",
+      "The November 2019 issuer ticker is 7,750 versus the published 9,000 minimum. Exact code pauses and places no new order in one offline pass, including the documented-size directional fixture. Need date-matched ticker updates, manual basis, orders, fills, fees, funding and creditor credit."
+    ],
+    [
+      358,
+      "Pending \u00b7 legacy source requests orders on new native ticker; pinned helper still unavailable",
+      "The legacy version requests 10 at 7,750 bid and 10 at 7,750.5 ask in a one-poll offline diagnostic. The pinned source still stops at missing calcDepth, and two separate public forks preserve the same source body. Need compatible original runtime inputs and linked fills, fees, funding and mining allocation or credit."
+    ],
+    [
+      359,
+      "Pending \u00b7 genuine L150 depth yields legacy intents and confirms current default stalls",
+      "The legacy version requests 10 at 7,750 bid and 10 at 7,751 ask. Current default 10 has zero allocation step and places no order on the native book. The explicit 100-unit diagnostic requests 101 contracts. Need sequence-contiguous depth, issuer fills, funding and attributed mining or creditor credits."
+    ]
+  ],
+  "results": [],
+  "metrics": {
+    "verified_closes": null,
+    "win_rate": null,
+    "gross_pnl": null,
+    "net_pnl": null,
+    "fees": null,
+    "funding_cashflow": null,
+    "drawdown": null,
+    "credited_mining_or_debt_unlock": null
+  },
+  "archive": {
+    "publisher": "CoinGecko cryptoexchange integration test cassettes of original FMEX HTTP responses",
+    "source_pull_request": "https://github.com/coingecko/cryptoexchange/pull/1903",
+    "source_commit": "24ebe3d290b6083da481911282f3cfb11b78d5de",
+    "source_tree": "https://github.com/coingecko/cryptoexchange/tree/24ebe3d290b6083da481911282f3cfb11b78d5de/spec/cassettes/vcr_cassettes/Fmex",
+    "cassette_receipts": {
+      "integration_specs_fetch_contract_stat_fetch_contract_stat.yml": {
+        "url": "https://raw.githubusercontent.com/coingecko/cryptoexchange/24ebe3d290b6083da481911282f3cfb11b78d5de/spec/cassettes/vcr_cassettes/Fmex/integration_specs_fetch_contract_stat_fetch_contract_stat.yml",
+        "sha256": "7c90ebbac26ee505177c3559b962f619d3dbf58ff7bd8bf8b1e849893b6e06ad"
+      },
+      "integration_specs_fetch_order_book.yml": {
+        "url": "https://raw.githubusercontent.com/coingecko/cryptoexchange/24ebe3d290b6083da481911282f3cfb11b78d5de/spec/cassettes/vcr_cassettes/Fmex/integration_specs_fetch_order_book.yml",
+        "sha256": "2ec26a02fa7c6ab1e9d8f936a63ccbbb8cb75feeb1ddf9d54f2c44f845c4a460"
+      },
+      "integration_specs_fetch_pairs.yml": {
+        "url": "https://raw.githubusercontent.com/coingecko/cryptoexchange/24ebe3d290b6083da481911282f3cfb11b78d5de/spec/cassettes/vcr_cassettes/Fmex/integration_specs_fetch_pairs.yml",
+        "sha256": "6e493273d4ed6910a3399a91bd92fa5e9f12f0e086b61881eea94843fb1cc93a"
+      },
+      "integration_specs_fetch_ticker.yml": {
+        "url": "https://raw.githubusercontent.com/coingecko/cryptoexchange/24ebe3d290b6083da481911282f3cfb11b78d5de/spec/cassettes/vcr_cassettes/Fmex/integration_specs_fetch_ticker.yml",
+        "sha256": "011500c155958d2d4ec6f883ef369c9df29b53ed8e47039657e3719d08cf990e"
+      }
+    },
+    "records": {
+      "open_interest": {
+        "issuer_url": "https://fmex.com/api/contracts/web/v3/public/statistics",
+        "recorder_timestamp": "Sat, 30 Nov 2019 07:47:28 GMT",
+        "http_date": "Sat, 30 Nov 2019 07:47:30 GMT",
+        "cassette": "integration_specs_fetch_contract_stat_fetch_contract_stat.yml"
+      },
+      "indexes": {
+        "issuer_url": "https://api.fmex.com/v2/market/indexes",
+        "recorder_timestamp": "Sat, 30 Nov 2019 07:47:29 GMT",
+        "http_date": "Sat, 30 Nov 2019 07:47:31 GMT",
+        "cassette": "integration_specs_fetch_contract_stat_fetch_contract_stat.yml"
+      },
+      "depth": {
+        "issuer_url": "https://api.fmex.com/v2/market/depth/L150/btcusd_p",
+        "recorder_timestamp": "Sat, 30 Nov 2019 07:47:25 GMT",
+        "http_date": "Sat, 30 Nov 2019 07:47:28 GMT",
+        "cassette": "integration_specs_fetch_order_book.yml"
+      },
+      "symbols": {
+        "issuer_url": "https://api.fmex.com/v2/public/contracts/symbols",
+        "recorder_timestamp": "Sat, 30 Nov 2019 07:47:21 GMT",
+        "http_date": "Sat, 30 Nov 2019 07:47:24 GMT",
+        "cassette": "integration_specs_fetch_pairs.yml"
+      },
+      "ticker": {
+        "issuer_url": "https://api.fmex.com/v2/market/ticker/btcusd_p",
+        "recorder_timestamp": "Sat, 30 Nov 2019 07:47:22 GMT",
+        "http_date": "Sat, 30 Nov 2019 07:47:25 GMT",
+        "cassette": "integration_specs_fetch_ticker.yml"
+      }
+    },
+    "depth": {
+      "timestamp_utc": "2019-11-30T07:47:27.920+00:00",
+      "sequence": 978943826,
+      "levels_each_side": 150,
+      "bid_price_quantity": [
+        7750.0,
+        42
+      ],
+      "ask_price_quantity": [
+        7750.5,
+        68239
+      ]
+    },
+    "ticker": {
+      "sequence": 980518546020,
+      "exchange_event_timestamp": null,
+      "last_price": 7750.0,
+      "bid_price_quantity": [
+        7750.0,
+        40.0
+      ],
+      "ask_price_quantity": [
+        7750.5,
+        68239.0
+      ]
+    },
+    "instrument": {
+      "symbol": "btcusd_p",
+      "type": "perpetual",
+      "inverse": true,
+      "usd_face_multiplier": 1,
+      "tick_usd": 0.5,
+      "instrument_settlement_fee_rate": 0.0
+    },
+    "funding_and_index": {
+      "estimated_funding_timestamp_utc": "2019-11-30T07:47:00.000+00:00",
+      "estimated_funding_percent": 0.0059,
+      "indexed_8h_funding_timestamp_utc": "2019-11-30T12:00:00.000+00:00",
+      "indexed_8h_funding_percent": -0.0055,
+      "index_capture_http_date": "Sat, 30 Nov 2019 07:47:31 GMT",
+      "spot_index": 7758.57,
+      "mark_index": 7758.35,
+      "open_interest_contracts": 9088265,
+      "adapter_reference": "https://github.com/coingecko/cryptoexchange/blob/24ebe3d290b6083da481911282f3cfb11b78d5de/lib/cryptoexchange/exchanges/fmex/services/contract_stat.rb",
+      "issuer_schema": "https://web.archive.org/web/20200311155348id_/https://developer.fmex.com/zh.html",
+      "settlement_scope": "The 8-hour index is stamped after the public capture. The two published rates and symbol settlement-fee parameter do not evidence a clearing payment, applicable trade commission, or an attributed balance change."
+    },
+    "bound": "This provenance covers one public ticker, one aggregated L150 snapshot, one index response, one contract-stat response and one instrument response. The independently queried ticker and depth print different bid sizes, 40 and 42. There is no contiguous order/trade sequence, owner-level queue, exchange order lifecycle, commission ledger, settled funding record, paid mining reward or credited debt release in these cassettes."
+  },
+  "source_provenance": {
+    "10": {
+      "url": "https://raw.githubusercontent.com/fmzquant/strategies/7853bb2bf262c4567ac238d3552d97f0e50cb801/1btc%E8%B5%B7Fmex%E7%A9%BA%E5%A4%B4%E8%A7%A3%E9%94%81%E7%AD%96%E7%95%A5%E5%90%8E%E5%B8%82%E7%9C%8B%E7%A9%BA.md",
+      "document_sha256": "abac7a99790b413272b26cfbe0fb3dfcca1eff3aad1b2b906666b66cafd89794",
+      "source_sha256": "b9c5e73c73499e321a80a10c991f6b24861621f3ac66b9a819d468c51aa6075a",
+      "settings": {
+        "Argument": "Default",
+        "Url": "https://api.fmex.com",
+        "maxPrice": 30000,
+        "minPrice": 9000,
+        "g_maxHoldingLong": 5000,
+        "g_maxHoldingShort": 32000,
+        "sp_baseAmountShort": 25000,
+        "sp_perAmount": 600,
+        "sp_baseAmountLong": 500,
+        "Interval": 3,
+        "RetryInterval": 1000,
+        "Debug": true,
+        "EnableErrorFilter": false,
+        "ApiList": "GetAccount,GetDepth,GetTicker,GetRecords,GetTrades,GetOrders,SetContractType"
+      }
+    },
+    "11": {
+      "url": "https://raw.githubusercontent.com/fmzquant/strategies/7853bb2bf262c4567ac238d3552d97f0e50cb801/1btc%E8%B5%B7fmex%E5%A4%9A%E5%A4%B4%E8%A7%A3%E9%94%81%E7%AD%96%E7%95%A5%E5%90%8E%E5%B8%82%E7%9C%8B%E5%A4%9A.md",
+      "document_sha256": "7d37eee202cf679f50fd7d01263b494808a01ef53ceeb7e13b23d24aa36ddfc6",
+      "source_sha256": "4b24630339d8234b71be805fbbb2696801cc933f57e0604a0a95afcd673f7bb3",
+      "settings": {
+        "Argument": "Default",
+        "Url": "https://api.fmex.com",
+        "maxPrice": 30000,
+        "minPrice": 9000,
+        "g_maxHoldingLong": 21000,
+        "g_maxHoldingShort": 5000,
+        "sp_baseAmountLong": 18000,
+        "sp_baseAmountShort": 600,
+        "sp_perAmount": 800,
+        "Interval": 3,
+        "RetryInterval": 5000,
+        "Debug": true,
+        "EnableErrorFilter": false,
+        "ApiList": "GetAccount,GetDepth,GetTicker,GetRecords,GetTrades,GetOrders,SetContractType"
+      }
+    },
+    "358-pinned": {
+      "url": "https://raw.githubusercontent.com/fmzquant/strategies/7853bb2bf262c4567ac238d3552d97f0e50cb801/FMEX%E7%AE%80%E5%8D%95%E4%BA%A4%E6%98%93%E6%8C%96%E7%9F%BF%E6%9C%BA%E5%99%A8%E4%BA%BA.md",
+      "document_sha256": "bdaffc6f2dbb3fba2ebfd9877a4ef80fa3310c550d4b17e7881f3b0470932ae4",
+      "source_sha256": "55a898d77daaf0ea41f7cc80643dce24fbcd37ec798a064dcc2c5ec6df3494c3",
+      "settings": {
+        "Argument": "Default",
+        "MaxAmount": 1000,
+        "ProfitTime": 60,
+        "Fee": 0.05,
+        "PeriodTradeBack": 0.0001,
+        "CoverCost": 0.25,
+        "Intervel": 2,
+        "Url": "https://api.testnet.fmex.com"
+      }
+    },
+    "358-legacy": {
+      "url": "https://raw.githubusercontent.com/fmzquant/strategies/276639d2f093ece1c8d933c9368b87985cbf2fdb/FMEX%E7%AE%80%E5%8D%95%E4%BA%A4%E6%98%93%E6%8C%96%E7%9F%BF%E6%9C%BA%E5%99%A8%E4%BA%BA.md",
+      "document_sha256": "6c6ffe6dfcf7624a18226e0756e3e10ac66d64d202cfe979f64beeb59ccad43f",
+      "source_sha256": "9daec036d2cf298ad92e8168813d3af264424ae1f8ddf51d3bb420f0da1fbee6",
+      "settings": {
+        "Intervel": 2,
+        "Amount": 10,
+        "HoldAmount": 100,
+        "CoverAmount": 2,
+        "CoverTime": 60,
+        "ProfitTime": 60,
+        "Url": "https://api.testnet.fmex.com"
+      }
+    },
+    "359-pinned": {
+      "url": "https://raw.githubusercontent.com/fmzquant/strategies/7853bb2bf262c4567ac238d3552d97f0e50cb801/FMEX%E7%AE%80%E5%8D%95%E6%8E%92%E5%BA%8F%E6%8C%96%E7%9F%BF%E6%9C%BA%E5%99%A8%E4%BA%BA.md",
+      "document_sha256": "6e92795ff56562500264bd6af470875280c947f5646db37cdcf87d54a6fc3fa5",
+      "source_sha256": "3b9ea842280c8ad395187fd35a1e50039127553628f7271c6b42876869d49e16",
+      "settings": {
+        "Argument": "Default",
+        "Intervel": 2,
+        "Amount": 10,
+        "CoverProfit": -10,
+        "ProfitTime": 60,
+        "Url": "https://api.fmextest.net"
+      }
+    },
+    "359-legacy": {
+      "url": "https://raw.githubusercontent.com/fmzquant/strategies/276639d2f093ece1c8d933c9368b87985cbf2fdb/FMEX%E7%AE%80%E5%8D%95%E6%8E%92%E5%BA%8F%E6%8C%96%E7%9F%BF%E6%9C%BA%E5%99%A8%E4%BA%BA.md",
+      "document_sha256": "5093c0f0c4d158bf34680c875b9fb25e75ca5f6714129e228c4b8bf4ac8d34d2",
+      "source_sha256": "94f5e903a2fb4c4714f40a7a17c785561d95186e25a3f2e44e889af119d85c78",
+      "settings": {
+        "Intervel": 2,
+        "Amount": 10,
+        "CoverAmount": 2,
+        "CoverTime": 60,
+        "ProfitTime": 60,
+        "Url": "https://api.testnet.fmex.com"
+      }
+    }
+  },
+  "additional_helper_boundary": {
+    "forks": {
+      "hyxxsfwy/FMZ-Strategies": {
+        "url": "https://raw.githubusercontent.com/hyxxsfwy/FMZ-Strategies/05ebc4f0458d061de047782e37c8504c366b702a/FMEX%E7%AE%80%E5%8D%95%E4%BA%A4%E6%98%93%E6%8C%96%E7%9F%BF%E6%9C%BA%E5%99%A8%E4%BA%BA.md",
+        "commit": "05ebc4f0458d061de047782e37c8504c366b702a",
+        "document_sha256": "55d6cb3834635f3950579977e27cffd9109b60a4f386e9965c1606b179b1c185",
+        "source_sha256": "55a898d77daaf0ea41f7cc80643dce24fbcd37ec798a064dcc2c5ec6df3494c3"
+      },
+      "WoolenWang/fmz_strategies": {
+        "url": "https://raw.githubusercontent.com/WoolenWang/fmz_strategies/286d50b04c5b4ea7750270c2d5318a0201b304d0/FMEX%E7%AE%80%E5%8D%95%E4%BA%A4%E6%98%93%E6%8C%96%E7%9F%BF%E6%9C%BA%E5%99%A8%E4%BA%BA.md",
+        "commit": "286d50b04c5b4ea7750270c2d5318a0201b304d0",
+        "document_sha256": "bdaffc6f2dbb3fba2ebfd9877a4ef80fa3310c550d4b17e7881f3b0470932ae4",
+        "source_sha256": "55a898d77daaf0ea41f7cc80643dce24fbcd37ec798a064dcc2c5ec6df3494c3"
+      }
+    },
+    "interpretation": "The two fork scripts are byte-identical to the pinned #358 body. Both lack an original calcDepth implementation returning ask price, first metric, bid price and second metric. A legacy #359 function accepting depth selects the same prices in the independent calculation and returns only two slots."
+  },
+  "offline_diagnostics": {
+    "entitlement": "The November 2019 market data predates the 2020 creditor programme. Later source variants are tested retrospectively with the public responses and their published defaults. The testnet URL settings are intercepted, and production market inputs drive mock order requests.",
+    "account_and_clock": "One poll against public responses with fixed archive wall-clock input, flat stub holdings and a stub 1 BTC account where required. For #10/#11 the 100-contract directional fixture is a second independent run. No exchange fill, cashflow or reward is inferred.",
+    "execution": {
+      "10": {
+        "flat": {
+          "completion": {
+            "state": "one_poll_completed"
+          },
+          "calls": [
+            {
+              "action": "cancel_all_intent"
+            },
+            {
+              "action": "archived_ticker"
+            },
+            {
+              "action": "sleep",
+              "delay_ms": 60000
+            },
+            {
+              "action": "diagnostic_position_read"
+            },
+            {
+              "action": "sleep",
+              "delay_ms": 3000
+            }
+          ],
+          "orders": []
+        },
+        "directional_100_contract_fixture": {
+          "completion": {
+            "state": "one_poll_completed"
+          },
+          "calls": [
+            {
+              "action": "cancel_all_intent"
+            },
+            {
+              "action": "archived_ticker"
+            },
+            {
+              "action": "sleep",
+              "delay_ms": 60000
+            },
+            {
+              "action": "diagnostic_position_read"
+            },
+            {
+              "action": "sleep",
+              "delay_ms": 3000
+            }
+          ],
+          "orders": []
+        }
+      },
+      "11": {
+        "flat": {
+          "completion": {
+            "state": "one_poll_completed"
+          },
+          "calls": [
+            {
+              "action": "cancel_all_intent"
+            },
+            {
+              "action": "archived_ticker"
+            },
+            {
+              "action": "sleep",
+              "delay_ms": 60000
+            },
+            {
+              "action": "diagnostic_position_read"
+            },
+            {
+              "action": "sleep",
+              "delay_ms": 3000
+            }
+          ],
+          "orders": []
+        },
+        "directional_100_contract_fixture": {
+          "completion": {
+            "state": "one_poll_completed"
+          },
+          "calls": [
+            {
+              "action": "cancel_all_intent"
+            },
+            {
+              "action": "archived_ticker"
+            },
+            {
+              "action": "sleep",
+              "delay_ms": 60000
+            },
+            {
+              "action": "diagnostic_position_read"
+            },
+            {
+              "action": "sleep",
+              "delay_ms": 3000
+            }
+          ],
+          "orders": []
+        }
+      },
+      "358-pinned": {
+        "completion": {
+          "state": "halted",
+          "name": "ReferenceError",
+          "code": null,
+          "reference": "calcDepth"
+        },
+        "calls": [],
+        "orders": [],
+        "missing_runtime_values": [
+          "undefined",
+          "undefined",
+          "undefined",
+          "undefined"
+        ]
+      },
+      "358-legacy": {
+        "completion": {
+          "state": "one_poll_completed"
+        },
+        "calls": [
+          {
+            "action": "archived_ticker"
+          },
+          {
+            "action": "order_intent",
+            "side": "buy",
+            "price": 7750,
+            "quantity": 10
+          },
+          {
+            "action": "order_intent",
+            "side": "sell",
+            "price": 7750.5,
+            "quantity": 10
+          },
+          {
+            "action": "sleep",
+            "delay_ms": 2000
+          }
+        ],
+        "orders": [
+          {
+            "action": "order_intent",
+            "side": "buy",
+            "price": 7750,
+            "quantity": 10
+          },
+          {
+            "action": "order_intent",
+            "side": "sell",
+            "price": 7750.5,
+            "quantity": 10
+          }
+        ]
+      },
+      "359-legacy": {
+        "completion": {
+          "state": "one_poll_completed"
+        },
+        "calls": [
+          {
+            "action": "archived_L150_depth"
+          },
+          {
+            "action": "order_intent",
+            "side": "buy",
+            "price": 7750,
+            "quantity": 10
+          },
+          {
+            "action": "order_intent",
+            "side": "sell",
+            "price": 7751,
+            "quantity": 10
+          },
+          {
+            "action": "sleep",
+            "delay_ms": 2000
+          }
+        ],
+        "orders": [
+          {
+            "action": "order_intent",
+            "side": "buy",
+            "price": 7750,
+            "quantity": 10
+          },
+          {
+            "action": "order_intent",
+            "side": "sell",
+            "price": 7751,
+            "quantity": 10
+          }
+        ]
+      },
+      "359-pinned": {
+        "completion": {
+          "state": "halted",
+          "name": "Error",
+          "code": "ERR_SCRIPT_EXECUTION_TIMEOUT",
+          "reference": null
+        },
+        "calls": [
+          {
+            "action": "archived_L150_depth"
+          }
+        ],
+        "orders": [],
+        "allocation": {
+          "candidate_grid_size": 31,
+          "step": 0,
+          "scheduled_size": 0,
+          "estimated_cycle_share_ppm": 0
+        }
+      },
+      "359-pinned-amount-100-control": {
+        "completion": {
+          "state": "one_poll_completed"
+        },
+        "calls": [
+          {
+            "action": "archived_L150_depth"
+          },
+          {
+            "action": "order_intent",
+            "side": "sell",
+            "price": 7757.5,
+            "quantity": 1
+          },
+          {
+            "action": "order_intent",
+            "side": "buy",
+            "price": 7750,
+            "quantity": 93
+          },
+          {
+            "action": "order_intent",
+            "side": "buy",
+            "price": 7749.5,
+            "quantity": 7
+          },
+          {
+            "action": "sleep",
+            "delay_ms": 2000
+          }
+        ],
+        "orders": [
+          {
+            "action": "order_intent",
+            "side": "sell",
+            "price": 7757.5,
+            "quantity": 1
+          },
+          {
+            "action": "order_intent",
+            "side": "buy",
+            "price": 7750,
+            "quantity": 93
+          },
+          {
+            "action": "order_intent",
+            "side": "buy",
+            "price": 7749.5,
+            "quantity": 7
+          }
+        ],
+        "allocation": {
+          "candidate_grid_size": 31,
+          "step": 1,
+          "scheduled_size": 101,
+          "estimated_cycle_share_ppm": 325.0385802469135
+        }
+      }
+    },
+    "independent_allocation_check": {
+      "first_30_candidates_size": 30,
+      "total_grid_size": 31,
+      "amount_100_total_scheduled": 101,
+      "amount_100_estimated_cycle_share_ppm": 325.03858024691357
+    }
+  },
+  "artifact_hashes": {
+    "stage_fmex_archive.py": "5e6a3538268068a166d61ab36733f6e2ac2fe01d810780bf6151345760b100ee",
+    "verify_fmex_archive_runtime.cjs": "d34c4ea4955c0273f24e1d5b8155f164a2cd8d8a77fdc4e693315ae17f67fb78",
+    "seal_fmex_archive.py": "6228ee9a61ed3d44b39ec69ab19d3dd4e4b7ab61e514836e9790ae42fdf68275",
+    "fmex-archive-fixture.json": "b4c9b0e01c72ef5b05c35d937e62001a1e9a18ec53ad6be4cd31429f0d92e8d4",
+    "fmex-archive-runtime.json": "e211d046c5c06b41c08ea0f5a0189238ea8cb009b25114948fefe53b6bb8a3e3",
+    "check_fmz_forks.py": "f6be8684b94b0366c9359fc866c0c2faaf8324c48123538a331cf2fa864bc8f7",
+    "checked_fmz_forks.json": "b06b67937a1d85a74b6be8f6f31a2106b6498b931adb337748beead933c9359f"
+  }
+}

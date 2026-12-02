@@ -1,0 +1,99 @@
+{
+  "causal_prefixes": 782,
+  "closest_to_lower": {
+    "boundary": 1709308500000000,
+    "boundary_utc": "2024-03-01T15:55:00+00:00",
+    "event": 1709308500694000,
+    "high": "62655",
+    "history_known_through": 1709308499855291,
+    "low": "61214.4",
+    "price": 61220,
+    "raw_price": "61220.5",
+    "receipt": 1709308500695851,
+    "source_price_minus_band_usdt": "5.6"
+  },
+  "closest_to_upper": {
+    "boundary": 1709269200000000,
+    "boundary_utc": "2024-03-01T05:00:00+00:00",
+    "event": 1709269200511000,
+    "high": "61600",
+    "history_known_through": 1709269198453673,
+    "low": "60802",
+    "price": 61599,
+    "raw_price": "61599.9",
+    "receipt": 1709269200513604,
+    "source_price_minus_band_usdt": "-1"
+  },
+  "coverage": [
+    [
+      5661,
+      "Pending · March KuCoin exact branch boundary",
+      "March 1 published XBTUSDTM quotes and trades pass archived hashes. Five-minute causal prefixes contain no above-upper long entry or short exit and no below-lower held-long exit. A same-session closed trade and the original KuMEX configuration, response semantics and fills remain unavailable."
+    ]
+  ],
+  "exact_source_branch_census": {
+    "exclusive_response_intents": 0,
+    "flat_buy_prefixes_if_valve_admits": 0,
+    "flat_sell_prefixes_if_valve_admits": 782,
+    "flat_sell_prefixes_marketable_with_one_lot_at_100ms": 493,
+    "held_long_exit_prefixes": 0,
+    "held_short_exit_prefixes": 0,
+    "pinned_source_executions": 3910,
+    "prefixes_with_causal_bbo": 782
+  },
+  "exchange": "kucoin-futures",
+  "input": {
+    "quotes": {
+      "sha256": "051ccd15c52a16ee21863e1caec460cd1d667e16a1cd1a85e6c4ba89093c7528",
+      "size": 34195648,
+      "status": 200,
+      "url": "https://datasets.tardis.dev/v1/kucoin-futures/quotes/2024/03/01/XBTUSDTM.csv.gz"
+    },
+    "trades": {
+      "sha256": "00068c3752d0b396d62aa01e2f6391e1d2e4e725d18c7052ebb38db0e069e4de",
+      "size": 2157568,
+      "status": 200,
+      "url": "https://datasets.tardis.dev/v1/kucoin-futures/trades/2024/03/01/XBTUSDTM.csv.gz"
+    }
+  },
+  "prior_evidence": {
+    "2023-01-01": "One potential long timestamp, no later admitted lower break under the market-origin-time proxy.",
+    "2024-02-01": "No above-upper opening-second prices among 505 causal prefixes in 95 opening seconds.",
+    "file": "research/round100-5661/fmz-native-round103-5661-kumex-long-exit-boundary.json"
+  },
+  "quote_input_validation": {
+    "event_after_receipt": 0,
+    "missing_or_crossed_bbo": 0,
+    "rows": 3707956,
+    "unique_model_arrival_times": 772,
+    "valid_bbo_by_arrival": 772
+  },
+  "references": {
+    "clock_convention": "https://www.tradingview.com/charting-library-docs/latest/connecting_data/UDF/",
+    "collector_clock": "https://docs.tardis.dev/downloadable-csv-files/data-types",
+    "publication": "https://www.fmz.com/strategy/207155"
+  },
+  "results": [],
+  "scope": {
+    "clock": "Earlier limits retained: inclusive forming-bar case uses only prints originating and received before the first second ends. The exclusive-upper control supplies only earlier candles. Archive timing is collector reception, and the author's historical Kitchen response semantics are unresolved.",
+    "entry_exit": "The original close is truncated to int. Buy entry and short exit require strictly above the previous high. Long exit requires strictly below the previous low. The flat sell gate uses strictly below the previous high.",
+    "history": "Use the 30 previous completed nonempty bars from the prior 35-bar range, within the same UTC day and already observed by collector receipt.",
+    "interval_minutes": 5,
+    "quotes": "Latest causal received BBO at signal receipt + 100ms for one lot is only an immediate marketability check for a hypothetical order. Prefixes need not correspond to distinct polling decisions.",
+    "score": "No source-aligned same-session closed trade can be credited in the tested model. No fees, funding, P&L or drawdown assigned. Prior dates remain separate.",
+    "valve": "Evaluate exact source with the range as its valve and with the next larger Python float. This brackets the strict inequality for each snapshot without selecting a single threshold."
+  },
+  "session": "2024-03-01",
+  "source_document_sha256": "e307a45a73eb6d86b29c69c00161a9961068133405bb0dfacf40942184dc1559",
+  "source_python_sha256": "d08a1886a3f7ef568d1e8a1ad575cb9bfcf8079e0846139602102fb1b484cb06",
+  "stage_manifest_sha256": "59272e919718a69d2528710cf35d71a39071f2ef62411b48828689689f096f63",
+  "symbol": "XBTUSDTM",
+  "trade_input_validation": {
+    "event_after_receipt": 0,
+    "event_outside_session": 0,
+    "nonempty_five_minute_buckets": 288,
+    "rows": 176775,
+    "same_session_warmup_buckets": 30
+  },
+  "unique_prefix_boundaries": 120
+}

@@ -1,0 +1,7 @@
+# Historical futures warmup check for strategy 643
+
+FMZ rolling history returned 51 nominal hourly timestamps for each tested lane between May 29 and June 1, 2020. Five of the six dated contracts matched separate June 1 trade archives on every hourly high and low within one returned FMZ price tick. Several role labels refer to different maturities than expected. The earlier 51 hours have no independent dated source. No tested lane matched BTC-USD-200612. The official OKX endpoint rejected two expired contract IDs, and the anonymous Tardis warmup request returned HTTP 401.
+
+The trade and bar receipts are public historical evidence. The source still requires the original Botvstools implementation and BTC/ETH configuration. No trading replay or score follows from matching this 24-hour overlap. [FMZ history identifiers](https://www.fmz.com/user-guide/backtesting-system/supported-languages-and-exchanges) · [OKX historical candles](https://www.okx.com/docs-v5/en/#order-book-trading-market-data-get-candlesticks-history)
+
+The four probe scripts reproduce the historical route checks. They write public response bodies locally and keep response timestamps and hashes. The verifier scripts use the existing exact June 1 trade archive described in [the prior report](../round101-643/nonpine-round103-643-okex-post-warmup-boundary.json). A current requery may change the venue's reported rolling alias labels.

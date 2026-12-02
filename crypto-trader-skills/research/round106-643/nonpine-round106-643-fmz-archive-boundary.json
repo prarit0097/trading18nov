@@ -1,0 +1,319 @@
+{
+  "id": 643,
+  "title": "FMZ Futures_OKX rolling aliases and dated 2020 contract backfill",
+  "coverage": [
+    [
+      643,
+      "Pending · incomplete dated BTC/ETH backfill and authored helper",
+      "FMZ returned 51 in-window hourly timestamps per rolling symbol. Comparison with June 1, 2020 trades found five of six maturities on that day, sometimes under a different role; none of the tested aliases matched BTC-USD-200612. The May 29–31 dated tapes and original Botvstools/BTC/ETH configuration remain required for exact replay."
+    ]
+  ],
+  "results": [],
+  "metrics": [],
+  "interval_utc": {
+    "start": "2020-05-29T21:00:00+00:00",
+    "end_exclusive": "2020-06-01T00:00:00+00:00"
+  },
+  "source_and_adapter": {
+    "sha256": "125808d890147d2898263d46fad0377c607d135dd6ebe27b463c72b6ed0bce47",
+    "minimum_closed_h1_per_role": 51,
+    "contract_configuration_key": "Futures_OKCoin_BSV_USD",
+    "account_target": "bsv",
+    "helper_calls": [
+      "set_params",
+      "retry_get_account",
+      "perform_limited_order"
+    ],
+    "remaining_host_boundary": "Authored Botvstools template and original BTC/ETH configuration are unavailable."
+  },
+  "historical_eid": "Futures_OKX",
+  "market_proof": {
+    "raw_ids_returning_no_data": 6,
+    "pair_dot_dated_ids_returning_no_data": 6,
+    "dated_contract_count": 6,
+    "rolling_lanes_with_51_contiguous_exclusive_warmup_hours": 8,
+    "dated_contracts_with_24_hour_overlap_match_at_fmz_tick": 5,
+    "dated_contracts_with_independently_verified_complete_warmup": 0,
+    "dated_contract_with_no_matching_overlap_lane": "BTC-USD-200612",
+    "overlap_match_rule": "All 24 highs and lows are within one tick of exact dated exchange-time trade prices. Matching counts after decimal truncation are reported separately.",
+    "rolling_metadata": {
+      "BTC_USD.this_week": "BTC-USD-260904",
+      "BTC_USD.next_week": "BTC-USD-260904",
+      "BTC_USD.quarter": "BTC-USD_UM-270326",
+      "ETH_USD.this_week": "ETH-USD-260904",
+      "ETH_USD.next_week": "ETH-USD-260904",
+      "ETH_USD.quarter": "ETH-USD_UM-270326",
+      "BTC_USD.next_quarter": "BTC-USD_UM-270625",
+      "ETH_USD.next_quarter": "ETH-USD_UM-270625"
+    },
+    "scope": "June 1 overlap identifies likely input markets for that day. Before June 1, rolling symbols have only nominal timestamps and later-expiry response metadata. Exact date-matched bars are required to independently verify the 51-hour warmup."
+  },
+  "dated_candidates": {
+    "BTC-USD-200605": {
+      "source_role": "this_week",
+      "venue_trade_archive": {
+        "sha256": "3a8697dcb45f01d1c8c5177d15f8dd2a92f045da311f17f44053a75ef63a68f5",
+        "bytes": 1146421,
+        "rows": 84275,
+        "url": "https://datasets.tardis.dev/v1/okex-futures/trades/2020/06/01/BTC-USD-200605.csv.gz",
+        "first_received": 1590969601786028,
+        "last_received": 1591055999604382,
+        "non_window_prints_discarded": 0
+      },
+      "candidate_rolling_matches_on_June_1_only": {
+        "BTC_USD.this_week": {
+          "matching_truncated_high": 24,
+          "matching_truncated_low": 24,
+          "matching_truncated_high_and_low": 24,
+          "disjoint": 0,
+          "max_absolute_high_error": "0.08",
+          "max_absolute_low_error": "0.09"
+        }
+      },
+      "dated_warmup_proven": false
+    },
+    "BTC-USD-200612": {
+      "source_role": "next_week",
+      "venue_trade_archive": {
+        "sha256": "064bd74dfa00ccda3cbf721fa30e54b55184d2c8d04c43dd6f495f64ddd7fca4",
+        "bytes": 803815,
+        "rows": 53112,
+        "url": "https://datasets.tardis.dev/v1/okex-futures/trades/2020/06/01/BTC-USD-200612.csv.gz",
+        "first_received": 1590969602041194,
+        "last_received": 1591055999051168,
+        "non_window_prints_discarded": 0
+      },
+      "candidate_rolling_matches_on_June_1_only": {},
+      "dated_warmup_proven": false
+    },
+    "BTC-USD-200626": {
+      "source_role": "quarter",
+      "venue_trade_archive": {
+        "sha256": "532d59a111b90346b7cd1ffa5d2e41884154c637e5ab1942af4ff9e53b76a90d",
+        "bytes": 5648994,
+        "rows": 519946,
+        "url": "https://datasets.tardis.dev/v1/okex-futures/trades/2020/06/01/BTC-USD-200626.csv.gz",
+        "first_received": 1590969601786492,
+        "last_received": 1591055999895841,
+        "non_window_prints_discarded": 0
+      },
+      "candidate_rolling_matches_on_June_1_only": {
+        "BTC_USD.next_week": {
+          "matching_truncated_high": 22,
+          "matching_truncated_low": 24,
+          "matching_truncated_high_and_low": 22,
+          "disjoint": 0,
+          "max_absolute_high_error": "0.1",
+          "max_absolute_low_error": "0.09"
+        },
+        "BTC_USD.next_quarter": {
+          "matching_truncated_high": 22,
+          "matching_truncated_low": 24,
+          "matching_truncated_high_and_low": 22,
+          "disjoint": 0,
+          "max_absolute_high_error": "0.1",
+          "max_absolute_low_error": "0.09"
+        }
+      },
+      "dated_warmup_proven": false
+    },
+    "ETH-USD-200605": {
+      "source_role": "this_week",
+      "venue_trade_archive": {
+        "sha256": "370b330b9fd5614af9d0f0d348a5672bc4dc532ec0bd54dc53c70e4eaec8a8d0",
+        "bytes": 1218116,
+        "rows": 87909,
+        "url": "https://datasets.tardis.dev/v1/okex-futures/trades/2020/06/01/ETH-USD-200605.csv.gz",
+        "first_received": 1590969602193161,
+        "last_received": 1591055997401275,
+        "non_window_prints_discarded": 0
+      },
+      "candidate_rolling_matches_on_June_1_only": {
+        "ETH_USD.next_quarter": {
+          "matching_truncated_high": 23,
+          "matching_truncated_low": 21,
+          "matching_truncated_high_and_low": 20,
+          "disjoint": 0,
+          "max_absolute_high_error": "0.01",
+          "max_absolute_low_error": "0.01"
+        }
+      },
+      "dated_warmup_proven": false
+    },
+    "ETH-USD-200612": {
+      "source_role": "next_week",
+      "venue_trade_archive": {
+        "sha256": "52826f3a314e8608b0eba4fb306fadff9e7aaf94651d165fbef06e10b69b72e9",
+        "bytes": 494554,
+        "rows": 30532,
+        "url": "https://datasets.tardis.dev/v1/okex-futures/trades/2020/06/01/ETH-USD-200612.csv.gz",
+        "first_received": 1590969601379164,
+        "last_received": 1591055999042176,
+        "non_window_prints_discarded": 0
+      },
+      "candidate_rolling_matches_on_June_1_only": {
+        "ETH_USD.next_week": {
+          "matching_truncated_high": 23,
+          "matching_truncated_low": 24,
+          "matching_truncated_high_and_low": 23,
+          "disjoint": 0,
+          "max_absolute_high_error": "0.01",
+          "max_absolute_low_error": "0.009"
+        }
+      },
+      "dated_warmup_proven": false
+    },
+    "ETH-USD-200626": {
+      "source_role": "quarter",
+      "venue_trade_archive": {
+        "sha256": "0def19f2a3da7212f33be0d039c6c9bc47913c2ef3d5c188090ada1a8c85f5e9",
+        "bytes": 5689048,
+        "rows": 498588,
+        "url": "https://datasets.tardis.dev/v1/okex-futures/trades/2020/06/01/ETH-USD-200626.csv.gz",
+        "first_received": 1590969601379239,
+        "last_received": 1591055999011045,
+        "non_window_prints_discarded": 0
+      },
+      "candidate_rolling_matches_on_June_1_only": {
+        "ETH_USD.quarter": {
+          "matching_truncated_high": 23,
+          "matching_truncated_low": 22,
+          "matching_truncated_high_and_low": 22,
+          "disjoint": 0,
+          "max_absolute_high_error": "0.01",
+          "max_absolute_low_error": "0.01"
+        }
+      },
+      "dated_warmup_proven": false
+    }
+  },
+  "next_quarter_checks": {
+    "BTC_USD.next_quarter": {
+      "response_metadata_alias": "BTC-USD_UM-270625",
+      "warmup_hour_count": 51,
+      "dated_24_hour_comparisons": {
+        "BTC-USD-200605": {
+          "matching_truncated_high": 0,
+          "matching_truncated_low": 0,
+          "matching_truncated_high_and_low": 0,
+          "disjoint": 13,
+          "max_absolute_high_error": "81.22",
+          "max_absolute_low_error": "64.07"
+        },
+        "BTC-USD-200612": {
+          "matching_truncated_high": 0,
+          "matching_truncated_low": 0,
+          "matching_truncated_high_and_low": 0,
+          "disjoint": 3,
+          "max_absolute_high_error": "59.02",
+          "max_absolute_low_error": "43.26"
+        },
+        "BTC-USD-200626": {
+          "matching_truncated_high": 22,
+          "matching_truncated_low": 24,
+          "matching_truncated_high_and_low": 22,
+          "disjoint": 0,
+          "max_absolute_high_error": "0.1",
+          "max_absolute_low_error": "0.09"
+        }
+      },
+      "same_51_warmup_and_24_overlap_ohlc_as": "BTC_USD.next_week"
+    },
+    "ETH_USD.next_quarter": {
+      "response_metadata_alias": "ETH-USD_UM-270625",
+      "warmup_hour_count": 51,
+      "dated_24_hour_comparisons": {
+        "ETH-USD-200605": {
+          "matching_truncated_high": 23,
+          "matching_truncated_low": 21,
+          "matching_truncated_high_and_low": 20,
+          "disjoint": 0,
+          "max_absolute_high_error": "0.01",
+          "max_absolute_low_error": "0.01"
+        },
+        "ETH-USD-200612": {
+          "matching_truncated_high": 0,
+          "matching_truncated_low": 0,
+          "matching_truncated_high_and_low": 0,
+          "disjoint": 0,
+          "max_absolute_high_error": "0.86",
+          "max_absolute_low_error": "0.885"
+        },
+        "ETH-USD-200626": {
+          "matching_truncated_high": 0,
+          "matching_truncated_low": 0,
+          "matching_truncated_high_and_low": 0,
+          "disjoint": 1,
+          "max_absolute_high_error": "2.449",
+          "max_absolute_low_error": "1.55"
+        }
+      }
+    }
+  },
+  "direct_okx_api": {
+    "BTC-USD-200612": {
+      "code": "51001",
+      "data_rows": 0,
+      "url": "https://openapi.okx.com/api/v5/market/history-candles?instId=BTC-USD-200612&bar=1H&after=1590969600000&before=1590785999999&limit=52",
+      "sha256": "230e2c076484f09587d279fd86ac17dce541f4acec83ffd9d40e60daf729f491"
+    },
+    "ETH-USD-200605": {
+      "code": "51001",
+      "data_rows": 0,
+      "url": "https://openapi.okx.com/api/v5/market/history-candles?instId=ETH-USD-200605&bar=1H&after=1590969600000&before=1590785999999&limit=52",
+      "sha256": "230e2c076484f09587d279fd86ac17dce541f4acec83ffd9d40e60daf729f491"
+    },
+    "BTC-USDT": {
+      "code": "0",
+      "data_rows": 0,
+      "url": "https://openapi.okx.com/api/v5/market/history-candles?instId=BTC-USDT&bar=1H&after=1795996800000&before=1795993200000&limit=52",
+      "sha256": "fc24d69479edbb84f22c7d5bd4525349734056ad3baf7a5adf7e553f68c06a3a"
+    }
+  },
+  "anonymous_tardis_exact_trade": {
+    "label": "tardis-warmup-boundary",
+    "symbol": "BTC-USD-200612",
+    "url": "https://datasets.tardis.dev/v1/okex-futures/trades/2020/05/29/BTC-USD-200612.csv.gz",
+    "status": 401,
+    "content_type": "application/json",
+    "observed_utc": "2026-12-02T05:31:04.570886+00:00",
+    "final_url": "https://datasets.tardis.dev/v1/okex-futures/trades/2020/05/29/BTC-USD-200612.csv.gz",
+    "file": "tardis-warmup-boundary--BTC-USD-200612.body",
+    "sha256": "12967f71d16e3e2a57bcff6e7186193d12cf69a48bead35b99683855a5868aa4",
+    "bytes": 360,
+    "capped": false,
+    "error_body": "{\n  \"code\": 10,\n  \"message\": \"For unauthorized requests, only historical CSV market datasets for the first day of each month are available (dataset for '2020-05-29' has been requested).\",\n  \"providedParams\": {\n    \"exchange\": \"okex-futures\",\n    \"dataType\": \"trades\",\n    \"year\": \"2020\",\n    \"month\": \"05\",\n    \"day\": \"29\",\n    \"symbol\": \"BTC-USD-200612\"\n  }\n}"
+  },
+  "evidence_receipts": {
+    "archive-probe.json": {
+      "file": "archive-probe.json",
+      "sha256": "8145cb635b89a8e27e9f94b4090cb5b23375277dd964952ad1d2171c671f6d7c"
+    },
+    "archive-precision-probe.json": {
+      "file": "archive-precision-probe.json",
+      "sha256": "24a5ee13e04d04feeefb4179ebac8b8dd99f54f43d8e5e9d91216df7704adae8"
+    },
+    "fmz-raw-decimal-overlap.json": {
+      "file": "fmz-raw-decimal-overlap.json",
+      "sha256": "bdd79d5a9517d0f649427c0ea5b6761462ed8473a268796d7eaaff72f9d76a96"
+    },
+    "alternate-archive-probe.json": {
+      "file": "alternate-archive-probe.json",
+      "sha256": "5a5da20a850d18b21258189f1a984c26fb3b4f322aa910b5a7bc2e0cd0f2a58c"
+    },
+    "okx-official-probe.json": {
+      "file": "okx-official-probe.json",
+      "sha256": "2c8f36e7adf2e4be8fa06798422d900d1b197db92b9bd3e7bc7551e5889c55d5"
+    }
+  },
+  "links": {
+    "strategy": "https://www.fmz.com/strategy/157635",
+    "historical_eid": "https://www.fmz.com/user-guide/backtesting-system/supported-languages-and-exchanges",
+    "runtime_aliases": "https://www.fmz.com/bbs-topic/5447",
+    "dated_archive": "https://docs.tardis.dev/historical-data-details/okex-futures",
+    "exchange_download_window": "https://www.okx.com/historical-data",
+    "okx_history_candles": "https://www.okx.com/docs-v5/en/#order-book-trading-market-data-get-candlesticks-history",
+    "pinned_strategy": "https://github.com/fmzquant/strategies/blob/7853bb2bf262c4567ac238d3552d97f0e50cb801/OKEx%E8%B7%A8%E6%9C%9F%E5%AF%B9%E5%86%B2%E7%AD%96%E7%95%A5.md"
+  },
+  "replay_run": false
+}
