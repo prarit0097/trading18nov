@@ -69,6 +69,17 @@ def previous(journal):
     return json.loads(rows[0][0]) if rows else None
 
 
+def journal_review(report):
+    """Record a private time-stamped preflight, including declined trials."""
+    payload={k:report[k] for k in ("slot","family","status","reasons","checks","checked_at_utc",
+                                   "decision_and_placement_digest","proposal_digest","proof_digest",
+                                   "review_expires_at","expiry_utc_epoch") if k in report}
+    with closing(sqlite3.connect(DIRECTORY/"reviews.sqlite")) as db, db:
+        db.execute("CREATE TABLE IF NOT EXISTS reviews (id INTEGER PRIMARY KEY, observed REAL, payload TEXT NOT NULL)")
+        db.execute("INSERT INTO reviews(observed,payload) VALUES(?,?)",
+                   (time.time(),json.dumps(payload,sort_keys=True,allow_nan=False)))
+
+
 def notify(**fields):
     print(json.dumps(fields,sort_keys=True,allow_nan=False),flush=True)
 
@@ -130,6 +141,7 @@ def run(transport, mode, slot, allow_adjustment=False):
             require(d["slot"] == slot, "Requested slot is not the newest confirmed placement")
             original(d,p,time.time())
             report = transport.request(lambda call:passive_preflight(call,LEDGER))
+            journal_review(report)
             if allow_adjustment and report.get("margin_review")=="current_margin_veto_adjustment_would_fit":
                 from pilot_margin import request
                 now=time.time()
@@ -144,6 +156,7 @@ def run(transport, mode, slot, allow_adjustment=False):
                 if change["reason"]!="settings_verified_new_preflight_required":
                     return
                 report=transport.request(lambda call:passive_preflight(call,LEDGER))
+                journal_review(report)
             if report["status"] != "ready_for_review":
                 notify(status=report["status"],slot=slot,reasons=report["reasons"],
                        proposed_levels=report.get("proposed_levels_only",{}))

@@ -34,3 +34,9 @@ Round 6 brought the tested count to 18 candidates. Its three external positionin
 
 A separate cross-venue check matched 17 symbol observations at six prospective-capture decision times. Just one timestamp had observations on all four coins. SOL's demo premium persisted through all three observable ten-minute exits, which each lost 22–26 basis points after modeled costs. There were zero simultaneous four-coin opportunities above the registered diagnostic cost allowance. [Cross-venue evidence](crossvenue-observations.md)
 
+
+## Frozen probability model
+
+Round 7 trained one four-action policy on May–July and then evaluated the frozen model on three later blocks. Its 3,720 training labels represent counterfactual actions on shared market observations. August's only settled basket lost $22.25 after costs when the simulated SOL price gapped through the stop. All 691 October proposals failed planning. Four later baskets settled for two wins and a $1.46 net loss; an unresolved exit then suspended that test account. Across seven rounds, 19 distinct candidate rules or policies have been tested, with zero verified profitable strategies. [Chronological results and probability scores](round7-report.md)
+
+The training payoff was sensitive to five extreme positive outcomes. A post-test diagnostic capped only those gains at 200 basis points and changed the all-long stressed mean from +54.51 to −5.81 basis points. The frozen model and every original outcome are retained. New account-P&L reporting reads the private order, fill, fee and wallet journals and leaves net P&L blank for unfilled orders. [Study registration](execution-study.md)
