@@ -1,0 +1,136 @@
+{
+  "round": 144,
+  "strategy_id": 4756,
+  "source": "https://www.fmz.com/strategy/323894",
+  "archive_docs": "https://docs.tardis.dev/api/http-api-reference",
+  "prior_snapshot_method": "https://www.binance.com/en/support/announcement/detail/bcc9e902421a46398771c5f15f550685",
+  "scope": "One documented free raw minute per filter. The two capture endpoints distinguish exchange order, event and recorder clocks. The saved aliases returned no records in this instrument-filter response. This tests data availability for those literal strings, without testing original socket admission or treating the empty response as trading performance.",
+  "raw_checks": [
+    {
+      "label": "usd-m-control",
+      "url": "https://api.tardis.dev/v1/data-feeds/binance-futures?from=2021-06-01&filters=%5B%7B%22channel%22%3A%22forceOrder%22%2C%22symbols%22%3A%5B%22btcusdt%22%2C%22ethusdt%22%5D%7D%5D&offset=0",
+      "checked_at_utc": "2026-12-02T14:19:38.370166+00:00",
+      "symbols": [
+        "btcusdt",
+        "ethusdt"
+      ],
+      "status": 200,
+      "retry_after": null,
+      "content_encoding": "gzip",
+      "compressed_sha256": "5a166c34ba8378db37def3ada7c3f8bf14f6f044d4937095b67c1f437ec3e381",
+      "bytes": 1624,
+      "rows": 42,
+      "disconnect_markers": 0,
+      "first": [
+        "2021-06-01T00:00:03.5296027Z",
+        1622505603489,
+        1622505601589,
+        "BTCUSDT",
+        "SELL"
+      ],
+      "last": [
+        "2021-06-01T00:00:57.6332377Z",
+        1622505657626,
+        1622505657621,
+        "BTCUSDT",
+        "SELL"
+      ],
+      "native_keys": [
+        "capture_timestamp_utc",
+        "E",
+        "o.T",
+        "o.s",
+        "o.S"
+      ],
+      "native_sha256": "2bf583652d51ef092c4c7ef4664bd6ae3af15be3ee3d06c2a178b8c29d192358",
+      "rows_by_native_symbol": {
+        "BTCUSDT": 31,
+        "ETHUSDT": 11
+      },
+      "rows_by_side": {
+        "SELL": 42
+      },
+      "largest_order_to_event_gap_ms": 1900
+    },
+    {
+      "label": "coin-m-control",
+      "url": "https://api.tardis.dev/v1/data-feeds/binance-delivery?from=2021-06-01&filters=%5B%7B%22channel%22%3A%22forceOrder%22%2C%22symbols%22%3A%5B%22btcusd_perp%22%2C%22ethusd_perp%22%5D%7D%5D&offset=0",
+      "checked_at_utc": "2026-12-02T14:19:38.372188+00:00",
+      "symbols": [
+        "btcusd_perp",
+        "ethusd_perp"
+      ],
+      "status": 200,
+      "retry_after": null,
+      "content_encoding": "gzip",
+      "compressed_sha256": "9a4537620712f2c0d3de881161c11af938c7c16aaaaff8b51b2af2add01ad4f0",
+      "bytes": 455,
+      "rows": 7,
+      "disconnect_markers": 0,
+      "first": [
+        "2021-06-01T00:00:35.6337238Z",
+        1622505635627,
+        1622505635623,
+        "BTCUSD_PERP",
+        "SELL"
+      ],
+      "last": [
+        "2021-06-01T00:00:53.2257389Z",
+        1622505653218,
+        1622505653215,
+        "ETHUSD_PERP",
+        "SELL"
+      ],
+      "native_keys": [
+        "capture_timestamp_utc",
+        "E",
+        "o.T",
+        "o.s",
+        "o.S"
+      ],
+      "native_sha256": "72d187e37da1b442e1e2d9c4a8695becfbcd7e18178bfb999261bbfc77ea0a90",
+      "rows_by_native_symbol": {
+        "BTCUSD_PERP": 4,
+        "ETHUSD_PERP": 3
+      },
+      "rows_by_side": {
+        "SELL": 7
+      },
+      "largest_order_to_event_gap_ms": 6
+    },
+    {
+      "label": "literal-saved-usd-m-keys",
+      "url": "https://api.tardis.dev/v1/data-feeds/binance-futures?from=2021-06-01&filters=%5B%7B%22channel%22%3A%22forceOrder%22%2C%22symbols%22%3A%5B%22btcusdtt%22%2C%22ethusdtt%22%5D%7D%5D&offset=0",
+      "checked_at_utc": "2026-12-02T14:19:38.373646+00:00",
+      "symbols": [
+        "btcusdtt",
+        "ethusdtt"
+      ],
+      "status": 200,
+      "retry_after": null,
+      "content_encoding": "gzip",
+      "compressed_sha256": "59869db34853933b239f1e2219cf7d431da006aa919635478511fabbfc8849d2",
+      "bytes": 20,
+      "rows": 0,
+      "disconnect_markers": 0,
+      "first": null,
+      "last": null,
+      "native_keys": [
+        "capture_timestamp_utc",
+        "E",
+        "o.T",
+        "o.s",
+        "o.S"
+      ],
+      "native_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "coverage": [
+    [
+      4756,
+      "Pending · native liquidation controls verify active symbol mismatch",
+      "The June 1 raw archive minute has 42 USD-M and 7 COIN-M messages with distinct symbols and source clocks. The literal BTC_USDT and ETH_USDT settings with the default suffix emit BTCUSDTT and ETHUSDTT, with zero rows in the corresponding raw filter. The original startup helpers and collateral execution configuration are still required."
+    ]
+  ],
+  "results": []
+}
