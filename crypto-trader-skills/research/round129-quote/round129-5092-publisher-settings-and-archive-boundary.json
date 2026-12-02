@@ -1,0 +1,79 @@
+{
+  "round": 129,
+  "strategy_id": 5092,
+  "status": "pending",
+  "results": [],
+  "coverage": [
+    [
+      5092,
+      "Pending · China size-two archive and daily depth scope checked",
+      "The exact 2016–2017 Wayback China depth query with size=2 and merge omitted returned zero records. Two early-period Common Crawl indexes also returned zero for the route prefix. The Chen–Sarkar study's OKCoin BTC/CNY sample quotes daily Bitcoinity summary inputs, and FMZ’s port confirms simulated backtest trade prints. Causal three-level depth, native print IDs, financing and fills remain unverified."
+    ]
+  ],
+  "publisher_port": {
+    "url": "https://www.fmz.com/strategy/124178",
+    "bytes": 775797,
+    "sha256": "ed4f57c523d86c41620eface432de6b47c219d6c7488d2fa44d7c2b394da3077",
+    "source_last_modified_timezone_unspecified": "2018-10-31 13:43:19",
+    "source_sha256": "e9ecc4457e5e537a34d4f73c9b05f9a01f0a1edf5778898bc8ecbc1a1ce3d848",
+    "pinned_document": {
+      "url": "https://raw.githubusercontent.com/fmzquant/strategies/7853bb2bf262c4567ac238d3552d97f0e50cb801/%E7%A7%BB%E6%A4%8D-OKCoin-%E9%9F%AD%E8%8F%9C%E6%94%B6%E5%89%B2%E6%9C%BA-%E6%B3%A8%E9%87%8A.md",
+      "bytes": 15103,
+      "sha256": "a1797fda315a7468d1f665412e8eefe2d90242bb678e954265f58bfeabc83df8"
+    },
+    "public_argument_values": {
+      "BurstThresholdPct": 5e-05,
+      "BurstThresholdVol": 10,
+      "MinStock": 0.1,
+      "CalcNetInterval": 60,
+      "BalanceTimeout": 10000,
+      "TickInterval": 280
+    },
+    "platform_historical_trade_input": "FMZ's port description states that its backtest GetTrades is simulated."
+  },
+  "archive_indexes": [
+    {
+      "url": "https://web.archive.org/cdx/search/cdx?output=json&from=2016&to=2017&limit=100&url=www.okcoin.cn%2Fapi%2Fv1%2Fdepth.do%3Fsymbol%3Dbtc_cny%26size%3D2",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "http_status": 200,
+      "capture_count": 0,
+      "scope": "Exact China route, 2016–2017"
+    },
+    {
+      "url": "https://index.commoncrawl.org/CC-MAIN-2016-26-index?url=www.okcoin.cn%2Fapi%2Fv1%2Fdepth.do&matchType=prefix&output=json&limit=100",
+      "bytes": 67,
+      "sha256": "fe8536d06b6832fc864e72ea158085b5064375195f95e8edf2bb5c320b24a821",
+      "http_status": 404,
+      "capture_count": 0,
+      "scope": "CC-MAIN-2016-26 route prefix"
+    },
+    {
+      "url": "https://index.commoncrawl.org/CC-MAIN-2016-30-index?url=www.okcoin.cn%2Fapi%2Fv1%2Fdepth.do&matchType=prefix&output=json&limit=100",
+      "bytes": 67,
+      "sha256": "fe8536d06b6832fc864e72ea158085b5064375195f95e8edf2bb5c320b24a821",
+      "http_status": 404,
+      "capture_count": 0,
+      "scope": "CC-MAIN-2016-30 route prefix"
+    }
+  ],
+  "independent_candidate": {
+    "url": "https://jiakaichen.github.io/files/loopbtc_20220816.pdf",
+    "bytes": 1682692,
+    "sha256": "cb7f33833d1fd466c86a6fa11265fb8c1fbefc6b740785a78fea393b39704141",
+    "authors": [
+      "Jiakai Chen",
+      "Asani Sarkar"
+    ],
+    "report_date": "2022-08-15",
+    "source_approximate_sample": [
+      "2014-06-01",
+      "2016-12-31"
+    ],
+    "methodology_pdf_page": 10,
+    "okcoin_cny_summary_pdf_page": 35,
+    "okcoin_cny_summary_observations": 192,
+    "data_granularity": "The paper uses daily Bitcoinity bid-ask spreads and order-book sums. Its OKCoin BTC/CNY summary gives no level prices or subsecond receipt clock."
+  },
+  "remaining": "A time-matched OKCoin China wire depth and print archive, financed inventory and attributable order outcomes. These sources do not establish what the old venue returned for the exact unmerged size-two call."
+}

@@ -1,0 +1,388 @@
+{
+  "id": 4426,
+  "coverage": [
+    [
+      4426,
+      "Pending \u00b7 BTC/ETH amount cap and dated venue floor checked",
+      "The BTC/ETH-only setting produced 19964 original-era and 3466 post-rule intents. Binance's November 2023 BTC opening minimum exceeds the 20 USDT cap. The recorded ETH intents cannot reach 20 USDT at a finite decimal quantity on their observed limit prices. No intent qualifies for a closed historical BTC/ETH replay."
+    ]
+  ],
+  "results": [],
+  "pinned_source_sha256": "aa44c3f467a23427ddf05ede88bbd3d8d4740a4f838e220c6c37a974c7b97fc8",
+  "source_settings": {
+    "Trade_symbols": "BTC,ETH",
+    "Trade_value": 50,
+    "Adjust_value": 20,
+    "Ice_value": 20,
+    "Interval": 5
+  },
+  "scope": "The original signal, account and stop callbacks ran offline with flat positions. The adapter records trade intentions and applies exact quote-cap arithmetic. No trade function, accounts, historical acceptance or fills are attributed.",
+  "opening_rule": {
+    "date": "2023-11-02T10:00:00Z",
+    "minimum_quote": {
+      "BTC": "100",
+      "ETH": "20"
+    },
+    "issuer": "https://www.binance.com/en/support/announcement/detail/e4384cba297a4bd2a154be644d5d76f9"
+  },
+  "june_2020": {
+    "start_utc": "2020-06-01T00:00:05+00:00",
+    "end_utc": "2020-06-01T00:16:00+00:00",
+    "polls": 192,
+    "max_abs_btc_index_deviation": {
+      "BTC": "0.0017",
+      "ETH": "0.0018"
+    },
+    "source_intents_by_symbol_side": {},
+    "source_intents": 0,
+    "intent_examples": [],
+    "admission_buckets": {},
+    "intent_timing": {
+      "BTC": {
+        "first_by_side": {
+          "buy": null,
+          "sell": null
+        },
+        "direction_change_count": 0,
+        "first_two_direction_changes": []
+      },
+      "ETH": {
+        "first_by_side": {
+          "buy": null,
+          "sell": null
+        },
+        "direction_change_count": 0,
+        "first_two_direction_changes": []
+      }
+    },
+    "qualified_held_positions": 0
+  },
+  "june_2020_full_day": {
+    "start_utc": "2020-06-01T00:00:05+00:00",
+    "end_utc": "2020-06-01T23:59:55+00:00",
+    "polls": 17279,
+    "max_abs_btc_index_deviation": {
+      "BTC": "0.0145",
+      "ETH": "0.0145"
+    },
+    "source_intents_by_symbol_side": {
+      "BTC:buy": 9336,
+      "BTC:sell": 598,
+      "ETH:buy": 597,
+      "ETH:sell": 9433
+    },
+    "source_intents": 19964,
+    "intent_examples": [
+      {
+        "symbol": "BTC",
+        "direction": "buy",
+        "decision_utc": "2020-06-01T01:34:50+00:00",
+        "quote_received_utc": "2020-06-01T01:34:49.938019+00:00",
+        "requested_quote_before_cap": "20.0",
+        "source_capped_quote": "20.0",
+        "source_limit_price": "9497.66",
+        "opening_admission_bound": null
+      },
+      {
+        "symbol": "ETH",
+        "direction": "sell",
+        "decision_utc": "2020-06-01T01:34:50+00:00",
+        "quote_received_utc": "2020-06-01T01:34:49.957998+00:00",
+        "requested_quote_before_cap": "20.5",
+        "source_capped_quote": "20",
+        "source_limit_price": "234.75",
+        "opening_admission_bound": null
+      },
+      {
+        "symbol": "BTC",
+        "direction": "buy",
+        "decision_utc": "2020-06-01T01:34:55+00:00",
+        "quote_received_utc": "2020-06-01T01:34:54.996577+00:00",
+        "requested_quote_before_cap": "22.0",
+        "source_capped_quote": "20",
+        "source_limit_price": "9500",
+        "opening_admission_bound": null
+      },
+      {
+        "symbol": "ETH",
+        "direction": "sell",
+        "decision_utc": "2020-06-01T01:34:55+00:00",
+        "quote_received_utc": "2020-06-01T01:34:54.917813+00:00",
+        "requested_quote_before_cap": "22.0",
+        "source_capped_quote": "20",
+        "source_limit_price": "234.97",
+        "opening_admission_bound": null
+      },
+      {
+        "symbol": "BTC",
+        "direction": "buy",
+        "decision_utc": "2020-06-01T01:35:00+00:00",
+        "quote_received_utc": "2020-06-01T01:34:59.984251+00:00",
+        "requested_quote_before_cap": "20.0",
+        "source_capped_quote": "20.0",
+        "source_limit_price": "9504",
+        "opening_admission_bound": null
+      },
+      {
+        "symbol": "ETH",
+        "direction": "sell",
+        "decision_utc": "2020-06-01T01:35:00+00:00",
+        "quote_received_utc": "2020-06-01T01:34:59.939687+00:00",
+        "requested_quote_before_cap": "20.5",
+        "source_capped_quote": "20",
+        "source_limit_price": "234.89",
+        "opening_admission_bound": null
+      }
+    ],
+    "admission_buckets": {},
+    "intent_timing": {
+      "BTC": {
+        "first_by_side": {
+          "buy": {
+            "symbol": "BTC",
+            "direction": "buy",
+            "decision_utc": "2020-06-01T01:34:50+00:00",
+            "quote_received_utc": "2020-06-01T01:34:49.938019+00:00",
+            "requested_quote_before_cap": "20.0",
+            "source_capped_quote": "20.0",
+            "source_limit_price": "9497.66",
+            "opening_admission_bound": null
+          },
+          "sell": {
+            "symbol": "BTC",
+            "direction": "sell",
+            "decision_utc": "2020-06-01T23:08:20+00:00",
+            "quote_received_utc": "2020-06-01T23:08:19.870637+00:00",
+            "requested_quote_before_cap": "20.5",
+            "source_capped_quote": "20",
+            "source_limit_price": "10192",
+            "opening_admission_bound": null
+          }
+        },
+        "direction_change_count": 1,
+        "first_two_direction_changes": [
+          {
+            "symbol": "BTC",
+            "direction": "sell",
+            "decision_utc": "2020-06-01T23:08:20+00:00",
+            "quote_received_utc": "2020-06-01T23:08:19.870637+00:00",
+            "requested_quote_before_cap": "20.5",
+            "source_capped_quote": "20",
+            "source_limit_price": "10192",
+            "opening_admission_bound": null
+          }
+        ]
+      },
+      "ETH": {
+        "first_by_side": {
+          "buy": {
+            "symbol": "ETH",
+            "direction": "buy",
+            "decision_utc": "2020-06-01T23:08:20+00:00",
+            "quote_received_utc": "2020-06-01T23:08:19.899238+00:00",
+            "requested_quote_before_cap": "20.0",
+            "source_capped_quote": "20.0",
+            "source_limit_price": "251.14",
+            "opening_admission_bound": null
+          },
+          "sell": {
+            "symbol": "ETH",
+            "direction": "sell",
+            "decision_utc": "2020-06-01T01:34:50+00:00",
+            "quote_received_utc": "2020-06-01T01:34:49.957998+00:00",
+            "requested_quote_before_cap": "20.5",
+            "source_capped_quote": "20",
+            "source_limit_price": "234.75",
+            "opening_admission_bound": null
+          }
+        },
+        "direction_change_count": 1,
+        "first_two_direction_changes": [
+          {
+            "symbol": "ETH",
+            "direction": "buy",
+            "decision_utc": "2020-06-01T23:08:20+00:00",
+            "quote_received_utc": "2020-06-01T23:08:19.899238+00:00",
+            "requested_quote_before_cap": "20.0",
+            "source_capped_quote": "20.0",
+            "source_limit_price": "251.14",
+            "opening_admission_bound": null
+          }
+        ]
+      }
+    },
+    "qualified_held_positions": 0
+  },
+  "december_2023": {
+    "start_utc": "2023-12-01T00:00:05+00:00",
+    "end_utc": "2023-12-01T04:00:00+00:00",
+    "polls": 2880,
+    "max_abs_btc_index_deviation": {
+      "BTC": "0.0063",
+      "ETH": "0.0064"
+    },
+    "source_intents_by_symbol_side": {
+      "BTC:buy": 1730,
+      "ETH:sell": 1736
+    },
+    "source_intents": 3466,
+    "intent_examples": [
+      {
+        "symbol": "BTC",
+        "direction": "buy",
+        "decision_utc": "2023-12-01T01:30:45+00:00",
+        "quote_received_utc": "2023-12-01T01:30:44.993283+00:00",
+        "requested_quote_before_cap": "20.5",
+        "source_capped_quote": "20",
+        "source_limit_price": "37900",
+        "opening_admission_bound": "quote budget below minimum"
+      },
+      {
+        "symbol": "ETH",
+        "direction": "sell",
+        "decision_utc": "2023-12-01T01:30:45+00:00",
+        "quote_received_utc": "2023-12-01T01:30:44.992941+00:00",
+        "requested_quote_before_cap": "21.0",
+        "source_capped_quote": "20",
+        "source_limit_price": "2079.65",
+        "opening_admission_bound": "nonterminating base amount makes the truncated order smaller than the minimum"
+      },
+      {
+        "symbol": "BTC",
+        "direction": "buy",
+        "decision_utc": "2023-12-01T01:30:50+00:00",
+        "quote_received_utc": "2023-12-01T01:30:49.975466+00:00",
+        "requested_quote_before_cap": "21.0",
+        "source_capped_quote": "20",
+        "source_limit_price": "37910",
+        "opening_admission_bound": "quote budget below minimum"
+      },
+      {
+        "symbol": "ETH",
+        "direction": "sell",
+        "decision_utc": "2023-12-01T01:30:50+00:00",
+        "quote_received_utc": "2023-12-01T01:30:49.955394+00:00",
+        "requested_quote_before_cap": "21.0",
+        "source_capped_quote": "20",
+        "source_limit_price": "2080.47",
+        "opening_admission_bound": "nonterminating base amount makes the truncated order smaller than the minimum"
+      },
+      {
+        "symbol": "BTC",
+        "direction": "buy",
+        "decision_utc": "2023-12-01T01:30:55+00:00",
+        "quote_received_utc": "2023-12-01T01:30:54.967396+00:00",
+        "requested_quote_before_cap": "20.0",
+        "source_capped_quote": "20.0",
+        "source_limit_price": "37897.5",
+        "opening_admission_bound": "quote budget below minimum"
+      },
+      {
+        "symbol": "ETH",
+        "direction": "sell",
+        "decision_utc": "2023-12-01T01:30:55+00:00",
+        "quote_received_utc": "2023-12-01T01:30:54.942295+00:00",
+        "requested_quote_before_cap": "20.0",
+        "source_capped_quote": "20.0",
+        "source_limit_price": "2078.99",
+        "opening_admission_bound": "nonterminating base amount makes the truncated order smaller than the minimum"
+      }
+    ],
+    "admission_buckets": {
+      "quote budget below minimum": 1730,
+      "nonterminating base amount makes the truncated order smaller than the minimum": 1736
+    },
+    "intent_timing": {
+      "BTC": {
+        "first_by_side": {
+          "buy": {
+            "symbol": "BTC",
+            "direction": "buy",
+            "decision_utc": "2023-12-01T01:30:45+00:00",
+            "quote_received_utc": "2023-12-01T01:30:44.993283+00:00",
+            "requested_quote_before_cap": "20.5",
+            "source_capped_quote": "20",
+            "source_limit_price": "37900",
+            "opening_admission_bound": "quote budget below minimum"
+          },
+          "sell": null
+        },
+        "direction_change_count": 0,
+        "first_two_direction_changes": []
+      },
+      "ETH": {
+        "first_by_side": {
+          "buy": null,
+          "sell": {
+            "symbol": "ETH",
+            "direction": "sell",
+            "decision_utc": "2023-12-01T01:30:45+00:00",
+            "quote_received_utc": "2023-12-01T01:30:44.992941+00:00",
+            "requested_quote_before_cap": "21.0",
+            "source_capped_quote": "20",
+            "source_limit_price": "2079.65",
+            "opening_admission_bound": "nonterminating base amount makes the truncated order smaller than the minimum"
+          }
+        },
+        "direction_change_count": 0,
+        "first_two_direction_changes": []
+      }
+    },
+    "qualified_held_positions": 0
+  },
+  "june_receipts": {
+    "BTC": {
+      "bounded_slice_sha256": "c88a2cac103da5dc5bf7d0aaf40ce6a5b3a7e02f78b8899324f4025d24ec25c0",
+      "etag": "\"08e21ed0c4bbfe67a5d5cb88897d8210\"",
+      "rows": 40499,
+      "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2020/06/01/BTCUSDT.csv.gz"
+    },
+    "ETH": {
+      "bounded_slice_sha256": "9bf485287fa76522d2a5dce1722fca40b2b6c522065d76635715c28eef1982d2",
+      "etag": "\"3a34f03fa7a64974719ba540aee91f13\"",
+      "rows": 22839,
+      "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2020/06/01/ETHUSDT.csv.gz"
+    }
+  },
+  "june_full_receipts": {
+    "BTC": {
+      "symbol": "BTC",
+      "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2020/06/01/BTCUSDT.csv.gz",
+      "etag": "\"08e21ed0c4bbfe67a5d5cb88897d8210\"",
+      "rows_scanned": 2170676,
+      "observations": 17279,
+      "sample_sha256": "7c918e8257d195f41858305bb4bd17816c317979f3a4afad3d4fffc4bfaafce7",
+      "file": "BTC-sampled.json"
+    },
+    "ETH": {
+      "symbol": "ETH",
+      "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2020/06/01/ETHUSDT.csv.gz",
+      "etag": "\"3a34f03fa7a64974719ba540aee91f13\"",
+      "rows_scanned": 1355575,
+      "observations": 17279,
+      "sample_sha256": "42604199ab877deec05a8de6d74f99eb4ae53d56e4c23d9ebffdfeda81f5b3e3",
+      "file": "ETH-sampled.json"
+    }
+  },
+  "december_receipts": {
+    "BTC": {
+      "symbol": "BTC",
+      "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2023/12/01/BTCUSDT.csv.gz",
+      "etag": "\"ae0be955ce52ec8f108253bd16d38284\"",
+      "rows_scanned": 198575,
+      "observations": 2880,
+      "sample_sha256": "06fac5e60031b7ad87b71ca97f56ce6b89ccf26fc60556c2737312b6b2964b75",
+      "file": "BTC-sampled.json"
+    },
+    "ETH": {
+      "symbol": "ETH",
+      "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2023/12/01/ETHUSDT.csv.gz",
+      "etag": "\"9169b55e11d2a2fa94e0d066885760ac\"",
+      "rows_scanned": 199742,
+      "observations": 2880,
+      "sample_sha256": "af4093e2f9657c4a872f6d6aa626cccc2f9664b8c7682bc9dcc5ffd100940273",
+      "file": "ETH-sampled.json"
+    }
+  },
+  "protocol_sha256": "ff2385a9f77af38307b72a6a42e52a3ef85a93619fce01fe7e245a8edccb703a"
+}

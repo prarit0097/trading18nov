@@ -1,0 +1,12 @@
+# Round 129 FMZ publisher settings and historical interfaces
+
+FMZ #4756's public strategy page exposes numeric defaults for market-entry distance (0) and cancellation after one minute. Its JavaScript exactly matches the pinned publisher archive. The public record leaves the template reference unresolved, and the displayed copy route asks for sign-in. A separate public FMZ template candidate uses different closing exports. Binance dated the legacy USDⓈ-M WebSocket sunset to April 23, 2026. Its June integration added a merged liquidation array, which the published strategy leaves in a comment. The active symbol builder also omits the COIN-M perpetual suffix that appears in the issuer’s June 1, 2021 archive manifests. [FMZ strategy](https://www.fmz.com/strategy/323894) · [FMZ template candidate](https://www.fmz.com/strategy/203258) · [Binance URL migration](https://developers.binance.info/en/docs/products/derivatives-trading-usds-futures/websocket-market-streams/Important-WebSocket-Change-Notice) · [Binance COIN-M integration](https://developers.binance.info/en/docs/products/derivatives-trading-coin-futures/Important-CM-UM-Integration-Notice)
+
+FMZ #5092's port provides a precise parameter record and says that its backtest trade prints are simulated. The exact unmerged OKCoin China two-level request had zero captures in the 2016–2017 Wayback index result. Two additional 2016 Common Crawl indexes returned zero for the route prefix. A research candidate overlapping 2016 uses daily Bitcoinity liquidity summaries. Its OKCoin BTC/CNY table contains 192 observations and provides no third-level quotes or individual trade receipts. [FMZ port](https://www.fmz.com/strategy/124178) · [Chen and Sarkar, pp. 10 and 35](https://jiakaichen.github.io/files/loopbtc_20220816.pdf)
+
+Run in a scratch directory with Python 3.11 or later and `pypdf`.
+
+    python -X utf8 -B verify_round129_quote.py --fetch
+    python -X utf8 -B verify_round129_quote.py
+
+The first run downloads the public source pages, pinned documents, archive responses, paper and small issuer checksum files. The second run checks the retained inputs offline and reproduces both JSON reports. Public pages and index answers can change after collection, so future fetches can change the receipt hashes. The included source checks require the same JavaScript as the pinned documents. Both candidates remain pending and both result arrays are empty.

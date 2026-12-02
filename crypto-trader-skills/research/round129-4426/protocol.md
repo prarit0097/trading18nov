@@ -1,0 +1,6 @@
+# BTC and ETH configuration check for FMZ #4426
+
+Keep the original five-second decision cadence, risk and amount settings. Select only BTC and ETH using the publisher's allowed symbol parameter. Use the pre-existing original-era sample and the fixed post-rule sample. Add the rest of the original-era calendar day as a separate check without changing the settings or selecting a smaller subperiod after reviewing the prices. The June 1, 2020 00:00–00:16 UTC window compares to the existing original-era basket data. The full June 1 day ends at 23:59:55 UTC. December 1, 2023 00:00–04:00 UTC is the first public first-of-month slice after Binance's November 2023 minimum notional change.
+
+Sample the last published quote received at each decision. Start flat and keep the source's index, rebalance threshold and stop settings. Treat outbound intents as unresolved unless venue admission and genuine fill chronology are available. Check whether the published default cap can meet Binance's dated opening minimum. Exclude reduce-only and existing positions from the dated opening-rule comparison. Compare both sketches without treating assumed historical quantity step as proven or deriving any position P&L from an unfilled request.
+

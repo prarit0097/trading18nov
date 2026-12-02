@@ -1,0 +1,137 @@
+{
+  "round": 129,
+  "strategy_id": 4756,
+  "status": "pending",
+  "results": [],
+  "coverage": [
+    [
+      4756,
+      "Pending · Publisher defaults and dated transport verified",
+      "FMZ’s public strategy record confirms numeric market-entry distance 0 and a 1-minute cancellation default. Its copy route asks for sign-in and the public record supplies no closing-template binding. Binance retired the fixed fstream path in April 2026. Its later cross-host liquidation array is commented out in this source, and the active symbol builder never yields BTCUSD_PERP or ETHUSD_PERP."
+    ]
+  ],
+  "publisher_record": {
+    "url": "https://www.fmz.com/strategy/323894",
+    "bytes": 822002,
+    "sha256": "3567a054f82ec12886e8a475b1f5e15553bc6e04dd31648bb55c04b847f95412",
+    "source_last_modified_timezone_unspecified": "2021-10-18 23:05:15",
+    "source_sha256": "2e1288878ceda613b9fedc505225188c2d67ef0583664b9f8cd7680fc5eba1e0",
+    "pinned_document": {
+      "url": "https://raw.githubusercontent.com/fmzquant/strategies/7853bb2bf262c4567ac238d3552d97f0e50cb801/%E6%9C%89%E4%BA%BA%E7%88%86%E4%BB%93%E6%97%B6%E5%BC%80%E5%8F%8D%E5%90%91%E5%8D%95.md",
+      "bytes": 11038,
+      "sha256": "d6406ab6d455aaae0debd9aafe959b8d72e65a7367bd35fb49abd8b7fd4b49f8"
+    },
+    "public_argument_values": {
+      "openDistance": 0,
+      "cancelOrderTime": 1,
+      "tickPeriod": 15,
+      "margin": 20,
+      "buyMinute": -1,
+      "sellMinute": -1,
+      "contractType": "swap",
+      "orderType": "$$$__list__$$$固定张数|余额百分比",
+      "orderVolume": 3,
+      "qtyValueSequence": "0.4626,",
+      "xbtApi": false
+    },
+    "alternate_comment_only": {
+      "cancelOrderTime": 15,
+      "stopProfitRate": 100
+    },
+    "public_strategy_keys": [
+      "args",
+      "category",
+      "date",
+      "description",
+      "forked",
+      "hits",
+      "id",
+      "is_buy",
+      "is_deleted",
+      "is_owner",
+      "language",
+      "last_modified",
+      "manual",
+      "meta",
+      "name",
+      "premium_meta",
+      "priority",
+      "profile",
+      "public",
+      "source",
+      "uid",
+      "username"
+    ],
+    "copy_requires_sign_in": true,
+    "closed_helper_export_recovered": false
+  },
+  "public_template_candidate": {
+    "url": "https://www.fmz.com/strategy/203258",
+    "bytes": 774867,
+    "sha256": "47812f3627dfc21410f3e5f1b43add05c0e996303452ae40df31a69b15ed502c",
+    "publisher_source_sha256": "181677ac3c0fdc40e19103e775cd74e469386780cdbcaa9c6af78f42c81ee018",
+    "close_exports_found": [
+      "CoverLong",
+      "CoverShort"
+    ],
+    "CloseAmount_export_found": false
+  },
+  "active_subscription": {
+    "host_path": "wss://fstream.binance.com/ws/",
+    "generated": {
+      "BTC": {
+        "BTC_USD, xbtApi=True": "btcusd@forceOrder",
+        "BTC_USD, xbtApi=False": "btcusdt@forceOrder",
+        "BTC_USDT, xbtApi=True": "btcusdt@forceOrder",
+        "BTC_USDT, xbtApi=False": "btcusdtt@forceOrder"
+      },
+      "ETH": {
+        "ETH_USD, xbtApi=True": "ethusd@forceOrder",
+        "ETH_USD, xbtApi=False": "ethusdt@forceOrder",
+        "ETH_USDT, xbtApi=True": "ethusdt@forceOrder",
+        "ETH_USDT, xbtApi=False": "ethusdtt@forceOrder"
+      }
+    }
+  },
+  "issuer_2021_coin_settled_contract_identity": {
+    "BTCUSD_PERP": {
+      "file": "BTCUSD_PERP-aggTrades-2021-06-01.zip",
+      "published_zip_sha256": "a57839358aa857dc5123a46a7b2935df51a3aa36930262c5944fcaea2f176d8e",
+      "url": "https://data.binance.vision/data/futures/cm/daily/aggTrades/BTCUSD_PERP/BTCUSD_PERP-aggTrades-2021-06-01.zip.CHECKSUM",
+      "bytes": 103,
+      "sha256": "fffb619d1f02a17fbe8f4603b2d09718c8a258622bca9d72b923b925b67028ff"
+    },
+    "ETHUSD_PERP": {
+      "file": "ETHUSD_PERP-aggTrades-2021-06-01.zip",
+      "published_zip_sha256": "c86bb85fceec0dba227b52a58534ea1e927cb8188ad13bfeff6eb94a145de72b",
+      "url": "https://data.binance.vision/data/futures/cm/daily/aggTrades/ETHUSD_PERP/ETHUSD_PERP-aggTrades-2021-06-01.zip.CHECKSUM",
+      "bytes": 103,
+      "sha256": "29b2a58c7b54411f693e376381d0413b3fd6bf3e61b0552663d16437a6dfed65"
+    }
+  },
+  "later_publisher_interface": {
+    "legacy_sunset_utc_date": "2026-04-23",
+    "legacy_migration_notice": {
+      "url": "https://developers.binance.info/en/docs/products/derivatives-trading-usds-futures/websocket-market-streams/Important-WebSocket-Change-Notice",
+      "bytes": 147244,
+      "sha256": "66ad0cc24f70afd25b67ab17d7e3e239a957b78d2a52b33fddd9bcd5d0fbc697"
+    },
+    "usd_m_raw_route": "wss://fstream.binance.com/market/ws/{symbol}@forceOrder",
+    "route_documentation": {
+      "url": "https://developers.binance.info/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/ws-streams/market",
+      "bytes": 1172777,
+      "sha256": "21ca0ee7506cefa0566d3dbacf64dcde6df7f8246527ff1b516f21d0d9541786"
+    },
+    "coin_m_implementation_window": [
+      "2026-06-24",
+      "2026-06-30"
+    ],
+    "coin_m_integration_notice": {
+      "url": "https://developers.binance.info/en/docs/products/derivatives-trading-coin-futures/Important-CM-UM-Integration-Notice",
+      "bytes": 194417,
+      "sha256": "29a0b45b8fa96cd3e0a26c42817da01bf156e1fc4f64c1297743cea84e4963e1"
+    },
+    "integration_scope": "Issuer documents the merged all-market liquidation array on both hosts. The inspected code comments out its array subscription."
+  },
+  "remaining": "A date-matched author export with the exact settlement and order helpers and an original compatible liquidation stream. Archive checksums identify instruments without providing executable depth, fills, fees, funding or drawdown evidence."
+}
