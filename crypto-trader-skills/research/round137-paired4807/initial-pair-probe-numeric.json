@@ -1,0 +1,1297 @@
+{
+  "strategy_id": 4807,
+  "engine_sha256": "10759660cb8d8979176908703326e8e2a83d9f25edc31e11e0b22330f7d3b483",
+  "document_sha256": "ad0bc27bd7f17da91b102207736ded174081ddccd08b749997f70094242df436",
+  "code_sha256": "49011090fefe430b2c37c522b7637b4af8849c1d482a6e6f864a5342f8607434",
+  "feed_manifest_sha256": "e19dfdad902bdabfb3cbd45fb98a566a514ac4b85d04a8b118cda9aa768ddae5",
+  "scope": "Exact authored source in FMZ local simulation, with independent public HTX and OKX tape feeds and offline URL callback.",
+  "funded": {
+    "btc": 2,
+    "usdt": 15000,
+    "fee_maker_pct": 0.15,
+    "fee_taker_pct": 0.2
+  },
+  "parameters": {
+    "jizhun": 1,
+    "fanwei": 5,
+    "maxliang": 0.5,
+    "xianbijia": 6000,
+    "lirun": 1,
+    "zhanghushu": 12
+  },
+  "start": 1796216400000,
+  "end": 1796216460000,
+  "available": {
+    "HTX": 1796216459821,
+    "OKX": 1796216459798
+  },
+  "requests": [
+    "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&symbol=BTC_USDT&eid=HTX&depth=5&trades=0&custom=0&period=60000&from=1796156400&to=1796216460",
+    "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&symbol=BTC_USDT&eid=OKX&depth=5&trades=0&custom=0&period=60000&from=1796156400&to=1796216460"
+  ],
+  "operations": [
+    {
+      "venue": "HTX",
+      "method": "GetDepth",
+      "args": [],
+      "async": false,
+      "start": 1796216400000,
+      "end": 1796216400200,
+      "result": {
+        "Asks": [
+          {
+            "Price": 60033.01,
+            "Amount": 0.028813
+          },
+          {
+            "Price": 60033.02,
+            "Amount": 0.028813
+          },
+          {
+            "Price": 60037.62,
+            "Amount": 0.001666
+          }
+        ],
+        "Bids": [
+          {
+            "Price": 60029.8,
+            "Amount": 0.028813
+          },
+          {
+            "Price": 60029.79,
+            "Amount": 0.002674
+          },
+          {
+            "Price": 60029.78,
+            "Amount": 0.028813
+          }
+        ]
+      }
+    },
+    {
+      "venue": "OKX",
+      "method": "GetDepth",
+      "args": [],
+      "async": false,
+      "start": 1796216400200,
+      "end": 1796216400400,
+      "result": {
+        "Asks": [
+          {
+            "Price": 60032.3,
+            "Amount": 0.51245406
+          },
+          {
+            "Price": 60032.5,
+            "Amount": 0.17546911
+          },
+          {
+            "Price": 60032.6,
+            "Amount": 0.27864307
+          }
+        ],
+        "Bids": [
+          {
+            "Price": 60032.2,
+            "Amount": 0.21482055
+          },
+          {
+            "Price": 60031.8,
+            "Amount": 0.06
+          },
+          {
+            "Price": 60028.3,
+            "Amount": 0.06
+          }
+        ]
+      }
+    },
+    {
+      "venue": "HTX",
+      "method": "GetAccount",
+      "args": [],
+      "async": true,
+      "start": 1796216400400,
+      "end": 1796216400600,
+      "wait_type": "function",
+      "wait_start": 1796216400800,
+      "wait_end": 1796216400800,
+      "result": {
+        "Balance": 15000,
+        "FrozenBalance": 0,
+        "Stocks": 2,
+        "FrozenStocks": 0,
+        "Equity": 0,
+        "UPnL": 0
+      }
+    },
+    {
+      "venue": "OKX",
+      "method": "GetAccount",
+      "args": [],
+      "async": true,
+      "start": 1796216400600,
+      "end": 1796216400800,
+      "wait_type": "function",
+      "wait_start": 1796216400800,
+      "wait_end": 1796216400800,
+      "result": {
+        "Balance": 15000,
+        "FrozenBalance": 0,
+        "Stocks": 2,
+        "FrozenStocks": 0,
+        "Equity": 0,
+        "UPnL": 0
+      }
+    },
+    {
+      "venue": "HTX",
+      "method": "GetOrders",
+      "args": [],
+      "async": false,
+      "start": 1796216400800,
+      "end": 1796216401000,
+      "result": []
+    },
+    {
+      "venue": "HTX",
+      "method": "GetDepth",
+      "args": [],
+      "async": true,
+      "start": 1796216401000,
+      "end": 1796216401200,
+      "wait_type": "function",
+      "wait_start": 1796216401400,
+      "wait_end": 1796216401400,
+      "result": {
+        "Asks": [
+          {
+            "Price": 60034.03,
+            "Amount": 0.028813
+          },
+          {
+            "Price": 60034.04,
+            "Amount": 0.028813
+          },
+          {
+            "Price": 60035.9,
+            "Amount": 0.028813
+          }
+        ],
+        "Bids": [
+          {
+            "Price": 60034.02,
+            "Amount": 0.169985
+          },
+          {
+            "Price": 60030.39,
+            "Amount": 0.018
+          },
+          {
+            "Price": 60030.38,
+            "Amount": 0.028813
+          }
+        ]
+      }
+    },
+    {
+      "venue": "OKX",
+      "method": "GetDepth",
+      "args": [],
+      "async": true,
+      "start": 1796216401200,
+      "end": 1796216401400,
+      "wait_type": "function",
+      "wait_start": 1796216401400,
+      "wait_end": 1796216401400,
+      "result": {
+        "Asks": [
+          {
+            "Price": 60032.3,
+            "Amount": 0.37796091
+          },
+          {
+            "Price": 60032.7,
+            "Amount": 0.26780642
+          },
+          {
+            "Price": 60033.6,
+            "Amount": 0.00017
+          }
+        ],
+        "Bids": [
+          {
+            "Price": 60032.2,
+            "Amount": 0.25172139
+          },
+          {
+            "Price": 60031.9,
+            "Amount": 0.06
+          },
+          {
+            "Price": 60031.8,
+            "Amount": 0.06
+          }
+        ]
+      }
+    },
+    {
+      "venue": "HTX",
+      "method": "Buy",
+      "args": [
+        60034.61,
+        0.02
+      ],
+      "async": true,
+      "start": 1796216401400,
+      "end": 1796216401600,
+      "wait_type": "function"
+    },
+    {
+      "venue": "OKX",
+      "method": "Sell",
+      "args": [
+        60031.619999999995,
+        0.02
+      ],
+      "async": false,
+      "start": 1796216401600,
+      "end": 1796216401800,
+      "result": 1
+    }
+  ],
+  "orderCalls": [
+    {
+      "venue": "HTX",
+      "method": "Buy",
+      "args": [
+        60034.61,
+        0.02
+      ],
+      "async": true,
+      "start": 1796216401400,
+      "end": 1796216401600,
+      "wait_type": "function"
+    },
+    {
+      "venue": "OKX",
+      "method": "Sell",
+      "args": [
+        60031.619999999995,
+        0.02
+      ],
+      "async": false,
+      "start": 1796216401600,
+      "end": 1796216401800,
+      "result": 1
+    }
+  ],
+  "logs": [
+    {
+      "clock": 1796216400400,
+      "args": [
+        "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
+      ]
+    },
+    {
+      "clock": 1796216400400,
+      "args": [
+        "@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@"
+      ]
+    },
+    {
+      "clock": 1796216400400,
+      "args": [
+        "开始获取账户资金时间",
+        0
+      ]
+    },
+    {
+      "clock": 1796216400800,
+      "args": [
+        "HTX",
+        {
+          "Balance": 15000,
+          "FrozenBalance": 0,
+          "Stocks": 2,
+          "FrozenStocks": 0,
+          "Equity": 0,
+          "UPnL": 0
+        }
+      ]
+    },
+    {
+      "clock": 1796216400800,
+      "args": [
+        "OKX",
+        {
+          "Balance": 15000,
+          "FrozenBalance": 0,
+          "Stocks": 2,
+          "FrozenStocks": 0,
+          "Equity": 0,
+          "UPnL": 0
+        }
+      ]
+    },
+    {
+      "clock": 1796216400800,
+      "args": [
+        "获取账户资金耗时 ",
+        0.4,
+        "秒"
+      ]
+    },
+    {
+      "clock": 1796216400800,
+      "args": [
+        "*********************************************************************"
+      ]
+    },
+    {
+      "clock": 1796216400800,
+      "args": [
+        "@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@"
+      ]
+    },
+    {
+      "clock": 1796216400800,
+      "args": [
+        "开始获取火币未完成订单",
+        0
+      ]
+    },
+    {
+      "clock": 1796216401000,
+      "args": [
+        []
+      ]
+    },
+    {
+      "clock": 1796216401000,
+      "args": [
+        "火币冻结钱 ",
+        0,
+        "冻结币",
+        0
+      ]
+    },
+    {
+      "clock": 1796216401000,
+      "args": [
+        "获取火币未完成订单耗时 ",
+        0.2,
+        "秒"
+      ]
+    },
+    {
+      "clock": 1796216401000,
+      "args": [
+        "*********************************************************************"
+      ]
+    },
+    {
+      "clock": 1796216401000,
+      "args": [
+        {
+          "Balance": 15000,
+          "FrozenBalance": 0,
+          "Stocks": 2,
+          "FrozenStocks": 0,
+          "Equity": 0,
+          "UPnL": 0
+        }
+      ]
+    },
+    {
+      "clock": 1796216401000,
+      "args": [
+        {
+          "Balance": 15000,
+          "FrozenBalance": 0,
+          "Stocks": 2,
+          "FrozenStocks": 0,
+          "Equity": 0,
+          "UPnL": 0
+        }
+      ]
+    },
+    {
+      "clock": 1796216401000,
+      "args": [
+        "冻结的总资金=",
+        0
+      ]
+    },
+    {
+      "clock": 1796216401000,
+      "args": [
+        "@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@"
+      ]
+    },
+    {
+      "clock": 1796216401000,
+      "args": [
+        "开始获取市场深度时间",
+        1
+      ]
+    },
+    {
+      "clock": 1796216401400,
+      "args": [
+        "HTX",
+        {
+          "Asks": [
+            {
+              "Price": 60034.03,
+              "Amount": 0.028813
+            },
+            {
+              "Price": 60034.04,
+              "Amount": 0.028813
+            },
+            {
+              "Price": 60035.9,
+              "Amount": 0.028813
+            }
+          ],
+          "Bids": [
+            {
+              "Price": 60034.02,
+              "Amount": 0.169985
+            },
+            {
+              "Price": 60030.39,
+              "Amount": 0.018
+            },
+            {
+              "Price": 60030.38,
+              "Amount": 0.028813
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "clock": 1796216401400,
+      "args": [
+        "OKX",
+        {
+          "Asks": [
+            {
+              "Price": 60032.3,
+              "Amount": 0.37796091
+            },
+            {
+              "Price": 60032.7,
+              "Amount": 0.26780642
+            },
+            {
+              "Price": 60033.6,
+              "Amount": 0.00017
+            }
+          ],
+          "Bids": [
+            {
+              "Price": 60032.2,
+              "Amount": 0.25172139
+            },
+            {
+              "Price": 60031.9,
+              "Amount": 0.06
+            },
+            {
+              "Price": 60031.8,
+              "Amount": 0.06
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "clock": 1796216401400,
+      "args": [
+        "包含price属性"
+      ]
+    },
+    {
+      "clock": 1796216401400,
+      "args": [
+        "火币买一",
+        60034.02,
+        "火币卖一",
+        60034.03,
+        "火币盘口差",
+        0.010000000002037268
+      ]
+    },
+    {
+      "clock": 1796216401400,
+      "args": [
+        "ok卖一",
+        60032.3,
+        "ok买一",
+        60032.2,
+        "ok盘口差",
+        0.10000000000582077
+      ]
+    },
+    {
+      "clock": 1796216401400,
+      "args": [
+        "获取市场深度耗时 ",
+        0.4,
+        "秒"
+      ]
+    },
+    {
+      "clock": 1796216401400,
+      "args": [
+        "*********************************************************************"
+      ]
+    },
+    {
+      "clock": 1796216401400,
+      "args": [
+        "计算少买少卖数量"
+      ]
+    },
+    {
+      "clock": 1796216401400,
+      "args": [
+        "少卖数=",
+        0,
+        "少买数=",
+        0
+      ]
+    },
+    {
+      "clock": 1796216401400,
+      "args": [
+        "火币卖程度",
+        0.49999283729192334
+      ]
+    },
+    {
+      "clock": 1796216401400,
+      "args": [
+        "火币已卖程度",
+        0.49999283729192334,
+        "第一触发差价",
+        3.499964186459617,
+        "实际差价",
+        1.7199999999938882,
+        "不会触发第一种"
+      ]
+    },
+    {
+      "clock": 1796216401400,
+      "args": [
+        "没交易过，检测后一种情况"
+      ]
+    },
+    {
+      "clock": 1796216401400,
+      "args": [
+        "第二最大=",
+        0.5
+      ]
+    },
+    {
+      "clock": 1796216401400,
+      "args": [
+        "第二程度",
+        0.5000076207939569,
+        "火币买最多亏价差",
+        2.4999618960302157,
+        "实际亏差价",
+        1.8300000000017462,
+        "滑价=（1/2最多亏差价-实际亏差价）+0.25利润=",
+        0.58,
+        "下单量",
+        0.02
+      ]
+    }
+  ],
+  "reason": "initial pair diagnostic cut",
+  "inspected": [
+    {
+      "venue": "HTX",
+      "clock": 1796216402200,
+      "order": {
+        "Id": 1,
+        "Time": 1796216401600,
+        "Price": 60034.61,
+        "Amount": 0.02,
+        "DealAmount": 0.02,
+        "AvgPrice": 60034.03,
+        "Type": 0,
+        "Offset": 0,
+        "Status": 1,
+        "Symbol": "BTC_USDT"
+      },
+      "account": {
+        "Balance": 13796.9180388,
+        "FrozenBalance": 0,
+        "Stocks": 2.02,
+        "FrozenStocks": 0,
+        "Equity": 0,
+        "UPnL": 0
+      }
+    },
+    {
+      "venue": "OKX",
+      "clock": 1796216402600,
+      "order": {
+        "Id": 1,
+        "Time": 1796216401800,
+        "Price": 60031.6,
+        "Amount": 0.02,
+        "DealAmount": 0.02,
+        "AvgPrice": 60032.2,
+        "Type": 1,
+        "Offset": 0,
+        "Status": 1,
+        "Symbol": "BTC_USDT"
+      },
+      "account": {
+        "Balance": 16198.242712,
+        "FrozenBalance": 0,
+        "Stocks": 1.98,
+        "FrozenStocks": 0,
+        "Equity": 0,
+        "UPnL": 0
+      }
+    }
+  ],
+  "joined": {
+    "BacktestStatus": 2,
+    "Chart": {
+      "Cfg": "",
+      "Datas": []
+    },
+    "Elapsed": 54000000,
+    "Finished": true,
+    "Indicators": {},
+    "LoadBytes": 120253,
+    "LoadElapsed": 1000000,
+    "LogsCount": 34,
+    "Memory": {
+      "Free": 161216,
+      "Total": 1698464,
+      "Used": 1537248
+    },
+    "ProfitLogs": [],
+    "Progress": 100,
+    "RuntimeLogs": [
+      [
+        1,
+        1796216400400,
+        5,
+        0,
+        0,
+        0,
+        0,
+        "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "",
+        ""
+      ],
+      [
+        2,
+        1796216400400,
+        5,
+        0,
+        0,
+        0,
+        0,
+        "@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@",
+        "",
+        ""
+      ],
+      [
+        3,
+        1796216400400,
+        5,
+        0,
+        0,
+        0,
+        0,
+        "开始获取账户资金时间 0",
+        "",
+        ""
+      ],
+      [
+        4,
+        1796216400800,
+        5,
+        0,
+        0,
+        0,
+        0,
+        "HTX {\"Balance\":15000,\"FrozenBalance\":0,\"Stocks\":2,\"FrozenStocks\":0,\"Equity\":0,\"UPnL\":0}",
+        "",
+        ""
+      ],
+      [
+        5,
+        1796216400800,
+        5,
+        0,
+        0,
+        0,
+        0,
+        "OKX {\"Balance\":15000,\"FrozenBalance\":0,\"Stocks\":2,\"FrozenStocks\":0,\"Equity\":0,\"UPnL\":0}",
+        "",
+        ""
+      ],
+      [
+        6,
+        1796216400800,
+        5,
+        0,
+        0,
+        0,
+        0,
+        "获取账户资金耗时  0.4 秒",
+        "",
+        ""
+      ],
+      [
+        7,
+        1796216400800,
+        5,
+        0,
+        0,
+        0,
+        0,
+        "*********************************************************************",
+        "",
+        ""
+      ],
+      [
+        8,
+        1796216400800,
+        5,
+        0,
+        0,
+        0,
+        0,
+        "@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@",
+        "",
+        ""
+      ],
+      [
+        9,
+        1796216400800,
+        5,
+        0,
+        0,
+        0,
+        0,
+        "开始获取火币未完成订单 0",
+        "",
+        ""
+      ],
+      [
+        10,
+        1796216401000,
+        5,
+        0,
+        0,
+        0,
+        0,
+        "[]",
+        "",
+        ""
+      ],
+      [
+        11,
+        1796216401000,
+        5,
+        0,
+        0,
+        0,
+        0,
+        "火币冻结钱  0 冻结币 0",
+        "",
+        ""
+      ],
+      [
+        12,
+        1796216401000,
+        5,
+        0,
+        0,
+        0,
+        0,
+        "获取火币未完成订单耗时  0.2 秒",
+        "",
+        ""
+      ],
+      [
+        13,
+        1796216401000,
+        5,
+        0,
+        0,
+        0,
+        0,
+        "*********************************************************************",
+        "",
+        ""
+      ],
+      [
+        14,
+        1796216401000,
+        5,
+        0,
+        0,
+        0,
+        0,
+        "{\"Balance\":15000,\"FrozenBalance\":0,\"Stocks\":2,\"FrozenStocks\":0,\"Equity\":0,\"UPnL\":0}",
+        "",
+        ""
+      ],
+      [
+        15,
+        1796216401000,
+        5,
+        0,
+        0,
+        0,
+        0,
+        "{\"Balance\":15000,\"FrozenBalance\":0,\"Stocks\":2,\"FrozenStocks\":0,\"Equity\":0,\"UPnL\":0}",
+        "",
+        ""
+      ],
+      [
+        16,
+        1796216401000,
+        5,
+        0,
+        0,
+        0,
+        0,
+        "冻结的总资金= 0",
+        "",
+        ""
+      ],
+      [
+        17,
+        1796216401000,
+        5,
+        0,
+        0,
+        0,
+        0,
+        "@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@",
+        "",
+        ""
+      ],
+      [
+        18,
+        1796216401000,
+        5,
+        0,
+        0,
+        0,
+        0,
+        "开始获取市场深度时间 1",
+        "",
+        ""
+      ],
+      [
+        19,
+        1796216401400,
+        5,
+        0,
+        0,
+        0,
+        0,
+        "HTX {\"Asks\":[{\"Price\":60034.03,\"Amount\":0.028813},{\"Price\":60034.04,\"Amount\":0.028813},{\"Price\":60035.9,\"Amount\":0.028813}],\"Bids\":[{\"Price\":60034.02,\"Amount\":0.169985},{\"Price\":60030.39,\"Amount\":0.018},{\"Price\":60030.38,\"Amount\":0.028813}]}",
+        "",
+        ""
+      ],
+      [
+        20,
+        1796216401400,
+        5,
+        0,
+        0,
+        0,
+        0,
+        "OKX {\"Asks\":[{\"Price\":60032.3,\"Amount\":0.37796091},{\"Price\":60032.7,\"Amount\":0.26780642},{\"Price\":60033.6,\"Amount\":0.00017}],\"Bids\":[{\"Price\":60032.2,\"Amount\":0.25172139},{\"Price\":60031.9,\"Amount\":0.06},{\"Price\":60031.8,\"Amount\":0.06}]}",
+        "",
+        ""
+      ],
+      [
+        21,
+        1796216401400,
+        5,
+        0,
+        0,
+        0,
+        0,
+        "包含price属性",
+        "",
+        ""
+      ],
+      [
+        22,
+        1796216401400,
+        5,
+        0,
+        0,
+        0,
+        0,
+        "火币买一 60034.02 火币卖一 60034.03 火币盘口差 0.010000000002037268",
+        "",
+        ""
+      ],
+      [
+        23,
+        1796216401400,
+        5,
+        0,
+        0,
+        0,
+        0,
+        "ok卖一 60032.3 ok买一 60032.2 ok盘口差 0.10000000000582077",
+        "",
+        ""
+      ],
+      [
+        24,
+        1796216401400,
+        5,
+        0,
+        0,
+        0,
+        0,
+        "获取市场深度耗时  0.4 秒",
+        "",
+        ""
+      ],
+      [
+        25,
+        1796216401400,
+        5,
+        0,
+        0,
+        0,
+        0,
+        "*********************************************************************",
+        "",
+        ""
+      ],
+      [
+        26,
+        1796216401400,
+        5,
+        0,
+        0,
+        0,
+        0,
+        "计算少买少卖数量",
+        "",
+        ""
+      ],
+      [
+        27,
+        1796216401400,
+        5,
+        0,
+        0,
+        0,
+        0,
+        "少卖数= 0 少买数= 0",
+        "",
+        ""
+      ],
+      [
+        28,
+        1796216401400,
+        5,
+        0,
+        0,
+        0,
+        0,
+        "火币卖程度 0.49999283729192334",
+        "",
+        ""
+      ],
+      [
+        29,
+        1796216401400,
+        5,
+        0,
+        0,
+        0,
+        0,
+        "火币已卖程度 0.49999283729192334 第一触发差价 3.499964186459617 实际差价 1.7199999999938882 不会触发第一种",
+        "",
+        ""
+      ],
+      [
+        30,
+        1796216401400,
+        5,
+        0,
+        0,
+        0,
+        0,
+        "没交易过，检测后一种情况",
+        "",
+        ""
+      ],
+      [
+        31,
+        1796216401400,
+        5,
+        0,
+        0,
+        0,
+        0,
+        "第二最大= 0.5",
+        "",
+        ""
+      ],
+      [
+        32,
+        1796216401400,
+        5,
+        0,
+        0,
+        0,
+        0,
+        "第二程度 0.5000076207939569 火币买最多亏价差 2.4999618960302157 实际亏差价 1.8300000000017462 滑价=（1/2最多亏差价-实际亏差价）+0.25利润= 0.58 下单量 0.02",
+        "",
+        ""
+      ],
+      [
+        33,
+        1796216401600,
+        0,
+        1,
+        1,
+        60034.61,
+        0.02,
+        "",
+        "BTC_USDT",
+        ""
+      ],
+      [
+        34,
+        1796216401800,
+        1,
+        2,
+        1,
+        60031.6,
+        0.02,
+        "",
+        "BTC_USDT",
+        ""
+      ]
+    ],
+    "Snapshots": [
+      [
+        1796216400000,
+        [
+          {
+            "Assets": [
+              {
+                "Amount": 2,
+                "Commission": 0,
+                "Currency": "BTC",
+                "FrozenAmount": 0,
+                "Initial": 2
+              },
+              {
+                "Amount": 15000,
+                "Commission": 0,
+                "Currency": "USDT",
+                "FrozenAmount": 0,
+                "Initial": 15000
+              }
+            ],
+            "BaseCurrency": "BTC",
+            "Id": "HTX",
+            "MarginCurrency": "USDT",
+            "PnL": 0,
+            "QuoteCurrency": "USDT",
+            "Symbols": {
+              "BTC_USDT": {
+                "Last": 60006.93,
+                "TradeStatus": {
+                  "BuyDealAmount": 0,
+                  "BuyOrderCount": 0,
+                  "SellDealAmount": 0,
+                  "SellOrderCount": 0
+                }
+              }
+            },
+            "Utilization": 0
+          },
+          {
+            "Assets": [
+              {
+                "Amount": 2,
+                "Commission": 0,
+                "Currency": "BTC",
+                "FrozenAmount": 0,
+                "Initial": 2
+              },
+              {
+                "Amount": 15000,
+                "Commission": 0,
+                "Currency": "USDT",
+                "FrozenAmount": 0,
+                "Initial": 15000
+              }
+            ],
+            "BaseCurrency": "BTC",
+            "Id": "OKX",
+            "MarginCurrency": "USDT",
+            "PnL": 0,
+            "QuoteCurrency": "USDT",
+            "Symbols": {},
+            "Utilization": 0
+          }
+        ]
+      ],
+      [
+        1796216460000,
+        [
+          {
+            "Assets": [
+              {
+                "Amount": 2.02,
+                "Commission": 0,
+                "Currency": "BTC",
+                "FrozenAmount": 0,
+                "Initial": 2
+              },
+              {
+                "Amount": 13796.9180388,
+                "Commission": 2.4013612,
+                "Currency": "USDT",
+                "FrozenAmount": 0,
+                "Initial": 15000
+              }
+            ],
+            "BaseCurrency": "BTC",
+            "Id": "HTX",
+            "MarginCurrency": "USDT",
+            "PnL": -5.6219612,
+            "QuoteCurrency": "USDT",
+            "Symbols": {
+              "BTC_USDT": {
+                "Last": 59873,
+                "TradeStatus": {
+                  "BuyDealAmount": 0.02,
+                  "BuyOrderCount": 1,
+                  "SellDealAmount": 0,
+                  "SellOrderCount": 0
+                }
+              }
+            },
+            "Utilization": 0.07983066666666666
+          },
+          {
+            "Assets": [
+              {
+                "Amount": 1.98,
+                "Commission": 0,
+                "Currency": "BTC",
+                "FrozenAmount": 0,
+                "Initial": 2
+              },
+              {
+                "Amount": 16198.242712,
+                "Commission": 2.401288,
+                "Currency": "USDT",
+                "FrozenAmount": 0,
+                "Initial": 15000
+              }
+            ],
+            "BaseCurrency": "BTC",
+            "Id": "OKX",
+            "MarginCurrency": "USDT",
+            "PnL": 0.514712,
+            "QuoteCurrency": "USDT",
+            "Symbols": {
+              "BTC_USDT": {
+                "Last": 59886.4,
+                "TradeStatus": {
+                  "BuyDealAmount": 0,
+                  "BuyOrderCount": 0,
+                  "SellDealAmount": 0.02,
+                  "SellOrderCount": 1
+                }
+              }
+            },
+            "Utilization": 0.07984853333333335
+          }
+        ]
+      ]
+    ],
+    "Status": "",
+    "Task": {
+      "Exchanges": [
+        {
+          "Balance": 15000,
+          "BaseCurrency": "BTC",
+          "BasePeriod": 60000,
+          "DepthAmount": 20,
+          "DepthDeep": 5,
+          "FaultTolerant": 0,
+          "FeeDenominator": 5,
+          "FeeMaker": 150,
+          "FeeMin": 0,
+          "FeeTaker": 200,
+          "Id": "HTX",
+          "Label": "HTX",
+          "PreBarLen": 1000,
+          "QuoteCurrency": "USDT",
+          "SlipPoint": 0,
+          "Stocks": 2
+        },
+        {
+          "Balance": 15000,
+          "BaseCurrency": "BTC",
+          "BasePeriod": 60000,
+          "DepthAmount": 20,
+          "DepthDeep": 5,
+          "FaultTolerant": 0,
+          "FeeDenominator": 5,
+          "FeeMaker": 150,
+          "FeeMin": 0,
+          "FeeTaker": 200,
+          "Id": "OKX",
+          "Label": "OKX",
+          "PreBarLen": 1000,
+          "QuoteCurrency": "USDT",
+          "SlipPoint": 0,
+          "Stocks": 2
+        }
+      ],
+      "Id": 0,
+      "Options": {
+        "DataServer": "https://q.fmz.com",
+        "MaxChartLogs": 800,
+        "MaxProfitLogs": 800,
+        "MaxRuntimeLogs": 800,
+        "NetDelay": 200,
+        "Period": 60000,
+        "RetFlags": 445,
+        "SnapshotPeriod": 60000,
+        "TimeBegin": 1796216400,
+        "TimeEnd": 1796216460,
+        "UpdatePeriod": 5000
+      }
+    },
+    "TaskStatus": 1,
+    "Time": 1796216460000,
+    "Version": "2.2"
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "strategy_id": 4807,
+  "round": 137,
+  "results": [],
+  "finding": "For the captured OKX three-level book, the pinned local FMZ simulator stores a 60031.11 USDT sell limit as 60031.1 USDT, accepts it and fills 0.02 BTC against the 60032.2 USDT bid. A same-engine control at a 60031.1 USDT bid fills both the on-grid and off-grid prices at the bid.",
+  "scope": "Simulator behavior only. The unshifted diagnostic replays the same captured 3-level quote as an intentionally stationary fixture, and the touch diagnostic subtracts 11 ticks from all level prices while preserving sizes. Each trial has its own simulated account, default built-in simulator fees, and zero remote connectors. This is an isolated order control and has no actual fill or scored strategy result.",
+  "primary_engine_url": "https://github.com/fmzquant/backtest_javascript/tree/342baf9e74fdf83f3ef0b4c010200b1c3ddb9924",
+  "upstream_sha256": "d2cac831db3b2cdce8c9bf1e5aa35bdbdc695d91464ca6dbf7fe0259a0509be8",
+  "offline_engine_sha256": "10759660cb8d8979176908703326e8e2a83d9f25edc31e11e0b22330f7d3b483",
+  "archive_metadata_sha256": "a2585c07819a5e41efa056e134b585645d55614755658c7c66073d0dcef6d921",
+  "native_public_market_data_sha256": "63f4af4ca934aac419cb640297519ea91301146ec99d3f6089e2e3e332789cc1",
+  "native_observed_quote": {
+    "server_ts_ms": "1796216401405",
+    "local_receipt_ms": 1796216400197,
+    "best_bid": [
+      "60032.2",
+      "0.21482055"
+    ]
+  },
+  "cases": {
+    "on-grid": {
+      "requested_limit_usdt": "60031.1",
+      "stored_limit_usdt": "60031.1",
+      "sim_fill_price_usdt": "60032.2",
+      "sim_fill_btc": "0.02",
+      "sim_fee_usdt": "2.401288",
+      "order_id": 1,
+      "order_status": 1,
+      "price_shift_in_ticks": 0,
+      "proof_sha256": "edf50d6f62e5882294a788bb090699d72ad0e7fb8e37f8fb9036d016d88e0523"
+    },
+    "off-grid": {
+      "requested_limit_usdt": "60031.11",
+      "stored_limit_usdt": "60031.1",
+      "sim_fill_price_usdt": "60032.2",
+      "sim_fill_btc": "0.02",
+      "sim_fee_usdt": "2.401288",
+      "order_id": 1,
+      "order_status": 1,
+      "price_shift_in_ticks": 0,
+      "proof_sha256": "2299b00fe0ca5e7e21db7b34060694df331f3820101fbd456c955bb6d50c5519"
+    },
+    "touch-grid": {
+      "requested_limit_usdt": "60031.1",
+      "stored_limit_usdt": "60031.1",
+      "sim_fill_price_usdt": "60031.1",
+      "sim_fill_btc": "0.02",
+      "sim_fee_usdt": "2.401244",
+      "order_id": 1,
+      "order_status": 1,
+      "price_shift_in_ticks": 11,
+      "proof_sha256": "33d375fbb9c16774ac24c0a0c429402aa0db64dfb7a78d7f3235fd2bb83de442"
+    },
+    "touch-off-grid": {
+      "requested_limit_usdt": "60031.11",
+      "stored_limit_usdt": "60031.1",
+      "sim_fill_price_usdt": "60031.1",
+      "sim_fill_btc": "0.02",
+      "sim_fee_usdt": "2.401244",
+      "order_id": 1,
+      "order_status": 1,
+      "price_shift_in_ticks": 11,
+      "proof_sha256": "0072af8877a4132ce3e4e25dbb580ca4668fbf55d17198ed139f7097e3ec9929"
+    }
+  },
+  "proven_two_tape_route": {
+    "proof": "two-venues.json",
+    "sha256": "c2b33b457de3c6df37376adb9bd99b0832441b0a25596f84f7f0c75233c03ae6",
+    "sources": {
+      "HTX": "49a69030181cd5ef10caa906034c26ac502d31d70eea4c8c0ec14b6231cdf671",
+      "OKX": "ef07684f96b246eb46fb3c776081dd8a63f98f65b5ce2c91613476d6ff5abe16"
+    },
+    "snapshots": {
+      "HTX": 51,
+      "OKX": 490
+    }
+  },
+  "reproduction_scripts_sha256": {
+    "check-limit.cjs": "524b7c0c616c196e8ba3c7200445c883143deaa2513e7833d2f119566ca930d4",
+    "check-two-venues.cjs": "3125d4a837cc189a5eecc24ad52ffef55a482abb68ebdd93f3fbe128a06b66af"
+  }
+}

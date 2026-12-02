@@ -1,0 +1,109 @@
+{
+  "strategy_id": 831,
+  "source": "https://q.fmz.com/data/history",
+  "fmz_exchange_ids_doc": "https://www.fmz.com/user-guide/backtesting-system/supported-languages-and-exchanges",
+  "scope": "April 15 CoinEx ETH/BCH quote-and-trade window plus completed-minute warmup and route controls",
+  "receipts": {
+    "coinex-ethbch-ticks": {
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&depth=3&custom=0&eid=CoinEx&symbol=ETH_BCH&period=1000&trades=1&from=1618459196&to=1618459440",
+      "http": 500,
+      "bytes": 25,
+      "sha256": "9128d9bf8e104b590053353aef3ba6dd531a5c5feb67818fc874056531b18115",
+      "retry_after": null,
+      "response": "CoinEx.ETH_BCH not found"
+    },
+    "coinex-ethbch-bars": {
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&depth=3&custom=0&eid=CoinEx&symbol=ETH_BCH&period=60000&trades=0&from=1618456080&to=1618459440",
+      "http": 500,
+      "bytes": 25,
+      "sha256": "9128d9bf8e104b590053353aef3ba6dd531a5c5feb67818fc874056531b18115",
+      "retry_after": null,
+      "response": "CoinEx.ETH_BCH not found"
+    },
+    "coinex-btcusdt-recent-diagnostic": {
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&depth=3&custom=0&eid=CoinEx&symbol=BTC_USDT&period=60000&trades=0&from=1796083200&to=1796083260",
+      "http": 200,
+      "bytes": 408,
+      "sha256": "eeb45b6774c0cddb18c4d90bdfa8134d366c5d1d941445a0edd5ef6d4f5b2f8f",
+      "retry_after": null,
+      "schema": [
+        "time",
+        "open",
+        "high",
+        "low",
+        "close",
+        "vol"
+      ],
+      "detail": {
+        "symbol": "BTC_USDT",
+        "alias": "BTCUSDT",
+        "baseCurrency": "BTC",
+        "basePrecision": 8,
+        "quoteCurrency": "USDT",
+        "quotePrecision": 0,
+        "marginCurrency": "USDT",
+        "minQty": 2e-06,
+        "maxQty": 1.7976931348623157e+308,
+        "minNotional": 0,
+        "maxNotional": 1.7976931348623157e+308,
+        "priceTick": 1,
+        "volumeTick": 1e-08,
+        "eid": "CoinEx",
+        "marginLevel": 10
+      },
+      "rows": 0,
+      "first_row": null,
+      "last_row": null
+    },
+    "binance-btcusdt-historical-bar-control": {
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&depth=3&custom=0&eid=Binance&symbol=BTC_USDT&period=60000&trades=0&from=1618456080&to=1618459440",
+      "http": 200,
+      "bytes": 3571,
+      "sha256": "0bc01908dd908e5903bbce03cdcc674eef65b3b193ff950957447ac2aafe97dc",
+      "retry_after": null,
+      "schema": [
+        "time",
+        "open",
+        "high",
+        "low",
+        "close",
+        "vol"
+      ],
+      "detail": {
+        "symbol": "BTC_USDT",
+        "alias": "BTCUSDT",
+        "baseCurrency": "BTC",
+        "basePrecision": 5,
+        "quoteCurrency": "USDT",
+        "quotePrecision": 2,
+        "marginCurrency": "USDT",
+        "minQty": 1e-05,
+        "maxQty": 9000,
+        "minNotional": 5,
+        "maxNotional": 9000000,
+        "priceTick": 0.01,
+        "volumeTick": 1e-05,
+        "eid": "Binance",
+        "marginLevel": 10
+      },
+      "rows": 57,
+      "first_row": [
+        1618456080000,
+        6267398,
+        6273460,
+        6266001,
+        6271401,
+        2070341
+      ],
+      "last_row": [
+        1618459440000,
+        6310418,
+        6316705,
+        6310000,
+        6314999,
+        2321470
+      ]
+    }
+  },
+  "results": []
+}

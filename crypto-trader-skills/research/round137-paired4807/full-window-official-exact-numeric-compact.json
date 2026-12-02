@@ -1,0 +1,404 @@
+{
+  "strategy_id": 4807,
+  "engine_sha256": "10759660cb8d8979176908703326e8e2a83d9f25edc31e11e0b22330f7d3b483",
+  "document_sha256": "ad0bc27bd7f17da91b102207736ded174081ddccd08b749997f70094242df436",
+  "code_sha256": "49011090fefe430b2c37c522b7637b4af8849c1d482a6e6f864a5342f8607434",
+  "feed_manifest_sha256": "120ebb6c01af2209d3060cc2c6b382a458819bb0074bafc3bf2ab799550efb5e",
+  "scope": "Exact authored source in FMZ local simulation, with independent public HTX and OKX tape feeds and offline URL callback.",
+  "funded": {
+    "btc": 2,
+    "usdt": 15000,
+    "fee_maker_pct": 0.15,
+    "fee_taker_pct": 0.2
+  },
+  "parameters": {
+    "jizhun": 1,
+    "fanwei": 5,
+    "maxliang": 0.5,
+    "xianbijia": 6000,
+    "lirun": 1,
+    "zhanghushu": 12
+  },
+  "start": 1796216400000,
+  "end": 1796217360000,
+  "available": {
+    "HTX": 1796217359817,
+    "OKX": 1796217359992
+  },
+  "requests": [
+    "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&symbol=BTC_USDT&eid=HTX&depth=5&trades=0&custom=0&period=60000&from=1796156400&to=1796217360",
+    "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&symbol=BTC_USDT&eid=OKX&depth=5&trades=0&custom=0&period=60000&from=1796156400&to=1796217360"
+  ],
+  "operation_count": 4761,
+  "order_call_count": 280,
+  "runtime_native_submission_log_count": 0,
+  "venue_counts": {
+    "HTX": {
+      "requests": 140,
+      "buy": 90,
+      "sell": 50,
+      "logged_native_order_ids": 0,
+      "false_direct_acknowledgments": 0
+    },
+    "OKX": {
+      "requests": 140,
+      "buy": 50,
+      "sell": 90,
+      "logged_native_order_ids": 0,
+      "false_direct_acknowledgments": 0
+    }
+  },
+  "order_call_trace_sha256": "59d8606ad1961da9ca326c5c2c8c36057c3856e44354d002a0450462174fe7ae",
+  "runtime_native_orders_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "first_minute_order_calls_match": true,
+  "first_orders": [
+    {
+      "venue": "HTX",
+      "method": "Buy",
+      "args": [
+        60034.61,
+        0.02
+      ],
+      "async": true,
+      "start": 1796216401400,
+      "end": 1796216401600,
+      "wait_type": "function"
+    },
+    {
+      "venue": "OKX",
+      "method": "Sell",
+      "args": [
+        60031.619999999995,
+        0.02
+      ],
+      "async": false,
+      "start": 1796216401600,
+      "end": 1796216401800,
+      "result": 1
+    }
+  ],
+  "last_orders": [
+    {
+      "venue": "HTX",
+      "method": "Buy",
+      "args": [
+        59820.53,
+        0.41618094083333335
+      ],
+      "async": true,
+      "start": 1796216779819,
+      "end": 1796216780019,
+      "wait_type": "function"
+    },
+    {
+      "venue": "OKX",
+      "method": "Sell",
+      "args": [
+        59818.44,
+        0.44
+      ],
+      "async": false,
+      "start": 1796216780019,
+      "end": 1796216780219,
+      "result": 140
+    }
+  ],
+  "authored_log_count": 25882,
+  "engine_runtime_logs_returned": 10000,
+  "terminal_operations": [
+    {
+      "venue": "HTX",
+      "method": "GetOrders",
+      "args": [],
+      "async": false,
+      "start": 1796217358419,
+      "end": 1796217358619,
+      "result": [
+        {
+          "Id": 140,
+          "Time": 1796216780019,
+          "Price": 59820.53,
+          "Amount": 0.416181,
+          "DealAmount": 0,
+          "AvgPrice": 0,
+          "Type": 0,
+          "Offset": 0,
+          "Status": 0,
+          "Symbol": "BTC_USDT"
+        }
+      ]
+    },
+    {
+      "venue": "HTX",
+      "method": "GetAccount",
+      "args": [],
+      "async": true,
+      "start": 1796217358619,
+      "end": 1796217358819,
+      "wait_type": "function",
+      "wait_start": 1796217359019,
+      "wait_end": 1796217359019,
+      "result": {
+        "Balance": 14592.08008785476,
+        "FrozenBalance": 24945.96033192186,
+        "Stocks": 1.574168,
+        "FrozenStocks": 0,
+        "Equity": 0,
+        "UPnL": 0
+      }
+    },
+    {
+      "venue": "OKX",
+      "method": "GetAccount",
+      "args": [],
+      "async": true,
+      "start": 1796217358819,
+      "end": 1796217359019,
+      "wait_type": "function",
+      "wait_start": 1796217359019,
+      "wait_end": 1796217359019,
+      "result": {
+        "Balance": 88410.8386244929,
+        "FrozenBalance": 0,
+        "Stocks": 0.75410488,
+        "FrozenStocks": 0,
+        "Equity": 0,
+        "UPnL": 0
+      }
+    },
+    {
+      "venue": "HTX",
+      "method": "GetOrders",
+      "args": [],
+      "async": false,
+      "start": 1796217359019,
+      "end": 1796217359219,
+      "result": [
+        {
+          "Id": 140,
+          "Time": 1796216780019,
+          "Price": 59820.53,
+          "Amount": 0.416181,
+          "DealAmount": 0,
+          "AvgPrice": 0,
+          "Type": 0,
+          "Offset": 0,
+          "Status": 0,
+          "Symbol": "BTC_USDT"
+        }
+      ]
+    },
+    {
+      "venue": "HTX",
+      "method": "GetAccount",
+      "args": [],
+      "async": true,
+      "start": 1796217359219,
+      "end": 1796217359419,
+      "wait_type": "function",
+      "wait_start": 1796217359619,
+      "wait_end": 1796217359619,
+      "result": {
+        "Balance": 14592.08008785476,
+        "FrozenBalance": 24945.96033192186,
+        "Stocks": 1.574168,
+        "FrozenStocks": 0,
+        "Equity": 0,
+        "UPnL": 0
+      }
+    },
+    {
+      "venue": "OKX",
+      "method": "GetAccount",
+      "args": [],
+      "async": true,
+      "start": 1796217359419,
+      "end": 1796217359619,
+      "wait_type": "function",
+      "wait_start": 1796217359619,
+      "wait_end": 1796217359619,
+      "result": {
+        "Balance": 88410.8386244929,
+        "FrozenBalance": 0,
+        "Stocks": 0.75410488,
+        "FrozenStocks": 0,
+        "Equity": 0,
+        "UPnL": 0
+      }
+    },
+    {
+      "venue": "HTX",
+      "method": "GetOrders",
+      "args": [],
+      "async": false,
+      "start": 1796217359619,
+      "end": 1796217359819,
+      "result": [
+        {
+          "Id": 140,
+          "Time": 1796216780019,
+          "Price": 59820.53,
+          "Amount": 0.416181,
+          "DealAmount": 0,
+          "AvgPrice": 0,
+          "Type": 0,
+          "Offset": 0,
+          "Status": 0,
+          "Symbol": "BTC_USDT"
+        }
+      ]
+    },
+    {
+      "venue": "HTX",
+      "method": "GetAccount",
+      "args": [],
+      "async": true,
+      "start": 1796217359819
+    }
+  ],
+  "reason": "FMZ native EOF",
+  "engine_finished": true,
+  "engine_time": 1796217360000,
+  "engine_status": 2,
+  "first_snapshot": [
+    1796216400000,
+    [
+      {
+        "Assets": [
+          {
+            "Amount": 2,
+            "Commission": 0,
+            "Currency": "BTC",
+            "FrozenAmount": 0,
+            "Initial": 2
+          },
+          {
+            "Amount": 15000,
+            "Commission": 0,
+            "Currency": "USDT",
+            "FrozenAmount": 0,
+            "Initial": 15000
+          }
+        ],
+        "BaseCurrency": "BTC",
+        "Id": "HTX",
+        "MarginCurrency": "USDT",
+        "PnL": 0,
+        "QuoteCurrency": "USDT",
+        "Symbols": {
+          "BTC_USDT": {
+            "Last": 60006.93,
+            "TradeStatus": {
+              "BuyDealAmount": 0,
+              "BuyOrderCount": 0,
+              "SellDealAmount": 0,
+              "SellOrderCount": 0
+            }
+          }
+        },
+        "Utilization": 0
+      },
+      {
+        "Assets": [
+          {
+            "Amount": 2,
+            "Commission": 0,
+            "Currency": "BTC",
+            "FrozenAmount": 0,
+            "Initial": 2
+          },
+          {
+            "Amount": 15000,
+            "Commission": 0,
+            "Currency": "USDT",
+            "FrozenAmount": 0,
+            "Initial": 15000
+          }
+        ],
+        "BaseCurrency": "BTC",
+        "Id": "OKX",
+        "MarginCurrency": "USDT",
+        "PnL": 0,
+        "QuoteCurrency": "USDT",
+        "Symbols": {},
+        "Utilization": 0
+      }
+    ]
+  ],
+  "terminal_snapshot": [
+    1796217360000,
+    [
+      {
+        "Assets": [
+          {
+            "Amount": 1.574168,
+            "Commission": 0,
+            "Currency": "BTC",
+            "FrozenAmount": 0,
+            "Initial": 2
+          },
+          {
+            "Amount": 14592.08008785476,
+            "Commission": 1021.25084154338,
+            "Currency": "USDT",
+            "FrozenAmount": 24945.96033192186,
+            "Initial": 15000
+          }
+        ],
+        "BaseCurrency": "BTC",
+        "Id": "HTX",
+        "MarginCurrency": "USDT",
+        "PnL": -1001.23378022338,
+        "QuoteCurrency": "USDT",
+        "Symbols": {
+          "BTC_USDT": {
+            "Last": 59975,
+            "TradeStatus": {
+              "BuyDealAmount": 4.085388,
+              "BuyOrderCount": 90,
+              "SellDealAmount": 4.51122,
+              "SellOrderCount": 50
+            }
+          }
+        },
+        "Utilization": 1.70261828
+      },
+      {
+        "Assets": [
+          {
+            "Amount": 0.75410488,
+            "Commission": 0,
+            "Currency": "BTC",
+            "FrozenAmount": 0,
+            "Initial": 2
+          },
+          {
+            "Amount": 88410.8386244929,
+            "Commission": 1115.529571545096,
+            "Currency": "USDT",
+            "FrozenAmount": 0,
+            "Initial": 15000
+          }
+        ],
+        "BaseCurrency": "BTC",
+        "Id": "OKX",
+        "MarginCurrency": "USDT",
+        "PnL": -1285.806579011096,
+        "QuoteCurrency": "USDT",
+        "Symbols": {
+          "BTC_USDT": {
+            "Last": 59954.2,
+            "TradeStatus": {
+              "BuyDealAmount": 4.06842428,
+              "BuyOrderCount": 50,
+              "SellDealAmount": 5.3143194,
+              "SellOrderCount": 90
+            }
+          }
+        },
+        "Utilization": 4.979776346900267
+      }
+    ]
+  ],
+  "per_order_fill_table_provided": false
+}

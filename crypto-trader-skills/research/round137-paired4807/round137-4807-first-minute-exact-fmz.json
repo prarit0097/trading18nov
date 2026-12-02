@@ -1,0 +1,106 @@
+{
+  "round": 137,
+  "id": 4807,
+  "coverage": [
+    [
+      4807,
+      "Pending \u00b7 exact dual-venue simulator replay leaves open orders and unmatched inventory",
+      "The unchanged source ran on native public HTX and OKX BTC/USDT captures for December 2, 2026 13:00\u201313:01 UTC. FMZ recognized 46 order submissions. Both initial simulated legs filled, with 4.8026492 USDT combined fees. Later orders and unbalanced inventory remained at cutoff. No complete result for the fixed successor-market configuration."
+    ]
+  ],
+  "results": [],
+  "source": "https://www.fmz.com/strategy/30573",
+  "official_engine": "https://github.com/fmzquant/backtest_javascript/tree/342baf9e74fdf83f3ef0b4c010200b1c3ddb9924",
+  "execution_clock": [
+    "2026-12-02T13:00:00.000+00:00",
+    "2026-12-02T13:01:00.000+00:00"
+  ],
+  "funding_and_simulated_fees": {
+    "btc": 2,
+    "usdt": 15000,
+    "fee_maker_pct": "0.15",
+    "fee_taker_pct": "0.2"
+  },
+  "numeric_author_parameters": {
+    "jizhun": 1,
+    "fanwei": 5,
+    "maxliang": "0.5",
+    "xianbijia": 6000,
+    "lirun": 1,
+    "zhanghushu": 12
+  },
+  "numeric_comparison": "All 46 requests, every instrumented API observation, and all native order records and venue snapshots are identical to the earlier boolean harness.",
+  "source_port_protocol": {
+    "venue_roles": "Current HTX and OKX spot, with per-venue offline account funding. Historical deployment and BTC/CNY fills remain distinct.",
+    "time": "Raw exchange snapshots and prints become eligible by collector receipt clocks, preserving order within each venue feed. Native FMZ exchanges advance the simulation clock by their normal request delays. The prior interception adapter\u2019s independently modeled delays are different.",
+    "quantity": "Converter retains 3 levels. One HTX depth amount and one HTX print quantity were rounded down to HTX venue precision. OKX source quantities remain exact.",
+    "orders": "Native engine normalizes limits and models full fills when its rules match. Native submission logs identify every order but lack complete per-order fill detail. The initial pair was re-run with identical calls and queried through GetOrder in an isolated diagnostic fork.",
+    "ports": "The FMZ trading source and strategy entry point were unchanged. No remote accounts, live orders or order acknowledgments."
+  },
+  "initial_pair_fork": {
+    "legs": [
+      {
+        "venue": "HTX",
+        "side": "buy",
+        "order_id": 1,
+        "ack_time_utc": "2026-12-02T13:00:01.600+00:00",
+        "normalized_limit_usdt": "60034.61",
+        "modeled_fill_price_usdt": "60034.03",
+        "filled_btc": "0.02",
+        "fee_usdt": "2.4013612",
+        "notional_usdt": "1200.6806"
+      },
+      {
+        "venue": "OKX",
+        "side": "sell",
+        "order_id": 1,
+        "ack_time_utc": "2026-12-02T13:00:01.800+00:00",
+        "normalized_limit_usdt": "60031.6",
+        "modeled_fill_price_usdt": "60032.2",
+        "filled_btc": "0.02",
+        "fee_usdt": "2.401288",
+        "notional_usdt": "1200.644"
+      }
+    ],
+    "gross_usdt": "-0.0366",
+    "fee_usdt": "4.8026492",
+    "quote_delta_after_fees_usdt": "-4.8392492"
+  },
+  "terminal_full_minute": {
+    "orders_recognized": 46,
+    "quote_fees_usdt": "122.81312007943",
+    "btc_inventory_change_including_frozen": "-0.05456427",
+    "venues": {
+      "HTX": {
+        "model_bought_btc": "0.225",
+        "model_sold_btc": "0.29",
+        "submitted_buys": 14,
+        "submitted_sells": 9,
+        "available_btc": "1.905",
+        "frozen_btc": "0.03",
+        "available_usdt": "18095.9297521",
+        "frozen_usdt": "750.02543175",
+        "total_usdt_commission": "61.74204115"
+      },
+      "OKX": {
+        "model_bought_btc": "0.26",
+        "model_sold_btc": "0.24956427",
+        "submitted_buys": 9,
+        "submitted_sells": 14,
+        "available_btc": "1.95043573",
+        "frozen_btc": "0.06",
+        "available_usdt": "13545.74483578557",
+        "frozen_usdt": "749.77155",
+        "total_usdt_commission": "61.07107892943"
+      }
+    }
+  },
+  "proofs": {
+    "run-exact-dual-4807.cjs": "70fa8afa3f50ba207c0605560b7ef5f2a5b3587c625dc689fb021b572637b278",
+    "probe-initial-pair-4807.cjs": "469b6b4e866744feff11cdceab1b13738a5fa643c2c1c7888e30f5a62e63e024",
+    "first-minute-official-exact-numeric.json": "738721c6d857ca87ef3d0dab5ef40161b40d8ace5e4b1047941cb1fa7a35fe22",
+    "initial-pair-probe-numeric.json": "b49fea8085136edbcece1170e62f1b975bfe23b86fc722ac4e51da919f936e96",
+    "first-minute/engine-feed-manifest.json": "e19dfdad902bdabfb3cbd45fb98a566a514ac4b85d04a8b118cda9aa768ddae5",
+    "analyze-first-minute.py": "ee7df30085dcf6ca715dcd3dcadfa685d510902d1414488fcaab41b8b055e20f"
+  }
+}

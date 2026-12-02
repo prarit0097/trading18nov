@@ -1,0 +1,76 @@
+{
+  "plan": {
+    "start_ms": 1796216400000,
+    "end_ms": 1796217360000,
+    "window_ms": 960000,
+    "strategy_id": 4807,
+    "purpose": "Public quote and print input for the pinned strategy's separate HTX/OKX BTC/USDT successor-market test",
+    "public_book_levels": 5,
+    "fills_in_capture": false,
+    "byte_cap_per_tape": 12582912,
+    "collector_sha256": "5e302792a601c6b4a457a8695649a415927ff56c14d6a419fa00980d15c33762"
+  },
+  "receipts": [
+    {
+      "venue": "HTX",
+      "endpoint": "wss://api.huobi.pro/ws",
+      "subscriptions": [
+        {
+          "sub": "market.btcusdt.depth.step0",
+          "id": "book"
+        },
+        {
+          "sub": "market.btcusdt.trade.detail",
+          "id": "prints"
+        }
+      ],
+      "counts": {
+        "pre_depth": 28,
+        "pre_trade": 8,
+        "depth": 817,
+        "trade": 153
+      },
+      "errors": [],
+      "maximum_book_receive_gap_ms": 8795,
+      "first_book_receive_ms": 1796216400821,
+      "last_book_receive_ms": 1796217359817,
+      "first_book_event_ms": 1796216402004,
+      "last_book_event_ms": 1796217360018,
+      "archive_bytes": 368121,
+      "sha256": "09f38af0f4e5f0d2821218d7ca1d46f2f241384380c8823cc48b7cfa380b53e4"
+    },
+    {
+      "venue": "OKX",
+      "endpoint": "wss://ws.okx.com/ws/v5/public",
+      "subscriptions": [
+        {
+          "op": "subscribe",
+          "args": [
+            {
+              "channel": "books5",
+              "instId": "BTC-USDT"
+            },
+            {
+              "channel": "trades",
+              "instId": "BTC-USDT"
+            }
+          ]
+        }
+      ],
+      "counts": {
+        "pre_depth": 141,
+        "pre_trade": 52,
+        "depth": 7589,
+        "trade": 2759
+      },
+      "errors": [],
+      "maximum_book_receive_gap_ms": 8517,
+      "first_book_receive_ms": 1796216400097,
+      "last_book_receive_ms": 1796217359992,
+      "first_book_event_ms": 1796216401305,
+      "last_book_event_ms": 1796217361202,
+      "archive_bytes": 4672846,
+      "sha256": "d12e416c6801fa018a2f4b4466e46368d0a89e906199250f67684017669adddf"
+    }
+  ]
+}

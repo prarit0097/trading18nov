@@ -1,0 +1,274 @@
+{
+  "schema_version": 1,
+  "round": 136,
+  "coverage": [
+    [
+      5661,
+      "Pending \u00b7 FMZ resolves XBTUSDM but April 2020 history is unavailable",
+      "FMZ\u2019s XBT_USD.swap resolves to legacy XBTUSDM. April 2020 1m, 5m and 8h candles returned zero rows and real ticks failed. The same contract has a working recent candle control. The original Kitchen response, settings and order lifecycle remain unresolved."
+    ]
+  ],
+  "results": [],
+  "authored": {
+    "source_url": "https://www.fmz.com/strategy/207155",
+    "pinned_document_sha256": "e307a45a73eb6d86b29c69c00161a9961068133405bb0dfacf40942184dc1559",
+    "production_kitchen": "https://kitchen.kumex.com/kumex-kline/history",
+    "sandbox_kitchen": "https://kitchen-sdb.kumex.com/kumex-kline/history",
+    "requirements": "The source reads configuration for symbol and resolution, asks for 35 bars and requires Kitchen s=ok and an exact terminal timestamp before consuming the c/t/h/l arrays."
+  },
+  "anchor": {
+    "utc": "2020-04-06T06:30:12Z",
+    "sequence": 612212133,
+    "symbol": "XBTUSDM",
+    "prior_reference": "round135-kumex/round135-5661-legacy-sequence-recovery.json",
+    "raw_cassette_url": "https://raw.githubusercontent.com/coingecko/cryptoexchange/14718abbb70de7ea1750eaf1b9ec4505b1210eb9/spec/cassettes/vcr_cassettes/Kumex/integration_specs_fetch_order_book.yml"
+  },
+  "reference": {
+    "venue_guide": "https://www.fmz.com/syntax-guide/exchanges/cex/kucoin",
+    "history_guide": "https://www.fmz.com/user-guide/backtesting-system/backtest-modes-and-order-matching",
+    "finding": "The connector guide accepts BTC and XBT spellings. The hosted q.fmz history endpoint resolved only the XBT spelling in these trials. It reports XBTUSDM metadata with a 0.1 price tick and one USD per contract."
+  },
+  "checks": {
+    "early-xbt-alias-tick": {
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Futures_KuCoin&depth=3&trades=1&custom=0&period=1000&symbol=XBT_USD.swap&from=1586154575&to=1586154635",
+      "status": 500,
+      "bytes": 284,
+      "sha256": "ee1d3db0e2bd72caf4f46009dc0f529d69f0c12b949060ec89f16aec496bc682",
+      "body": "code: 60, message: Unknown table expression identifier 'market.futures_kucoin_swap'"
+    },
+    "early-xbt-alias-1m": {
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Futures_KuCoin&depth=3&trades=0&custom=0&period=60000&symbol=XBT_USD.swap&from=1586153700&to=1586155500",
+      "status": 200,
+      "bytes": 434,
+      "sha256": "8df8caed228954406624ed30046c4e159379530f36222918663260f2047dc666",
+      "schema": [
+        "time",
+        "open",
+        "high",
+        "low",
+        "close",
+        "vol"
+      ],
+      "rows": 0,
+      "detail": {
+        "eid": "Futures_KuCoin",
+        "symbol": "XBT_USD.swap",
+        "alias": "XBTUSDM",
+        "contractType": "swap",
+        "priceTick": 0.1,
+        "volumeTick": 1,
+        "volumeMultiple": 1
+      }
+    },
+    "early-xbt-alias-8h": {
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Futures_KuCoin&depth=3&trades=0&custom=0&period=28800000&symbol=XBT_USD.swap&from=1586125800&to=1586183400",
+      "status": 200,
+      "bytes": 435,
+      "sha256": "eb1422d02eea307b0869975cea0f6d7f89787cec762df94cf032dc3b81372b4b",
+      "schema": [
+        "time",
+        "open",
+        "high",
+        "low",
+        "close",
+        "vol"
+      ],
+      "rows": 0,
+      "detail": {
+        "eid": "Futures_KuCoin",
+        "symbol": "XBT_USD.swap",
+        "alias": "XBTUSDM",
+        "contractType": "swap",
+        "priceTick": 0.1,
+        "volumeTick": 1,
+        "volumeMultiple": 1
+      }
+    },
+    "june-xbt-alias-5m": {
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Futures_KuCoin&depth=3&trades=0&custom=0&period=300000&symbol=XBT_USD.swap&from=1593216000&to=1593219600",
+      "status": 200,
+      "bytes": 434,
+      "sha256": "ecb292b5baa149273de2f1305f00d584e010d0445d5251804bd25001a7edf985",
+      "schema": [
+        "time",
+        "open",
+        "high",
+        "low",
+        "close",
+        "vol"
+      ],
+      "rows": 0,
+      "detail": {
+        "eid": "Futures_KuCoin",
+        "symbol": "XBT_USD.swap",
+        "alias": "XBTUSDM",
+        "contractType": "swap",
+        "priceTick": 0.1,
+        "volumeTick": 1,
+        "volumeMultiple": 1
+      }
+    },
+    "september-xbt-alias-5m": {
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Futures_KuCoin&depth=3&trades=0&custom=0&period=300000&symbol=XBT_USD.swap&from=1600819200&to=1600822800",
+      "status": 200,
+      "bytes": 434,
+      "sha256": "2c2d6b63cb9f251f1755f775313e2a254fb48868e5b4337c2dfd728f54e0e40c",
+      "schema": [
+        "time",
+        "open",
+        "high",
+        "low",
+        "close",
+        "vol"
+      ],
+      "rows": 0,
+      "detail": {
+        "eid": "Futures_KuCoin",
+        "symbol": "XBT_USD.swap",
+        "alias": "XBTUSDM",
+        "contractType": "swap",
+        "priceTick": 0.1,
+        "volumeTick": 1,
+        "volumeMultiple": 1
+      }
+    },
+    "later-xbt-alias-5m": {
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Futures_KuCoin&depth=3&trades=0&custom=0&period=300000&symbol=XBT_USD.swap&from=1796090400&to=1796091300",
+      "status": 200,
+      "bytes": 630,
+      "sha256": "623d193fb644add716c5f58c0c826fbed341318480b676f7b68993f974fd3ea5",
+      "schema": [
+        "time",
+        "open",
+        "high",
+        "low",
+        "close",
+        "vol"
+      ],
+      "rows": 4,
+      "detail": {
+        "eid": "Futures_KuCoin",
+        "symbol": "XBT_USD.swap",
+        "alias": "XBTUSDM",
+        "contractType": "swap",
+        "priceTick": 0.1,
+        "volumeTick": 1,
+        "volumeMultiple": 1
+      },
+      "first": [
+        1796090400000,
+        592884,
+        595090,
+        592234,
+        595073,
+        3880
+      ],
+      "last": [
+        1796091300000,
+        596103,
+        599000,
+        596103,
+        598992,
+        4095
+      ],
+      "body_file": "later-xbt-alias-5m.json"
+    },
+    "later-xbt-alias-tick": {
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Futures_KuCoin&depth=3&trades=1&custom=0&period=1000&symbol=XBT_USD.swap&from=1796090400&to=1796090445",
+      "status": 500,
+      "bytes": 284,
+      "sha256": "7f92c2f46999d6674ce346aac0e2f4a85d14455e4a5f53f7fc899f205057a8eb",
+      "body": "code: 60, message: Unknown table expression identifier 'market.futures_kucoin_swap'"
+    },
+    "early-xbt-alias-5m": {
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Futures_KuCoin&depth=3&trades=0&custom=0&period=300000&symbol=XBT_USD.swap&from=1586152800&to=1586156400",
+      "status": 200,
+      "bytes": 435,
+      "sha256": "5b16885895ad804dd770360816f9df007b621ee6cea61074423e1c92a11523b7",
+      "schema": [
+        "time",
+        "open",
+        "high",
+        "low",
+        "close",
+        "vol"
+      ],
+      "rows": 0,
+      "detail": {
+        "eid": "Futures_KuCoin",
+        "symbol": "XBT_USD.swap",
+        "alias": "XBTUSDM",
+        "contractType": "swap",
+        "priceTick": 0.1,
+        "volumeTick": 1,
+        "volumeMultiple": 1
+      }
+    },
+    "early-5m": {
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Futures_KuCoin&depth=3&trades=0&custom=0&period=300000&symbol=BTC_USD.swap&from=1586152800&to=1586156400",
+      "status": 500,
+      "bytes": 38,
+      "sha256": "7adba94aa2f49ec52fe7d75f0065096782e76b48e3df2ff4e383bdfe451bda0d",
+      "body": "Futures_KuCoin.BTC_USD.swap not found"
+    },
+    "early-native-name-5m": {
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Futures_KuCoin&depth=3&trades=0&custom=0&period=300000&symbol=XBTUSDM&from=1586152800&to=1586156400",
+      "status": 500,
+      "bytes": 35,
+      "sha256": "4da962d08741d2b37c86c44e2f749e2a912c7f8f475e3d3e7e736b078a656497",
+      "body": "Futures_KuCoin.XBTUSDM not invalid"
+    },
+    "later-kucoin-spot-5m": {
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=KuCoin&depth=3&trades=0&custom=0&period=300000&symbol=BTC_USDT&from=1796090400&to=1796091300",
+      "status": 200,
+      "bytes": 601,
+      "sha256": "4de2256f442b43c933e5015578a2a169d534e7451841c4589694dad9b07333a7",
+      "schema": [
+        "time",
+        "open",
+        "high",
+        "low",
+        "close",
+        "vol"
+      ],
+      "rows": 4,
+      "detail": {
+        "eid": "KuCoin",
+        "symbol": "BTC_USDT",
+        "alias": "BTC-USDT",
+        "contractType": null,
+        "priceTick": 0.1,
+        "volumeTick": 1e-08,
+        "volumeMultiple": null
+      },
+      "first": [
+        1796090400000,
+        594016,
+        595860,
+        593620,
+        595825,
+        253744762
+      ],
+      "last": [
+        1796091300000,
+        596904,
+        600013,
+        596904,
+        599375,
+        1110210913
+      ]
+    },
+    "early-xbt-35bar-candidate-window": {
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Futures_KuCoin&depth=3&trades=0&custom=0&period=300000&symbol=XBT_USD.swap&from=1586143800&to=1586155200",
+      "status": 200,
+      "bytes": 434,
+      "sha256": "7a1b057f99f23faae22f93c58276ac687d0ba4f5bccc7b370a779867982afaf5",
+      "rows": 0,
+      "alias": "XBTUSDM",
+      "body_file": "early-xbt-35bar-witness.json"
+    }
+  },
+  "scope": "The XBTUSDM alias and recent candle payload verify a working same-contract candle route. An unavailable real-tick table was common to both periods. The sampled historical absence does not establish first available history, and the FMZ schema does not identify itself as a Kitchen response. Candidate five-minute coverage is consistent with prior research protocol. The deployment resolution and other settings remain unverified.",
+  "missing": "An attributable author configuration and archived Kitchen response, followed by causal native quote and print evidence and a matched order lifecycle including fees and funding.",
+  "observed_date_utc": "2026-12-02"
+}

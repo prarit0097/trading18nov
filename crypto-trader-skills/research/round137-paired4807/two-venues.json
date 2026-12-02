@@ -1,0 +1,61 @@
+{
+  "scope": "Offline two-venue routing control with existing captured order-book snapshots only. Clock uses capture receipt time, output depth uses archived instrument tick and quantity scales.",
+  "engine_sha256": "10759660cb8d8979176908703326e8e2a83d9f25edc31e11e0b22330f7d3b483",
+  "venues": {
+    "HTX": {
+      "metadata_sha256": "87808e6bf2fd1678cc07362b9170bb33c308af4f411087f964b9bc55757a950e",
+      "raw_sha256": "49a69030181cd5ef10caa906034c26ac502d31d70eea4c8c0ec14b6231cdf671",
+      "staged_input_sha256": "a23aa2c79f6b50e0bbd9bb2c89c69fb405fb01ef3a196129d896aa58ace41356",
+      "snapshots": 51,
+      "first_depth_clock_bid_ask": [
+        1796216400821,
+        60034.02,
+        60034.03
+      ]
+    },
+    "OKX": {
+      "metadata_sha256": "a2585c07819a5e41efa056e134b585645d55614755658c7c66073d0dcef6d921",
+      "raw_sha256": "ef07684f96b246eb46fb3c776081dd8a63f98f65b5ce2c91613476d6ff5abe16",
+      "staged_input_sha256": "d87bed914b64497a33182af5ef3d11cacb2dea76b00f53997de3a5f364898dba",
+      "snapshots": 490,
+      "first_depth_clock_bid_ask": [
+        1796216400097,
+        60032.2,
+        60032.3
+      ]
+    }
+  },
+  "queries": [
+    "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&symbol=BTC_USDT&eid=HTX&depth=5&trades=0&custom=0&period=60000&from=1796156400&to=1796216460",
+    "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&symbol=BTC_USDT&eid=OKX&depth=5&trades=0&custom=0&period=60000&from=1796156400&to=1796216460"
+  ],
+  "books": [
+    {
+      "venue": "HTX",
+      "bid": {
+        "Price": 60034.02,
+        "Amount": 0.169985
+      },
+      "ask": {
+        "Price": 60034.03,
+        "Amount": 0.028813
+      },
+      "virtual_time": 1796216400821,
+      "Go": "function"
+    },
+    {
+      "venue": "OKX",
+      "bid": {
+        "Price": 60032.2,
+        "Amount": 0.25202333
+      },
+      "ask": {
+        "Price": 60032.3,
+        "Amount": 0.37800255
+      },
+      "virtual_time": 1796216401021,
+      "Go": "function"
+    }
+  ],
+  "finished": true
+}
