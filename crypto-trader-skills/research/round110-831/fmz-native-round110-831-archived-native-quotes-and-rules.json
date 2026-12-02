@@ -1,0 +1,271 @@
+{
+  "strategy_id": 831,
+  "coverage": [
+    [
+      831,
+      "Pending · archived CoinEx quotes show six passive limit prices and venue rule mismatches",
+      "A native April 2021 all-market response shows positive bid/ask sizes on all six matched BCH pairs and a last trade inside every spread. The source's initial limit buys and sells would not cross that observed book. A December 2022 venue rules capture shows CET and XRP order minima above source thresholds, and listed fees four to six times the source assumption. The 2019 FMZ archive matches the pinned executable. Original settings, candle warmup, subsequent books, actual order and fee receipts remain absent."
+    ]
+  ],
+  "results": [],
+  "original_source": {
+    "public_fmz": "https://www.fmz.com/strategy/157366",
+    "pinned_source": "https://raw.githubusercontent.com/fmzquant/strategies/7853bb2bf262c4567ac238d3552d97f0e50cb801/RSI%E7%BB%9F%E8%AE%A1%E5%A5%97%E5%88%A9%E7%AD%96%E7%95%A5.md",
+    "pinned_markdown_sha256": "6e961cda6ce0aff8ebce453c43fb5be201d0602ad68b5265c22be06fa242e27f",
+    "normalized_published_executable_sha256": "fe44700e0efdff4e39e12f25c0999564a3b99e4f7f4041dbfe2061ab53e292ed",
+    "executable_lines": 352,
+    "2019_08_18_archive_matches_pinned_code": true,
+    "parameter_guide_link_in_archive": "https://www.pcclean.io/8cut",
+    "initial_order_price": "The first two buy call sites and both first sell call sites pass the sampled ticker Last as limit price. A separate market sell may follow an incomplete limit exit."
+  },
+  "market_schema": "https://docs.coinex.com/api/v1/spot/#acquire-all-market-statistics",
+  "public_capture_receipts": {
+    "fmz-20190818.html": {
+      "url": "https://web.archive.org/web/20190818120632id_/https://www.fmz.com/strategy/157366",
+      "sha256": "a66c2fb7612ca0023c93666c58728afed3abf33e6ac1bc8034a544da7989a534",
+      "bytes": 19277
+    },
+    "coinex-ticker-all-20210415.json": {
+      "url": "https://web.archive.org/web/20210415035956id_/https://api.coinex.com/v1/market/ticker/all",
+      "sha256": "bc432a914d670138cb047185308518871df2138edb924c764eef3cf8449b5cad",
+      "bytes": 97675
+    },
+    "coinex-market-info-20221228.json": {
+      "url": "https://web.archive.org/web/20221228063520id_/https://api.coinex.com/v1/market/info",
+      "sha256": "f415f55f8faad2ad36d449dd6d0d13416dd6a6ceda16cb352b5c7505373b3486",
+      "bytes": 187201
+    }
+  },
+  "april_2021_native_snapshot": {
+    "endpoint_server_time_utc": "2021-04-15T03:59:56.640000+00:00",
+    "matched_source_market_count": 6,
+    "snapshot_total_market_count": 442,
+    "matched_source_markets": {
+      "ETHBCH": {
+        "issuer_ticker": {
+          "vol": "724.53762742",
+          "low": "2.80840860",
+          "open": "2.90585297",
+          "high": "3.05339338",
+          "last": "3.03574774",
+          "buy": "3.02453738",
+          "buy_amount": "1.16300000",
+          "sell": "3.05055201",
+          "sell_amount": "0.26469776"
+        },
+        "spread_bch": "0.02601463",
+        "last_strictly_inside_spread": true,
+        "initial_limit_buy_price_bch": "3.03574774",
+        "initial_limit_sell_price_bch": "3.03574774",
+        "buy_price_reaches_ask": false,
+        "sell_price_reaches_bid": false
+      },
+      "XRPBCH": {
+        "issuer_ticker": {
+          "vol": "658562.44829667",
+          "low": "0.00204447",
+          "open": "0.00224627",
+          "high": "0.00238628",
+          "last": "0.00217461",
+          "buy": "0.00215292",
+          "buy_amount": "1198.00000000",
+          "sell": "0.00218436",
+          "sell_amount": "511.32732050"
+        },
+        "spread_bch": "0.00003144",
+        "last_strictly_inside_spread": true,
+        "initial_limit_buy_price_bch": "0.00217461",
+        "initial_limit_sell_price_bch": "0.00217461",
+        "buy_price_reaches_ask": false,
+        "sell_price_reaches_bid": false
+      },
+      "EOSBCH": {
+        "issuer_ticker": {
+          "vol": "214959.23145582",
+          "low": "0.00900324",
+          "open": "0.00980382",
+          "high": "0.00984192",
+          "last": "0.00933210",
+          "buy": "0.00926876",
+          "buy_amount": "480.20000000",
+          "sell": "0.00937519",
+          "sell_amount": "29.53007802"
+        },
+        "spread_bch": "0.00010643",
+        "last_strictly_inside_spread": true,
+        "initial_limit_buy_price_bch": "0.00933210",
+        "initial_limit_sell_price_bch": "0.00933210",
+        "buy_price_reaches_ask": false,
+        "sell_price_reaches_bid": false
+      },
+      "LTCBCH": {
+        "issuer_ticker": {
+          "vol": "2705.37419465",
+          "low": "0.31930257",
+          "open": "0.34338945",
+          "high": "0.34818116",
+          "last": "0.34086461",
+          "buy": "0.34057888",
+          "buy_amount": "3.24824372",
+          "sell": "0.34320821",
+          "sell_amount": "4.85000000"
+        },
+        "spread_bch": "0.00262933",
+        "last_strictly_inside_spread": true,
+        "initial_limit_buy_price_bch": "0.34086461",
+        "initial_limit_sell_price_bch": "0.34086461",
+        "buy_price_reaches_ask": false,
+        "sell_price_reaches_bid": false
+      },
+      "DASHBCH": {
+        "issuer_ticker": {
+          "vol": "10485.28886447",
+          "low": "0.35000000",
+          "open": "0.38154648",
+          "high": "0.39318039",
+          "last": "0.37719479",
+          "buy": "0.37487820",
+          "buy_amount": "1.68631260",
+          "sell": "0.37726585",
+          "sell_amount": "0.51269277"
+        },
+        "spread_bch": "0.00238765",
+        "last_strictly_inside_spread": true,
+        "initial_limit_buy_price_bch": "0.37719479",
+        "initial_limit_sell_price_bch": "0.37719479",
+        "buy_price_reaches_ask": false,
+        "sell_price_reaches_bid": false
+      },
+      "CETBCH": {
+        "issuer_ticker": {
+          "vol": "6672975.62827622",
+          "low": "0.00007223",
+          "open": "0.00009065",
+          "high": "0.00009117",
+          "last": "0.00008314",
+          "buy": "0.00008307",
+          "buy_amount": "5252.59658854",
+          "sell": "0.00008316",
+          "sell_amount": "2.56884687"
+        },
+        "spread_bch": "9E-8",
+        "last_strictly_inside_spread": true,
+        "initial_limit_buy_price_bch": "0.00008314",
+        "initial_limit_sell_price_bch": "0.00008314",
+        "buy_price_reaches_ask": false,
+        "sell_price_reaches_bid": false
+      }
+    },
+    "btcbch_absent": true,
+    "opposite_bchbtc_issuer_ticker": {
+      "vol": "3253.28306670",
+      "low": "0.01200911",
+      "open": "0.01273229",
+      "high": "0.01338205",
+      "last": "0.01291476",
+      "buy": "0.01290211",
+      "buy_amount": "4.42225085",
+      "sell": "0.01294750",
+      "sell_amount": "6.00000000"
+    },
+    "chronology_boundary": "One server-stamped response contains all markets, without independent instrument book-event timestamps. The passive-limit comparison conditions on that price and book and accepts no signals, execution or later exits. The observed bid/ask sizes are top level only."
+  },
+  "december_2022_native_market_rules": {
+    "archive_capture_utc": "2022-12-28T06:35:20Z",
+    "matched_source_markets": {
+      "ETHBCH": {
+        "issuer_market_rule": {
+          "name": "ETHBCH",
+          "min_amount": "0.001",
+          "maker_fee_rate": "0.002",
+          "taker_fee_rate": "0.002",
+          "pricing_name": "BCH",
+          "pricing_decimal": 8,
+          "trading_name": "ETH",
+          "trading_decimal": 8
+        },
+        "source_minimum_base_quantity": "0.01",
+        "source_trigger_strictly_above_minimum": true,
+        "source_threshold_divided_by_venue_minimum": "1E+1",
+        "can_pass_source_minimum_and_miss_venue_minimum": false,
+        "source_fee_rate": "0.0005",
+        "issuer_maker_rate_over_source": "4",
+        "issuer_taker_rate_over_source": "4",
+        "decimal_places_match_source": true
+      },
+      "XRPBCH": {
+        "issuer_market_rule": {
+          "name": "XRPBCH",
+          "min_amount": "5",
+          "maker_fee_rate": "0.002",
+          "taker_fee_rate": "0.002",
+          "pricing_name": "BCH",
+          "pricing_decimal": 8,
+          "trading_name": "XRP",
+          "trading_decimal": 8
+        },
+        "source_minimum_base_quantity": "1",
+        "source_trigger_strictly_above_minimum": true,
+        "source_threshold_divided_by_venue_minimum": "0.2",
+        "can_pass_source_minimum_and_miss_venue_minimum": true,
+        "source_fee_rate": "0.0005",
+        "issuer_maker_rate_over_source": "4",
+        "issuer_taker_rate_over_source": "4",
+        "decimal_places_match_source": true
+      },
+      "LTCBCH": {
+        "issuer_market_rule": {
+          "name": "LTCBCH",
+          "min_amount": "0.05",
+          "maker_fee_rate": "0.002",
+          "taker_fee_rate": "0.002",
+          "pricing_name": "BCH",
+          "pricing_decimal": 8,
+          "trading_name": "LTC",
+          "trading_decimal": 8
+        },
+        "source_minimum_base_quantity": "0.1",
+        "source_trigger_strictly_above_minimum": true,
+        "source_threshold_divided_by_venue_minimum": "2",
+        "can_pass_source_minimum_and_miss_venue_minimum": false,
+        "source_fee_rate": "0.0005",
+        "issuer_maker_rate_over_source": "4",
+        "issuer_taker_rate_over_source": "4",
+        "decimal_places_match_source": true
+      },
+      "CETBCH": {
+        "issuer_market_rule": {
+          "name": "CETBCH",
+          "min_amount": "50",
+          "maker_fee_rate": "0.003",
+          "taker_fee_rate": "0.003",
+          "pricing_name": "BCH",
+          "pricing_decimal": 8,
+          "trading_name": "CET",
+          "trading_decimal": 8
+        },
+        "source_minimum_base_quantity": "1",
+        "source_trigger_strictly_above_minimum": true,
+        "source_threshold_divided_by_venue_minimum": "0.02",
+        "can_pass_source_minimum_and_miss_venue_minimum": true,
+        "source_fee_rate": "0.0005",
+        "issuer_maker_rate_over_source": "6",
+        "issuer_taker_rate_over_source": "6",
+        "decimal_places_match_source": true
+      }
+    },
+    "btcbch_absent": true,
+    "opposite_bchbtc_issuer_rule": {
+      "name": "BCHBTC",
+      "min_amount": "0.01",
+      "maker_fee_rate": "0.002",
+      "taker_fee_rate": "0.002",
+      "pricing_name": "BTC",
+      "pricing_decimal": 8,
+      "trading_name": "BCH",
+      "trading_decimal": 8
+    },
+    "scope": "Venue rule rates are listed market rates. The user account tier, actual fees, venue rules on the April 2021 quote date and the 2019 author run remain unverified."
+  },
+  "missing_requirements": "A configured pair and timeframe with causal warmup candles, continuous quotes and actual matched opening, exit and fee evidence. BTCBCH historical availability on the author date is still unresolved."
+}

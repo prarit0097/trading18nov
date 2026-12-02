@@ -1,0 +1,924 @@
+{
+  "strategy_id": 4629,
+  "coverage": [
+    [
+      4629,
+      "Pending · Automatic ETH closure on dated quotes under a modeled fill",
+      "The unchanged 24-coin index and one-way IOC rules produce a conditional short opening and full opposite close on the November 2021 tape under all four tested delays. An independent partial-fill ledger confirms the first close. FMZ host JSON, signed timestamp handling and original portfolio startup remain unverified."
+    ]
+  ],
+  "results": [],
+  "november_1_validation_utc": [
+    "2021-11-01T00:00:00+00:00",
+    "2021-11-01T02:00:00+00:00"
+  ],
+  "inputs": {
+    "quote_slice_manifest_sha256": "d57932b126418588688b99d3bbc990e21f103c7e74272c398e72e5ab8b3254cb",
+    "exact_source_trace_sha256": "978383a9b16434d73b9e105eb7d9157f5565d51f2ba21fcdff607e8680f33ab6",
+    "pinned_source_sha256": "68054f6cd423202ba1912c49a4c5626c734f2d9327eaab8e6841e66244e62bd6",
+    "published_executable_sha256": "eb429c868590b130a968bfde09e3b32552a9f9405a64b48ea7d2c97031e53484"
+  },
+  "source_boundary": {
+    "same_symbol_rotation": "A short reduces through BUY when target minus signed ask-value is >=20 and diff > -0.5. A long reduces through SELL when target minus signed bid-value is <= -20 and diff < 0.5.",
+    "zero_target": "At the dated first close quote, 0.004 ETH marks to 17.26 USDT, so a zero target still leaves the position open. The actual +3.45 USDT target moves the gap to 20.71 USDT and generated a 0.004 ETH order.",
+    "qualifiers": "Frozen public defaults, newly initialized archival index, 1,000 USDT artificial one-way flat seed, other coins provide index inputs but their orders remain inert, visible L1 capacity only.",
+    "unverified_admission": "Original source does not import json although UpdateAccount requires it. Source sends a decimal timestamp to FMZ Go/IO, while Binance takes LONG. No 2021 host proof was found for global json nor any overwrite of that supplied timestamp. Published FMZ adapter timestamp injection is generic.",
+    "post_2023_rule": "Binance changed ETHUSDT minimum notional from 5 to 20 USDT on 2023-11-02. The earlier rule was used here. 2021 native trades corroborate executable grids but do not supply a venue-admission receipt."
+  },
+  "references": {
+    "strategy": "https://www.fmz.com/strategy/322094",
+    "quote_schema": "https://docs.tardis.dev/downloadable-csv-files/data-types",
+    "quote_archive_pattern": "https://datasets.tardis.dev/v1/binance-futures/quotes/2021/11/01/{SYMBOL}USDT.csv.gz",
+    "september_2021_binance_base_taker_0.04_percent": "https://www.binance.com/en-IN/blog/futures/421499824684902239",
+    "issuer_ETH_min_notional_change": "https://www.binance.com/en/support/announcement/detail/e4384cba297a4bd2a154be644d5d76f9",
+    "binance_signed_IoC_schema": "https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/New-Order",
+    "fmz_staff_timestamp_injection": "https://www.fmz.com/bbs-topic/9931",
+    "nov_2021_native_aggTrades": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2021-11-01.zip",
+    "nov_2021_native_funding": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2021-11.zip"
+  },
+  "native_funding": {
+    "sha256": "d9a7e22a237717f23d4b0505f14613359b7ea7831b23a78653a891cbbe3d521c",
+    "utc_day_first_three": [
+      {
+        "calc_time": "1635724800009",
+        "funding_interval_hours": "8",
+        "last_funding_rate": "0.00024088"
+      },
+      {
+        "calc_time": "1635753600014",
+        "funding_interval_hours": "8",
+        "last_funding_rate": "0.00013798"
+      },
+      {
+        "calc_time": "1635782400001",
+        "funding_interval_hours": "8",
+        "last_funding_rate": "0.00026687"
+      }
+    ],
+    "charge_in_modeled_nonflat_interval": "0"
+  },
+  "native_trades": {
+    "sha256": "1c89a5b103d5e6ca09b02d4ee16c36e171936f6b9e59e7b82a7651421605763f",
+    "archive_rows_in_window": 60017,
+    "minimum_observed_quantity": "0.001",
+    "observed_quantity_0.004": true,
+    "observed_price_increment_0.01": true,
+    "trade_witness_within_250ms_each_decision": {
+      "2021-11-01T00:02:45+00:00": {
+        "count": 10,
+        "min_price": "4287.00",
+        "max_price": "4287.38",
+        "quantities_observed": [
+          "0.003",
+          "0.012",
+          "0.035",
+          "0.123",
+          "0.250",
+          "0.273",
+          "0.494",
+          "1.015",
+          "1.433",
+          "6.067"
+        ],
+        "modeled_prices_with_an_independent_nearby_trade_print": [
+          "4287.37"
+        ]
+      },
+      "2021-11-01T00:33:20+00:00": {
+        "count": 3,
+        "min_price": "4317.15",
+        "max_price": "4317.29",
+        "quantities_observed": [
+          "0.002",
+          "0.363",
+          "2.680"
+        ],
+        "modeled_prices_with_an_independent_nearby_trade_print": [
+          "4317.15"
+        ]
+      },
+      "2021-11-01T00:47:00+00:00": {
+        "count": 1,
+        "min_price": "4305.69",
+        "max_price": "4305.69",
+        "quantities_observed": [
+          "0.002"
+        ],
+        "modeled_prices_with_an_independent_nearby_trade_print": []
+      },
+      "2021-11-01T00:47:05+00:00": {
+        "count": 7,
+        "min_price": "4306.82",
+        "max_price": "4307.22",
+        "quantities_observed": [
+          "0.035",
+          "0.080",
+          "0.180",
+          "0.202",
+          "0.345",
+          "0.644"
+        ],
+        "modeled_prices_with_an_independent_nearby_trade_print": [
+          "4306.82"
+        ]
+      },
+      "2021-11-01T00:47:30+00:00": {
+        "count": 2,
+        "min_price": "4305.59",
+        "max_price": "4305.59",
+        "quantities_observed": [
+          "0.002"
+        ],
+        "modeled_prices_with_an_independent_nearby_trade_print": []
+      },
+      "2021-11-01T00:57:55+00:00": {
+        "count": 12,
+        "min_price": "4314.45",
+        "max_price": "4315.07",
+        "quantities_observed": [
+          "0.003",
+          "0.010",
+          "0.039",
+          "0.080",
+          "0.173",
+          "0.207",
+          "0.236",
+          "0.237",
+          "1.000",
+          "1.312",
+          "3.281"
+        ],
+        "modeled_prices_with_an_independent_nearby_trade_print": [
+          "4315.06"
+        ]
+      },
+      "2021-11-01T00:58:00+00:00": {
+        "count": 0,
+        "min_price": null,
+        "max_price": null,
+        "quantities_observed": [],
+        "modeled_prices_with_an_independent_nearby_trade_print": []
+      },
+      "2021-11-01T01:20:05+00:00": {
+        "count": 1,
+        "min_price": "4315.70",
+        "max_price": "4315.70",
+        "quantities_observed": [
+          "0.916"
+        ],
+        "modeled_prices_with_an_independent_nearby_trade_print": []
+      },
+      "2021-11-01T01:42:05+00:00": {
+        "count": 1,
+        "min_price": "4303.70",
+        "max_price": "4303.70",
+        "quantities_observed": [
+          "0.100"
+        ],
+        "modeled_prices_with_an_independent_nearby_trade_print": []
+      }
+    }
+  },
+  "independent_lot_reconciliation": [
+    {
+      "delay_ms": 0,
+      "partial_l1": false,
+      "terminal_qty": "-0.004",
+      "fills": [
+        {
+          "utc": "2021-11-01T00:02:45+00:00",
+          "side": "SELL",
+          "limit": "4287.37",
+          "quantity": "0.004",
+          "visible_book_price": "4287.37",
+          "visible_book_amount": "5.48",
+          "relay_us": 1635724964939375,
+          "exchange_us": 1635724964934000,
+          "outcome": "full",
+          "position_after": "-0.004"
+        },
+        {
+          "utc": "2021-11-01T00:33:20+00:00",
+          "side": "BUY",
+          "limit": "4317.3",
+          "quantity": "0.004",
+          "visible_book_price": "4317.3",
+          "visible_book_amount": "2.372",
+          "relay_us": 1635726799965198,
+          "exchange_us": 1635726799957000,
+          "outcome": "full",
+          "position_after": "0.000"
+        },
+        {
+          "utc": "2021-11-01T00:47:05+00:00",
+          "side": "BUY",
+          "limit": "4306.82",
+          "quantity": "0.004",
+          "visible_book_price": "4306.82",
+          "visible_book_amount": "0.345",
+          "relay_us": 1635727624948979,
+          "exchange_us": 1635727624944000,
+          "outcome": "full",
+          "position_after": "0.004"
+        },
+        {
+          "utc": "2021-11-01T00:57:55+00:00",
+          "side": "SELL",
+          "limit": "4315.06",
+          "quantity": "0.004",
+          "visible_book_price": "4315.06",
+          "visible_book_amount": "0.173",
+          "relay_us": 1635728274897760,
+          "exchange_us": 1635728274890000,
+          "outcome": "full",
+          "position_after": "0.000"
+        },
+        {
+          "utc": "2021-11-01T01:42:05+00:00",
+          "side": "SELL",
+          "limit": "4303.69",
+          "quantity": "0.004",
+          "visible_book_price": "4303.69",
+          "visible_book_amount": "0.173",
+          "relay_us": 1635730924981614,
+          "exchange_us": 1635730924976000,
+          "outcome": "full",
+          "position_after": "-0.004"
+        }
+      ],
+      "matched_lots": [
+        {
+          "entry_utc": "2021-11-01T00:02:45+00:00",
+          "close_utc": "2021-11-01T00:33:20+00:00",
+          "initial_side": "SELL",
+          "quantity": "0.004",
+          "entry_price": "4287.37",
+          "close_price": "4317.3",
+          "gross": "-0.11972",
+          "matched_fees": "0.013767472",
+          "net": "-0.133487472"
+        },
+        {
+          "entry_utc": "2021-11-01T00:47:05+00:00",
+          "close_utc": "2021-11-01T00:57:55+00:00",
+          "initial_side": "BUY",
+          "quantity": "0.004",
+          "entry_price": "4306.82",
+          "close_price": "4315.06",
+          "gross": "0.03296",
+          "matched_fees": "0.013795008",
+          "net": "0.019164992"
+        }
+      ],
+      "full_flattenings": 2,
+      "total_fees_including_open_lot": "0.034448384",
+      "eth_midpoint_max_drawdown": "0.180400000"
+    },
+    {
+      "delay_ms": 25,
+      "partial_l1": false,
+      "terminal_qty": "-0.004",
+      "fills": [
+        {
+          "utc": "2021-11-01T00:02:45+00:00",
+          "side": "SELL",
+          "limit": "4287.37",
+          "quantity": "0.004",
+          "visible_book_price": "4287.37",
+          "visible_book_amount": "7.724",
+          "relay_us": 1635724965000913,
+          "exchange_us": 1635724964993000,
+          "outcome": "full",
+          "position_after": "-0.004"
+        },
+        {
+          "utc": "2021-11-01T00:33:20+00:00",
+          "side": "BUY",
+          "limit": "4317.3",
+          "quantity": "0.004",
+          "visible_book_price": "4317.3",
+          "visible_book_amount": "2.372",
+          "relay_us": 1635726800006582,
+          "exchange_us": 1635726799999000,
+          "outcome": "full",
+          "position_after": "0.000"
+        },
+        {
+          "utc": "2021-11-01T00:47:30+00:00",
+          "side": "BUY",
+          "limit": "4305.6",
+          "quantity": "0.004",
+          "visible_book_price": "4305.6",
+          "visible_book_amount": "15.119",
+          "relay_us": 1635727650018272,
+          "exchange_us": 1635727650012000,
+          "outcome": "full",
+          "position_after": "0.004"
+        },
+        {
+          "utc": "2021-11-01T00:57:55+00:00",
+          "side": "SELL",
+          "limit": "4315.06",
+          "quantity": "0.004",
+          "visible_book_price": "4315.06",
+          "visible_book_amount": "0.173",
+          "relay_us": 1635728275021043,
+          "exchange_us": 1635728275015000,
+          "outcome": "full",
+          "position_after": "0.000"
+        },
+        {
+          "utc": "2021-11-01T01:42:05+00:00",
+          "side": "SELL",
+          "limit": "4303.69",
+          "quantity": "0.004",
+          "visible_book_price": "4303.69",
+          "visible_book_amount": "0.173",
+          "relay_us": 1635730925018067,
+          "exchange_us": 1635730925010000,
+          "outcome": "full",
+          "position_after": "-0.004"
+        }
+      ],
+      "matched_lots": [
+        {
+          "entry_utc": "2021-11-01T00:02:45+00:00",
+          "close_utc": "2021-11-01T00:33:20+00:00",
+          "initial_side": "SELL",
+          "quantity": "0.004",
+          "entry_price": "4287.37",
+          "close_price": "4317.3",
+          "gross": "-0.11972",
+          "matched_fees": "0.013767472",
+          "net": "-0.133487472"
+        },
+        {
+          "entry_utc": "2021-11-01T00:47:30+00:00",
+          "close_utc": "2021-11-01T00:57:55+00:00",
+          "initial_side": "BUY",
+          "quantity": "0.004",
+          "entry_price": "4305.6",
+          "close_price": "4315.06",
+          "gross": "0.03784",
+          "matched_fees": "0.013793056",
+          "net": "0.024046944"
+        }
+      ],
+      "full_flattenings": 2,
+      "total_fees_including_open_lot": "0.034446432",
+      "eth_midpoint_max_drawdown": "0.180400000"
+    },
+    {
+      "delay_ms": 100,
+      "partial_l1": false,
+      "terminal_qty": "-0.004",
+      "fills": [
+        {
+          "utc": "2021-11-01T00:02:45+00:00",
+          "side": "SELL",
+          "limit": "4287.37",
+          "quantity": "0.004",
+          "visible_book_price": "4287.37",
+          "visible_book_amount": "7.713",
+          "relay_us": 1635724965070205,
+          "exchange_us": 1635724965049000,
+          "outcome": "full",
+          "position_after": "-0.004"
+        },
+        {
+          "utc": "2021-11-01T00:33:20+00:00",
+          "side": "BUY",
+          "limit": "4317.3",
+          "quantity": "0.004",
+          "visible_book_price": "4317.3",
+          "visible_book_amount": "2.372",
+          "relay_us": 1635726800070862,
+          "exchange_us": 1635726800065000,
+          "outcome": "full",
+          "position_after": "0.000"
+        },
+        {
+          "utc": "2021-11-01T00:47:30+00:00",
+          "side": "BUY",
+          "limit": "4305.6",
+          "quantity": "0.004",
+          "visible_book_price": "4305.6",
+          "visible_book_amount": "15.119",
+          "relay_us": 1635727650051278,
+          "exchange_us": 1635727650045000,
+          "outcome": "full",
+          "position_after": "0.004"
+        },
+        {
+          "utc": "2021-11-01T00:57:55+00:00",
+          "side": "SELL",
+          "limit": "4315.06",
+          "quantity": "0.004",
+          "visible_book_price": "4315.06",
+          "visible_book_amount": "0.173",
+          "relay_us": 1635728275021043,
+          "exchange_us": 1635728275015000,
+          "outcome": "full",
+          "position_after": "0.000"
+        },
+        {
+          "utc": "2021-11-01T01:42:05+00:00",
+          "side": "SELL",
+          "limit": "4303.69",
+          "quantity": "0.004",
+          "visible_book_price": "4303.69",
+          "visible_book_amount": "0.173",
+          "relay_us": 1635730925083058,
+          "exchange_us": 1635730925076000,
+          "outcome": "full",
+          "position_after": "-0.004"
+        }
+      ],
+      "matched_lots": [
+        {
+          "entry_utc": "2021-11-01T00:02:45+00:00",
+          "close_utc": "2021-11-01T00:33:20+00:00",
+          "initial_side": "SELL",
+          "quantity": "0.004",
+          "entry_price": "4287.37",
+          "close_price": "4317.3",
+          "gross": "-0.11972",
+          "matched_fees": "0.013767472",
+          "net": "-0.133487472"
+        },
+        {
+          "entry_utc": "2021-11-01T00:47:30+00:00",
+          "close_utc": "2021-11-01T00:57:55+00:00",
+          "initial_side": "BUY",
+          "quantity": "0.004",
+          "entry_price": "4305.6",
+          "close_price": "4315.06",
+          "gross": "0.03784",
+          "matched_fees": "0.013793056",
+          "net": "0.024046944"
+        }
+      ],
+      "full_flattenings": 2,
+      "total_fees_including_open_lot": "0.034446432",
+      "eth_midpoint_max_drawdown": "0.180400000"
+    },
+    {
+      "delay_ms": 250,
+      "partial_l1": false,
+      "terminal_qty": "-0.004",
+      "fills": [
+        {
+          "utc": "2021-11-01T00:02:45+00:00",
+          "side": "SELL",
+          "limit": "4287.37",
+          "quantity": "0.004",
+          "visible_book_price": "4287.37",
+          "visible_book_amount": "1.115",
+          "relay_us": 1635724965158510,
+          "exchange_us": 1635724965150000,
+          "outcome": "full",
+          "position_after": "-0.004"
+        },
+        {
+          "utc": "2021-11-01T00:33:20+00:00",
+          "side": "BUY",
+          "limit": "4317.3",
+          "quantity": "0.004",
+          "visible_book_price": "4317.15",
+          "visible_book_amount": "4.656",
+          "relay_us": 1635726800208415,
+          "exchange_us": 1635726800201000,
+          "outcome": "full",
+          "position_after": "0.000"
+        },
+        {
+          "utc": "2021-11-01T00:47:30+00:00",
+          "side": "BUY",
+          "limit": "4305.6",
+          "quantity": "0.004",
+          "visible_book_price": "4305.6",
+          "visible_book_amount": "15.296",
+          "relay_us": 1635727650230576,
+          "exchange_us": 1635727650225000,
+          "outcome": "full",
+          "position_after": "0.004"
+        },
+        {
+          "utc": "2021-11-01T00:58:00+00:00",
+          "side": "SELL",
+          "limit": "4314.7",
+          "quantity": "0.004",
+          "visible_book_price": "4314.7",
+          "visible_book_amount": "0.127",
+          "relay_us": 1635728279924919,
+          "exchange_us": 1635728279919000,
+          "outcome": "full",
+          "position_after": "0.000"
+        },
+        {
+          "utc": "2021-11-01T01:42:05+00:00",
+          "side": "SELL",
+          "limit": "4303.69",
+          "quantity": "0.004",
+          "visible_book_price": "4303.69",
+          "visible_book_amount": "0.173",
+          "relay_us": 1635730925220394,
+          "exchange_us": 1635730925214000,
+          "outcome": "full",
+          "position_after": "-0.004"
+        }
+      ],
+      "matched_lots": [
+        {
+          "entry_utc": "2021-11-01T00:02:45+00:00",
+          "close_utc": "2021-11-01T00:33:20+00:00",
+          "initial_side": "SELL",
+          "quantity": "0.004",
+          "entry_price": "4287.37",
+          "close_price": "4317.15",
+          "gross": "-0.11912",
+          "matched_fees": "0.013767232",
+          "net": "-0.132887232"
+        },
+        {
+          "entry_utc": "2021-11-01T00:47:30+00:00",
+          "close_utc": "2021-11-01T00:58:00+00:00",
+          "initial_side": "BUY",
+          "quantity": "0.004",
+          "entry_price": "4305.6",
+          "close_price": "4314.7",
+          "gross": "0.0364",
+          "matched_fees": "0.01379248",
+          "net": "0.02260752"
+        }
+      ],
+      "full_flattenings": 2,
+      "total_fees_including_open_lot": "0.034445616",
+      "eth_midpoint_max_drawdown": "0.180400000"
+    },
+    {
+      "delay_ms": 0,
+      "partial_l1": true,
+      "terminal_qty": "-0.004",
+      "fills": [
+        {
+          "utc": "2021-11-01T00:02:45+00:00",
+          "side": "SELL",
+          "limit": "4287.37",
+          "quantity": "0.004",
+          "visible_book_price": "4287.37",
+          "visible_book_amount": "5.48",
+          "relay_us": 1635724964939375,
+          "exchange_us": 1635724964934000,
+          "outcome": "full",
+          "position_after": "-0.004"
+        },
+        {
+          "utc": "2021-11-01T00:33:20+00:00",
+          "side": "BUY",
+          "limit": "4317.3",
+          "quantity": "0.004",
+          "visible_book_price": "4317.3",
+          "visible_book_amount": "2.372",
+          "relay_us": 1635726799965198,
+          "exchange_us": 1635726799957000,
+          "outcome": "full",
+          "position_after": "0.000"
+        },
+        {
+          "utc": "2021-11-01T00:47:00+00:00",
+          "side": "BUY",
+          "limit": "4305.72",
+          "quantity": "0.004",
+          "visible_book_price": "4305.72",
+          "visible_book_amount": "0.002",
+          "relay_us": 1635727619988289,
+          "exchange_us": 1635727619982000,
+          "outcome": "partial",
+          "position_after": "0.002"
+        },
+        {
+          "utc": "2021-11-01T01:20:05+00:00",
+          "side": "SELL",
+          "limit": "4315.69",
+          "quantity": "0.004",
+          "visible_book_price": "4315.69",
+          "visible_book_amount": "0.002",
+          "relay_us": 1635729604973267,
+          "exchange_us": 1635729604968000,
+          "outcome": "partial",
+          "position_after": "0.000"
+        },
+        {
+          "utc": "2021-11-01T01:42:05+00:00",
+          "side": "SELL",
+          "limit": "4303.69",
+          "quantity": "0.004",
+          "visible_book_price": "4303.69",
+          "visible_book_amount": "0.173",
+          "relay_us": 1635730924981614,
+          "exchange_us": 1635730924976000,
+          "outcome": "full",
+          "position_after": "-0.004"
+        }
+      ],
+      "matched_lots": [
+        {
+          "entry_utc": "2021-11-01T00:02:45+00:00",
+          "close_utc": "2021-11-01T00:33:20+00:00",
+          "initial_side": "SELL",
+          "quantity": "0.004",
+          "entry_price": "4287.37",
+          "close_price": "4317.3",
+          "gross": "-0.11972",
+          "matched_fees": "0.013767472",
+          "net": "-0.133487472"
+        },
+        {
+          "entry_utc": "2021-11-01T00:47:00+00:00",
+          "close_utc": "2021-11-01T01:20:05+00:00",
+          "initial_side": "BUY",
+          "quantity": "0.002",
+          "entry_price": "4305.72",
+          "close_price": "4315.69",
+          "gross": "0.01994",
+          "matched_fees": "0.006897128",
+          "net": "0.013042872"
+        }
+      ],
+      "full_flattenings": 2,
+      "total_fees_including_open_lot": "0.027550504",
+      "eth_midpoint_max_drawdown": "0.180400000"
+    },
+    {
+      "delay_ms": 25,
+      "partial_l1": true,
+      "terminal_qty": "-0.004",
+      "fills": [
+        {
+          "utc": "2021-11-01T00:02:45+00:00",
+          "side": "SELL",
+          "limit": "4287.37",
+          "quantity": "0.004",
+          "visible_book_price": "4287.37",
+          "visible_book_amount": "7.724",
+          "relay_us": 1635724965000913,
+          "exchange_us": 1635724964993000,
+          "outcome": "full",
+          "position_after": "-0.004"
+        },
+        {
+          "utc": "2021-11-01T00:33:20+00:00",
+          "side": "BUY",
+          "limit": "4317.3",
+          "quantity": "0.004",
+          "visible_book_price": "4317.3",
+          "visible_book_amount": "2.372",
+          "relay_us": 1635726800006582,
+          "exchange_us": 1635726799999000,
+          "outcome": "full",
+          "position_after": "0.000"
+        },
+        {
+          "utc": "2021-11-01T00:47:00+00:00",
+          "side": "BUY",
+          "limit": "4305.72",
+          "quantity": "0.004",
+          "visible_book_price": "4305.72",
+          "visible_book_amount": "0.002",
+          "relay_us": 1635727619988289,
+          "exchange_us": 1635727619982000,
+          "outcome": "partial",
+          "position_after": "0.002"
+        },
+        {
+          "utc": "2021-11-01T01:20:05+00:00",
+          "side": "SELL",
+          "limit": "4315.69",
+          "quantity": "0.004",
+          "visible_book_price": "4315.69",
+          "visible_book_amount": "0.002",
+          "relay_us": 1635729604973267,
+          "exchange_us": 1635729604968000,
+          "outcome": "partial",
+          "position_after": "0.000"
+        },
+        {
+          "utc": "2021-11-01T01:42:05+00:00",
+          "side": "SELL",
+          "limit": "4303.69",
+          "quantity": "0.004",
+          "visible_book_price": "4303.69",
+          "visible_book_amount": "0.173",
+          "relay_us": 1635730925018067,
+          "exchange_us": 1635730925010000,
+          "outcome": "full",
+          "position_after": "-0.004"
+        }
+      ],
+      "matched_lots": [
+        {
+          "entry_utc": "2021-11-01T00:02:45+00:00",
+          "close_utc": "2021-11-01T00:33:20+00:00",
+          "initial_side": "SELL",
+          "quantity": "0.004",
+          "entry_price": "4287.37",
+          "close_price": "4317.3",
+          "gross": "-0.11972",
+          "matched_fees": "0.013767472",
+          "net": "-0.133487472"
+        },
+        {
+          "entry_utc": "2021-11-01T00:47:00+00:00",
+          "close_utc": "2021-11-01T01:20:05+00:00",
+          "initial_side": "BUY",
+          "quantity": "0.002",
+          "entry_price": "4305.72",
+          "close_price": "4315.69",
+          "gross": "0.01994",
+          "matched_fees": "0.006897128",
+          "net": "0.013042872"
+        }
+      ],
+      "full_flattenings": 2,
+      "total_fees_including_open_lot": "0.027550504",
+      "eth_midpoint_max_drawdown": "0.180400000"
+    },
+    {
+      "delay_ms": 100,
+      "partial_l1": true,
+      "terminal_qty": "-0.004",
+      "fills": [
+        {
+          "utc": "2021-11-01T00:02:45+00:00",
+          "side": "SELL",
+          "limit": "4287.37",
+          "quantity": "0.004",
+          "visible_book_price": "4287.37",
+          "visible_book_amount": "7.713",
+          "relay_us": 1635724965070205,
+          "exchange_us": 1635724965049000,
+          "outcome": "full",
+          "position_after": "-0.004"
+        },
+        {
+          "utc": "2021-11-01T00:33:20+00:00",
+          "side": "BUY",
+          "limit": "4317.3",
+          "quantity": "0.004",
+          "visible_book_price": "4317.3",
+          "visible_book_amount": "2.372",
+          "relay_us": 1635726800070862,
+          "exchange_us": 1635726800065000,
+          "outcome": "full",
+          "position_after": "0.000"
+        },
+        {
+          "utc": "2021-11-01T00:47:00+00:00",
+          "side": "BUY",
+          "limit": "4305.72",
+          "quantity": "0.004",
+          "visible_book_price": "4305.72",
+          "visible_book_amount": "0.002",
+          "relay_us": 1635727620092042,
+          "exchange_us": 1635727620084000,
+          "outcome": "partial",
+          "position_after": "0.002"
+        },
+        {
+          "utc": "2021-11-01T01:20:05+00:00",
+          "side": "SELL",
+          "limit": "4315.69",
+          "quantity": "0.004",
+          "visible_book_price": "4315.69",
+          "visible_book_amount": "0.002",
+          "relay_us": 1635729605081375,
+          "exchange_us": 1635729605074000,
+          "outcome": "partial",
+          "position_after": "0.000"
+        },
+        {
+          "utc": "2021-11-01T01:42:05+00:00",
+          "side": "SELL",
+          "limit": "4303.69",
+          "quantity": "0.004",
+          "visible_book_price": "4303.69",
+          "visible_book_amount": "0.173",
+          "relay_us": 1635730925083058,
+          "exchange_us": 1635730925076000,
+          "outcome": "full",
+          "position_after": "-0.004"
+        }
+      ],
+      "matched_lots": [
+        {
+          "entry_utc": "2021-11-01T00:02:45+00:00",
+          "close_utc": "2021-11-01T00:33:20+00:00",
+          "initial_side": "SELL",
+          "quantity": "0.004",
+          "entry_price": "4287.37",
+          "close_price": "4317.3",
+          "gross": "-0.11972",
+          "matched_fees": "0.013767472",
+          "net": "-0.133487472"
+        },
+        {
+          "entry_utc": "2021-11-01T00:47:00+00:00",
+          "close_utc": "2021-11-01T01:20:05+00:00",
+          "initial_side": "BUY",
+          "quantity": "0.002",
+          "entry_price": "4305.72",
+          "close_price": "4315.69",
+          "gross": "0.01994",
+          "matched_fees": "0.006897128",
+          "net": "0.013042872"
+        }
+      ],
+      "full_flattenings": 2,
+      "total_fees_including_open_lot": "0.027550504",
+      "eth_midpoint_max_drawdown": "0.180400000"
+    },
+    {
+      "delay_ms": 250,
+      "partial_l1": true,
+      "terminal_qty": "-0.002",
+      "fills": [
+        {
+          "utc": "2021-11-01T00:02:45+00:00",
+          "side": "SELL",
+          "limit": "4287.37",
+          "quantity": "0.004",
+          "visible_book_price": "4287.37",
+          "visible_book_amount": "1.115",
+          "relay_us": 1635724965158510,
+          "exchange_us": 1635724965150000,
+          "outcome": "full",
+          "position_after": "-0.004"
+        },
+        {
+          "utc": "2021-11-01T00:33:20+00:00",
+          "side": "BUY",
+          "limit": "4317.3",
+          "quantity": "0.004",
+          "visible_book_price": "4317.15",
+          "visible_book_amount": "4.656",
+          "relay_us": 1635726800208415,
+          "exchange_us": 1635726800201000,
+          "outcome": "full",
+          "position_after": "0.000"
+        },
+        {
+          "utc": "2021-11-01T00:47:00+00:00",
+          "side": "BUY",
+          "limit": "4305.72",
+          "quantity": "0.004",
+          "visible_book_price": "4305.72",
+          "visible_book_amount": "0.002",
+          "relay_us": 1635727620092042,
+          "exchange_us": 1635727620084000,
+          "outcome": "partial",
+          "position_after": "0.002"
+        },
+        {
+          "utc": "2021-11-01T01:20:05+00:00",
+          "side": "SELL",
+          "limit": "4315.69",
+          "quantity": "0.004",
+          "visible_book_price": "4315.69",
+          "visible_book_amount": "3.94",
+          "relay_us": 1635729605248112,
+          "exchange_us": 1635729605243000,
+          "outcome": "full",
+          "position_after": "-0.002"
+        }
+      ],
+      "matched_lots": [
+        {
+          "entry_utc": "2021-11-01T00:02:45+00:00",
+          "close_utc": "2021-11-01T00:33:20+00:00",
+          "initial_side": "SELL",
+          "quantity": "0.004",
+          "entry_price": "4287.37",
+          "close_price": "4317.15",
+          "gross": "-0.11912",
+          "matched_fees": "0.013767232",
+          "net": "-0.132887232"
+        },
+        {
+          "entry_utc": "2021-11-01T00:47:00+00:00",
+          "close_utc": "2021-11-01T01:20:05+00:00",
+          "initial_side": "BUY",
+          "quantity": "0.002",
+          "entry_price": "4305.72",
+          "close_price": "4315.69",
+          "gross": "0.01994",
+          "matched_fees": "0.006897128",
+          "net": "0.013042872"
+        }
+      ],
+      "full_flattenings": 1,
+      "total_fees_including_open_lot": "0.024116912",
+      "eth_midpoint_max_drawdown": "0.180400000"
+    }
+  ]
+}

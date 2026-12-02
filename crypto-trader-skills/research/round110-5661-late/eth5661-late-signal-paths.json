@@ -1,0 +1,811 @@
+{
+  "id": 5661,
+  "source_document_sha256": "e307a45a73eb6d86b29c69c00161a9961068133405bb0dfacf40942184dc1559",
+  "source_python_sha256": "d08a1886a3f7ef568d1e8a1ad575cb9bfcf8079e0846139602102fb1b484cb06",
+  "protocol_sha256": "3a27009eaaff1047547b70689a5fd9abf97ba04259cdf69c1f8d172b1a8e347a",
+  "market": "ETHUSDTM",
+  "sessions": [
+    {
+      "date_utc": "2024-07-01",
+      "input": {
+        "date_utc": "2024-07-01",
+        "url": "https://datasets.tardis.dev/v1/kucoin-futures/trades/2024/07/01/ETHUSDTM.csv.gz",
+        "file": "2024-07-01.csv.gz",
+        "bytes": 927059,
+        "sha256": "dd33d2a402ac9e23e01f6674d2678aef7056dd858e7bba4e338a1b90625adf91"
+      },
+      "archive_validation": {
+        "rows": 82102,
+        "event_outside_session": 0,
+        "event_after_receipt": 0,
+        "nonempty_five_minute_buckets": 288,
+        "same_session_warmup_buckets": 30
+      },
+      "first_second_observations": 602,
+      "above_upper_observations": 0,
+      "below_lower_observations": 134,
+      "chronological_long_candidates_ignoring_earlier_orders": 0,
+      "can_be_the_first_long_count": 0,
+      "valid_flat_start_long_signal_paths": [],
+      "longs_blocked_by_earlier_flat_sell": [],
+      "potential_negative_size_short_exits_after_short_candidate": 0,
+      "first_upper": null,
+      "first_lower": {
+        "raw_price": "3492.65",
+        "price": "3492",
+        "low": "3492.05",
+        "high": "3523.87",
+        "width": "0.004535399491442278",
+        "observation_utc": "2024-07-01T04:25:00.823428+00:00",
+        "bar_open_utc": "2024-07-01T04:25:00+00:00"
+      }
+    },
+    {
+      "date_utc": "2024-08-01",
+      "input": {
+        "date_utc": "2024-08-01",
+        "url": "https://datasets.tardis.dev/v1/kucoin-futures/trades/2024/08/01/ETHUSDTM.csv.gz",
+        "file": "2024-08-01.csv.gz",
+        "bytes": 2534186,
+        "sha256": "a5222d8a6bcfdc7c11ef5533c6ed305a5c48aab23f88e8fb6968f569458ff7e8"
+      },
+      "archive_validation": {
+        "rows": 235900,
+        "event_outside_session": 0,
+        "event_after_receipt": 0,
+        "nonempty_five_minute_buckets": 288,
+        "same_session_warmup_buckets": 30
+      },
+      "first_second_observations": 1021,
+      "above_upper_observations": 10,
+      "below_lower_observations": 13,
+      "chronological_long_candidates_ignoring_earlier_orders": 130,
+      "can_be_the_first_long_count": 0,
+      "valid_flat_start_long_signal_paths": [],
+      "longs_blocked_by_earlier_flat_sell": [
+        {
+          "candidate": {
+            "raw_price": "3187.08",
+            "price": "3187",
+            "low": "3164.7",
+            "high": "3186.62",
+            "width": "0.0034512510785159735",
+            "observation_utc": "2024-08-01T09:10:00.665493+00:00",
+            "bar_open_utc": "2024-08-01T09:10:00+00:00"
+          },
+          "earlier_flat_sell": {
+            "raw_price": "3181.72",
+            "price": "3181",
+            "low": "3164.29",
+            "high": "3181.72",
+            "width": "0.0027466077109868777",
+            "observation_utc": "2024-08-01T08:35:00.363740+00:00",
+            "bar_open_utc": "2024-08-01T08:35:00+00:00"
+          },
+          "tested_first_float_above_candidate_width": "0.003451251078515974",
+          "admit_candidate_valve_must_exceed": "0.0034512510785159735",
+          "block_earlier_sell_valve_at_most": "0.0027466077109868777",
+          "exact_earlier_flat_calls": [
+            [
+              "ETHUSDTM",
+              "sell",
+              3.0,
+              1,
+              3181
+            ]
+          ],
+          "exact_candidate_flat_calls": [
+            [
+              "ETHUSDTM",
+              "buy",
+              3.0,
+              1,
+              3187
+            ]
+          ],
+          "exact_candidate_held_short_calls": [
+            [
+              "ETHUSDTM",
+              "buy",
+              3,
+              -1,
+              3187
+            ],
+            [
+              "ETHUSDTM",
+              "buy",
+              3.0,
+              1,
+              3187
+            ]
+          ]
+        },
+        {
+          "candidate": {
+            "raw_price": "3187.08",
+            "price": "3187",
+            "low": "3164.7",
+            "high": "3186.62",
+            "width": "0.0034512510785159735",
+            "observation_utc": "2024-08-01T09:10:00.665688+00:00",
+            "bar_open_utc": "2024-08-01T09:10:00+00:00"
+          },
+          "earlier_flat_sell": {
+            "raw_price": "3181.72",
+            "price": "3181",
+            "low": "3164.29",
+            "high": "3181.72",
+            "width": "0.0027466077109868777",
+            "observation_utc": "2024-08-01T08:35:00.363740+00:00",
+            "bar_open_utc": "2024-08-01T08:35:00+00:00"
+          },
+          "tested_first_float_above_candidate_width": "0.003451251078515974",
+          "admit_candidate_valve_must_exceed": "0.0034512510785159735",
+          "block_earlier_sell_valve_at_most": "0.0027466077109868777",
+          "exact_earlier_flat_calls": [
+            [
+              "ETHUSDTM",
+              "sell",
+              3.0,
+              1,
+              3181
+            ]
+          ],
+          "exact_candidate_flat_calls": [
+            [
+              "ETHUSDTM",
+              "buy",
+              3.0,
+              1,
+              3187
+            ]
+          ],
+          "exact_candidate_held_short_calls": [
+            [
+              "ETHUSDTM",
+              "buy",
+              3,
+              -1,
+              3187
+            ],
+            [
+              "ETHUSDTM",
+              "buy",
+              3.0,
+              1,
+              3187
+            ]
+          ]
+        },
+        {
+          "candidate": {
+            "raw_price": "3187.08",
+            "price": "3187",
+            "low": "3164.7",
+            "high": "3186.62",
+            "width": "0.0034512510785159735",
+            "observation_utc": "2024-08-01T09:10:00.665922+00:00",
+            "bar_open_utc": "2024-08-01T09:10:00+00:00"
+          },
+          "earlier_flat_sell": {
+            "raw_price": "3181.72",
+            "price": "3181",
+            "low": "3164.29",
+            "high": "3181.72",
+            "width": "0.0027466077109868777",
+            "observation_utc": "2024-08-01T08:35:00.363740+00:00",
+            "bar_open_utc": "2024-08-01T08:35:00+00:00"
+          },
+          "tested_first_float_above_candidate_width": "0.003451251078515974",
+          "admit_candidate_valve_must_exceed": "0.0034512510785159735",
+          "block_earlier_sell_valve_at_most": "0.0027466077109868777",
+          "exact_earlier_flat_calls": [
+            [
+              "ETHUSDTM",
+              "sell",
+              3.0,
+              1,
+              3181
+            ]
+          ],
+          "exact_candidate_flat_calls": [
+            [
+              "ETHUSDTM",
+              "buy",
+              3.0,
+              1,
+              3187
+            ]
+          ],
+          "exact_candidate_held_short_calls": [
+            [
+              "ETHUSDTM",
+              "buy",
+              3,
+              -1,
+              3187
+            ],
+            [
+              "ETHUSDTM",
+              "buy",
+              3.0,
+              1,
+              3187
+            ]
+          ]
+        },
+        {
+          "candidate": {
+            "raw_price": "3187.08",
+            "price": "3187",
+            "low": "3164.7",
+            "high": "3186.62",
+            "width": "0.0034512510785159735",
+            "observation_utc": "2024-08-01T09:10:00.666339+00:00",
+            "bar_open_utc": "2024-08-01T09:10:00+00:00"
+          },
+          "earlier_flat_sell": {
+            "raw_price": "3181.72",
+            "price": "3181",
+            "low": "3164.29",
+            "high": "3181.72",
+            "width": "0.0027466077109868777",
+            "observation_utc": "2024-08-01T08:35:00.363740+00:00",
+            "bar_open_utc": "2024-08-01T08:35:00+00:00"
+          },
+          "tested_first_float_above_candidate_width": "0.003451251078515974",
+          "admit_candidate_valve_must_exceed": "0.0034512510785159735",
+          "block_earlier_sell_valve_at_most": "0.0027466077109868777",
+          "exact_earlier_flat_calls": [
+            [
+              "ETHUSDTM",
+              "sell",
+              3.0,
+              1,
+              3181
+            ]
+          ],
+          "exact_candidate_flat_calls": [
+            [
+              "ETHUSDTM",
+              "buy",
+              3.0,
+              1,
+              3187
+            ]
+          ],
+          "exact_candidate_held_short_calls": [
+            [
+              "ETHUSDTM",
+              "buy",
+              3,
+              -1,
+              3187
+            ],
+            [
+              "ETHUSDTM",
+              "buy",
+              3.0,
+              1,
+              3187
+            ]
+          ]
+        },
+        {
+          "candidate": {
+            "raw_price": "3187.08",
+            "price": "3187",
+            "low": "3164.7",
+            "high": "3186.62",
+            "width": "0.0034512510785159735",
+            "observation_utc": "2024-08-01T09:10:00.666541+00:00",
+            "bar_open_utc": "2024-08-01T09:10:00+00:00"
+          },
+          "earlier_flat_sell": {
+            "raw_price": "3181.72",
+            "price": "3181",
+            "low": "3164.29",
+            "high": "3181.72",
+            "width": "0.0027466077109868777",
+            "observation_utc": "2024-08-01T08:35:00.363740+00:00",
+            "bar_open_utc": "2024-08-01T08:35:00+00:00"
+          },
+          "tested_first_float_above_candidate_width": "0.003451251078515974",
+          "admit_candidate_valve_must_exceed": "0.0034512510785159735",
+          "block_earlier_sell_valve_at_most": "0.0027466077109868777",
+          "exact_earlier_flat_calls": [
+            [
+              "ETHUSDTM",
+              "sell",
+              3.0,
+              1,
+              3181
+            ]
+          ],
+          "exact_candidate_flat_calls": [
+            [
+              "ETHUSDTM",
+              "buy",
+              3.0,
+              1,
+              3187
+            ]
+          ],
+          "exact_candidate_held_short_calls": [
+            [
+              "ETHUSDTM",
+              "buy",
+              3,
+              -1,
+              3187
+            ],
+            [
+              "ETHUSDTM",
+              "buy",
+              3.0,
+              1,
+              3187
+            ]
+          ]
+        },
+        {
+          "candidate": {
+            "raw_price": "3187.18",
+            "price": "3187",
+            "low": "3164.7",
+            "high": "3186.62",
+            "width": "0.0034512510785159735",
+            "observation_utc": "2024-08-01T09:10:00.666866+00:00",
+            "bar_open_utc": "2024-08-01T09:10:00+00:00"
+          },
+          "earlier_flat_sell": {
+            "raw_price": "3181.72",
+            "price": "3181",
+            "low": "3164.29",
+            "high": "3181.72",
+            "width": "0.0027466077109868777",
+            "observation_utc": "2024-08-01T08:35:00.363740+00:00",
+            "bar_open_utc": "2024-08-01T08:35:00+00:00"
+          },
+          "tested_first_float_above_candidate_width": "0.003451251078515974",
+          "admit_candidate_valve_must_exceed": "0.0034512510785159735",
+          "block_earlier_sell_valve_at_most": "0.0027466077109868777",
+          "exact_earlier_flat_calls": [
+            [
+              "ETHUSDTM",
+              "sell",
+              3.0,
+              1,
+              3181
+            ]
+          ],
+          "exact_candidate_flat_calls": [
+            [
+              "ETHUSDTM",
+              "buy",
+              3.0,
+              1,
+              3187
+            ]
+          ],
+          "exact_candidate_held_short_calls": [
+            [
+              "ETHUSDTM",
+              "buy",
+              3,
+              -1,
+              3187
+            ],
+            [
+              "ETHUSDTM",
+              "buy",
+              3.0,
+              1,
+              3187
+            ]
+          ]
+        },
+        {
+          "candidate": {
+            "raw_price": "3187.24",
+            "price": "3187",
+            "low": "3164.7",
+            "high": "3186.62",
+            "width": "0.0034512510785159735",
+            "observation_utc": "2024-08-01T09:10:00.883546+00:00",
+            "bar_open_utc": "2024-08-01T09:10:00+00:00"
+          },
+          "earlier_flat_sell": {
+            "raw_price": "3181.72",
+            "price": "3181",
+            "low": "3164.29",
+            "high": "3181.72",
+            "width": "0.0027466077109868777",
+            "observation_utc": "2024-08-01T08:35:00.363740+00:00",
+            "bar_open_utc": "2024-08-01T08:35:00+00:00"
+          },
+          "tested_first_float_above_candidate_width": "0.003451251078515974",
+          "admit_candidate_valve_must_exceed": "0.0034512510785159735",
+          "block_earlier_sell_valve_at_most": "0.0027466077109868777",
+          "exact_earlier_flat_calls": [
+            [
+              "ETHUSDTM",
+              "sell",
+              3.0,
+              1,
+              3181
+            ]
+          ],
+          "exact_candidate_flat_calls": [
+            [
+              "ETHUSDTM",
+              "buy",
+              3.0,
+              1,
+              3187
+            ]
+          ],
+          "exact_candidate_held_short_calls": [
+            [
+              "ETHUSDTM",
+              "buy",
+              3,
+              -1,
+              3187
+            ],
+            [
+              "ETHUSDTM",
+              "buy",
+              3.0,
+              1,
+              3187
+            ]
+          ]
+        },
+        {
+          "candidate": {
+            "raw_price": "3187.24",
+            "price": "3187",
+            "low": "3164.7",
+            "high": "3186.62",
+            "width": "0.0034512510785159735",
+            "observation_utc": "2024-08-01T09:10:00.883562+00:00",
+            "bar_open_utc": "2024-08-01T09:10:00+00:00"
+          },
+          "earlier_flat_sell": {
+            "raw_price": "3181.72",
+            "price": "3181",
+            "low": "3164.29",
+            "high": "3181.72",
+            "width": "0.0027466077109868777",
+            "observation_utc": "2024-08-01T08:35:00.363740+00:00",
+            "bar_open_utc": "2024-08-01T08:35:00+00:00"
+          },
+          "tested_first_float_above_candidate_width": "0.003451251078515974",
+          "admit_candidate_valve_must_exceed": "0.0034512510785159735",
+          "block_earlier_sell_valve_at_most": "0.0027466077109868777",
+          "exact_earlier_flat_calls": [
+            [
+              "ETHUSDTM",
+              "sell",
+              3.0,
+              1,
+              3181
+            ]
+          ],
+          "exact_candidate_flat_calls": [
+            [
+              "ETHUSDTM",
+              "buy",
+              3.0,
+              1,
+              3187
+            ]
+          ],
+          "exact_candidate_held_short_calls": [
+            [
+              "ETHUSDTM",
+              "buy",
+              3,
+              -1,
+              3187
+            ],
+            [
+              "ETHUSDTM",
+              "buy",
+              3.0,
+              1,
+              3187
+            ]
+          ]
+        },
+        {
+          "candidate": {
+            "raw_price": "3187.24",
+            "price": "3187",
+            "low": "3164.7",
+            "high": "3186.62",
+            "width": "0.0034512510785159735",
+            "observation_utc": "2024-08-01T09:10:00.883581+00:00",
+            "bar_open_utc": "2024-08-01T09:10:00+00:00"
+          },
+          "earlier_flat_sell": {
+            "raw_price": "3181.72",
+            "price": "3181",
+            "low": "3164.29",
+            "high": "3181.72",
+            "width": "0.0027466077109868777",
+            "observation_utc": "2024-08-01T08:35:00.363740+00:00",
+            "bar_open_utc": "2024-08-01T08:35:00+00:00"
+          },
+          "tested_first_float_above_candidate_width": "0.003451251078515974",
+          "admit_candidate_valve_must_exceed": "0.0034512510785159735",
+          "block_earlier_sell_valve_at_most": "0.0027466077109868777",
+          "exact_earlier_flat_calls": [
+            [
+              "ETHUSDTM",
+              "sell",
+              3.0,
+              1,
+              3181
+            ]
+          ],
+          "exact_candidate_flat_calls": [
+            [
+              "ETHUSDTM",
+              "buy",
+              3.0,
+              1,
+              3187
+            ]
+          ],
+          "exact_candidate_held_short_calls": [
+            [
+              "ETHUSDTM",
+              "buy",
+              3,
+              -1,
+              3187
+            ],
+            [
+              "ETHUSDTM",
+              "buy",
+              3.0,
+              1,
+              3187
+            ]
+          ]
+        },
+        {
+          "candidate": {
+            "raw_price": "3187.24",
+            "price": "3187",
+            "low": "3164.7",
+            "high": "3186.62",
+            "width": "0.0034512510785159735",
+            "observation_utc": "2024-08-01T09:10:00.883618+00:00",
+            "bar_open_utc": "2024-08-01T09:10:00+00:00"
+          },
+          "earlier_flat_sell": {
+            "raw_price": "3181.72",
+            "price": "3181",
+            "low": "3164.29",
+            "high": "3181.72",
+            "width": "0.0027466077109868777",
+            "observation_utc": "2024-08-01T08:35:00.363740+00:00",
+            "bar_open_utc": "2024-08-01T08:35:00+00:00"
+          },
+          "tested_first_float_above_candidate_width": "0.003451251078515974",
+          "admit_candidate_valve_must_exceed": "0.0034512510785159735",
+          "block_earlier_sell_valve_at_most": "0.0027466077109868777",
+          "exact_earlier_flat_calls": [
+            [
+              "ETHUSDTM",
+              "sell",
+              3.0,
+              1,
+              3181
+            ]
+          ],
+          "exact_candidate_flat_calls": [
+            [
+              "ETHUSDTM",
+              "buy",
+              3.0,
+              1,
+              3187
+            ]
+          ],
+          "exact_candidate_held_short_calls": [
+            [
+              "ETHUSDTM",
+              "buy",
+              3,
+              -1,
+              3187
+            ],
+            [
+              "ETHUSDTM",
+              "buy",
+              3.0,
+              1,
+              3187
+            ]
+          ]
+        }
+      ],
+      "potential_negative_size_short_exits_after_short_candidate": 10,
+      "first_upper": {
+        "raw_price": "3187.08",
+        "price": "3187",
+        "low": "3164.7",
+        "high": "3186.62",
+        "width": "0.0034512510785159735",
+        "observation_utc": "2024-08-01T09:10:00.665493+00:00",
+        "bar_open_utc": "2024-08-01T09:10:00+00:00"
+      },
+      "first_lower": {
+        "raw_price": "3090.99",
+        "price": "3090",
+        "low": "3090.36",
+        "high": "3133.35",
+        "width": "0.006907455520903092",
+        "observation_utc": "2024-08-01T17:45:00.275186+00:00",
+        "bar_open_utc": "2024-08-01T17:45:00+00:00"
+      }
+    },
+    {
+      "date_utc": "2024-09-01",
+      "input": {
+        "date_utc": "2024-09-01",
+        "url": "https://datasets.tardis.dev/v1/kucoin-futures/trades/2024/09/01/ETHUSDTM.csv.gz",
+        "file": "2024-09-01.csv.gz",
+        "bytes": 1799336,
+        "sha256": "6d2314cdf58b0e8369c7d4350c52c4c79864afcd78f4f4944e78d6e6c57b4630"
+      },
+      "archive_validation": {
+        "rows": 170573,
+        "event_outside_session": 0,
+        "event_after_receipt": 0,
+        "nonempty_five_minute_buckets": 288,
+        "same_session_warmup_buckets": 30
+      },
+      "first_second_observations": 829,
+      "above_upper_observations": 0,
+      "below_lower_observations": 3,
+      "chronological_long_candidates_ignoring_earlier_orders": 0,
+      "can_be_the_first_long_count": 0,
+      "valid_flat_start_long_signal_paths": [],
+      "longs_blocked_by_earlier_flat_sell": [],
+      "potential_negative_size_short_exits_after_short_candidate": 0,
+      "first_upper": null,
+      "first_lower": {
+        "raw_price": "2477.94",
+        "price": "2477",
+        "low": "2477.01",
+        "high": "2516.05",
+        "width": "0.007818852567363492",
+        "observation_utc": "2024-09-01T02:30:00.399176+00:00",
+        "bar_open_utc": "2024-09-01T02:30:00+00:00"
+      }
+    },
+    {
+      "date_utc": "2024-10-01",
+      "input": {
+        "date_utc": "2024-10-01",
+        "url": "https://datasets.tardis.dev/v1/kucoin-futures/trades/2024/10/01/ETHUSDTM.csv.gz",
+        "file": "2024-10-01.csv.gz",
+        "bytes": 3041486,
+        "sha256": "8de8a9575f00a4b1c52ab046bd58fd4774005431d69e283a25d6a597a6d38081"
+      },
+      "archive_validation": {
+        "rows": 299315,
+        "event_outside_session": 0,
+        "event_after_receipt": 0,
+        "nonempty_five_minute_buckets": 288,
+        "same_session_warmup_buckets": 30
+      },
+      "first_second_observations": 1211,
+      "above_upper_observations": 0,
+      "below_lower_observations": 9,
+      "chronological_long_candidates_ignoring_earlier_orders": 0,
+      "can_be_the_first_long_count": 0,
+      "valid_flat_start_long_signal_paths": [],
+      "longs_blocked_by_earlier_flat_sell": [],
+      "potential_negative_size_short_exits_after_short_candidate": 0,
+      "first_upper": null,
+      "first_lower": {
+        "raw_price": "2628.63",
+        "price": "2628",
+        "low": "2628.5",
+        "high": "2642.75",
+        "width": "0.002703343609200854",
+        "observation_utc": "2024-10-01T12:00:00.593751+00:00",
+        "bar_open_utc": "2024-10-01T12:00:00+00:00"
+      }
+    },
+    {
+      "date_utc": "2024-11-01",
+      "input": {
+        "date_utc": "2024-11-01",
+        "url": "https://datasets.tardis.dev/v1/kucoin-futures/trades/2024/11/01/ETHUSDTM.csv.gz",
+        "file": "2024-11-01.csv.gz",
+        "bytes": 2638728,
+        "sha256": "545f16a77e6d3b4825a846211ab058ef57fb9f35f5d0151159a397259ba8658c"
+      },
+      "archive_validation": {
+        "rows": 259268,
+        "event_outside_session": 0,
+        "event_after_receipt": 0,
+        "nonempty_five_minute_buckets": 288,
+        "same_session_warmup_buckets": 30
+      },
+      "first_second_observations": 1311,
+      "above_upper_observations": 0,
+      "below_lower_observations": 12,
+      "chronological_long_candidates_ignoring_earlier_orders": 0,
+      "can_be_the_first_long_count": 0,
+      "valid_flat_start_long_signal_paths": [],
+      "longs_blocked_by_earlier_flat_sell": [],
+      "potential_negative_size_short_exits_after_short_candidate": 0,
+      "first_upper": null,
+      "first_lower": {
+        "raw_price": "2500.85",
+        "price": "2500",
+        "low": "2500.36",
+        "high": "2516.83",
+        "width": "0.0032827140291676812",
+        "observation_utc": "2024-11-01T07:00:00.559223+00:00",
+        "bar_open_utc": "2024-11-01T07:00:00+00:00"
+      }
+    },
+    {
+      "date_utc": "2024-12-01",
+      "input": {
+        "date_utc": "2024-12-01",
+        "url": "https://datasets.tardis.dev/v1/kucoin-futures/trades/2024/12/01/ETHUSDTM.csv.gz",
+        "file": "2024-12-01.csv.gz",
+        "bytes": 2112543,
+        "sha256": "98a9c90b0f85636f6088bc80721e59cfea561a3d32609ca30e6d95fce4710801"
+      },
+      "archive_validation": {
+        "rows": 216342,
+        "event_outside_session": 0,
+        "event_after_receipt": 0,
+        "nonempty_five_minute_buckets": 288,
+        "same_session_warmup_buckets": 30
+      },
+      "first_second_observations": 649,
+      "above_upper_observations": 0,
+      "below_lower_observations": 1,
+      "chronological_long_candidates_ignoring_earlier_orders": 0,
+      "can_be_the_first_long_count": 0,
+      "valid_flat_start_long_signal_paths": [],
+      "longs_blocked_by_earlier_flat_sell": [],
+      "potential_negative_size_short_exits_after_short_candidate": 0,
+      "first_upper": null,
+      "first_lower": {
+        "raw_price": "3700.78",
+        "price": "3700",
+        "low": "3700.54",
+        "high": "3733.13",
+        "width": "0.004384106370070254",
+        "observation_utc": "2024-12-01T19:40:00.015501+00:00",
+        "bar_open_utc": "2024-12-01T19:40:00+00:00"
+      }
+    }
+  ],
+  "results": [],
+  "coverage": [
+    [
+      5661,
+      "Pending \u00b7 earlier short gate blocks August ETH longs",
+      "Six fixed July\u2013December 2024 ETHUSDTM sessions contributed 5,623 first-second observations. In August all ten upper observations came before later lower observations, but every valve permitting those longs also admits an earlier exact-source sell from flat. Held-short exits send quantity -1. The original settings, poll times and actual fills remain unavailable."
+    ]
+  ],
+  "references": [
+    "https://www.fmz.com/strategy/207155",
+    "https://docs.tardis.dev/historical-data-details/kucoin-futures"
+  ],
+  "scope": "Same-day symbolic signal chronology for the exact pinned strategy and a flat start. This archive stage neither assumes an order fill nor patches the original negative short exit."
+}

@@ -1,0 +1,555 @@
+{
+  "strategy_id": 4629,
+  "results": [],
+  "coverage": [
+    [
+      4629,
+      "Pending \u00b7 Modeled ETH closes pass dated public instrument filters",
+      "Two automatic ETH round trips at four modeled delays pass price, quantity and notional checks across matching October and November Binance snapshots. All 28 IOC intents also pass the checksummed mark-price envelope. The original FMZ signed timestamp, account state and accepted fills remain unverified."
+    ]
+  ],
+  "trace_sha256": "978383a9b16434d73b9e105eb7d9157f5565d51f2ba21fcdff607e8680f33ab6",
+  "captures": [
+    {
+      "url": "https://web.archive.org/web/20211014214606id_/https://fapi.binance.com/fapi/v1/exchangeInfo",
+      "relation_to_replay": "before",
+      "capture_utc": "2021-10-14T21:46:06+00:00",
+      "server_time_utc": "2021-10-14T16:00:45.497000+00:00",
+      "raw_sha256": "5ddf57c2d2693b18acb4bf3000d7cf917e35e28cf5807e38abe5e278814fee2b",
+      "decoded_sha256": "deea440dc3b232b6e0f3450f2d305e1820eb41a977297682a21d2212b66edc83",
+      "ETHUSDT": {
+        "symbol": "ETHUSDT",
+        "pair": "ETHUSDT",
+        "contractType": "PERPETUAL",
+        "deliveryDate": 4133404800000,
+        "onboardDate": 1569398400000,
+        "status": "TRADING",
+        "maintMarginPercent": "2.5000",
+        "requiredMarginPercent": "5.0000",
+        "baseAsset": "ETH",
+        "quoteAsset": "USDT",
+        "marginAsset": "USDT",
+        "pricePrecision": 2,
+        "quantityPrecision": 3,
+        "baseAssetPrecision": 8,
+        "quotePrecision": 8,
+        "underlyingType": "COIN",
+        "underlyingSubType": [],
+        "settlePlan": 0,
+        "triggerProtect": "0.0500",
+        "liquidationFee": "0.020000",
+        "marketTakeBound": "0.05",
+        "filters": [
+          {
+            "minPrice": "39.86",
+            "maxPrice": "306177",
+            "filterType": "PRICE_FILTER",
+            "tickSize": "0.01"
+          },
+          {
+            "stepSize": "0.001",
+            "filterType": "LOT_SIZE",
+            "maxQty": "10000",
+            "minQty": "0.001"
+          },
+          {
+            "stepSize": "0.001",
+            "filterType": "MARKET_LOT_SIZE",
+            "maxQty": "2000",
+            "minQty": "0.001"
+          },
+          {
+            "limit": 200,
+            "filterType": "MAX_NUM_ORDERS"
+          },
+          {
+            "limit": 10,
+            "filterType": "MAX_NUM_ALGO_ORDERS"
+          },
+          {
+            "notional": "5",
+            "filterType": "MIN_NOTIONAL"
+          },
+          {
+            "multiplierDown": "0.9500",
+            "multiplierUp": "1.0500",
+            "multiplierDecimal": "4",
+            "filterType": "PERCENT_PRICE"
+          }
+        ],
+        "orderTypes": [
+          "LIMIT",
+          "MARKET",
+          "STOP",
+          "STOP_MARKET",
+          "TAKE_PROFIT",
+          "TAKE_PROFIT_MARKET",
+          "TRAILING_STOP_MARKET"
+        ],
+        "timeInForce": [
+          "GTC",
+          "IOC",
+          "FOK",
+          "GTX"
+        ]
+      }
+    },
+    {
+      "url": "https://web.archive.org/web/20211113214732id_/https://fapi.binance.com/fapi/v1/exchangeInfo",
+      "relation_to_replay": "after",
+      "capture_utc": "2021-11-13T21:47:32+00:00",
+      "server_time_utc": "2021-11-12T01:57:27.507000+00:00",
+      "raw_sha256": "6fb38da3c0b67dd8042f5f938c5b5a83a5a2d26a8555dd9543c873b2d0408985",
+      "decoded_sha256": "9b1497d9ac626216ed90653154824e1e1dad24d02d2340f13ca02d0d1dfcb202",
+      "ETHUSDT": {
+        "symbol": "ETHUSDT",
+        "pair": "ETHUSDT",
+        "contractType": "PERPETUAL",
+        "deliveryDate": 4133404800000,
+        "onboardDate": 1569398400000,
+        "status": "TRADING",
+        "maintMarginPercent": "2.5000",
+        "requiredMarginPercent": "5.0000",
+        "baseAsset": "ETH",
+        "quoteAsset": "USDT",
+        "marginAsset": "USDT",
+        "pricePrecision": 2,
+        "quantityPrecision": 3,
+        "baseAssetPrecision": 8,
+        "quotePrecision": 8,
+        "underlyingType": "COIN",
+        "underlyingSubType": [],
+        "settlePlan": 0,
+        "triggerProtect": "0.0500",
+        "liquidationFee": "0.030000",
+        "marketTakeBound": "0.05",
+        "filters": [
+          {
+            "minPrice": "39.86",
+            "maxPrice": "306177",
+            "filterType": "PRICE_FILTER",
+            "tickSize": "0.01"
+          },
+          {
+            "stepSize": "0.001",
+            "filterType": "LOT_SIZE",
+            "maxQty": "10000",
+            "minQty": "0.001"
+          },
+          {
+            "stepSize": "0.001",
+            "filterType": "MARKET_LOT_SIZE",
+            "maxQty": "2000",
+            "minQty": "0.001"
+          },
+          {
+            "limit": 200,
+            "filterType": "MAX_NUM_ORDERS"
+          },
+          {
+            "limit": 10,
+            "filterType": "MAX_NUM_ALGO_ORDERS"
+          },
+          {
+            "notional": "5",
+            "filterType": "MIN_NOTIONAL"
+          },
+          {
+            "multiplierDown": "0.9500",
+            "multiplierUp": "1.0500",
+            "multiplierDecimal": "4",
+            "filterType": "PERCENT_PRICE"
+          }
+        ],
+        "orderTypes": [
+          "LIMIT",
+          "MARKET",
+          "STOP",
+          "STOP_MARKET",
+          "TAKE_PROFIT",
+          "TAKE_PROFIT_MARKET",
+          "TRAILING_STOP_MARKET"
+        ],
+        "timeInForce": [
+          "GTC",
+          "IOC",
+          "FOK",
+          "GTX"
+        ]
+      }
+    }
+  ],
+  "mark_archive": {
+    "url": "https://data.binance.vision/data/futures/um/daily/markPriceKlines/ETHUSDT/1m/ETHUSDT-1m-2021-11-01.zip",
+    "sha256": "f7d69174b8f892bc5002c534052914748b0dcb4cf014370618ac0400887cd43b",
+    "complete_minute_count": 1440
+  },
+  "filter_rules": "https://web.archive.org/web/20211103091620id_/https://binance-docs.github.io/apidocs/futures/en/#percent_price",
+  "scope": "Bracketing public snapshots agree. Price and quantity grid, notional and side-specific mark-price bounds pass on all 28 modeled intents. Minute high/low are post-hoc bounds used only for validation. Intraperiod rule changes, exact FMZ signed-wire fields, account state and execution remain unverified.",
+  "orders": [
+    {
+      "delay_ms": 0,
+      "decision_utc": "2021-11-01T00:02:45+00:00",
+      "modeled_arrival_utc": "2021-11-01T00:02:45+00:00",
+      "side": "SELL",
+      "limit": "4287.37",
+      "quantity": "0.004",
+      "notional_usdt": "17.14948",
+      "mark_high": "4294.29874963",
+      "mark_low": "4286.59000000",
+      "minimum_percent_filter_slack_usdt": "207.786187851500",
+      "modeled_fill_status": "conditional_full_fill"
+    },
+    {
+      "delay_ms": 0,
+      "decision_utc": "2021-11-01T00:33:20+00:00",
+      "modeled_arrival_utc": "2021-11-01T00:33:20+00:00",
+      "side": "BUY",
+      "limit": "4317.3",
+      "quantity": "0.004",
+      "notional_usdt": "17.2692",
+      "mark_high": "4318.54859224",
+      "mark_low": "4316.18000000",
+      "minimum_percent_filter_slack_usdt": "214.689000000000",
+      "modeled_fill_status": "conditional_full_fill"
+    },
+    {
+      "delay_ms": 0,
+      "decision_utc": "2021-11-01T00:47:00+00:00",
+      "modeled_arrival_utc": "2021-11-01T00:47:00+00:00",
+      "side": "BUY",
+      "limit": "4305.72",
+      "quantity": "0.004",
+      "notional_usdt": "17.22288",
+      "mark_high": "4306.25941351",
+      "mark_low": "4304.29000000",
+      "minimum_percent_filter_slack_usdt": "213.784500000000",
+      "modeled_fill_status": "insufficient_l1_for_full_size"
+    },
+    {
+      "delay_ms": 0,
+      "decision_utc": "2021-11-01T00:47:05+00:00",
+      "modeled_arrival_utc": "2021-11-01T00:47:05+00:00",
+      "side": "BUY",
+      "limit": "4306.82",
+      "quantity": "0.004",
+      "notional_usdt": "17.22728",
+      "mark_high": "4306.25941351",
+      "mark_low": "4304.29000000",
+      "minimum_percent_filter_slack_usdt": "212.684500000000",
+      "modeled_fill_status": "conditional_full_fill"
+    },
+    {
+      "delay_ms": 0,
+      "decision_utc": "2021-11-01T00:57:55+00:00",
+      "modeled_arrival_utc": "2021-11-01T00:57:55+00:00",
+      "side": "SELL",
+      "limit": "4315.06",
+      "quantity": "0.004",
+      "notional_usdt": "17.26024",
+      "mark_high": "4320",
+      "mark_low": "4314.24000000",
+      "minimum_percent_filter_slack_usdt": "211.0600",
+      "modeled_fill_status": "conditional_full_fill"
+    },
+    {
+      "delay_ms": 0,
+      "decision_utc": "2021-11-01T01:42:05+00:00",
+      "modeled_arrival_utc": "2021-11-01T01:42:05+00:00",
+      "side": "SELL",
+      "limit": "4303.69",
+      "quantity": "0.004",
+      "notional_usdt": "17.21476",
+      "mark_high": "4304.04000000",
+      "mark_low": "4301.47813072",
+      "minimum_percent_filter_slack_usdt": "214.852000000000",
+      "modeled_fill_status": "conditional_full_fill"
+    },
+    {
+      "delay_ms": 25,
+      "decision_utc": "2021-11-01T00:02:45+00:00",
+      "modeled_arrival_utc": "2021-11-01T00:02:45.025000+00:00",
+      "side": "SELL",
+      "limit": "4287.37",
+      "quantity": "0.004",
+      "notional_usdt": "17.14948",
+      "mark_high": "4294.29874963",
+      "mark_low": "4286.59000000",
+      "minimum_percent_filter_slack_usdt": "207.786187851500",
+      "modeled_fill_status": "conditional_full_fill"
+    },
+    {
+      "delay_ms": 25,
+      "decision_utc": "2021-11-01T00:33:20+00:00",
+      "modeled_arrival_utc": "2021-11-01T00:33:20.025000+00:00",
+      "side": "BUY",
+      "limit": "4317.3",
+      "quantity": "0.004",
+      "notional_usdt": "17.2692",
+      "mark_high": "4318.54859224",
+      "mark_low": "4316.18000000",
+      "minimum_percent_filter_slack_usdt": "214.689000000000",
+      "modeled_fill_status": "conditional_full_fill"
+    },
+    {
+      "delay_ms": 25,
+      "decision_utc": "2021-11-01T00:47:00+00:00",
+      "modeled_arrival_utc": "2021-11-01T00:47:00.025000+00:00",
+      "side": "BUY",
+      "limit": "4305.72",
+      "quantity": "0.004",
+      "notional_usdt": "17.22288",
+      "mark_high": "4306.25941351",
+      "mark_low": "4304.29000000",
+      "minimum_percent_filter_slack_usdt": "213.784500000000",
+      "modeled_fill_status": "insufficient_l1_for_full_size"
+    },
+    {
+      "delay_ms": 25,
+      "decision_utc": "2021-11-01T00:47:05+00:00",
+      "modeled_arrival_utc": "2021-11-01T00:47:05.025000+00:00",
+      "side": "BUY",
+      "limit": "4306.82",
+      "quantity": "0.004",
+      "notional_usdt": "17.22728",
+      "mark_high": "4306.25941351",
+      "mark_low": "4304.29000000",
+      "minimum_percent_filter_slack_usdt": "212.684500000000",
+      "modeled_fill_status": "price_outside_ioc"
+    },
+    {
+      "delay_ms": 25,
+      "decision_utc": "2021-11-01T00:47:30+00:00",
+      "modeled_arrival_utc": "2021-11-01T00:47:30.025000+00:00",
+      "side": "BUY",
+      "limit": "4305.6",
+      "quantity": "0.004",
+      "notional_usdt": "17.2224",
+      "mark_high": "4306.25941351",
+      "mark_low": "4304.29000000",
+      "minimum_percent_filter_slack_usdt": "213.904500000000",
+      "modeled_fill_status": "conditional_full_fill"
+    },
+    {
+      "delay_ms": 25,
+      "decision_utc": "2021-11-01T00:57:55+00:00",
+      "modeled_arrival_utc": "2021-11-01T00:57:55.025000+00:00",
+      "side": "SELL",
+      "limit": "4315.06",
+      "quantity": "0.004",
+      "notional_usdt": "17.26024",
+      "mark_high": "4320",
+      "mark_low": "4314.24000000",
+      "minimum_percent_filter_slack_usdt": "211.0600",
+      "modeled_fill_status": "conditional_full_fill"
+    },
+    {
+      "delay_ms": 25,
+      "decision_utc": "2021-11-01T01:42:05+00:00",
+      "modeled_arrival_utc": "2021-11-01T01:42:05.025000+00:00",
+      "side": "SELL",
+      "limit": "4303.69",
+      "quantity": "0.004",
+      "notional_usdt": "17.21476",
+      "mark_high": "4304.04000000",
+      "mark_low": "4301.47813072",
+      "minimum_percent_filter_slack_usdt": "214.852000000000",
+      "modeled_fill_status": "conditional_full_fill"
+    },
+    {
+      "delay_ms": 100,
+      "decision_utc": "2021-11-01T00:02:45+00:00",
+      "modeled_arrival_utc": "2021-11-01T00:02:45.100000+00:00",
+      "side": "SELL",
+      "limit": "4287.37",
+      "quantity": "0.004",
+      "notional_usdt": "17.14948",
+      "mark_high": "4294.29874963",
+      "mark_low": "4286.59000000",
+      "minimum_percent_filter_slack_usdt": "207.786187851500",
+      "modeled_fill_status": "conditional_full_fill"
+    },
+    {
+      "delay_ms": 100,
+      "decision_utc": "2021-11-01T00:33:20+00:00",
+      "modeled_arrival_utc": "2021-11-01T00:33:20.100000+00:00",
+      "side": "BUY",
+      "limit": "4317.3",
+      "quantity": "0.004",
+      "notional_usdt": "17.2692",
+      "mark_high": "4318.54859224",
+      "mark_low": "4316.18000000",
+      "minimum_percent_filter_slack_usdt": "214.689000000000",
+      "modeled_fill_status": "conditional_full_fill"
+    },
+    {
+      "delay_ms": 100,
+      "decision_utc": "2021-11-01T00:47:00+00:00",
+      "modeled_arrival_utc": "2021-11-01T00:47:00.100000+00:00",
+      "side": "BUY",
+      "limit": "4305.72",
+      "quantity": "0.004",
+      "notional_usdt": "17.22288",
+      "mark_high": "4306.25941351",
+      "mark_low": "4304.29000000",
+      "minimum_percent_filter_slack_usdt": "213.784500000000",
+      "modeled_fill_status": "insufficient_l1_for_full_size"
+    },
+    {
+      "delay_ms": 100,
+      "decision_utc": "2021-11-01T00:47:05+00:00",
+      "modeled_arrival_utc": "2021-11-01T00:47:05.100000+00:00",
+      "side": "BUY",
+      "limit": "4306.82",
+      "quantity": "0.004",
+      "notional_usdt": "17.22728",
+      "mark_high": "4306.25941351",
+      "mark_low": "4304.29000000",
+      "minimum_percent_filter_slack_usdt": "212.684500000000",
+      "modeled_fill_status": "price_outside_ioc"
+    },
+    {
+      "delay_ms": 100,
+      "decision_utc": "2021-11-01T00:47:30+00:00",
+      "modeled_arrival_utc": "2021-11-01T00:47:30.100000+00:00",
+      "side": "BUY",
+      "limit": "4305.6",
+      "quantity": "0.004",
+      "notional_usdt": "17.2224",
+      "mark_high": "4306.25941351",
+      "mark_low": "4304.29000000",
+      "minimum_percent_filter_slack_usdt": "213.904500000000",
+      "modeled_fill_status": "conditional_full_fill"
+    },
+    {
+      "delay_ms": 100,
+      "decision_utc": "2021-11-01T00:57:55+00:00",
+      "modeled_arrival_utc": "2021-11-01T00:57:55.100000+00:00",
+      "side": "SELL",
+      "limit": "4315.06",
+      "quantity": "0.004",
+      "notional_usdt": "17.26024",
+      "mark_high": "4320",
+      "mark_low": "4314.24000000",
+      "minimum_percent_filter_slack_usdt": "211.0600",
+      "modeled_fill_status": "conditional_full_fill"
+    },
+    {
+      "delay_ms": 100,
+      "decision_utc": "2021-11-01T01:42:05+00:00",
+      "modeled_arrival_utc": "2021-11-01T01:42:05.100000+00:00",
+      "side": "SELL",
+      "limit": "4303.69",
+      "quantity": "0.004",
+      "notional_usdt": "17.21476",
+      "mark_high": "4304.04000000",
+      "mark_low": "4301.47813072",
+      "minimum_percent_filter_slack_usdt": "214.852000000000",
+      "modeled_fill_status": "conditional_full_fill"
+    },
+    {
+      "delay_ms": 250,
+      "decision_utc": "2021-11-01T00:02:45+00:00",
+      "modeled_arrival_utc": "2021-11-01T00:02:45.250000+00:00",
+      "side": "SELL",
+      "limit": "4287.37",
+      "quantity": "0.004",
+      "notional_usdt": "17.14948",
+      "mark_high": "4294.29874963",
+      "mark_low": "4286.59000000",
+      "minimum_percent_filter_slack_usdt": "207.786187851500",
+      "modeled_fill_status": "conditional_full_fill"
+    },
+    {
+      "delay_ms": 250,
+      "decision_utc": "2021-11-01T00:33:20+00:00",
+      "modeled_arrival_utc": "2021-11-01T00:33:20.250000+00:00",
+      "side": "BUY",
+      "limit": "4317.3",
+      "quantity": "0.004",
+      "notional_usdt": "17.2692",
+      "mark_high": "4318.54859224",
+      "mark_low": "4316.18000000",
+      "minimum_percent_filter_slack_usdt": "214.689000000000",
+      "modeled_fill_status": "conditional_full_fill"
+    },
+    {
+      "delay_ms": 250,
+      "decision_utc": "2021-11-01T00:47:00+00:00",
+      "modeled_arrival_utc": "2021-11-01T00:47:00.250000+00:00",
+      "side": "BUY",
+      "limit": "4305.72",
+      "quantity": "0.004",
+      "notional_usdt": "17.22288",
+      "mark_high": "4306.25941351",
+      "mark_low": "4304.29000000",
+      "minimum_percent_filter_slack_usdt": "213.784500000000",
+      "modeled_fill_status": "insufficient_l1_for_full_size"
+    },
+    {
+      "delay_ms": 250,
+      "decision_utc": "2021-11-01T00:47:05+00:00",
+      "modeled_arrival_utc": "2021-11-01T00:47:05.250000+00:00",
+      "side": "BUY",
+      "limit": "4306.82",
+      "quantity": "0.004",
+      "notional_usdt": "17.22728",
+      "mark_high": "4306.25941351",
+      "mark_low": "4304.29000000",
+      "minimum_percent_filter_slack_usdt": "212.684500000000",
+      "modeled_fill_status": "price_outside_ioc"
+    },
+    {
+      "delay_ms": 250,
+      "decision_utc": "2021-11-01T00:47:30+00:00",
+      "modeled_arrival_utc": "2021-11-01T00:47:30.250000+00:00",
+      "side": "BUY",
+      "limit": "4305.6",
+      "quantity": "0.004",
+      "notional_usdt": "17.2224",
+      "mark_high": "4306.25941351",
+      "mark_low": "4304.29000000",
+      "minimum_percent_filter_slack_usdt": "213.904500000000",
+      "modeled_fill_status": "conditional_full_fill"
+    },
+    {
+      "delay_ms": 250,
+      "decision_utc": "2021-11-01T00:57:55+00:00",
+      "modeled_arrival_utc": "2021-11-01T00:57:55.250000+00:00",
+      "side": "SELL",
+      "limit": "4315.06",
+      "quantity": "0.004",
+      "notional_usdt": "17.26024",
+      "mark_high": "4320",
+      "mark_low": "4314.24000000",
+      "minimum_percent_filter_slack_usdt": "211.0600",
+      "modeled_fill_status": "price_outside_ioc"
+    },
+    {
+      "delay_ms": 250,
+      "decision_utc": "2021-11-01T00:58:00+00:00",
+      "modeled_arrival_utc": "2021-11-01T00:58:00.250000+00:00",
+      "side": "SELL",
+      "limit": "4314.7",
+      "quantity": "0.004",
+      "notional_usdt": "17.2588",
+      "mark_high": "4320",
+      "mark_low": "4314.71000000",
+      "minimum_percent_filter_slack_usdt": "210.7000",
+      "modeled_fill_status": "conditional_full_fill"
+    },
+    {
+      "delay_ms": 250,
+      "decision_utc": "2021-11-01T01:42:05+00:00",
+      "modeled_arrival_utc": "2021-11-01T01:42:05.250000+00:00",
+      "side": "SELL",
+      "limit": "4303.69",
+      "quantity": "0.004",
+      "notional_usdt": "17.21476",
+      "mark_high": "4304.04000000",
+      "mark_low": "4301.47813072",
+      "minimum_percent_filter_slack_usdt": "214.852000000000",
+      "modeled_fill_status": "conditional_full_fill"
+    }
+  ]
+}

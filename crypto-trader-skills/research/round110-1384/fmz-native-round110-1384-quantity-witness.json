@@ -1,0 +1,425 @@
+{
+  "strategy_id": 1384,
+  "coverage": [
+    [
+      1384,
+      "Pending · Binance aggregate fills and original close quantity checked",
+      "The signed DARUSDT aggregate record matches the raw opening prints. It supplies side and same-price taker fill groupings. Tight quantity bounds under the published default differ by opening clock and market. Depth catalogue lists all DAR pairs from the listing date, but the opening-minute raw depth request requires authorization. Original configuration, order IDs, accepted amounts, fees and stop-out remain unverified."
+    ]
+  ],
+  "results": [],
+  "sources": {
+    "author": "https://www.fmz.com/strategy/324178",
+    "binance_market_schema": "https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints",
+    "binance_amount_units": "https://www.fmz.com/syntax-guide/exchanges/cex/binance",
+    "tardis_symbol_metadata": "https://api.tardis.dev/v1/exchanges/binance",
+    "tardis_depth_request": "https://api.tardis.dev/v1/data-feeds/binance?from=2021-11-04&offset=480&filters=%5B%7B%22channel%22%3A%22depth%22%2C%22symbols%22%3A%5B%22darusdt%22%5D%7D%5D",
+    "tardis_access_policy": "https://docs.tardis.dev/api/http-api-reference"
+  },
+  "public_depth": {
+    "metadata": [
+      {
+        "id": "DARBNB",
+        "type": "spot",
+        "dataTypes": [
+          "trades",
+          "incremental_book_L2",
+          "quotes",
+          "book_snapshot_5",
+          "book_snapshot_25",
+          "book_ticker"
+        ],
+        "availableSince": "2021-11-04T00:00:00Z",
+        "availableTo": "2024-01-20T00:00:00Z"
+      },
+      {
+        "id": "DARBTC",
+        "type": "spot",
+        "dataTypes": [
+          "trades",
+          "incremental_book_L2",
+          "quotes",
+          "book_snapshot_5",
+          "book_snapshot_25",
+          "book_ticker"
+        ],
+        "availableSince": "2021-11-04T00:00:00Z",
+        "availableTo": "2024-11-23T00:00:00Z"
+      },
+      {
+        "id": "DARBUSD",
+        "type": "spot",
+        "dataTypes": [
+          "trades",
+          "incremental_book_L2",
+          "quotes",
+          "book_snapshot_5",
+          "book_snapshot_25",
+          "book_ticker"
+        ],
+        "availableSince": "2021-11-04T00:00:00Z",
+        "availableTo": "2023-10-14T00:00:00Z"
+      },
+      {
+        "id": "DARUSDT",
+        "type": "spot",
+        "dataTypes": [
+          "trades",
+          "incremental_book_L2",
+          "quotes",
+          "book_snapshot_5",
+          "book_snapshot_25",
+          "book_ticker"
+        ],
+        "availableSince": "2021-11-04T00:00:00Z",
+        "availableTo": "2025-01-07T00:00:00Z"
+      },
+      {
+        "id": "ENSBTC",
+        "type": "spot",
+        "dataTypes": [
+          "trades",
+          "incremental_book_L2",
+          "quotes",
+          "book_snapshot_5",
+          "book_snapshot_25",
+          "book_ticker"
+        ],
+        "availableSince": "2021-11-10T00:00:00Z",
+        "availableTo": "2026-01-21T00:00:00Z"
+      },
+      {
+        "id": "MOVRBTC",
+        "type": "spot",
+        "dataTypes": [
+          "trades",
+          "incremental_book_L2",
+          "quotes",
+          "book_snapshot_5",
+          "book_snapshot_25",
+          "book_ticker"
+        ],
+        "availableSince": "2021-11-08T00:00:00Z",
+        "availableTo": "2026-01-21T00:00:00Z"
+      }
+    ],
+    "unauthenticated_listing_depth_http_status": 401,
+    "listing_depth_response": {
+      "code": 10,
+      "message": "For unauthorized requests, only historical market data for the first day of each month is available (data for '2021-11-04T08:00:00.000Z' has been requested)."
+    },
+    "later_free_control": {
+      "time_utc": "2021-12-01T00:00:00Z",
+      "http_status": 200,
+      "wire_bytes": 41113
+    },
+    "scope": "Provider catalogue advertises all six symbols with incremental L2 and snapshots from their listing dates; this is date-level catalogue evidence. No 4 November opening depth records were obtained."
+  },
+  "default": {
+    "source_sha256": "b53c9680909c6640b0af00566160eec148e90d8a25b285b33d0b8ea506bbcf13",
+    "parameter": "XX=200 publisher default",
+    "buy_request": "floor(XX / Last / (1,2,4,8,16)) in quote currency",
+    "sell_request": "floor(XX / Last / 3) in base currency",
+    "completion": "With initially zero base and a single fully filled sell whose fee is not debited from base, net base bought must equal the sell quantity. Purchase rejections/partial fills and changing VWAP make exact equality logically possible. A normal Sell return, including null, exits the routine; an exception allows repeated sell calls."
+  },
+  "daily_print_limits_for_round81_clocks": {
+    "DARBNB": {
+      "raw_signed_archive_sha256": "46baed43874954c9ddbf12bd3128a3d087a3e719ef7e1533e954d16caaad56e0",
+      "daily_aggressive_buy_quote": "35644.34998311",
+      "daily_aggressive_sell_base": "5456787.00000000",
+      "clocks": {
+        "first_public_print_clock_mock": {
+          "first_poll_offset_ms": 1,
+          "first_print_bridge_sell_call_ms": 15001,
+          "quote_buy_arguments": [
+            4795013,
+            2397506,
+            1198753,
+            599376,
+            299688
+          ],
+          "base_sell_argument": 1598337,
+          "even_smallest_full_budget_exceeds_daily_taker_buy_quote": true,
+          "sell_argument_exceeds_daily_taker_sell_base": false
+        },
+        "second_public_print_clock_alternative": {
+          "first_poll_offset_ms": 360,
+          "first_print_bridge_sell_call_ms": 15360,
+          "quote_buy_arguments": [
+            1000000,
+            500000,
+            250000,
+            125000,
+            62500
+          ],
+          "base_sell_argument": 333333,
+          "even_smallest_full_budget_exceeds_daily_taker_buy_quote": true,
+          "sell_argument_exceeds_daily_taker_sell_base": false
+        }
+      }
+    },
+    "DARBTC": {
+      "raw_signed_archive_sha256": "65f94188073c6921991ab1c70e3d8804e6417f36ab6fdf535405c62ccefea7bd",
+      "daily_aggressive_buy_quote": "486.35639290",
+      "daily_aggressive_sell_base": "10258937.00000000",
+      "clocks": {
+        "first_public_print_clock_mock": {
+          "first_poll_offset_ms": 1,
+          "first_print_bridge_sell_call_ms": 15001,
+          "quote_buy_arguments": [
+            555555555,
+            277777777,
+            138888888,
+            69444444,
+            34722222
+          ],
+          "base_sell_argument": 185185185,
+          "even_smallest_full_budget_exceeds_daily_taker_buy_quote": true,
+          "sell_argument_exceeds_daily_taker_sell_base": true
+        },
+        "second_public_print_clock_alternative": {
+          "first_poll_offset_ms": 3417,
+          "first_print_bridge_sell_call_ms": 18417,
+          "quote_buy_arguments": [
+            111111111,
+            55555555,
+            27777777,
+            13888888,
+            6944444
+          ],
+          "base_sell_argument": 37037037,
+          "even_smallest_full_budget_exceeds_daily_taker_buy_quote": true,
+          "sell_argument_exceeds_daily_taker_sell_base": true
+        }
+      }
+    },
+    "DARBUSD": {
+      "raw_signed_archive_sha256": "59713a842bf77a5c7705a40c2f26ca50e7b56a69dc8f75110032394d9cef0067",
+      "daily_aggressive_buy_quote": "138382381.37316000",
+      "daily_aggressive_sell_base": "39724488.00000000",
+      "clocks": {
+        "first_public_print_clock_mock": {
+          "first_poll_offset_ms": 1,
+          "first_print_bridge_sell_call_ms": 15001,
+          "quote_buy_arguments": [
+            8658,
+            4329,
+            2164,
+            1082,
+            541
+          ],
+          "base_sell_argument": 2886,
+          "even_smallest_full_budget_exceeds_daily_taker_buy_quote": false,
+          "sell_argument_exceeds_daily_taker_sell_base": false
+        },
+        "second_public_print_clock_alternative": {
+          "first_poll_offset_ms": 778,
+          "first_print_bridge_sell_call_ms": 15778,
+          "quote_buy_arguments": [
+            1731,
+            865,
+            432,
+            216,
+            108
+          ],
+          "base_sell_argument": 577,
+          "even_smallest_full_budget_exceeds_daily_taker_buy_quote": false,
+          "sell_argument_exceeds_daily_taker_sell_base": false
+        }
+      }
+    },
+    "DARUSDT": {
+      "raw_signed_archive_sha256": "765c8a24bdffbeb6317321e117df70df69be183df42fdb19060f240024141b50",
+      "daily_aggressive_buy_quote": "466473333.93250000",
+      "daily_aggressive_sell_base": "124053170.00000000",
+      "clocks": {
+        "first_public_print_clock_mock": {
+          "first_poll_offset_ms": 1,
+          "first_print_bridge_sell_call_ms": 15001,
+          "quote_buy_arguments": [
+            8695,
+            4347,
+            2173,
+            1086,
+            543
+          ],
+          "base_sell_argument": 2898,
+          "even_smallest_full_budget_exceeds_daily_taker_buy_quote": false,
+          "sell_argument_exceeds_daily_taker_sell_base": false
+        },
+        "second_public_print_clock_alternative": {
+          "first_poll_offset_ms": 316,
+          "first_print_bridge_sell_call_ms": 15316,
+          "quote_buy_arguments": [
+            1739,
+            869,
+            434,
+            217,
+            108
+          ],
+          "base_sell_argument": 579,
+          "even_smallest_full_budget_exceeds_daily_taker_buy_quote": false,
+          "sell_argument_exceeds_daily_taker_sell_base": false
+        }
+      }
+    },
+    "ENSBTC": {
+      "raw_signed_archive_sha256": "6e973c426dde9f04abc57e5f3ea4d5b95a3b6501d63a6e24bb3b90e47fee0325",
+      "daily_aggressive_buy_quote": "198.28127193",
+      "daily_aggressive_sell_base": "259103.68000000",
+      "clocks": {
+        "first_public_print_clock_mock": {
+          "first_poll_offset_ms": 1,
+          "first_print_bridge_sell_call_ms": 15001,
+          "quote_buy_arguments": [
+            306936,
+            153468,
+            76734,
+            38367,
+            19183
+          ],
+          "base_sell_argument": 102312,
+          "even_smallest_full_budget_exceeds_daily_taker_buy_quote": true,
+          "sell_argument_exceeds_daily_taker_sell_base": false
+        },
+        "second_public_print_clock_alternative": {
+          "first_poll_offset_ms": 90,
+          "first_print_bridge_sell_call_ms": 30000,
+          "quote_buy_arguments": [
+            140350,
+            70175,
+            35087,
+            17543,
+            8771
+          ],
+          "base_sell_argument": 46783,
+          "even_smallest_full_budget_exceeds_daily_taker_buy_quote": true,
+          "sell_argument_exceeds_daily_taker_sell_base": false
+        }
+      }
+    },
+    "MOVRBTC": {
+      "raw_signed_archive_sha256": "48a7d60e860b688deab5d17da8ed9db04a1b2340af483932b793f400832eca45",
+      "daily_aggressive_buy_quote": "29.87522509",
+      "daily_aggressive_sell_base": "5935.56100000",
+      "clocks": {
+        "first_public_print_clock_mock": {
+          "first_poll_offset_ms": 1,
+          "first_print_bridge_sell_call_ms": 15001,
+          "quote_buy_arguments": [
+            33715,
+            16857,
+            8428,
+            4214,
+            2107
+          ],
+          "base_sell_argument": 11238,
+          "even_smallest_full_budget_exceeds_daily_taker_buy_quote": true,
+          "sell_argument_exceeds_daily_taker_sell_base": true
+        },
+        "second_public_print_clock_alternative": {
+          "first_poll_offset_ms": 159,
+          "first_print_bridge_sell_call_ms": null,
+          "quote_buy_arguments": [
+            26809,
+            13404,
+            6702,
+            3351,
+            1675
+          ],
+          "base_sell_argument": null,
+          "even_smallest_full_budget_exceeds_daily_taker_buy_quote": true,
+          "sell_argument_exceeds_daily_taker_sell_base": null
+        }
+      }
+    }
+  },
+  "darusdt_aggregate_quantity_diagnostic": {
+    "aggregate_archive": "https://data.binance.vision/data/spot/daily/aggTrades/DARUSDT/DARUSDT-aggTrades-2021-11-04.zip",
+    "aggregate_archive_checksum": "https://data.binance.vision/data/spot/daily/aggTrades/DARUSDT/DARUSDT-aggTrades-2021-11-04.zip.CHECKSUM",
+    "aggregate_archive_sha256": "5ee52adbc3c530ce8ac3cd4e8f3bc66487e902910059205fc02730c9f841bc8b",
+    "aggregates_at_or_before_listing_plus_120s": 65006,
+    "raw_prints_covered": 87137,
+    "bounds_assumptions": "Round81 first or second printed ticker, with unchanged publisher default XX. For a generous bounded witness overlay, permit any public aggressive buy prints from that poll through 15 seconds after it, and any aggressive sell prints from that boundary through the original +120-second horizon. Min/max spend for the exact one-sell inventory are computed across eligible buys, allowing divisible fills and ignoring chronology within each leg, account fees, precision beyond the FMZ integer arguments, competition and liquidity. Exact single aggregate equals one taker order's same-price group per Binance; the total parent order and ownership are unknown.",
+    "clocks": {
+      "first_public_print_clock_mock": {
+        "buy_window_start_offset_ms": 1,
+        "sell_window_start_offset_ms": 15001,
+        "first_eligible_sell_print_offset_ms": 15016,
+        "base_to_match_full_sell_ignoring_fees": 2898,
+        "all_five_buy_request_sum_quote": 16844,
+        "exact_close_vwap_if_all_five_quote_amounts_spent_no_base_fee": "5.812284334023464458247066943",
+        "lowest_witness_quote_for_sell_quantity": "10547.4732500000000000",
+        "highest_witness_quote_for_sell_quantity": "48686.3710200000000000",
+        "all_five_spend_within_relaxed_quote_bounds": true,
+        "aggressive_sell_aggregate_groups_exactly_equal_to_request": 0,
+        "first_exact_sell_aggregate_matches": []
+      },
+      "second_public_print_clock_alternative": {
+        "buy_window_start_offset_ms": 316,
+        "sell_window_start_offset_ms": 15316,
+        "first_eligible_sell_print_offset_ms": 15316,
+        "base_to_match_full_sell_ignoring_fees": 579,
+        "all_five_buy_request_sum_quote": 3367,
+        "exact_close_vwap_if_all_five_quote_amounts_spent_no_base_fee": "5.815198618307426597582037997",
+        "lowest_witness_quote_for_sell_quantity": "2036.3750000000000000",
+        "highest_witness_quote_for_sell_quantity": "9727.1942100000000000",
+        "all_five_spend_within_relaxed_quote_bounds": true,
+        "aggressive_sell_aggregate_groups_exactly_equal_to_request": 1,
+        "first_exact_sell_aggregate_matches": [
+          {
+            "offset_ms": 51602,
+            "aggregate_id": 47376,
+            "first_trade_id": 64632,
+            "last_trade_id": 64636,
+            "price": "7.00000000",
+            "base": "579.00000000",
+            "later_than_print_bridge_sell_by_ms": 36286,
+            "total_all_seller_taker_base_at_same_ms_including_other_price_groups": "2225.00000000"
+          }
+        ]
+      }
+    }
+  },
+  "source_completion_response_fixture": {
+    "assumption": "Pure response fixture for documented XX=200 and the DARUSDT second-print opening ticker. The two accepted buys fill partially, the next three return null, the base fee is zero, and the full sell returns normally. This fixture verifies that published code can end flat for selected adapter responses. It establishes no market fill, timestamp, fee or P&L.",
+    "calls": [
+      {
+        "side": "buy",
+        "quote_request": 1739,
+        "mock_base_fill": 400,
+        "mock_spend_quote": "1600"
+      },
+      {
+        "side": "buy",
+        "quote_request": 869,
+        "mock_base_fill": 179,
+        "mock_spend_quote": "805.5"
+      },
+      {
+        "side": "buy",
+        "quote_request": 434,
+        "mock_base_fill": 0,
+        "mock_spend_quote": "0"
+      },
+      {
+        "side": "buy",
+        "quote_request": 217,
+        "mock_base_fill": 0,
+        "mock_spend_quote": "0"
+      },
+      {
+        "side": "buy",
+        "quote_request": 108,
+        "mock_base_fill": 0,
+        "mock_spend_quote": "0"
+      },
+      {
+        "side": "sell",
+        "base_request": 579,
+        "mock_base_fill": 579
+      }
+    ],
+    "end_base": 0
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "strategy_id": 4629,
+  "status": "Legacy FMZ adapter handling of the authored decimal-text timestamp remains unresolved.",
+  "authored_timestamp": "1635724965000.0",
+  "timestamp_if_normalized_utc": "2021-11-01T00:02:45+00:00",
+  "venue_requirement": "The official Binance Futures docs captured on 2021-11-03 require a LONG timestamp for POST /fapi/v1/order and document duplicate parameter values under -1101.",
+  "fmz_2020_thread": "On the May 11, 2020 thread, a contributor shows the exact order route with a supplied integer from Date.now(). The user reports success with the regular parameter-string approach. The request lines sent to Binance are unavailable.",
+  "fmz_2023_tutorial": "A March 10, 2023 tutorial last revised November 11, 2024 shows an explicit integer Date.now() on the same endpoint in an asynchronous exchange.IO call.",
+  "fmz_2023_thread": "The October 2023 user reports the Binance -2021 order-trigger rejection while supplying an integer Date.now(). FMZ staff says timestamp need not be passed. The request lines sent to Binance are unavailable.",
+  "limit": "These observations do not establish whether the November 1, 2021 FMZ adapter forwarded, overwrote, duplicated, or normalized an incoming decimal-text timestamp. The replay requirement remains conditional.",
+  "sources": {
+    "fmz-2020": {
+      "url": "https://www.fmz.com/bbs-topic/5600",
+      "final_url": "https://www.fmz.com/bbs-topic/5600",
+      "status": 200,
+      "sha256": "d42f97e4eb3fa7a0df44f30ffd2c5d36e5d38b09fc8b7419b673b7c0432cd50d",
+      "bytes": 696043
+    },
+    "fmz-2023-tutorial": {
+      "url": "https://www.fmz.com/bbs-topic/9976",
+      "final_url": "https://www.fmz.com/bbs-topic/9976",
+      "status": 200,
+      "sha256": "403ee50b5f47442fa8f499c4afbabf0dccb77a886cd6456fcef8ab88d8cc6058",
+      "bytes": 733650
+    },
+    "fmz-2023-thread": {
+      "url": "https://www.fmz.com/bbs-topic/10229",
+      "final_url": "https://www.fmz.com/bbs-topic/10229",
+      "status": 200,
+      "sha256": "f8f32ffec8dbc826b23c89efbeccaa1f984f4e1396465cc240bece69189b4ecf",
+      "bytes": 661196
+    },
+    "binance-2021-archive": {
+      "url": "https://web.archive.org/web/20211101100000id_/https://binance-docs.github.io/apidocs/futures/en/",
+      "final_url": "https://web.archive.org/web/20211103091620id_/https://binance-docs.github.io/apidocs/futures/en/",
+      "status": 200,
+      "sha256": "c5517aeb999a9e40a2066696c64cfbb2dd6a2fb9dd4de819ecd15ce070e230ad",
+      "bytes": 375774
+    }
+  }
+}
