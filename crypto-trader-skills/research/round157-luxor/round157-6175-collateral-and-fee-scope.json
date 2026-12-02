@@ -1,0 +1,70 @@
+{
+  "round": 157,
+  "id": 6175,
+  "coverage": [
+    [
+      6175,
+      "Pending · Luxor charge and collateral terms unresolved",
+      "January historical USD NDF execution and fixing establish normalized gross cash differences. In the August 2024 illustration, 18% starting collateral reaches a modeled breach if maintenance exceeds 4.0014%. Historical charges, maintenance, later funding and DF or NDF attribution remain unresolved."
+    ]
+  ],
+  "results": [],
+  "january_pre_fee": {
+    "confirmed_ndf": true,
+    "execution_cohort": "2022-12-30",
+    "fixed_rate_usd_per_PH_day": "63",
+    "published_fix_usd_per_PH_day": "70.69",
+    "days": 31,
+    "normalized_volume_PH_s": 1,
+    "gross_buyer_usd": "238.39",
+    "gross_seller_usd": "-238.39",
+    "buyer_fee_break_even_pct_of_normalized_notional": "12.20634920634920634920634921",
+    "source": "https://hashrateindex.com/blog/january-luxor-hashrate-derivatives-recap/",
+    "interpretation": "Seller loses after any nonnegative separate cost if held to expiry. Actual amount, capital and charges cannot be inferred."
+  },
+  "august_2024_collateral_diagnostic": {
+    "source_path_sha256": "4fd7f8c424dcbc11656e98de1da9eb96d68a5074587417dee4ba6d863d9de5ca",
+    "initial_btc": "0.245952",
+    "initial_rate_source": "https://hashrateindex.com/blog/luxor-derivatives-lowers-margin-requirements-for-forwards/",
+    "margin_policy_comparison_not_historical": "https://docs.luxor.tech/platform/derivatives/luxor-contract-and-market-details/margin-requirements-policies-and-procedures",
+    "worst_mark_utc_date": "2024-08-24",
+    "equity_at_worst_btc": "0.05467552",
+    "maintenance_fraction_above_which_this_mark_breaches": "0.04001428571428571428571428571",
+    "prefund_sensitivities": [
+      {
+        "illustrative_maintenance_fraction": "0",
+        "minimum_prefund_btc_at_sampled_marks": "0.245952",
+        "difference_from_dated_flat_initial_btc": "0",
+        "binding_mark_utc_date": "2024-08-24",
+        "unsettled_days": 122
+      },
+      {
+        "illustrative_maintenance_fraction": "0.14",
+        "minimum_prefund_btc_at_sampled_marks": "0.38257248",
+        "difference_from_dated_flat_initial_btc": "0.13662048",
+        "binding_mark_utc_date": "2024-08-24",
+        "unsettled_days": 122
+      },
+      {
+        "illustrative_maintenance_fraction": "0.144",
+        "minimum_prefund_btc_at_sampled_marks": "0.38803808",
+        "difference_from_dated_flat_initial_btc": "0.14208608",
+        "binding_mark_utc_date": "2024-08-24",
+        "unsettled_days": 122
+      },
+      {
+        "illustrative_maintenance_fraction": "0.18",
+        "minimum_prefund_btc_at_sampled_marks": "0.43722848",
+        "difference_from_dated_flat_initial_btc": "0.19127648",
+        "binding_mark_utc_date": "2024-08-24",
+        "unsettled_days": 122
+      }
+    ],
+    "scope": "R155 counterfactual with fixed BTC collateral, no transfers, daily cash accrual and latest index mark for unexpired PH-days. Maintenance fractions are sensitivity values. A breach indicates a modeled collateral shortfall without establishing liquidation. The pictured STANDARD class and separate fees remain unverified."
+  },
+  "quote_and_fee_boundary": {
+    "public_midmarket_evidence": "https://hashrateindex.com/blog/luxor-hashrate-lookback-series-august-2026/",
+    "orderbook_terms": "https://docs.luxor.tech/platform/derivatives/getting-started/order-book",
+    "finding": "Most historical forward cells report bid-ask midpoint. The issuer's rolling hedge performance excludes fees and spreads. OTC trade confirmations remain separate from the orderbook prices."
+  }
+}
