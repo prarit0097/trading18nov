@@ -1,0 +1,88 @@
+{
+  "round": 160,
+  "coverage": [
+    [
+      6165,
+      "Pending · deployed single-BTC FCN lacks separate downside protection evidence",
+      "VETA’s formal bullish BTC FCN specifies $110,000 as both the maturity trigger and the conversion strike in an illustrative one-month structure. The official contract audit and Ethereum receipts establish a deployed FCN family with 33 top-level transactions and five undecoded event types. Neither an independently monitored knock-in nor an attributable full original-equivalent lifecycle is established."
+    ]
+  ],
+  "results": [],
+  "publisher_product_terms": {
+    "source": "https://app.veta.finance/veta-manage/file/VETA%20Structured%20Products%20Introduction.pdf#page=4",
+    "product": "VETA bullish Fixed Coupon Note",
+    "underlying": "BTC",
+    "principal_currency": "USD, USDT or USDC",
+    "described_conversion_trigger": "BTC maturity fixing at or below strike.",
+    "described_conversion_rate": "Principal converted at that same strike.",
+    "separate_barrier_status": "No second protection level or earlier monitoring schedule specified in the publisher’s bullish FCN section. VETA’s broader market commentary mentions a generic range/knock-in, without defined terms for a specific executed product.",
+    "generic_range_guide": "https://app.veta.finance/veta-manage/file/Recent%20Performance%20of%20BTC%20and%20ETH%20After%20Market%20Correction%281%29.pdf#page=11",
+    "illustration_only": {
+      "principal_usd": 1000000,
+      "term_days": 30,
+      "strike_usd": 110000,
+      "annual_coupon_percent": 10
+    }
+  },
+  "native_receipts": {
+    "audit": "https://veta.finance/file/audit/Veta%2BProtocol%2BAudit%2BReport-20230817002C.pdf#page=5",
+    "audit_date": "2023-08-17",
+    "audit_code_commit": "b35c941b3f409c86916a8bfb37ac136174125629",
+    "chain_id": 1,
+    "native_rpc": "https://ethereum-rpc.publicnode.com",
+    "contracts": [
+      {
+        "role": "FCN",
+        "address": "0x6378dd4ab36fec34c5128f6dfa13a78c0a926b74",
+        "latest_code_bytes": 20442,
+        "top_level_transactions": 33,
+        "indexer_logs": 16
+      },
+      {
+        "role": "NeedFCN",
+        "address": "0x1361e1cd61d8e22257c7a36fb8a1009fc5491b05",
+        "latest_code_bytes": 24186,
+        "top_level_transactions": 3,
+        "indexer_logs": 0
+      },
+      {
+        "role": "ProductRouter",
+        "address": "0x57eed5cc3f1a848af70796226f3bde7094250fc8",
+        "latest_code_bytes": 6251,
+        "top_level_transactions": 3
+      }
+    ],
+    "indexer": "https://eth.blockscout.com/api/v2/addresses/0x6378dd4ab36fec34c5128f6dfa13a78c0a926b74/transactions",
+    "first_direct_transaction_utc": "2023-08-16T07:37:59Z",
+    "last_direct_transaction_utc": "2023-12-04T10:24:59Z",
+    "first_last_scope": "Direct transactions returned in a single page by the FCN address endpoint. No assertion about other VETA deployments or all internal invocations.",
+    "ethereum_getlogs_scope": "Requested FCN-address logs by discovered block hash, 16 distinct blocks, 16 exact logs, 16 distinct transaction hashes. Native response restores transaction hashes missing in the indexer's standalone logs response.",
+    "topics": [
+      {
+        "topic0": "0x4605967a893e9cee18647004cfbf7d2d224317f1efd8a49d4f3ac3bf44101933",
+        "count": 3
+      },
+      {
+        "topic0": "0xa247af43f364d35d6496231caa670aa0b5f9728e4af63253ecd31d98e419ee5e",
+        "count": 2
+      },
+      {
+        "topic0": "0xb9a9cf357bb1bdecd343a511341a9b5d435441c6c60e8c64bce634baa6d12409",
+        "count": 5
+      },
+      {
+        "topic0": "0xae58357226edcef634005ed44ebc977b445e7b886024463d088ea521bf65b17a",
+        "count": 1
+      },
+      {
+        "topic0": "0xf292a9320d9f23914f80923df7272829576c95d01d68426999be753bf3b5031b",
+        "count": 5
+      }
+    ],
+    "abi_status": "Blockscout smart-contract response lacks an ABI and Sourcify returns a 404 for FCN. OpenChain signature lookup reports no match for six distinct function selectors and five event topics.",
+    "receipt_manifest": "receipts.json",
+    "native_logs_file": "native-log-receipt.json",
+    "native_logs_sha256": "061dcd7b20be0aa629479c1c8271dc4dfa038e7eec6c5a5062fe9fc07ab41c94"
+  },
+  "next_step": "Find an issuer-published ABI and vintage BTC product/order mapping. Tie immutable terms, participant subscription, oracle fixing and ERC20 payout by exact product ID, and reconcile gas from the chain receipts. A verified one-level VETA structure remains a narrower maturity-strike comparison if separate knock-in protection is required."
+}
