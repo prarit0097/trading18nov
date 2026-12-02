@@ -1,0 +1,67 @@
+{
+  "id": 39,
+  "round": 131,
+  "coverage": [
+    [
+      39,
+      "Tested · Bybit/Gate cascade window, zero orders",
+      "The exact source consumed 1,920 causal 500 ms checks across the three named spot books. Neither direction reached the fixed 0.0007 BTC/ETH threshold. The balance gates stayed open. This test records zero orders and no win rate for the 16-minute venue configuration."
+    ]
+  ],
+  "results": [
+    {
+      "id": 39,
+      "period": "2025-10-10 21:14–21:30 UTC",
+      "group": "FMZ source replay / spot hedge",
+      "market": "Bybit ETH/BTC + Gate ETH/USDT + BTC/USDT",
+      "exit": "No eligible order in the tested window",
+      "trades": 0,
+      "unsettled": 0,
+      "gross_wins": 0,
+      "fee_wins": 0,
+      "net_wins": 0,
+      "quote_currency": "USDT",
+      "gross": 0,
+      "fees": 0,
+      "after_fees": 0,
+      "execution": 0,
+      "funding": 0,
+      "net": 0,
+      "gross_dd": 0,
+      "fee_dd": 0,
+      "net_dd": 0,
+      "net_dd_pct": 0,
+      "realized_gross": 0,
+      "realized_after_fees": 0,
+      "realized_net": 0,
+      "archive_interval": "Native order books",
+      "order_family": "3 simultaneous market orders",
+      "interval": "500ms",
+      "repairs": []
+    }
+  ],
+  "source": "https://www.fmz.com/strategy/144257",
+  "native_data_docs": [
+    "https://www.gate.com/docs/developers/apiv4/en/spot/",
+    "https://www.gate.com/help/annlist/others/21688/Gate.io-Makes-all-Historical-Data-Downloads-Available-Transactions-Depth-Contract-Snapshots-for-Quantitative-Backtesting",
+    "https://bybit-exchange.github.io/docs/v5/websocket/public/orderbook"
+  ],
+  "evidence": {
+    "exact_source_run": {
+      "file": "round131-39-exact-source.json",
+      "sha256": "87c81a329f7a6f3823d6034fe46f5a9f34bd7f25915d738948bca56a506f6273"
+    },
+    "issuer_market_analysis": {
+      "file": "round131-39-gate-bybit-cascade.json",
+      "sha256": "94f1eb50adf00c5432e7945132f64ee3c23096ed8eac91688e1709046f37b1a4"
+    },
+    "existing_verified_lifecycle_control": {
+      "verifier": "../round81-triangle39/verify_39_lifecycle.cjs",
+      "rerun_output_sha256": "3944556f6a1f21afff49d1674d21da02cd40a7265d24963a5230535088058f46",
+      "matched_source_sha256": "4c2936af9f24c6ab6402eefb7bc1bbf15707cbc1fb142fd460646c1e0c521da9",
+      "scenarios": 7,
+      "scope": "Seven synthetic lifecycle controls cover both directions and failed orders. They provide no historical outcomes."
+    }
+  },
+  "scope": "Exact authored order and balance gates, a fixed Bybit and Gate setup, and one preselected historical UTC window. All venues are sampled on known publication clocks at each decision, with zero modeled request transport time. The original deployment venues and latency were unspecified. P&L and drawdown fields measure realized strategy cash flows, which did not change. The report separately calculates the drawdown of the prefunded inventory reference when marked to the recorded prices."
+}

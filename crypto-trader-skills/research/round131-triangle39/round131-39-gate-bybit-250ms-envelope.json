@@ -1,0 +1,88 @@
+{
+  "source_md_sha256": "256e03f1cbd2f4338bda518c9ce5a1c43dab2a5f60d4852b5dca21261d277c3f",
+  "source_js_sha256": "4c2936af9f24c6ab6402eefb7bc1bbf15707cbc1fb142fd460646c1e0c521da9",
+  "market_files_sha256": {
+    "gate-eth-slice.gz": "97ef0c1c524f49cfca47232e50ebfcad8d83f8352cac5cf5ac6afe042a34e474",
+    "gate-btc-slice.gz": "60ac889f781fcb2844e2e57fdaa2dde54047d5b58e868bd93f4defbb456bf5bf",
+    "bybit-issuer-anchored-window.json": "fa9f957e0b7e4fb114eb95a56fb5b28b541c125eb7dd5e1e2ac6e079ddfcd865",
+    "bybit-issuer-anchored-window.jsonl.gz": "8376bda9e86aafcac09a740355183d43c11cb100fd99a4be580a5217586f5dc4",
+    "round131-39-gate-bybit-ticks.json": "578e3df47d5f045be7424be4376628d63d028a2dabb5599054ed52cdef5ebcfd",
+    "round131-39-gate-bybit-cascade.json": "94f1eb50adf00c5432e7945132f64ee3c23096ed8eac91688e1709046f37b1a4"
+  },
+  "snapshot_feed": {
+    "offset_ms": 250,
+    "ticks": 1920,
+    "signed_envelopes_checked": 3840,
+    "signed_envelopes_exceeding_threshold": 0,
+    "max_envelope": {
+      "upper_bound_gap_btc_per_eth": "0.00063507749126012850218326751",
+      "time_utc": "2025-10-10T21:18:34.000Z",
+      "direction": "sell direct",
+      "independent_extrema": [
+        {
+          "publication_utc": "2025-10-10T21:18:33.937Z",
+          "engine_utc": "2025-10-10T21:18:33.860Z",
+          "seq": 5874410,
+          "bid": "0.033125",
+          "ask": "0.033254"
+        },
+        {
+          "publication_utc": "2025-10-10T21:18:32.378Z",
+          "engine_utc": "2025-10-10T21:18:32.358Z",
+          "seq": 20119144879,
+          "bid": "3582.67",
+          "ask": "3582.68"
+        },
+        {
+          "publication_utc": "2025-10-10T21:18:33.812Z",
+          "engine_utc": "2025-10-10T21:18:33.811Z",
+          "seq": 27955921868,
+          "bid": "110270.5",
+          "ask": "110270.6"
+        }
+      ]
+    }
+  },
+  "gate_delta_diagnostic": {
+    "offset_ms": 250,
+    "ticks": 1920,
+    "signed_envelopes_checked": 3840,
+    "signed_envelopes_exceeding_threshold": 0,
+    "max_envelope": {
+      "upper_bound_gap_btc_per_eth": "0.00067728011200423094895693343",
+      "time_utc": "2025-10-10T21:18:33.500Z",
+      "direction": "sell direct",
+      "independent_extrema": [
+        {
+          "publication_utc": "2025-10-10T21:18:33.337Z",
+          "engine_utc": "2025-10-10T21:18:33.334Z",
+          "seq": 5874407,
+          "bid": "0.033125",
+          "ask": "0.033256"
+        },
+        {
+          "publication_utc": "2025-10-10T21:18:33.500Z",
+          "engine_utc": "2025-10-10T21:18:33.400Z",
+          "seq": 20119145089,
+          "bid": "3582.6800000000",
+          "ask": "3583.0200000000"
+        },
+        {
+          "publication_utc": "2025-10-10T21:18:33.700Z",
+          "engine_utc": "2025-10-10T21:18:33.600Z",
+          "seq": 27955921805,
+          "bid": "110424.4",
+          "ask": "110424.5"
+        }
+      ]
+    }
+  },
+  "method": "For every source poll, take the current as-of state and all issuer-published states through t+250ms inclusive. Maximize A bid and C bid and minimize B ask independently for sell-direct; maximize B bid and minimize C ask and A ask independently for buy-direct. Each extremum can come from a different time. This deliberately upper-bounds combinations of the observed archived states. It assumes no unseen states between published Gate snapshots. The Gate delta diagnostic has occasional independent snapshot mismatches.",
+  "funded_fixture_amount_bounds": {
+    "maximum_A_BTC_buy": "0.0034178",
+    "maximum_B_USDT_buy": "378.213",
+    "maximum_C_BTC_sell": "0.003435358490566037735849056604",
+    "maximum_C_USDT_buy": "376.84790170",
+    "method": "Price extrema and source multiplier bound all hypothetical leg amounts across the 1,920 ticks. Every original balance threshold, if satisfied, covers the corresponding raw amount, before fees. The sample does not identify real balances."
+  }
+}

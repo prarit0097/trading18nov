@@ -1,0 +1,305 @@
+{
+  "strategy_id": 4426,
+  "round": 131,
+  "coverage": [
+    [
+      4426,
+      "Pending · additional original-era quote access checked",
+      "June 1 has 33 modeled fills and ends with open BTC and ETH inventory. July 1 and August 1 Binance signed trade, mark and funding inputs checked. Full Tardis quote downloads were rate-limited and matching Binance public best-bid-and-offer files returned 404."
+    ]
+  ],
+  "results": [],
+  "prior_replay": {
+    "report": "round130-4426/round130-4426-signed-replay.json",
+    "sha256": "5906a5ee1d8a3cf3e00264329f474ceb460690a92c8f36e6aac8eb274361332d",
+    "modeled_fills": 33,
+    "terminal_position": {
+      "BTC": "-0.005",
+      "ETH": "0.231"
+    },
+    "flat_cycles": 0
+  },
+  "sampling": "First UTC day of July and August 2020 selected in calendar order before any results, preserving the Round 130 BTC and ETH settings and signed capacity assumptions.",
+  "provider_docs": "https://docs.tardis.dev/downloadable-csv-files/api",
+  "issuer_docs": "https://github.com/binance/binance-public-data",
+  "staged_days": [
+    {
+      "day_utc": "2020-07-01",
+      "source_open_receipts": {
+        "BTC-book": {
+          "url": "https://datasets.tardis.dev/v1/binance-futures/book_ticker/2020/07/01/BTCUSDT.csv.gz",
+          "status": 200,
+          "etag": "\"25860e458874f143fe1e01585be5c4ed\"",
+          "header": "exchange,symbol,timestamp,local_timestamp,ask_amount,ask_price,bid_price,bid_amount",
+          "first_time_fields": [
+            "binance-futures",
+            "BTCUSDT",
+            "1593561600477000",
+            "1593561600494566"
+          ]
+        },
+        "BTC-quotes": {
+          "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2020/07/01/BTCUSDT.csv.gz",
+          "status": 200,
+          "etag": "\"07611e40630056f3eb6b7d09c21e733d\"",
+          "header": "exchange,symbol,timestamp,local_timestamp,ask_amount,ask_price,bid_price,bid_amount",
+          "first_time_fields": [
+            "binance-futures",
+            "BTCUSDT",
+            "1593561600400000",
+            "1593561600752945"
+          ]
+        },
+        "BTC-rate": {
+          "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2020-07.zip",
+          "status": 200,
+          "sha256": "18dae7b11075fc0fba79ad47df46683415cba5d027caa69c66bc2a5c9d9b459a",
+          "bytes": 712,
+          "local_file": "BTC-rate.zip",
+          "archive_name": "BTCUSDT-fundingRate-2020-07.zip"
+        },
+        "BTC-mark": {
+          "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1m/BTCUSDT-1m-2020-07.zip",
+          "status": 200,
+          "sha256": "b8ee8e08290ceeac9fddbb57217ff3d920e505cc4aea1a24c79940cad745a17b",
+          "bytes": 1298664,
+          "local_file": "BTC-mark.zip",
+          "archive_name": "BTCUSDT-1m-2020-07.zip"
+        },
+        "ETH-book": {
+          "url": "https://datasets.tardis.dev/v1/binance-futures/book_ticker/2020/07/01/ETHUSDT.csv.gz",
+          "status": 200,
+          "etag": "\"4947a482f2eedc44134dbf223fb8f44b\"",
+          "header": "exchange,symbol,timestamp,local_timestamp,ask_amount,ask_price,bid_price,bid_amount",
+          "first_time_fields": [
+            "binance-futures",
+            "ETHUSDT",
+            "1593561600738000",
+            "1593561600756167"
+          ]
+        },
+        "ETH-quotes": {
+          "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2020/07/01/ETHUSDT.csv.gz",
+          "status": 200,
+          "etag": "\"810fc4bfcef8915e03ca04e52e081ac6\"",
+          "header": "exchange,symbol,timestamp,local_timestamp,ask_amount,ask_price,bid_price,bid_amount",
+          "first_time_fields": [
+            "binance-futures",
+            "ETHUSDT",
+            "1593561600400000",
+            "1593561600756194"
+          ]
+        },
+        "ETH-rate": {
+          "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2020-07.zip",
+          "status": 200,
+          "sha256": "1983ad90e1d1f98eefd2c23b9eb209d26e4e2efba2f4e8b5e662e8a7d563bc56",
+          "bytes": 774,
+          "local_file": "ETH-rate.zip",
+          "archive_name": "ETHUSDT-fundingRate-2020-07.zip"
+        },
+        "ETH-mark": {
+          "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1m/ETHUSDT-1m-2020-07.zip",
+          "status": 200,
+          "sha256": "fde5e1d35d20dcd0edadce6f6fab1276f113cf34a6f707de64edafb1bbc81cfe",
+          "bytes": 1142865,
+          "local_file": "ETH-mark.zip",
+          "archive_name": "ETHUSDT-1m-2020-07.zip"
+        }
+      },
+      "checksummed_signed_prints": [
+        {
+          "asset": "BTC",
+          "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2020-07-01.zip",
+          "file": "BTCUSDT-aggTrades-2020-07-01.zip",
+          "sha256": "018d83afdea2f0f1150146b33641c1225f913a31674b65f6f4f6f5570ee92c5d",
+          "bytes": 3881532
+        },
+        {
+          "asset": "ETH",
+          "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2020-07-01.zip",
+          "file": "ETHUSDT-aggTrades-2020-07-01.zip",
+          "sha256": "e9f70e275338a28c25ddf7608b86a1b519572d66b99eca569a5d7151657822a7",
+          "bytes": 1811839
+        }
+      ]
+    },
+    {
+      "day_utc": "2020-08-01",
+      "source_open_receipts": {
+        "BTC-book": {
+          "url": "https://datasets.tardis.dev/v1/binance-futures/book_ticker/2020/08/01/BTCUSDT.csv.gz",
+          "status": 200,
+          "etag": "\"7b74376910da303689cae81c285eeccc\"",
+          "header": "exchange,symbol,timestamp,local_timestamp,ask_amount,ask_price,bid_price,bid_amount",
+          "first_time_fields": [
+            "binance-futures",
+            "BTCUSDT",
+            "1596240000597000",
+            "1596240000649850"
+          ]
+        },
+        "BTC-quotes": {
+          "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2020/08/01/BTCUSDT.csv.gz",
+          "status": 200,
+          "etag": "\"75a7148bafaa914e68bf52b20d011871\"",
+          "header": "exchange,symbol,timestamp,local_timestamp,ask_amount,ask_price,bid_price,bid_amount",
+          "first_time_fields": [
+            "binance-futures",
+            "BTCUSDT",
+            "1596240000520000",
+            "1596240000758452"
+          ]
+        },
+        "BTC-rate": {
+          "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2020-08.zip",
+          "status": 200,
+          "sha256": "e6f6d1749f674c85d4766e0eb36af6ea40d91a0674234d30df80eb9876b094e3",
+          "bytes": 854,
+          "local_file": "BTC-rate.zip",
+          "archive_name": "BTCUSDT-fundingRate-2020-08.zip"
+        },
+        "BTC-mark": {
+          "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1m/BTCUSDT-1m-2020-08.zip",
+          "status": 200,
+          "sha256": "ea98a513d0a77dd4598b12b2df757a24879ef33574616ac5f9c82af1b058e21b",
+          "bytes": 1117044,
+          "local_file": "BTC-mark.zip",
+          "archive_name": "BTCUSDT-1m-2020-08.zip"
+        },
+        "ETH-book": {
+          "url": "https://datasets.tardis.dev/v1/binance-futures/book_ticker/2020/08/01/ETHUSDT.csv.gz",
+          "status": 200,
+          "etag": "\"222c4d83b37585ac6e6cb269a6bd6f2a\"",
+          "header": "exchange,symbol,timestamp,local_timestamp,ask_amount,ask_price,bid_price,bid_amount",
+          "first_time_fields": [
+            "binance-futures",
+            "ETHUSDT",
+            "1596240000598000",
+            "1596240000636621"
+          ]
+        },
+        "ETH-quotes": {
+          "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2020/08/01/ETHUSDT.csv.gz",
+          "status": 200,
+          "etag": "\"792b8646a4ef13eb14abdff9dd71f613\"",
+          "header": "exchange,symbol,timestamp,local_timestamp,ask_amount,ask_price,bid_price,bid_amount",
+          "first_time_fields": [
+            "binance-futures",
+            "ETHUSDT",
+            "1596240007290000",
+            "1596240007754255"
+          ]
+        },
+        "ETH-rate": {
+          "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ETHUSDT/ETHUSDT-fundingRate-2020-08.zip",
+          "status": 200,
+          "sha256": "d4e766270a078741387ba564103d285ad9a2c05c7e6df9ad0b03619248bb041f",
+          "bytes": 918,
+          "local_file": "ETH-rate.zip",
+          "archive_name": "ETHUSDT-fundingRate-2020-08.zip"
+        },
+        "ETH-mark": {
+          "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/ETHUSDT/1m/ETHUSDT-1m-2020-08.zip",
+          "status": 200,
+          "sha256": "9f352642bcf699cfcae367b03ad3895d9b94e2aab4028a775418dcf820151a5e",
+          "bytes": 989616,
+          "local_file": "ETH-mark.zip",
+          "archive_name": "ETHUSDT-1m-2020-08.zip"
+        }
+      },
+      "checksummed_signed_prints": [
+        {
+          "asset": "BTC",
+          "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2020-08-01.zip",
+          "file": "BTCUSDT-aggTrades-2020-08-01.zip",
+          "sha256": "11c5794e51d75fd650fccb40a64276b4cf599353a9ca3e9174b3da046b4a2a9f",
+          "bytes": 9691239
+        },
+        {
+          "asset": "ETH",
+          "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2020-08-01.zip",
+          "file": "ETHUSDT-aggTrades-2020-08-01.zip",
+          "sha256": "c954b4696ca58393b5a41f6ce9fc542e8e8e7f57a7847459eb988d0533f6a463",
+          "bytes": 6347868
+        }
+      ]
+    }
+  ],
+  "full_download_attempt": {
+    "url": "https://datasets.tardis.dev/v1/binance-futures/book_ticker/2020/07/01/BTCUSDT.csv.gz",
+    "status": 429,
+    "retry_after_seconds": 2453993,
+    "scope": "Earlier source-open checks read only the header and first row. Full replay requests for both days received HTTP 429. A single sequential retry of the July BTC quote archive returned the recorded Retry-After. No quote archive or new replay was completed."
+  },
+  "independent_issuer_checks": {
+    "checked_utc": "2026-12-02T11:54:36+00:00",
+    "probes": [
+      {
+        "asset": "BTC",
+        "day_utc": "2020-07-01",
+        "kind": "bookTicker",
+        "url": "https://data.binance.vision/data/futures/um/daily/bookTicker/BTCUSDT/BTCUSDT-bookTicker-2020-07-01.zip.CHECKSUM",
+        "status": 404
+      },
+      {
+        "asset": "BTC",
+        "day_utc": "2020-08-01",
+        "kind": "bookTicker",
+        "url": "https://data.binance.vision/data/futures/um/daily/bookTicker/BTCUSDT/BTCUSDT-bookTicker-2020-08-01.zip.CHECKSUM",
+        "status": 404
+      },
+      {
+        "asset": "BTC",
+        "day_utc": "2023-05-16",
+        "kind": "bookTicker",
+        "url": "https://data.binance.vision/data/futures/um/daily/bookTicker/BTCUSDT/BTCUSDT-bookTicker-2023-05-16.zip.CHECKSUM",
+        "status": 200,
+        "sha256": "1e51fcd332f9c901490a6e384dcd9b21943c04240180bda4903593a37bfc6262",
+        "filename": "BTCUSDT-bookTicker-2023-05-16.zip"
+      },
+      {
+        "asset": "BTC",
+        "day_utc": "2020-07-01",
+        "kind": "aggTrades",
+        "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2020-07-01.zip.CHECKSUM",
+        "status": 200,
+        "sha256": "018d83afdea2f0f1150146b33641c1225f913a31674b65f6f4f6f5570ee92c5d",
+        "filename": "BTCUSDT-aggTrades-2020-07-01.zip"
+      },
+      {
+        "asset": "ETH",
+        "day_utc": "2020-07-01",
+        "kind": "bookTicker",
+        "url": "https://data.binance.vision/data/futures/um/daily/bookTicker/ETHUSDT/ETHUSDT-bookTicker-2020-07-01.zip.CHECKSUM",
+        "status": 404
+      },
+      {
+        "asset": "ETH",
+        "day_utc": "2020-08-01",
+        "kind": "bookTicker",
+        "url": "https://data.binance.vision/data/futures/um/daily/bookTicker/ETHUSDT/ETHUSDT-bookTicker-2020-08-01.zip.CHECKSUM",
+        "status": 404
+      },
+      {
+        "asset": "ETH",
+        "day_utc": "2023-05-16",
+        "kind": "bookTicker",
+        "url": "https://data.binance.vision/data/futures/um/daily/bookTicker/ETHUSDT/ETHUSDT-bookTicker-2023-05-16.zip.CHECKSUM",
+        "status": 200,
+        "sha256": "f91dd302188bff3337b0b168743401d76620fc05e933807a5ec36c7f212de29c",
+        "filename": "ETHUSDT-bookTicker-2023-05-16.zip"
+      },
+      {
+        "asset": "ETH",
+        "day_utc": "2020-07-01",
+        "kind": "aggTrades",
+        "url": "https://data.binance.vision/data/futures/um/daily/aggTrades/ETHUSDT/ETHUSDT-aggTrades-2020-07-01.zip.CHECKSUM",
+        "status": 200,
+        "sha256": "e9f70e275338a28c25ddf7608b86a1b519572d66b99eca569a5d7151657822a7",
+        "filename": "ETHUSDT-aggTrades-2020-07-01.zip"
+      }
+    ]
+  },
+  "completion_evidence": "Obtain complete supported BTC and ETH quote inputs for a prespecified eligible period and apply the signed arrival and source-defined portfolio close criteria."
+}

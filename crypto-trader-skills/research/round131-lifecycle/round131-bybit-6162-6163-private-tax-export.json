@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "round": 131,
+  "title": "Bybit Dual Asset tax export access and Funding linkage",
+  "coverage": [
+    [
+      6162,
+      "Pending · authenticated Dual Asset report route verified",
+      "Bybit’s September 29, 2026 tax API lists a private Dual Asset report. A completed BTC Buy Low order, order-specific charge terms and a matching Funding credit are still required."
+    ],
+    [
+      6163,
+      "Pending · authenticated Dual Asset report route verified",
+      "Bybit’s September 29, 2026 tax API lists a private Dual Asset report. A completed ETH Sell High order with the issuer fixing, applicable charges and a matching Funding credit is still required."
+    ]
+  ],
+  "results": [],
+  "new_evidence": [
+    {
+      "source": "https://bybit-exchange.github.io/docs/changelog/v5#2026-09-29",
+      "published": "2026-09-29",
+      "finding": "Bybit added authenticated batch creation and status endpoints for CSV or ORC tax exports up to twelve months per request."
+    },
+    {
+      "source": "https://bybit-exchange.github.io/docs/v5/tax/batch-create#report-types",
+      "finding": "The global Bybit report table maps EARN subcategory 5 to Dual Asset. That combination is absent from the listed EU support. The API requires Exchange History read/write permissions and returns a batch ID, with no public report row schema for the Dual Asset category."
+    },
+    {
+      "source": "https://bybit-exchange.github.io/docs/v5/tax/batch-query",
+      "finding": "Batch status and download locations require an authenticated user with access to the batch. The public status example contains categories Spot trading, Staking and Crypto deposits. It contains no Dual Asset report."
+    }
+  ],
+  "retained_context": [
+    {
+      "report": "round98-6162-6163/nonpine-round100-bybit-dual-asset-credit-6162-6163.json",
+      "sources": [
+        "https://bybit-exchange.github.io/docs/v5/finance/advanced-earn/dual-asset/order",
+        "https://bybit-exchange.github.io/docs/v5/asset/fund-history"
+      ],
+      "finding": "The authenticated Dual Asset order endpoint documents direction, amount, selected rate, target, settlement fixing, asset and amount. The separate Funding history documents a unique member-side transaction cursor for deduplication. Its schema provides no Dual Asset order ID. The public order example is a testnet ETH Buy Low success with blank fixing, and the Funding example is Easy Earn flexible interest."
+    },
+    {
+      "report": "round124-bybit/round124-bybit-6162-6163-credit-record-boundary.json",
+      "finding": "The earlier route used a separate GUI export. Credited proceeds and effective charges require order-level attribution. The newer tax API adds a reporting route while independent confirmation and Funding records remain necessary."
+    }
+  ],
+  "completion_evidence": "An attributable published or appropriately redacted participant order, with its accepted principal, selected rate, direction, term, target, designated fixing, settlement asset and amount, plus a matching dated Funding credit and contemporaneous applicable charges. If the records use different identifiers, an issuer-led cross-reference would establish the match.",
+  "scope": "Public documentation only. No order, account, export, batch request or market endpoint was accessed.",
+  "reviewed_utc_date": "2026-12-02"
+}
