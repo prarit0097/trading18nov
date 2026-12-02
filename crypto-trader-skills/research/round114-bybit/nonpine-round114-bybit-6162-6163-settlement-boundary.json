@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "round": 114,
+  "title": "Bybit BTC Buy Low and ETH Sell High actual settlement evidence",
+  "coverage": [
+    [6162, "Pending · July BTC credit and applicable charge unresolved", "Two illustrated July 9 holdings and the July 10 USDT branch remain conditional. Bybit's dated June coupon documentation identifies a separate zero-cost Trial Fund with yield-only credit. The position schema limits the destination to Funding. Neither route documents these BTC terminal credits or the fees applicable on July 9."],
+    [6163, "Pending · December ETH quote reached maturity without an attributable booking", "Bybit's dated simulator launch describes both payoff branches as pre-order output. The December cash-flow branch is supported by two public price sources. An accepted ETH Sell High order and its terminal credited amount and applicable charges are still unobserved."]
+  ],
+  "results": [],
+  "cases": {
+    "6162": {
+      "record": "Two illustrated 100 USDT BTC Buy Low holdings, dated 2026-07-09, at 107.71% and 119.25%",
+      "maturity_utc_date": "2026-07-10",
+      "target_usdt_per_btc": "61000",
+      "conditional_currency": "USDT",
+      "conditional_total_before_any_separate_deduction_usdt": "200.6218082191780821917808219",
+      "source_receipt": "nonpine-round103-6162-bybit-conditional-payout.json",
+      "source_sha256": "5a6975584f9d7ac04219dd9acf619b95922daaa9336dde1ca248a432c0c3ba44",
+      "needed": "A completed holding history row or dated order confirmation for each holding, with issuer fixing, destination and credited payout, matched to its Funding record or authenticated by a public issuer receipt. The July 9 product-page fee or an explicit settlement charge record is needed to verify net cash flow.",
+      "credited_amount": null,
+      "actual_fee": null
+    },
+    "6163": {
+      "record": "Frozen ordinary ETH Sell High quote, product 164529, on 2026-12-01 at 1700 USDT/ETH",
+      "maturity_utc": "2026-12-02T07:59:59Z",
+      "candidate_principal_eth": "0.009",
+      "two_host_fixing_envelope_usdt_per_eth": ["1664.64", "1680.77"],
+      "conditional_currency": "ETH",
+      "conditional_amount_at_quoted_apr_before_rounding_eth": "0.00907523709295890410958904109589041096",
+      "source_receipt": "round112-6163-independent-maturity.json",
+      "source_sha256": "4060ce61f6cd29b0eb56250648fb6b9d8e771a467787e5ebe6b5fbc68691e6b5",
+      "needed": "A dated accepted order for the exact quote or another fully attributable ETH Sell High instance, with confirmed principal, APR, issuer fixing, date, payout and applicable fee, and a terminal credit matched to it.",
+      "credited_amount": null,
+      "actual_fee": null
+    }
+  },
+  "new_public_issuer_checks": [
+    {
+      "date": "2026-07-31",
+      "source": "https://www.bybit.com/en/press/post/bybit-dual-asset-now-upgraded-with-new-simulator-and-expanded-vip-access-bbd03c1aa3f6e54a8d9",
+      "confirmation": "https://announcements.bybit.com/en/article/bybit-dual-asset-revamped-for-a-better-experience--artfa5ef74f4302/",
+      "finding": "July 31 press release and August 4 product notice describe Beginner Mode simulator showing both settlement scenarios before order placement. A two-branch projection does not establish the December booking or credit."
+    },
+    {
+      "date": "2026-06-16",
+      "source": "https://bybit-exchange.github.io/docs/changelog/v5#2026-06-16",
+      "documentation": "https://bybit-exchange.github.io/docs/v5/finance/earn/easy-onchain/coupons",
+      "product_eligibility": "https://www.bybit.com/en/help-center/article/Differences-Between-Each-Reward-Type",
+      "finding": "Issuer changelog dates the API documentation entry for private coupon lists. Dual Asset award cards describe a potentially separate reward path. Issuer Rewards help limits the Trial Fund to Buy Low and says yield is credited while the subsidy principal stays out of total assets. The coupon identifier and usage state cannot evidence either target order's funded principal or establish the July orders' fees."
+    },
+    {
+      "source": "https://bybit-exchange.github.io/docs/v5/finance/advanced-earn/dual-asset/position",
+      "funding_changelog": "https://bybit-exchange.github.io/docs/changelog/v5#2026-08-27",
+      "finding": "The current position schema explicitly limits the settlement destination to FUND. The August 27 API change describes the Funding transaction history cursor as a duplicate-check field. A displayed UTA funding source in July therefore supplies no proof of a terminal UTA credit, and the documented Funding cursor supplies no order join."
+    }
+  ],
+  "scope": "Read-only dated issuer material checked against previously verified price evidence. The documented current destination and reward rules identify record semantics and do not establish historical charging or actual settlement."
+}

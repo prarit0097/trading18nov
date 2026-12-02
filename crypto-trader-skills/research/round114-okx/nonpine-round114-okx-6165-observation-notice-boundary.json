@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "round": 114,
+  "id": 6165,
+  "title": "OKX knock-in fixed coupon observation and disruption notices",
+  "coverage": [[6165, "Pending · fixing method and disruption notice verified, dated settlement unresolved", "The product definition specifies a half-hour index observation and the risk section also describes brief intraday breaches. Applying a whole-day low to the prior frozen index inputs would add 9 BTC/USDT and 7 BTC/USD false signals relative to their specified window. The master terms document issuer-side fallback records and five-business-day disruption windows. No accepted note, attributable notice or credited settlement was recovered."]],
+  "results": [],
+  "public_sources": {
+    "product_terms": {
+      "url": "https://www.okx.com/en-us/help/fixed-coupon-product-terms",
+      "published": "2026-04-21",
+      "updated": "2026-06-02",
+      "clauses": ["3", "4.2.2", "4.4", "5.2(5)"]
+    },
+    "master_terms": {
+      "url": "https://www.okx.com/help/structured-products-subscription-terms",
+      "published": "2026-04-21",
+      "clauses": ["3.2", "4.2"]
+    },
+    "australia_product_terms": {
+      "url": "https://www.okx.com/en-au/help/fixed-coupon-product-terms-au",
+      "published": "2026-08-13",
+      "clauses": ["2", "9.1", "9.2", "9.4"]
+    }
+  },
+  "observation_boundary": {
+    "ordinary_example": "For the bullish knock-in-only illustration, test the first applicable Observation Price at or below the barrier. Global terms define the Observation Price as a 15:30 to 16:00 UTC+8 issuer index average, subject to the agreed order and fallback. If knocked in, the expiry observation must be below strike for BTC conversion.",
+    "risk_wording": "Section 5.2(5) describes a brief intraday or closing-price breach. The defined Observation Price governs the benchmark reconstruction. An accepted order and its applicable terms are required to establish how this instrument was actually monitored.",
+    "australian_cross_check": "The Australian terms define knock-in with the half-hour Observation Price on a designated observation date and state the direction for both orientations.",
+    "frozen_prior_diagnostic": {
+      "file": "nonpine-round77-okx-btc-knockin-fixed-coupon-6165.json",
+      "sha256": "d6d39c6c80801bc77f9a6f960f824950e6520b58a52479e3fbc4eac872a36bb5",
+      "filter": "Copy whole_day_intraday_low_false_KI_signals_against_official_observation_bounds under each pair in full_history_bounds_table. These counts are diagnostic and do not enumerate actual note events.",
+      "BTC-USDT": 9,
+      "BTC-USD": 7
+    }
+  },
+  "disruption_boundary": {
+    "step_1": "Check applicable alternative exchanges. With multiple applicable sources, the global terms require an arithmetic mean after excluding values more than 10% from the median of all available prices.",
+    "step_2": "If no alternative source yields a price, the calculation agent determines and documents it. The global terms make the basis available to the user on written request. A barrier event based solely on this fixing requires the agent to determine it represents fair market value.",
+    "step_3": "If no fallback reference can be determined, the global terms defer observation to a succeeding business day, for up to five business days. Barrier observations affected by disruption are subject to the postponement rule.",
+    "notices": "The global terms require prompt user notification with the fixing basis when a barrier event is determined using the fallback. A separate settlement-disruption clause provides user notice and postponement for up to five business days, then alternate settlement or potential close-out. Those rules are separate from the routine two-business-day credit target."
+  },
+  "missing_evidence": [
+    "Dated accepted order with coupon, principal, strike, barrier, the specific index, observation schedule and any order-specific departures or fees.",
+    "Issuer-confirmed knock-in and expiry fixing. In a disruption, obtain the issuer's dated observation or settlement notification and its pricing basis for the affected order.",
+    "Coupon and principal credits with date, paid assets and any deductions."
+  ],
+  "scope": "Issuer sources and the already published diagnostic only. The bounded notice search yielded no attributable note or disruption notification."
+}

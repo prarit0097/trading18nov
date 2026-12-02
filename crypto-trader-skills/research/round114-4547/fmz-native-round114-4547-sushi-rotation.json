@@ -1,0 +1,280 @@
+{
+  "strategy_id": 4547,
+  "source_replay_sha256": "1fb6025a25c25cd76debf72e4c60ba49167f0e29656236d48df076567ac4c9fb",
+  "scope": "Original 51-contract selector and exact order callbacks. Modeled displayed liquidity, 15s scan and 40ms route with state updating at arrival, dormant zero BUSD, $1,000 USDT and dated 4bp no-discount fee; no actual account, fills, or subsequent AXS entry corroborated.",
+  "coverage": [
+    [
+      4547,
+      "Pending · native quotes witness modeled AXS and SUSHI exits",
+      "Original basket callbacks now return AXS and SUSHI to zero at the next rotation using dated native books. BTC/ETH and actual deployment, account acceptance and realized results remain unverified."
+    ]
+  ],
+  "results": [],
+  "quote_manifest_sha256": "f859e84f439ebdcc5dee555a93e4285cc2aa0ae349539bd9e4a815d576d69aaf",
+  "entry_depth_manifest_sha256": "db181220f8ec0b127843b926111712be050f3e750248b4a2e9b6b057c2519e63",
+  "issuer_filter_manifest_sha256": "4f32d8aea991fdfb2b15d4ca116fb5a700c3e03f3373f095dc7f59f74a69169e",
+  "mark_sha256": "cab690507f2998a2788a5b15a888a67df9ed8852d12ae614ff68e605e06f3957",
+  "funding_sha256": "ed9d101a440ec4d80e697e84482821cc68c056ca187a08eb417bf981e92f177b",
+  "agg_trades_sha256": "9f91a334c009fdf503bb69a42b4d316460e6f0e694b565d887c70f443187057e",
+  "trade_archive_sha256": "9028d023e97847d65e5d55499f41b905308fee9bc6347b12fa94511f705265e8",
+  "sushi_rules": [
+    {
+      "url": "https://web.archive.org/web/20220318130953id_/https://fapi.binance.com/fapi/v1/exchangeInfo",
+      "server_time_ms": 1647604838598,
+      "sha256": "daf896e7a75b375e88d7b9abe5ace6d2bd9c8ea58df59442e30074e761a9a1a5",
+      "filters": {
+        "PRICE_FILTER": {
+          "minPrice": "0.1430",
+          "maxPrice": "1301",
+          "filterType": "PRICE_FILTER",
+          "tickSize": "0.0010"
+        },
+        "MARKET_LOT_SIZE": {
+          "stepSize": "1",
+          "filterType": "MARKET_LOT_SIZE",
+          "maxQty": "25000",
+          "minQty": "1"
+        },
+        "MIN_NOTIONAL": {
+          "notional": "5",
+          "filterType": "MIN_NOTIONAL"
+        }
+      },
+      "market_take_bound": "0.05"
+    },
+    {
+      "url": "https://web.archive.org/web/20220908123350id_/https://fapi.binance.com/fapi/v1/exchangeInfo",
+      "server_time_ms": 1662638416395,
+      "sha256": "dd768217d89740e2fdf7a5a5617a2532e051d7ce5917706784f800e962c5fbe7",
+      "filters": {
+        "PRICE_FILTER": {
+          "minPrice": "0.1430",
+          "maxPrice": "1301",
+          "filterType": "PRICE_FILTER",
+          "tickSize": "0.0010"
+        },
+        "MARKET_LOT_SIZE": {
+          "stepSize": "1",
+          "filterType": "MARKET_LOT_SIZE",
+          "maxQty": "25000",
+          "minQty": "1"
+        },
+        "MIN_NOTIONAL": {
+          "notional": "5",
+          "filterType": "MIN_NOTIONAL"
+        }
+      },
+      "market_take_bound": "0.10"
+    }
+  ],
+  "selection": [
+    {
+      "symbol": "SUSHI_USDT",
+      "initPrice": 1.593,
+      "close": 1.813,
+      "side": 1,
+      "chg": 0.13810420590081607,
+      "decision_utc": "2022-06-01T01:30:00.500000+00:00",
+      "decision_ms": 1654047000500,
+      "bar_open_ms": 1654046100000
+    },
+    {
+      "symbol": "SUSHI_USDT",
+      "initPrice": 1.592,
+      "close": 1.817,
+      "side": 1,
+      "chg": 0.1413316582914572,
+      "decision_utc": "2022-06-01T01:45:00.500000+00:00",
+      "decision_ms": 1654047900500,
+      "bar_open_ms": 1654047000000
+    },
+    {
+      "symbol": "AXS_USDT",
+      "initPrice": 20.17,
+      "close": 22.91,
+      "side": 1,
+      "chg": 0.13584531482399595,
+      "decision_utc": "2022-06-01T02:00:00.500000+00:00",
+      "decision_ms": 1654048800500,
+      "bar_open_ms": 1654047900000
+    }
+  ],
+  "sushi_tickers": [
+    {
+      "poll_ms": 1654047015040,
+      "last": "1.8140",
+      "collector_trade_id": 257173773,
+      "exchange_trade_id": 257173773,
+      "received_us": 1654047013030267,
+      "exchange_ms": 1654047013017,
+      "issuer_aggregate_id": 139200007
+    },
+    {
+      "poll_ms": 1654048815000,
+      "last": "1.8310",
+      "collector_trade_id": 257181070,
+      "exchange_trade_id": 257181070,
+      "received_us": 1654048814576413,
+      "exchange_ms": 1654048814561,
+      "issuer_aggregate_id": 139201813
+    }
+  ],
+  "sushi_sizing": [
+    {
+      "poll_ms": 1654047015040,
+      "asks": 1016,
+      "best_ask": [
+        "1.8150",
+        "1122"
+      ],
+      "wallet_usdt": "986.6709000000",
+      "snapshot_exchange_ms": 1654041600054,
+      "snapshot_received_us": 1654041601044930,
+      "snapshot_start_ask_levels": 1000,
+      "snapshot_start_bid_levels": 909,
+      "applied_native_depth_updates": 134480,
+      "last_depth_update_id": 1562608699114
+    }
+  ],
+  "prior_axs_exit": {
+    "direction": "closesell",
+    "submitted_ms": 1654047015000,
+    "arrival_ms": 1654047015040,
+    "conditional_price": "22.76000",
+    "conditional_base_quantity": "21.0",
+    "minimum_displayed_size": "692",
+    "fee_usdt": "0.1911840000",
+    "realized_usdt_before_fees": "4.830000",
+    "wallet_after": "986.6709000000",
+    "position_after_axs": "0",
+    "native_bbo": {
+      "collector_clock": {
+        "update_id": 1562608699249,
+        "received_us": 1654047015025683,
+        "exchange_ms": 1654047015011,
+        "bid": "22.75000",
+        "bid_size": "134",
+        "ask": "22.76000",
+        "ask_size": "928"
+      },
+      "exchange_clock": {
+        "update_id": 1562608700531,
+        "received_us": 1654047015054897,
+        "exchange_ms": 1654047015039,
+        "bid": "22.75000",
+        "bid_size": "97",
+        "ask": "22.76000",
+        "ask_size": "692"
+      }
+    },
+    "amount_places": 0,
+    "price_places": 2
+  },
+  "sushi_orders": [
+    {
+      "direction": "buy",
+      "submitted_ms": 1654047015040,
+      "arrival_ms": 1654047015080,
+      "quantity": "269.0",
+      "price": "1.8150",
+      "basis_places": 3,
+      "quantity_places": 0,
+      "gross_usdt": "0",
+      "fee_usdt": "0.195294000",
+      "sushi_after": "269.0",
+      "wallet_after": "986.4756060000",
+      "minimum_displayed_size": "922",
+      "native_bbo": {
+        "collector_clock": {
+          "update_id": 1562608700878,
+          "received_us": 1654047015060037,
+          "exchange_ms": 1654047015045,
+          "bid": "1.8140",
+          "bid_size": "1093",
+          "ask": "1.8150",
+          "ask_size": "922"
+        },
+        "exchange_clock": {
+          "update_id": 1562608700878,
+          "received_us": 1654047015060037,
+          "exchange_ms": 1654047015045,
+          "bid": "1.8140",
+          "bid_size": "1093",
+          "ask": "1.8150",
+          "ask_size": "922"
+        }
+      },
+      "issuer_arrival_minute_mark_range": [
+        "1.81505985",
+        "1.81800000"
+      ],
+      "maximum_mark_price_displacement_fraction": "0.0016501650165016501650165017"
+    },
+    {
+      "direction": "closebuy",
+      "submitted_ms": 1654048815000,
+      "arrival_ms": 1654048815040,
+      "quantity": "269.0",
+      "price": "1.8310",
+      "basis_places": 3,
+      "quantity_places": 0,
+      "gross_usdt": "4.30400",
+      "fee_usdt": "0.197015600",
+      "sushi_after": "0",
+      "wallet_after": "990.5825904000",
+      "minimum_displayed_size": "303",
+      "native_bbo": {
+        "collector_clock": {
+          "update_id": 1562673967814,
+          "received_us": 1654048814817761,
+          "exchange_ms": 1654048814809,
+          "bid": "1.8310",
+          "bid_size": "303",
+          "ask": "1.8320",
+          "ask_size": "3946"
+        },
+        "exchange_clock": {
+          "update_id": 1562673967814,
+          "received_us": 1654048814817761,
+          "exchange_ms": 1654048814809,
+          "bid": "1.8310",
+          "bid_size": "303",
+          "ask": "1.8320",
+          "ask_size": "3946"
+        }
+      },
+      "issuer_arrival_minute_mark_range": [
+        "1.82748490",
+        "1.83400000"
+      ],
+      "maximum_mark_price_displacement_fraction": "0.001923463225332258559290969"
+    }
+  ],
+  "sushi_same_symbol_reversal": {
+    "entry_reference_ticker": "1.814",
+    "next_rank_reference": "1.817",
+    "triggered": false
+  },
+  "sushi_take_profit": {
+    "signed_intrabar_trade_upper_bound": "1.8390",
+    "threshold_price": "1.869450",
+    "triggered": false
+  },
+  "sushi_summary": {
+    "gross_usdt": "4.30400",
+    "fees_usdt": "0.392309600",
+    "funding_usdt": 0,
+    "net_usdt": "3.9116904000",
+    "end_usdt": "990.5825904000",
+    "complete_mark_bars": 29,
+    "sampled_drawdown_usdt": "4.5731533300",
+    "sampled_drawdown_fraction": "0.004627135645128719497486499940",
+    "peak_ms": 1654047120000,
+    "trough_ms": 1654047900000
+  },
+  "combined_net_usdt": "-9.4174096000",
+  "terminal_axs_quantity": "0",
+  "terminal_sushi_quantity": "0",
+  "next_selection": "AXS_USDT",
+  "whole_strategy_ends_here": false
+}

@@ -1,0 +1,5 @@
+# FMZ #643 and #4855 Botvstools dependency
+
+Seven dated FMZ captures anchor the published BSV caller code. Calendar and turtle pass a sell verb to forced short closure. The author's EMA variant passes a buy verb for the same close mode. The shared helper controls how that argument is interpreted. Its original implementation, returned fill quantity and BTC/ETH configuration remain unverified.
+
+For reproduction, copy the two receipt JSON files and the verifier into a scratch folder. Fetch the evidence bodies using the receipt URLs and write each response with its receipt key and the `.body` extension. Preserve the HTTP error response for the REST lookup where the receipt records it. Use the same request headers as `check_indexes.py`. Run `python -B verify_boundary.py` in the scratch folder. It checks the recorded hashes and caller contents with Beautiful Soup. The two collector scripts can refresh the public index queries. Keep the recorded receipts separate from a refreshed index because live responses can change.
