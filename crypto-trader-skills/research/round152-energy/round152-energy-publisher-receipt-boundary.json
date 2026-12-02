@@ -1,0 +1,1659 @@
+{
+  "round": 152,
+  "strategy_ids": [
+    2248,
+    3845
+  ],
+  "coverage": [
+    [
+      2248,
+      "Pending · publisher short tested against alternative oil fixture",
+      "On the captured BTC chart clock, 7 of 27 modeled server offsets with opening-time merge agree with the published initial short and no reversal. Multiple offset and merge combinations agree. Original provider, clock and fills are still needed."
+    ],
+    [
+      3845,
+      "Pending · publisher short tested against alternative gas fixture",
+      "On the captured BTC chart clock, 7 of 27 modeled server offsets with closing-time merge agree with the implied initial short and no reversal. The entry price matches two neighboring candle prices. Original provider, clock and fills are still needed."
+    ]
+  ],
+  "results": [],
+  "publisher_anchors": {
+    "2248": {
+      "source_evidence": "../round92-2248/fmz-native-round92-2248-usoil-clock.json",
+      "scope": "Condition replay on the published 16:00 UTC signal and earliest next chart open 16:03 UTC. Terminal bar is 01:57 UTC on Nov 15."
+    },
+    "3845": {
+      "source_evidence": "../round93-3845/fmz-native-round95-3845-ngas-four-hour-and-valuation.json",
+      "scope": "The implied receipt fill price equals the rounded first bar close and second bar open. First eligible next open is an inferred target in this test. The terminal implied mark is also non-identifying."
+    }
+  },
+  "verified_matches_by_assumed_offset_and_merge": {
+    "2248": {
+      "start": [
+        -12,
+        -11,
+        -10,
+        -9,
+        12,
+        13,
+        14
+      ],
+      "end": [
+        -12,
+        -11,
+        -10,
+        -9,
+        -8,
+        -7,
+        -6,
+        -5
+      ]
+    },
+    "3845": {
+      "start": [
+        -12,
+        -11,
+        -10,
+        -9,
+        -8,
+        -7,
+        -6,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "end": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    }
+  },
+  "method": "Reuse pinned AlgoSpecial D1/H4 certificates, default strategy direction and predicates, assumed integer UTC offsets from -12 through +14, and the prior warmup and gaps assumptions. Compute reference signal states before merge, then test next chart-open ordering and reversals through the modeled receipt window. Independent re-execution exactly reproduced the recorded outputs.",
+  "scope": "Alternative CFD data and synthetic reference clock. The diagnostic matches timing and direction patterns conditional on known publication evidence. The matches cannot recover the original symbol binding, establish actual fills, or verify P&L.",
+  "diagnostic": {
+    "archive_hashes": {
+      "gas-aug-h4.source.json": "8af1b88f40d190b49f99fc1b15565c82580f17b33163a68635d69df7f009a01f",
+      "gas-jan-h4.source.json": "08c61e662ffd7d34c62e825e36a544739e42fc54bdad3a9912a97ba96b5d3c4c",
+      "oil-aug-d1.source.json": "92316486893a4dbdb4de9383c25282360f7b130eda57fc571a1ba9fe56352b46",
+      "oil-aug-h4.source.json": "0a71f5d28b7f611745e2d52019b1a487ea6bd7cb9d93b6358f6f3efc055c246e",
+      "oil-nov-h4.source.json": "77a7a1cff418093445e188b9a1f4166e19d8c4aeff9aa2b7822870ec9e45b759",
+      "USOIL-D1-2023-05-15-2023-06-13.source.json": "e8c2e429075a9d27fbeb00c1ea58d0477389343298e2b2356d251540a04d234f",
+      "USOIL-D1-2023-06-14-2023-07-13.source.json": "0ef202951a190bd97689834cffd7597225eb86559061c6251b48a39e25b93115",
+      "USOIL-D1-2023-07-14-2023-08-12.source.json": "83cecf272be7eeaa05f346d6a3e8d2981e7b9dd9a16dd88b0c94d41b4e20d44b",
+      "USOIL-D1-2023-08-13-2023-09-11.source.json": "18846407ecb864297d76046f36a1db4a3ceab03c532ae54b2864eebc77f150d5",
+      "USOIL-D1-2023-08-21-2023-09-19.source.json": "fa0f39511f89088444eb572b0ea7d1c5dc08b26bf8307a76c1befd616c79ce96",
+      "USOIL-D1-2023-09-20-2023-10-19.source.json": "786378305efd37152bf4fa0d688af50f62d7ee1eefeebb16f5a746114a701818",
+      "USOIL-D1-2023-10-20-2023-11-16.source.json": "2f19137d2d2331a170d39db750771e68e0ba8af14a285444233a9008f819456e",
+      "USOIL-H4-2023-07-22-2023-08-12.source.json": "d3f168e3139d9e038f45d6a556dc494f445652b89f5617e08c640411ae74d9e6",
+      "USOIL-H4-2023-10-21-2023-11-12.source.json": "62fd55406c398ab14edb9c9a693ad9f01c0fbc69bc717c229b5da2f313edf70d",
+      "XNGUSD-D1-2023-05-15-2023-06-13.source.json": "10ba43b8477e0a332bb6a00890adba06bd06d7c7daa7badc3dee4d2a6a70b8b6",
+      "XNGUSD-D1-2023-06-14-2023-07-13.source.json": "11a5671a4737d1c69cf6abd0c68cf8e4391df1d7e4653f1249fd751d1c0cc067",
+      "XNGUSD-D1-2023-07-14-2023-08-12.source.json": "e8be2db0aad215bbe3e20a1f7f868490f4eeb8461542fe1d5cd3672323d35b6e",
+      "XNGUSD-D1-2023-08-13-2023-09-11.source.json": "ab7cf03a51b0971a20e7dff29c3c4152ad6f7c6a5d205be4045fdd41c700e443",
+      "XNGUSD-D1-2023-09-12-2023-09-12.source.json": "f60b3f7caab1f70887a18088d2126464a20ed169d9f3e5172f4140ab99da2d45",
+      "XNGUSD-D1-2023-10-16-2023-11-14.source.json": "8f67b80e31c32e5b23b9ab79b7233fb89b37b7d0995de20c35c63fcee4d439f1",
+      "XNGUSD-D1-2023-11-15-2023-12-14.source.json": "ac3217ef3c3d634b388c9ace53438a76d1c6f9a425a286218e9486a597bf3de4",
+      "XNGUSD-D1-2023-12-15-2024-01-13.source.json": "2ce07ab211fea5f0f05f71412e1e8c5cf6cbbfd147b299c9a0b290c7b071728a",
+      "XNGUSD-D1-2024-01-14-2024-01-16.source.json": "4e5a0f7debde7d2ce82eac18c9006c564142686151f4697559d5535258585b17",
+      "XNGUSD-H4-2023-07-22-2023-08-12.source.json": "d00af97b769f7b0c6301519c6aded193bd26c875b4b51856bad8c63399432db8",
+      "XNGUSD-H4-2023-12-16-2024-01-08.source.json": "0a0939d34bd01a6de808d1f8279c9a623e2b8c07369c14d9c2c2c2c74286b1fe"
+    },
+    "cases": {
+      "2248": {
+        "inputs": {
+          "candidate_symbol": "USOIL",
+          "publisher_pine": 2,
+          "minutes": 3,
+          "start_utc": "2023-11-13T16:00:00+00:00",
+          "end_exclusive_utc": "2023-11-15T02:00:00+00:00",
+          "native_receipt_sha256": "7933b98d683af1a9d6ccb9342a2dfe1ebbee2855d8e1705daf556e46b520c4c6"
+        },
+        "timing_checks": {
+          "UTC-12 start": {
+            "signal_counts": {
+              "short": 280,
+              "neither": 400
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2023-11-13T16:00:00+00:00",
+                "eligible_next_chart_open": "2023-11-13T16:03:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": true
+          },
+          "UTC-12 end": {
+            "signal_counts": {
+              "short": 280,
+              "neither": 400
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2023-11-13T16:00:00+00:00",
+                "eligible_next_chart_open": "2023-11-13T16:03:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": true
+          },
+          "UTC-11 start": {
+            "signal_counts": {
+              "short": 280,
+              "neither": 400
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2023-11-13T16:00:00+00:00",
+                "eligible_next_chart_open": "2023-11-13T16:03:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": true
+          },
+          "UTC-11 end": {
+            "signal_counts": {
+              "short": 280,
+              "neither": 400
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2023-11-13T16:00:00+00:00",
+                "eligible_next_chart_open": "2023-11-13T16:03:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": true
+          },
+          "UTC-10 start": {
+            "signal_counts": {
+              "short": 280,
+              "neither": 400
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2023-11-13T16:00:00+00:00",
+                "eligible_next_chart_open": "2023-11-13T16:03:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": true
+          },
+          "UTC-10 end": {
+            "signal_counts": {
+              "short": 280,
+              "neither": 400
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2023-11-13T16:00:00+00:00",
+                "eligible_next_chart_open": "2023-11-13T16:03:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": true
+          },
+          "UTC-9 start": {
+            "signal_counts": {
+              "short": 280,
+              "neither": 400
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2023-11-13T16:00:00+00:00",
+                "eligible_next_chart_open": "2023-11-13T16:03:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": true
+          },
+          "UTC-9 end": {
+            "signal_counts": {
+              "short": 280,
+              "neither": 400
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2023-11-13T16:00:00+00:00",
+                "eligible_next_chart_open": "2023-11-13T16:03:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": true
+          },
+          "UTC-8 start": {
+            "signal_counts": {
+              "neither": 400,
+              "short": 280
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2023-11-14T12:00:00+00:00",
+                "eligible_next_chart_open": "2023-11-14T12:03:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": false
+          },
+          "UTC-8 end": {
+            "signal_counts": {
+              "short": 280,
+              "neither": 400
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2023-11-13T16:00:00+00:00",
+                "eligible_next_chart_open": "2023-11-13T16:03:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": true
+          },
+          "UTC-7 start": {
+            "signal_counts": {
+              "neither": 380,
+              "short": 300
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2023-11-14T11:00:00+00:00",
+                "eligible_next_chart_open": "2023-11-14T11:03:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": false
+          },
+          "UTC-7 end": {
+            "signal_counts": {
+              "short": 280,
+              "neither": 400
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2023-11-13T16:00:00+00:00",
+                "eligible_next_chart_open": "2023-11-13T16:03:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": true
+          },
+          "UTC-6 start": {
+            "signal_counts": {
+              "neither": 360,
+              "short": 320
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2023-11-14T10:00:00+00:00",
+                "eligible_next_chart_open": "2023-11-14T10:03:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": false
+          },
+          "UTC-6 end": {
+            "signal_counts": {
+              "short": 280,
+              "neither": 400
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2023-11-13T16:00:00+00:00",
+                "eligible_next_chart_open": "2023-11-13T16:03:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": true
+          },
+          "UTC-5 start": {
+            "signal_counts": {
+              "neither": 340,
+              "short": 340
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2023-11-14T09:00:00+00:00",
+                "eligible_next_chart_open": "2023-11-14T09:03:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": false
+          },
+          "UTC-5 end": {
+            "signal_counts": {
+              "short": 280,
+              "neither": 400
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2023-11-13T16:00:00+00:00",
+                "eligible_next_chart_open": "2023-11-13T16:03:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": true
+          },
+          "UTC-4 start": {
+            "signal_counts": {
+              "neither": 320,
+              "short": 360
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2023-11-14T08:00:00+00:00",
+                "eligible_next_chart_open": "2023-11-14T08:03:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": false
+          },
+          "UTC-4 end": {
+            "signal_counts": {
+              "neither": 399,
+              "short": 281
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2023-11-14T11:57:00+00:00",
+                "eligible_next_chart_open": "2023-11-14T12:00:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": false
+          },
+          "UTC-3 start": {
+            "signal_counts": {
+              "neither": 300,
+              "short": 380
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2023-11-14T07:00:00+00:00",
+                "eligible_next_chart_open": "2023-11-14T07:03:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": false
+          },
+          "UTC-3 end": {
+            "signal_counts": {
+              "neither": 379,
+              "short": 301
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2023-11-14T10:57:00+00:00",
+                "eligible_next_chart_open": "2023-11-14T11:00:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": false
+          },
+          "UTC-2 start": {
+            "signal_counts": {
+              "neither": 280,
+              "short": 400
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2023-11-14T06:00:00+00:00",
+                "eligible_next_chart_open": "2023-11-14T06:03:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": false
+          },
+          "UTC-2 end": {
+            "signal_counts": {
+              "neither": 359,
+              "short": 321
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2023-11-14T09:57:00+00:00",
+                "eligible_next_chart_open": "2023-11-14T10:00:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": false
+          },
+          "UTC-1 start": {
+            "signal_counts": {
+              "neither": 260,
+              "short": 420
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2023-11-14T05:00:00+00:00",
+                "eligible_next_chart_open": "2023-11-14T05:03:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": false
+          },
+          "UTC-1 end": {
+            "signal_counts": {
+              "neither": 339,
+              "short": 341
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2023-11-14T08:57:00+00:00",
+                "eligible_next_chart_open": "2023-11-14T09:00:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": false
+          },
+          "UTC+0 start": {
+            "signal_counts": {
+              "neither": 240,
+              "short": 440
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2023-11-14T04:00:00+00:00",
+                "eligible_next_chart_open": "2023-11-14T04:03:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": false
+          },
+          "UTC+0 end": {
+            "signal_counts": {
+              "neither": 319,
+              "short": 361
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2023-11-14T07:57:00+00:00",
+                "eligible_next_chart_open": "2023-11-14T08:00:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": false
+          },
+          "UTC+1 start": {
+            "signal_counts": {
+              "neither": 220,
+              "short": 460
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2023-11-14T03:00:00+00:00",
+                "eligible_next_chart_open": "2023-11-14T03:03:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": false
+          },
+          "UTC+1 end": {
+            "signal_counts": {
+              "neither": 299,
+              "short": 381
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2023-11-14T06:57:00+00:00",
+                "eligible_next_chart_open": "2023-11-14T07:00:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": false
+          },
+          "UTC+2 start": {
+            "signal_counts": {
+              "neither": 200,
+              "short": 480
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2023-11-14T02:00:00+00:00",
+                "eligible_next_chart_open": "2023-11-14T02:03:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": false
+          },
+          "UTC+2 end": {
+            "signal_counts": {
+              "neither": 279,
+              "short": 401
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2023-11-14T05:57:00+00:00",
+                "eligible_next_chart_open": "2023-11-14T06:00:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": false
+          },
+          "UTC+3 start": {
+            "signal_counts": {
+              "neither": 180,
+              "short": 500
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2023-11-14T01:00:00+00:00",
+                "eligible_next_chart_open": "2023-11-14T01:03:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": false
+          },
+          "UTC+3 end": {
+            "signal_counts": {
+              "neither": 259,
+              "short": 421
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2023-11-14T04:57:00+00:00",
+                "eligible_next_chart_open": "2023-11-14T05:00:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": false
+          },
+          "UTC+4 start": {
+            "signal_counts": {
+              "neither": 160,
+              "short": 520
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2023-11-14T00:00:00+00:00",
+                "eligible_next_chart_open": "2023-11-14T00:03:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": false
+          },
+          "UTC+4 end": {
+            "signal_counts": {
+              "neither": 239,
+              "short": 441
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2023-11-14T03:57:00+00:00",
+                "eligible_next_chart_open": "2023-11-14T04:00:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": false
+          },
+          "UTC+5 start": {
+            "signal_counts": {
+              "neither": 140,
+              "short": 540
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2023-11-13T23:00:00+00:00",
+                "eligible_next_chart_open": "2023-11-13T23:03:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": false
+          },
+          "UTC+5 end": {
+            "signal_counts": {
+              "neither": 219,
+              "short": 461
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2023-11-14T02:57:00+00:00",
+                "eligible_next_chart_open": "2023-11-14T03:00:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": false
+          },
+          "UTC+6 start": {
+            "signal_counts": {
+              "neither": 120,
+              "short": 560
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2023-11-13T22:00:00+00:00",
+                "eligible_next_chart_open": "2023-11-13T22:03:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": false
+          },
+          "UTC+6 end": {
+            "signal_counts": {
+              "neither": 199,
+              "short": 481
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2023-11-14T01:57:00+00:00",
+                "eligible_next_chart_open": "2023-11-14T02:00:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": false
+          },
+          "UTC+7 start": {
+            "signal_counts": {
+              "neither": 100,
+              "short": 580
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2023-11-13T21:00:00+00:00",
+                "eligible_next_chart_open": "2023-11-13T21:03:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": false
+          },
+          "UTC+7 end": {
+            "signal_counts": {
+              "neither": 179,
+              "short": 501
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2023-11-14T00:57:00+00:00",
+                "eligible_next_chart_open": "2023-11-14T01:00:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": false
+          },
+          "UTC+8 start": {
+            "signal_counts": {
+              "neither": 80,
+              "short": 600
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2023-11-13T20:00:00+00:00",
+                "eligible_next_chart_open": "2023-11-13T20:03:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": false
+          },
+          "UTC+8 end": {
+            "signal_counts": {
+              "neither": 159,
+              "short": 521
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2023-11-13T23:57:00+00:00",
+                "eligible_next_chart_open": "2023-11-14T00:00:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": false
+          },
+          "UTC+9 start": {
+            "signal_counts": {
+              "neither": 60,
+              "short": 620
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2023-11-13T19:00:00+00:00",
+                "eligible_next_chart_open": "2023-11-13T19:03:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": false
+          },
+          "UTC+9 end": {
+            "signal_counts": {
+              "neither": 139,
+              "short": 541
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2023-11-13T22:57:00+00:00",
+                "eligible_next_chart_open": "2023-11-13T23:00:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": false
+          },
+          "UTC+10 start": {
+            "signal_counts": {
+              "neither": 40,
+              "short": 640
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2023-11-13T18:00:00+00:00",
+                "eligible_next_chart_open": "2023-11-13T18:03:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": false
+          },
+          "UTC+10 end": {
+            "signal_counts": {
+              "neither": 119,
+              "short": 561
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2023-11-13T21:57:00+00:00",
+                "eligible_next_chart_open": "2023-11-13T22:00:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": false
+          },
+          "UTC+11 start": {
+            "signal_counts": {
+              "neither": 20,
+              "short": 660
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2023-11-13T17:00:00+00:00",
+                "eligible_next_chart_open": "2023-11-13T17:03:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": false
+          },
+          "UTC+11 end": {
+            "signal_counts": {
+              "neither": 99,
+              "short": 581
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2023-11-13T20:57:00+00:00",
+                "eligible_next_chart_open": "2023-11-13T21:00:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": false
+          },
+          "UTC+12 start": {
+            "signal_counts": {
+              "short": 680
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2023-11-13T16:00:00+00:00",
+                "eligible_next_chart_open": "2023-11-13T16:03:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": true
+          },
+          "UTC+12 end": {
+            "signal_counts": {
+              "neither": 79,
+              "short": 601
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2023-11-13T19:57:00+00:00",
+                "eligible_next_chart_open": "2023-11-13T20:00:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": false
+          },
+          "UTC+13 start": {
+            "signal_counts": {
+              "short": 680
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2023-11-13T16:00:00+00:00",
+                "eligible_next_chart_open": "2023-11-13T16:03:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": true
+          },
+          "UTC+13 end": {
+            "signal_counts": {
+              "neither": 59,
+              "short": 621
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2023-11-13T18:57:00+00:00",
+                "eligible_next_chart_open": "2023-11-13T19:00:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": false
+          },
+          "UTC+14 start": {
+            "signal_counts": {
+              "short": 680
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2023-11-13T16:00:00+00:00",
+                "eligible_next_chart_open": "2023-11-13T16:03:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": true
+          },
+          "UTC+14 end": {
+            "signal_counts": {
+              "neither": 39,
+              "short": 641
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2023-11-13T17:57:00+00:00",
+                "eligible_next_chart_open": "2023-11-13T18:00:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": false
+          }
+        }
+      },
+      "3845": {
+        "inputs": {
+          "candidate_symbol": "XNGUSD",
+          "publisher_pine": 4,
+          "minutes": 1,
+          "start_utc": "2024-01-08T16:00:00+00:00",
+          "end_exclusive_utc": "2024-01-15T16:00:00+00:00",
+          "native_receipt_sha256": "c1c13878bc897baaddc06dcd6c0e77e84302149fe73b9021a5c5b09eb8417111"
+        },
+        "timing_checks": {
+          "UTC-12 start": {
+            "signal_counts": {
+              "short": 6000,
+              "neither": 4080
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2024-01-08T16:00:00+00:00",
+                "eligible_next_chart_open": "2024-01-08T16:01:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": true
+          },
+          "UTC-12 end": {
+            "signal_counts": {
+              "neither": 5279,
+              "short": 4801
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2024-01-09T11:59:00+00:00",
+                "eligible_next_chart_open": "2024-01-09T12:00:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": false
+          },
+          "UTC-11 start": {
+            "signal_counts": {
+              "short": 6000,
+              "neither": 4080
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2024-01-08T16:00:00+00:00",
+                "eligible_next_chart_open": "2024-01-08T16:01:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": true
+          },
+          "UTC-11 end": {
+            "signal_counts": {
+              "neither": 5219,
+              "short": 4861
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2024-01-09T10:59:00+00:00",
+                "eligible_next_chart_open": "2024-01-09T11:00:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": false
+          },
+          "UTC-10 start": {
+            "signal_counts": {
+              "short": 6000,
+              "neither": 4080
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2024-01-08T16:00:00+00:00",
+                "eligible_next_chart_open": "2024-01-08T16:01:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": true
+          },
+          "UTC-10 end": {
+            "signal_counts": {
+              "neither": 5159,
+              "short": 4921
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2024-01-09T09:59:00+00:00",
+                "eligible_next_chart_open": "2024-01-09T10:00:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": false
+          },
+          "UTC-9 start": {
+            "signal_counts": {
+              "short": 6000,
+              "neither": 4080
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2024-01-08T16:00:00+00:00",
+                "eligible_next_chart_open": "2024-01-08T16:01:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": true
+          },
+          "UTC-9 end": {
+            "signal_counts": {
+              "neither": 5099,
+              "short": 4981
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2024-01-09T08:59:00+00:00",
+                "eligible_next_chart_open": "2024-01-09T09:00:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": false
+          },
+          "UTC-8 start": {
+            "signal_counts": {
+              "short": 6000,
+              "neither": 4080
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2024-01-08T16:00:00+00:00",
+                "eligible_next_chart_open": "2024-01-08T16:01:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": true
+          },
+          "UTC-8 end": {
+            "signal_counts": {
+              "neither": 5039,
+              "short": 5041
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2024-01-09T07:59:00+00:00",
+                "eligible_next_chart_open": "2024-01-09T08:00:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": false
+          },
+          "UTC-7 start": {
+            "signal_counts": {
+              "short": 6000,
+              "neither": 4080
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2024-01-08T16:00:00+00:00",
+                "eligible_next_chart_open": "2024-01-08T16:01:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": true
+          },
+          "UTC-7 end": {
+            "signal_counts": {
+              "neither": 4979,
+              "short": 5101
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2024-01-09T06:59:00+00:00",
+                "eligible_next_chart_open": "2024-01-09T07:00:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": false
+          },
+          "UTC-6 start": {
+            "signal_counts": {
+              "short": 6000,
+              "neither": 4080
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2024-01-08T16:00:00+00:00",
+                "eligible_next_chart_open": "2024-01-08T16:01:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": true
+          },
+          "UTC-6 end": {
+            "signal_counts": {
+              "neither": 4919,
+              "short": 5161
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2024-01-09T05:59:00+00:00",
+                "eligible_next_chart_open": "2024-01-09T06:00:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": false
+          },
+          "UTC-5 start": {
+            "signal_counts": {
+              "short": 6000,
+              "neither": 4080
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2024-01-08T16:00:00+00:00",
+                "eligible_next_chart_open": "2024-01-08T16:01:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": true
+          },
+          "UTC-5 end": {
+            "signal_counts": {
+              "neither": 4859,
+              "short": 5221
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2024-01-09T04:59:00+00:00",
+                "eligible_next_chart_open": "2024-01-09T05:00:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": false
+          },
+          "UTC-4 start": {
+            "signal_counts": {
+              "short": 6000,
+              "neither": 4080
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2024-01-08T16:00:00+00:00",
+                "eligible_next_chart_open": "2024-01-08T16:01:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": true
+          },
+          "UTC-4 end": {
+            "signal_counts": {
+              "neither": 4799,
+              "short": 5281
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2024-01-09T03:59:00+00:00",
+                "eligible_next_chart_open": "2024-01-09T04:00:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": false
+          },
+          "UTC-3 start": {
+            "signal_counts": {
+              "short": 6000,
+              "neither": 4080
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2024-01-08T16:00:00+00:00",
+                "eligible_next_chart_open": "2024-01-08T16:01:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": true
+          },
+          "UTC-3 end": {
+            "signal_counts": {
+              "neither": 4739,
+              "short": 5341
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2024-01-09T02:59:00+00:00",
+                "eligible_next_chart_open": "2024-01-09T03:00:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": false
+          },
+          "UTC-2 start": {
+            "signal_counts": {
+              "short": 6000,
+              "neither": 4080
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2024-01-08T16:00:00+00:00",
+                "eligible_next_chart_open": "2024-01-08T16:01:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": true
+          },
+          "UTC-2 end": {
+            "signal_counts": {
+              "neither": 4679,
+              "short": 5401
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2024-01-09T01:59:00+00:00",
+                "eligible_next_chart_open": "2024-01-09T02:00:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": false
+          },
+          "UTC-1 start": {
+            "signal_counts": {
+              "short": 6000,
+              "neither": 4080
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2024-01-08T16:00:00+00:00",
+                "eligible_next_chart_open": "2024-01-08T16:01:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": true
+          },
+          "UTC-1 end": {
+            "signal_counts": {
+              "neither": 4619,
+              "short": 5461
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2024-01-09T00:59:00+00:00",
+                "eligible_next_chart_open": "2024-01-09T01:00:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": false
+          },
+          "UTC+0 start": {
+            "signal_counts": {
+              "short": 6000,
+              "neither": 4080
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2024-01-08T16:00:00+00:00",
+                "eligible_next_chart_open": "2024-01-08T16:01:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": true
+          },
+          "UTC+0 end": {
+            "signal_counts": {
+              "neither": 4559,
+              "short": 5521
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2024-01-08T23:59:00+00:00",
+                "eligible_next_chart_open": "2024-01-09T00:00:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": false
+          },
+          "UTC+1 start": {
+            "signal_counts": {
+              "short": 6000,
+              "neither": 4080
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2024-01-08T16:00:00+00:00",
+                "eligible_next_chart_open": "2024-01-08T16:01:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": true
+          },
+          "UTC+1 end": {
+            "signal_counts": {
+              "neither": 4499,
+              "short": 5581
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2024-01-08T22:59:00+00:00",
+                "eligible_next_chart_open": "2024-01-08T23:00:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": false
+          },
+          "UTC+2 start": {
+            "signal_counts": {
+              "short": 6000,
+              "neither": 4080
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2024-01-08T16:00:00+00:00",
+                "eligible_next_chart_open": "2024-01-08T16:01:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": true
+          },
+          "UTC+2 end": {
+            "signal_counts": {
+              "neither": 4439,
+              "short": 5641
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2024-01-08T21:59:00+00:00",
+                "eligible_next_chart_open": "2024-01-08T22:00:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": false
+          },
+          "UTC+3 start": {
+            "signal_counts": {
+              "short": 6000,
+              "neither": 4080
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2024-01-08T16:00:00+00:00",
+                "eligible_next_chart_open": "2024-01-08T16:01:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": true
+          },
+          "UTC+3 end": {
+            "signal_counts": {
+              "neither": 4379,
+              "short": 5701
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2024-01-08T20:59:00+00:00",
+                "eligible_next_chart_open": "2024-01-08T21:00:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": false
+          },
+          "UTC+4 start": {
+            "signal_counts": {
+              "short": 6000,
+              "neither": 4080
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2024-01-08T16:00:00+00:00",
+                "eligible_next_chart_open": "2024-01-08T16:01:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": true
+          },
+          "UTC+4 end": {
+            "signal_counts": {
+              "neither": 4319,
+              "short": 5761
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2024-01-08T19:59:00+00:00",
+                "eligible_next_chart_open": "2024-01-08T20:00:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": false
+          },
+          "UTC+5 start": {
+            "signal_counts": {
+              "short": 6000,
+              "neither": 4080
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2024-01-08T16:00:00+00:00",
+                "eligible_next_chart_open": "2024-01-08T16:01:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": true
+          },
+          "UTC+5 end": {
+            "signal_counts": {
+              "neither": 4259,
+              "short": 5821
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2024-01-08T18:59:00+00:00",
+                "eligible_next_chart_open": "2024-01-08T19:00:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": false
+          },
+          "UTC+6 start": {
+            "signal_counts": {
+              "short": 6000,
+              "neither": 4080
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2024-01-08T16:00:00+00:00",
+                "eligible_next_chart_open": "2024-01-08T16:01:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": true
+          },
+          "UTC+6 end": {
+            "signal_counts": {
+              "neither": 4199,
+              "short": 5881
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2024-01-08T17:59:00+00:00",
+                "eligible_next_chart_open": "2024-01-08T18:00:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": false
+          },
+          "UTC+7 start": {
+            "signal_counts": {
+              "short": 6000,
+              "neither": 4080
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2024-01-08T16:00:00+00:00",
+                "eligible_next_chart_open": "2024-01-08T16:01:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": true
+          },
+          "UTC+7 end": {
+            "signal_counts": {
+              "neither": 4139,
+              "short": 5941
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2024-01-08T16:59:00+00:00",
+                "eligible_next_chart_open": "2024-01-08T17:00:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": false
+          },
+          "UTC+8 start": {
+            "signal_counts": {
+              "short": 6000,
+              "neither": 4080
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2024-01-08T16:00:00+00:00",
+                "eligible_next_chart_open": "2024-01-08T16:01:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": true
+          },
+          "UTC+8 end": {
+            "signal_counts": {
+              "short": 6000,
+              "neither": 4080
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2024-01-08T16:00:00+00:00",
+                "eligible_next_chart_open": "2024-01-08T16:01:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": true
+          },
+          "UTC+9 start": {
+            "signal_counts": {
+              "short": 6000,
+              "neither": 4080
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2024-01-08T16:00:00+00:00",
+                "eligible_next_chart_open": "2024-01-08T16:01:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": true
+          },
+          "UTC+9 end": {
+            "signal_counts": {
+              "short": 6000,
+              "neither": 4080
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2024-01-08T16:00:00+00:00",
+                "eligible_next_chart_open": "2024-01-08T16:01:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": true
+          },
+          "UTC+10 start": {
+            "signal_counts": {
+              "short": 6000,
+              "neither": 4080
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2024-01-08T16:00:00+00:00",
+                "eligible_next_chart_open": "2024-01-08T16:01:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": true
+          },
+          "UTC+10 end": {
+            "signal_counts": {
+              "short": 6000,
+              "neither": 4080
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2024-01-08T16:00:00+00:00",
+                "eligible_next_chart_open": "2024-01-08T16:01:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": true
+          },
+          "UTC+11 start": {
+            "signal_counts": {
+              "short": 6000,
+              "neither": 4080
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2024-01-08T16:00:00+00:00",
+                "eligible_next_chart_open": "2024-01-08T16:01:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": true
+          },
+          "UTC+11 end": {
+            "signal_counts": {
+              "short": 6000,
+              "neither": 4080
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2024-01-08T16:00:00+00:00",
+                "eligible_next_chart_open": "2024-01-08T16:01:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": true
+          },
+          "UTC+12 start": {
+            "signal_counts": {
+              "short": 6000,
+              "neither": 4080
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2024-01-08T16:00:00+00:00",
+                "eligible_next_chart_open": "2024-01-08T16:01:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": true
+          },
+          "UTC+12 end": {
+            "signal_counts": {
+              "short": 6000,
+              "neither": 4080
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2024-01-08T16:00:00+00:00",
+                "eligible_next_chart_open": "2024-01-08T16:01:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": true
+          },
+          "UTC+13 start": {
+            "signal_counts": {
+              "short": 6000,
+              "neither": 4080
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2024-01-08T16:00:00+00:00",
+                "eligible_next_chart_open": "2024-01-08T16:01:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": true
+          },
+          "UTC+13 end": {
+            "signal_counts": {
+              "short": 6000,
+              "neither": 4080
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2024-01-08T16:00:00+00:00",
+                "eligible_next_chart_open": "2024-01-08T16:01:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": true
+          },
+          "UTC+14 start": {
+            "signal_counts": {
+              "short": 6000,
+              "neither": 4080
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2024-01-08T16:00:00+00:00",
+                "eligible_next_chart_open": "2024-01-08T16:01:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": true
+          },
+          "UTC+14 end": {
+            "signal_counts": {
+              "short": 6000,
+              "neither": 4080
+            },
+            "entry_reversals": [
+              {
+                "side": "short",
+                "signal_bar_open": "2024-01-08T16:00:00+00:00",
+                "eligible_next_chart_open": "2024-01-08T16:01:00+00:00"
+              }
+            ],
+            "matches_observed_short_and_zero_reversals": true
+          }
+        }
+      }
+    }
+  }
+}

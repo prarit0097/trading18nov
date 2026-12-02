@@ -1,0 +1,176 @@
+{
+  "round": 152,
+  "strategy_id": 4756,
+  "coverage": [
+    [
+      4756,
+      "Pending \u00b7 published template metadata and causal tape gates verified",
+      "FMZ's public revision record has no template reference. Both previously captured June 2021 control streams produce reverse flags under every tested whole-second startup phase when honoring newest-only reads. A zero wallet would still enter the missing position and cancel helpers before the sizing guard. No complete native liquidation replay was established."
+    ]
+  ],
+  "results": [],
+  "source": "https://www.fmz.com/strategy/323894",
+  "source_javascript_sha256": "2e1288878ceda613b9fedc505225188c2d67ef0583664b9f8cd7680fc5eba1e0",
+  "published_metadata": {
+    "body_sha256": "a338dcf7e288773814205ced7d14d472302d2e2fc4bd323a5f9b15540076966d",
+    "last_modified_as_displayed": "2021-10-18 23:05:15",
+    "meta": null,
+    "premium_meta": null,
+    "manual_chars": 0,
+    "exposed_template_or_dependency_field": false,
+    "scope": "Observed public page loader metadata only. Private complete export contents remain unknown."
+  },
+  "additional_author_sources": [
+    {
+      "url": "https://www.fmz.com/bbs-topic/7736",
+      "finding": "August 2021 author discussion of native Binance limit-entry/exit sequencing has no template binding."
+    },
+    {
+      "url": "https://www.fmz.com/strategy/388189",
+      "finding": "October 2022 author code has a separate OKX-only position result and signature."
+    },
+    {
+      "url": "https://www.fmz.com/strategy/387901",
+      "finding": "October 2022 author code exposes a separate OKX contract conversion and no template binding."
+    }
+  ],
+  "tape": {
+    "scope": "Diagnostic interpretation of an already staged one-minute public tape. Retimes neither exchange arrival nor source transport and does not run strategy code or synthesize account state. Newest buffered message chosen per native symbol and scheduled read. For the archived combined wrapper only, reads data.o to obtain the corresponding raw single market message. Includes arrivals at the poll boundary; no selected arrival was exactly on a boundary.",
+    "poll_model": "UTC 2021-06-01T00:00:00Z starts the diagnostic; source initializes lastRunSecond=0, sleeps to next seconds and compares whole seconds with strict >15, so ideal no-processing-delay poll phase 0 is seconds [0, 16, 32, 48]. Other integer initial phases 0-15 are also checked.",
+    "documented_queue": "https://www.fmz.com/syntax-guide/fun/network/dial",
+    "diagnostic_sha256": "ded09c17dabae46d2e5169c28e61ff74e16c6a77437d99edc76313410e8aca73",
+    "reproducer_sha256": "cca3f4a4124e4cf4695fd4b7e5872f722e7ed89c3ef6b1bf7b1d6706e7549106",
+    "summary": {
+      "usd-m": {
+        "input_sha256": "2bf583652d51ef092c4c7ef4664bd6ae3af15be3ee3d06c2a178b8c29d192358",
+        "source_rows": 42,
+        "native_symbols": {
+          "BTCUSDT": 31,
+          "ETHUSDT": 11
+        },
+        "fixed_utc_phase0": {
+          "captured": [
+            {
+              "poll_second": 16,
+              "native_receive": "2021-06-01T00:00:14.5119103Z",
+              "symbol": "BTCUSDT",
+              "found_side": "SELL",
+              "counter_direction": "long",
+              "skipped_predecessors": 3,
+              "exchange_event_ms": 1622505614506,
+              "order_event_ms": 1622505614502
+            },
+            {
+              "poll_second": 32,
+              "native_receive": "2021-06-01T00:00:31.3681368Z",
+              "symbol": "BTCUSDT",
+              "found_side": "SELL",
+              "counter_direction": "long",
+              "skipped_predecessors": 9,
+              "exchange_event_ms": 1622505631334,
+              "order_event_ms": 1622505631331
+            },
+            {
+              "poll_second": 48,
+              "native_receive": "2021-06-01T00:00:47.5996980Z",
+              "symbol": "BTCUSDT",
+              "found_side": "SELL",
+              "counter_direction": "long",
+              "skipped_predecessors": 9,
+              "exchange_event_ms": 1622505647590,
+              "order_event_ms": 1622505647584
+            },
+            {
+              "poll_second": 48,
+              "native_receive": "2021-06-01T00:00:47.2249295Z",
+              "symbol": "ETHUSDT",
+              "found_side": "SELL",
+              "counter_direction": "long",
+              "skipped_predecessors": 4,
+              "exchange_event_ms": 1622505647217,
+              "order_event_ms": 1622505647214
+            }
+          ],
+          "discarded": 25,
+          "unread_at_end": 13
+        },
+        "selected_counts_by_phase": {
+          "0": 4,
+          "1": 5,
+          "2": 5,
+          "3": 5,
+          "4": 6,
+          "5": 6,
+          "6": 6,
+          "7": 6,
+          "8": 6,
+          "9": 6,
+          "10": 6,
+          "11": 6,
+          "12": 4,
+          "13": 4,
+          "14": 4,
+          "15": 4
+        },
+        "min_selected_across_phases": 4,
+        "max_selected_across_phases": 6
+      },
+      "coin-m": {
+        "input_sha256": "72d187e37da1b442e1e2d9c4a8695becfbcd7e18178bfb999261bbfc77ea0a90",
+        "source_rows": 7,
+        "native_symbols": {
+          "BTCUSD_PERP": 4,
+          "ETHUSD_PERP": 3
+        },
+        "fixed_utc_phase0": {
+          "captured": [
+            {
+              "poll_second": 48,
+              "native_receive": "2021-06-01T00:00:42.0797274Z",
+              "symbol": "BTCUSD_PERP",
+              "found_side": "SELL",
+              "counter_direction": "long",
+              "skipped_predecessors": 1,
+              "exchange_event_ms": 1622505642071,
+              "order_event_ms": 1622505642065
+            },
+            {
+              "poll_second": 48,
+              "native_receive": "2021-06-01T00:00:41.7617692Z",
+              "symbol": "ETHUSD_PERP",
+              "found_side": "SELL",
+              "counter_direction": "long",
+              "skipped_predecessors": 0,
+              "exchange_event_ms": 1622505641754,
+              "order_event_ms": 1622505641749
+            }
+          ],
+          "discarded": 1,
+          "unread_at_end": 4
+        },
+        "selected_counts_by_phase": {
+          "0": 2,
+          "1": 2,
+          "2": 2,
+          "3": 2,
+          "4": 3,
+          "5": 3,
+          "6": 3,
+          "7": 3,
+          "8": 3,
+          "9": 3,
+          "10": 4,
+          "11": 4,
+          "12": 2,
+          "13": 2,
+          "14": 2,
+          "15": 2
+        },
+        "min_selected_across_phases": 2,
+        "max_selected_across_phases": 4
+      }
+    }
+  },
+  "scope_boundary": "The zero wallet guard in Open at lines 86\u201387 follows unconditional position lookup and cancellation inside either flagged branch at lines 170\u2013184. Empty-wallet algebra cannot bypass those calls; pricing, positions, actual order lifecycle and the original backend template remain unavailable. COIN-M controls are separate venue transport from the fixed fstream host. Both archive populations are interpreted as diagnostics, with no lifecycle claims.",
+  "market_requests": 0
+}

@@ -1,0 +1,355 @@
+{
+  "round": 152,
+  "id": 831,
+  "source_sha256": "6e961cda6ce0aff8ebce453c43fb5be201d0602ad68b5265c22be06fa242e27f",
+  "host_sha256": "423ee34ab945fdfc165ee3f539c5ae1891cf51bac6d94c48a0373f64b5732e5d",
+  "cassettes": {
+    "order_book": {
+      "url": "https://raw.githubusercontent.com/coingecko/cryptoexchange/0fdb02c9fada9aed021fb5a23fb2c0703eb2f976/spec/cassettes/vcr_cassettes/Coinex/integration_specs_fetch_order_book.yml",
+      "sha256": "b5c231781ab23f2310b05643b8677e80a129cf854b06ce23eb632c916b47108d",
+      "recorded_at": "Wed, 27 Jun 2018 06:22:30 GMT",
+      "endpoint": "https://api.coinex.com/v1/market/depth?market=BTCBCH&merge=0",
+      "ask_levels": 20,
+      "bid_levels": 20,
+      "best_ask": [
+        "8.6675325",
+        "0.00372679"
+      ],
+      "best_bid": [
+        "8.664481",
+        "0.01127044"
+      ],
+      "last": null
+    },
+    "trade": {
+      "url": "https://raw.githubusercontent.com/coingecko/cryptoexchange/0fdb02c9fada9aed021fb5a23fb2c0703eb2f976/spec/cassettes/vcr_cassettes/Coinex/integration_specs_fetch_trade.yml",
+      "sha256": "63c28e2baf8b6d233452c130ed5cbd4f74a9b718050a2e329081a216ebd91813",
+      "recorded_at": "Wed, 27 Jun 2018 06:22:31 GMT",
+      "endpoint": "https://api.coinex.com/v1/market/deals?market=BTCBCH",
+      "trade_count": 1000,
+      "first_trade_utc": "2018-06-26T19:26:52.918000+00:00",
+      "last_trade_utc": "2018-06-27T06:21:38.440000+00:00",
+      "time_field": "date_ms",
+      "example_event_keys": [
+        "id",
+        "type",
+        "price",
+        "amount",
+        "date",
+        "date_ms"
+      ]
+    }
+  },
+  "model": "Explicit five-minute UTC, flat internal position and hypothetical 1 BCH free quote balance. Scan a one-second grid through the entire covered warmup and observed book clock. Group intervals only when no past eligible trade or five-minute boundary changes modeled inputs. Official host RSI, ATR and _N. Last uses past exchange event time and start second is the first full bucket. Real polls also incur network/venue latency. Do not carry the single later depth backward.",
+  "evidence_boundary": "All trade event times precede the only observed depth; the deals response was captured one second after it. Earlier client first-availability, GetDepth, actual GetTicker, original GetRecords and account balance are unresolved. Inputs here are conditional exchange-clock prefixes. Original buy acceptance and 120-second order/cancel lifecycle cannot be inferred. Later qualifying samples assume flat state, which may cease if an earlier hypothetical buy fills.",
+  "book_utc": "2018-06-27T06:22:30.000Z",
+  "trade_response_utc": "2018-06-27T06:22:31.000Z",
+  "first_full_bucket_utc": "2018-06-26T19:30:00.000Z",
+  "last_print_utc": "2018-06-27T06:21:38.440Z",
+  "tested_changes": 934,
+  "summary": {
+    "one_second_samples_total": 39151,
+    "warm_enough_any_samples": 24151,
+    "warm_enough_all_samples": 17251,
+    "signals_any_samples": 10312,
+    "signals_all_samples": 466,
+    "first_any_signal_utc": "2018-06-26T23:46:41.000Z",
+    "first_all_signal_utc": "2018-06-27T03:30:05.000Z"
+  },
+  "first_all_model_signal": {
+    "decision_utc": "2018-06-27T03:30:05.000Z",
+    "last_event_utc": "2018-06-27T03:30:04.434Z",
+    "modeled_last_trade_BCH": 8.7082463,
+    "prior_RSI6_bounds": [
+      11.060093281143466,
+      51.12487715945072
+    ],
+    "rsi_change_bounds": [
+      3.6455798808485795,
+      40.0601415875647
+    ],
+    "rounded_order_quantity_BTC_bounds": [
+      0.10909199,
+      0.10909199
+    ],
+    "earliest_followup_utc_if_immediate_ack": "2018-06-27T03:32:05.000Z"
+  },
+  "consensus_intervals": [
+    {
+      "start_utc": "2018-06-27T03:30:05.000Z",
+      "end_exclusive_utc": "2018-06-27T03:33:13.000Z",
+      "seconds": 188
+    },
+    {
+      "start_utc": "2018-06-27T06:00:22.000Z",
+      "end_exclusive_utc": "2018-06-27T06:05:00.000Z",
+      "seconds": 278
+    }
+  ],
+  "entry_models": {
+    "omit empty / finalized only / all": {
+      "eligible_samples_1s": 17251,
+      "signal_samples_1s": 5551,
+      "first_eligible_utc": "2018-06-27T01:35:00.000Z",
+      "first_signal": {
+        "evaluation_utc": "2018-06-27T01:35:00.000Z",
+        "most_recent_exchange_trade_utc": "2018-06-27T01:34:57.880Z",
+        "source_wait_only_if_accepted_ms": 120000,
+        "bars": 51,
+        "last_bar_display": "2018-06-27T01:30:00.000Z",
+        "modeled_last_trade": 8.73058743,
+        "atr_BCH": 0.04342757399383011,
+        "previous_RSI6": 56.84504695993447,
+        "latest_RSI6": 62.91436929856226,
+        "rsi_delta": 6.069322338627785,
+        "raw_qty_BTC": 0.10881283849648132,
+        "order_qty_BTC": 0.10881283,
+        "qualifies": true
+      },
+      "snapshot": {
+        "bars": 100,
+        "last_bar_display": "2018-06-27T06:15:00.000Z",
+        "modeled_last_trade": 8.6675325,
+        "atr_BCH": 0.020593226979294468,
+        "previous_RSI6": 29.93350468792306,
+        "latest_RSI6": 31.722687269503467,
+        "rsi_delta": 1.7891825815804054,
+        "raw_qty_BTC": 0.10960443471080149,
+        "order_qty_BTC": 0.10960443,
+        "qualifies": true
+      }
+    },
+    "omit empty / finalized only / last 51": {
+      "eligible_samples_1s": 17251,
+      "signal_samples_1s": 5551,
+      "first_eligible_utc": "2018-06-27T01:35:00.000Z",
+      "first_signal": {
+        "evaluation_utc": "2018-06-27T01:35:00.000Z",
+        "most_recent_exchange_trade_utc": "2018-06-27T01:34:57.880Z",
+        "source_wait_only_if_accepted_ms": 120000,
+        "bars": 51,
+        "last_bar_display": "2018-06-27T01:30:00.000Z",
+        "modeled_last_trade": 8.73058743,
+        "atr_BCH": 0.04342757399383011,
+        "previous_RSI6": 56.84504695993447,
+        "latest_RSI6": 62.91436929856226,
+        "rsi_delta": 6.069322338627785,
+        "raw_qty_BTC": 0.10881283849648132,
+        "order_qty_BTC": 0.10881283,
+        "qualifies": true
+      },
+      "snapshot": {
+        "bars": 51,
+        "last_bar_display": "2018-06-27T06:15:00.000Z",
+        "modeled_last_trade": 8.6675325,
+        "atr_BCH": 0.0180269547455826,
+        "previous_RSI6": 29.932685644573297,
+        "latest_RSI6": 31.72201829037391,
+        "rsi_delta": 1.789332645800613,
+        "raw_qty_BTC": 0.10960443471080149,
+        "order_qty_BTC": 0.10960443,
+        "qualifies": true
+      }
+    },
+    "omit empty / current bucket allowed / all": {
+      "eligible_samples_1s": 17477,
+      "signal_samples_1s": 4889,
+      "first_eligible_utc": "2018-06-27T01:31:14.000Z",
+      "first_signal": {
+        "evaluation_utc": "2018-06-27T01:31:14.000Z",
+        "most_recent_exchange_trade_utc": "2018-06-27T01:31:13.156Z",
+        "source_wait_only_if_accepted_ms": 120000,
+        "bars": 51,
+        "last_bar_display": "2018-06-27T01:30:00.000Z",
+        "modeled_last_trade": 8.73058743,
+        "atr_BCH": 0.04342757399383011,
+        "previous_RSI6": 56.84504695993447,
+        "latest_RSI6": 62.91436929856226,
+        "rsi_delta": 6.069322338627785,
+        "raw_qty_BTC": 0.10881283849648132,
+        "order_qty_BTC": 0.10881283,
+        "qualifies": true
+      },
+      "snapshot": {
+        "bars": 101,
+        "last_bar_display": "2018-06-27T06:20:00.000Z",
+        "modeled_last_trade": 8.6675325,
+        "atr_BCH": 0.019840827130329704,
+        "previous_RSI6": 31.722687269503467,
+        "latest_RSI6": 30.899733337061406,
+        "rsi_delta": -0.8229539324420614,
+        "raw_qty_BTC": 0.10960443471080149,
+        "order_qty_BTC": 0.10960443,
+        "qualifies": false
+      }
+    },
+    "omit empty / current bucket allowed / last 51": {
+      "eligible_samples_1s": 17477,
+      "signal_samples_1s": 4889,
+      "first_eligible_utc": "2018-06-27T01:31:14.000Z",
+      "first_signal": {
+        "evaluation_utc": "2018-06-27T01:31:14.000Z",
+        "most_recent_exchange_trade_utc": "2018-06-27T01:31:13.156Z",
+        "source_wait_only_if_accepted_ms": 120000,
+        "bars": 51,
+        "last_bar_display": "2018-06-27T01:30:00.000Z",
+        "modeled_last_trade": 8.73058743,
+        "atr_BCH": 0.04342757399383011,
+        "previous_RSI6": 56.84504695993447,
+        "latest_RSI6": 62.91436929856226,
+        "rsi_delta": 6.069322338627785,
+        "raw_qty_BTC": 0.10881283849648132,
+        "order_qty_BTC": 0.10881283,
+        "qualifies": true
+      },
+      "snapshot": {
+        "bars": 51,
+        "last_bar_display": "2018-06-27T06:20:00.000Z",
+        "modeled_last_trade": 8.6675325,
+        "atr_BCH": 0.017650572012165452,
+        "previous_RSI6": 31.717226504962568,
+        "latest_RSI6": 30.894318586708053,
+        "rsi_delta": -0.8229079182545149,
+        "raw_qty_BTC": 0.10960443471080149,
+        "order_qty_BTC": 0.10960443,
+        "qualifies": false
+      }
+    },
+    "carry empty / finalized only / all": {
+      "eligible_samples_1s": 23851,
+      "signal_samples_1s": 6151,
+      "first_eligible_utc": "2018-06-26T23:45:00.000Z",
+      "first_signal": {
+        "evaluation_utc": "2018-06-26T23:50:00.000Z",
+        "most_recent_exchange_trade_utc": "2018-06-26T23:49:56.080Z",
+        "source_wait_only_if_accepted_ms": 120000,
+        "bars": 52,
+        "last_bar_display": "2018-06-26T23:45:00.000Z",
+        "modeled_last_trade": 8.7,
+        "atr_BCH": 0.03090468768276461,
+        "previous_RSI6": 51.42916098552864,
+        "latest_RSI6": 72.89080050383095,
+        "rsi_delta": 21.461639518302306,
+        "raw_qty_BTC": 0.10919540229885058,
+        "order_qty_BTC": 0.1091954,
+        "qualifies": true
+      },
+      "snapshot": {
+        "bars": 130,
+        "last_bar_display": "2018-06-27T06:15:00.000Z",
+        "modeled_last_trade": 8.6675325,
+        "atr_BCH": 0.01797785572295066,
+        "previous_RSI6": 29.647532521619212,
+        "latest_RSI6": 31.47208179762697,
+        "rsi_delta": 1.8245492760077582,
+        "raw_qty_BTC": 0.10960443471080149,
+        "order_qty_BTC": 0.10960443,
+        "qualifies": true
+      }
+    },
+    "carry empty / finalized only / last 51": {
+      "eligible_samples_1s": 23851,
+      "signal_samples_1s": 6151,
+      "first_eligible_utc": "2018-06-26T23:45:00.000Z",
+      "first_signal": {
+        "evaluation_utc": "2018-06-26T23:50:00.000Z",
+        "most_recent_exchange_trade_utc": "2018-06-26T23:49:56.080Z",
+        "source_wait_only_if_accepted_ms": 120000,
+        "bars": 51,
+        "last_bar_display": "2018-06-26T23:45:00.000Z",
+        "modeled_last_trade": 8.7,
+        "atr_BCH": 0.031057216222873652,
+        "previous_RSI6": 51.428517646619376,
+        "latest_RSI6": 72.88998077751765,
+        "rsi_delta": 21.461463130898274,
+        "raw_qty_BTC": 0.10919540229885058,
+        "order_qty_BTC": 0.1091954,
+        "qualifies": true
+      },
+      "snapshot": {
+        "bars": 51,
+        "last_bar_display": "2018-06-27T06:15:00.000Z",
+        "modeled_last_trade": 8.6675325,
+        "atr_BCH": 0.017178975060399445,
+        "previous_RSI6": 29.645347952720897,
+        "latest_RSI6": 31.47003084790194,
+        "rsi_delta": 1.8246828951810414,
+        "raw_qty_BTC": 0.10960443471080149,
+        "order_qty_BTC": 0.10960443,
+        "qualifies": true
+      }
+    },
+    "carry empty / current bucket allowed / all": {
+      "eligible_samples_1s": 24151,
+      "signal_samples_1s": 3366,
+      "first_eligible_utc": "2018-06-26T23:40:00.000Z",
+      "first_signal": {
+        "evaluation_utc": "2018-06-26T23:46:41.000Z",
+        "most_recent_exchange_trade_utc": "2018-06-26T23:46:40.065Z",
+        "source_wait_only_if_accepted_ms": 120000,
+        "bars": 52,
+        "last_bar_display": "2018-06-26T23:45:00.000Z",
+        "modeled_last_trade": 8.63043908,
+        "atr_BCH": 0.027426641682764662,
+        "previous_RSI6": 51.42916098552864,
+        "latest_RSI6": 61.373058734696734,
+        "rsi_delta": 9.943897749168094,
+        "raw_qty_BTC": 0.11007551194023374,
+        "order_qty_BTC": 0.11007551,
+        "qualifies": true
+      },
+      "snapshot": {
+        "bars": 131,
+        "last_bar_display": "2018-06-27T06:20:00.000Z",
+        "modeled_last_trade": 8.6675325,
+        "atr_BCH": 0.017356224436803087,
+        "previous_RSI6": 31.47208179762697,
+        "latest_RSI6": 30.643210587234307,
+        "rsi_delta": -0.8288712103926628,
+        "raw_qty_BTC": 0.10960443471080149,
+        "order_qty_BTC": 0.10960443,
+        "qualifies": false
+      }
+    },
+    "carry empty / current bucket allowed / last 51": {
+      "eligible_samples_1s": 24151,
+      "signal_samples_1s": 3366,
+      "first_eligible_utc": "2018-06-26T23:40:00.000Z",
+      "first_signal": {
+        "evaluation_utc": "2018-06-26T23:46:41.000Z",
+        "most_recent_exchange_trade_utc": "2018-06-26T23:46:40.065Z",
+        "source_wait_only_if_accepted_ms": 120000,
+        "bars": 51,
+        "last_bar_display": "2018-06-26T23:45:00.000Z",
+        "modeled_last_trade": 8.63043908,
+        "atr_BCH": 0.027579170222873706,
+        "previous_RSI6": 51.428517646619376,
+        "latest_RSI6": 61.372242990578144,
+        "rsi_delta": 9.943725343958768,
+        "raw_qty_BTC": 0.11007551194023374,
+        "order_qty_BTC": 0.11007551,
+        "qualifies": true
+      },
+      "snapshot": {
+        "bars": 51,
+        "last_bar_display": "2018-06-27T06:20:00.000Z",
+        "modeled_last_trade": 8.6675325,
+        "atr_BCH": 0.01684147458119453,
+        "previous_RSI6": 31.469190180626782,
+        "latest_RSI6": 30.640385512335342,
+        "rsi_delta": -0.8288046682914398,
+        "raw_qty_BTC": 0.10960443471080149,
+        "order_qty_BTC": 0.10960443,
+        "qualifies": false
+      }
+    }
+  },
+  "coverage": [
+    [
+      831,
+      "Pending · earlier entry signals found in exact CoinEx tape",
+      "All eight five-minute exchange-clock diagnostics reach an initial buy gate before the only archived BTC/BCH book. The earliest signal under every model is 2018-06-27T03:30:05.000Z. There is no earlier causal book, authenticated candle convention or acknowledged 120-second order lifecycle, so a no-admission replay cannot be certified."
+    ]
+  ],
+  "results": []
+}

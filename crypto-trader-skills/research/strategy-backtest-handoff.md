@@ -1,0 +1,47 @@
+# Strategy backtest handoff
+
+The requested cutoff for Codex work is **2 December 2026 at 10:00 p.m. IST (16:30 UTC)**.
+
+## Checkpoint
+
+The original backlog was 785. This checkpoint has **19 pending (2.42%)**. The workbook covers 6,184 catalogue entries, including 5,814 tested and 351 excluded or represented by existing reports. Round 152 refined the evidence for six pending entries. It added zero scored replays.
+
+- [Workbook](../outputs/01a1df70-6789-76b0-9431-f0c905a7987a/stratergies.xlsx)
+- [Round 152 audit and decision history](remaining-backtest-round152-coverage.json)
+- [Round 151 audit](remaining-backtest-round151-coverage.json)
+
+Both project Delta Demo entry holds were enabled while this historical research ran. Keep Demo entries paused for this backtesting task.
+
+## Pending strategies
+
+| ID | Strategy | Latest evidence or missing input |
+| --- | --- | --- |
+| 10 | 1btc起Fmex空头解锁策略后市看空 | FMZ returned instrument not found for both BTCUSD_P and BTC_USD.swap in the tested tick and minute windows. OKX controls returned historical minutes and recent ticks. No FMEX execution sequence was recovered. The original short-unlock settings, conversion rate and corresponding credits also remain unresolved. |
+| 11 | 1btc起fmex多头解锁策略后市看多 | FMZ returned instrument not found for both BTCUSD_P and BTC_USD.swap in the tested tick and minute windows. OKX controls returned historical minutes and recent ticks. No FMEX execution sequence was recovered. The original long-unlock settings, conversion rate and corresponding credits also remain unresolved. |
+| 358 | FMEX简单交易挖矿机器人 | The original September 28, 2020 demonstration logs the live raw ticker frame and exchange timestamp to console. Its published source subscribes only to BTCUSD_P ticker, and the upstream and early fork inventories contain no persisted frames, inverse executions, admissions, or mining credits. |
+| 359 | FMEX简单排序挖矿机器人 | The source-linked Step 3 and separate FMEX client subscribe only to BTCUSD_P ticker. The published trees and release inventories supply no sequenced depth, timed cover, or rank reward record. |
+| 642 | OKEX期现对冲 | Twenty-five original 2018–19 distributions matched the historical PyPI upload hashes. The archived legacy v2 tests and cache wrapper supply no saved single-asset USDT response or quote availability clock. |
+| 831 | RSI统计套利策略 | All eight five-minute exchange-clock diagnostics reach an initial buy gate before the only archived BTC/BCH book. The earliest signal under every model is 2018-06-27T03:30:05.000Z. There is no earlier causal book, authenticated candle convention or acknowledged 120-second order lifecycle, so a no-admission replay cannot be certified. |
+| 1013 | Trading Strategy Following Dual Timeframe Trends | On the same alternative CFD candles, opening-time versus completed-candle merge changes 44 of 720 modeled BTC entry states at assumed UTC. Opening-time merge can use later closes. Original FMZ commodity provider, candle availability and verified order outcomes remain missing. |
+| 1201 | 三行代码实现阿尔戈斯机器学习快速解读行业新闻的反指策略 | Recovered both original AKShare 0.4.71 distributions from PyPI using immutable historical upload metadata. Both contain the same live Argus prediction adapter and no hourly BTC score dataset or first-availability clocks. |
+| 2248 | Dual track System Momentum Trading Strategy | On the captured BTC chart clock, 7 of 27 modeled server offsets with opening-time merge agree with the published initial short and no reversal. Multiple offset and merge combinations agree. Original provider, clock and fills are still needed. |
+| 3845 | Multifactor Driven Trend Trading Strategy | On the captured BTC chart clock, 7 of 27 modeled server offsets with closing-time merge agree with the implied initial short and no reversal. The entry price matches two neighboring candle prices. Original provider, clock and fills are still needed. |
+| 4021 | Multi Timeframe MACD StochRSI Combo Strategy | On the same alternative CFD candles, opening-time versus completed-candle merge changes 85 of 720 modeled BTC entry states at assumed UTC. Opening-time merge can use later closes. Original FMZ commodity provider, candle availability and verified order outcomes remain missing. |
+| 4756 | 有人爆仓时开反向单 | FMZ's public revision record has no template reference. Both previously captured June 2021 control streams produce reverse flags under every tested whole-second startup phase when honoring newest-only reads. A zero wallet would still enter the missing position and cancel helpers before the sizing guard. No complete native liquidation replay was established. |
+| 5141 | 简单的做市对冲功能 | The published balance gate matches Coin, balance and frozenBalance fields in two version-pinned Bitrade-family distributions. Both use a member session and the schema alone cannot identify the original deployment. Original wrappers, dated inventory and accepted hedge fills remain missing. |
+| 5661 | 震荡突破策略 | Archived July and September 2019 XBTUSDM trade pages identify versions 1.0.11 and 1.1.10, with no embedded candles or preset response. Archive lookups did not recover their index bundles; original Kitchen data, author thresholds, and executed lifecycle remain missing. |
+| 6162 | Dual asset Buy Low | BTC USDT options delivered at 59,993.72107377 on Dec 2 at 08:00 UTC, below the diagnostic 60,000 Buy Low recheck. The issuer documents options index average and Dual Asset spot market average separately. Accepted terms, selected Dual Asset fixing, charges and posted credit remain unverified. |
+| 6163 | Dual asset Sell High | ETH USDT options delivered at 1,671.84190202 on Dec 2 at 08:00 UTC, below the 1,700 Sell High strike. This corroborates prior conditional price diagnostics and does not identify a Dual Asset acceptance, issuer fixing, applied charges or credited proceeds. |
+| 6165 | Knock-in fixed coupon | QCP published a dated BTC fixed coupon convertible trade idea with a maturity protection level and conditional coupons. No accepted order, fixing, fees, or settlement was disclosed. The original OKX knock-in note remains unverified. |
+| 6166 | Autocallable fixed coupon | MEV Capital disclosed that it purchased a two-week ETH autocallable through Ribbon with Marex as hedge agent. The source describes the contract and conditional payoff mechanics, and gives no identified transaction, applied charges, benchmark fixing, or paid proceeds. It does not establish an original OKX autocall result. |
+| 6175 | Non-deliverable Bitcoin hashprice hedge | Bitfarms discloses a dated hedge of forecast BTC compensation and BTC-price options. HIVE expressly discloses no hedge of future mining or conversion of coin sales. Neptune reports mining operations with Luxor and separate treasury activity. None of these disclosures attributes an executed Luxor hashprice NDF to a paid settlement with charges. |
+
+## Priorities for continuing
+
+1. **CoinEx #831.** Locate BTC/BCH book and order-state evidence around 27 June 2018 03:30:05–03:32:05 UTC, plus the historical candle convention. The June public trade capture yields earlier buy conditions, while its only book snapshot arrives at 06:22:30 UTC. [Timing evidence](round152-coinex/round152-831-earlier-entry-boundary.json)
+2. **FMZ #4756.** Recover the original template binding and the six helper implementations before wiring liquidation data and fills into the host. The 2021 control contains events across all tested polling phases and reaches position and cancellation logic before the sizing guard. [Published revision and polling evidence](round152-liquidations/round152-4756-published-binding-and-tape-gates.json)
+3. **Commodity signals #1013, #2248, #3845, #4021.** Find the original FMZ provider and historical reference candle availability. Candidate CFD data reproduces two published open-position patterns under several assumed timing configurations. [Timing comparison](round151-energy/round151-energy-merge-availability-boundary.json) · [Receipt comparison](round152-energy/round152-energy-publisher-receipt-boundary.json)
+4. **Structured products #6162, #6163, #6165, #6166, #6175.** Gather matched accepted terms, fixing, paid credit and fees for the relevant product. The Bybit option delivery receipts use a separate index methodology. [Bybit public comparison](round152-bybit/round152-bybit-6162-6163-option-benchmark.json)
+5. **Other legacy inputs.** FMEX #10/#11 need conversion and reward records, #358/#359 need inverse market events and attributable mining credits, #642 needs a time-stamped CoinMarketCap single-asset response, #1201 needs hourly Argus output and first-available timestamps, #5141 needs deployment and paired fills, and #5661 needs original KuMEX settings and Kitchen responses. Start with the references in the audit.
+
+A verified result requires the published strategy behavior, dated inputs, causal order sequence and fees, funding, exits or a verified no-order run where applicable. Preserve the original result rows during coverage edits and verify the pushed main ref. Keep credentials, private account responses and raw scratch files local.
