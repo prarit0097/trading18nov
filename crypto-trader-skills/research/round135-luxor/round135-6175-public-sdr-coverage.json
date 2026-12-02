@@ -1,0 +1,40 @@
+{
+  "round": 135,
+  "coverage": [
+    [
+      6175,
+      "Pending · ICE archive dates and KOR public fields verified",
+      "ICE’s linked public historic ZIP has 3,566 dated entries ending December 3, 2022, before the checked 2022 auction, 2023 announcement and 2024 booking dates. KOR’s public rules provide a one-year window and mask participant identity. Contract classification, additional charges and attributed net settlement remain unverified."
+    ]
+  ],
+  "results": [],
+  "gross_price_difference_btc": "0.06362368",
+  "net_btc": null,
+  "gross_source": {
+    "file": "../round100-6175/luxor-fee-boundary6175.json",
+    "sha256": "b3cc551ee7b25c137dac09844f8e006a2bbf086ea4bb232c08a97b2056cd052b"
+  },
+  "verified_public_archive_index": {
+    "file": "ice-archive-index.json",
+    "sha256": "e6f0d226f81371ad4fc24d58e7032570d3637e383d6d3bf9521853db1d70da62"
+  },
+  "public_archive_link_receipts": {
+    "file": "ice-public-archive-receipts.json",
+    "sha256": "820de72ef49a1517d4610bea17f41d00d54a726089bc98bf53ce2d68f77e5a8d"
+  },
+  "primary_references": [
+    {
+      "url": "https://www.ice.com/ice-repository-and-confirmation-services/ice-trade-vault-north-america",
+      "finding": "The official historical link opens a 2013–2022 ZIP. Its central directory, read through two bounded byte ranges, supplies the exact member dates."
+    },
+    {
+      "url": "https://www.ice.com/publicdocs/data/ICE_Trade_Vault_Rulebook.pdf#page=19",
+      "finding": "The real-time ticker rulebook describes a one-year availability period from initial public dissemination. No 2024 actual trade archive was retrieved."
+    },
+    {
+      "url": "https://www.cftc.gov/filings/orgrules/rules05082520999.pdf#page=42",
+      "finding": "KOR describes one-year online availability, party anonymity, and withholding product identifiers in specified illiquid commodity cases. This is a public-field and retention boundary. It does not establish whether KOR received this trade."
+    }
+  ],
+  "scope": "Public archive metadata only. No individual transaction from this case was matched. The exact transaction and related net settlement fields remain necessary."
+}

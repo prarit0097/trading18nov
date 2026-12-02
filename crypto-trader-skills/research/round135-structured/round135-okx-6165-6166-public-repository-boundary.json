@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "round": 135,
+  "title": "Public OTC repository evidence for OKX Fixed Coupon subscriptions",
+  "coverage": [
+    [6165, "Pending · public OTC repository excludes note-level terms", "The November 20 Australian OTC repository reports aggregate contracts and notionals. The accepted BTC or ETH knock-in strike, designated observation, applicable fees and linked settlement credits still require an attributable issuer record."],
+    [6166, "Pending · public OTC repository excludes note-level settlements", "Australian public OTC reports contain weekly aggregates. DTCC’s Singapore repository restricts access to individual transaction data. An accepted BTC or ETH autocallable confirmation and matching observation, coupon and principal credits with applicable fees are still required."]
+  ],
+  "results": [],
+  "australian_public_reports": [
+    {
+      "date": "2026-11-20",
+      "url": "https://cms-prod.dtcc.com/PublicReports/reports/asic/ASIC_Table_8_OTC_Commodity_Pos_20261120.csv",
+      "http_status": 200,
+      "file": "ASIC_Table_8_OTC_Commodity_Pos_20261120.csv",
+      "bytes": 732,
+      "sha256": "3da61747f4e8cef09471433ff1b971feae7d030d90195a08ae2a7a452602b4fd",
+      "headers": ["Currency", "Gross Notional (Native)", "Gross Notional (AUD EQ)", "Contracts"],
+      "data_rows": 15,
+      "scope": "Open commodity derivatives positions grouped by denomination. The table includes All Other Currencies. Its denomination categories cannot identify the payoffs, underlying asset or participation in any particular OKX strategy."
+    },
+    {
+      "date": "2026-11-20",
+      "url": "https://cms-prod.dtcc.com/PublicReports/reports/asic/ASIC_Trans_20261120.csv",
+      "http_status": 200,
+      "file": "ASIC_Trans_20261120.csv",
+      "bytes": 163,
+      "sha256": "c963056d09a8f6651ac8cb26003d23bd4e334a4323637325e29fb9b8de002780",
+      "headers": ["Primary Asset Class", "Contracts"],
+      "data_rows": 6,
+      "scope": "Weekly submission activity grouped by asset class. The operator counts events under its methodology, including qualifying changes to transactions. This count provides no named note or payment trail."
+    }
+  ],
+  "source_documents": [
+    {
+      "url": "https://www.okx.com/en-au/help/fixed-coupon-product-terms-au",
+      "published": "2026-08-13",
+      "sections": ["4.1", "4.2", "5", "6", "7"],
+      "finding": "The binding order confirmation fixes strike, applicable barriers, schedule, fees, settlement information, and any nondefault observation or precision. Coupons and converted principal may settle separately."
+    },
+    {
+      "url": "https://www.legislation.gov.au/F2023L01292/2026-03-18/2026-03-18/text/original/pdf#page=13",
+      "compiled": "2026-03-18",
+      "sections": ["2.3.5(1)–(6)", "2.3.6"],
+      "finding": "ASIC's public trade repository rule calls for weekly statistics on open positions and transaction counts and value. Its public statistical release cannot contain data capable of identifying counterparties."
+    },
+    {
+      "url": "https://www.dtcc.com/-/media/Files/Downloads/Data-and-Repository-Services/GTR/Australia/explanation-reported-australian-public-data.pdf#page=4",
+      "finding": "The repository methodology describes aggregation and the exclusion of participant- and transaction-specific information. Commodity Table 8 has been published from April 25, 2025. The live November 20 CSVs were verified independently of the methodology PDF."
+    },
+    {
+      "url": "https://www.dtcc.com/-/media/Files/pdf/2025/1/22/DDRS-27.pdf#page=16",
+      "sections": ["4.1–4.3", "5.1–5.4"],
+      "finding": "DDRS joins reported lifecycle events by unique trade identifier. The rulebook distinguishes aggregate public reporting from individual transaction data, for which access is generally restricted to regulators, counterparties and specified authorized routes."
+    },
+    {
+      "url": "https://www.mas.gov.sg/statistics/otc-derivatives-statistics",
+      "finding": "The Monetary Authority of Singapore identifies its public reporting series as aggregate and refers users to DDRS for post-August 2020 data."
+    }
+  ],
+  "scope": "The evidence tests the Australian and Singapore public repository route. It does not establish whether either OKX issuer filed any specific note, whether a note existed on the sample date, or whether an individual participant disclosed one through another route. No participant account or restricted repository data were accessed.",
+  "completion_evidence": "A redacted but attributable accepted issuer confirmation with the BTC or ETH strike, barriers, coupon, observation schedule, covered fees and precision, plus the matching contractual observation and final dated coupon and principal movements. A report count alone cannot establish a trade or zero fees.",
+  "reviewed_utc_date": "2026-12-02"
+}

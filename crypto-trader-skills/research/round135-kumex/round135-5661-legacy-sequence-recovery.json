@@ -1,0 +1,102 @@
+{
+  "round": 135,
+  "coverage": [
+    [
+      5661,
+      "Pending \u00b7 legacy KuMEX order-book sequence recovery routes unavailable",
+      "The migrated issuer host returned HTTP 404 for both legacy depth-recovery routes around the archived April 2020 XBTUSDM snapshot. The original host did not resolve and a current same-symbol ticker succeeded. KuCoin publishes a January 2025 cutoff for UTA futures candles shorter than eight hours. Legacy Kitchen data, authored settings and a closed lifecycle remain unresolved."
+    ]
+  ],
+  "results": [],
+  "pinned_author_document_sha256": "e307a45a73eb6d86b29c69c00161a9961068133405bb0dfacf40942184dc1559",
+  "anchor_evidence_sha256": "5ddf696ac79110d3e0cda03aa731e5d48eb31a51179f85ebc6177e87f62d123a",
+  "anchor_cassette": {
+    "url": "https://raw.githubusercontent.com/coingecko/cryptoexchange/14718abbb70de7ea1750eaf1b9ec4505b1210eb9/spec/cassettes/vcr_cassettes/Kumex/integration_specs_fetch_order_book.yml",
+    "sha256": "a619fdd9d190527e7be866f21a2f0596aff3c445d105d4b7243d932cc9e1ffe0",
+    "git_blob": "b69af310ea6ebfdd67fab67b04fa510d915c780f"
+  },
+  "original_book_anchor": {
+    "route": "https://api.kumex.com/api/v1/level2/snapshot?symbol=XBTUSDM",
+    "recorded_at": "Mon, 06 Apr 2020 06:30:12 GMT",
+    "response_date": "Mon, 06 Apr 2020 06:30:12 GMT",
+    "snapshot_sequence": 612212133,
+    "has_native_event_timestamp": false,
+    "bid_levels": 273,
+    "ask_levels": 123,
+    "top_bid_usd_and_lots": [
+      7029.0,
+      15005
+    ],
+    "top_ask_usd_and_lots": [
+      7030.0,
+      5
+    ]
+  },
+  "requested_sequence_inclusive": [
+    612212134,
+    612212143
+  ],
+  "issuer_protocol_links": {
+    "legacy_depth_gap_recovery_deprecated": "https://github.com/Kucoin/kucoin-futures-api-docs/blob/aaa0f168589f887f4496502ad4ad7546f9934f0c/source/localizable/index.en.html.md#level-2-pulling-messagesdeprecated",
+    "scheduled_legacy_domain_retirement_2021_04_01": "https://www.kucoin.com/announcement/en-kucoin-futures-to-discard-the-abandoned-api-domain-name",
+    "announced_level3_retirement_2022_04_28": "https://www.kucoin.com/vi/announcement/modifications-to-the-kucoin-spot-futures-api",
+    "current_uta_futures_candle_documented_cutoff": "https://www.kucoin.com/docs-new/v2/rest/ua/get-klines"
+  },
+  "direct_receipts": {
+    "level2-migrated": {
+      "url": "https://api-futures.kucoin.com/api/v1/level2/message/query?symbol=XBTUSDM&start=612212134&end=612212143",
+      "http_status": 404,
+      "final_url": "https://api-futures.kucoin.com/api/v1/level2/message/query?symbol=XBTUSDM&start=612212134&end=612212143",
+      "http_date": "Wed, 02 Dec 2026 12:49:20 GMT",
+      "bytes": 32,
+      "sha256": "7052b6aa043f528b2a3ff82218e4883812857eceda69f2ca0f3d93ea1d9528a9",
+      "json": {
+        "code": "404",
+        "msg": "not exist"
+      }
+    },
+    "level2-legacy": {
+      "url": "https://api.kumex.com/api/v1/level2/message/query?symbol=XBTUSDM&start=612212134&end=612212143",
+      "transport_error": "[Errno 11001] getaddrinfo failed"
+    },
+    "level3-migrated": {
+      "url": "https://api-futures.kucoin.com/api/v1/level3/message/query?symbol=XBTUSDM&start=612212134&end=612212143",
+      "http_status": 404,
+      "final_url": "https://api-futures.kucoin.com/api/v1/level3/message/query?symbol=XBTUSDM&start=612212134&end=612212143",
+      "http_date": "Wed, 02 Dec 2026 12:49:20 GMT",
+      "bytes": 62,
+      "sha256": "d9c526b07580fee0af716fac8dce04b198a6ecc5f9f4a433b9275702978c84d4",
+      "json": {
+        "code": "404",
+        "msg": "Not Found",
+        "retry": false,
+        "success": false
+      }
+    },
+    "same-symbol-live-control": {
+      "url": "https://api-futures.kucoin.com/api/v1/ticker?symbol=XBTUSDM",
+      "http_status": 200,
+      "final_url": "https://api-futures.kucoin.com/api/v1/ticker?symbol=XBTUSDM",
+      "http_date": "Wed, 02 Dec 2026 12:49:20 GMT",
+      "bytes": 250,
+      "sha256": "3e3af797536bfc7b6830fde659d13b6644a869b05c08e674df602945a935676a",
+      "json": {
+        "code": "200000",
+        "data": {
+          "sequence": 1705561156778,
+          "symbol": "XBTUSDM",
+          "side": "buy",
+          "size": 108,
+          "tradeId": "1707021821939",
+          "price": "59935.5",
+          "bestBidPrice": "59908.7",
+          "bestBidSize": 1498,
+          "bestAskPrice": "59966.8",
+          "bestAskSize": 499,
+          "ts": 1796215757092000000
+        }
+      }
+    }
+  },
+  "scope": "Read-only public evidence. A current positive control does not provide historical depths. Sequence recovery has no historical candles, deployed configuration or attributable order record. No Tardis requests, account access or fills."
+}
