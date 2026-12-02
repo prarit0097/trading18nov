@@ -1,0 +1,238 @@
+{
+  "strategy_id": 4547,
+  "stage": "feasibility inventory; no session-wide fills or results",
+  "preregistered_window_utc": {
+    "start": "2022-06-01 00:00:00",
+    "end_exclusive": "2022-06-02 00:00:00",
+    "startup": "Flat with 1,000 USDT, zero BUSD, no manual commands. Execute original init under the two-adapter fixture and prewarm scanner cache before midnight with signed history.",
+    "candle_contract": "The historical FMZ chart period was not recovered. Fix 15m closed-bar visibility consistent with the existing modeled case, 168 lookback plus the latest bar, May 30 05:45 UTC first needed bar. Decision-boundary delay 15 seconds and route 40 milliseconds with no extra acknowledgment lag.",
+    "proposed_non_scan_clock": "Predeclare the source 3-second wait loop between selector evaluations and its explicit interruption by the modeled selector scan. Check exact stop/partial-close callback against causally observable native Last at each simulated poll."
+  },
+  "rank_receipt_sha256": "4eb556c56bd733b360a0dc8dfa476c4f0fecc0766c21665c11498ed157de4a3a",
+  "verified_winner_counts": {
+    "AXS_USDT": 70,
+    "SUSHI_USDT": 6,
+    "KSM_USDT": 6,
+    "ENS_USDT": 2,
+    "PEOPLE_USDT": 12
+  },
+  "winner_rotations": [
+    {
+      "UTC": "00:00",
+      "winner": "AXS_USDT"
+    },
+    {
+      "UTC": "01:30",
+      "winner": "SUSHI_USDT"
+    },
+    {
+      "UTC": "02:00",
+      "winner": "AXS_USDT"
+    },
+    {
+      "UTC": "02:45",
+      "winner": "SUSHI_USDT"
+    },
+    {
+      "UTC": "03:00",
+      "winner": "AXS_USDT"
+    },
+    {
+      "UTC": "03:45",
+      "winner": "SUSHI_USDT"
+    },
+    {
+      "UTC": "04:15",
+      "winner": "AXS_USDT"
+    },
+    {
+      "UTC": "04:30",
+      "winner": "SUSHI_USDT"
+    },
+    {
+      "UTC": "04:45",
+      "winner": "AXS_USDT"
+    },
+    {
+      "UTC": "13:30",
+      "winner": "KSM_USDT"
+    },
+    {
+      "UTC": "15:00",
+      "winner": "ENS_USDT"
+    },
+    {
+      "UTC": "15:15",
+      "winner": "PEOPLE_USDT"
+    },
+    {
+      "UTC": "18:00",
+      "winner": "ENS_USDT"
+    },
+    {
+      "UTC": "18:15",
+      "winner": "PEOPLE_USDT"
+    },
+    {
+      "UTC": "18:30",
+      "winner": "AXS_USDT"
+    }
+  ],
+  "rank_limit": "The cached market rank and reference values are valid. The precomputed side field uses a flat shim. Recompute original stateful direction with GetMaxSymbolService for every decision using held position, initPrice and older reference values.",
+  "corrected_first_eight_market_calls_sha256": "f3f0d31baf251b50eaf31664d8ed1366fd8ba47f7c3ca359cbaf01864829b3df",
+  "first_unwitnessed_order": "AXS buy immediately after the source closes SUSHI at 02:00:15.040 UTC. Need native AXS trade ticker, sizing and route BBO in minute 120, checked against retained entry cash and sizing limits.",
+  "issuer_filter_snapshots": {
+    "20220318130953": {
+      "sha256": "daf896e7a75b375e88d7b9abe5ace6d2bd9c8ea58df59442e30074e761a9a1a5",
+      "server_ms": 1647604838598,
+      "markets": {
+        "SUSHIUSDT": {
+          "qty_step": "1",
+          "min_qty": "1",
+          "displayed_limit_qty_step": "1",
+          "max_qty": "25000",
+          "tick": "0.0010",
+          "min_notional": "5",
+          "market_take_bound": "0.05"
+        },
+        "KSMUSDT": {
+          "qty_step": "0.1",
+          "min_qty": "0.1",
+          "displayed_limit_qty_step": "0.1",
+          "max_qty": "1000",
+          "tick": "0.010",
+          "min_notional": "5",
+          "market_take_bound": "0.10"
+        },
+        "AXSUSDT": {
+          "qty_step": "1",
+          "min_qty": "1",
+          "displayed_limit_qty_step": "1",
+          "max_qty": "8000",
+          "tick": "0.01000",
+          "min_notional": "5",
+          "market_take_bound": "0.10"
+        },
+        "ENSUSDT": {
+          "qty_step": "0.1",
+          "min_qty": "0.1",
+          "displayed_limit_qty_step": "0.1",
+          "max_qty": "1000",
+          "tick": "0.001",
+          "min_notional": "5",
+          "market_take_bound": "0.05"
+        },
+        "PEOPLEUSDT": {
+          "qty_step": "1",
+          "min_qty": "1",
+          "displayed_limit_qty_step": "1",
+          "max_qty": "300002",
+          "tick": "0.00001",
+          "min_notional": "5",
+          "market_take_bound": "0.05"
+        }
+      },
+      "url": "https://web.archive.org/web/20220318130953id_/https://fapi.binance.com/fapi/v1/exchangeInfo"
+    },
+    "20220908123350": {
+      "sha256": "dd768217d89740e2fdf7a5a5617a2532e051d7ce5917706784f800e962c5fbe7",
+      "server_ms": 1662638416395,
+      "markets": {
+        "SUSHIUSDT": {
+          "qty_step": "1",
+          "min_qty": "1",
+          "displayed_limit_qty_step": "1",
+          "max_qty": "25000",
+          "tick": "0.0010",
+          "min_notional": "5",
+          "market_take_bound": "0.10"
+        },
+        "KSMUSDT": {
+          "qty_step": "0.1",
+          "min_qty": "0.1",
+          "displayed_limit_qty_step": "0.1",
+          "max_qty": "1000",
+          "tick": "0.010",
+          "min_notional": "5",
+          "market_take_bound": "0.10"
+        },
+        "AXSUSDT": {
+          "qty_step": "1",
+          "min_qty": "1",
+          "displayed_limit_qty_step": "1",
+          "max_qty": "8000",
+          "tick": "0.01000",
+          "min_notional": "5",
+          "market_take_bound": "0.10"
+        },
+        "ENSUSDT": {
+          "qty_step": "0.1",
+          "min_qty": "0.1",
+          "displayed_limit_qty_step": "0.1",
+          "max_qty": "1000",
+          "tick": "0.001",
+          "min_notional": "5",
+          "market_take_bound": "0.10"
+        },
+        "PEOPLEUSDT": {
+          "qty_step": "1",
+          "min_qty": "1",
+          "displayed_limit_qty_step": "1",
+          "max_qty": "300002",
+          "tick": "0.00001",
+          "min_notional": "5",
+          "market_take_bound": "0.10"
+        }
+      },
+      "url": "https://web.archive.org/web/20220908123350id_/https://fapi.binance.com/fapi/v1/exchangeInfo"
+    }
+  },
+  "capture_stages": [
+    "Reuse complete 51-market signed 15-minute bars for entry ranks and for bounding held-symbol stop-surplus triggers. No BTC or ETH quote or trade download is indicated by this fixed basket selection.",
+    "Fetch one narrow native bookTicker and trade slice for each event minute only as reached by the stateful model. Include the immediately preceding minute if no causal observation is available. For intrabar profit reductions, prune a bar only when signed high/low proves the exact source threshold impossible. Fetch chronological native trades for candidate held-cycle intervals.",
+    "For exact sizing and deeper fills, seed native L2 from the latest valid captured depthSnapshot and replay consecutive depth updates through the event. Reuse AXS 00:00–00:30 and SUSHI 00:00–01:45, and isolate the first 02:00 AXS probe. Check native sequence and reconnect markers. Use 1–10 minute filtered slices with grouped symbols only when they need the same interval. No synthetic reset can replace a missing contiguous chain.",
+    "A lower-transfer sizing check is possible only if native displayed amounts plus documented lot granularity establish the exact numeric precision that the original depth parser would return. Compare against the full-book controls before using this optimization. Price modal precision does not size or price CreateOrderDao2 market requests. Otherwise keep full native depth.",
+    "Stage and check Binance public daily 1m mark archives and monthly fundingRate archives for KSM, ENS and PEOPLE. AXS and SUSHI are already staged. For each held funding event apply the signed rate to causal venue mark at a declared settlement clock; fetch only nearby native markPrice slices as needed. Use the stricter bracketed market-take bound and state 4bp regular taker fee per fill. Preserve an explicit pending outcome when data or venue constraints cannot witness the modeled order."
+  ],
+  "dense_fallback_depth_inventory": [
+    {
+      "symbol": "AXSUSDT",
+      "last_depth_minute_inclusive": 1439,
+      "cached_depth_minutes": 32,
+      "uncached_symbol_minutes": 1408
+    },
+    {
+      "symbol": "SUSHIUSDT",
+      "last_depth_minute_inclusive": 285,
+      "cached_depth_minutes": 106,
+      "uncached_symbol_minutes": 180
+    },
+    {
+      "symbol": "KSMUSDT",
+      "last_depth_minute_inclusive": 900,
+      "cached_depth_minutes": 0,
+      "uncached_symbol_minutes": 901
+    },
+    {
+      "symbol": "ENSUSDT",
+      "last_depth_minute_inclusive": 1095,
+      "cached_depth_minutes": 0,
+      "uncached_symbol_minutes": 1096
+    },
+    {
+      "symbol": "PEOPLEUSDT",
+      "last_depth_minute_inclusive": 1110,
+      "cached_depth_minutes": 0,
+      "uncached_symbol_minutes": 1111
+    }
+  ],
+  "dense_fallback_uncached_symbol_minutes": 4696,
+  "valuation_boundary": "Original onexit reports status and does not liquidate. At 24:00 UTC report realized cash, open quantity, cost basis and signed 23:59 minute mark for terminal unrealized P&L. An optional distinctly reported market liquidation scenario must predeclare a 23:59:55 UTC submit with 40 ms route and use only causal June 1 book data plus modeled fee. Neither constitutes a source exit. Exclude June 2 funding and decisions.",
+  "source_docs": {
+    "native_tape": "https://docs.tardis.dev/api/http-api-reference",
+    "native_channels": "https://docs.tardis.dev/historical-data-details/binance-futures",
+    "venue_archives": "https://github.com/binance/binance-public-data",
+    "regular_fee": "https://www.binance.com/en/support/announcement/detail/88ee9834fef947de96e01b77e888414e"
+  },
+  "completion_rule": "Complete all 96 original selector evaluations and any intervening original reductions in this predefined modeled session, including closing paths and the separate terminal mark. Native market evidence, explicit execution assumptions and full ledger are sufficient for a modeled backtest. Do not describe the run as a historical account record or a BTC/ETH trade backtest."
+}

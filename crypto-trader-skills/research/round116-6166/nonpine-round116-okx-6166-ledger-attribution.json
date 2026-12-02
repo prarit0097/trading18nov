@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "round": 116,
+  "id": 6166,
+  "title": "OKX OTC autocallable fees and ledger attribution",
+  "coverage": [[6166, "Pending · issuer terms and structured-settlement bill identifiers verified", "The October 2026 Australian service terms identify the confirmation as the controlling fees, fixing and settlement record. OKX's public API changelog identifies structured-settlement bill classes, and the published schema does not promise an order ID for that bill type. No public dated autocallable note and linked settlements were recovered."]],
+  "results": [],
+  "prior_report": {
+    "file": "nonpine-round113-okx-6166-acceptance-terms.json",
+    "sha256": "6967f74c3d44569e82c86d8451259f1d6f95b31ece7e2c696c73aabb96b1df90",
+    "scope": "Product-specific legal scenarios, Australian versus global bearish conversion wording and illustrative coupon timing."
+  },
+  "new_issuer_checks": [
+    {
+      "role": "Final confirmation and cash-flow attribution",
+      "source": "https://www.okx.com/en-sg/help/terms-of-service-australia-effective-6-october-2026",
+      "effective_date": "2026-10-06",
+      "clauses": ["24.23", "24.24", "24.25", "24.26", "24.27", "24.28", "24.29", "24.31"],
+      "findings": [
+        "For the Australian wholesale service, OKX Australia Financial is the OTC principal and counterparty. The order confirmation takes precedence and records reference asset, strike or barrier, coupon, observation and expiry, fees and pricing. Network fees may apply as specified in the confirmation or applicable terms.",
+        "Settlement credits or debits the customer's account under the accepted terms. OKX may hedge through a related party, and hedge P&L belongs to the issuer or related party. The related party owes the customer no settlement.",
+        "An accepted optional early unwind has its own confirmation and price, including reasonable unwind costs if applicable. The order-confirmation and product terms determine whether listed trading rules apply."
+      ]
+    },
+    {
+      "role": "Candidate classification for ledger extracts",
+      "source": "https://www.okx.com/docs-v5/log_en/#2024-02-28",
+      "changelog_date": "2024-02-28",
+      "bill_type": "26",
+      "placement_subtypes": ["296", "297"],
+      "settlement_subtypes": ["298", "299"],
+      "scope": "The dated changelog names generic structured product placement and settlement classes in the Trading Account bill schema. It does not establish that a later private OTC note uses those same classes or identify a particular note."
+    },
+    {
+      "role": "Order-join and balance field semantics",
+      "source": "https://app.okx.com/docs-v5/en/#trading-account-rest-api-get-bills-details-last-7-days",
+      "fields": ["billId", "type", "subType", "ts", "ccy", "balChg", "fee", "ordId"],
+      "finding": "Signed balance change and currency supply eventual credit or debit evidence when an actual bill is attributable. The documented order ID return applies to types 2, 5 and 9. A type 26 record is not promised a joinable order ID. The generic fee field does not establish an OTC note charge without a matching issuer record.",
+      "scope": "The public documents were read. No private API request or user transaction was made."
+    }
+  ],
+  "evidence_needed": "For an attributable replay, obtain a dated accepted note or final archived offer with all prespecified terms, the issuer's designated fixing observations and all costs. For an actual result, also obtain the issuer settlement confirmation or an attributable account export with coupon and principal credits, including applicable fees. Where the ledger lacks an order identifier, use an issuer-supplied direct reference linking each credit to the note before treating it as realized.",
+  "reproduction": "Open Australian terms clauses 24.23 to 24.31, the February 28, 2024 changelog entry, and the Trading Account bill response-parameter table. Verify the prior report SHA-256 with Get-FileHash and confirm results remains empty. No prior market endpoints were refreshed."
+}

@@ -1,0 +1,403 @@
+{
+  "id": 4547,
+  "date": "2022-06-01",
+  "scope": "Funding inputs for scenario replay. A public mark proxy does not establish the internal mark at actual account settlement. Selector winners do not establish held positions. Apply signed funding only to quantities proven held at the applicable clock. If there is a position change near the clock, seek attributable settlement evidence or label the funding modeled and conditional.",
+  "long_cash_formula": "-signed_funding_rate * mark * absolute_held_base_quantity; short cash has the opposite sign.",
+  "pricing_docs": [
+    "https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Get-Funding-Rate-History",
+    "https://developers.binance.com/docs/derivatives/usds-margined-futures/websocket-market-streams/Mark-Price-Stream",
+    "https://www.binance.com/en-AE/support/faq/detail/360033525031",
+    "https://docs.tardis.dev/historical-data-details/binance-futures"
+  ],
+  "venue_rule": "Binance describes possible divergence between the charging mark and the public pushed mark. Current documentation also warns account funding processing can take up to a minute. Current guidance is not a timestamp for the particular historical account.",
+  "selector_sha256": "4eb556c56bd733b360a0dc8dfa476c4f0fecc0766c21665c11498ed157de4a3a",
+  "issuer_manifest_sha256": "a20b48f023004177f2a534398b7b4fcb71aabbb882ce3b03c2fd0920c77ed752",
+  "tardis_manifest_sha256": "76a2e7e66300a49b0316dd4d945048d1c4a80144fb92a7800ac2c609fb8aaf4d",
+  "signed_rate_receipts": [
+    {
+      "symbol": "AXSUSDT",
+      "file": "fundingRate-AXSUSDT.json",
+      "sha256": "aca96128b366b9e9d950327dff76b1958b121a97675dfee09675a8cde9c8585a",
+      "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=AXSUSDT&startTime=1654041600000&endTime=1654127999999&limit=10",
+      "funding_archive": {
+        "symbol": "AXSUSDT",
+        "kind": "funding",
+        "archive_url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/AXSUSDT/AXSUSDT-fundingRate-2022-06.zip",
+        "checksum_url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/AXSUSDT/AXSUSDT-fundingRate-2022-06.zip.CHECKSUM",
+        "sha256": "3a6757c3af29a6f571831e2c09cdb11e3e78f865d4522613397a4479ddf0de0d",
+        "bytes": 1040,
+        "row_count": 90,
+        "clock_bounds_ms": [
+          1654041600000,
+          1656604800000
+        ],
+        "archive_member": "AXSUSDT-fundingRate-2022-06.csv"
+      },
+      "native_api_rows": [
+        {
+          "symbol": "AXSUSDT",
+          "fundingTime": 1654041600000,
+          "fundingRate": "-0.00179920",
+          "markPrice": "",
+          "rateType": "Regular"
+        },
+        {
+          "symbol": "AXSUSDT",
+          "fundingTime": 1654070400011,
+          "fundingRate": "0.00010000",
+          "markPrice": "",
+          "rateType": "Regular"
+        },
+        {
+          "symbol": "AXSUSDT",
+          "fundingTime": 1654099200000,
+          "fundingRate": "-0.00042903",
+          "markPrice": "",
+          "rateType": "Regular"
+        }
+      ]
+    },
+    {
+      "symbol": "SUSHIUSDT",
+      "file": "fundingRate-SUSHIUSDT.json",
+      "sha256": "aa12359b65d8b7c2f7371edd7430e807dfe60b5efe57f89d97f1d19f8281bbe9",
+      "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=SUSHIUSDT&startTime=1654041600000&endTime=1654127999999&limit=10",
+      "funding_archive": {
+        "symbol": "SUSHIUSDT",
+        "kind": "funding",
+        "archive_url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/SUSHIUSDT/SUSHIUSDT-fundingRate-2022-06.zip",
+        "checksum_url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/SUSHIUSDT/SUSHIUSDT-fundingRate-2022-06.zip.CHECKSUM",
+        "sha256": "ed9d101a440ec4d80e697e84482821cc68c056ca187a08eb417bf981e92f177b",
+        "bytes": 959,
+        "row_count": 90,
+        "clock_bounds_ms": [
+          1654041600000,
+          1656604800000
+        ],
+        "archive_member": "SUSHIUSDT-fundingRate-2022-06.csv"
+      },
+      "native_api_rows": [
+        {
+          "symbol": "SUSHIUSDT",
+          "fundingTime": 1654041600000,
+          "fundingRate": "0.00010000",
+          "markPrice": "",
+          "rateType": "Regular"
+        },
+        {
+          "symbol": "SUSHIUSDT",
+          "fundingTime": 1654070400011,
+          "fundingRate": "-0.00001575",
+          "markPrice": "",
+          "rateType": "Regular"
+        },
+        {
+          "symbol": "SUSHIUSDT",
+          "fundingTime": 1654099200000,
+          "fundingRate": "-0.00017736",
+          "markPrice": "",
+          "rateType": "Regular"
+        }
+      ]
+    },
+    {
+      "symbol": "KSMUSDT",
+      "file": "fundingRate-KSMUSDT.json",
+      "sha256": "2d739502d8feecacb5bf47a6bc0426342d5a220de5746b59ce6b545ad5d06dee",
+      "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=KSMUSDT&startTime=1654041600000&endTime=1654127999999&limit=10",
+      "funding_archive": {
+        "symbol": "KSMUSDT",
+        "kind": "funding",
+        "archive_url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/KSMUSDT/KSMUSDT-fundingRate-2022-06.zip",
+        "checksum_url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/KSMUSDT/KSMUSDT-fundingRate-2022-06.zip.CHECKSUM",
+        "sha256": "c2763b24eeddcd982b93b674d95b51c50958bb24729080dc9c4ba434bcad4f80",
+        "bytes": 989,
+        "row_count": 90,
+        "clock_bounds_ms": [
+          1654041600000,
+          1656604800000
+        ],
+        "archive_member": "KSMUSDT-fundingRate-2022-06.csv"
+      },
+      "native_api_rows": [
+        {
+          "symbol": "KSMUSDT",
+          "fundingTime": 1654041600000,
+          "fundingRate": "-0.00001462",
+          "markPrice": "",
+          "rateType": "Regular"
+        },
+        {
+          "symbol": "KSMUSDT",
+          "fundingTime": 1654070400011,
+          "fundingRate": "-0.00007371",
+          "markPrice": "",
+          "rateType": "Regular"
+        },
+        {
+          "symbol": "KSMUSDT",
+          "fundingTime": 1654099200000,
+          "fundingRate": "-0.00013120",
+          "markPrice": "",
+          "rateType": "Regular"
+        }
+      ]
+    },
+    {
+      "symbol": "ENSUSDT",
+      "file": "fundingRate-ENSUSDT.json",
+      "sha256": "6e5fa18a6f80e4ce27f6df59b1267cbeef3c96ec205690bcb66922a64052b122",
+      "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=ENSUSDT&startTime=1654041600000&endTime=1654127999999&limit=10",
+      "funding_archive": {
+        "symbol": "ENSUSDT",
+        "kind": "funding",
+        "archive_url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ENSUSDT/ENSUSDT-fundingRate-2022-06.zip",
+        "checksum_url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/ENSUSDT/ENSUSDT-fundingRate-2022-06.zip.CHECKSUM",
+        "sha256": "fd55a5c80689ad3864c1dfe042059e771508be1f07a35c8585a63321422e3dfb",
+        "bytes": 956,
+        "row_count": 90,
+        "clock_bounds_ms": [
+          1654041600000,
+          1656604800000
+        ],
+        "archive_member": "ENSUSDT-fundingRate-2022-06.csv"
+      },
+      "native_api_rows": [
+        {
+          "symbol": "ENSUSDT",
+          "fundingTime": 1654041600000,
+          "fundingRate": "0.00005057",
+          "markPrice": "",
+          "rateType": "Regular"
+        },
+        {
+          "symbol": "ENSUSDT",
+          "fundingTime": 1654070400011,
+          "fundingRate": "0.00003781",
+          "markPrice": "",
+          "rateType": "Regular"
+        },
+        {
+          "symbol": "ENSUSDT",
+          "fundingTime": 1654099200000,
+          "fundingRate": "0.00010000",
+          "markPrice": "",
+          "rateType": "Regular"
+        }
+      ]
+    },
+    {
+      "symbol": "PEOPLEUSDT",
+      "file": "fundingRate-PEOPLEUSDT.json",
+      "sha256": "139deef675f8e079ab3a5aca5f54f714e57a4710ab1edcf68de454c1aba6ccd2",
+      "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=PEOPLEUSDT&startTime=1654041600000&endTime=1654127999999&limit=10",
+      "funding_archive": {
+        "symbol": "PEOPLEUSDT",
+        "kind": "funding",
+        "archive_url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/PEOPLEUSDT/PEOPLEUSDT-fundingRate-2022-06.zip",
+        "checksum_url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/PEOPLEUSDT/PEOPLEUSDT-fundingRate-2022-06.zip.CHECKSUM",
+        "sha256": "fbf62bfa6cedc4a4fc7e4260419c236731deb4f61824c4d2639ace57f63b819b",
+        "bytes": 958,
+        "row_count": 90,
+        "clock_bounds_ms": [
+          1654041600000,
+          1656604800000
+        ],
+        "archive_member": "PEOPLEUSDT-fundingRate-2022-06.csv"
+      },
+      "native_api_rows": [
+        {
+          "symbol": "PEOPLEUSDT",
+          "fundingTime": 1654041600000,
+          "fundingRate": "-0.00017694",
+          "markPrice": "",
+          "rateType": "Regular"
+        },
+        {
+          "symbol": "PEOPLEUSDT",
+          "fundingTime": 1654070400011,
+          "fundingRate": "0.00010000",
+          "markPrice": "",
+          "rateType": "Regular"
+        },
+        {
+          "symbol": "PEOPLEUSDT",
+          "fundingTime": 1654099200000,
+          "fundingRate": "0.00010000",
+          "markPrice": "",
+          "rateType": "Regular"
+        }
+      ]
+    }
+  ],
+  "held_clock_mark_proxies": [
+    {
+      "symbol": "AXSUSDT",
+      "nominal_ms": 1654070400000,
+      "funding_time_ms": 1654070400011,
+      "signed_rate": "0.00010000",
+      "internal_charge_mark": null,
+      "mark_event_at_nominal_clock": {
+        "event_ms": 1654070400000,
+        "received_utc": "2022-06-01T08:00:00.1986780Z",
+        "mark_price": "22.40879719",
+        "stream_funding_rate": "0.00010000",
+        "stream_funding_target_ms": 1654070400000
+      },
+      "latest_mark_received_by_funding_clock": {
+        "event_ms": 1654070399001,
+        "received_utc": "2022-06-01T07:59:59.0650224Z",
+        "mark_price": "22.39000000",
+        "stream_funding_rate": "0.00010000",
+        "stream_funding_target_ms": 1654070400000
+      },
+      "issuer_minute_mark_ohlc": {
+        "open": "22.40879719",
+        "high": "22.49000000",
+        "low": "22.38093900",
+        "close": "22.47560753"
+      },
+      "public_mark_model_cash_usdt_for_one_long": "-0.0022408797190000",
+      "causal_received_mark_sensitivity_usdt_for_one_long": "-0.0022390000000000",
+      "winner_at_adjacent_selector_times": {
+        "-15": "AXS_USDT",
+        "0": "AXS_USDT",
+        "15": "AXS_USDT"
+      },
+      "tardis_receipt": {
+        "symbol": "AXSUSDT",
+        "offset": 479,
+        "url": "https://api.tardis.dev/v1/data-feeds/binance-futures?from=2022-06-01&offset=479&sliceSize=2&filters=%5B%7B%22channel%22%3A%22markPrice%22%2C%22symbols%22%3A%5B%22axsusdt%22%5D%7D%5D",
+        "file": "tardis-markPrice-AXSUSDT-479.jsonl",
+        "bytes": 25800,
+        "sha256": "206c05d65507e815ca5e25413de9ec4bbe8df3c0576c1b69845673a8feecd770"
+      },
+      "mark_archive_receipt": {
+        "symbol": "AXSUSDT",
+        "kind": "mark",
+        "archive_url": "https://data.binance.vision/data/futures/um/daily/markPriceKlines/AXSUSDT/1m/AXSUSDT-1m-2022-06-01.zip",
+        "checksum_url": "https://data.binance.vision/data/futures/um/daily/markPriceKlines/AXSUSDT/1m/AXSUSDT-1m-2022-06-01.zip.CHECKSUM",
+        "sha256": "9d057b497a91a8a2f589ed883743ef8013067216994ba606ca137fc8a3707cb5",
+        "bytes": 30060,
+        "row_count": 1440,
+        "clock_bounds_ms": [
+          1654041600000,
+          1654127940000
+        ],
+        "archive_member": "AXSUSDT-1m-2022-06-01.csv"
+      }
+    },
+    {
+      "symbol": "AXSUSDT",
+      "nominal_ms": 1654099200000,
+      "funding_time_ms": 1654099200000,
+      "signed_rate": "-0.00042903",
+      "internal_charge_mark": null,
+      "mark_event_at_nominal_clock": {
+        "event_ms": 1654099200000,
+        "received_utc": "2022-06-01T16:00:00.1248043Z",
+        "mark_price": "21.72000000",
+        "stream_funding_rate": "-0.00042903",
+        "stream_funding_target_ms": 1654099200000
+      },
+      "latest_mark_received_by_funding_clock": {
+        "event_ms": 1654099199000,
+        "received_utc": "2022-06-01T15:59:59.0662331Z",
+        "mark_price": "21.73000000",
+        "stream_funding_rate": "-0.00042702",
+        "stream_funding_target_ms": 1654099200000
+      },
+      "issuer_minute_mark_ohlc": {
+        "open": "21.72000000",
+        "high": "21.75000000",
+        "low": "21.70538634",
+        "close": "21.71506038"
+      },
+      "public_mark_model_cash_usdt_for_one_long": "0.0093185316000000",
+      "causal_received_mark_sensitivity_usdt_for_one_long": "0.0093228219000000",
+      "winner_at_adjacent_selector_times": {
+        "-15": "PEOPLE_USDT",
+        "0": "PEOPLE_USDT",
+        "15": "PEOPLE_USDT"
+      },
+      "tardis_receipt": {
+        "symbol": "AXSUSDT",
+        "offset": 959,
+        "url": "https://api.tardis.dev/v1/data-feeds/binance-futures?from=2022-06-01&offset=959&sliceSize=2&filters=%5B%7B%22channel%22%3A%22markPrice%22%2C%22symbols%22%3A%5B%22axsusdt%22%5D%7D%5D",
+        "file": "tardis-markPrice-AXSUSDT-959.jsonl",
+        "bytes": 25920,
+        "sha256": "e5fb0444a8a521646382c1b5fa05b9db849c6133fbcb4086de4b4df798db76e3"
+      },
+      "mark_archive_receipt": {
+        "symbol": "AXSUSDT",
+        "kind": "mark",
+        "archive_url": "https://data.binance.vision/data/futures/um/daily/markPriceKlines/AXSUSDT/1m/AXSUSDT-1m-2022-06-01.zip",
+        "checksum_url": "https://data.binance.vision/data/futures/um/daily/markPriceKlines/AXSUSDT/1m/AXSUSDT-1m-2022-06-01.zip.CHECKSUM",
+        "sha256": "9d057b497a91a8a2f589ed883743ef8013067216994ba606ca137fc8a3707cb5",
+        "bytes": 30060,
+        "row_count": 1440,
+        "clock_bounds_ms": [
+          1654041600000,
+          1654127940000
+        ],
+        "archive_member": "AXSUSDT-1m-2022-06-01.csv"
+      }
+    },
+    {
+      "symbol": "PEOPLEUSDT",
+      "nominal_ms": 1654099200000,
+      "funding_time_ms": 1654099200000,
+      "signed_rate": "0.00010000",
+      "internal_charge_mark": null,
+      "mark_event_at_nominal_clock": {
+        "event_ms": 1654099200000,
+        "received_utc": "2022-06-01T16:00:00.1571332Z",
+        "mark_price": "0.02114316",
+        "stream_funding_rate": "0.00010000",
+        "stream_funding_target_ms": 1654099200000
+      },
+      "latest_mark_received_by_funding_clock": {
+        "event_ms": 1654099199000,
+        "received_utc": "2022-06-01T15:59:59.0750751Z",
+        "mark_price": "0.02115000",
+        "stream_funding_rate": "0.00010000",
+        "stream_funding_target_ms": 1654099200000
+      },
+      "issuer_minute_mark_ohlc": {
+        "open": "0.02114316",
+        "high": "0.02119116",
+        "low": "0.02114229",
+        "close": "0.02115148"
+      },
+      "public_mark_model_cash_usdt_for_one_long": "-0.0000021143160000",
+      "causal_received_mark_sensitivity_usdt_for_one_long": "-0.0000021150000000",
+      "winner_at_adjacent_selector_times": {
+        "-15": "PEOPLE_USDT",
+        "0": "PEOPLE_USDT",
+        "15": "PEOPLE_USDT"
+      },
+      "tardis_receipt": {
+        "symbol": "PEOPLEUSDT",
+        "offset": 959,
+        "url": "https://api.tardis.dev/v1/data-feeds/binance-futures?from=2022-06-01&offset=959&sliceSize=2&filters=%5B%7B%22channel%22%3A%22markPrice%22%2C%22symbols%22%3A%5B%22peopleusdt%22%5D%7D%5D",
+        "file": "tardis-markPrice-PEOPLEUSDT-959.jsonl",
+        "bytes": 26160,
+        "sha256": "c49a61d25ebb5f5d9bf93702e10033fe0f53d442f86c712ae136e0d004c97ece"
+      },
+      "mark_archive_receipt": {
+        "symbol": "PEOPLEUSDT",
+        "kind": "mark",
+        "archive_url": "https://data.binance.vision/data/futures/um/daily/markPriceKlines/PEOPLEUSDT/1m/PEOPLEUSDT-1m-2022-06-01.zip",
+        "checksum_url": "https://data.binance.vision/data/futures/um/daily/markPriceKlines/PEOPLEUSDT/1m/PEOPLEUSDT-1m-2022-06-01.zip.CHECKSUM",
+        "sha256": "ed81311ea013eaf56476b88f254e9e5eef10f9abc73e66e97ac0e977c814db0b",
+        "bytes": 26150,
+        "row_count": 1440,
+        "clock_bounds_ms": [
+          1654041600000,
+          1654127940000
+        ],
+        "archive_member": "PEOPLEUSDT-1m-2022-06-01.csv"
+      }
+    }
+  ]
+}

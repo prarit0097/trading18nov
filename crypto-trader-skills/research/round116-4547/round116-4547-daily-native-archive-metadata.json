@@ -1,0 +1,66 @@
+{
+  "strategy_id": 4547,
+  "date_utc": "2022-06-01",
+  "purpose": "Metadata-only comparison of compressed normalized daily and native-slice order-book routes.",
+  "response_count": 24,
+  "range_receipts_sha256": "a07884e91d020c239d9792262fbb47e8406531492354c0bf7bbfd049b5d051d6",
+  "archive_payload_bytes_read": 0,
+  "compressed_object_bytes_by_format_and_symbol": {
+    "book_snapshot_25": {
+      "AXSUSDT": 73352723,
+      "KSMUSDT": 77071211,
+      "ENSUSDT": 98567426,
+      "PEOPLEUSDT": 87133758
+    },
+    "book_snapshot_5": {
+      "AXSUSDT": 37161292,
+      "KSMUSDT": 26309500,
+      "ENSUSDT": 31808806,
+      "PEOPLEUSDT": 44854992
+    },
+    "book_ticker": {
+      "AXSUSDT": 33386331,
+      "KSMUSDT": 15887155,
+      "ENSUSDT": 16117259,
+      "PEOPLEUSDT": 33006612
+    },
+    "incremental_book_L2": {
+      "AXSUSDT": 104761789,
+      "KSMUSDT": 83366043,
+      "ENSUSDT": 119859173,
+      "PEOPLEUSDT": 108768565
+    },
+    "quotes": {
+      "AXSUSDT": 12870226,
+      "KSMUSDT": 7974457,
+      "ENSUSDT": 8725382,
+      "PEOPLEUSDT": 13900617
+    },
+    "trades": {
+      "AXSUSDT": 6276444,
+      "KSMUSDT": 5144044,
+      "ENSUSDT": 4591899,
+      "PEOPLEUSDT": 7207150
+    }
+  },
+  "four_symbol_format_totals_bytes": {
+    "book_snapshot_25": 336125118,
+    "book_snapshot_5": 140134590,
+    "book_ticker": 98397357,
+    "incremental_book_L2": 416755570,
+    "quotes": 43470682,
+    "trades": 23219537
+  },
+  "head_boundary": "Tardis documents HTTP 404 for HEAD. One-byte Range GET returned HTTP 206 and the total size from object storage. Each response was closed without reading the body.",
+  "normalized_incremental": "UTC exchange and receipt clocks are integer microseconds. Group multi-level messages by local_timestamp, use file order, clear the book on a new snapshot batch, and apply absolute quantity with zero deleting the level. The provider supplies snapshots at day start and after reconnect and merges buffered updates into each snapshot.",
+  "normalized_snapshot": "Top-5 and top-25 snapshots are emitted whenever a tracked level changes. They show decimal price and amount, suppress crossed levels, cap depth, and omit native predecessor sequence.",
+  "exactness_boundary": "Decimal price and amount are documented as exchange-level values. Read them as decimals and check each venue tick and quantity grid. Metadata alone does not establish equality at specific decisions. Normalized CSV omits Binance U/u/pu fields and sub-microsecond receive timestamps.",
+  "strict_fallback": "Use the public first-day native stream with depth and depthSnapshot, and trade and bookTicker where needed. Fetch filtered gzip slices of one to ten contiguous minutes. Verify native identifiers across files and rebuild after reconnect using the native snapshot and its ordered buffer. Stream each compressed slice through the parser to bound storage.",
+  "documentation": {
+    "csv_api": "https://docs.tardis.dev/downloadable-csv-files/api",
+    "data_types": "https://docs.tardis.dev/downloadable-csv-files/data-types",
+    "reconstruction": "https://docs.tardis.dev/faq/order-books",
+    "native_replay": "https://docs.tardis.dev/api/http-api-reference",
+    "binance_feed": "https://docs.tardis.dev/historical-data-details/binance-futures"
+  }
+}
