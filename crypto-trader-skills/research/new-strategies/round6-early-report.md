@@ -1,0 +1,17 @@
+# Early-2026 replication of large-trader divergence
+
+Across 45 calendar days, the unchanged four-coin strategy produced **15 observable proposals and zero affordable entries**. January and February contributed no usable Delta trade history. March supplied 453 observable decision times. These three periods yield no estimate of win probability, net earnings or drawdown. [Frozen supplement](round6-early-registration.md) · [Results](round6-early-results.json)
+
+| 2026 UTC block | Scheduled slots | Observable slots | Signals | Plan veto / opening veto | Settled / unresolved baskets | Wins / settled | Base net USD | Stressed net USD |
+|---|---:|---:|---:|---:|---:|---|---|---|
+| January 1–15 | 3,240 | 0 | 0 | 0 / 0 | 0 / 0 | 0 / 0 | Undefined | Undefined |
+| February 1–15 | 3,240 | 0 | 0 | 0 / 0 | 0 / 0 | 0 / 0 | Undefined | Undefined |
+| March 1–15 | 3,240 | 453 | 15 | 14 / 1 | 0 / 0 | 0 / 0 | Undefined | Undefined |
+
+**What blocked March.** At the last completed trade price, 14 baskets already needed more than the $109.44 cap even with every leg at 5× leverage and before fee reserves. The fifteenth signal, on March 15 at 03:15 UTC, passed planning at $108.87 including the reserve. The next candle's opening prices required $110.28, exceeding the cap by $0.84. Modeled basket risk at that opening was $8.89. No exchange orders were sent.
+
+**Coverage.** Each fortnight had 4,320 five-minute candles expected per coin. The Delta endpoint returned zero for each coin in January and February. In March it returned 806 BTC, 806 ETH, 806 SOL and 805 XRP candles. Respectively 806, 806, 732 and 679 had positive volume. The available BTC timestamps ran from March 13 through 15. Of the 3,240 March slots after the hour-boundary filter, 2,673 lacked the required four-coin Delta history and 114 had an inactive prior candle. The original funding-boundary filter separately excluded 1,078 slots per block. Binance indicator history covered all scheduled slots. Missing Delta history leaves actual market activity unknown.
+
+**Reproduction and scope.** The [runner](round6_early_replay.py) verifies the frozen supplement and the six original R6 source hashes, then scores the original rule with $136.80 illustrative initial cash per block. The four Delta linear contracts settle and quote in USD. Three contracts represent 0.003 BTC, 0.03 ETH, 3 SOL and 3 XRP. The instrument sizes and fees come from the original November snapshot. Historical changes in specifications and actual execution at the candle opening cannot be verified from this dataset. Binance USDⓈ-M perpetuals provide the USDT-denominated public positioning and price inputs. The model does not substitute Binance prices for Delta executions.
+
+The [public-input manifest](round6-early-manifest.json) lists 208 Binance archives verified against publisher checksums and 96 successful Delta REST responses, of which 88 were empty after date filtering. A second pass independently checked each cached file's SHA-256 digest and each Delta response's in-range observation count. The compressed Delta dataset has SHA-256 `25ddbf3b1564621aaa80116cecae0b61a074a36bcc096035ce1a2a8e03a085ad`. Reproduce the report with `python -B round6_early_replay.py <cache-directory> <output-directory>`. Raw inputs stay in the cache directory. No observed basket qualified for the original performance threshold. [Original R6 protocol](round6-protocol.md)
