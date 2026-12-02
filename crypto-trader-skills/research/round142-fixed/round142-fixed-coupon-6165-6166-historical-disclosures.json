@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "round": 142,
+  "ids": [
+    6165,
+    6166
+  ],
+  "title": "Dated primary structured-note disclosures outside OKX",
+  "coverage": [
+    [
+      6165,
+      "Pending · historic BTC convertible proposal lacks acceptance and credits",
+      "QCP published a dated BTC fixed coupon convertible trade idea with a maturity protection level and conditional coupons. No accepted order, fixing, fees, or settlement was disclosed. The original OKX knock-in note remains unverified."
+    ],
+    [
+      6166,
+      "Pending · counterparty disclosed historic ETH autocall execution",
+      "MEV Capital disclosed that it purchased a two-week ETH autocallable through Ribbon with Marex as hedge agent. The source describes the contract and conditional payoff mechanics, and gives no identified transaction, applied charges, benchmark fixing, or paid proceeds. It does not establish an original OKX autocall result."
+    ]
+  ],
+  "results": [],
+  "observations": {
+    "btc_proposal": {
+      "primary": "https://www.qcpgroup.com/insights/asia-colour-22/",
+      "page_date": "2024-08-08",
+      "locator": "Trade Idea",
+      "issuer": "QCP",
+      "reference_pair": "BTC/USD",
+      "coupon_annual_rate": "0.23",
+      "coupon_payment_cadence": "weekly if the USD fixing is above 45000",
+      "strike_usd": 45000,
+      "maturity_protection_level_usd": 40000,
+      "maturity_date": "2024-11-01",
+      "published_spot_reference_usd": 57200,
+      "execution_verified": false,
+      "settlement_verified": false,
+      "scope": "This is an indicative trade idea from a different issuer, with conditional coupon mechanics. The linked publication and exact-term searches yielded no accepted principal, transaction-confirmation identifier or fee and settlement record.",
+      "related_counsel_submission": {
+        "url": "https://www.sec.gov/files/ctf-memo-qcp-capital-pte-ltd-winston-strawn-llp-mcintyre-lemon-pllc-040726.pdf#page=2",
+        "letter_date": "2026-01-27",
+        "finding": "QCP describes a suite of digital-asset-linked structured notes and examples including bitcoin-linked yields and fixed coupon convertibles. It does not identify this published 2024 trade idea or any matching settlement."
+      }
+    },
+    "eth_autocall": {
+      "participant_primary": "https://mevcapital.com/settling-first-on-chain-eth-autocallable-with-marex-and-ribbon-finance/",
+      "contemporaneous_report": "https://www.coindesk.com/markets/2023/07/31/ribbon-finance-settles-first-on-chain-ether-autocallable-with-marex-and-mev-capital",
+      "public_report_date": "2023-07-31",
+      "purchase_or_trade_date": null,
+      "actual_settlement_date": null,
+      "roles": {
+        "buyer": "MEV Capital",
+        "hedge_agent": "Marex",
+        "smart_contract_developer": "Ribbon Finance"
+      },
+      "underlying": "ETH",
+      "denomination": "USDC",
+      "term_weeks": 2,
+      "protective_barrier_ratio": "0.85",
+      "autocall_level_ratio": "1.00",
+      "guaranteed_coupon_per_week": "0.005",
+      "annualized_coupon_represented": "0.26",
+      "autocall_mechanics": "The first-week price above the initial price sends back principal and one weekly coupon as described. The article publishes a payoff description, not the realized observation or redemption branch. Equality treatment and exact rounding were not verified in a signed term sheet.",
+      "principal": null,
+      "initial_fixing": null,
+      "realised_fixing": null,
+      "credited_proceeds": null,
+      "applied_fee": null,
+      "identified_chain_transaction": null,
+      "source_relationship": "MEV Capital hosts the report in its newsroom and links to the contemporaneous CoinDesk article. These are the same underlying publication, with attributed statements from participants.",
+      "public_repository_control": {
+        "url": "https://api.github.com/repos/ribbon-finance/GammaProtocol-OTC/git/trees/d44231cdaaffdf71e3e9a9ff86c701a171dd54a0?recursive=1",
+        "entries": 446,
+        "truncated": false,
+        "named_path_matches": [],
+        "scope": "Path search for autocall, marex, mevcapital, knock, or barrier. This does not rule out an implementation with generic filenames or a separate deployment. No venue attribution was made."
+      }
+    }
+  },
+  "required_for_original_okx_result": "A linked final acceptance, designated barrier observation or fixing, actual costs, and attributed credits for an original OKX BTC or ETH Fixed Coupon order."
+}
