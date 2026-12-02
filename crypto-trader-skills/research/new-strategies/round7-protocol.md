@@ -1,0 +1,21 @@
+# Round 7 registration — conditional four-coin basket outcomes
+
+Fit one policy to May 1–15, June 1–15 and July 1–15, 2026 UTC, using the existing Delta trade and mark archive. The training data were used in earlier project rounds. Fit once and save the classifier before fetching or scoring the following test blocks. August 1–15 and October 16–30 are the two 15-day chronological tests. November 23 through December 1 inclusive is a nine-day recent replication. The latter overlaps calendar dates in the separately registered four-READY study. August and October also overlap prior project research on some markets. The tests are out of this model's training sample. They are historical evidence, with no prospective account results.
+
+Use four fixed candidate actions ordered as all long, all short, long BTC/ETH against short SOL/XRP, and the reverse. Every action uses three contracts per symbol. Staying flat is available. Outcome labels use the existing Delta basket engine and the 1% stop, 2% target, ten-minute deadline, 5.9 bp commission and 3 bp execution drag per side, 50% extra cost stress, hourly funding exclusion, directional planned risk and modeled margin. Start each evaluation block with $136.80, permit up to 5× and use at most 80% of available cash. Retain the $10 leg and $30 daily risk limits and no overlapping baskets. Candidate actions in a training slot are alternative labels for a single opportunity, never four independent observed trades.
+
+## Inputs and training
+
+Decide at minute 05, 20 or 35 of each UTC hour. These fifteen-minute spacings leave complete ten-minute label horizons. Use 24 consecutive completed five-minute trade and mark bars for every symbol, ending immediately before the decision. Require each final trade bar's volume to be positive. Construct one of eight states from three binary features.
+
+1. The median of the four 30-minute mark log returns is nonnegative.
+2. The mean SOL/XRP 30-minute mark log return is at least the mean BTC/ETH return.
+3. At least two final trade-to-mark log premiums differ by 8.9 bp or more in absolute value from their own median over the preceding 12 bars. For the median require seven active observations per coin. Return no state if history is insufficient.
+
+For each training slot and action, test a stand-alone account at the fixed starting cash with zero previous realized loss. This estimates outcomes conditional on individual opportunity feasibility. Decisions in chronological test simulation use their own evolving cash, loss and exposure. Count failures of data, margin, entry evidence and exit evidence separately. Only wholly priced baskets supply labels. Measure base-net win (strictly positive) and gross less 1.5 times all transaction costs, divided by gross entry notional, converted to basis points. For each action compute its average pooled training-day win fraction and stressed basis points, giving equal weight to UTC days with labels. Within each state compute those daily means separately and give them equal weight. Shrink the state estimates toward the corresponding action's pooled mean with a prior weight of five days. Require 20 pooled label dates for that action and at least 30 labels on five dates across two training months in the state.
+
+Keep actions with strictly positive shrunk stressed basis points. Among these choose the highest shrunk base-net win probability, breaking ties by stressed basis points and then by the fixed action order. If none qualifies, stay flat. There is one selected action or abstention per state. No threshold tuning, fallback to the best losing action, or re-fitting during testing.
+
+## Decision and evidence
+
+Each full test block must independently have at least 30 settled baskets across ten entry dates, positive net and stressed net, a positive lower whole-UTC-day-bootstrap mean at one-sided 0.05/19, and no unresolved triggered entries or exits. The nine-day block cannot meet the ten-day gate and serves only as additional evidence. For settled test baskets also report Brier score for the preassigned win probabilities, compared with the fixed same-action pooled training prediction. Report an undefined score at zero closes. No entry or exit observation can feed the same decision's state, predicted probability or selection.

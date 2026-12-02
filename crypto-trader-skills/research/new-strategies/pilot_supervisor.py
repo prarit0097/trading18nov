@@ -170,6 +170,24 @@ async def main():
         linked = Connected(call,asyncio.get_running_loop())
         return await asyncio.to_thread(run,linked,mode,args.arm_slot,args.allow_margin_adjustment)
     await authenticated(session)
+    if mode!="preview" and JOURNAL.exists():
+        from pilot_settlement import run as reconcile
+        # Settlement postings may lag terminal orders. Preserve missing values
+        # until the independent order/fill/wallet proof is complete.
+        for attempt in range(3):
+            try:
+                outcome=await reconcile()
+            except Exception as err:
+                outcome=dict(status="reconciliation_pending",reason=type(err).__name__,net_usd=None)
+            notify(settlement=outcome)
+            saved=DIRECTORY/"settlement.json"
+            with exclusive(DIRECTORY/"settlement-writer"):
+                temporary=saved.with_suffix(".tmp")
+                temporary.write_text(json.dumps(outcome,sort_keys=True,allow_nan=False),encoding="utf8")
+                temporary.replace(saved)
+            if outcome["status"]!="reconciliation_pending" or attempt==2:
+                break
+            await asyncio.sleep(10)
 
 
 if __name__=="__main__":

@@ -143,6 +143,20 @@ class PilotChecks(unittest.TestCase):
         self.assertEqual(self.tick(1000)["phase"],"complete")
         self.assertFalse(self.b.requests)
 
+    def test_same_second_ticks_and_fractional_clock_regression(self):
+        self.start()
+        self.b.time=1001.125
+        first=self.p.step("batch",1001)
+        self.b.time=1001.5
+        second=self.p.step("batch",1001)
+        self.assertGreater(second["last_step"], first["last_step"])
+        self.b.time=1001.625
+        self.assertEqual(self.p.step("batch",self.b.time)["last_step"], self.b.time)
+        self.b.time=1001.375
+        with self.assertRaisesRegex(ValueError,"backwards|stale"):
+            self.p.step("batch",1001)
+        self.assertEqual(len(self.b.requests),3)
+
     def test_complete_mixed_basket_and_first_fill_deadline(self):
         self.start()
         for i,s in enumerate(SYMBOLS):

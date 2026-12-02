@@ -361,15 +361,19 @@ class Pilot:
 
     def step(self, batch_id, now):
         """Reconcile, persist at most one command and dispatch it while holding the local lock."""
-        require(type(now) is int,"Invalid clock")
+        require(type(now) in (int,float) and number(now)>=0,"Invalid clock")
         with exclusive(self.path), self.connect() as db:
             row=db.execute("SELECT state FROM batches WHERE id=?", (batch_id,)).fetchone()
             require(row is not None,"Unknown pilot")
             state=json.loads(row[0])
             if state["phase"]=="complete":
                 return state
-            require(now>=state.get("last_step",state["start"]),"Clock moved backwards")
+            previous=state.get("last_step",state["start"])
+            # Existing callers pass whole seconds; compare equal precision at entry,
+            # then enforce the exact previous receipt against the fresh local clock.
+            require(now>=(int(previous) if type(now) is int else previous),"Clock moved backwards")
             view,now=self.snapshot(state,now)
+            require(now>=previous,"Clock moved backwards between receipts")
             command=self.decide(state,view,now)
             state["last_step"]=now
             state["last_asof"]=view["asof"]
