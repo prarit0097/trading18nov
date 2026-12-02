@@ -1,0 +1,183 @@
+{
+  "strategy_id": 2954,
+  "coverage": [
+    [
+      2954,
+      "Conditional source date-close branch verified",
+      "The published close_all branch can generate an order at the June 30 and October 31 daily close under the declared UTC/default historical Pine model. Each Thursday clock agrees on the entry trigger and no earlier inclusive adverse stop. Cached candidate close bid sizes exceed the default-size benchmark. June entry tick and actual FMZ host ledger remain unverified."
+    ]
+  ],
+  "results": [],
+  "pinned_source_sha256": "dcff70ee9a791c692b4a102b90ef28f0f5b7ee8336442bc0db7b8b61925ab070",
+  "author_settings_scope": "Long true, Short false, pyramiding 0 and 100% percent_of_equity default originate in source. Flat lot remains na until position_size changes; From inputs are unused. Begin replay flat with passive indicator warmup and prior daily evaluation seeding the active buy stop. UTC chart/feed evaluation and each To Date are explicit replay settings. The source provides neither 50,000 USDT nor margin/leverage, and the historical template 10x evidence is separate. Closing order clock uses historical Pine default. This is conditional on FMZ supporting equivalent semantics. Entries remain called after cutoff and a flat state at the first close is not a promise of no future orders.",
+  "sizing_scope": "Reference size is floor of assumed 50,000 USDT divided by the trigger price at 0.001 BTC. Final venue quantity needs the actual supported sizing/fill-price model, fees and margin configuration. Both date exits fall at a funding boundary; model booking order and exact settlement mark independently.",
+  "cases": [
+    {
+      "entry_day": "2023-06-21",
+      "daily_entry_ohlc": [
+        "28290.70",
+        "30822.00",
+        "28236.40",
+        "29988.50"
+      ],
+      "source_to_timestamp": "2023-06-29 23:59:00+00:00",
+      "bar_first_true": "2023-06-30",
+      "evaluated_at": "2023-07-01 00:00:00+00:00",
+      "next_open_market_arrival_reference": "2023-07-01 00:00:00+00:00",
+      "buy_threshold": "28442.10",
+      "weekly_variants": {
+        "Monday closed": {
+          "same_day_buy_stop": "28442.10",
+          "previous_evaluation_buy_stop": "28442.10",
+          "min_distance_to_any_active_sell_stop": "3459.50",
+          "closest_day": "2023-06-21"
+        },
+        "Monday legacy": {
+          "same_day_buy_stop": "28442.10",
+          "previous_evaluation_buy_stop": "28442.10",
+          "min_distance_to_any_active_sell_stop": "3459.50",
+          "closest_day": "2023-06-21"
+        },
+        "Thursday closed": {
+          "same_day_buy_stop": "28442.10",
+          "previous_evaluation_buy_stop": "28442.10",
+          "min_distance_to_any_active_sell_stop": "2386.50",
+          "closest_day": "2023-06-21"
+        },
+        "Thursday legacy": {
+          "same_day_buy_stop": "28442.10",
+          "previous_evaluation_buy_stop": "28442.10",
+          "min_distance_to_any_active_sell_stop": "3459.50",
+          "closest_day": "2023-06-21"
+        }
+      },
+      "entry_aggregate_print": null,
+      "modeled_close_quote_40ms": {
+        "id": "3009459445476",
+        "bid": "30460.20000000",
+        "bid_btc": "16.63900000",
+        "ask": "30460.30000000",
+        "ask_btc": "2.28000000",
+        "transaction_ms": 1688169600010,
+        "event_ms": 1688169600016,
+        "sha256": "e0f79f3d03459dd28333133c47dd370ba832e7ade58f47a0b83738efc43b90e8",
+        "modeled_arrival_ms": 1688169600040
+      },
+      "reference_default_size_at_stop_price": "1.757"
+    },
+    {
+      "entry_day": "2023-10-01",
+      "daily_entry_ohlc": [
+        "26951",
+        "28365.20",
+        "26939",
+        "27981.40"
+      ],
+      "source_to_timestamp": "2023-10-30 23:59:00+00:00",
+      "bar_first_true": "2023-10-31",
+      "evaluated_at": "2023-11-01 00:00:00+00:00",
+      "next_open_market_arrival_reference": "2023-11-01 00:00:00+00:00",
+      "buy_threshold": "27480.10",
+      "weekly_variants": {
+        "Monday closed": {
+          "same_day_buy_stop": "27480.10",
+          "previous_evaluation_buy_stop": "27480.10",
+          "min_distance_to_any_active_sell_stop": "560.10",
+          "closest_day": "2023-10-11"
+        },
+        "Monday legacy": {
+          "same_day_buy_stop": "27480.10",
+          "previous_evaluation_buy_stop": "27480.10",
+          "min_distance_to_any_active_sell_stop": "560.10",
+          "closest_day": "2023-10-11"
+        },
+        "Thursday closed": {
+          "same_day_buy_stop": "27480.10",
+          "previous_evaluation_buy_stop": "27480.10",
+          "min_distance_to_any_active_sell_stop": "560.10",
+          "closest_day": "2023-10-11"
+        },
+        "Thursday legacy": {
+          "same_day_buy_stop": "27480.10",
+          "previous_evaluation_buy_stop": "27480.10",
+          "min_distance_to_any_active_sell_stop": "145.20",
+          "closest_day": "2023-10-13"
+        }
+      },
+      "entry_aggregate_print": {
+        "price": "27480.1",
+        "time_ms": 1696198558808,
+        "aggregate_id": 1863159940,
+        "earlier_rows": 444506,
+        "sha256": "29cfaad8b353f31c94722418fe45d047b87402e52b561454fd5cbc357e8d401a"
+      },
+      "modeled_close_quote_40ms": {
+        "id": "3427877258817",
+        "bid": "34651.30000000",
+        "bid_btc": "6.01900000",
+        "ask": "34651.40000000",
+        "ask_btc": "1.99100000",
+        "transaction_ms": 1698796800035,
+        "event_ms": 1698796800040,
+        "sha256": "b941f13c68f41b55bbdf0e29e4746471fe5b1993744455c45e1b728efd698a13",
+        "modeled_arrival_ms": 1698796800040
+      },
+      "reference_default_size_at_stop_price": "1.819"
+    }
+  ],
+  "daily_archive_sha256": {
+    "BTCUSDT-1d-2020-01.zip": "83f80bb879d556dc26e10bd8dca5d6a1d4484247dd1a536431fad767f7978268",
+    "BTCUSDT-1d-2020-02.zip": "222261bba40db8b35ace2cf48e4b031acc262959afe51606d6006f85e80b7afb",
+    "BTCUSDT-1d-2020-03.zip": "5995a21df99508a3d3605c9aa7a54acf8bfa08d8dd5f1d1ed79031baf41e953a",
+    "BTCUSDT-1d-2020-04.zip": "ece152d49d8dadf02e6d3f3193071ba94a71bf571a4565374255f91624122c3d",
+    "BTCUSDT-1d-2020-05.zip": "2b9c8f3955539dc29dcb25d6915e35f434c82eddca4483e9c062310e6cd85acd",
+    "BTCUSDT-1d-2020-06.zip": "d52e253535b75f5af2442d620d3eb3d1e06e1e565c8ed92fb93a96b449bce7b5",
+    "BTCUSDT-1d-2020-07.zip": "03a84112408f3ce5beedd98af8195cd53482b5271b434e1c48e5ea3c629ddb23",
+    "BTCUSDT-1d-2020-08.zip": "92cca88204659005d28e1c6b49ab0a06051adea7d2ba7e918b4d8e4b178d86f5",
+    "BTCUSDT-1d-2020-09.zip": "33dfb6af799a004f676b8cf9c81f6db3cbdb4e9183d256a626c24a8e4adf80e5",
+    "BTCUSDT-1d-2020-10.zip": "22fefc0b40cec702ff683c2ef9d25c1e249677ca8055cef4d07d83839e480ad8",
+    "BTCUSDT-1d-2020-11.zip": "15297014b7d6ee07dd90d97e4192e0949817da3c53ed26ef467857a53f29e0c4",
+    "BTCUSDT-1d-2020-12.zip": "6cba4bb0135c45c8be87a88d0ea712455aa805b36faa431ebf30937b12d52c1d",
+    "BTCUSDT-1d-2021-01.zip": "6a4dbacb435eac93e60896bd62a2320d313e6578f295a62f77cbee0d706a9981",
+    "BTCUSDT-1d-2021-02.zip": "294d0696237dc225217df26103e78ac640850c34b0b6c2d44aa64a2f84a67884",
+    "BTCUSDT-1d-2021-03.zip": "80d5f940649faa70cf374a2a7646d032eeb22582966125db4d24cf973c7cf899",
+    "BTCUSDT-1d-2021-04.zip": "ec58d64320061a7a5b57238490b787e7376e72131d3d06e768120e2f5cd0c8c8",
+    "BTCUSDT-1d-2021-05.zip": "12f232d27edb5c507bd8686108bfbe4cb6c6959960f1ff3b39a5ac831ffaf2b1",
+    "BTCUSDT-1d-2021-06.zip": "10000897f2df8f86b2b6a8b218b7b5b9132fc0f25bd930c2444d458d843a00d9",
+    "BTCUSDT-1d-2021-07.zip": "c3a7cd0aeda605a8b5ff327a0c596c9d60d2457d8673c3607757c9837c282178",
+    "BTCUSDT-1d-2021-08.zip": "baf5fe9492f95a56f91bf80e17548294c992983e495017358be23b4c1174d214",
+    "BTCUSDT-1d-2021-09.zip": "5ed176eb237c35110cd48dd219fe2d5acc59dbee1c7eb431643b1a3e14709976",
+    "BTCUSDT-1d-2021-10.zip": "04be35f0945d02265243f1d7b42efc9bf3814d6c576bb629a8eac4a20ab1e032",
+    "BTCUSDT-1d-2021-11.zip": "17814825202c6e1bf932c9d0b3e0fc682c73eb5dd0df23be323d3fa72909722c",
+    "BTCUSDT-1d-2021-12.zip": "fa6f4fa8893ae41c856eab979d83baea8c09ac94a2d84d7942bef4c047c995d8",
+    "BTCUSDT-1d-2022-01.zip": "6a345421a9e4146b8d352356c38c0c2cc21628c34e6a3f6668cf04d37de79f45",
+    "BTCUSDT-1d-2022-02.zip": "2741e3ec53804c9d4b3c57f22845923e72249f63f075525c8be875f7c0db286f",
+    "BTCUSDT-1d-2022-03.zip": "191cf0aba3059eacf6454b83ff803f485838be410e35910de0d38457590e9d19",
+    "BTCUSDT-1d-2022-04.zip": "4bcb1a9e65a403b34f198b588a74de469863b33ddd1236133683df32e9ffe843",
+    "BTCUSDT-1d-2022-05.zip": "aa39198db26d5807ff161bd10f0d3b16e5d4b9be69625d578f7634cbad55b37d",
+    "BTCUSDT-1d-2022-06.zip": "9119db08b2dc695ee1d5a2921783268d06f2ac10afba2f05cba9593b42a3236b",
+    "BTCUSDT-1d-2022-07.zip": "2232be04f9d396322450c5767efd273a3f87baf14760810bcfe2349c204a5f3a",
+    "BTCUSDT-1d-2022-08.zip": "44418c0424e55351148f9fdc5d63523dfeb8ca1a7ec52d44cba7b90501720d8c",
+    "BTCUSDT-1d-2022-09.zip": "d37049af761f66e66db0b0548f0fce7e31c24a10f9fc119ccead302884af6e76",
+    "BTCUSDT-1d-2022-10.zip": "2682556173f1e1182dadc6b3cbcb8d8f84a9b717d650afbaca93cc1b93799918",
+    "BTCUSDT-1d-2022-11.zip": "62f762325984c36ab67cb12112a329b935dd8a646198bc0d44700b1553e9cfe1",
+    "BTCUSDT-1d-2022-12.zip": "2f8916fa91c619ab58450ad358fba3b2349c879c5f9f029aaffba0e3acf2cbd0",
+    "BTCUSDT-1d-2023-01.zip": "3de9bef6b4cc6efcd32e4620aff1f27921432003184ca65f43cb03f943b085a1",
+    "BTCUSDT-1d-2023-02.zip": "c2567987f8ceaa7fbaf9b5889eb7052d858e7e33707aa1e353a8c777111cee4a",
+    "BTCUSDT-1d-2023-03.zip": "73c38a0c2ca448fe651c9242f62835d5fc2b3392d9b3878974cf469c6a9f147b",
+    "BTCUSDT-1d-2023-04.zip": "7af72bedeca7eb147f40c909c5085c30bf5003c033e680b94efca0240f8486bf",
+    "BTCUSDT-1d-2023-05.zip": "14c96d7ddea968e43e220b8e1e3f358265b89253442d98557904149c6f7d7002",
+    "BTCUSDT-1d-2023-06.zip": "cda8a12d152f6c772c809ead7c780e2349239f2561f2758c50081b255784dcdb",
+    "BTCUSDT-1d-2023-07.zip": "3ee0f86ac09a7bf062831a8ec84d70ec509e77ba403a73ffca049b7285223c13",
+    "BTCUSDT-1d-2023-08.zip": "41b24c62e3d1faffb51c0ac9be01d771a6bfb2e3867b8dbe05786d3f700ed8c4",
+    "BTCUSDT-1d-2023-09.zip": "1e96a90b3df6f41b55ab34fdfadc77d1837eae039155e1f0a4e7629fdbe019de",
+    "BTCUSDT-1d-2023-10.zip": "35af8f19a76011935111104919ed535c63a225b1334f36eaa9e488e7a228dd67",
+    "BTCUSDT-1d-2023-11.zip": "eae4a133704d6b3a2c2c796bffce6aff605d72cb9a0e974e0fc16adf23c150f6"
+  },
+  "sources": {
+    "publisher": "https://www.fmz.com/strategy/430572",
+    "fmz_close_all": "https://www.fmz.com/doc/9293",
+    "pine_historical_strategy": "https://www.tradingview.com/pine-script-docs/v4/essential/strategies/",
+    "pine_exchange_calendar": "https://www.tradingview.com/pine-script-docs/concepts/time/"
+  }
+}

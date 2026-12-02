@@ -1,0 +1,135 @@
+[
+  {
+    "venue": "binance",
+    "symbols": [
+      "btcusdt",
+      "ethusdt"
+    ],
+    "url": "https://api.tardis.dev/v1/data-feeds/binance?from=2026-12-01&offset=0&filters=%5B%7B%22channel%22%3A%22depth%22%2C%22symbols%22%3A%5B%22btcusdt%22%2C%22ethusdt%22%5D%7D%2C%7B%22channel%22%3A%22depthSnapshot%22%2C%22symbols%22%3A%5B%22btcusdt%22%2C%22ethusdt%22%5D%7D%5D",
+    "http": 200,
+    "file": "dec1-0000-binance.zst.gz",
+    "bytes": 288298,
+    "sha256": "741ef3ef0537b9964888282fdcc3bd3ed8c2f1f54fd9f9ba98f3703dfb51e44a",
+    "decoded_bytes": 1863385,
+    "counts": {
+      "ethusdt@depth@100ms": 600,
+      "btcusdt@depth@100ms": 600,
+      "btcusdt@depthSnapshot": 1,
+      "ethusdt@depthSnapshot": 1
+    },
+    "first": {
+      "ETHUSDT": "2026-12-01T00:00:00.0183074Z",
+      "BTCUSDT": "2026-12-01T00:00:00.0193050Z"
+    },
+    "snapshots": {
+      "BTCUSDT": {
+        "received": "2026-12-01T00:00:00.1360922Z",
+        "update_id": 104017573372
+      },
+      "ETHUSDT": {
+        "received": "2026-12-01T00:00:00.1403301Z",
+        "update_id": 84284244198
+      }
+    },
+    "examples": {
+      "ethusdt@depth@100ms": {
+        "time": "2026-12-01T00:00:00.0183074Z",
+        "keys": [
+          "e",
+          "E",
+          "s",
+          "U",
+          "u",
+          "b",
+          "a"
+        ],
+        "action": null,
+        "type": null,
+        "example_id": 84284244198
+      },
+      "btcusdt@depth@100ms": {
+        "time": "2026-12-01T00:00:00.0193050Z",
+        "keys": [
+          "e",
+          "E",
+          "s",
+          "U",
+          "u",
+          "b",
+          "a"
+        ],
+        "action": null,
+        "type": null,
+        "example_id": 104017573372
+      },
+      "btcusdt@depthSnapshot": {
+        "time": "2026-12-01T00:00:00.1360922Z",
+        "keys": [
+          "lastUpdateId",
+          "bids",
+          "asks"
+        ],
+        "action": null,
+        "type": null,
+        "example_id": 104017573372
+      },
+      "ethusdt@depthSnapshot": {
+        "time": "2026-12-01T00:00:00.1403301Z",
+        "keys": [
+          "lastUpdateId",
+          "bids",
+          "asks"
+        ],
+        "action": null,
+        "type": null,
+        "example_id": 84284244198
+      }
+    }
+  },
+  {
+    "venue": "bybit-spot",
+    "symbols": [
+      "ETHBTC"
+    ],
+    "url": "https://api.tardis.dev/v1/data-feeds/bybit-spot?from=2026-12-01&offset=0&filters=%5B%7B%22channel%22%3A%22orderbook%22%2C%22symbols%22%3A%5B%22ETHBTC%22%5D%7D%2C%7B%22channel%22%3A%22orderbook.50%22%2C%22symbols%22%3A%5B%22ETHBTC%22%5D%7D%2C%7B%22channel%22%3A%22orderbook.200%22%2C%22symbols%22%3A%5B%22ETHBTC%22%5D%7D%5D",
+    "http": 400,
+    "response": "{\n  \"code\": 220,\n  \"message\": \"Invalid 'filters' query string param value: '[{\\\"channel\\\":\\\"orderbook\\\",\\\"symbols\\\":[\\\"ETHBTC\\\"]},{\\\"channel\\\":\\\"orderbook.50\\\",\\\"symbols\\\":[\\\"ETHBTC\\\"]},{\\\"channel\\\":\\"
+  },
+  {
+    "venue": "okex",
+    "symbols": [
+      "ETH-BTC"
+    ],
+    "url": "https://api.tardis.dev/v1/data-feeds/okex?from=2026-12-01&offset=0&filters=%5B%7B%22channel%22%3A%22books%22%2C%22symbols%22%3A%5B%22ETH-BTC%22%5D%7D%2C%7B%22channel%22%3A%22spot%2Fdepth_l2_tbt%22%2C%22symbols%22%3A%5B%22ETH-BTC%22%5D%7D%2C%7B%22channel%22%3A%22books-l2-tbt%22%2C%22symbols%22%3A%5B%22ETH-BTC%22%5D%7D%5D",
+    "http": 200,
+    "file": "dec1-0000-okex.zst.gz",
+    "bytes": 15962,
+    "sha256": "a2233db09935c669b0fde25e09e9d00cd0365db9730fca28c005eabec71c6989",
+    "decoded_bytes": 94016,
+    "counts": {
+      "books": 250
+    },
+    "first": {
+      "ETH-BTC": "2026-12-01T00:00:00.0699766Z"
+    },
+    "snapshots": {
+      "ETH-BTC": {
+        "received": "2026-12-01T00:00:00.3415857Z",
+        "update_id": 3483139036
+      }
+    },
+    "examples": {
+      "books": {
+        "time": "2026-12-01T00:00:00.0699766Z",
+        "keys": [
+          "event",
+          "arg",
+          "connId"
+        ],
+        "action": null,
+        "type": null,
+        "example_id": null
+      }
+    }
+  }
+]

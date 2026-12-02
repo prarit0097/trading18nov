@@ -1,0 +1,105 @@
+{
+  "id": 39,
+  "results": [],
+  "coverage": [
+    [
+      39,
+      "Pending \u00b7 October books lack anchors and December native route stays below threshold",
+      "October 10, 2025 Binance spot BTC/USDT and ETH/USDT hour files have no snapshots, and the BTC/USDT recorder has 14 forward sequence gaps inside the cascade window. The December 1, 2026 anchored native route has zero signals across 10,974 receipt-event checks and 959 fixed ticks. The strict 0.0007 BTC-per-ETH gate and 0.1 ETH size are unchanged."
+    ]
+  ],
+  "source": "https://www.fmz.com/strategy/144257",
+  "protocol_sha256": "fecfccc19b380889f68e3ae35b310a7df79ccc936b9ceb6b7d2b70c93622bb1f",
+  "inputs": [
+    {
+      "file": "october-anchor-receipts.json",
+      "sha256": "3dc4964257aa469d49a218c86fce674b9e0174d802620537b9338a25fb297663"
+    },
+    {
+      "file": "round125-39-december-native.json",
+      "sha256": "978057da839b312984dd18b9625643c09548d5b2c9c3076a6fb96411c73756ac"
+    }
+  ],
+  "compressed_retained_bytes": 38208834,
+  "october_data": "https://www.cryptohftdata.com/docs/rest-orderbook",
+  "october_btc_first_gap_utc": "2025-10-10T21:15:01.464296398Z",
+  "october_btc_21h17_gaps": [
+    {
+      "receipt_utc": "2025-10-10T21:17:13.917608629Z",
+      "previous_final": 77808973887,
+      "next_first": 77809073973,
+      "next_final": 77809074352
+    },
+    {
+      "receipt_utc": "2025-10-10T21:17:55.552986012Z",
+      "previous_final": 77809236995,
+      "next_first": 77809329108,
+      "next_final": 77809330128
+    }
+  ],
+  "december_peak": {
+    "time_utc": "2026-12-01T00:00:17.317319200Z",
+    "side": "buy direct",
+    "gap": "0.00001527571980833410092979001",
+    "lanes": [
+      {
+        "market": "ETH-BTC",
+        "receipt_utc": "2026-12-01T00:00:16.616637300Z",
+        "venue_utc": "2026-12-01T00:00:16.604000000Z",
+        "id": 3483139101,
+        "bid": "0.02793",
+        "ask": "0.02794",
+        "bid_size": "4.785247",
+        "ask_size": "5.686934"
+      },
+      {
+        "market": "ETHUSDT",
+        "receipt_utc": "2026-12-01T00:00:17.217420100Z",
+        "venue_utc": "2026-12-01T00:00:17.215627000Z",
+        "id": 84284256507,
+        "bid": "1666.18000000",
+        "ask": "1666.19000000",
+        "bid_size": "93.18570000",
+        "ask_size": "6.07400000"
+      },
+      {
+        "market": "BTCUSDT",
+        "receipt_utc": "2026-12-01T00:00:17.317319200Z",
+        "venue_utc": "2026-12-01T00:00:17.314306000Z",
+        "id": 104017586046,
+        "bid": "59601.62000000",
+        "ask": "59601.63000000",
+        "bid_size": "3.44535000",
+        "ask_size": "1.93998000"
+      }
+    ]
+  },
+  "december_native_links": {
+    "ETH-BTC": {
+      "applied_snapshots": 1,
+      "linked_updates": 1394,
+      "first": "2026-12-01T00:00:00.341585700Z",
+      "last": "2026-12-01T00:07:59.916114700Z",
+      "first_id": 3483139036,
+      "last_id": 3483143374
+    },
+    "ETHUSDT": {
+      "duplicates_skipped": 1,
+      "linked_updates": 4789,
+      "applied_snapshots": 1,
+      "first": "2026-12-01T00:00:00.140330100Z",
+      "last": "2026-12-01T00:07:59.917073000Z",
+      "first_id": 84284244198,
+      "last_id": 84284574143
+    },
+    "BTCUSDT": {
+      "duplicates_skipped": 1,
+      "linked_updates": 4796,
+      "applied_snapshots": 1,
+      "first": "2026-12-01T00:00:00.136092200Z",
+      "last": "2026-12-01T00:07:59.916893400Z",
+      "first_id": 104017573372,
+      "last_id": 104017935127
+    }
+  }
+}

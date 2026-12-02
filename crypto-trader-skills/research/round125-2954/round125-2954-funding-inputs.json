@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "round": 125,
+  "strategy_id": 2954,
+  "results": [],
+  "scope": "Funding and mark inputs for two historical replay windows. No fill or balance is implied.",
+  "verified_monthly_archives": {
+    "2023-06": {
+      "complete_mark_rows": 43200,
+      "funding_rows": 90,
+      "mark": {
+        "filename": "mark-BTCUSDT-1m-2023-06.zip",
+        "sha256": "9e888715d55dc099083916b35e386f5d1002a1daedc62c5ac489b789f709cc28",
+        "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1m/BTCUSDT-1m-2023-06.zip"
+      },
+      "funding": {
+        "filename": "BTCUSDT-fundingRate-2023-06.zip",
+        "sha256": "3ffdde6f1dc9c3c065d77ae43f3ba64d19d4cb76512d4bc1d541933d4fb2e6f7",
+        "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2023-06.zip"
+      }
+    },
+    "2023-07": {
+      "complete_mark_rows": 44640,
+      "funding_rows": 93,
+      "mark": {
+        "filename": "mark-BTCUSDT-1m-2023-07.zip",
+        "sha256": "0335045b48bb1409cafe0a2f01fb78f11537e7ac54ccc386bd674b1a5b0c857d",
+        "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1m/BTCUSDT-1m-2023-07.zip"
+      },
+      "funding": {
+        "filename": "BTCUSDT-fundingRate-2023-07.zip",
+        "sha256": "0304baed9fd407293a8a8040b30a1b68bd344803b630d33530375b421733a930",
+        "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2023-07.zip"
+      }
+    },
+    "2023-10": {
+      "complete_mark_rows": 44640,
+      "funding_rows": 93,
+      "mark": {
+        "filename": "mark-BTCUSDT-1m-2023-10.zip",
+        "sha256": "515848caafbd72c51e60fada274af8fff339f74fb80fa9ca22e28e2837e2aaee",
+        "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1m/BTCUSDT-1m-2023-10.zip"
+      },
+      "funding": {
+        "filename": "BTCUSDT-fundingRate-2023-10.zip",
+        "sha256": "03105cc140150bffca834bcccbddc6cfee245e079d2df1759653243bd6e92448",
+        "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2023-10.zip"
+      }
+    },
+    "2023-11": {
+      "complete_mark_rows": 43200,
+      "funding_rows": 90,
+      "mark": {
+        "filename": "mark-BTCUSDT-1m-2023-11.zip",
+        "sha256": "15297e53a960de47f6880ad76f895b9c59573a546d1017c0c288b10434b2b01c",
+        "url": "https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1m/BTCUSDT-1m-2023-11.zip"
+      },
+      "funding": {
+        "filename": "BTCUSDT-fundingRate-2023-11.zip",
+        "sha256": "8015d2997f8d5e757ff3707ee87800ca30a74da0129daa747b64117f07bcc186",
+        "url": "https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2023-11.zip"
+      }
+    }
+  },
+  "public_funding_api": [
+    {
+      "filename": "binance-funding-june21-july01-2023.json",
+      "sha256": "4359a322eb2f5f9424f5c7c78f047f10a2c46affaaa788011c3a2dd98939b62d",
+      "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&startTime=1687305600000&endTime=1688255999999&limit=250",
+      "exact_rate_and_timestamp_matches": 33,
+      "settlement_marks_returned": [],
+      "missing_settlement_marks": 33
+    },
+    {
+      "filename": "binance-funding-oct01-nov01-2023.json",
+      "sha256": "95ef243586f163c1121a8f1ef3cfdb9c22ef8e0a83a4b7a46f67ac47a96d2984",
+      "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT&startTime=1696118400000&endTime=1698883199999&limit=250",
+      "exact_rate_and_timestamp_matches": 96,
+      "settlement_marks_returned": [
+        {
+          "utc": "2023-10-31T08:00:00+00:00",
+          "mark": "34149.46365245"
+        },
+        {
+          "utc": "2023-10-31T16:00:00+00:00",
+          "mark": "34287.54619963"
+        },
+        {
+          "utc": "2023-11-01T00:00:00+00:00",
+          "mark": "34651.40000000"
+        },
+        {
+          "utc": "2023-11-01T08:00:00+00:00",
+          "mark": "34462.70000000"
+        },
+        {
+          "utc": "2023-11-01T16:00:00+00:00",
+          "mark": "34297.00000000"
+        }
+      ],
+      "missing_settlement_marks": 91
+    }
+  ],
+  "method": "All eight official SHA-256 sidecars, complete contiguous minute open and close times, positive bounded OHLC, every exact funding time and signed rate reconciled to the public REST receipt. Blank charge marks can be modeled using the corresponding minute open with low/high sensitivity.",
+  "ledger_tool": {
+    "filename": "ledger2954.py",
+    "sha256": "66f13fb4f95f7e19fc2ec1afe27b57ea4cb32e00b6d5be80a84e16fe50de2287"
+  },
+  "verifier": {
+    "filename": "verify2954_funding_inputs.py",
+    "sha256": "c3b7c363d6e7f64ea6bb295101b71212a70db4d626e84617f0bc831d58a9987d"
+  }
+}
