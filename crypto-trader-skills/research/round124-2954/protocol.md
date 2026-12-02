@@ -1,0 +1,7 @@
+# ZigZag intraday stop candidate
+
+Use the already verified complete daily BTCUSDT archive. Consider UTC entry dates between June 1, 2023 and March 31, 2024, the interval with known issuer quote coverage. Keep native Thursday weekly phase. Require both week-availability variants to agree on the entry level and first eligible exit date and level. Use the confirmed-week model for signals. The legacy variant is a separate sensitivity.
+
+Start flat at the day boundary with 50,000 USDT and the published sizing and direction defaults. Choose candidates where the first day's open is below the buy stop and its high reaches it. Require its low to stay above the day sell stop. Require an exit on a later day by March 31, 2024. Rank distinct exits by the earliest qualifying entry day and choose the first two that have issuer tape and quote sidecars within a combined 570 MB raw-download budget. If several entries share one exit, retain the earliest. The selection uses dates, trigger chronology and archive availability. It does not look at quoted sizes or performance.
+
+The execution oracle uses inclusive signed trade touch and the last eligible native bid and ask with both exchange clocks at or before the fixed 40 ms cutoff. Check full top-of-book size on both legs. Hold from modeled entry to modeled full exit under the author-host expansion of zero as a full long reduction. If quote capacity does not cover the whole size, keep the case diagnostic. Apply 4 bp taker fees and official funding only to a replay that clears both gates.

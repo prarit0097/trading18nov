@@ -1,0 +1,3 @@
+# First-of-month low-priced Binance listings
+
+Preselect AXLUSDT (Binance spot opens 2024-03-01 11:30 UTC) and WLFIUSDT (Binance spot opens 2025-09-01 13:00 UTC). Their low single-unit prices give the original fixed 200 budget more room to cover the original sale. Seek an exact first issuer print and synchronized native L2 snapshot/quotes through the unchanged 15-second minimum exit gate. Use archived venue filter evidence only where dated and distinguish the first captured state from the scheduled open. Keep bounded market experiments separate from the DAR author's orders and produce no result row unless both economic legs and flat terminal inventory qualify.

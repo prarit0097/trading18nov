@@ -1,0 +1,630 @@
+{
+  "id": 1384,
+  "results": [],
+  "coverage": [
+    [
+      1384,
+      "Pending \u00b7 low-priced openings retain residual inventory after the authored sale",
+      "Signed issuer trades start at each official opening. The public L2 captures miss the opening state. In recorded top-of-book latency controls, a fully covered sale can leave positive base inventory because the unmodified code returns without liquidating it. No verified full cycle."
+    ]
+  ],
+  "source": {
+    "url": "https://www.fmz.com/strategy/324178",
+    "sha256": "b53c9680909c6640b0af00566160eec148e90d8a25b285b33d0b8ea506bbcf13",
+    "XX": 200
+  },
+  "rules_boundary": "Three exact-date issuer archive searches yielded no pair rules. Opening quote-order authorization, accepted quantities and fees remain unverified.",
+  "control_scope": "The listing dates and markets were selected before quote retrieval. After measuring the missing early depth interval, the signed first-print Last sensitivity used an assumed 1ms observation and 4s first-buy delay to reach the available public BBO. This timing is a diagnostic assumption. Subsequent callbacks are assumed at 40ms. First-native branch uses 40ms throughout. Full touch arithmetic uses displayed level capacities and independent displayed states, with no price or inventory fabricated, no case claiming order admission, settlement, costs or a complete cycle.",
+  "independent_archive": {
+    "docs": "https://www.cryptohftdata.com/datasets/binance-orderbook-data",
+    "protocol": "Public Binance Spot hour parquet inside outer zstd, no key",
+    "available": {
+      "book": {
+        "rows": 640570,
+        "first_received_utc": "2025-09-01T13:16:05.469866104Z",
+        "first_event_utc": "2025-09-01T13:16:05.161000000Z",
+        "first_snapshot_utc": null,
+        "first_trade_id": null,
+        "receipt": {
+          "dataset_path": "binance_spot/2025-09-01/13/WLFIUSDT_orderbook.parquet",
+          "public_url": "https://api.cryptohftdata.com/download?file=binance_spot/2025-09-01/13/WLFIUSDT_orderbook.parquet",
+          "file": "cryptohft-13-orderbook.parquet",
+          "status": 200,
+          "bytes": 3396655,
+          "sha256": "234962b8b2b1d42a3ba8451e5d46a43932cd21beefd522a82d8e094a9a0a4b65"
+        }
+      },
+      "trades": {
+        "rows": 242025,
+        "first_received_utc": "2025-09-01T13:16:05.217293452Z",
+        "first_event_utc": "2025-09-01T13:16:05.085000000Z",
+        "first_snapshot_utc": null,
+        "first_trade_id": 199075,
+        "receipt": {
+          "dataset_path": "binance_spot/2025-09-01/13/WLFIUSDT_trades.parquet",
+          "public_url": "https://api.cryptohftdata.com/download?file=binance_spot/2025-09-01/13/WLFIUSDT_trades.parquet",
+          "file": "cryptohft-13-trades.parquet",
+          "status": 200,
+          "bytes": 3336571,
+          "sha256": "735d46668bd62c048c585cacd8348545868e03811b402b8d83422c7f4568db23"
+        }
+      }
+    }
+  },
+  "markets": [
+    {
+      "market": "AXLUSDT",
+      "listing_notice": "https://www.binance.com/en-AE/support/announcement/detail/2eb66d061d214c31a096cff35ede9360",
+      "open_utc": "2024-03-01T11:30:00Z",
+      "issuer_first": {
+        "id": 0,
+        "price": "1.20710000",
+        "base": "4.15000000",
+        "event_utc": "2024-03-01T11:30:00.000000000Z"
+      },
+      "tardis_first_trade": {
+        "id": 4081,
+        "price": "2.62900000",
+        "received": "2024-03-01T11:30:02.656052000Z"
+      },
+      "tardis_first_book": {
+        "id": 9847,
+        "bid": "2.62900000",
+        "ask": "2.64090000",
+        "received": "2024-03-01T11:30:02.656288300Z"
+      },
+      "issuer_trades_joined_from_native": 32193,
+      "native_event_counts": {
+        "689": {},
+        "690": {
+          "blank": 1,
+          "trade": 18745,
+          "bookTicker": 38353,
+          "depthUpdate": 573,
+          "24hrTicker": 57
+        },
+        "691": {
+          "bookTicker": 8738,
+          "trade": 9265,
+          "24hrTicker": 60,
+          "depthUpdate": 600
+        },
+        "692": {
+          "bookTicker": 4445,
+          "24hrTicker": 60,
+          "trade": 4183,
+          "depthUpdate": 599
+        }
+      },
+      "opening_snapshot": false,
+      "opening_last_delayed_buy_case": {
+        "initial_last": "1.20710000",
+        "start": "2024-03-01T11:30:00.001000000Z",
+        "first_buy_latency_ms": 4000,
+        "other_buy_and_sell_latency_ms": 40,
+        "code_returned_on_mock_null_sell": true,
+        "horizon": "2024-03-01T11:32:59.710319800Z",
+        "source_orders": [
+          {
+            "method": "buy",
+            "request": "2024-03-01T11:30:00.001000000Z",
+            "arrive": "2024-03-01T11:30:04.001000000Z",
+            "size": 165,
+            "bbo_received": "2024-03-01T11:30:03.999329900Z",
+            "book_id": 17167,
+            "bid": "2.65580000",
+            "bid_size": "649.94000000",
+            "ask": "2.65920000",
+            "ask_size": "28533.84000000"
+          },
+          {
+            "method": "buy",
+            "request": "2024-03-01T11:30:04.001000000Z",
+            "arrive": "2024-03-01T11:30:04.041000000Z",
+            "size": 82,
+            "bbo_received": "2024-03-01T11:30:04.036303800Z",
+            "book_id": 17233,
+            "bid": "2.65600000",
+            "bid_size": "1123.40000000",
+            "ask": "2.65910000",
+            "ask_size": "631.09000000"
+          },
+          {
+            "method": "buy",
+            "request": "2024-03-01T11:30:04.041000000Z",
+            "arrive": "2024-03-01T11:30:04.081000000Z",
+            "size": 41,
+            "bbo_received": "2024-03-01T11:30:04.080657500Z",
+            "book_id": 17331,
+            "bid": "2.63870000",
+            "bid_size": "10067.28000000",
+            "ask": "2.65920000",
+            "ask_size": "27350.03000000"
+          },
+          {
+            "method": "buy",
+            "request": "2024-03-01T11:30:04.081000000Z",
+            "arrive": "2024-03-01T11:30:04.121000000Z",
+            "size": 20,
+            "bbo_received": "2024-03-01T11:30:04.119712400Z",
+            "book_id": 17604,
+            "bid": "2.65810000",
+            "bid_size": "541.75000000",
+            "ask": "2.65830000",
+            "ask_size": "1309.82000000"
+          },
+          {
+            "method": "buy",
+            "request": "2024-03-01T11:30:04.121000000Z",
+            "arrive": "2024-03-01T11:30:04.161000000Z",
+            "size": 10,
+            "bbo_received": "2024-03-01T11:30:04.159376300Z",
+            "book_id": 17730,
+            "bid": "2.65810000",
+            "bid_size": "3460.38000000",
+            "ask": "2.65830000",
+            "ask_size": "27006.15000000"
+          },
+          {
+            "method": "sell",
+            "request": "2024-03-01T11:30:19.161000000Z",
+            "arrive": "2024-03-01T11:30:19.201000000Z",
+            "size": 55,
+            "bbo_received": "2024-03-01T11:30:19.199564800Z",
+            "book_id": 56230,
+            "bid": "2.40010000",
+            "bid_size": "1662.12000000",
+            "ask": "2.40750000",
+            "ask_size": "1268.90000000",
+            "gate_trade": {
+              "id": 13305,
+              "last": "2.40000000",
+              "received": "2024-03-01T11:30:19.153556100Z"
+            }
+          }
+        ],
+        "source_sell_size": 55,
+        "all_buy_touch_sizes_cover": true,
+        "all_buy_book_ids_distinct": true,
+        "bid_touch_size_covers_sell": true,
+        "illustrative_full_touch_purchase_base_before_rounding_and_fees": "119.5898167183031638768940248",
+        "illustrative_residual_base_before_rounding_and_fees": "64.5898167183031638768940248",
+        "highest_native_last_after_minimum_wait": "2.44440000",
+        "verified_accepted_or_attributed_fills": 0
+      },
+      "first_native_last_case": {
+        "initial_last": "2.62900000",
+        "start": "2024-03-01T11:30:02.656288300Z",
+        "first_buy_latency_ms": 40,
+        "other_buy_and_sell_latency_ms": 40,
+        "code_returned_on_mock_null_sell": false,
+        "horizon": "2024-03-01T11:32:59.710319800Z",
+        "source_orders": [
+          {
+            "method": "buy",
+            "request": "2024-03-01T11:30:02.656288300Z",
+            "arrive": "2024-03-01T11:30:02.696288300Z",
+            "size": 76,
+            "bbo_received": "2024-03-01T11:30:02.695447000Z",
+            "book_id": 10256,
+            "bid": "2.62930000",
+            "bid_size": "702.60000000",
+            "ask": "2.64020000",
+            "ask_size": "6089.97000000"
+          },
+          {
+            "method": "buy",
+            "request": "2024-03-01T11:30:02.696288300Z",
+            "arrive": "2024-03-01T11:30:02.736288300Z",
+            "size": 38,
+            "bbo_received": "2024-03-01T11:30:02.736060600Z",
+            "book_id": 10602,
+            "bid": "2.62970000",
+            "bid_size": "1978.21000000",
+            "ask": "2.63940000",
+            "ask_size": "1406.23000000"
+          },
+          {
+            "method": "buy",
+            "request": "2024-03-01T11:30:02.736288300Z",
+            "arrive": "2024-03-01T11:30:02.776288300Z",
+            "size": 19,
+            "bbo_received": "2024-03-01T11:30:02.775476200Z",
+            "book_id": 10876,
+            "bid": "2.63040000",
+            "bid_size": "2689.52000000",
+            "ask": "2.63890000",
+            "ask_size": "1402.05000000"
+          },
+          {
+            "method": "buy",
+            "request": "2024-03-01T11:30:02.776288300Z",
+            "arrive": "2024-03-01T11:30:02.816288300Z",
+            "size": 9,
+            "bbo_received": "2024-03-01T11:30:02.816278700Z",
+            "book_id": 11192,
+            "bid": "2.63100000",
+            "bid_size": "2959.83000000",
+            "ask": "2.63830000",
+            "ask_size": "1230.09000000"
+          },
+          {
+            "method": "buy",
+            "request": "2024-03-01T11:30:02.816288300Z",
+            "arrive": "2024-03-01T11:30:02.856288300Z",
+            "size": 4,
+            "bbo_received": "2024-03-01T11:30:02.856080500Z",
+            "book_id": 11562,
+            "bid": "2.63160000",
+            "bid_size": "2962.42000000",
+            "ask": "2.63760000",
+            "ask_size": "456.19000000"
+          }
+        ],
+        "source_sell_size": 25,
+        "all_buy_touch_sizes_cover": true,
+        "all_buy_book_ids_distinct": true,
+        "bid_touch_size_covers_sell": null,
+        "illustrative_full_touch_purchase_base_before_rounding_and_fees": "55.31069697546807394600270903",
+        "illustrative_residual_base_before_rounding_and_fees": null,
+        "highest_native_last_after_minimum_wait": "2.44440000",
+        "verified_accepted_or_attributed_fills": 0
+      }
+    },
+    {
+      "market": "WLFIUSDT",
+      "listing_notice": "https://www.binance.com/en/support/announcement/detail/503b79756ba04a1cac0dfd6216958422",
+      "open_utc": "2025-09-01T13:00:00Z",
+      "issuer_first": {
+        "id": 0,
+        "price": "0.20000000",
+        "base": "25.10",
+        "event_utc": "2025-09-01T13:00:00.000000000Z"
+      },
+      "tardis_first_trade": {
+        "id": 5486,
+        "price": "0.32990000",
+        "received": "2025-09-01T13:00:03.396494300Z"
+      },
+      "tardis_first_book": {
+        "id": 7697,
+        "bid": "0.32410000",
+        "ask": "0.32990000",
+        "received": "2025-09-01T13:00:03.398412200Z"
+      },
+      "issuer_trades_joined_from_native": 74949,
+      "native_event_counts": {
+        "779": {},
+        "780": {
+          "blank": 1,
+          "trade": 36902,
+          "bookTicker": 42551,
+          "depthUpdate": 566,
+          "24hrTicker": 56
+        },
+        "781": {
+          "bookTicker": 23237,
+          "trade": 22313,
+          "depthUpdate": 600,
+          "24hrTicker": 60
+        },
+        "782": {
+          "bookTicker": 15220,
+          "trade": 15734,
+          "depthUpdate": 600,
+          "24hrTicker": 60
+        }
+      },
+      "opening_snapshot": false,
+      "opening_last_delayed_buy_case": {
+        "initial_last": "0.20000000",
+        "start": "2025-09-01T13:00:00.001000000Z",
+        "first_buy_latency_ms": 4000,
+        "other_buy_and_sell_latency_ms": 40,
+        "code_returned_on_mock_null_sell": true,
+        "horizon": "2025-09-01T13:02:59.737429600Z",
+        "source_orders": [
+          {
+            "method": "buy",
+            "request": "2025-09-01T13:00:00.001000000Z",
+            "arrive": "2025-09-01T13:00:04.001000000Z",
+            "size": 1000,
+            "bbo_received": "2025-09-01T13:00:04.000267700Z",
+            "book_id": 8795,
+            "bid": "0.32330000",
+            "bid_size": "4639.60",
+            "ask": "0.32990000",
+            "ask_size": "924.80"
+          },
+          {
+            "method": "buy",
+            "request": "2025-09-01T13:00:04.001000000Z",
+            "arrive": "2025-09-01T13:00:04.041000000Z",
+            "size": 500,
+            "bbo_received": "2025-09-01T13:00:04.031278400Z",
+            "book_id": 8881,
+            "bid": "0.32400000",
+            "bid_size": "47555.60",
+            "ask": "0.32970000",
+            "ask_size": "362.90"
+          },
+          {
+            "method": "buy",
+            "request": "2025-09-01T13:00:04.041000000Z",
+            "arrive": "2025-09-01T13:00:04.081000000Z",
+            "size": 250,
+            "bbo_received": "2025-09-01T13:00:04.080263700Z",
+            "book_id": 9006,
+            "bid": "0.32650000",
+            "bid_size": "927.20",
+            "ask": "0.33290000",
+            "ask_size": "14478.30"
+          },
+          {
+            "method": "buy",
+            "request": "2025-09-01T13:00:04.081000000Z",
+            "arrive": "2025-09-01T13:00:04.121000000Z",
+            "size": 125,
+            "bbo_received": "2025-09-01T13:00:04.117185900Z",
+            "book_id": 9080,
+            "bid": "0.32680000",
+            "bid_size": "3807.80",
+            "ask": "0.33300000",
+            "ask_size": "12961037.00"
+          },
+          {
+            "method": "buy",
+            "request": "2025-09-01T13:00:04.121000000Z",
+            "arrive": "2025-09-01T13:00:04.161000000Z",
+            "size": 62,
+            "bbo_received": "2025-09-01T13:00:04.159210100Z",
+            "book_id": 9146,
+            "bid": "0.32700000",
+            "bid_size": "704.80",
+            "ask": "0.33300000",
+            "ask_size": "12955918.70"
+          },
+          {
+            "method": "sell",
+            "request": "2025-09-01T13:00:19.161000000Z",
+            "arrive": "2025-09-01T13:00:19.201000000Z",
+            "size": 333,
+            "bbo_received": "2025-09-01T13:00:19.197233800Z",
+            "book_id": 51671,
+            "bid": "0.31300000",
+            "bid_size": "10999.90",
+            "ask": "0.31500000",
+            "ask_size": "15726.20",
+            "gate_trade": {
+              "id": 21724,
+              "last": "0.31370000",
+              "received": "2025-09-01T13:00:19.160449800Z"
+            }
+          }
+        ],
+        "source_sell_size": 333,
+        "all_buy_touch_sizes_cover": false,
+        "all_buy_book_ids_distinct": true,
+        "bid_touch_size_covers_sell": true,
+        "illustrative_full_touch_purchase_base_before_rounding_and_fees": null,
+        "illustrative_residual_base_before_rounding_and_fees": null,
+        "highest_native_last_after_minimum_wait": "0.31690000",
+        "verified_accepted_or_attributed_fills": 0
+      },
+      "first_native_last_case": {
+        "initial_last": "0.32990000",
+        "start": "2025-09-01T13:00:03.398412200Z",
+        "first_buy_latency_ms": 40,
+        "other_buy_and_sell_latency_ms": 40,
+        "code_returned_on_mock_null_sell": false,
+        "horizon": "2025-09-01T13:02:59.737429600Z",
+        "source_orders": [
+          {
+            "method": "buy",
+            "request": "2025-09-01T13:00:03.398412200Z",
+            "arrive": "2025-09-01T13:00:03.438412200Z",
+            "size": 606,
+            "bbo_received": "2025-09-01T13:00:03.437285900Z",
+            "book_id": 7758,
+            "bid": "0.32420000",
+            "bid_size": "21134.00",
+            "ask": "0.33000000",
+            "ask_size": "248590.20"
+          },
+          {
+            "method": "buy",
+            "request": "2025-09-01T13:00:03.438412200Z",
+            "arrive": "2025-09-01T13:00:03.478412200Z",
+            "size": 303,
+            "bbo_received": "2025-09-01T13:00:03.476278600Z",
+            "book_id": 7814,
+            "bid": "0.32430000",
+            "bid_size": "530.50",
+            "ask": "0.33000000",
+            "ask_size": "229470.60"
+          },
+          {
+            "method": "buy",
+            "request": "2025-09-01T13:00:03.478412200Z",
+            "arrive": "2025-09-01T13:00:03.518412200Z",
+            "size": 151,
+            "bbo_received": "2025-09-01T13:00:03.518316700Z",
+            "book_id": 7884,
+            "bid": "0.32480000",
+            "bid_size": "5272.40",
+            "ask": "0.33000000",
+            "ask_size": "217735.10"
+          },
+          {
+            "method": "buy",
+            "request": "2025-09-01T13:00:03.518412200Z",
+            "arrive": "2025-09-01T13:00:03.558412200Z",
+            "size": 75,
+            "bbo_received": "2025-09-01T13:00:03.558177800Z",
+            "book_id": 7950,
+            "bid": "0.32550000",
+            "bid_size": "5279.40",
+            "ask": "0.33000000",
+            "ask_size": "188249.10"
+          },
+          {
+            "method": "buy",
+            "request": "2025-09-01T13:00:03.558412200Z",
+            "arrive": "2025-09-01T13:00:03.598412200Z",
+            "size": 37,
+            "bbo_received": "2025-09-01T13:00:03.598184500Z",
+            "book_id": 8021,
+            "bid": "0.32550000",
+            "bid_size": "5269.50",
+            "ask": "0.32990000",
+            "ask_size": "12019.30"
+          }
+        ],
+        "source_sell_size": 202,
+        "all_buy_touch_sizes_cover": true,
+        "all_buy_book_ids_distinct": true,
+        "bid_touch_size_covers_sell": null,
+        "illustrative_full_touch_purchase_base_before_rounding_and_fees": "3551.549137938953034436514278",
+        "illustrative_residual_base_before_rounding_and_fees": null,
+        "highest_native_last_after_minimum_wait": "0.31690000",
+        "verified_accepted_or_attributed_fills": 0
+      }
+    }
+  ],
+  "historical_exchange_info": [
+    {
+      "key": "axl-issuer-cdx",
+      "url": "https://web.archive.org/cdx/search/cdx?url=api.binance.com%2Fapi%2Fv3%2FexchangeInfo&from=20240229&to=20240304&output=json&filter=statuscode%3A200&limit=20",
+      "status": 200,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3,
+      "records": 0
+    },
+    {
+      "key": "wlfi-issuer-cdx",
+      "url": "https://web.archive.org/cdx/search/cdx?url=api.binance.com%2Fapi%2Fv3%2FexchangeInfo&from=20250830&to=20250904&output=json&filter=statuscode%3A200&limit=20",
+      "status": 200,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3,
+      "records": 0
+    },
+    {
+      "key": "wlfi-symbol-cdx",
+      "url": "https://web.archive.org/cdx/search/cdx?url=data-api.binance.vision%2Fapi%2Fv3%2FexchangeInfo%3Fsymbol%3DWLFIUSDT&from=20250830&to=20250904&output=json&filter=statuscode%3A200&limit=20",
+      "status": 200,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3,
+      "records": 0
+    }
+  ],
+  "capture_receipts": [
+    {
+      "name": "axl-native-689",
+      "file": "axl-native-689.body.gz",
+      "url": "https://api.tardis.dev/v1/data-feeds/binance?from=2024-03-01&offset=689&filters=%5B%7B%22channel%22%3A%22depth%22%2C%22symbols%22%3A%5B%22axlusdt%22%5D%7D%2C%7B%22channel%22%3A%22trade%22%2C%22symbols%22%3A%5B%22axlusdt%22%5D%7D%2C%7B%22channel%22%3A%22ticker%22%2C%22symbols%22%3A%5B%22axlusdt%22%5D%7D%2C%7B%22channel%22%3A%22bookTicker%22%2C%22symbols%22%3A%5B%22axlusdt%22%5D%7D%5D",
+      "status": 200,
+      "bytes": 20,
+      "sha256": "59869db34853933b239f1e2219cf7d431da006aa919635478511fabbfc8849d2",
+      "content_encoding": "gzip"
+    },
+    {
+      "name": "axl-native-690",
+      "file": "axl-native-690.body.gz",
+      "url": "https://api.tardis.dev/v1/data-feeds/binance?from=2024-03-01&offset=690&filters=%5B%7B%22channel%22%3A%22depth%22%2C%22symbols%22%3A%5B%22axlusdt%22%5D%7D%2C%7B%22channel%22%3A%22trade%22%2C%22symbols%22%3A%5B%22axlusdt%22%5D%7D%2C%7B%22channel%22%3A%22ticker%22%2C%22symbols%22%3A%5B%22axlusdt%22%5D%7D%2C%7B%22channel%22%3A%22bookTicker%22%2C%22symbols%22%3A%5B%22axlusdt%22%5D%7D%5D",
+      "status": 200,
+      "bytes": 1191367,
+      "sha256": "1ab00ee7bb46f9d4bd0881c6857554e0aae58f932bdfedbcce6f5684a63e13a3",
+      "content_encoding": "gzip"
+    },
+    {
+      "name": "axl-native-691",
+      "file": "axl-native-691.body.gz",
+      "url": "https://api.tardis.dev/v1/data-feeds/binance?from=2024-03-01&offset=691&filters=%5B%7B%22channel%22%3A%22depth%22%2C%22symbols%22%3A%5B%22axlusdt%22%5D%7D%2C%7B%22channel%22%3A%22trade%22%2C%22symbols%22%3A%5B%22axlusdt%22%5D%7D%2C%7B%22channel%22%3A%22ticker%22%2C%22symbols%22%3A%5B%22axlusdt%22%5D%7D%2C%7B%22channel%22%3A%22bookTicker%22%2C%22symbols%22%3A%5B%22axlusdt%22%5D%7D%5D",
+      "status": 200,
+      "bytes": 510455,
+      "sha256": "fe32982a7732a8c006fbc37b054ef0a4448e63faa4195cb2bba1de7ab147a736",
+      "content_encoding": "gzip"
+    },
+    {
+      "name": "axl-native-692",
+      "file": "axl-native-692.body.gz",
+      "url": "https://api.tardis.dev/v1/data-feeds/binance?from=2024-03-01&offset=692&filters=%5B%7B%22channel%22%3A%22depth%22%2C%22symbols%22%3A%5B%22axlusdt%22%5D%7D%2C%7B%22channel%22%3A%22trade%22%2C%22symbols%22%3A%5B%22axlusdt%22%5D%7D%2C%7B%22channel%22%3A%22ticker%22%2C%22symbols%22%3A%5B%22axlusdt%22%5D%7D%2C%7B%22channel%22%3A%22bookTicker%22%2C%22symbols%22%3A%5B%22axlusdt%22%5D%7D%5D",
+      "status": 200,
+      "bytes": 266860,
+      "sha256": "5335a386ba5c3db441dc08e835fc7b0f9f1481c9e4824ea232683d9d584a68fe",
+      "content_encoding": "gzip"
+    },
+    {
+      "name": "axl-trades",
+      "file": "axl-trades.body",
+      "url": "https://data.binance.vision/data/spot/daily/trades/AXLUSDT/AXLUSDT-trades-2024-03-01.zip",
+      "status": 200,
+      "bytes": 4480292,
+      "sha256": "a6cb176ac093eb5507666eeffc289993c6a744e415ab3a37cf1a98ae3296f76d",
+      "content_encoding": null
+    },
+    {
+      "name": "axl-trades-checksum",
+      "file": "axl-trades-checksum.body",
+      "url": "https://data.binance.vision/data/spot/daily/trades/AXLUSDT/AXLUSDT-trades-2024-03-01.zip.CHECKSUM",
+      "status": 200,
+      "bytes": 95,
+      "sha256": "c8e064b77b236391d3b1ace6ae5b956d2cc8264fbfbe1c4691c70d7046e9b0ed",
+      "content_encoding": null
+    },
+    {
+      "name": "wlfi-native-779",
+      "file": "wlfi-native-779.body.gz",
+      "url": "https://api.tardis.dev/v1/data-feeds/binance?from=2025-09-01&offset=779&filters=%5B%7B%22channel%22%3A%22depth%22%2C%22symbols%22%3A%5B%22wlfiusdt%22%5D%7D%2C%7B%22channel%22%3A%22trade%22%2C%22symbols%22%3A%5B%22wlfiusdt%22%5D%7D%2C%7B%22channel%22%3A%22ticker%22%2C%22symbols%22%3A%5B%22wlfiusdt%22%5D%7D%2C%7B%22channel%22%3A%22bookTicker%22%2C%22symbols%22%3A%5B%22wlfiusdt%22%5D%7D%5D",
+      "status": 200,
+      "bytes": 20,
+      "sha256": "59869db34853933b239f1e2219cf7d431da006aa919635478511fabbfc8849d2",
+      "content_encoding": "gzip"
+    },
+    {
+      "name": "wlfi-native-780",
+      "file": "wlfi-native-780.body.gz",
+      "url": "https://api.tardis.dev/v1/data-feeds/binance?from=2025-09-01&offset=780&filters=%5B%7B%22channel%22%3A%22depth%22%2C%22symbols%22%3A%5B%22wlfiusdt%22%5D%7D%2C%7B%22channel%22%3A%22trade%22%2C%22symbols%22%3A%5B%22wlfiusdt%22%5D%7D%2C%7B%22channel%22%3A%22ticker%22%2C%22symbols%22%3A%5B%22wlfiusdt%22%5D%7D%2C%7B%22channel%22%3A%22bookTicker%22%2C%22symbols%22%3A%5B%22wlfiusdt%22%5D%7D%5D",
+      "status": 200,
+      "bytes": 1663145,
+      "sha256": "910fd20041b5b67b21e2fc5b6019e8e08e4222965d42a401f0afc8164e41933b",
+      "content_encoding": "gzip"
+    },
+    {
+      "name": "wlfi-native-781",
+      "file": "wlfi-native-781.body.gz",
+      "url": "https://api.tardis.dev/v1/data-feeds/binance?from=2025-09-01&offset=781&filters=%5B%7B%22channel%22%3A%22depth%22%2C%22symbols%22%3A%5B%22wlfiusdt%22%5D%7D%2C%7B%22channel%22%3A%22trade%22%2C%22symbols%22%3A%5B%22wlfiusdt%22%5D%7D%2C%7B%22channel%22%3A%22ticker%22%2C%22symbols%22%3A%5B%22wlfiusdt%22%5D%7D%2C%7B%22channel%22%3A%22bookTicker%22%2C%22symbols%22%3A%5B%22wlfiusdt%22%5D%7D%5D",
+      "status": 200,
+      "bytes": 1050690,
+      "sha256": "11ec5125eca95c9051556d899b3f47e763106e5e86c77b1edcdbf20548d4836f",
+      "content_encoding": "gzip"
+    },
+    {
+      "name": "wlfi-native-782",
+      "file": "wlfi-native-782.body.gz",
+      "url": "https://api.tardis.dev/v1/data-feeds/binance?from=2025-09-01&offset=782&filters=%5B%7B%22channel%22%3A%22depth%22%2C%22symbols%22%3A%5B%22wlfiusdt%22%5D%7D%2C%7B%22channel%22%3A%22trade%22%2C%22symbols%22%3A%5B%22wlfiusdt%22%5D%7D%2C%7B%22channel%22%3A%22ticker%22%2C%22symbols%22%3A%5B%22wlfiusdt%22%5D%7D%2C%7B%22channel%22%3A%22bookTicker%22%2C%22symbols%22%3A%5B%22wlfiusdt%22%5D%7D%5D",
+      "status": 200,
+      "bytes": 734965,
+      "sha256": "2a159b887a6637f684e7675adafbcd25d294092b8a42278fa1e21c219563f248",
+      "content_encoding": "gzip"
+    },
+    {
+      "name": "wlfi-trades",
+      "file": "wlfi-trades.body",
+      "url": "https://data.binance.vision/data/spot/daily/trades/WLFIUSDT/WLFIUSDT-trades-2025-09-01.zip",
+      "status": 200,
+      "bytes": 21438181,
+      "sha256": "0783bfb1b0d6314f89510b001e34719380f7f36b1f659ef356e28593f95b449d",
+      "content_encoding": null
+    },
+    {
+      "name": "wlfi-trades-checksum",
+      "file": "wlfi-trades-checksum.body",
+      "url": "https://data.binance.vision/data/spot/daily/trades/WLFIUSDT/WLFIUSDT-trades-2025-09-01.zip.CHECKSUM",
+      "status": 200,
+      "bytes": 96,
+      "sha256": "38e5ec50c1a54343ca3a577be7fda7047e16ff605a2730792c4dca47e1076b5a",
+      "content_encoding": null
+    }
+  ]
+}

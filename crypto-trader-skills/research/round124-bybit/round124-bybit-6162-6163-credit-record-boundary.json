@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "round": 124,
+  "title": "Bybit Dual Asset credit timing and order-to-wallet evidence",
+  "coverage": [
+    [
+      6162,
+      "Pending · completed Buy Low order and wallet posting still required",
+      "Bybit gives different five- and 30-minute public credit expectations after the common fixing time. The later July 22 terms guarantee no posting time. The linked user export paths identify the records to reconcile, and the public competition records do not identify either July BTC settlement."
+    ],
+    [
+      6163,
+      "Pending · completed Sell High order and wallet posting still required",
+      "Public campaign volume and rewards do not identify a product fixing or credit. Bybit’s formal settlement provision separates fixing from credit timing, and its exports identify the order and funding evidence needed. No matched settled ETH order was recovered."
+    ]
+  ],
+  "results": [],
+  "prior_context": {
+    "buy_low": "Round 114 pins the two July 9 BTC illustration terms and conditional July 10 USDT proceeds. It does not attach confirmed receipts or a contemporaneous fee statement.",
+    "sell_high": "Round 112 pins the December 1 ETH public quote to archived maturity prices. It does not attach an accepted Sell High subscription or any actual terminal credit.",
+    "latest_selection": "Round 119 verifies the distinction between selector preview and recheck. Round 124 reused no public quotes as accepted positions."
+  },
+  "checks": [
+    {
+      "purpose": "Public distribution wording",
+      "introduction": {
+        "url": "https://www.bybit.com/en/help-center/article/Introduction-to-Dual-Asset",
+        "last_updated_display": "2026-09-17 10:06:06",
+        "stated_minutes_after_0800_utc": 5
+      },
+      "faq": {
+        "url": "https://www.bybit.com/en/help-center/article/FAQ-Dual-Asset",
+        "last_updated_display": "2026-09-17 10:04:10",
+        "stated_minutes_after_0800_utc": 30
+      },
+      "finding": "Both pages share the 08:00 UTC fixing time. Their stated payout windows differ, and neither records a specific wallet posting."
+    },
+    {
+      "purpose": "Binding settlement and charge basis",
+      "url": "https://www.bybit.com/common-static/compliance/legal/BYBIT/bf25b3dc46f6202a02c4f14b54682151.pdf",
+      "effective_date": "2026-07-22",
+      "prior_retained_pdf_sha256": "2fc8cb63eb8277a4b6b3d3a07c0bf3fdb7fd7859d799bb64d9429792cf690ecf",
+      "locators": [
+        "Section 5.4, page 5",
+        "Section 5.7, page 6",
+        "Section 7, page 7"
+      ],
+      "finding": "The applicable legal terms say credit is due on or as soon as reasonably practicable after settlement and give no fixed posting time. A manifest-error cancellation can return principal without yield. Standard subscription and redemption fees are zero under this version, subject to disclosed exceptions. This version comes after the July 9 illustrations and cannot establish their fees."
+    },
+    {
+      "purpose": "Participant record types and join boundary",
+      "urls": [
+        "https://www.bybit.com/en/help-center/article/How-to-Self-Export-Account-Data",
+        "https://www.bybit.com/en/help-center/article/How-to-Get-Started-With-Dual-Asset",
+        "https://www.bybit.com/en/help-center/article/Funding-Account"
+      ],
+      "finding": "The issuer lists a Dual Asset Orders CSV and a separate Funding Account transaction-log CSV in Data Export. Product history describes final proceeds and settlement price of completed orders. Funding History lists Earn alongside other types and mentions transaction identifiers, but the documents do not promise a shared Dual Asset identifier in both exports."
+    },
+    {
+      "purpose": "Institutional portal as alternate source",
+      "url": "https://www.bybit.com/en/help-center/article/Institutional-Reporting-in-Bybit",
+      "finding": "The issuer specifies on-request access for PRO users and market makers. It documents account-level and product-category cash flow reporting without an identifiable fixed settlement price or a published Dual Asset order linkage. It supplies no public finished order."
+    },
+    {
+      "purpose": "Public competition check",
+      "urls": [
+        "https://www.bybit.com/en/promo/campaign/Dual_Trading_Competition_Mar_2026_V2",
+        "https://www.bybit.com/en/promo/campaign/Dual_Asset_Trading_Competition_S3"
+      ],
+      "finding": "The public views contained no leaderboard rows at review. Rankings measure accumulated Dual Asset subscription trading volume without regard to product duration. The campaigns' USDT rewards are promotional disbursements subject to review. A ranking or reward therefore does not identify a particular product fixing, confirmed rate or principal credit."
+    }
+  ],
+  "completion_evidence": [
+    "A publicly attributable completed BTC Buy Low or ETH Sell High order record carrying direction, product and order identifier or verifiable reference, accepted principal, confirmed APR, target, term, settlement time and actual issuer fixing.",
+    "The order-level final proceeds plus the matching Funding credit amount, asset and timestamp. If the order and funding IDs differ, obtain the issuer cross-reference before claiming posted P&L.",
+    "Fee terms effective and applicable to that individual order, or a posted deduction or explicit zero charge. A date-valid global default alone cannot exclude a disclosed exception."
+  ],
+  "scope": "Public issuer documents and a hash-checked retained public terms artifact. No market endpoints were refreshed, original price bounds were reused only as context, and no account or order was accessed.",
+  "reviewed_utc_date": "2026-12-02"
+}

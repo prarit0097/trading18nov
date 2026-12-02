@@ -1,0 +1,5 @@
+# October 2025 native-depth ZigZag replay
+
+Use the October 1 to October 10, 2025 candidate from the frozen Round 122 daily screen. All four weekly variants agreed on the two trigger levels and dates. Use completed Thursday weeks in execution. The new free Binance Futures hourly depth archive is the only reason to reopen this case.
+
+Start flat with 50,000 USDT on October 1 UTC and the published 100% target-equity quantity and direction defaults. Trigger on the first inclusive official exchange print, and keep the modeled market arrival fixed at 40 ms after that print. Reconstruct the published exchange book from a checkpoint and native contiguous update sequence. Use only updates whose exchange event time is at or before the modeled arrival. Record collector timing separately. A gap, crossed book, or missing depth at either cut prevents a full result. Use the observed multiple price levels to fill the full amount. Do not change latency or capital after seeing depth. Model regular taker fees and archived funding if both sides qualify.

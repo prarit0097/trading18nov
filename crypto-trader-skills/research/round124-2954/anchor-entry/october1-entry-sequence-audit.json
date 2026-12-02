@@ -1,0 +1,77 @@
+{
+  "source_pack": "october1-entry-anchor-audit.json",
+  "arrival_ms": 1759336647935,
+  "hour_stats_columns": [
+    "distinct_update_messages",
+    "previous_id_mismatches_within_hour",
+    "first_message_prev_final",
+    "first_message_first_id",
+    "first_message_final_id",
+    "last_message_final_id",
+    "minimum_event_time_ms",
+    "maximum_event_time_ms",
+    "messages_at_or_before_arrival"
+  ],
+  "hour_stats": {
+    "14": [
+      69804,
+      0,
+      8739109787169,
+      8739109787334,
+      8739109791706,
+      8739614544687,
+      1759327199910,
+      1759330799859,
+      69804
+    ],
+    "15": [
+      69608,
+      0,
+      8739614544687,
+      8739614544819,
+      8739614547638,
+      8740020044048,
+      1759330799913,
+      1759334399832,
+      69608
+    ],
+    "16": [
+      69557,
+      1,
+      8740020044048,
+      8740020044212,
+      8740020047061,
+      8740435164386,
+      1759334399884,
+      1759337999863,
+      43490
+    ]
+  },
+  "pu_links": {
+    "14 to 15": true,
+    "15 to 16": true
+  },
+  "gap_columns": [
+    "event_time_ms",
+    "received_ns",
+    "preceding_final",
+    "message_previous_final",
+    "message_first",
+    "message_final"
+  ],
+  "gap_rows": {
+    "14": [],
+    "15": [],
+    "16": [
+      [
+        1759336658356,
+        1759336658704903047,
+        8740275078308,
+        8740276961465,
+        8740276961468,
+        8740276982675
+      ]
+    ]
+  },
+  "book_anchor_status": "No snapshot in 14, 15 or 16. The only observed native sequence mismatch is strictly after modeled arrival. Earlier sequence continuity cannot establish an initial book."
+}
