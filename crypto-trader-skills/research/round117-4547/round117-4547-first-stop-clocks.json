@@ -1,0 +1,151 @@
+{
+  "strategy_id": 4547,
+  "entry_price_assumption": "22.40",
+  "entry_arrival_ms_assumption": 1654064115080,
+  "take_profit_threshold": "23.0720",
+  "first_signed_qualifying_trade": {
+    "timestamp_ms": 1654087091131,
+    "price": "23.08000",
+    "aggregate_trade_id": 160553751
+  },
+  "native_receipt": {
+    "file": "tardis-axsusdt-20220601-stop758.jsonl",
+    "url": "https://api.tardis.dev/v1/data-feeds/binance-futures?from=2022-06-01&offset=758&sliceSize=1&filters=%5B%7B%22channel%22%3A%22trade%22%2C%22symbols%22%3A%5B%22axsusdt%22%5D%7D%2C%7B%22channel%22%3A%22bookTicker%22%2C%22symbols%22%3A%5B%22axsusdt%22%5D%7D%5D",
+    "offset_min": 758,
+    "span_min": 1,
+    "channels": [
+      "trade",
+      "bookTicker"
+    ],
+    "counts": {
+      "trade": 1051,
+      "bookTicker": 3665
+    },
+    "bytes": 948371,
+    "sha256": "8532a93d8ff923a9d1cdf67c7adba5f16281e8ba17d6a159d9bcba9a29965391"
+  },
+  "issuer_trade_archive_sha256": "5846fcf230bda60cb7a6704459864f1d9d31e95fe7d70a92e3a5fc602fed5767",
+  "trigger_scenarios": {
+    "collector": {
+      "pretrigger_polls": [
+        {
+          "poll_ms": 1654087083000,
+          "price": "23.01000",
+          "native_trade_id": 318058706,
+          "venue_trade_ms": 1654087082782,
+          "collector_100ns": 16540870827907945
+        },
+        {
+          "poll_ms": 1654087086000,
+          "price": "23.02000",
+          "native_trade_id": 318058721,
+          "venue_trade_ms": 1654087085242,
+          "collector_100ns": 16540870852522411
+        },
+        {
+          "poll_ms": 1654087089000,
+          "price": "23.03000",
+          "native_trade_id": 318058737,
+          "venue_trade_ms": 1654087088906,
+          "collector_100ns": 16540870889467708
+        },
+        {
+          "poll_ms": 1654087092000,
+          "price": "23.07000",
+          "native_trade_id": 318058868,
+          "venue_trade_ms": 1654087091835,
+          "collector_100ns": 16540870918762941
+        },
+        {
+          "poll_ms": 1654087095000,
+          "price": "23.07000",
+          "native_trade_id": 318058943,
+          "venue_trade_ms": 1654087094982,
+          "collector_100ns": 16540870949907748
+        }
+      ],
+      "trigger": {
+        "poll_ms": 1654087098000,
+        "price": "23.09000",
+        "native_trade_id": 318058992,
+        "venue_trade_ms": 1654087097822,
+        "collector_100ns": 16540870978359789
+      },
+      "arrival_ms": 1654087098040,
+      "dual_clock_quotes": {
+        "collector": {
+          "bid": "23.08000",
+          "bid_qty": "21",
+          "ask": "23.09000",
+          "ask_qty": "423",
+          "venue_ms": 1654087098012,
+          "collector_100ns": 16540870980212618,
+          "native_update_id": 1564131029109
+        },
+        "venue": {
+          "bid": "23.08000",
+          "bid_qty": "21",
+          "ask": "23.09000",
+          "ask_qty": "423",
+          "venue_ms": 1654087098012,
+          "collector_100ns": 16540870980212618,
+          "native_update_id": 1564131029109
+        }
+      }
+    },
+    "venue": {
+      "pretrigger_polls": [
+        {
+          "poll_ms": 1654087083000,
+          "price": "23.01000",
+          "native_trade_id": 318058706,
+          "venue_trade_ms": 1654087082782,
+          "collector_100ns": 16540870827907945
+        },
+        {
+          "poll_ms": 1654087086000,
+          "price": "23.02000",
+          "native_trade_id": 318058721,
+          "venue_trade_ms": 1654087085242,
+          "collector_100ns": 16540870852522411
+        },
+        {
+          "poll_ms": 1654087089000,
+          "price": "23.03000",
+          "native_trade_id": 318058737,
+          "venue_trade_ms": 1654087088906,
+          "collector_100ns": 16540870889467708
+        }
+      ],
+      "trigger": {
+        "poll_ms": 1654087092000,
+        "price": "23.08000",
+        "native_trade_id": 318058870,
+        "venue_trade_ms": 1654087091990,
+        "collector_100ns": 16540870920075139
+      },
+      "arrival_ms": 1654087092040,
+      "dual_clock_quotes": {
+        "collector": {
+          "bid": "23.07000",
+          "bid_qty": "255",
+          "ask": "23.08000",
+          "ask_qty": "3",
+          "venue_ms": 1654087091990,
+          "collector_100ns": 16540870920075146,
+          "native_update_id": 1564130488820
+        },
+        "venue": {
+          "bid": "23.07000",
+          "bid_qty": "255",
+          "ask": "23.08000",
+          "ask_qty": "3",
+          "venue_ms": 1654087091990,
+          "collector_100ns": 16540870920075146,
+          "native_update_id": 1564130488820
+        }
+      }
+    }
+  },
+  "scope": "The stops are market-data witnesses conditional on an existing long at the specified price. The full position, exact cutoff, partial quantity and realized cash are computed in the strategy replay."
+}

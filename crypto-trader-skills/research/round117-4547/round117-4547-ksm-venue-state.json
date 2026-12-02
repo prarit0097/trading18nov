@@ -1,0 +1,1143 @@
+{
+  "strategy_id": 4547,
+  "reason": "Separate exchange-time execution scenario at the unchanged 40ms route.",
+  "strict_common_clock_boundary": {
+    "after": "13:30 AXS close",
+    "cash_usdt": "1002.22131352590100000",
+    "position": 0,
+    "blocked": "KSM native BBO and depth differ between local-capture and venue clocks at the next entry."
+  },
+  "input_sha256": {
+    "previous_axs_replay": "6edcfdd1f828ba4c85d729ea6efe7e52bc65916774b86d60d9c6f9b9d8ab8a23",
+    "ksm_depth": "341c68e5069246ea056fcef185468a847d1e9e780124363fb3b2caa073b4e057",
+    "ksm_quote": "499571772babfa10e63b7cf979fa03f31bea2e02dbad547000f8933a304854fc",
+    "initial_ksm_chain_receipt": "5d89eff312755bb822d78e784a93f6091ba64211a58082c3b75b9cb8330fadec"
+  },
+  "modeled_venue_branch": {
+    "boundary": {
+      "symbol": "ENS_USDT",
+      "minute": 900,
+      "stateful_side": 0,
+      "intended_after_ms": 1654095615040
+    },
+    "gap": null,
+    "terminal_cash_usdt": "999.36264552590100000",
+    "terminal_position": "0.0",
+    "orders": [
+      {
+        "symbol": "AXS_USDT",
+        "direction": "closebuy",
+        "quantity": "11.0",
+        "fees": "0.1030480000",
+        "gross": "11.220000",
+        "submitted_ms": 1654090215000,
+        "arrival_ms": 1654090215040,
+        "vwap": "23.42000",
+        "fills": [
+          [
+            "23.42000",
+            "11.0"
+          ]
+        ],
+        "bbo": [
+          {
+            "clock": "collector",
+            "update_id": 1564291805230,
+            "price": "23.42000",
+            "quantity": "80",
+            "received_100ns": 16540902150290904,
+            "exchange_ms": 1654090215016
+          },
+          {
+            "clock": "venue",
+            "update_id": 1564291805853,
+            "price": "23.42000",
+            "quantity": "100",
+            "received_100ns": 16540902150423895,
+            "exchange_ms": 1654090215028
+          }
+        ],
+        "walk_depth": [],
+        "conservative_market_take_bound": "0.10",
+        "amount_places": 0,
+        "price_places": 2,
+        "position_after": "0.0",
+        "basis_after": "0",
+        "cash_after": "1002.22131352590100000"
+      },
+      {
+        "symbol": "KSM_USDT",
+        "direction": "buy",
+        "quantity": "5.7",
+        "fees": "0.19553280",
+        "gross": "0",
+        "submitted_ms": 1654090215040,
+        "arrival_ms": 1654090215080,
+        "vwap": "85.760",
+        "fills": [
+          [
+            "85.760",
+            "5.7"
+          ]
+        ],
+        "bbo": [
+          {
+            "clock": "collector",
+            "update_id": 1564291807190,
+            "price": "85.690",
+            "quantity": "4.5",
+            "received_100ns": 16540902150630348,
+            "exchange_ms": 1654090215049
+          },
+          {
+            "clock": "venue",
+            "update_id": 1564291808214,
+            "price": "85.760",
+            "quantity": "7.4",
+            "received_100ns": 16540902150843973,
+            "exchange_ms": 1654090215070
+          }
+        ],
+        "walk_depth": [
+          {
+            "depth_last_update_id": 1564291805346,
+            "depth_updates_since_snapshot": 791420,
+            "snapshot_exchange_ms": 1654051562525,
+            "clock": "collector",
+            "top_asks": [
+              [
+                "85.660",
+                "1.5"
+              ],
+              [
+                "85.690",
+                "4.5"
+              ],
+              [
+                "85.710",
+                "15.7"
+              ]
+            ]
+          },
+          {
+            "depth_last_update_id": 1564291808360,
+            "top_asks": [
+              [
+                "85.760",
+                "7.4"
+              ],
+              [
+                "85.770",
+                "13.6"
+              ],
+              [
+                "85.780",
+                "17.7"
+              ]
+            ],
+            "linked_delayed_packets": [
+              {
+                "received_100ns": 16540902150923419,
+                "exchange_ms": 1654090215075,
+                "first_update_id": 1564291805881,
+                "final_update_id": 1564291808360,
+                "previous_update_id": 1564291805346
+              }
+            ]
+          }
+        ],
+        "conservative_market_take_bound": "0.10",
+        "amount_places": 1,
+        "price_places": 2,
+        "position_after": "5.7",
+        "basis_after": "85.760",
+        "cash_after": "1002.02578072590100000",
+        "max_displacement_vs_signed_minute_mark": "0.005143658469059451487355533"
+      },
+      {
+        "symbol": "KSM_USDT",
+        "direction": "closebuy",
+        "quantity": "5.7",
+        "fees": "0.19028880",
+        "gross": "-13.1100",
+        "submitted_ms": 1654092015000,
+        "arrival_ms": 1654092015040,
+        "vwap": "83.460",
+        "fills": [
+          [
+            "83.460",
+            "5.7"
+          ]
+        ],
+        "bbo": [
+          {
+            "clock": "collector",
+            "update_id": 1564400007637,
+            "price": "83.460",
+            "quantity": "20.4",
+            "received_100ns": 16540920149826329,
+            "exchange_ms": 1654092014972
+          },
+          {
+            "clock": "venue",
+            "update_id": 1564400007637,
+            "price": "83.460",
+            "quantity": "20.4",
+            "received_100ns": 16540920149826329,
+            "exchange_ms": 1654092014972
+          }
+        ],
+        "walk_depth": [],
+        "conservative_market_take_bound": "0.10",
+        "amount_places": 1,
+        "price_places": 2,
+        "position_after": "0.0",
+        "basis_after": "0",
+        "cash_after": "988.72549192590100000",
+        "max_displacement_vs_signed_minute_mark": "0.0035816618911174785100286533"
+      },
+      {
+        "symbol": "KSM_USDT",
+        "direction": "sell",
+        "quantity": "5.8",
+        "fees": "0.19362720",
+        "gross": "0",
+        "submitted_ms": 1654092015040,
+        "arrival_ms": 1654092015080,
+        "vwap": "83.460",
+        "fills": [
+          [
+            "83.460",
+            "5.8"
+          ]
+        ],
+        "bbo": [
+          {
+            "clock": "collector",
+            "update_id": 1564400007637,
+            "price": "83.460",
+            "quantity": "20.4",
+            "received_100ns": 16540920149826329,
+            "exchange_ms": 1654092014972
+          },
+          {
+            "clock": "venue",
+            "update_id": 1564400007637,
+            "price": "83.460",
+            "quantity": "20.4",
+            "received_100ns": 16540920149826329,
+            "exchange_ms": 1654092014972
+          }
+        ],
+        "walk_depth": [],
+        "conservative_market_take_bound": "0.10",
+        "amount_places": 1,
+        "price_places": 2,
+        "position_after": "-5.8",
+        "basis_after": "83.460",
+        "cash_after": "988.53186472590100000",
+        "max_displacement_vs_signed_minute_mark": "0.0035816618911174785100286533"
+      },
+      {
+        "symbol": "KSM_USDT",
+        "direction": "closesell",
+        "quantity": "2.9",
+        "fees": "0.09387880",
+        "gross": "7.3370",
+        "submitted_ms": 1654094301000,
+        "arrival_ms": 1654094301040,
+        "vwap": "80.930",
+        "fills": [
+          [
+            "80.930",
+            "2.9"
+          ]
+        ],
+        "bbo": [
+          {
+            "clock": "collector",
+            "update_id": 1564554118796,
+            "price": "80.930",
+            "quantity": "7.4",
+            "received_100ns": 16540943009106140,
+            "exchange_ms": 1654094300899
+          },
+          {
+            "clock": "venue",
+            "update_id": 1564554131827,
+            "price": "80.930",
+            "quantity": "7.4",
+            "received_100ns": 16540943010598364,
+            "exchange_ms": 1654094301039
+          }
+        ],
+        "walk_depth": [],
+        "conservative_market_take_bound": "0.10",
+        "amount_places": 1,
+        "price_places": 2,
+        "position_after": "-2.9",
+        "basis_after": "83.460",
+        "cash_after": "995.77498592590100000",
+        "max_displacement_vs_signed_minute_mark": "0.0036076111932772249943500870"
+      },
+      {
+        "symbol": "KSM_USDT",
+        "direction": "closesell",
+        "quantity": "2.9",
+        "fees": "0.09534040",
+        "gross": "3.6830",
+        "submitted_ms": 1654095615000,
+        "arrival_ms": 1654095615040,
+        "vwap": "82.190",
+        "fills": [
+          [
+            "82.190",
+            "2.9"
+          ]
+        ],
+        "bbo": [
+          {
+            "clock": "collector",
+            "update_id": 1564640312316,
+            "price": "82.190",
+            "quantity": "13.7",
+            "received_100ns": 16540956150374059,
+            "exchange_ms": 1654095615026
+          },
+          {
+            "clock": "venue",
+            "update_id": 1564640312316,
+            "price": "82.190",
+            "quantity": "13.7",
+            "received_100ns": 16540956150374059,
+            "exchange_ms": 1654095615026
+          }
+        ],
+        "walk_depth": [],
+        "conservative_market_take_bound": "0.10",
+        "amount_places": 1,
+        "price_places": 2,
+        "position_after": "0.0",
+        "basis_after": "0",
+        "cash_after": "999.36264552590100000",
+        "max_displacement_vs_signed_minute_mark": "0.0057215983496303430651664504"
+      }
+    ],
+    "ticker_observations": [
+      {
+        "symbol": "AXS_USDT",
+        "poll_ms": 1654090215000,
+        "price": "23.42000",
+        "trade_id": 318097020,
+        "exchange_ms": 1654090214408,
+        "received_100ns": 16540902144204118,
+        "venue_clock_price": "23.42000",
+        "venue_clock_trade_id": 318097020,
+        "venue_clock_exchange_ms": 1654090214408,
+        "venue_clock_received_100ns": 16540902144204118
+      },
+      {
+        "symbol": "KSM_USDT",
+        "poll_ms": 1654090215040,
+        "price": "85.630",
+        "trade_id": 121559506,
+        "exchange_ms": 1654090214283,
+        "received_100ns": 16540902142959811,
+        "venue_clock_price": "85.660",
+        "venue_clock_trade_id": 121559508,
+        "venue_clock_exchange_ms": 1654090215037,
+        "venue_clock_received_100ns": 16540902150484786
+      },
+      {
+        "symbol": "KSM_USDT",
+        "poll_ms": 1654092015000,
+        "price": "83.470",
+        "trade_id": 121572939,
+        "exchange_ms": 1654092014972,
+        "received_100ns": 16540920149826111,
+        "venue_clock_price": "83.470",
+        "venue_clock_trade_id": 121572939,
+        "venue_clock_exchange_ms": 1654092014972,
+        "venue_clock_received_100ns": 16540920149826111
+      },
+      {
+        "symbol": "KSM_USDT",
+        "poll_ms": 1654094187000,
+        "price": "81.040",
+        "trade_id": 121588276,
+        "exchange_ms": 1654094186619,
+        "received_100ns": 16540941868190183,
+        "venue_clock_price": "81.180",
+        "venue_clock_trade_id": 121588280,
+        "venue_clock_exchange_ms": 1654094186800,
+        "venue_clock_received_100ns": 16540941870224775
+      },
+      {
+        "symbol": "KSM_USDT",
+        "poll_ms": 1654094190000,
+        "price": "81.340",
+        "trade_id": 121588392,
+        "exchange_ms": 1654094189691,
+        "received_100ns": 16540941899627629,
+        "venue_clock_price": "81.350",
+        "venue_clock_trade_id": 121588405,
+        "venue_clock_exchange_ms": 1654094189967,
+        "venue_clock_received_100ns": 16540941902474784
+      },
+      {
+        "symbol": "KSM_USDT",
+        "poll_ms": 1654094193000,
+        "price": "81.300",
+        "trade_id": 121588565,
+        "exchange_ms": 1654094192933,
+        "received_100ns": 16540941929471909,
+        "venue_clock_price": "81.300",
+        "venue_clock_trade_id": 121588565,
+        "venue_clock_exchange_ms": 1654094192933,
+        "venue_clock_received_100ns": 16540941929471909
+      },
+      {
+        "symbol": "KSM_USDT",
+        "poll_ms": 1654094196000,
+        "price": "81.130",
+        "trade_id": 121588674,
+        "exchange_ms": 1654094195928,
+        "received_100ns": 16540941959400671,
+        "venue_clock_price": "81.130",
+        "venue_clock_trade_id": 121588674,
+        "venue_clock_exchange_ms": 1654094195928,
+        "venue_clock_received_100ns": 16540941959400671
+      },
+      {
+        "symbol": "KSM_USDT",
+        "poll_ms": 1654094199000,
+        "price": "81.070",
+        "trade_id": 121588749,
+        "exchange_ms": 1654094198949,
+        "received_100ns": 16540941989821574,
+        "venue_clock_price": "81.070",
+        "venue_clock_trade_id": 121588749,
+        "venue_clock_exchange_ms": 1654094198949,
+        "venue_clock_received_100ns": 16540941989821574
+      },
+      {
+        "symbol": "KSM_USDT",
+        "poll_ms": 1654094202000,
+        "price": "81.190",
+        "trade_id": 121588801,
+        "exchange_ms": 1654094201784,
+        "received_100ns": 16540942019011591,
+        "venue_clock_price": "81.140",
+        "venue_clock_trade_id": 121588802,
+        "venue_clock_exchange_ms": 1654094201991,
+        "venue_clock_received_100ns": 16540942020888747
+      },
+      {
+        "symbol": "KSM_USDT",
+        "poll_ms": 1654094205000,
+        "price": "81.050",
+        "trade_id": 121588851,
+        "exchange_ms": 1654094204827,
+        "received_100ns": 16540942048863265,
+        "venue_clock_price": "81.050",
+        "venue_clock_trade_id": 121588851,
+        "venue_clock_exchange_ms": 1654094204827,
+        "venue_clock_received_100ns": 16540942048863265
+      },
+      {
+        "symbol": "KSM_USDT",
+        "poll_ms": 1654094208000,
+        "price": "81.080",
+        "trade_id": 121588947,
+        "exchange_ms": 1654094207607,
+        "received_100ns": 16540942079973433,
+        "venue_clock_price": "81.060",
+        "venue_clock_trade_id": 121588950,
+        "venue_clock_exchange_ms": 1654094207851,
+        "venue_clock_received_100ns": 16540942080947463
+      },
+      {
+        "symbol": "KSM_USDT",
+        "poll_ms": 1654094211000,
+        "price": "81.160",
+        "trade_id": 121588989,
+        "exchange_ms": 1654094210939,
+        "received_100ns": 16540942109645146,
+        "venue_clock_price": "81.180",
+        "venue_clock_trade_id": 121588993,
+        "venue_clock_exchange_ms": 1654094210999,
+        "venue_clock_received_100ns": 16540942110310630
+      },
+      {
+        "symbol": "KSM_USDT",
+        "poll_ms": 1654094214000,
+        "price": "81.260",
+        "trade_id": 121589072,
+        "exchange_ms": 1654094213894,
+        "received_100ns": 16540942139088294,
+        "venue_clock_price": "81.260",
+        "venue_clock_trade_id": 121589072,
+        "venue_clock_exchange_ms": 1654094213894,
+        "venue_clock_received_100ns": 16540942139088294
+      },
+      {
+        "symbol": "KSM_USDT",
+        "poll_ms": 1654094217000,
+        "price": "81.450",
+        "trade_id": 121589136,
+        "exchange_ms": 1654094216968,
+        "received_100ns": 16540942169788128,
+        "venue_clock_price": "81.450",
+        "venue_clock_trade_id": 121589136,
+        "venue_clock_exchange_ms": 1654094216968,
+        "venue_clock_received_100ns": 16540942169788128
+      },
+      {
+        "symbol": "KSM_USDT",
+        "poll_ms": 1654094286000,
+        "price": "81.060",
+        "trade_id": 121590352,
+        "exchange_ms": 1654094285786,
+        "received_100ns": 16540942858121341,
+        "venue_clock_price": "81.060",
+        "venue_clock_trade_id": 121590352,
+        "venue_clock_exchange_ms": 1654094285786,
+        "venue_clock_received_100ns": 16540942858121341
+      },
+      {
+        "symbol": "KSM_USDT",
+        "poll_ms": 1654094289000,
+        "price": "81.010",
+        "trade_id": 121590456,
+        "exchange_ms": 1654094288656,
+        "received_100ns": 16540942886741662,
+        "venue_clock_price": "81.010",
+        "venue_clock_trade_id": 121590456,
+        "venue_clock_exchange_ms": 1654094288656,
+        "venue_clock_received_100ns": 16540942886741662
+      },
+      {
+        "symbol": "KSM_USDT",
+        "poll_ms": 1654094292000,
+        "price": "81.080",
+        "trade_id": 121590484,
+        "exchange_ms": 1654094291917,
+        "received_100ns": 16540942919270559,
+        "venue_clock_price": "81.080",
+        "venue_clock_trade_id": 121590484,
+        "venue_clock_exchange_ms": 1654094291917,
+        "venue_clock_received_100ns": 16540942919270559
+      },
+      {
+        "symbol": "KSM_USDT",
+        "poll_ms": 1654094295000,
+        "price": "81.110",
+        "trade_id": 121590523,
+        "exchange_ms": 1654094294900,
+        "received_100ns": 16540942949114305,
+        "venue_clock_price": "81.120",
+        "venue_clock_trade_id": 121590524,
+        "venue_clock_exchange_ms": 1654094294998,
+        "venue_clock_received_100ns": 16540942950084561
+      },
+      {
+        "symbol": "KSM_USDT",
+        "poll_ms": 1654094298000,
+        "price": "81.080",
+        "trade_id": 121590557,
+        "exchange_ms": 1654094297916,
+        "received_100ns": 16540942979856906,
+        "venue_clock_price": "81.080",
+        "venue_clock_trade_id": 121590557,
+        "venue_clock_exchange_ms": 1654094297916,
+        "venue_clock_received_100ns": 16540942979856906
+      },
+      {
+        "symbol": "KSM_USDT",
+        "poll_ms": 1654094301000,
+        "price": "80.890",
+        "trade_id": 121590612,
+        "exchange_ms": 1654094300867,
+        "received_100ns": 16540943008763421,
+        "venue_clock_price": "80.890",
+        "venue_clock_trade_id": 121590612,
+        "venue_clock_exchange_ms": 1654094300867,
+        "venue_clock_received_100ns": 16540943008763421
+      },
+      {
+        "symbol": "KSM_USDT",
+        "poll_ms": 1654095615000,
+        "price": "82.150",
+        "trade_id": 121600549,
+        "exchange_ms": 1654095614486,
+        "received_100ns": 16540956144983809,
+        "venue_clock_price": "82.150",
+        "venue_clock_trade_id": 121600549,
+        "venue_clock_exchange_ms": 1654095614486,
+        "venue_clock_received_100ns": 16540956144983809
+      }
+    ],
+    "depth_sizing": [
+      {
+        "symbol": "KSM_USDT",
+        "poll_ms": 1654090215040,
+        "levels": 1041,
+        "top_ask": "85.660",
+        "cash_usdt": "1002.22131352590100000",
+        "depth_last_update_id": 1564291805346,
+        "depth_updates_since_snapshot": 791420,
+        "snapshot_exchange_ms": 1654051562525,
+        "clock": "collector"
+      },
+      {
+        "symbol": "KSM_USDT",
+        "poll_ms": 1654092015040,
+        "levels": 1117,
+        "top_ask": "83.470",
+        "cash_usdt": "988.72549192590100000",
+        "depth_last_update_id": 1564400008414,
+        "depth_updates_since_snapshot": 830124,
+        "snapshot_exchange_ms": 1654051562525,
+        "clock": "collector"
+      }
+    ],
+    "selector_trace": [
+      {
+        "decision_bar_open_ms": 1654089300000,
+        "winner": "KSM_USDT",
+        "held_position": [
+          [
+            "AXSUSDT",
+            "11.0"
+          ]
+        ],
+        "flat_fixture_side": 1,
+        "original_stateful_side": 1,
+        "new_reference": [
+          85.22,
+          73.9
+        ],
+        "old_reference": [
+          22.19,
+          19.8
+        ],
+        "init_price_before": 22.29
+      },
+      {
+        "decision_bar_open_ms": 1654090200000,
+        "winner": "KSM_USDT",
+        "held_position": [
+          [
+            "KSMUSDT",
+            "5.7"
+          ]
+        ],
+        "flat_fixture_side": 1,
+        "original_stateful_side": 1,
+        "new_reference": [
+          85.71,
+          74.23
+        ],
+        "old_reference": [
+          85.22,
+          73.9
+        ],
+        "init_price_before": 85.63
+      },
+      {
+        "decision_bar_open_ms": 1654091100000,
+        "winner": "KSM_USDT",
+        "held_position": [
+          [
+            "KSMUSDT",
+            "5.7"
+          ]
+        ],
+        "flat_fixture_side": 1,
+        "original_stateful_side": 0,
+        "new_reference": [
+          83.9,
+          73.74
+        ],
+        "old_reference": [
+          85.22,
+          73.9
+        ],
+        "init_price_before": 85.63
+      },
+      {
+        "decision_bar_open_ms": 1654092000000,
+        "winner": "KSM_USDT",
+        "held_position": [
+          [
+            "KSMUSDT",
+            "-5.8"
+          ]
+        ],
+        "flat_fixture_side": 1,
+        "original_stateful_side": 0,
+        "new_reference": [
+          83.72,
+          73.65
+        ],
+        "old_reference": [
+          85.22,
+          73.9
+        ],
+        "init_price_before": 85.63
+      },
+      {
+        "decision_bar_open_ms": 1654092900000,
+        "winner": "KSM_USDT",
+        "held_position": [
+          [
+            "KSMUSDT",
+            "-5.8"
+          ]
+        ],
+        "flat_fixture_side": 1,
+        "original_stateful_side": 0,
+        "new_reference": [
+          83.21,
+          74.29
+        ],
+        "old_reference": [
+          85.22,
+          73.9
+        ],
+        "init_price_before": 85.63
+      },
+      {
+        "decision_bar_open_ms": 1654093800000,
+        "winner": "KSM_USDT",
+        "held_position": [
+          [
+            "KSMUSDT",
+            "-2.9"
+          ]
+        ],
+        "flat_fixture_side": 1,
+        "original_stateful_side": 0,
+        "new_reference": [
+          82.54,
+          75.36
+        ],
+        "old_reference": [
+          85.22,
+          73.9
+        ],
+        "init_price_before": 85.63
+      },
+      {
+        "decision_bar_open_ms": 1654094700000,
+        "winner": "ENS_USDT",
+        "held_position": [
+          [
+            "KSMUSDT",
+            "-2.9"
+          ]
+        ],
+        "flat_fixture_side": 0,
+        "original_stateful_side": 0,
+        "new_reference": [
+          11.402,
+          12.577
+        ],
+        "old_reference": [
+          85.22,
+          73.9
+        ],
+        "init_price_before": 85.63
+      }
+    ],
+    "stop_witnesses": [
+      {
+        "from_ms": 1654090215080,
+        "until_ms": 1654091100000,
+        "threshold": "88.33280",
+        "signed_bar_extreme": "85.860"
+      },
+      {
+        "from_ms": 1654091115000,
+        "until_ms": 1654092000000,
+        "threshold": "88.33280",
+        "signed_bar_extreme": "84.400"
+      },
+      {
+        "from_ms": 1654092015080,
+        "until_ms": 1654092900000,
+        "threshold": "80.95620",
+        "signed_bar_extreme": "83.020"
+      },
+      {
+        "from_ms": 1654092915000,
+        "until_ms": 1654093800000,
+        "threshold": "80.95620",
+        "signed_bar_extreme": "82.410"
+      },
+      {
+        "poll_ms": 1654094187000,
+        "threshold": "80.95620",
+        "ticker": {
+          "symbol": "KSM_USDT",
+          "poll_ms": 1654094187000,
+          "price": "81.040",
+          "trade_id": 121588276,
+          "exchange_ms": 1654094186619,
+          "received_100ns": 16540941868190183,
+          "venue_clock_price": "81.180",
+          "venue_clock_trade_id": 121588280,
+          "venue_clock_exchange_ms": 1654094186800,
+          "venue_clock_received_100ns": 16540941870224775
+        },
+        "triggered": false
+      },
+      {
+        "poll_ms": 1654094190000,
+        "threshold": "80.95620",
+        "ticker": {
+          "symbol": "KSM_USDT",
+          "poll_ms": 1654094190000,
+          "price": "81.340",
+          "trade_id": 121588392,
+          "exchange_ms": 1654094189691,
+          "received_100ns": 16540941899627629,
+          "venue_clock_price": "81.350",
+          "venue_clock_trade_id": 121588405,
+          "venue_clock_exchange_ms": 1654094189967,
+          "venue_clock_received_100ns": 16540941902474784
+        },
+        "triggered": false
+      },
+      {
+        "poll_ms": 1654094193000,
+        "threshold": "80.95620",
+        "ticker": {
+          "symbol": "KSM_USDT",
+          "poll_ms": 1654094193000,
+          "price": "81.300",
+          "trade_id": 121588565,
+          "exchange_ms": 1654094192933,
+          "received_100ns": 16540941929471909,
+          "venue_clock_price": "81.300",
+          "venue_clock_trade_id": 121588565,
+          "venue_clock_exchange_ms": 1654094192933,
+          "venue_clock_received_100ns": 16540941929471909
+        },
+        "triggered": false
+      },
+      {
+        "poll_ms": 1654094196000,
+        "threshold": "80.95620",
+        "ticker": {
+          "symbol": "KSM_USDT",
+          "poll_ms": 1654094196000,
+          "price": "81.130",
+          "trade_id": 121588674,
+          "exchange_ms": 1654094195928,
+          "received_100ns": 16540941959400671,
+          "venue_clock_price": "81.130",
+          "venue_clock_trade_id": 121588674,
+          "venue_clock_exchange_ms": 1654094195928,
+          "venue_clock_received_100ns": 16540941959400671
+        },
+        "triggered": false
+      },
+      {
+        "poll_ms": 1654094199000,
+        "threshold": "80.95620",
+        "ticker": {
+          "symbol": "KSM_USDT",
+          "poll_ms": 1654094199000,
+          "price": "81.070",
+          "trade_id": 121588749,
+          "exchange_ms": 1654094198949,
+          "received_100ns": 16540941989821574,
+          "venue_clock_price": "81.070",
+          "venue_clock_trade_id": 121588749,
+          "venue_clock_exchange_ms": 1654094198949,
+          "venue_clock_received_100ns": 16540941989821574
+        },
+        "triggered": false
+      },
+      {
+        "poll_ms": 1654094202000,
+        "threshold": "80.95620",
+        "ticker": {
+          "symbol": "KSM_USDT",
+          "poll_ms": 1654094202000,
+          "price": "81.190",
+          "trade_id": 121588801,
+          "exchange_ms": 1654094201784,
+          "received_100ns": 16540942019011591,
+          "venue_clock_price": "81.140",
+          "venue_clock_trade_id": 121588802,
+          "venue_clock_exchange_ms": 1654094201991,
+          "venue_clock_received_100ns": 16540942020888747
+        },
+        "triggered": false
+      },
+      {
+        "poll_ms": 1654094205000,
+        "threshold": "80.95620",
+        "ticker": {
+          "symbol": "KSM_USDT",
+          "poll_ms": 1654094205000,
+          "price": "81.050",
+          "trade_id": 121588851,
+          "exchange_ms": 1654094204827,
+          "received_100ns": 16540942048863265,
+          "venue_clock_price": "81.050",
+          "venue_clock_trade_id": 121588851,
+          "venue_clock_exchange_ms": 1654094204827,
+          "venue_clock_received_100ns": 16540942048863265
+        },
+        "triggered": false
+      },
+      {
+        "poll_ms": 1654094208000,
+        "threshold": "80.95620",
+        "ticker": {
+          "symbol": "KSM_USDT",
+          "poll_ms": 1654094208000,
+          "price": "81.080",
+          "trade_id": 121588947,
+          "exchange_ms": 1654094207607,
+          "received_100ns": 16540942079973433,
+          "venue_clock_price": "81.060",
+          "venue_clock_trade_id": 121588950,
+          "venue_clock_exchange_ms": 1654094207851,
+          "venue_clock_received_100ns": 16540942080947463
+        },
+        "triggered": false
+      },
+      {
+        "poll_ms": 1654094211000,
+        "threshold": "80.95620",
+        "ticker": {
+          "symbol": "KSM_USDT",
+          "poll_ms": 1654094211000,
+          "price": "81.160",
+          "trade_id": 121588989,
+          "exchange_ms": 1654094210939,
+          "received_100ns": 16540942109645146,
+          "venue_clock_price": "81.180",
+          "venue_clock_trade_id": 121588993,
+          "venue_clock_exchange_ms": 1654094210999,
+          "venue_clock_received_100ns": 16540942110310630
+        },
+        "triggered": false
+      },
+      {
+        "poll_ms": 1654094214000,
+        "threshold": "80.95620",
+        "ticker": {
+          "symbol": "KSM_USDT",
+          "poll_ms": 1654094214000,
+          "price": "81.260",
+          "trade_id": 121589072,
+          "exchange_ms": 1654094213894,
+          "received_100ns": 16540942139088294,
+          "venue_clock_price": "81.260",
+          "venue_clock_trade_id": 121589072,
+          "venue_clock_exchange_ms": 1654094213894,
+          "venue_clock_received_100ns": 16540942139088294
+        },
+        "triggered": false
+      },
+      {
+        "poll_ms": 1654094217000,
+        "threshold": "80.95620",
+        "ticker": {
+          "symbol": "KSM_USDT",
+          "poll_ms": 1654094217000,
+          "price": "81.450",
+          "trade_id": 121589136,
+          "exchange_ms": 1654094216968,
+          "received_100ns": 16540942169788128,
+          "venue_clock_price": "81.450",
+          "venue_clock_trade_id": 121589136,
+          "venue_clock_exchange_ms": 1654094216968,
+          "venue_clock_received_100ns": 16540942169788128
+        },
+        "triggered": false
+      },
+      {
+        "poll_ms": 1654094286000,
+        "threshold": "80.95620",
+        "ticker": {
+          "symbol": "KSM_USDT",
+          "poll_ms": 1654094286000,
+          "price": "81.060",
+          "trade_id": 121590352,
+          "exchange_ms": 1654094285786,
+          "received_100ns": 16540942858121341,
+          "venue_clock_price": "81.060",
+          "venue_clock_trade_id": 121590352,
+          "venue_clock_exchange_ms": 1654094285786,
+          "venue_clock_received_100ns": 16540942858121341
+        },
+        "triggered": false
+      },
+      {
+        "poll_ms": 1654094289000,
+        "threshold": "80.95620",
+        "ticker": {
+          "symbol": "KSM_USDT",
+          "poll_ms": 1654094289000,
+          "price": "81.010",
+          "trade_id": 121590456,
+          "exchange_ms": 1654094288656,
+          "received_100ns": 16540942886741662,
+          "venue_clock_price": "81.010",
+          "venue_clock_trade_id": 121590456,
+          "venue_clock_exchange_ms": 1654094288656,
+          "venue_clock_received_100ns": 16540942886741662
+        },
+        "triggered": false
+      },
+      {
+        "poll_ms": 1654094292000,
+        "threshold": "80.95620",
+        "ticker": {
+          "symbol": "KSM_USDT",
+          "poll_ms": 1654094292000,
+          "price": "81.080",
+          "trade_id": 121590484,
+          "exchange_ms": 1654094291917,
+          "received_100ns": 16540942919270559,
+          "venue_clock_price": "81.080",
+          "venue_clock_trade_id": 121590484,
+          "venue_clock_exchange_ms": 1654094291917,
+          "venue_clock_received_100ns": 16540942919270559
+        },
+        "triggered": false
+      },
+      {
+        "poll_ms": 1654094295000,
+        "threshold": "80.95620",
+        "ticker": {
+          "symbol": "KSM_USDT",
+          "poll_ms": 1654094295000,
+          "price": "81.110",
+          "trade_id": 121590523,
+          "exchange_ms": 1654094294900,
+          "received_100ns": 16540942949114305,
+          "venue_clock_price": "81.120",
+          "venue_clock_trade_id": 121590524,
+          "venue_clock_exchange_ms": 1654094294998,
+          "venue_clock_received_100ns": 16540942950084561
+        },
+        "triggered": false
+      },
+      {
+        "poll_ms": 1654094298000,
+        "threshold": "80.95620",
+        "ticker": {
+          "symbol": "KSM_USDT",
+          "poll_ms": 1654094298000,
+          "price": "81.080",
+          "trade_id": 121590557,
+          "exchange_ms": 1654094297916,
+          "received_100ns": 16540942979856906,
+          "venue_clock_price": "81.080",
+          "venue_clock_trade_id": 121590557,
+          "venue_clock_exchange_ms": 1654094297916,
+          "venue_clock_received_100ns": 16540942979856906
+        },
+        "triggered": false
+      },
+      {
+        "poll_ms": 1654094301000,
+        "threshold": "80.95620",
+        "ticker": {
+          "symbol": "KSM_USDT",
+          "poll_ms": 1654094301000,
+          "price": "80.890",
+          "trade_id": 121590612,
+          "exchange_ms": 1654094300867,
+          "received_100ns": 16540943008763421,
+          "venue_clock_price": "80.890",
+          "venue_clock_trade_id": 121590612,
+          "venue_clock_exchange_ms": 1654094300867,
+          "venue_clock_received_100ns": 16540943008763421
+        },
+        "triggered": true
+      }
+    ],
+    "entry_proof": {
+      "arrival_ms": 1654090215080,
+      "quantity": "5.7",
+      "book_ticker_observations": [
+        {
+          "clock": "collector",
+          "update_id": 1564291807190,
+          "price": "85.690",
+          "quantity": "4.5",
+          "received_100ns": 16540902150630348,
+          "exchange_ms": 1654090215049
+        },
+        {
+          "clock": "venue",
+          "update_id": 1564291808214,
+          "price": "85.760",
+          "quantity": "7.4",
+          "received_100ns": 16540902150843973,
+          "exchange_ms": 1654090215070
+        }
+      ],
+      "collector_depth": {
+        "depth_last_update_id": 1564291805346,
+        "depth_updates_since_snapshot": 791420,
+        "snapshot_exchange_ms": 1654051562525,
+        "clock": "collector",
+        "top_asks": [
+          [
+            "85.660",
+            "1.5"
+          ],
+          [
+            "85.690",
+            "4.5"
+          ],
+          [
+            "85.710",
+            "15.7"
+          ]
+        ]
+      },
+      "venue_depth": {
+        "depth_last_update_id": 1564291808360,
+        "top_asks": [
+          [
+            "85.760",
+            "7.4"
+          ],
+          [
+            "85.770",
+            "13.6"
+          ],
+          [
+            "85.780",
+            "17.7"
+          ]
+        ],
+        "linked_delayed_packets": [
+          {
+            "received_100ns": 16540902150923419,
+            "exchange_ms": 1654090215075,
+            "first_update_id": 1564291805881,
+            "final_update_id": 1564291808360,
+            "previous_update_id": 1564291805346
+          }
+        ]
+      }
+    },
+    "signed_issuer_inputs": {
+      "mark": "eae3386b0ac27eee675261b3a68d618ae5168fb8fc2761ae84aa393db9e49494",
+      "trade": "6827f6057e39ffda8761a1b00fe055960296a5eb9e72d10ae31b65159234b973",
+      "funding": "c2763b24eeddcd982b93b674d95b51c50958bb24729080dc9c4ba434bcad4f80",
+      "intra_segment_funding_usdt": 0
+    }
+  }
+}

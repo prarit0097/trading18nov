@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "round": 117,
+  "title": "FXCM USOil contract calendar and 2023 H4 chart artifacts",
+  "coverage": [
+    [1013, "Pending · 2023 FXCM issuer chart and contract rollover recovered", "FXCM's September 20 H4 chart spans the declared August 12–September 11 research interval. The issuer's September 2023 contract expired August 21 under its Israel notice and October 2023 contract expired September 19 under its archived Markets calendar. Exact historical bars, chart time zone and FMZ provider attribution remain unverified."],
+    [2248, "Pending · dated FXCM issuer H4 chart and November contract identified", "FXCM's November 15 H4 chart covers the November 13 entry and November 15 terminal day. December 2023 USOil expiration on November 17 is corroborated by its Markets archive and Israel notice. This is a contemporaneous candidate feed and contract check. Exact dated bid and ask bars and the historical FMZ binding are still missing."]
+  ],
+  "results": [],
+  "fxcm_markets_calendar": {
+    "publication_as_at_utc": "2023-09-26T11:09:38Z",
+    "snapshot_utc": "2023-09-26T11:38:41Z",
+    "url": "https://web.archive.org/web/20230926113841id_/https://www.fxcm.com/markets/trading-details/cfd-expirations/",
+    "file": "fxcm-expiries-20230926.body",
+    "sha256": "cb78ca67351d2220e3b2428a348aae87080057516fb4f2a45cb22dc54aba9c7e",
+    "calendar": [
+      {"archive_label": "Previous", "futures_month": "2023-10", "fxcm_expiry": "2023-09-19"},
+      {"archive_label": "Current", "futures_month": "2023-11", "fxcm_expiry": "2023-10-19"},
+      {"archive_label": "Upcoming", "futures_month": "2023-12", "fxcm_expiry": "2023-11-17"}
+    ],
+    "clock_text_scope": "The Markets notice describes an approximate 17:00 EST bid/ask reference and an earlier 16:45 EST Friday reference. These are publisher-stated approximate clocks for that jurisdiction."
+  },
+  "fxcm_israel_notices": [
+    {"url": "https://www.fxcm.com/il/client-notifications/25-07-23/", "event": "September 2023 USOil expired on August 21, 2023."},
+    {"url": "https://www.fxcm.com/il/client-notifications/26-09-23/", "event": "November 2023 USOil expired on October 19, 2023."},
+    {"url": "https://www.fxcm.com/il/client-notifications/24-10-23/", "event": "December 2023 USOil expired on November 17, 2023."}
+  ],
+  "jurisdiction_clock_limit": "FXCM Israel notices refer to a general 17:15 New York close, while the archived Markets page states an approximate 17:00 EST reference and a Friday adjustment. The regional documents corroborate contract dates and do not establish a unique feed bar or exact FMZ merge clock.",
+  "fxcm_price_chart_artifacts": [
+    {
+      "published_date": "2023-08-25",
+      "article": "https://www.fxcm.com/uk/insights/usoil-suppressed-for-second-straight-week-but-defends-key-tech/",
+      "url": "https://assets.fxcm.com/cdn-cgi/image/quality=100,format=webp/fxpress/fxcmcom/uk/insight/2023/08-2023-nikos/USOILH408252023.jpg",
+      "file": "fxcm-usoil-H4-20230825.jpg",
+      "sha256": "c6e0893479b7e38f1ad29cf4de23e7284d86fc054bd8262add1a857945cd5b83",
+      "visibly_displayed_blue_price_label": "79.516"
+    },
+    {
+      "published_date": "2023-09-20",
+      "article": "https://www.fxcm.com/markets/insights/usoil-retreats-from-overbought-levels-and-its-2023-high/",
+      "url": "https://assets.fxcm.com/cdn-cgi/image/quality=100,format=webp/fxpress/fxcmcom/uk/insight/2023/09-2023-nikos/USOILH409202023.jpg",
+      "file": "fxcm-usoil-H4-20230920.jpg",
+      "sha256": "8d452f321bf0fb2ebaed5ebcefd57b5ae3dcb376453baab253d90dddd57abb04",
+      "visibly_displayed_blue_price_label": "89.273"
+    },
+    {
+      "published_date": "2023-11-15",
+      "article": "https://www.fxcm.com/markets/insights/usoil-struggles-to-extend-its-rebound-despite-soft-us-inflation-robust-chinese-data/",
+      "url": "https://assets.fxcm.com/cdn-cgi/image/quality=100,format=webp/fxpress/fxcmcom/uk/insight/2023/11-2023-nikos/USOILH411152023.jpg",
+      "file": "fxcm-usoil-H4-20231115.jpg",
+      "sha256": "5a04861f42c0d83dc86106e2c2e4e6758cc5d9fa52035dc5efda82b163eac030",
+      "visibly_displayed_blue_price_label": "77.853"
+    }
+  ],
+  "chart_scope": "The raster charts explicitly label USOil H4 and show the labeled date on the article. A separate display box refers to D1 net change. The JPEG plot does not expose an exact timestamp or price side for its displayed marker, nor machine-readable bars. It provides visual FXCM price-path evidence only.",
+  "retail_order_sample": {
+    "documentation": "https://github.com/fxcm/MarketData#order-flow",
+    "url": "https://sampledata.fxcorporate.com/orders/sample.csv.gz",
+    "scope": "Documented alternative native order tape. Public byte range 0–65535/37742305 returned HTTP 206 with a February 15, 2018 Last-Modified and a January 2, 2018 initial timestamp. It samples executions and does not cover the target windows. The documented public CandleData instrument list is limited to currency pairs.",
+    "file": "fxcm-order-sample-head.body",
+    "sha256": "a624732762fffd04183bfc87b17fc6e6ba3c9d293fcb0d6b2f090e023f10a967"
+  },
+  "current_symbol_crosscheck": "https://www.tradingview.com/symbols/USOIL/?exchange=FX",
+  "missing": "A historical FXCM bid/ask time series or issuer export with time zone, bar boundary and quote convention, plus contemporaneous FMZ provenance tying its unqualified USOIL input to that feed. Both strategies remain pending.",
+  "reproduction": "Run python -B verify_fxcm_usoil_round117.py <capture-directory>. Raw calendar and chart URLs appear alongside hashes. For the order sample read only bytes 0–65535. View the copies of the issuer charts to verify their raster labels, and inspect the specified notices in a public browser."
+}
