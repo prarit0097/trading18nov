@@ -19,3 +19,11 @@ The frozen rule attempts three contracts per symbol and ranks four recent midpoi
 Delta identifies buyer maker/taker role and provides separate trade occurrence, publication and top-book update timestamps. A recently received quote can therefore have an old exchange timestamp. The published maximum update interval for unchanged L1 data is five seconds, longer than this research rule's three-second freshness limit. [Delta public feed specification](https://docs.delta.exchange/#websocket-feed)
 
 The offline checks exercised wrong-side and at-touch prints, late order activation, partial entry cancellation and taker cleanup, two partial profit-exit paths, the first-fill shared deadline, unobservable exits, protective stops and budget vetoes. [Checks](r8_checks.py) · [Sealed run results](round8-results.json)
+
+## Successor recording at 20:45 UTC
+
+The registered account remained blocked by its unresolved 20:30 proposal. The first successor message was received at 20:33:20.220 UTC, 5.802 seconds after the predecessor's last message. The new recorder reused connection number 1 in a separate run. Its observations cannot determine whether any predecessor quotes filled or remained open.
+
+A separately initialized flat diagnostic also had no 20:45 entry. BTC's latest book arrived 79 ms before the decision, but its exchange timestamp was 4.644282 seconds old, over the frozen three-second maximum. BTC passed at the earlier endpoint. ETH, SOL and XRP passed at both endpoints. The independent raw-data audit agreed with the frozen replay for every symbol, so no model returns or win rate arise from this slot.
+
+Four sealed successor chunks contained 41,858 observations through 20:49:59.913 UTC, including 39,772 book updates and 93 trades. Compressed and expanded hashes, declared row counts and the local observation sequence all matched. The original protocol, replay and product metadata fingerprints matched the predecessor result. The recorder's sequence establishes local file completeness within this segment. The public exchange feed provides no proof of every venue-side event. [Successor evidence](round8-successor.json) · [Independent audit](r8_successor.py) · [Audit checks](r8_successor_checks.py)
