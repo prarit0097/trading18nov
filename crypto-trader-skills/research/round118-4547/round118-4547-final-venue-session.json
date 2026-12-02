@@ -1,0 +1,2199 @@
+{
+  "strategy_id": 4547,
+  "stage": "late continuation of separately declared venue-execution scenario",
+  "previous_ksm_report_sha256": "d7dab3e9f2de7bb412391790e3f6566125f2e39241af50f666c2cee80aa8c7cb",
+  "previous_strict_boundary": {
+    "after": "13:30 AXS close",
+    "cash_usdt": "1002.22131352590100000",
+    "position": 0,
+    "blocked": "KSM native BBO and depth differ between local-capture and venue clocks at the next entry."
+  },
+  "unchanged_first_source_decisions": 60,
+  "cumulative_selector_decisions": 96,
+  "issuer_inputs": {
+    "ENS_USDT": {
+      "trades": "b9bb254a14f35137be109fc87caa57174d21903cdbcda56eb92e8a0a13d17290",
+      "marks": "712933459491b893719c0c5b05395e50f3a58942c3e28b45d358029ed5ff78bb"
+    },
+    "PEOPLE_USDT": {
+      "trades": "b59ed10439562181930a84d7492a87e9ffb5173d2313f8c78361b5d0e07f7e69",
+      "marks": "ed81311ea013eaf56476b88f254e9e5eef10f9abc73e66e97ac0e977c814db0b"
+    },
+    "AXS_USDT": {
+      "trades": "5846fcf230bda60cb7a6704459864f1d9d31e95fe7d70a92e3a5fc602fed5767",
+      "marks": "9d057b497a91a8a2f589ed883743ef8013067216994ba606ca137fc8a3707cb5"
+    }
+  },
+  "native_manifests": {
+    "ens-depth-manifest.json": "393b6749698711b516baa4227a09f47bc1ecef691a193da4f0aaee476aa0e0f7",
+    "ens-quote-manifest.json": "de7f29d6ae41df6e04bea2a55f424f009d65bf4e99e8f96437fad3f34c3f58b8",
+    "people-depth-manifest.json": "231422bf67ba538575102e4873d73b54794a770863502a743136a12bdda62762",
+    "people-quote-manifest.json": "4d7b973835f91bc791a84c75366010faf28ee261c5e2bcc54e3d0b1e72744c1a",
+    "PEOPLEUSDT-stop-quotes-manifest.json": "a767bd71b4dcd4ad59450c1d5cbcf0f8a147f95c899e327e1d888280516ed3ca",
+    "axs-final-depth-manifest.json": "e537bde24461f008b840329f8c6f4dfdbef8a8c293250c4ae6b7013db8e2c345",
+    "axs-final-quotes-manifest.json": "33ed1cafc3619bd2c8cda69ff4914e628f6cebd32d0f839ca92cf6fb13694eda",
+    "AXSUSDT-stop-quotes-manifest.json": "f262ebc4338e9072d276e6fef2fcfcae48f00c0fcf8cc80a69d14f79a869f152",
+    "ksm-quote-manifest.json": "499571772babfa10e63b7cf979fa03f31bea2e02dbad547000f8933a304854fc"
+  },
+  "scope": "Receipt-clock source ticker, 15-second selector scan, original 3-second polling cadence between scans, 40 ms execution route, native exchange-time quote and depth, 4bp taker fees, signed funding rate with public mark proxy. Terminal sampled mark is separate from the order ledger.",
+  "orders": [
+    {
+      "symbol": "KSM_USDT",
+      "direction": "closesell",
+      "quantity": "2.9",
+      "fees": "0.09534040",
+      "gross": "3.6830",
+      "submitted_ms": 1654095615000,
+      "arrival_ms": 1654095615040,
+      "vwap": "82.190",
+      "fills": [
+        [
+          "82.190",
+          "2.9"
+        ]
+      ],
+      "bbo": [
+        {
+          "clock": "collector",
+          "update_id": 1564640312316,
+          "price": "82.190",
+          "quantity": "13.7",
+          "received_100ns": 16540956150374059,
+          "exchange_ms": 1654095615026
+        },
+        {
+          "clock": "venue",
+          "update_id": 1564640312316,
+          "price": "82.190",
+          "quantity": "13.7",
+          "received_100ns": 16540956150374059,
+          "exchange_ms": 1654095615026
+        }
+      ],
+      "walk_depth": [],
+      "conservative_market_take_bound": "0.10",
+      "amount_places": 1,
+      "price_places": 2,
+      "position_after": "0.0",
+      "basis_after": "0",
+      "cash_after": "999.36264552590100000"
+    },
+    {
+      "symbol": "ENS_USDT",
+      "direction": "sell",
+      "quantity": "43.4",
+      "fees": "0.19769568",
+      "gross": "0",
+      "submitted_ms": 1654095615040,
+      "arrival_ms": 1654095615080,
+      "vwap": "11.388",
+      "fills": [
+        [
+          "11.388",
+          "43.4"
+        ]
+      ],
+      "bbo": [
+        {
+          "clock": "collector",
+          "update_id": 1564640313871,
+          "price": "11.388",
+          "quantity": "118.8",
+          "received_100ns": 16540956150653124,
+          "exchange_ms": 1654095615054
+        },
+        {
+          "clock": "venue",
+          "update_id": 1564640315178,
+          "price": "11.388",
+          "quantity": "118.8",
+          "received_100ns": 16540956150856153,
+          "exchange_ms": 1654095615075
+        }
+      ],
+      "walk_depth": [],
+      "conservative_market_take_bound": "0.05",
+      "amount_places": 1,
+      "price_places": 3,
+      "position_after": "-43.4",
+      "basis_after": "11.388",
+      "cash_after": "999.16494984590100000",
+      "max_displacement_vs_signed_minute_mark": "0.0017531556802244039270687237"
+    },
+    {
+      "symbol": "ENS_USDT",
+      "direction": "closesell",
+      "quantity": "43.4",
+      "fees": "0.19800024",
+      "gross": "-0.7614",
+      "submitted_ms": 1654096515000,
+      "arrival_ms": 1654096515040,
+      "vwap": "11.40554377880184331797235023",
+      "fills": [
+        [
+          "11.404",
+          "9.9"
+        ],
+        [
+          "11.406",
+          "33.5"
+        ]
+      ],
+      "bbo": [
+        {
+          "clock": "collector",
+          "update_id": 1564695052830,
+          "price": "11.404",
+          "quantity": "9.9",
+          "received_100ns": 16540965146480001,
+          "exchange_ms": 1654096514636
+        },
+        {
+          "clock": "venue",
+          "update_id": 1564695052830,
+          "price": "11.404",
+          "quantity": "9.9",
+          "received_100ns": 16540965146480001,
+          "exchange_ms": 1654096514636
+        }
+      ],
+      "walk_depth": [
+        {
+          "collector_depth": {
+            "depth_last_update_id": 1564695073706,
+            "depth_updates_since_snapshot": 96252,
+            "snapshot_exchange_ms": 1654092073793,
+            "clock": "collector"
+          },
+          "exchange_depth_last_update_id": 1564695073706,
+          "linked_delayed_depth_packets": []
+        }
+      ],
+      "conservative_market_take_bound": "0.05",
+      "amount_places": 1,
+      "price_places": 3,
+      "position_after": "0.0",
+      "basis_after": "0",
+      "cash_after": "998.20554960590100000",
+      "max_displacement_vs_signed_minute_mark": "0.002725274725274725274725275"
+    },
+    {
+      "symbol": "PEOPLE_USDT",
+      "direction": "sell",
+      "quantity": "23024.0",
+      "fees": "0.1974678240",
+      "gross": "0",
+      "submitted_ms": 1654096515040,
+      "arrival_ms": 1654096515080,
+      "vwap": "0.02144152015288394718554551772",
+      "fills": [
+        [
+          "0.02145",
+          "3500"
+        ],
+        [
+          "0.02144",
+          "19524.0"
+        ]
+      ],
+      "bbo": [
+        {
+          "clock": "collector",
+          "update_id": 1564695077061,
+          "price": "0.02145",
+          "quantity": "3500",
+          "received_100ns": 16540965150692730,
+          "exchange_ms": 1654096515055
+        },
+        {
+          "clock": "venue",
+          "update_id": 1564695077061,
+          "price": "0.02145",
+          "quantity": "3500",
+          "received_100ns": 16540965150692730,
+          "exchange_ms": 1654096515055
+        }
+      ],
+      "walk_depth": [
+        {
+          "collector_depth": {
+            "depth_last_update_id": 1564695075837,
+            "depth_updates_since_snapshot": 95048,
+            "snapshot_exchange_ms": 1654092073793,
+            "clock": "collector"
+          },
+          "exchange_depth_last_update_id": 1564695077744,
+          "linked_delayed_depth_packets": [
+            {
+              "received_100ns": 16540965150843998,
+              "exchange_ms": 1654096515064,
+              "last_update_id": 1564695077744,
+              "previous_update_id": 1564695075837
+            }
+          ]
+        }
+      ],
+      "conservative_market_take_bound": "0.05",
+      "amount_places": 0,
+      "price_places": 5,
+      "position_after": "-23024.0",
+      "basis_after": "0.02144152015288394718554551772",
+      "cash_after": "998.00808178190100000",
+      "max_displacement_vs_signed_minute_mark": "0.0022542353004685309868934180"
+    },
+    {
+      "symbol": "PEOPLE_USDT",
+      "direction": "closesell",
+      "quantity": "23024.0",
+      "fees": "0.1961644800",
+      "gross": "3.258360",
+      "submitted_ms": 1654097415000,
+      "arrival_ms": 1654097415040,
+      "vwap": "0.02130",
+      "fills": [
+        [
+          "0.02130",
+          "23024.0"
+        ]
+      ],
+      "bbo": [
+        {
+          "clock": "collector",
+          "update_id": 1564757511449,
+          "price": "0.02130",
+          "quantity": "67495",
+          "received_100ns": 16540974150066022,
+          "exchange_ms": 1654097414994
+        },
+        {
+          "clock": "venue",
+          "update_id": 1564757511449,
+          "price": "0.02130",
+          "quantity": "67495",
+          "received_100ns": 16540974150066022,
+          "exchange_ms": 1654097414994
+        }
+      ],
+      "walk_depth": [],
+      "conservative_market_take_bound": "0.05",
+      "amount_places": 0,
+      "price_places": 5,
+      "position_after": "0.0",
+      "basis_after": "0",
+      "cash_after": "1001.07027730190100000",
+      "max_displacement_vs_signed_minute_mark": "0.0022825713754401315675452357"
+    },
+    {
+      "symbol": "PEOPLE_USDT",
+      "direction": "buy",
+      "quantity": "23069.0",
+      "fees": "0.1965478800",
+      "gross": "0",
+      "submitted_ms": 1654097415040,
+      "arrival_ms": 1654097415080,
+      "vwap": "0.02130",
+      "fills": [
+        [
+          "0.02130",
+          "23069.0"
+        ]
+      ],
+      "bbo": [
+        {
+          "clock": "collector",
+          "update_id": 1564757517422,
+          "price": "0.02130",
+          "quantity": "67495",
+          "received_100ns": 16540974150776388,
+          "exchange_ms": 1654097415065
+        },
+        {
+          "clock": "venue",
+          "update_id": 1564757517422,
+          "price": "0.02130",
+          "quantity": "67495",
+          "received_100ns": 16540974150776388,
+          "exchange_ms": 1654097415065
+        }
+      ],
+      "walk_depth": [],
+      "conservative_market_take_bound": "0.05",
+      "amount_places": 0,
+      "price_places": 5,
+      "position_after": "23069.0",
+      "basis_after": "0.02130",
+      "cash_after": "1000.87372942190100000",
+      "max_displacement_vs_signed_minute_mark": "0.0022825713754401315675452357"
+    },
+    {
+      "symbol": "PEOPLE_USDT",
+      "direction": "closebuy",
+      "quantity": "23069.0",
+      "fees": "0.1955328440",
+      "gross": "-2.537590",
+      "submitted_ms": 1654098315000,
+      "arrival_ms": 1654098315040,
+      "vwap": "0.02119",
+      "fills": [
+        [
+          "0.02119",
+          "23069.0"
+        ]
+      ],
+      "bbo": [
+        {
+          "clock": "collector",
+          "update_id": 1564816518996,
+          "price": "0.02119",
+          "quantity": "288081",
+          "received_100ns": 16540983150397439,
+          "exchange_ms": 1654098315028
+        },
+        {
+          "clock": "venue",
+          "update_id": 1564816519638,
+          "price": "0.02119",
+          "quantity": "282081",
+          "received_100ns": 16540983150481239,
+          "exchange_ms": 1654098315037
+        }
+      ],
+      "walk_depth": [],
+      "conservative_market_take_bound": "0.05",
+      "amount_places": 0,
+      "price_places": 5,
+      "position_after": "0.0",
+      "basis_after": "0",
+      "cash_after": "998.14060657790100000",
+      "max_displacement_vs_signed_minute_mark": "0.0014137606032045240339302545"
+    },
+    {
+      "symbol": "PEOPLE_USDT",
+      "direction": "sell",
+      "quantity": "23141.0",
+      "fees": "0.1961431160",
+      "gross": "0",
+      "submitted_ms": 1654098315040,
+      "arrival_ms": 1654098315080,
+      "vwap": "0.02119",
+      "fills": [
+        [
+          "0.02119",
+          "23141.0"
+        ]
+      ],
+      "bbo": [
+        {
+          "clock": "collector",
+          "update_id": 1564816521676,
+          "price": "0.02119",
+          "quantity": "148782",
+          "received_100ns": 16540983150793641,
+          "exchange_ms": 1654098315065
+        },
+        {
+          "clock": "venue",
+          "update_id": 1564816521676,
+          "price": "0.02119",
+          "quantity": "148782",
+          "received_100ns": 16540983150793641,
+          "exchange_ms": 1654098315065
+        }
+      ],
+      "walk_depth": [],
+      "conservative_market_take_bound": "0.05",
+      "amount_places": 0,
+      "price_places": 5,
+      "position_after": "-23141.0",
+      "basis_after": "0.02119",
+      "cash_after": "997.94446346190100000",
+      "max_displacement_vs_signed_minute_mark": "0.0014137606032045240339302545"
+    },
+    {
+      "symbol": "PEOPLE_USDT",
+      "direction": "closesell",
+      "quantity": "11570.0",
+      "fees": "0.0950591200",
+      "gross": "7.520500",
+      "submitted_ms": 1654103910000,
+      "arrival_ms": 1654103910040,
+      "vwap": "0.02054",
+      "fills": [
+        [
+          "0.02054",
+          "11570.0"
+        ]
+      ],
+      "bbo": [
+        {
+          "clock": "collector",
+          "update_id": 1565145250230,
+          "price": "0.02054",
+          "quantity": "113396",
+          "received_100ns": 16541039100161709,
+          "exchange_ms": 1654103910004
+        },
+        {
+          "clock": "venue",
+          "update_id": 1565145253372,
+          "price": "0.02054",
+          "quantity": "113396",
+          "received_100ns": 16541039100536712,
+          "exchange_ms": 1654103910038
+        }
+      ],
+      "walk_depth": [],
+      "conservative_market_take_bound": "0.05",
+      "amount_places": 0,
+      "price_places": 5,
+      "position_after": "-11571.0",
+      "basis_after": "0.02119",
+      "cash_after": "1005.41883172845700000",
+      "max_displacement_vs_signed_minute_mark": "0.0032005318852079132483578772"
+    },
+    {
+      "symbol": "PEOPLE_USDT",
+      "direction": "closesell",
+      "quantity": "11571.0",
+      "fees": "0.0951136200",
+      "gross": "7.405440",
+      "submitted_ms": 1654106415000,
+      "arrival_ms": 1654106415040,
+      "vwap": "0.02055",
+      "fills": [
+        [
+          "0.02055",
+          "11571.0"
+        ]
+      ],
+      "bbo": [
+        {
+          "clock": "collector",
+          "update_id": 1565275617851,
+          "price": "0.02055",
+          "quantity": "570402",
+          "received_100ns": 16541064150353490,
+          "exchange_ms": 1654106415023
+        },
+        {
+          "clock": "venue",
+          "update_id": 1565275617851,
+          "price": "0.02055",
+          "quantity": "570402",
+          "received_100ns": 16541064150353490,
+          "exchange_ms": 1654106415023
+        }
+      ],
+      "walk_depth": [],
+      "conservative_market_take_bound": "0.05",
+      "amount_places": 0,
+      "price_places": 5,
+      "position_after": "0.0",
+      "basis_after": "0",
+      "cash_after": "1012.72915810845700000",
+      "max_displacement_vs_signed_minute_mark": "0.0019426906265177270519669743"
+    },
+    {
+      "symbol": "ENS_USDT",
+      "direction": "sell",
+      "quantity": "46.2",
+      "fees": "0.20011384",
+      "gross": "0",
+      "submitted_ms": 1654106415040,
+      "arrival_ms": 1654106415080,
+      "vwap": "10.82867099567099567099567100",
+      "fills": [
+        [
+          "10.829",
+          "31.0"
+        ],
+        [
+          "10.828",
+          "15.2"
+        ]
+      ],
+      "bbo": [
+        {
+          "clock": "collector",
+          "update_id": 1565275601044,
+          "price": "10.829",
+          "quantity": "31.0",
+          "received_100ns": 16541064147143931,
+          "exchange_ms": 1654106414702
+        },
+        {
+          "clock": "venue",
+          "update_id": 1565275601044,
+          "price": "10.829",
+          "quantity": "31.0",
+          "received_100ns": 16541064147143931,
+          "exchange_ms": 1654106414702
+        }
+      ],
+      "walk_depth": [
+        {
+          "collector_depth": {
+            "depth_last_update_id": 1565275619623,
+            "depth_updates_since_snapshot": 319078,
+            "snapshot_exchange_ms": 1654092073793,
+            "clock": "collector"
+          },
+          "exchange_depth_last_update_id": 1565275619623,
+          "linked_delayed_depth_packets": []
+        }
+      ],
+      "conservative_market_take_bound": "0.05",
+      "amount_places": 1,
+      "price_places": 3,
+      "position_after": "-46.2",
+      "basis_after": "10.82867099567099567099567100",
+      "cash_after": "1012.52904426845700000",
+      "max_displacement_vs_signed_minute_mark": "0.0044133872747333578521515263"
+    },
+    {
+      "symbol": "ENS_USDT",
+      "direction": "closesell",
+      "quantity": "46.2",
+      "fees": "0.20080368",
+      "gross": "-1.7246",
+      "submitted_ms": 1654107315000,
+      "arrival_ms": 1654107315040,
+      "vwap": "10.866",
+      "fills": [
+        [
+          "10.866",
+          "46.2"
+        ]
+      ],
+      "bbo": [
+        {
+          "clock": "collector",
+          "update_id": 1565317758909,
+          "price": "10.866",
+          "quantity": "142.0",
+          "received_100ns": 16541073150204555,
+          "exchange_ms": 1654107315006
+        },
+        {
+          "clock": "venue",
+          "update_id": 1565317760485,
+          "price": "10.866",
+          "quantity": "142.0",
+          "received_100ns": 16541073150501721,
+          "exchange_ms": 1654107315039
+        }
+      ],
+      "walk_depth": [],
+      "conservative_market_take_bound": "0.05",
+      "amount_places": 1,
+      "price_places": 3,
+      "position_after": "0.0",
+      "basis_after": "0",
+      "cash_after": "1010.60364058845700000",
+      "max_displacement_vs_signed_minute_mark": "0.0013785497656465398400882272"
+    },
+    {
+      "symbol": "PEOPLE_USDT",
+      "direction": "sell",
+      "quantity": "24295.0",
+      "fees": "0.2000936200",
+      "gross": "0",
+      "submitted_ms": 1654107315040,
+      "arrival_ms": 1654107315080,
+      "vwap": "0.02059",
+      "fills": [
+        [
+          "0.02059",
+          "24295.0"
+        ]
+      ],
+      "bbo": [
+        {
+          "clock": "collector",
+          "update_id": 1565317761374,
+          "price": "0.02059",
+          "quantity": "91011",
+          "received_100ns": 16541073150718591,
+          "exchange_ms": 1654107315059
+        },
+        {
+          "clock": "venue",
+          "update_id": 1565317761953,
+          "price": "0.02059",
+          "quantity": "69011",
+          "received_100ns": 16541073150832827,
+          "exchange_ms": 1654107315073
+        }
+      ],
+      "walk_depth": [],
+      "conservative_market_take_bound": "0.05",
+      "amount_places": 0,
+      "price_places": 5,
+      "position_after": "-24295.0",
+      "basis_after": "0.02059",
+      "cash_after": "1010.40354696845700000",
+      "max_displacement_vs_signed_minute_mark": "0.0019389238972370334464372273"
+    },
+    {
+      "symbol": "PEOPLE_USDT",
+      "direction": "closesell",
+      "quantity": "24295.0",
+      "fees": "0.2011626000",
+      "gross": "-2.672450",
+      "submitted_ms": 1654108215000,
+      "arrival_ms": 1654108215040,
+      "vwap": "0.02070",
+      "fills": [
+        [
+          "0.02070",
+          "24295.0"
+        ]
+      ],
+      "bbo": [
+        {
+          "clock": "collector",
+          "update_id": 1565358190678,
+          "price": "0.02070",
+          "quantity": "718622",
+          "received_100ns": 16541082150252735,
+          "exchange_ms": 1654108215014
+        },
+        {
+          "clock": "venue",
+          "update_id": 1565358190678,
+          "price": "0.02070",
+          "quantity": "718622",
+          "received_100ns": 16541082150252735,
+          "exchange_ms": 1654108215014
+        }
+      ],
+      "walk_depth": [],
+      "conservative_market_take_bound": "0.05",
+      "amount_places": 0,
+      "price_places": 5,
+      "position_after": "0.0",
+      "basis_after": "0",
+      "cash_after": "1007.52993436845700000",
+      "max_displacement_vs_signed_minute_mark": "0.000644860020902359298214405"
+    },
+    {
+      "symbol": "AXS_USDT",
+      "direction": "sell",
+      "quantity": "22.0",
+      "fees": "0.1914880000",
+      "gross": "0",
+      "submitted_ms": 1654108215040,
+      "arrival_ms": 1654108215080,
+      "vwap": "21.76000",
+      "fills": [
+        [
+          "21.76000",
+          "22.0"
+        ]
+      ],
+      "bbo": [
+        {
+          "clock": "collector",
+          "update_id": 1565358192258,
+          "price": "21.76000",
+          "quantity": "237",
+          "received_100ns": 16541082150697194,
+          "exchange_ms": 1654108215058
+        },
+        {
+          "clock": "venue",
+          "update_id": 1565358192258,
+          "price": "21.76000",
+          "quantity": "237",
+          "received_100ns": 16541082150697194,
+          "exchange_ms": 1654108215058
+        }
+      ],
+      "walk_depth": [],
+      "conservative_market_take_bound": "0.10",
+      "amount_places": 0,
+      "price_places": 2,
+      "position_after": "-22.0",
+      "basis_after": "21.76000",
+      "cash_after": "1007.33844636845700000",
+      "max_displacement_vs_signed_minute_mark": "0.0018348623853211009174311927"
+    },
+    {
+      "symbol": "AXS_USDT",
+      "direction": "closesell",
+      "quantity": "22.0",
+      "fees": "0.1911360000",
+      "gross": "0.880000",
+      "submitted_ms": 1654109115000,
+      "arrival_ms": 1654109115040,
+      "vwap": "21.72000",
+      "fills": [
+        [
+          "21.72000",
+          "22.0"
+        ]
+      ],
+      "bbo": [
+        {
+          "clock": "collector",
+          "update_id": 1565405696040,
+          "price": "21.72000",
+          "quantity": "1117",
+          "received_100ns": 16541091150223043,
+          "exchange_ms": 1654109115010
+        },
+        {
+          "clock": "venue",
+          "update_id": 1565405696040,
+          "price": "21.72000",
+          "quantity": "1117",
+          "received_100ns": 16541091150223043,
+          "exchange_ms": 1654109115010
+        }
+      ],
+      "walk_depth": [],
+      "conservative_market_take_bound": "0.10",
+      "amount_places": 0,
+      "price_places": 2,
+      "position_after": "0.0",
+      "basis_after": "0",
+      "cash_after": "1008.02731036845700000",
+      "max_displacement_vs_signed_minute_mark": "0.001769209750064933162763154"
+    },
+    {
+      "symbol": "AXS_USDT",
+      "direction": "buy",
+      "quantity": "22.0",
+      "fees": "0.1911360000",
+      "gross": "0",
+      "submitted_ms": 1654109115040,
+      "arrival_ms": 1654109115080,
+      "vwap": "21.72000",
+      "fills": [
+        [
+          "21.72000",
+          "22.0"
+        ]
+      ],
+      "bbo": [
+        {
+          "clock": "collector",
+          "update_id": 1565405698871,
+          "price": "21.72000",
+          "quantity": "1097",
+          "received_100ns": 16541091150526005,
+          "exchange_ms": 1654109115044
+        },
+        {
+          "clock": "venue",
+          "update_id": 1565405698871,
+          "price": "21.72000",
+          "quantity": "1097",
+          "received_100ns": 16541091150526005,
+          "exchange_ms": 1654109115044
+        }
+      ],
+      "walk_depth": [],
+      "conservative_market_take_bound": "0.10",
+      "amount_places": 0,
+      "price_places": 2,
+      "position_after": "22.0",
+      "basis_after": "21.72000",
+      "cash_after": "1007.83617436845700000",
+      "max_displacement_vs_signed_minute_mark": "0.001769209750064933162763154"
+    },
+    {
+      "symbol": "AXS_USDT",
+      "direction": "closebuy",
+      "quantity": "22.0",
+      "fees": "0.1885840000",
+      "gross": "-6.380000",
+      "submitted_ms": 1654110015000,
+      "arrival_ms": 1654110015040,
+      "vwap": "21.43000",
+      "fills": [
+        [
+          "21.43000",
+          "22.0"
+        ]
+      ],
+      "bbo": [
+        {
+          "clock": "collector",
+          "update_id": 1565454509119,
+          "price": "21.43000",
+          "quantity": "325",
+          "received_100ns": 16541100150199402,
+          "exchange_ms": 1654110015007
+        },
+        {
+          "clock": "venue",
+          "update_id": 1565454509119,
+          "price": "21.43000",
+          "quantity": "325",
+          "received_100ns": 16541100150199402,
+          "exchange_ms": 1654110015007
+        }
+      ],
+      "walk_depth": [],
+      "conservative_market_take_bound": "0.10",
+      "amount_places": 0,
+      "price_places": 2,
+      "position_after": "0.0",
+      "basis_after": "0",
+      "cash_after": "1001.26759036845700000",
+      "max_displacement_vs_signed_minute_mark": "0.0023277467411545623836126629"
+    },
+    {
+      "symbol": "AXS_USDT",
+      "direction": "sell",
+      "quantity": "22.0",
+      "fees": "0.1885840000",
+      "gross": "0",
+      "submitted_ms": 1654110015040,
+      "arrival_ms": 1654110015080,
+      "vwap": "21.43000",
+      "fills": [
+        [
+          "21.43000",
+          "22.0"
+        ]
+      ],
+      "bbo": [
+        {
+          "clock": "collector",
+          "update_id": 1565454509119,
+          "price": "21.43000",
+          "quantity": "325",
+          "received_100ns": 16541100150199402,
+          "exchange_ms": 1654110015007
+        },
+        {
+          "clock": "venue",
+          "update_id": 1565454515951,
+          "price": "21.43000",
+          "quantity": "322",
+          "received_100ns": 16541100150925544,
+          "exchange_ms": 1654110015078
+        }
+      ],
+      "walk_depth": [],
+      "conservative_market_take_bound": "0.10",
+      "amount_places": 0,
+      "price_places": 2,
+      "position_after": "-22.0",
+      "basis_after": "21.43000",
+      "cash_after": "1001.07900636845700000",
+      "max_displacement_vs_signed_minute_mark": "0.0023277467411545623836126629"
+    },
+    {
+      "symbol": "AXS_USDT",
+      "direction": "closesell",
+      "quantity": "11.0",
+      "fees": "0.0912560000",
+      "gross": "7.590000",
+      "submitted_ms": 1654114335000,
+      "arrival_ms": 1654114335040,
+      "vwap": "20.74000",
+      "fills": [
+        [
+          "20.74000",
+          "11.0"
+        ]
+      ],
+      "bbo": [
+        {
+          "clock": "collector",
+          "update_id": 1565670258683,
+          "price": "20.74000",
+          "quantity": "19",
+          "received_100ns": 16541143350271344,
+          "exchange_ms": 1654114335016
+        },
+        {
+          "clock": "venue",
+          "update_id": 1565670260156,
+          "price": "20.74000",
+          "quantity": "19",
+          "received_100ns": 16541143350549090,
+          "exchange_ms": 1654114335040
+        }
+      ],
+      "walk_depth": [],
+      "conservative_market_take_bound": "0.10",
+      "amount_places": 0,
+      "price_places": 2,
+      "position_after": "-11.0",
+      "basis_after": "21.43000",
+      "cash_after": "1008.57775036845700000",
+      "max_displacement_vs_signed_minute_mark": "0.0142585551330798479087452471"
+    }
+  ],
+  "funding": [
+    {
+      "symbol": "PEOPLE_USDT",
+      "event_ms": 1654099200000,
+      "signed_position": "-23141.0",
+      "signed_rate": "0.00010000",
+      "public_mark_proxy": "0.02114316",
+      "cash": "0.04892738655600000",
+      "receipt_mark_sensitivity_cash": "0.04894321500000000",
+      "wallet_after": "997.99339084845700000"
+    }
+  ],
+  "selector_trace": [
+    {
+      "decision_bar_open_ms": 1654094700000,
+      "winner": "ENS_USDT",
+      "held_position": [
+        [
+          "KSMUSDT",
+          "-2.9"
+        ]
+      ],
+      "flat_fixture_side": 0,
+      "original_stateful_side": 0,
+      "new_reference": [
+        11.402,
+        12.577
+      ],
+      "old_reference": [
+        85.22,
+        73.9
+      ],
+      "init_price_before": 85.63
+    },
+    {
+      "decision_bar_open_ms": 1654095600000,
+      "winner": "PEOPLE_USDT",
+      "held_position": [
+        [
+          "ENSUSDT",
+          "-43.4"
+        ]
+      ],
+      "flat_fixture_side": 0,
+      "original_stateful_side": 0,
+      "new_reference": [
+        0.02156,
+        0.02385
+      ],
+      "old_reference": [
+        11.402,
+        12.577
+      ],
+      "init_price_before": 11.39
+    },
+    {
+      "decision_bar_open_ms": 1654096500000,
+      "winner": "PEOPLE_USDT",
+      "held_position": [
+        [
+          "PEOPLEUSDT",
+          "-23024.0"
+        ]
+      ],
+      "flat_fixture_side": 0,
+      "original_stateful_side": 1,
+      "new_reference": [
+        0.02148,
+        0.02388
+      ],
+      "old_reference": [
+        0.02156,
+        0.02385
+      ],
+      "init_price_before": 0.02146
+    },
+    {
+      "decision_bar_open_ms": 1654097400000,
+      "winner": "PEOPLE_USDT",
+      "held_position": [
+        [
+          "PEOPLEUSDT",
+          "23069.0"
+        ]
+      ],
+      "flat_fixture_side": 0,
+      "original_stateful_side": 0,
+      "new_reference": [
+        0.02135,
+        0.02399
+      ],
+      "old_reference": [
+        0.02156,
+        0.02385
+      ],
+      "init_price_before": 0.02146
+    },
+    {
+      "decision_bar_open_ms": 1654098300000,
+      "winner": "PEOPLE_USDT",
+      "held_position": [
+        [
+          "PEOPLEUSDT",
+          "-23141.0"
+        ]
+      ],
+      "flat_fixture_side": 0,
+      "original_stateful_side": 0,
+      "new_reference": [
+        0.0212,
+        0.02373
+      ],
+      "old_reference": [
+        0.02156,
+        0.02385
+      ],
+      "init_price_before": 0.02146
+    },
+    {
+      "decision_bar_open_ms": 1654099200000,
+      "winner": "PEOPLE_USDT",
+      "held_position": [
+        [
+          "PEOPLEUSDT",
+          "-23141.0"
+        ]
+      ],
+      "flat_fixture_side": 0,
+      "original_stateful_side": 0,
+      "new_reference": [
+        0.02114,
+        0.0239
+      ],
+      "old_reference": [
+        0.02156,
+        0.02385
+      ],
+      "init_price_before": 0.02146
+    },
+    {
+      "decision_bar_open_ms": 1654100100000,
+      "winner": "PEOPLE_USDT",
+      "held_position": [
+        [
+          "PEOPLEUSDT",
+          "-23141.0"
+        ]
+      ],
+      "flat_fixture_side": 0,
+      "original_stateful_side": 0,
+      "new_reference": [
+        0.02101,
+        0.02384
+      ],
+      "old_reference": [
+        0.02156,
+        0.02385
+      ],
+      "init_price_before": 0.02146
+    },
+    {
+      "decision_bar_open_ms": 1654101000000,
+      "winner": "PEOPLE_USDT",
+      "held_position": [
+        [
+          "PEOPLEUSDT",
+          "-23141.0"
+        ]
+      ],
+      "flat_fixture_side": 0,
+      "original_stateful_side": 0,
+      "new_reference": [
+        0.02085,
+        0.02373
+      ],
+      "old_reference": [
+        0.02156,
+        0.02385
+      ],
+      "init_price_before": 0.02146
+    },
+    {
+      "decision_bar_open_ms": 1654101900000,
+      "winner": "PEOPLE_USDT",
+      "held_position": [
+        [
+          "PEOPLEUSDT",
+          "-23141.0"
+        ]
+      ],
+      "flat_fixture_side": 0,
+      "original_stateful_side": 0,
+      "new_reference": [
+        0.02087,
+        0.02388
+      ],
+      "old_reference": [
+        0.02156,
+        0.02385
+      ],
+      "init_price_before": 0.02146
+    },
+    {
+      "decision_bar_open_ms": 1654102800000,
+      "winner": "PEOPLE_USDT",
+      "held_position": [
+        [
+          "PEOPLEUSDT",
+          "-23141.0"
+        ]
+      ],
+      "flat_fixture_side": 0,
+      "original_stateful_side": 0,
+      "new_reference": [
+        0.02083,
+        0.02399
+      ],
+      "old_reference": [
+        0.02156,
+        0.02385
+      ],
+      "init_price_before": 0.02146
+    },
+    {
+      "decision_bar_open_ms": 1654103700000,
+      "winner": "PEOPLE_USDT",
+      "held_position": [
+        [
+          "PEOPLEUSDT",
+          "-11571.0"
+        ]
+      ],
+      "flat_fixture_side": 0,
+      "original_stateful_side": 0,
+      "new_reference": [
+        0.02065,
+        0.02411
+      ],
+      "old_reference": [
+        0.02156,
+        0.02385
+      ],
+      "init_price_before": 0.02146
+    },
+    {
+      "decision_bar_open_ms": 1654104600000,
+      "winner": "PEOPLE_USDT",
+      "held_position": [
+        [
+          "PEOPLEUSDT",
+          "-11571.0"
+        ]
+      ],
+      "flat_fixture_side": 0,
+      "original_stateful_side": 0,
+      "new_reference": [
+        0.02051,
+        0.0241
+      ],
+      "old_reference": [
+        0.02156,
+        0.02385
+      ],
+      "init_price_before": 0.02146
+    },
+    {
+      "decision_bar_open_ms": 1654105500000,
+      "winner": "ENS_USDT",
+      "held_position": [
+        [
+          "PEOPLEUSDT",
+          "-11571.0"
+        ]
+      ],
+      "flat_fixture_side": 0,
+      "original_stateful_side": 0,
+      "new_reference": [
+        10.852,
+        12.687
+      ],
+      "old_reference": [
+        0.02156,
+        0.02385
+      ],
+      "init_price_before": 0.02146
+    },
+    {
+      "decision_bar_open_ms": 1654106400000,
+      "winner": "PEOPLE_USDT",
+      "held_position": [
+        [
+          "ENSUSDT",
+          "-46.2"
+        ]
+      ],
+      "flat_fixture_side": 0,
+      "original_stateful_side": 0,
+      "new_reference": [
+        0.02055,
+        0.02401
+      ],
+      "old_reference": [
+        10.852,
+        12.687
+      ],
+      "init_price_before": 10.828
+    },
+    {
+      "decision_bar_open_ms": 1654107300000,
+      "winner": "AXS_USDT",
+      "held_position": [
+        [
+          "PEOPLEUSDT",
+          "-24295.0"
+        ]
+      ],
+      "flat_fixture_side": 0,
+      "original_stateful_side": 0,
+      "new_reference": [
+        21.81,
+        27.15
+      ],
+      "old_reference": [
+        0.02055,
+        0.02401
+      ],
+      "init_price_before": 0.02059
+    },
+    {
+      "decision_bar_open_ms": 1654108200000,
+      "winner": "AXS_USDT",
+      "held_position": [
+        [
+          "AXSUSDT",
+          "-22.0"
+        ]
+      ],
+      "flat_fixture_side": 0,
+      "original_stateful_side": 1,
+      "new_reference": [
+        21.77,
+        26.91
+      ],
+      "old_reference": [
+        21.81,
+        27.15
+      ],
+      "init_price_before": 21.77
+    },
+    {
+      "decision_bar_open_ms": 1654109100000,
+      "winner": "AXS_USDT",
+      "held_position": [
+        [
+          "AXSUSDT",
+          "22.0"
+        ]
+      ],
+      "flat_fixture_side": 0,
+      "original_stateful_side": 0,
+      "new_reference": [
+        21.75,
+        26.81
+      ],
+      "old_reference": [
+        21.81,
+        27.15
+      ],
+      "init_price_before": 21.77
+    },
+    {
+      "decision_bar_open_ms": 1654110000000,
+      "winner": "AXS_USDT",
+      "held_position": [
+        [
+          "AXSUSDT",
+          "-22.0"
+        ]
+      ],
+      "flat_fixture_side": 0,
+      "original_stateful_side": 0,
+      "new_reference": [
+        21.46,
+        26.75
+      ],
+      "old_reference": [
+        21.81,
+        27.15
+      ],
+      "init_price_before": 21.77
+    },
+    {
+      "decision_bar_open_ms": 1654110900000,
+      "winner": "AXS_USDT",
+      "held_position": [
+        [
+          "AXSUSDT",
+          "-22.0"
+        ]
+      ],
+      "flat_fixture_side": 0,
+      "original_stateful_side": 0,
+      "new_reference": [
+        21.35,
+        27.09
+      ],
+      "old_reference": [
+        21.81,
+        27.15
+      ],
+      "init_price_before": 21.77
+    },
+    {
+      "decision_bar_open_ms": 1654111800000,
+      "winner": "AXS_USDT",
+      "held_position": [
+        [
+          "AXSUSDT",
+          "-22.0"
+        ]
+      ],
+      "flat_fixture_side": 0,
+      "original_stateful_side": 0,
+      "new_reference": [
+        21.18,
+        26.68
+      ],
+      "old_reference": [
+        21.81,
+        27.15
+      ],
+      "init_price_before": 21.77
+    },
+    {
+      "decision_bar_open_ms": 1654112700000,
+      "winner": "AXS_USDT",
+      "held_position": [
+        [
+          "AXSUSDT",
+          "-22.0"
+        ]
+      ],
+      "flat_fixture_side": 0,
+      "original_stateful_side": 0,
+      "new_reference": [
+        21.3,
+        26.07
+      ],
+      "old_reference": [
+        21.81,
+        27.15
+      ],
+      "init_price_before": 21.77
+    },
+    {
+      "decision_bar_open_ms": 1654113600000,
+      "winner": "AXS_USDT",
+      "held_position": [
+        [
+          "AXSUSDT",
+          "-11.0"
+        ]
+      ],
+      "flat_fixture_side": 0,
+      "original_stateful_side": 0,
+      "new_reference": [
+        21.24,
+        26.47
+      ],
+      "old_reference": [
+        21.81,
+        27.15
+      ],
+      "init_price_before": 21.77
+    },
+    {
+      "decision_bar_open_ms": 1654114500000,
+      "winner": "AXS_USDT",
+      "held_position": [
+        [
+          "AXSUSDT",
+          "-11.0"
+        ]
+      ],
+      "flat_fixture_side": 0,
+      "original_stateful_side": 0,
+      "new_reference": [
+        20.83,
+        26.99
+      ],
+      "old_reference": [
+        21.81,
+        27.15
+      ],
+      "init_price_before": 21.77
+    },
+    {
+      "decision_bar_open_ms": 1654115400000,
+      "winner": "AXS_USDT",
+      "held_position": [
+        [
+          "AXSUSDT",
+          "-11.0"
+        ]
+      ],
+      "flat_fixture_side": 0,
+      "original_stateful_side": 0,
+      "new_reference": [
+        20.51,
+        26.63
+      ],
+      "old_reference": [
+        21.81,
+        27.15
+      ],
+      "init_price_before": 21.77
+    },
+    {
+      "decision_bar_open_ms": 1654116300000,
+      "winner": "AXS_USDT",
+      "held_position": [
+        [
+          "AXSUSDT",
+          "-11.0"
+        ]
+      ],
+      "flat_fixture_side": 0,
+      "original_stateful_side": 0,
+      "new_reference": [
+        20.49,
+        26.51
+      ],
+      "old_reference": [
+        21.81,
+        27.15
+      ],
+      "init_price_before": 21.77
+    },
+    {
+      "decision_bar_open_ms": 1654117200000,
+      "winner": "AXS_USDT",
+      "held_position": [
+        [
+          "AXSUSDT",
+          "-11.0"
+        ]
+      ],
+      "flat_fixture_side": 0,
+      "original_stateful_side": 0,
+      "new_reference": [
+        20.52,
+        26.78
+      ],
+      "old_reference": [
+        21.81,
+        27.15
+      ],
+      "init_price_before": 21.77
+    },
+    {
+      "decision_bar_open_ms": 1654118100000,
+      "winner": "AXS_USDT",
+      "held_position": [
+        [
+          "AXSUSDT",
+          "-11.0"
+        ]
+      ],
+      "flat_fixture_side": 0,
+      "original_stateful_side": 0,
+      "new_reference": [
+        20.69,
+        26.77
+      ],
+      "old_reference": [
+        21.81,
+        27.15
+      ],
+      "init_price_before": 21.77
+    },
+    {
+      "decision_bar_open_ms": 1654119000000,
+      "winner": "AXS_USDT",
+      "held_position": [
+        [
+          "AXSUSDT",
+          "-11.0"
+        ]
+      ],
+      "flat_fixture_side": 0,
+      "original_stateful_side": 0,
+      "new_reference": [
+        20.68,
+        26.84
+      ],
+      "old_reference": [
+        21.81,
+        27.15
+      ],
+      "init_price_before": 21.77
+    },
+    {
+      "decision_bar_open_ms": 1654119900000,
+      "winner": "AXS_USDT",
+      "held_position": [
+        [
+          "AXSUSDT",
+          "-11.0"
+        ]
+      ],
+      "flat_fixture_side": 0,
+      "original_stateful_side": 0,
+      "new_reference": [
+        20.69,
+        27.03
+      ],
+      "old_reference": [
+        21.81,
+        27.15
+      ],
+      "init_price_before": 21.77
+    },
+    {
+      "decision_bar_open_ms": 1654120800000,
+      "winner": "AXS_USDT",
+      "held_position": [
+        [
+          "AXSUSDT",
+          "-11.0"
+        ]
+      ],
+      "flat_fixture_side": 0,
+      "original_stateful_side": 0,
+      "new_reference": [
+        20.6,
+        27.02
+      ],
+      "old_reference": [
+        21.81,
+        27.15
+      ],
+      "init_price_before": 21.77
+    },
+    {
+      "decision_bar_open_ms": 1654121700000,
+      "winner": "AXS_USDT",
+      "held_position": [
+        [
+          "AXSUSDT",
+          "-11.0"
+        ]
+      ],
+      "flat_fixture_side": 0,
+      "original_stateful_side": 0,
+      "new_reference": [
+        20.58,
+        27.01
+      ],
+      "old_reference": [
+        21.81,
+        27.15
+      ],
+      "init_price_before": 21.77
+    },
+    {
+      "decision_bar_open_ms": 1654122600000,
+      "winner": "AXS_USDT",
+      "held_position": [
+        [
+          "AXSUSDT",
+          "-11.0"
+        ]
+      ],
+      "flat_fixture_side": 0,
+      "original_stateful_side": 0,
+      "new_reference": [
+        20.84,
+        26.83
+      ],
+      "old_reference": [
+        21.81,
+        27.15
+      ],
+      "init_price_before": 21.77
+    },
+    {
+      "decision_bar_open_ms": 1654123500000,
+      "winner": "AXS_USDT",
+      "held_position": [
+        [
+          "AXSUSDT",
+          "-11.0"
+        ]
+      ],
+      "flat_fixture_side": 0,
+      "original_stateful_side": 0,
+      "new_reference": [
+        20.85,
+        27.07
+      ],
+      "old_reference": [
+        21.81,
+        27.15
+      ],
+      "init_price_before": 21.77
+    },
+    {
+      "decision_bar_open_ms": 1654124400000,
+      "winner": "AXS_USDT",
+      "held_position": [
+        [
+          "AXSUSDT",
+          "-11.0"
+        ]
+      ],
+      "flat_fixture_side": 0,
+      "original_stateful_side": 0,
+      "new_reference": [
+        20.89,
+        27.32
+      ],
+      "old_reference": [
+        21.81,
+        27.15
+      ],
+      "init_price_before": 21.77
+    },
+    {
+      "decision_bar_open_ms": 1654125300000,
+      "winner": "AXS_USDT",
+      "held_position": [
+        [
+          "AXSUSDT",
+          "-11.0"
+        ]
+      ],
+      "flat_fixture_side": 0,
+      "original_stateful_side": 0,
+      "new_reference": [
+        21.05,
+        25.94
+      ],
+      "old_reference": [
+        21.81,
+        27.15
+      ],
+      "init_price_before": 21.77
+    },
+    {
+      "decision_bar_open_ms": 1654126200000,
+      "winner": "AXS_USDT",
+      "held_position": [
+        [
+          "AXSUSDT",
+          "-11.0"
+        ]
+      ],
+      "flat_fixture_side": 0,
+      "original_stateful_side": 0,
+      "new_reference": [
+        21.09,
+        25.58
+      ],
+      "old_reference": [
+        21.81,
+        27.15
+      ],
+      "init_price_before": 21.77
+    }
+  ],
+  "stop_witnesses": [
+    {
+      "symbol": "ENS_USDT",
+      "from_ms": 1654095615080,
+      "through_ms": 1654096500000,
+      "signed_extreme": "11.324",
+      "threshold": "11.04636"
+    },
+    {
+      "symbol": "PEOPLE_USDT",
+      "from_ms": 1654096515080,
+      "through_ms": 1654097400000,
+      "signed_extreme": "0.02102",
+      "threshold": "0.02079827454829742876997915219"
+    },
+    {
+      "symbol": "PEOPLE_USDT",
+      "from_ms": 1654097415080,
+      "through_ms": 1654098300000,
+      "signed_extreme": "0.02142",
+      "threshold": "0.0219390"
+    },
+    {
+      "symbol": "PEOPLE_USDT",
+      "from_ms": 1654098315080,
+      "through_ms": 1654099200000,
+      "signed_extreme": "0.02110",
+      "threshold": "0.0205543"
+    },
+    {
+      "symbol": "PEOPLE_USDT",
+      "from_ms": 1654099215000,
+      "through_ms": 1654100100000,
+      "signed_extreme": "0.02062",
+      "threshold": "0.0205543"
+    },
+    {
+      "symbol": "PEOPLE_USDT",
+      "from_ms": 1654100115000,
+      "through_ms": 1654101000000,
+      "signed_extreme": "0.02076",
+      "threshold": "0.0205543"
+    },
+    {
+      "symbol": "PEOPLE_USDT",
+      "from_ms": 1654101015000,
+      "through_ms": 1654101900000,
+      "signed_extreme": "0.02082",
+      "threshold": "0.0205543"
+    },
+    {
+      "symbol": "PEOPLE_USDT",
+      "from_ms": 1654101915000,
+      "through_ms": 1654102800000,
+      "signed_extreme": "0.02075",
+      "threshold": "0.0205543"
+    },
+    {
+      "symbol": "PEOPLE_USDT",
+      "from_ms": 1654102815000,
+      "through_ms": 1654103700000,
+      "signed_extreme": "0.02056",
+      "threshold": "0.0205543"
+    },
+    {
+      "symbol": "PEOPLE_USDT",
+      "poll_ms": 1654103907000,
+      "ticker": {
+        "symbol": "PEOPLE_USDT",
+        "poll_ms": 1654103907000,
+        "price": "0.02056",
+        "trade_id": 118907098,
+        "exchange_ms": 1654103906909,
+        "received_100ns": 16541039069185291,
+        "venue_clock_price": "0.02056",
+        "venue_clock_trade_id": 118907098,
+        "venue_clock_exchange_ms": 1654103906909,
+        "venue_clock_received_100ns": 16541039069185291
+      },
+      "threshold": "0.0205543",
+      "triggered": false
+    },
+    {
+      "symbol": "PEOPLE_USDT",
+      "poll_ms": 1654103910000,
+      "ticker": {
+        "symbol": "PEOPLE_USDT",
+        "poll_ms": 1654103910000,
+        "price": "0.02054",
+        "trade_id": 118907158,
+        "exchange_ms": 1654103909891,
+        "received_100ns": 16541039099033634,
+        "venue_clock_price": "0.02054",
+        "venue_clock_trade_id": 118907158,
+        "venue_clock_exchange_ms": 1654103909891,
+        "venue_clock_received_100ns": 16541039099033634
+      },
+      "threshold": "0.0205543",
+      "triggered": true
+    },
+    {
+      "symbol": "ENS_USDT",
+      "from_ms": 1654106415080,
+      "through_ms": 1654107300000,
+      "signed_extreme": "10.818",
+      "threshold": "10.50381086580086580086580087"
+    },
+    {
+      "symbol": "PEOPLE_USDT",
+      "from_ms": 1654107315080,
+      "through_ms": 1654108200000,
+      "signed_extreme": "0.02052",
+      "threshold": "0.0199723"
+    },
+    {
+      "symbol": "AXS_USDT",
+      "from_ms": 1654108215080,
+      "through_ms": 1654109100000,
+      "signed_extreme": "21.53000",
+      "threshold": "21.1072000"
+    },
+    {
+      "symbol": "AXS_USDT",
+      "from_ms": 1654109115080,
+      "through_ms": 1654110000000,
+      "signed_extreme": "21.75000",
+      "threshold": "22.3716000"
+    },
+    {
+      "symbol": "AXS_USDT",
+      "from_ms": 1654110015080,
+      "through_ms": 1654110900000,
+      "signed_extreme": "21.09000",
+      "threshold": "20.7871000"
+    },
+    {
+      "symbol": "AXS_USDT",
+      "from_ms": 1654110915000,
+      "through_ms": 1654111800000,
+      "signed_extreme": "21.12000",
+      "threshold": "20.7871000"
+    },
+    {
+      "symbol": "AXS_USDT",
+      "from_ms": 1654111815000,
+      "through_ms": 1654112700000,
+      "signed_extreme": "21.10000",
+      "threshold": "20.7871000"
+    },
+    {
+      "symbol": "AXS_USDT",
+      "from_ms": 1654112715000,
+      "through_ms": 1654113600000,
+      "signed_extreme": "21.16000",
+      "threshold": "20.7871000"
+    },
+    {
+      "symbol": "AXS_USDT",
+      "poll_ms": 1654114335000,
+      "ticker": {
+        "symbol": "AXS_USDT",
+        "poll_ms": 1654114335000,
+        "price": "20.74000",
+        "trade_id": 318321810,
+        "exchange_ms": 1654114334983,
+        "received_100ns": 16541143349950458,
+        "venue_clock_price": "20.75000",
+        "venue_clock_trade_id": 318321816,
+        "venue_clock_exchange_ms": 1654114334999,
+        "venue_clock_received_100ns": 16541143350089575
+      },
+      "threshold": "20.7871000",
+      "triggered": true
+    }
+  ],
+  "ticker_observations": [
+    {
+      "symbol": "KSM_USDT",
+      "poll_ms": 1654095615000,
+      "price": "82.150",
+      "trade_id": 121600549,
+      "exchange_ms": 1654095614486,
+      "received_100ns": 16540956144983809,
+      "venue_clock_price": "82.150",
+      "venue_clock_trade_id": 121600549,
+      "venue_clock_exchange_ms": 1654095614486,
+      "venue_clock_received_100ns": 16540956144983809
+    },
+    {
+      "symbol": "ENS_USDT",
+      "poll_ms": 1654095615040,
+      "price": "11.390",
+      "trade_id": 63367040,
+      "exchange_ms": 1654095614573,
+      "received_100ns": 16540956146046379,
+      "venue_clock_price": "11.390",
+      "venue_clock_trade_id": 63367040,
+      "venue_clock_exchange_ms": 1654095614573,
+      "venue_clock_received_100ns": 16540956146046379
+    },
+    {
+      "symbol": "ENS_USDT",
+      "poll_ms": 1654096515000,
+      "price": "11.404",
+      "trade_id": 63373773,
+      "exchange_ms": 1654096514392,
+      "received_100ns": 16540965144085949,
+      "venue_clock_price": "11.404",
+      "venue_clock_trade_id": 63373773,
+      "venue_clock_exchange_ms": 1654096514392,
+      "venue_clock_received_100ns": 16540965144085949
+    },
+    {
+      "symbol": "PEOPLE_USDT",
+      "poll_ms": 1654096515040,
+      "price": "0.02146",
+      "trade_id": 118834941,
+      "exchange_ms": 1654096514395,
+      "received_100ns": 16540965144109687,
+      "venue_clock_price": "0.02146",
+      "venue_clock_trade_id": 118834941,
+      "venue_clock_exchange_ms": 1654096514395,
+      "venue_clock_received_100ns": 16540965144109687
+    },
+    {
+      "symbol": "PEOPLE_USDT",
+      "poll_ms": 1654097415000,
+      "price": "0.02130",
+      "trade_id": 118847204,
+      "exchange_ms": 1654097414246,
+      "received_100ns": 16540974143036439,
+      "venue_clock_price": "0.02130",
+      "venue_clock_trade_id": 118847204,
+      "venue_clock_exchange_ms": 1654097414246,
+      "venue_clock_received_100ns": 16540974143036439
+    },
+    {
+      "symbol": "PEOPLE_USDT",
+      "poll_ms": 1654098315000,
+      "price": "0.02120",
+      "trade_id": 118854758,
+      "exchange_ms": 1654098314923,
+      "received_100ns": 16540983149362009,
+      "venue_clock_price": "0.02120",
+      "venue_clock_trade_id": 118854763,
+      "venue_clock_exchange_ms": 1654098314997,
+      "venue_clock_received_100ns": 16540983150118799
+    },
+    {
+      "symbol": "PEOPLE_USDT",
+      "poll_ms": 1654103907000,
+      "price": "0.02056",
+      "trade_id": 118907098,
+      "exchange_ms": 1654103906909,
+      "received_100ns": 16541039069185291,
+      "venue_clock_price": "0.02056",
+      "venue_clock_trade_id": 118907098,
+      "venue_clock_exchange_ms": 1654103906909,
+      "venue_clock_received_100ns": 16541039069185291
+    },
+    {
+      "symbol": "PEOPLE_USDT",
+      "poll_ms": 1654103910000,
+      "price": "0.02054",
+      "trade_id": 118907158,
+      "exchange_ms": 1654103909891,
+      "received_100ns": 16541039099033634,
+      "venue_clock_price": "0.02054",
+      "venue_clock_trade_id": 118907158,
+      "venue_clock_exchange_ms": 1654103909891,
+      "venue_clock_received_100ns": 16541039099033634
+    },
+    {
+      "symbol": "PEOPLE_USDT",
+      "poll_ms": 1654106415000,
+      "price": "0.02054",
+      "trade_id": 118928774,
+      "exchange_ms": 1654106414974,
+      "received_100ns": 16541064149872796,
+      "venue_clock_price": "0.02054",
+      "venue_clock_trade_id": 118928774,
+      "venue_clock_exchange_ms": 1654106414974,
+      "venue_clock_received_100ns": 16541064149872796
+    },
+    {
+      "symbol": "ENS_USDT",
+      "poll_ms": 1654106415040,
+      "price": "10.828",
+      "trade_id": 63449568,
+      "exchange_ms": 1654106414624,
+      "received_100ns": 16541064146458277,
+      "venue_clock_price": "10.828",
+      "venue_clock_trade_id": 63449568,
+      "venue_clock_exchange_ms": 1654106414624,
+      "venue_clock_received_100ns": 16541064146458277
+    },
+    {
+      "symbol": "ENS_USDT",
+      "poll_ms": 1654107315000,
+      "price": "10.863",
+      "trade_id": 63454376,
+      "exchange_ms": 1654107314893,
+      "received_100ns": 16541073149040394,
+      "venue_clock_price": "10.863",
+      "venue_clock_trade_id": 63454376,
+      "venue_clock_exchange_ms": 1654107314893,
+      "venue_clock_received_100ns": 16541073149040394
+    },
+    {
+      "symbol": "PEOPLE_USDT",
+      "poll_ms": 1654107315040,
+      "price": "0.02059",
+      "trade_id": 118934649,
+      "exchange_ms": 1654107313577,
+      "received_100ns": 16541073135916342,
+      "venue_clock_price": "0.02059",
+      "venue_clock_trade_id": 118934649,
+      "venue_clock_exchange_ms": 1654107313577,
+      "venue_clock_received_100ns": 16541073135916342
+    },
+    {
+      "symbol": "PEOPLE_USDT",
+      "poll_ms": 1654108215000,
+      "price": "0.02069",
+      "trade_id": 118939891,
+      "exchange_ms": 1654108214690,
+      "received_100ns": 16541082147011185,
+      "venue_clock_price": "0.02069",
+      "venue_clock_trade_id": 118939891,
+      "venue_clock_exchange_ms": 1654108214690,
+      "venue_clock_received_100ns": 16541082147011185
+    },
+    {
+      "symbol": "AXS_USDT",
+      "poll_ms": 1654108215040,
+      "price": "21.77000",
+      "trade_id": 318281869,
+      "exchange_ms": 1654108212807,
+      "received_100ns": 16541082128412505,
+      "venue_clock_price": "21.77000",
+      "venue_clock_trade_id": 318281869,
+      "venue_clock_exchange_ms": 1654108212807,
+      "venue_clock_received_100ns": 16541082128412505
+    },
+    {
+      "symbol": "AXS_USDT",
+      "poll_ms": 1654109115000,
+      "price": "21.71000",
+      "trade_id": 318286273,
+      "exchange_ms": 1654109114942,
+      "received_100ns": 16541091149528119,
+      "venue_clock_price": "21.71000",
+      "venue_clock_trade_id": 318286273,
+      "venue_clock_exchange_ms": 1654109114942,
+      "venue_clock_received_100ns": 16541091149528119
+    },
+    {
+      "symbol": "AXS_USDT",
+      "poll_ms": 1654110015000,
+      "price": "21.44000",
+      "trade_id": 318290704,
+      "exchange_ms": 1654110014849,
+      "received_100ns": 16541100148763212,
+      "venue_clock_price": "21.44000",
+      "venue_clock_trade_id": 318290704,
+      "venue_clock_exchange_ms": 1654110014849,
+      "venue_clock_received_100ns": 16541100148763212
+    },
+    {
+      "symbol": "AXS_USDT",
+      "poll_ms": 1654114335000,
+      "price": "20.74000",
+      "trade_id": 318321810,
+      "exchange_ms": 1654114334983,
+      "received_100ns": 16541143349950458,
+      "venue_clock_price": "20.75000",
+      "venue_clock_trade_id": 318321816,
+      "venue_clock_exchange_ms": 1654114334999,
+      "venue_clock_received_100ns": 16541143350089575
+    }
+  ],
+  "depth_sizings": [
+    {
+      "symbol": "ENS_USDT",
+      "poll_ms": 1654095615040,
+      "levels": 1113,
+      "top_ask": "11.395",
+      "cash_usdt": "999.36264552590100000",
+      "depth_last_update_id": 1564640309791,
+      "depth_updates_since_snapshot": 75919,
+      "snapshot_exchange_ms": 1654092073793,
+      "clock": "collector"
+    },
+    {
+      "symbol": "PEOPLE_USDT",
+      "poll_ms": 1654096515040,
+      "levels": 1212,
+      "top_ask": "0.02146",
+      "cash_usdt": "998.20554960590100000",
+      "depth_last_update_id": 1564695073460,
+      "depth_updates_since_snapshot": 95047,
+      "snapshot_exchange_ms": 1654092073793,
+      "clock": "collector"
+    },
+    {
+      "symbol": "PEOPLE_USDT",
+      "poll_ms": 1654097415040,
+      "levels": 1207,
+      "top_ask": "0.02130",
+      "cash_usdt": "1001.07027730190100000",
+      "depth_last_update_id": 1564757509564,
+      "depth_updates_since_snapshot": 114097,
+      "snapshot_exchange_ms": 1654092073793,
+      "clock": "collector"
+    },
+    {
+      "symbol": "PEOPLE_USDT",
+      "poll_ms": 1654098315040,
+      "levels": 1216,
+      "top_ask": "0.02121",
+      "cash_usdt": "998.14060657790100000",
+      "depth_last_update_id": 1564816515529,
+      "depth_updates_since_snapshot": 133228,
+      "snapshot_exchange_ms": 1654092073793,
+      "clock": "collector"
+    },
+    {
+      "symbol": "ENS_USDT",
+      "poll_ms": 1654106415040,
+      "levels": 1216,
+      "top_ask": "10.831",
+      "cash_usdt": "1012.72915810845700000",
+      "depth_last_update_id": 1565275614881,
+      "depth_updates_since_snapshot": 319076,
+      "snapshot_exchange_ms": 1654092073793,
+      "clock": "collector"
+    },
+    {
+      "symbol": "PEOPLE_USDT",
+      "poll_ms": 1654107315040,
+      "levels": 1247,
+      "top_ask": "0.02060",
+      "cash_usdt": "1010.60364058845700000",
+      "depth_last_update_id": 1565317758424,
+      "depth_updates_since_snapshot": 329617,
+      "snapshot_exchange_ms": 1654092073793,
+      "clock": "collector"
+    },
+    {
+      "symbol": "AXS_USDT",
+      "poll_ms": 1654108215040,
+      "levels": 1076,
+      "top_ask": "21.77000",
+      "cash_usdt": "1007.52993436845700000",
+      "depth_last_update_id": 1565358189283,
+      "depth_updates_since_snapshot": 373775,
+      "snapshot_exchange_ms": 1654092072086,
+      "clock": "collector"
+    },
+    {
+      "symbol": "AXS_USDT",
+      "poll_ms": 1654109115040,
+      "levels": 1079,
+      "top_ask": "21.72000",
+      "cash_usdt": "1008.02731036845700000",
+      "depth_last_update_id": 1565405696178,
+      "depth_updates_since_snapshot": 395557,
+      "snapshot_exchange_ms": 1654092072086,
+      "clock": "collector"
+    },
+    {
+      "symbol": "AXS_USDT",
+      "poll_ms": 1654110015040,
+      "levels": 1108,
+      "top_ask": "21.44000",
+      "cash_usdt": "1001.26759036845700000",
+      "depth_last_update_id": 1565454507856,
+      "depth_updates_since_snapshot": 417681,
+      "snapshot_exchange_ms": 1654092072086,
+      "clock": "collector"
+    }
+  ],
+  "next_gap": null,
+  "current_position": "-11.0",
+  "current_symbol": "AXS_USDT",
+  "terminal_valuation": {
+    "utc_boundary_ms": 1654128000000,
+    "symbol": "AXS_USDT",
+    "position_signed_base": "-11.0",
+    "average_open_price": "21.43000",
+    "wallet_usdt": "1008.57775036845700000",
+    "signed_23_59_minute_mark": "20.87000000",
+    "unrealized_usdt": "6.160000000",
+    "equity_usdt": "1014.73775036845700000",
+    "pnl_from_1000_usdt": "14.73775036845700000",
+    "forced_liquidation": false
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "strategy_id": 4547,
+  "coverage": [
+    [
+      4547,
+      "Tested · complete source replay with venue-time execution",
+      "Evaluated all 96 original basket decisions in the June 1 UTC session. 27 closed cycles, 1 open at midnight. Closed-cycle net +1.267590 USDT. Marked session P&L +14.737750 USDT. No BTC or ETH position was selected on this date."
+    ]
+  ],
+  "results": [
+    {
+      "id": 4547,
+      "group": "FMZ / original-source futures basket",
+      "period": "2022-06-01 00:00–24:00 UTC",
+      "market": "Binance USD-M · AXS, SUSHI, KSM, ENS, PEOPLE",
+      "quote_currency": "USDT",
+      "exit": "Source rotations, reversals and partial reductions",
+      "interval": "15m selector / 3s polls / 40ms modeled route",
+      "archive_interval": "Native event tape and 1m marks",
+      "order_family": "Market orders with partial reductions",
+      "trades": 27,
+      "unsettled": 1,
+      "gross_wins": 12,
+      "fee_wins": 12,
+      "net_wins": 12,
+      "gross": 11.69026,
+      "fees": 10.424538544,
+      "after_fees": 1.265721456,
+      "funding": 0.001868912457,
+      "execution": 0,
+      "net": 1.267590368457,
+      "gross_dd": 17.4,
+      "fee_dd": 17.7748,
+      "net_dd": 17.7748,
+      "net_dd_pct": 0.0177748,
+      "realized_gross": 19.28026,
+      "realized_after_fees": 8.575881456,
+      "realized_net": 8.577750368457,
+      "events": {
+        "partial exit fill": 4
+      },
+      "repairs": "Received-time inputs, venue-time fills, 4bp fee, public funding proxy. Costs embedded in fill prices."
+    }
+  ],
+  "terminal_equity_usdt": "1014.737750368457000000000000",
+  "sampled_net_drawdown_usdt": "22.6909094000",
+  "sampled_net_drawdown_fraction": "0.0226909094",
+  "verified_evidence_sha256": {
+    "round118-4547-final-venue-session.json": "f6fe6a61296dc7156cf4f260f1e6dc1723cab874cd725be1707b3a6332455a72",
+    "round118-4547-independent-day-audit.json": "241f9e858dcd187f7cb83c8d10e9c2ee35b8c6f6d78d15988488b4a3369c2992",
+    "verify_4547_final_venue.py": "78970080cdf44057a542d813aa699a866128b05675f95b4e121454f35c44c399"
+  },
+  "scope": "The results row reports closed cycles. Realized columns include all realized activity including active-position entry costs. The report contains separate midnight marked equity."
+}
