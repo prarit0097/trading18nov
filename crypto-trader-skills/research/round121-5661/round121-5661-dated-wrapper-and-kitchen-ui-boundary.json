@@ -1,0 +1,249 @@
+{
+  "strategy_id": 5661,
+  "coverage": [
+    [
+      5661,
+      "Pending — dated KuMEX wrappers preserve the signed size and legacy chart payload remains missing",
+      "Two April 2020 issuer Go code paths forward size without sign normalization. The original direct Python import still has no dated installation receipt. Archived issuer UI mains identify the legacy Kitchen host and three exact chart bundles, whose captures are unavailable. June 27 and September 23 inverse BTC issuer queries returned only 8-hour candles. Strategy configuration, causal 5-minute inputs and attributable fills remain unverified."
+    ]
+  ],
+  "results": [],
+  "metrics": null,
+  "closed_replays": 0,
+  "pinned_author_source_sha256": "e307a45a73eb6d86b29c69c00161a9961068133405bb0dfacf40942184dc1559",
+  "dated_wrapper_witnesses": [
+    {
+      "publication": "KuMEX Go SDK 1.0.3",
+      "date_utc": "2020-04-01T08:29:02Z",
+      "ref": "a9a0c36a984d8828591d19561a2ca10148f4ad8a",
+      "request_size": "Unchanged string map value serialized to JSON."
+    },
+    {
+      "publication": "KuMEX issuer API demo",
+      "date_utc": "2020-04-29T09:56:27Z",
+      "ref": "6bc17988a6d1fbbfa13fda357f54cbd90d209935",
+      "request_size": "Copies the size string into the JSON map unchanged."
+    }
+  ],
+  "interpretation": "These Go variants corroborate the public Python SDK observations and are not dependencies of the author script. The strategy directly calls its installed Python Trade module with signed currentQty and has no exception handler in the main loop. A raised venue error would interrupt that loop before a subsequent order. No actual negative-size response was observed.",
+  "settlement_boundary": "The dated Go fill model distinguishes server order and trade IDs, fees, fee currency, settle currency and trade time. Prior dated issuer protocol identifies XBTUSDM settlement in XBT. There is no matched author fill or settlement receipt here.",
+  "issuer_bars": [
+    {
+      "url": "https://api-futures.kucoin.com/api/v1/kline/query?symbol=XBTUSDM&granularity=1&from=1593216000000&to=1593302340000",
+      "status": 200,
+      "day": "2020-06-27",
+      "granularity_minutes": 1,
+      "file": "issuer-xbtusdm-2020-06-27-1m.json",
+      "sha256": "d7c740a3f69ef9ae408107ea8a40424e3ebe7599b068a2b3d660ac40035c1c36",
+      "bytes": 27,
+      "issuer_code": "200000",
+      "issuer_message": null,
+      "rows": 0,
+      "first": null,
+      "last": null
+    },
+    {
+      "url": "https://api-futures.kucoin.com/api/v1/kline/query?symbol=XBTUSDM&granularity=5&from=1593216000000&to=1593302100000",
+      "status": 200,
+      "day": "2020-06-27",
+      "granularity_minutes": 5,
+      "file": "issuer-xbtusdm-2020-06-27-5m.json",
+      "sha256": "d7c740a3f69ef9ae408107ea8a40424e3ebe7599b068a2b3d660ac40035c1c36",
+      "bytes": 27,
+      "issuer_code": "200000",
+      "issuer_message": null,
+      "rows": 0,
+      "first": null,
+      "last": null
+    },
+    {
+      "url": "https://api-futures.kucoin.com/api/v1/kline/query?symbol=XBTUSDM&granularity=60&from=1593216000000&to=1593298800000",
+      "status": 200,
+      "day": "2020-06-27",
+      "granularity_minutes": 60,
+      "file": "issuer-xbtusdm-2020-06-27-60m.json",
+      "sha256": "d7c740a3f69ef9ae408107ea8a40424e3ebe7599b068a2b3d660ac40035c1c36",
+      "bytes": 27,
+      "issuer_code": "200000",
+      "issuer_message": null,
+      "rows": 0,
+      "first": null,
+      "last": null
+    },
+    {
+      "url": "https://api-futures.kucoin.com/api/v1/kline/query?symbol=XBTUSDM&granularity=480&from=1593216000000&to=1593273600000",
+      "status": 200,
+      "day": "2020-06-27",
+      "granularity_minutes": 480,
+      "file": "issuer-xbtusdm-2020-06-27-480m.json",
+      "sha256": "a0010f16606da29b13af81334c675b3b991d181c444a7963195c8139d548e843",
+      "bytes": 218,
+      "issuer_code": "200000",
+      "issuer_message": null,
+      "rows": 3,
+      "first": [
+        1593216000000,
+        9148.0,
+        9181.0,
+        9087.0,
+        9162.0,
+        3874721,
+        3874721.0
+      ],
+      "last": [
+        1593273600000,
+        9121.0,
+        9139.0,
+        8809.0,
+        9000.0,
+        19939634,
+        19939634.0
+      ]
+    },
+    {
+      "url": "https://api-futures.kucoin.com/api/v1/kline/query?symbol=XBTUSDM&granularity=1&from=1600819200000&to=1600905540000",
+      "status": 200,
+      "day": "2020-09-23",
+      "granularity_minutes": 1,
+      "file": "issuer-xbtusdm-2020-09-23-1m.json",
+      "sha256": "d7c740a3f69ef9ae408107ea8a40424e3ebe7599b068a2b3d660ac40035c1c36",
+      "bytes": 27,
+      "issuer_code": "200000",
+      "issuer_message": null,
+      "rows": 0,
+      "first": null,
+      "last": null
+    },
+    {
+      "url": "https://api-futures.kucoin.com/api/v1/kline/query?symbol=XBTUSDM&granularity=5&from=1600819200000&to=1600905300000",
+      "status": 200,
+      "day": "2020-09-23",
+      "granularity_minutes": 5,
+      "file": "issuer-xbtusdm-2020-09-23-5m.json",
+      "sha256": "d7c740a3f69ef9ae408107ea8a40424e3ebe7599b068a2b3d660ac40035c1c36",
+      "bytes": 27,
+      "issuer_code": "200000",
+      "issuer_message": null,
+      "rows": 0,
+      "first": null,
+      "last": null
+    },
+    {
+      "url": "https://api-futures.kucoin.com/api/v1/kline/query?symbol=XBTUSDM&granularity=60&from=1600819200000&to=1600902000000",
+      "status": 200,
+      "day": "2020-09-23",
+      "granularity_minutes": 60,
+      "file": "issuer-xbtusdm-2020-09-23-60m.json",
+      "sha256": "d7c740a3f69ef9ae408107ea8a40424e3ebe7599b068a2b3d660ac40035c1c36",
+      "bytes": 27,
+      "issuer_code": "200000",
+      "issuer_message": null,
+      "rows": 0,
+      "first": null,
+      "last": null
+    },
+    {
+      "url": "https://api-futures.kucoin.com/api/v1/kline/query?symbol=XBTUSDM&granularity=480&from=1600819200000&to=1600876800000",
+      "status": 200,
+      "day": "2020-09-23",
+      "granularity_minutes": 480,
+      "file": "issuer-xbtusdm-2020-09-23-480m.json",
+      "sha256": "b1b4e4a0d70375ef2570544421bb698916322b37de96391529f0ac3004e51cdd",
+      "bytes": 224,
+      "issuer_code": "200000",
+      "issuer_message": null,
+      "rows": 3,
+      "first": [
+        1600819200000,
+        10519.0,
+        10534.0,
+        10380.0,
+        10418.0,
+        4944989,
+        4944989.0
+      ],
+      "last": [
+        1600876800000,
+        10451.0,
+        10492.0,
+        10134.0,
+        10227.0,
+        8476682,
+        8476682.0
+      ]
+    }
+  ],
+  "legacy_frontend_main_receipts": [
+    {
+      "request_url": "https://web.archive.org/web/20200328210913id_/https://www.kumex.com/v1.4.9/static/js/main.7caad6f5.chunk.js",
+      "issuer_script_reference": "https://www.kumex.com/v1.4.9/static/js/main.7caad6f5.chunk.js",
+      "sha256": "087ba2ebf16f02a3cb8df5dd21e6fe9af1bacb291b42080f58698bdf9d48a17a",
+      "status": 200
+    },
+    {
+      "request_url": "https://web.archive.org/web/20200502155746id_/https://www.kumex.com/v1.5.3/static/js/main.f2e9f855.chunk.js",
+      "issuer_script_reference": "https://www.kumex.com/v1.5.3/static/js/main.f2e9f855.chunk.js",
+      "sha256": "ab7ba962d4ac67982791a231814619478b52e8281151c89992c8a4de7a6601b8",
+      "status": 200
+    },
+    {
+      "request_url": "https://web.archive.org/web/20200523235957id_/https://www.kumex.com/v1.5.7/static/js/main.3d5255cd.chunk.js",
+      "issuer_script_reference": "https://www.kumex.com/v1.5.7/static/js/main.3d5255cd.chunk.js",
+      "sha256": "b8dded3292eed6cb7728b97d9820956055833b1ded6c4e50936749764bf7304d",
+      "status": 200
+    }
+  ],
+  "declared_chart_bundle_receipts": [
+    {
+      "declared_reference": "https://www.kumex.com/v1.4.9/static/js/kline.a1d08ab6.chunk.js",
+      "final_url": "https://web.archive.org/web/20200328015835id_/https://www.kumex.com/v1.4.9/static/js/kline.a1d08ab6.chunk.js",
+      "status": 404,
+      "sha256": "3f1fb9fae270429a231118a3d815f8fb2fdb06c8390ca2d0a52b47000eff2425",
+      "json_index": null
+    },
+    {
+      "declared_reference": "https://www.kumex.com/v1.4.9/static/js/kline.a1d08ab6.chunk.js",
+      "final_url": "https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Fwww.kumex.com%2Fv1.4.9%2Fstatic%2Fjs%2Fkline.a1d08ab6.chunk.js&output=json&from=2020&to=2020&limit=12",
+      "status": 200,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "json_index": []
+    },
+    {
+      "declared_reference": "https://www.kumex.com/v1.5.3/static/js/kline.d15403af.chunk.js",
+      "final_url": "https://web.archive.org/web/20200502155744id_/https://www.kumex.com/v1.5.3/static/js/kline.d15403af.chunk.js",
+      "status": 404,
+      "sha256": "fa4dc97d34e229c1857b17ec2ac86872804f3413e24353faab209ce665b87016",
+      "json_index": null
+    },
+    {
+      "declared_reference": "https://www.kumex.com/v1.5.3/static/js/kline.d15403af.chunk.js",
+      "final_url": "https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Fwww.kumex.com%2Fv1.5.3%2Fstatic%2Fjs%2Fkline.d15403af.chunk.js&output=json&from=2020&to=2020&limit=12",
+      "status": 200,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "json_index": []
+    },
+    {
+      "declared_reference": "https://www.kumex.com/v1.5.7/static/js/kline.bc6a7930.chunk.js",
+      "final_url": "https://web.archive.org/web/20200519221113id_/https://www.kumex.com/v1.5.7/static/js/kline.bc6a7930.chunk.js",
+      "status": 404,
+      "sha256": "bb949bf5a86f23945882ebb3b0ea4ec0d0e577ffb410c08ff63785e6d8ab624e",
+      "json_index": null
+    },
+    {
+      "declared_reference": "https://www.kumex.com/v1.5.7/static/js/kline.bc6a7930.chunk.js",
+      "final_url": "https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Fwww.kumex.com%2Fv1.5.7%2Fstatic%2Fjs%2Fkline.bc6a7930.chunk.js&output=json&from=2020&to=2020&limit=12",
+      "status": 200,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "json_index": []
+    }
+  ],
+  "required": "Exact author configuration and Python installation, causal legacy Kitchen response and 5-minute native quote/print state, and identifiable order acceptance, fills, fees and funding through a close.",
+  "reproduction": "Run python verify_kumex_round121.py from retained Round121 scratch. The verifier validates archived source, Git blob hashes and issuer candle receipts with no network or trading calls.",
+  "input_sha256": {
+    "dated-public-source-index.json": "471e99ed64976ddbe1e7ef271bfaa4058352e96c9ef080efa96690b5494173f3",
+    "official-source-and-ui-receipts.json": "d01507104a5e4d6b9b9597b6e719044bef291824924e3a40543cffc2d3d2e501",
+    "issuer-2020-query-receipts.json": "d12cec825a28df82a71a10ef88b8033c769ab90ff1f2939433d6f5e648f5c03d",
+    "legacy-ui-script-receipts.json": "8b3550df972d9304e1cba5614090f373a1d2634cd7b146ecbd3d99c22a22a444",
+    "legacy-kline-chunks-receipts.json": "6530774ce991e99df3f09b56547abcac4a36a331e2b3d2f390374e513382fce2"
+  }
+}

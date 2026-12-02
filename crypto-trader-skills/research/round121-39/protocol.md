@@ -1,0 +1,5 @@
+# FMZ #39 November and December 2021 spot routes
+
+Fix the unused November 1, 2021 UTC session before archive retrieval. Include Binance, Huobi and OKEx ETH/USDT and BTC/USDT pairs previously screened on other dates. Add Bitfinex, Gate.io, Kraken and FTX paired USDT spot routes subject to provider availability. Test the direct ETH/BTC spot markets on those venues and Coinbase, Bitstamp and Poloniex. On December 1, reuse the signed-local Round120 quote captures and test routes containing a new direct venue or paired venue only.
+
+For all routes, require distinct direct and paired venues and both USDT markets in the same spot account. Retain the exact strictly-greater-than 0.0007 BTC-per-ETH gate and the authored 0.1 ETH order size. Use the prior pinned 500 ms receive-time test, union of BBO event times, and five-second venue/receive sensitivity. Read only public first-day archives. Preserve an overall 290,000,000-byte compressed download cap including partial files, and a 35,000,000-byte maximum per capture. Do not assume native depth, filled quantity, fees or settlement based on a quote screen.

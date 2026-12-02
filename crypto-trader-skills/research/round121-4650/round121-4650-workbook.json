@@ -1,0 +1,54 @@
+{
+  "coverage": [
+    [
+      4650,
+      "Tested · One BTC author-rule maker cycle",
+      "The May 2023 model verifies one BTC maker cycle with signed trade-through on both limits and modeled funding. Closed drawdown was zero. Sampled marked net drawdown was 1,244.50 USDT (2.40%). The saved FMZ run and ETH remain separate scopes."
+    ]
+  ],
+  "results": [
+    {
+      "id": 4650,
+      "period": "2023-05-01 to 2023-05-04 UTC",
+      "group": "Pine v4 / author rule model",
+      "market": "Binance USD-M BTCUSDT perpetual",
+      "quote_currency": "USDT",
+      "exit": "Full-size passive take-profit after signed trade-through",
+      "trades": 1,
+      "unsettled": 0,
+      "gross_wins": 1,
+      "fee_wins": 1,
+      "net_wins": 1,
+      "gross": 2499.8524,
+      "fees": 20.4982868,
+      "after_fees": 2479.3541132,
+      "execution": 0.0,
+      "funding": -14.297398500633026,
+      "net": 2465.056714699367,
+      "gross_dd": 0.0,
+      "fee_dd": 0.0,
+      "net_dd": 0.0,
+      "net_dd_pct": 0.0,
+      "realized_gross": 2499.8524,
+      "realized_after_fees": 2479.3541132,
+      "realized_net": 2465.056714699367,
+      "archive_interval": "1h, 1m and signed events",
+      "interval": "1d",
+      "pine_source_version": 4,
+      "order_family": "Resting limit and protective stop",
+      "repairs": "Author-host zero-size exit behavior modeled"
+    }
+  ],
+  "source_cycle_sha256": "0247d54d1b9894566e7d1882c5ec45d8798446b2d946adced5fdcf0de0011f7b",
+  "closed_drawdown_usdt": 0,
+  "sampled_marked_drawdown": {
+    "gross_usdt": 1237.29588097048,
+    "after_fees_usdt": 1237.29588097048,
+    "net_usdt": 1244.5014629726234,
+    "net_peak_fraction": 0.024022201070456998
+  },
+  "marked_samples": 3077,
+  "modeled_margin_rate": 0.1,
+  "starting_equity_usdt": 50000.0,
+  "scope": "Counterfactual offline fills at limit prices. Standard maker fee and minute-opening settlement marks. Original hosted FMZ execution and an ETH test were outside this scored window."
+}

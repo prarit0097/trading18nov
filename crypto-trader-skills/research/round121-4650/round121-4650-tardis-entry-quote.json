@@ -1,0 +1,52 @@
+{
+  "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2023/05/01/BTCUSDT.csv.gz",
+  "archive_sha256": "eee7727855b53069965a42e505af2206b4bf83f57f80c15747e88d295446b8a8",
+  "archives_are_sampled_day_partition_utc": true,
+  "samples": {
+    "signal_start": {
+      "prior_by_receipt": null,
+      "next_by_receipt": {
+        "exchange": "binance-futures",
+        "symbol": "BTCUSDT",
+        "timestamp": "1682899200597000",
+        "local_timestamp": "1682899200750832",
+        "ask_amount": "0.01",
+        "ask_price": "29220.8",
+        "bid_price": "29219.5",
+        "bid_amount": "0.37",
+        "exchange_utc": "2023-05-01T00:00:00.597000+00:00",
+        "receipt_utc": "2023-05-01T00:00:00.750832+00:00",
+        "receipt_offset_from_anchor_us": 750832
+      }
+    },
+    "entry_witness": {
+      "prior_by_receipt": {
+        "exchange": "binance-futures",
+        "symbol": "BTCUSDT",
+        "timestamp": "1682968540161000",
+        "local_timestamp": "1682968540624564",
+        "ask_amount": "0.6",
+        "ask_price": "27860.2",
+        "bid_price": "27860.1",
+        "bid_amount": "0.001",
+        "exchange_utc": "2023-05-01T19:15:40.161000+00:00",
+        "receipt_utc": "2023-05-01T19:15:40.624564+00:00",
+        "receipt_offset_from_anchor_us": -64436
+      },
+      "next_by_receipt": {
+        "exchange": "binance-futures",
+        "symbol": "BTCUSDT",
+        "timestamp": "1682968540308000",
+        "local_timestamp": "1682968540758601",
+        "ask_amount": "0.269",
+        "ask_price": "27842.2",
+        "bid_price": "27842.1",
+        "bid_amount": "2.846",
+        "exchange_utc": "2023-05-01T19:15:40.308000+00:00",
+        "receipt_utc": "2023-05-01T19:15:40.758601+00:00",
+        "receipt_offset_from_anchor_us": 69601
+      }
+    }
+  },
+  "qualification": "Entry is a passive maker limit activated far below the first available ask. Entry execution witness is the Binance signed sell-through print, not a claim that this limit appeared on historical market bids. No May 3 quote was used for the passive take."
+}
