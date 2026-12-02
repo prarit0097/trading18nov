@@ -1,0 +1,32 @@
+{
+  "round": 146,
+  "coverage": [
+    [358, "Pending · 2019 FMEX SDK fixture sources checked", "GoEx market data tests make live calls and retain no capture. The official API examples do not supply 2019 native inverse book or trade data. The November 2019 FMEX and FMZ discussion confirms turnover-based maker rebate intent. A dated fill and attributable mining credit are still missing."],
+    [359, "Pending · 2019 FMEX SDK fixture sources checked", "GoEx market data tests make live calls and retain no capture. The November 2019 FMEX and FMZ discussion confirms the ranking preference for unoccupied and farther levels. A sequenced inverse book, timed cover, and attributable mining credit are still missing."]
+  ],
+  "results": [],
+  "legacy_sdk": {
+    "release": "v1.0.11",
+    "release_source_tree": {"url":"https://api.github.com/repos/nntaoli-project/GoEx/contents/fmex?ref=v1.0.11","sha256":"6e12958519dbb68db68ec644834c2fb259332971cdd21227cd8b789d9d0449b5"},
+    "release_rest_test": {"url":"https://raw.githubusercontent.com/nntaoli-project/GoEx/v1.0.11/fmex/fmex_swap_test.go","sha256":"a454f746d7373bb883e0500e487877bf43491a2289342bd121389367b04042a3","behavior":"Calls GetFutureDepth and GetTrades and prints their current results. No saved responses."},
+    "release_websocket_test": {"url":"https://raw.githubusercontent.com/nntaoli-project/GoEx/v1.0.11/fmex/fmex_ws_test.go","sha256":"a099f2373876174234462c5554652f8c30ed8662e5f229b0a084986cb95539e1","behavior":"Prints ticker, book and trade callbacks while subscribed. No saved frames."},
+    "first_websocket_test": {"url":"https://raw.githubusercontent.com/nntaoli-project/GoEx/d33cc9398514e77ee74b95fe5e28d70dece578bf/fmex/fmex_ws_test.go","sha256":"8078c89f3c212828d47ff5324f3f600e0791e23948a9237ddbb335935c30b503","commit_author_time":"2019-10-22T06:52:09Z"},
+    "2019_ci_config": {"url":"https://raw.githubusercontent.com/nntaoli-project/GoEx/59b361522394e101ccd7555106c32f93e1c5e263/.travis.yml","sha256":"29586009582ccb20600972e5c64642dbbe95af3d9d6144e949f4e699e8a64772","script":"true"},
+    "2019_ci_checks": {"url":"https://api.github.com/repos/nntaoli-project/GoEx/commits/59b361522394e101ccd7555106c32f93e1c5e263/check-runs","sha256":"e83cfac35507982a40cfeb776ce85aa0367e7646f81fe857df4a6c841ea8a170","count":0},
+    "2019_ci_statuses": {"url":"https://api.github.com/repos/nntaoli-project/GoEx/commits/59b361522394e101ccd7555106c32f93e1c5e263/status","sha256":"38b1e345a77841f25ae8baf45d215b480f1698d59a0360c9ca6e567cd5ca16f2","count":0}
+  },
+  "other_developer_tests": [
+    {"url":"https://raw.githubusercontent.com/ftfan/fmex-sdk/46b31eb0b812eab265e5e693f9afa0d594188faa/tests/index.ts","sha256":"9db88fe7f81ca394898a9aade1c53e467fe53722cd5b14e86daa2b8dda39f86d","finding":"Logs live results without a response cassette."},
+    {"url":"https://raw.githubusercontent.com/haolen-arb/fmex-api/e27565b0ef217d53e9d59a11eaba23e4be2943a6/test.js","sha256":"d58e093e6701d370b7bb9a743ff853205652b21955fbf22b85b84d8e2cf9d2e6","finding":"Logs the live getTrade result. No response cassette."}
+  ],
+  "issuer_public_examples": [
+    {"url":"https://raw.githubusercontent.com/FCoinCommunity/fmex-api-doc/0b3f4a01d0811afbf878fd0d2bd94cf6aa4723f9/source/includes/en/_markets.md","sha256":"072379fcda0e666c56d445f3b31088b67590015bd11db177c5bdfdc8cb79b8f9","finding":"Both depth and trade examples contain ETHBTC and 2018 clocks. Depth shows a lone sequence value of 120."},
+    {"url":"https://raw.githubusercontent.com/FCoinCommunity/fmex-api-doc/0b3f4a01d0811afbf878fd0d2bd94cf6aa4723f9/source/includes/en/_ws.md","sha256":"e868f4a92a3f2f6f70d5bcccc4c5fed249c0d0b3c80bb7b2088fdb6167a88e90","finding":"BTCUSD_P order and position examples contain February 2020 clocks, and are not matching 2019 trade or reward receipts."}
+  ],
+  "2019_reward_context": {
+    "url":"https://news.marsbit.co/20191108203346984184.html",
+    "display_date":"2019-11-08",
+    "finding":"The contemporaneous FT Community interview with the FMZ COO describes growing maker turnover rebates and an unoccupied-level and distance priority for ranking. It supplies no per-order credit, configured coefficient, or whole reward formula.",
+    "plan_heading_boundary":"The FCoin homepage index counts two occurrences of an unlinked referendum-result and implementation-plan heading. The previously documented linked November 4 referendum remains a separate notice."
+  }
+}
