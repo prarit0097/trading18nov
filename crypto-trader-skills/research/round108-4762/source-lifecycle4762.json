@@ -1,0 +1,206 @@
+{
+  "strategy_id": 4762,
+  "coverage": [
+    [
+      4762,
+      "Pending · 796 target depends on execution price and order state",
+      "The original source was replayed over 52 signed prints in three conditional fixtures. A buy at the snapshot ask reaches a target print. A buy at the source cap does not. An externally cancelled target also makes the source log success with the long still open. Entry/target acceptance and actual position changes remain unverified."
+    ]
+  ],
+  "results": [],
+  "evidence": {
+    "source_sha256": "fc2225faba6f0edda82124c2553d88f1fb0521e9c49f5232c5524b35f19938b3",
+    "trades_sha256": "451553110ef8a943cc425de94d3157a7e8c2cd0d39fb870e766c7f1493b99225",
+    "prior_evidence_sha256": "dccc7fed04e4533bd1151025fe52480051765cf24a6d05aac2dd2bd34cd3865a"
+  },
+  "observed_quotes": {
+    "utc": "2014-08-29T17:49:06Z",
+    "top_ask": "508.5000",
+    "top_bid": "508.2600"
+  },
+  "admitted_prints": 52,
+  "entry_limit_sensitivity": [
+    {
+      "entry": "508.5000",
+      "stop": "507.9915",
+      "target": "509.5170",
+      "first_strict_buy_through_original_limit": "464478",
+      "first_strict_buy_through_outward_cent": "464478",
+      "stop_print": null
+    },
+    {
+      "entry": "508.5100",
+      "stop": "508.0014",
+      "target": "509.5270",
+      "first_strict_buy_through_original_limit": "464478",
+      "first_strict_buy_through_outward_cent": "464478",
+      "stop_print": null
+    },
+    {
+      "entry": "508.5200",
+      "stop": "508.0114",
+      "target": "509.5370",
+      "first_strict_buy_through_original_limit": "464478",
+      "first_strict_buy_through_outward_cent": "464478",
+      "stop_print": null
+    },
+    {
+      "entry": "508.5300",
+      "stop": "508.0214",
+      "target": "509.5470",
+      "first_strict_buy_through_original_limit": "464478",
+      "first_strict_buy_through_outward_cent": "464479",
+      "stop_print": null
+    },
+    {
+      "entry": "508.5400",
+      "stop": "508.0314",
+      "target": "509.5570",
+      "first_strict_buy_through_original_limit": "464479",
+      "first_strict_buy_through_outward_cent": "464479",
+      "stop_print": null
+    },
+    {
+      "entry": "508.5500",
+      "stop": "508.0414",
+      "target": "509.5671",
+      "first_strict_buy_through_original_limit": "464479",
+      "first_strict_buy_through_outward_cent": "464479",
+      "stop_print": null
+    },
+    {
+      "entry": "508.5600",
+      "stop": "508.0514",
+      "target": "509.5771",
+      "first_strict_buy_through_original_limit": "464479",
+      "first_strict_buy_through_outward_cent": "464479",
+      "stop_print": null
+    },
+    {
+      "entry": "508.5700",
+      "stop": "508.0614",
+      "target": "509.5871",
+      "first_strict_buy_through_original_limit": "464479",
+      "first_strict_buy_through_outward_cent": null,
+      "stop_print": null
+    },
+    {
+      "entry": "508.5800",
+      "stop": "508.0714",
+      "target": "509.5971",
+      "first_strict_buy_through_original_limit": null,
+      "first_strict_buy_through_outward_cent": null,
+      "stop_print": null
+    },
+    {
+      "entry": "508.5900",
+      "stop": "508.0814",
+      "target": "509.6071",
+      "first_strict_buy_through_original_limit": null,
+      "first_strict_buy_through_outward_cent": null,
+      "stop_print": null
+    },
+    {
+      "entry": "508.6000",
+      "stop": "508.0914",
+      "target": "509.6172",
+      "first_strict_buy_through_original_limit": null,
+      "first_strict_buy_through_outward_cent": null,
+      "stop_print": null
+    }
+  ],
+  "traces": [
+    {
+      "entry": "508.5000",
+      "externally_removed_target": false,
+      "source_counter": 1,
+      "terminal_btc": 0,
+      "target_fill_counterfactual": {
+        "tid": "464478",
+        "print_price": "509.55",
+        "target": "509.5170"
+      },
+      "calls": [
+        {
+          "utc": "2014-08-29T17:49:06.000Z",
+          "event": "buy_request_and_conditional_fill",
+          "limit": "508.6000",
+          "modeling_price": "508.5000"
+        },
+        {
+          "utc": "2014-08-29T17:49:08.000Z",
+          "event": "close_limit_intent",
+          "raw_price": "509.5170",
+          "amount": 1
+        },
+        {
+          "utc": "2014-08-29T18:28:05.000Z",
+          "event": "conditional_fill_at_standing_limit",
+          "tid": "464478"
+        },
+        {
+          "utc": "2014-08-29T18:28:05.000Z",
+          "event": "source_reports_success",
+          "still_open_btc": 0
+        }
+      ]
+    },
+    {
+      "entry": "508.6000",
+      "externally_removed_target": false,
+      "source_counter": 0,
+      "terminal_btc": 1,
+      "target_fill_counterfactual": null,
+      "calls": [
+        {
+          "utc": "2014-08-29T17:49:06.000Z",
+          "event": "buy_request_and_conditional_fill",
+          "limit": "508.6000",
+          "modeling_price": "508.6000"
+        },
+        {
+          "utc": "2014-08-29T17:49:08.000Z",
+          "event": "close_limit_intent",
+          "raw_price": "509.6172",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "entry": "508.5000",
+      "externally_removed_target": true,
+      "source_counter": 1,
+      "terminal_btc": 1,
+      "target_fill_counterfactual": null,
+      "calls": [
+        {
+          "utc": "2014-08-29T17:49:06.000Z",
+          "event": "buy_request_and_conditional_fill",
+          "limit": "508.6000",
+          "modeling_price": "508.5000"
+        },
+        {
+          "utc": "2014-08-29T17:49:08.000Z",
+          "event": "close_limit_intent",
+          "raw_price": "509.5170",
+          "amount": 1
+        },
+        {
+          "utc": "2014-08-29T17:49:09.000Z",
+          "event": "external_cancel_fixture"
+        },
+        {
+          "utc": "2014-08-29T17:49:10.000Z",
+          "event": "source_reports_success",
+          "still_open_btc": 1
+        }
+      ]
+    }
+  ],
+  "scope": "The genuine starting book and printed Last sequence constrain order conditions. The quote-validity stub after startup has no measured execution book. Account, order acknowledgment, 0 ms entry, resting order survival, and cancellation are scenario inputs rather than observed exchange events.",
+  "references": [
+    "https://www.fmz.com/strategy/3648",
+    "https://www.fmz.com/digest-topic/6215",
+    "https://www.fmz.com/bbs-topic/5447"
+  ]
+}

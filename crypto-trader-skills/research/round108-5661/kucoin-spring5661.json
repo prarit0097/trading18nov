@@ -1,0 +1,141 @@
+{
+  "strategy_id": 5661,
+  "sessions": [
+    {
+      "date_utc": "2024-04-01",
+      "input": {
+        "date_utc": "2024-04-01",
+        "url": "https://datasets.tardis.dev/v1/kucoin-futures/trades/2024/04/01/XBTUSDTM.csv.gz",
+        "file": "2024-04-01.csv.gz",
+        "bytes": 1890993,
+        "sha256": "272416074df403cffaa4fdbd4e3e8d034770c0cb62c653d7382e23459ce18542"
+      },
+      "market_validation": {
+        "rows": 156524,
+        "event_outside_session": 0,
+        "event_after_receipt": 0,
+        "nonempty_five_minute_buckets": 288,
+        "same_session_warmup_buckets": 30
+      },
+      "causal_prefixes": 678,
+      "above_upper": 0,
+      "below_lower": 0,
+      "chronological_long_entry_and_exit_pairs": 0,
+      "one_common_valve_distinct_boundary_long_candidates": 0,
+      "first_above_upper": null,
+      "first_below_lower": null,
+      "first_paired_long": null,
+      "negative_size_short_exit_controls": 0,
+      "first_negative_size_exit": null,
+      "closest_upper_gap_usdt": "-8",
+      "closest_lower_gap_usdt": "8.8"
+    },
+    {
+      "date_utc": "2024-05-01",
+      "input": {
+        "date_utc": "2024-05-01",
+        "url": "https://datasets.tardis.dev/v1/kucoin-futures/trades/2024/05/01/XBTUSDTM.csv.gz",
+        "file": "2024-05-01.csv.gz",
+        "bytes": 4697795,
+        "sha256": "3797017edc4ecd87a36597f9e3b70d9baa82ae233620324bedaab201124dbed0"
+      },
+      "market_validation": {
+        "rows": 403236,
+        "event_outside_session": 0,
+        "event_after_receipt": 0,
+        "nonempty_five_minute_buckets": 288,
+        "same_session_warmup_buckets": 30
+      },
+      "causal_prefixes": 1658,
+      "above_upper": 82,
+      "below_lower": 1,
+      "chronological_long_entry_and_exit_pairs": 0,
+      "one_common_valve_distinct_boundary_long_candidates": 0,
+      "first_above_upper": {
+        "utc": "2024-05-01T11:00:00.839445+00:00",
+        "boundary_utc": "2024-05-01T11:00:00+00:00",
+        "truncated_price": 57783,
+        "raw_price": "57783.5",
+        "lower": "56804.9",
+        "upper": "57781.4",
+        "width": "0.008521961176859712"
+      },
+      "first_below_lower": {
+        "utc": "2024-05-01T07:05:00.483558+00:00",
+        "boundary_utc": "2024-05-01T07:05:00+00:00",
+        "truncated_price": 59312,
+        "raw_price": "59312.8",
+        "lower": "59312.5",
+        "upper": "60335.9",
+        "width": "0.00855339478003886"
+      },
+      "first_paired_long": null,
+      "negative_size_short_exit_controls": 82,
+      "first_negative_size_exit": {
+        "witness": {
+          "utc": "2024-05-01T11:00:00.839445+00:00",
+          "boundary_utc": "2024-05-01T11:00:00+00:00",
+          "truncated_price": 57783,
+          "raw_price": "57783.5",
+          "lower": "56804.9",
+          "upper": "57781.4",
+          "width": "0.008521961176859712"
+        },
+        "call": [
+          [
+            "XBTUSDTM",
+            "buy",
+            3,
+            -1,
+            57783
+          ]
+        ]
+      },
+      "closest_upper_gap_usdt": "23.9",
+      "closest_lower_gap_usdt": "-0.5"
+    },
+    {
+      "date_utc": "2024-06-01",
+      "input": {
+        "date_utc": "2024-06-01",
+        "url": "https://datasets.tardis.dev/v1/kucoin-futures/trades/2024/06/01/XBTUSDTM.csv.gz",
+        "file": "2024-06-01.csv.gz",
+        "bytes": 550874,
+        "sha256": "ab6abf60ac712045aa50d42d03ff347dc5fadb70377292ef52f1447d2e41bad0"
+      },
+      "market_validation": {
+        "rows": 49136,
+        "event_outside_session": 0,
+        "event_after_receipt": 0,
+        "nonempty_five_minute_buckets": 288,
+        "same_session_warmup_buckets": 30
+      },
+      "causal_prefixes": 173,
+      "above_upper": 0,
+      "below_lower": 0,
+      "chronological_long_entry_and_exit_pairs": 0,
+      "one_common_valve_distinct_boundary_long_candidates": 0,
+      "first_above_upper": null,
+      "first_below_lower": null,
+      "first_paired_long": null,
+      "negative_size_short_exit_controls": 0,
+      "first_negative_size_exit": null,
+      "closest_upper_gap_usdt": "-0.1",
+      "closest_lower_gap_usdt": "0"
+    }
+  ],
+  "results": [],
+  "coverage": [
+    [
+      5661,
+      "Pending \u00b7 three more KuCoin sessions show no valid paired signals",
+      "April through June 2024 produced no long entry and later exit under one fixed valve. In May, 82 held-short exit probes pass a negative position quantity directly to the buy order. Exact original configuration, order semantics and a completed lifecycle remain unverified."
+    ]
+  ],
+  "references": [
+    "https://www.fmz.com/strategy/207155",
+    "https://docs.tardis.dev/historical-data-details/kucoin-futures",
+    "https://www.kucoin.com/docs-new/rest/futures-trading/orders/add-order"
+  ],
+  "scope": "Paired first-second price conditions only. The long entry valve is strict. The exit must not open a second sell immediately. The unchanged short exit passes the signed negative position as order size. No order placement or fill is modeled here."
+}
