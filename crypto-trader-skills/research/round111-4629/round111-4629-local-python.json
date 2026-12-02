@@ -1,0 +1,28 @@
+{
+  "id": 4629,
+  "results": [],
+  "coverage": [
+    [
+      4629,
+      "Pending · Dated FMZ local Python host rejects the raw order signature",
+      "The October 2021 public FMZ Python backtest module exports json under its documented import style. Its Go dispatcher forwards four raw arguments to IO, which accepts only a key and one value. The local engine cannot reproduce that order call. The production timestamp handoff, original startup and order fills remain unverified."
+    ]
+  ],
+  "source_urls": {
+    "repository_revision": "https://github.com/fmzquant/backtest_python/commit/2cee715cd7ffd31ab9ebf77ba88132e96cb7bfc1",
+    "current_user_guide": "https://www.fmz.com/user-guide/writing-strategies/built-in-libraries",
+    "strategy": "https://www.fmz.com/strategy/322094"
+  },
+  "local_host_commit_date": "2021-10-13T10:38:06Z",
+  "source_digests": {
+    "fmz.py": "142b87fee114576f84563637812cbcdfc7ac7b636dfb81518f2ebd413f08505f",
+    "README.md": "81db984cb7e704808c77d93afd18cec38aa7e9562d5ddb7db9bbcc2e71515112"
+  },
+  "strategy_pinned_sha256": "68054f6cd423202ba1912c49a4c5626c734f2d9327eaab8e6841e66244e62bd6",
+  "local_host_io_definition_line": 720,
+  "local_io_signature": "(self, k, v=0)",
+  "raw_io_binding_failure": "too many positional arguments",
+  "original_four_argument_io_calls_via_go": 1,
+  "json_scope": "The public local module imports json and defines no __all__. Its own README's wildcard import makes that public name available. The contemporary deployed production runner was not inspected.",
+  "scope": "Static source and Python signature validation only. The engine was not imported or run, and no exchange requests were sent."
+}

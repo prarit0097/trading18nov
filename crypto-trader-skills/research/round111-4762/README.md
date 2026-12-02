@@ -1,0 +1,5 @@
+# Original 796 reversal market evidence
+
+The earliest source requires a 796 adapter and sizes the entry at 0.1 BTC. The earlier snapshot displayed 0.11 BTC at or below the source's $509.21 limit. A hypothetical sweep at the displayed asks gives an average of $509.155. In this scenario the observed signed buys clear the $510.1733 take-profit level before the first observed stop print. The source waits for a reported close before it doubles the covered quantity. The archive lacks accepted orders, resulting positions and the earlier interval before the signed sample.
+
+Use check_4762_public.py in scratch to repeat the public route checks. For the older default calculation, use verify_4762_older_reversal.py with --archive-root pointing to the scratch folder holding Round 65, 107 and 108 inputs, --research to the repository research folder, and --output to a scratch report. The verifier checks all four file hashes. The prior report and reproduction notes record the source and market captures. [Round 108 strategy and tape notes](../round108-4762/README.md) · [Original 796 strategy](https://www.fmz.com/strategy/3648)

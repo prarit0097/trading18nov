@@ -1,0 +1,940 @@
+{
+  "id": 5661,
+  "market": "ETHUSDTM",
+  "date_utc": "2024-08-01",
+  "results": [],
+  "coverage": [
+    [
+      5661,
+      "Pending · August earlier short requests cross dated bids",
+      "Both earlier ETHUSDTM sell witnesses cross visible one-lot bids at 100 ms. All ten hypothetical buys miss the immediate ask, and 536 shared contracts later trade through their limit on the sell-aggressor tape. All thirteen held-long exits cross. Original polls, order admission and filled positions remain unverified."
+    ]
+  ],
+  "prior_signal_sha256": "d0ccf9ec81259e9d16f52ce200875d0e965fef4ca53ef6dccbf977358acefa27",
+  "source_document_sha256": "e307a45a73eb6d86b29c69c00161a9961068133405bb0dfacf40942184dc1559",
+  "source_python_sha256": "d08a1886a3f7ef568d1e8a1ad575cb9bfcf8079e0846139602102fb1b484cb06",
+  "quote_source": "https://datasets.tardis.dev/v1/kucoin-futures/quotes/2024/08/01/ETHUSDTM.csv.gz",
+  "quote_sha256": "6ffacd6a0bdf3c635ff7d48426bf7a7bfa9b4e1c871f64b68d41cfb56fdf57d7",
+  "trades_sha256": "a5222d8a6bcfdc7c11ef5533c6ed305a5c48aab23f88e8fb6968f569458ff7e8",
+  "quote_audit": {
+    "rows": 3611331,
+    "event_after_receipt": 0,
+    "missing_or_crossed_bbo": 0,
+    "unique_model_arrival_times": 24,
+    "valid_bbo_by_arrival": 24
+  },
+  "trade_audit": {
+    "rows": 235900,
+    "event_outside_session": 0,
+    "event_after_receipt": 0,
+    "nonempty_five_minute_buckets": 288,
+    "same_session_warmup_buckets": 30
+  },
+  "candidate_valve_for_diagnostic": "0.003451251078515974",
+  "eligible_prior_short_prefixes": 17,
+  "immediate_quote_summary": {
+    "earliest_eligible_short": {
+      "crosses_visible_one_lot": 1
+    },
+    "minimum_threshold_earlier_short": {
+      "crosses_visible_one_lot": 1
+    },
+    "hypothetical_flat_long": {
+      "does_not_cross_visible_one_lot": 10
+    },
+    "hypothetical_held_long_exit": {
+      "crosses_visible_one_lot": 13
+    }
+  },
+  "requests": [
+    {
+      "role": "earliest_eligible_short",
+      "observed_utc": "2024-08-01T08:00:00.148240+00:00",
+      "model_arrival_utc": "2024-08-01T08:00:00.248240+00:00",
+      "source_order": [
+        "ETHUSDTM",
+        "sell",
+        3.0,
+        1,
+        3166
+      ],
+      "quote": {
+        "event_utc": "2024-08-01T08:00:00.182000+00:00",
+        "receipt_utc": "2024-08-01T08:00:00.187014+00:00",
+        "age_us": 61226,
+        "bid": "3166.9",
+        "ask": "3166.91",
+        "bid_lots": 840,
+        "ask_lots": 1666
+      },
+      "immediate_quote_result": "crosses_visible_one_lot",
+      "positive_size_on_one_lot_grid": true,
+      "integer_limit_on_0_01_grid": true,
+      "gtc_witness_window_end_utc": "2024-08-01T09:10:00.765493+00:00",
+      "gtc_at_limit_contracts": 0,
+      "gtc_through_limit_contracts": 91615,
+      "first_gtc_through": {
+        "event_utc": "2024-08-01T08:00:08.960000+00:00",
+        "receipt_utc": "2024-08-01T08:00:08.965550+00:00",
+        "id": "1733920125822",
+        "price": "3166.14",
+        "contracts": 3,
+        "reported_aggressor_side": "buy"
+      }
+    },
+    {
+      "role": "minimum_threshold_earlier_short",
+      "observed_utc": "2024-08-01T08:35:00.363740+00:00",
+      "model_arrival_utc": "2024-08-01T08:35:00.463740+00:00",
+      "source_order": [
+        "ETHUSDTM",
+        "sell",
+        3.0,
+        1,
+        3181
+      ],
+      "quote": {
+        "event_utc": "2024-08-01T08:35:00.457000+00:00",
+        "receipt_utc": "2024-08-01T08:35:00.461790+00:00",
+        "age_us": 1950,
+        "bid": "3181.72",
+        "ask": "3181.73",
+        "bid_lots": 119,
+        "ask_lots": 1046
+      },
+      "immediate_quote_result": "crosses_visible_one_lot",
+      "positive_size_on_one_lot_grid": true,
+      "integer_limit_on_0_01_grid": true,
+      "gtc_witness_window_end_utc": "2024-08-01T09:10:00.765493+00:00",
+      "gtc_at_limit_contracts": 346,
+      "gtc_through_limit_contracts": 20092,
+      "first_gtc_through": {
+        "event_utc": "2024-08-01T08:35:04.457000+00:00",
+        "receipt_utc": "2024-08-01T08:35:04.463567+00:00",
+        "id": "1733923175807",
+        "price": "3181.73",
+        "contracts": 3,
+        "reported_aggressor_side": "buy"
+      }
+    },
+    {
+      "role": "hypothetical_flat_long",
+      "observed_utc": "2024-08-01T09:10:00.665493+00:00",
+      "model_arrival_utc": "2024-08-01T09:10:00.765493+00:00",
+      "source_order": [
+        "ETHUSDTM",
+        "buy",
+        3.0,
+        1,
+        3187
+      ],
+      "quote": {
+        "event_utc": "2024-08-01T09:10:00.760000+00:00",
+        "receipt_utc": "2024-08-01T09:10:00.765146+00:00",
+        "age_us": 347,
+        "bid": "3187.23",
+        "ask": "3187.24",
+        "bid_lots": 2412,
+        "ask_lots": 1
+      },
+      "immediate_quote_result": "does_not_cross_visible_one_lot",
+      "positive_size_on_one_lot_grid": true,
+      "integer_limit_on_0_01_grid": true,
+      "gtc_witness_window_end_utc": "2024-08-01T09:15:00+00:00",
+      "gtc_at_limit_contracts": 0,
+      "gtc_through_limit_contracts": 536,
+      "first_gtc_through": {
+        "event_utc": "2024-08-01T09:11:05.708000+00:00",
+        "receipt_utc": "2024-08-01T09:11:05.735908+00:00",
+        "id": "1733926144725",
+        "price": "3186.99",
+        "contracts": 48,
+        "reported_aggressor_side": "sell"
+      }
+    },
+    {
+      "role": "hypothetical_flat_long",
+      "observed_utc": "2024-08-01T09:10:00.665688+00:00",
+      "model_arrival_utc": "2024-08-01T09:10:00.765688+00:00",
+      "source_order": [
+        "ETHUSDTM",
+        "buy",
+        3.0,
+        1,
+        3187
+      ],
+      "quote": {
+        "event_utc": "2024-08-01T09:10:00.760000+00:00",
+        "receipt_utc": "2024-08-01T09:10:00.765146+00:00",
+        "age_us": 542,
+        "bid": "3187.23",
+        "ask": "3187.24",
+        "bid_lots": 2412,
+        "ask_lots": 1
+      },
+      "immediate_quote_result": "does_not_cross_visible_one_lot",
+      "positive_size_on_one_lot_grid": true,
+      "integer_limit_on_0_01_grid": true,
+      "gtc_witness_window_end_utc": "2024-08-01T09:15:00+00:00",
+      "gtc_at_limit_contracts": 0,
+      "gtc_through_limit_contracts": 536,
+      "first_gtc_through": {
+        "event_utc": "2024-08-01T09:11:05.708000+00:00",
+        "receipt_utc": "2024-08-01T09:11:05.735908+00:00",
+        "id": "1733926144725",
+        "price": "3186.99",
+        "contracts": 48,
+        "reported_aggressor_side": "sell"
+      }
+    },
+    {
+      "role": "hypothetical_flat_long",
+      "observed_utc": "2024-08-01T09:10:00.665922+00:00",
+      "model_arrival_utc": "2024-08-01T09:10:00.765922+00:00",
+      "source_order": [
+        "ETHUSDTM",
+        "buy",
+        3.0,
+        1,
+        3187
+      ],
+      "quote": {
+        "event_utc": "2024-08-01T09:10:00.760000+00:00",
+        "receipt_utc": "2024-08-01T09:10:00.765146+00:00",
+        "age_us": 776,
+        "bid": "3187.23",
+        "ask": "3187.24",
+        "bid_lots": 2412,
+        "ask_lots": 1
+      },
+      "immediate_quote_result": "does_not_cross_visible_one_lot",
+      "positive_size_on_one_lot_grid": true,
+      "integer_limit_on_0_01_grid": true,
+      "gtc_witness_window_end_utc": "2024-08-01T09:15:00+00:00",
+      "gtc_at_limit_contracts": 0,
+      "gtc_through_limit_contracts": 536,
+      "first_gtc_through": {
+        "event_utc": "2024-08-01T09:11:05.708000+00:00",
+        "receipt_utc": "2024-08-01T09:11:05.735908+00:00",
+        "id": "1733926144725",
+        "price": "3186.99",
+        "contracts": 48,
+        "reported_aggressor_side": "sell"
+      }
+    },
+    {
+      "role": "hypothetical_flat_long",
+      "observed_utc": "2024-08-01T09:10:00.666339+00:00",
+      "model_arrival_utc": "2024-08-01T09:10:00.766339+00:00",
+      "source_order": [
+        "ETHUSDTM",
+        "buy",
+        3.0,
+        1,
+        3187
+      ],
+      "quote": {
+        "event_utc": "2024-08-01T09:10:00.760000+00:00",
+        "receipt_utc": "2024-08-01T09:10:00.765146+00:00",
+        "age_us": 1193,
+        "bid": "3187.23",
+        "ask": "3187.24",
+        "bid_lots": 2412,
+        "ask_lots": 1
+      },
+      "immediate_quote_result": "does_not_cross_visible_one_lot",
+      "positive_size_on_one_lot_grid": true,
+      "integer_limit_on_0_01_grid": true,
+      "gtc_witness_window_end_utc": "2024-08-01T09:15:00+00:00",
+      "gtc_at_limit_contracts": 0,
+      "gtc_through_limit_contracts": 536,
+      "first_gtc_through": {
+        "event_utc": "2024-08-01T09:11:05.708000+00:00",
+        "receipt_utc": "2024-08-01T09:11:05.735908+00:00",
+        "id": "1733926144725",
+        "price": "3186.99",
+        "contracts": 48,
+        "reported_aggressor_side": "sell"
+      }
+    },
+    {
+      "role": "hypothetical_flat_long",
+      "observed_utc": "2024-08-01T09:10:00.666541+00:00",
+      "model_arrival_utc": "2024-08-01T09:10:00.766541+00:00",
+      "source_order": [
+        "ETHUSDTM",
+        "buy",
+        3.0,
+        1,
+        3187
+      ],
+      "quote": {
+        "event_utc": "2024-08-01T09:10:00.760000+00:00",
+        "receipt_utc": "2024-08-01T09:10:00.765146+00:00",
+        "age_us": 1395,
+        "bid": "3187.23",
+        "ask": "3187.24",
+        "bid_lots": 2412,
+        "ask_lots": 1
+      },
+      "immediate_quote_result": "does_not_cross_visible_one_lot",
+      "positive_size_on_one_lot_grid": true,
+      "integer_limit_on_0_01_grid": true,
+      "gtc_witness_window_end_utc": "2024-08-01T09:15:00+00:00",
+      "gtc_at_limit_contracts": 0,
+      "gtc_through_limit_contracts": 536,
+      "first_gtc_through": {
+        "event_utc": "2024-08-01T09:11:05.708000+00:00",
+        "receipt_utc": "2024-08-01T09:11:05.735908+00:00",
+        "id": "1733926144725",
+        "price": "3186.99",
+        "contracts": 48,
+        "reported_aggressor_side": "sell"
+      }
+    },
+    {
+      "role": "hypothetical_flat_long",
+      "observed_utc": "2024-08-01T09:10:00.666866+00:00",
+      "model_arrival_utc": "2024-08-01T09:10:00.766866+00:00",
+      "source_order": [
+        "ETHUSDTM",
+        "buy",
+        3.0,
+        1,
+        3187
+      ],
+      "quote": {
+        "event_utc": "2024-08-01T09:10:00.760000+00:00",
+        "receipt_utc": "2024-08-01T09:10:00.765146+00:00",
+        "age_us": 1720,
+        "bid": "3187.23",
+        "ask": "3187.24",
+        "bid_lots": 2412,
+        "ask_lots": 1
+      },
+      "immediate_quote_result": "does_not_cross_visible_one_lot",
+      "positive_size_on_one_lot_grid": true,
+      "integer_limit_on_0_01_grid": true,
+      "gtc_witness_window_end_utc": "2024-08-01T09:15:00+00:00",
+      "gtc_at_limit_contracts": 0,
+      "gtc_through_limit_contracts": 536,
+      "first_gtc_through": {
+        "event_utc": "2024-08-01T09:11:05.708000+00:00",
+        "receipt_utc": "2024-08-01T09:11:05.735908+00:00",
+        "id": "1733926144725",
+        "price": "3186.99",
+        "contracts": 48,
+        "reported_aggressor_side": "sell"
+      }
+    },
+    {
+      "role": "hypothetical_flat_long",
+      "observed_utc": "2024-08-01T09:10:00.883546+00:00",
+      "model_arrival_utc": "2024-08-01T09:10:00.983546+00:00",
+      "source_order": [
+        "ETHUSDTM",
+        "buy",
+        3.0,
+        1,
+        3187
+      ],
+      "quote": {
+        "event_utc": "2024-08-01T09:10:00.962000+00:00",
+        "receipt_utc": "2024-08-01T09:10:00.967283+00:00",
+        "age_us": 16263,
+        "bid": "3187.23",
+        "ask": "3187.24",
+        "bid_lots": 1591,
+        "ask_lots": 135
+      },
+      "immediate_quote_result": "does_not_cross_visible_one_lot",
+      "positive_size_on_one_lot_grid": true,
+      "integer_limit_on_0_01_grid": true,
+      "gtc_witness_window_end_utc": "2024-08-01T09:15:00+00:00",
+      "gtc_at_limit_contracts": 0,
+      "gtc_through_limit_contracts": 536,
+      "first_gtc_through": {
+        "event_utc": "2024-08-01T09:11:05.708000+00:00",
+        "receipt_utc": "2024-08-01T09:11:05.735908+00:00",
+        "id": "1733926144725",
+        "price": "3186.99",
+        "contracts": 48,
+        "reported_aggressor_side": "sell"
+      }
+    },
+    {
+      "role": "hypothetical_flat_long",
+      "observed_utc": "2024-08-01T09:10:00.883562+00:00",
+      "model_arrival_utc": "2024-08-01T09:10:00.983562+00:00",
+      "source_order": [
+        "ETHUSDTM",
+        "buy",
+        3.0,
+        1,
+        3187
+      ],
+      "quote": {
+        "event_utc": "2024-08-01T09:10:00.962000+00:00",
+        "receipt_utc": "2024-08-01T09:10:00.967283+00:00",
+        "age_us": 16279,
+        "bid": "3187.23",
+        "ask": "3187.24",
+        "bid_lots": 1591,
+        "ask_lots": 135
+      },
+      "immediate_quote_result": "does_not_cross_visible_one_lot",
+      "positive_size_on_one_lot_grid": true,
+      "integer_limit_on_0_01_grid": true,
+      "gtc_witness_window_end_utc": "2024-08-01T09:15:00+00:00",
+      "gtc_at_limit_contracts": 0,
+      "gtc_through_limit_contracts": 536,
+      "first_gtc_through": {
+        "event_utc": "2024-08-01T09:11:05.708000+00:00",
+        "receipt_utc": "2024-08-01T09:11:05.735908+00:00",
+        "id": "1733926144725",
+        "price": "3186.99",
+        "contracts": 48,
+        "reported_aggressor_side": "sell"
+      }
+    },
+    {
+      "role": "hypothetical_flat_long",
+      "observed_utc": "2024-08-01T09:10:00.883581+00:00",
+      "model_arrival_utc": "2024-08-01T09:10:00.983581+00:00",
+      "source_order": [
+        "ETHUSDTM",
+        "buy",
+        3.0,
+        1,
+        3187
+      ],
+      "quote": {
+        "event_utc": "2024-08-01T09:10:00.962000+00:00",
+        "receipt_utc": "2024-08-01T09:10:00.967283+00:00",
+        "age_us": 16298,
+        "bid": "3187.23",
+        "ask": "3187.24",
+        "bid_lots": 1591,
+        "ask_lots": 135
+      },
+      "immediate_quote_result": "does_not_cross_visible_one_lot",
+      "positive_size_on_one_lot_grid": true,
+      "integer_limit_on_0_01_grid": true,
+      "gtc_witness_window_end_utc": "2024-08-01T09:15:00+00:00",
+      "gtc_at_limit_contracts": 0,
+      "gtc_through_limit_contracts": 536,
+      "first_gtc_through": {
+        "event_utc": "2024-08-01T09:11:05.708000+00:00",
+        "receipt_utc": "2024-08-01T09:11:05.735908+00:00",
+        "id": "1733926144725",
+        "price": "3186.99",
+        "contracts": 48,
+        "reported_aggressor_side": "sell"
+      }
+    },
+    {
+      "role": "hypothetical_flat_long",
+      "observed_utc": "2024-08-01T09:10:00.883618+00:00",
+      "model_arrival_utc": "2024-08-01T09:10:00.983618+00:00",
+      "source_order": [
+        "ETHUSDTM",
+        "buy",
+        3.0,
+        1,
+        3187
+      ],
+      "quote": {
+        "event_utc": "2024-08-01T09:10:00.962000+00:00",
+        "receipt_utc": "2024-08-01T09:10:00.967283+00:00",
+        "age_us": 16335,
+        "bid": "3187.23",
+        "ask": "3187.24",
+        "bid_lots": 1591,
+        "ask_lots": 135
+      },
+      "immediate_quote_result": "does_not_cross_visible_one_lot",
+      "positive_size_on_one_lot_grid": true,
+      "integer_limit_on_0_01_grid": true,
+      "gtc_witness_window_end_utc": "2024-08-01T09:15:00+00:00",
+      "gtc_at_limit_contracts": 0,
+      "gtc_through_limit_contracts": 536,
+      "first_gtc_through": {
+        "event_utc": "2024-08-01T09:11:05.708000+00:00",
+        "receipt_utc": "2024-08-01T09:11:05.735908+00:00",
+        "id": "1733926144725",
+        "price": "3186.99",
+        "contracts": 48,
+        "reported_aggressor_side": "sell"
+      }
+    },
+    {
+      "role": "hypothetical_held_long_exit",
+      "observed_utc": "2024-08-01T17:45:00.275186+00:00",
+      "model_arrival_utc": "2024-08-01T17:45:00.375186+00:00",
+      "source_order": [
+        "ETHUSDTM",
+        "sell",
+        3,
+        1,
+        3090
+      ],
+      "quote": {
+        "event_utc": "2024-08-01T17:45:00.369000+00:00",
+        "receipt_utc": "2024-08-01T17:45:00.373829+00:00",
+        "age_us": 1357,
+        "bid": "3091.41",
+        "ask": "3091.42",
+        "bid_lots": 767,
+        "ask_lots": 118
+      },
+      "immediate_quote_result": "crosses_visible_one_lot",
+      "positive_size_on_one_lot_grid": true,
+      "integer_limit_on_0_01_grid": true,
+      "gtc_witness_window_end_utc": "2024-08-01T17:50:00+00:00",
+      "gtc_at_limit_contracts": 0,
+      "gtc_through_limit_contracts": 37970,
+      "first_gtc_through": {
+        "event_utc": "2024-08-01T17:45:01.689000+00:00",
+        "receipt_utc": "2024-08-01T17:45:01.695450+00:00",
+        "id": "1733980793007",
+        "price": "3091.62",
+        "contracts": 203,
+        "reported_aggressor_side": "buy"
+      }
+    },
+    {
+      "role": "hypothetical_held_long_exit",
+      "observed_utc": "2024-08-01T17:45:00.275608+00:00",
+      "model_arrival_utc": "2024-08-01T17:45:00.375608+00:00",
+      "source_order": [
+        "ETHUSDTM",
+        "sell",
+        3,
+        1,
+        3090
+      ],
+      "quote": {
+        "event_utc": "2024-08-01T17:45:00.371000+00:00",
+        "receipt_utc": "2024-08-01T17:45:00.375567+00:00",
+        "age_us": 41,
+        "bid": "3091.41",
+        "ask": "3091.42",
+        "bid_lots": 777,
+        "ask_lots": 118
+      },
+      "immediate_quote_result": "crosses_visible_one_lot",
+      "positive_size_on_one_lot_grid": true,
+      "integer_limit_on_0_01_grid": true,
+      "gtc_witness_window_end_utc": "2024-08-01T17:50:00+00:00",
+      "gtc_at_limit_contracts": 0,
+      "gtc_through_limit_contracts": 37970,
+      "first_gtc_through": {
+        "event_utc": "2024-08-01T17:45:01.689000+00:00",
+        "receipt_utc": "2024-08-01T17:45:01.695450+00:00",
+        "id": "1733980793007",
+        "price": "3091.62",
+        "contracts": 203,
+        "reported_aggressor_side": "buy"
+      }
+    },
+    {
+      "role": "hypothetical_held_long_exit",
+      "observed_utc": "2024-08-01T17:45:00.275694+00:00",
+      "model_arrival_utc": "2024-08-01T17:45:00.375694+00:00",
+      "source_order": [
+        "ETHUSDTM",
+        "sell",
+        3,
+        1,
+        3090
+      ],
+      "quote": {
+        "event_utc": "2024-08-01T17:45:00.371000+00:00",
+        "receipt_utc": "2024-08-01T17:45:00.375567+00:00",
+        "age_us": 127,
+        "bid": "3091.41",
+        "ask": "3091.42",
+        "bid_lots": 777,
+        "ask_lots": 118
+      },
+      "immediate_quote_result": "crosses_visible_one_lot",
+      "positive_size_on_one_lot_grid": true,
+      "integer_limit_on_0_01_grid": true,
+      "gtc_witness_window_end_utc": "2024-08-01T17:50:00+00:00",
+      "gtc_at_limit_contracts": 0,
+      "gtc_through_limit_contracts": 37970,
+      "first_gtc_through": {
+        "event_utc": "2024-08-01T17:45:01.689000+00:00",
+        "receipt_utc": "2024-08-01T17:45:01.695450+00:00",
+        "id": "1733980793007",
+        "price": "3091.62",
+        "contracts": 203,
+        "reported_aggressor_side": "buy"
+      }
+    },
+    {
+      "role": "hypothetical_held_long_exit",
+      "observed_utc": "2024-08-01T17:45:00.276084+00:00",
+      "model_arrival_utc": "2024-08-01T17:45:00.376084+00:00",
+      "source_order": [
+        "ETHUSDTM",
+        "sell",
+        3,
+        1,
+        3090
+      ],
+      "quote": {
+        "event_utc": "2024-08-01T17:45:00.371000+00:00",
+        "receipt_utc": "2024-08-01T17:45:00.375567+00:00",
+        "age_us": 517,
+        "bid": "3091.41",
+        "ask": "3091.42",
+        "bid_lots": 777,
+        "ask_lots": 118
+      },
+      "immediate_quote_result": "crosses_visible_one_lot",
+      "positive_size_on_one_lot_grid": true,
+      "integer_limit_on_0_01_grid": true,
+      "gtc_witness_window_end_utc": "2024-08-01T17:50:00+00:00",
+      "gtc_at_limit_contracts": 0,
+      "gtc_through_limit_contracts": 37970,
+      "first_gtc_through": {
+        "event_utc": "2024-08-01T17:45:01.689000+00:00",
+        "receipt_utc": "2024-08-01T17:45:01.695450+00:00",
+        "id": "1733980793007",
+        "price": "3091.62",
+        "contracts": 203,
+        "reported_aggressor_side": "buy"
+      }
+    },
+    {
+      "role": "hypothetical_held_long_exit",
+      "observed_utc": "2024-08-01T17:45:00.276264+00:00",
+      "model_arrival_utc": "2024-08-01T17:45:00.376264+00:00",
+      "source_order": [
+        "ETHUSDTM",
+        "sell",
+        3,
+        1,
+        3090
+      ],
+      "quote": {
+        "event_utc": "2024-08-01T17:45:00.371000+00:00",
+        "receipt_utc": "2024-08-01T17:45:00.375567+00:00",
+        "age_us": 697,
+        "bid": "3091.41",
+        "ask": "3091.42",
+        "bid_lots": 777,
+        "ask_lots": 118
+      },
+      "immediate_quote_result": "crosses_visible_one_lot",
+      "positive_size_on_one_lot_grid": true,
+      "integer_limit_on_0_01_grid": true,
+      "gtc_witness_window_end_utc": "2024-08-01T17:50:00+00:00",
+      "gtc_at_limit_contracts": 0,
+      "gtc_through_limit_contracts": 37970,
+      "first_gtc_through": {
+        "event_utc": "2024-08-01T17:45:01.689000+00:00",
+        "receipt_utc": "2024-08-01T17:45:01.695450+00:00",
+        "id": "1733980793007",
+        "price": "3091.62",
+        "contracts": 203,
+        "reported_aggressor_side": "buy"
+      }
+    },
+    {
+      "role": "hypothetical_held_long_exit",
+      "observed_utc": "2024-08-01T17:45:00.276502+00:00",
+      "model_arrival_utc": "2024-08-01T17:45:00.376502+00:00",
+      "source_order": [
+        "ETHUSDTM",
+        "sell",
+        3,
+        1,
+        3090
+      ],
+      "quote": {
+        "event_utc": "2024-08-01T17:45:00.371000+00:00",
+        "receipt_utc": "2024-08-01T17:45:00.375567+00:00",
+        "age_us": 935,
+        "bid": "3091.41",
+        "ask": "3091.42",
+        "bid_lots": 777,
+        "ask_lots": 118
+      },
+      "immediate_quote_result": "crosses_visible_one_lot",
+      "positive_size_on_one_lot_grid": true,
+      "integer_limit_on_0_01_grid": true,
+      "gtc_witness_window_end_utc": "2024-08-01T17:50:00+00:00",
+      "gtc_at_limit_contracts": 0,
+      "gtc_through_limit_contracts": 37970,
+      "first_gtc_through": {
+        "event_utc": "2024-08-01T17:45:01.689000+00:00",
+        "receipt_utc": "2024-08-01T17:45:01.695450+00:00",
+        "id": "1733980793007",
+        "price": "3091.62",
+        "contracts": 203,
+        "reported_aggressor_side": "buy"
+      }
+    },
+    {
+      "role": "hypothetical_held_long_exit",
+      "observed_utc": "2024-08-01T17:45:00.277661+00:00",
+      "model_arrival_utc": "2024-08-01T17:45:00.377661+00:00",
+      "source_order": [
+        "ETHUSDTM",
+        "sell",
+        3,
+        1,
+        3090
+      ],
+      "quote": {
+        "event_utc": "2024-08-01T17:45:00.371000+00:00",
+        "receipt_utc": "2024-08-01T17:45:00.375567+00:00",
+        "age_us": 2094,
+        "bid": "3091.41",
+        "ask": "3091.42",
+        "bid_lots": 777,
+        "ask_lots": 118
+      },
+      "immediate_quote_result": "crosses_visible_one_lot",
+      "positive_size_on_one_lot_grid": true,
+      "integer_limit_on_0_01_grid": true,
+      "gtc_witness_window_end_utc": "2024-08-01T17:50:00+00:00",
+      "gtc_at_limit_contracts": 0,
+      "gtc_through_limit_contracts": 37970,
+      "first_gtc_through": {
+        "event_utc": "2024-08-01T17:45:01.689000+00:00",
+        "receipt_utc": "2024-08-01T17:45:01.695450+00:00",
+        "id": "1733980793007",
+        "price": "3091.62",
+        "contracts": 203,
+        "reported_aggressor_side": "buy"
+      }
+    },
+    {
+      "role": "hypothetical_held_long_exit",
+      "observed_utc": "2024-08-01T17:45:00.277661+00:00",
+      "model_arrival_utc": "2024-08-01T17:45:00.377661+00:00",
+      "source_order": [
+        "ETHUSDTM",
+        "sell",
+        3,
+        1,
+        3090
+      ],
+      "quote": {
+        "event_utc": "2024-08-01T17:45:00.371000+00:00",
+        "receipt_utc": "2024-08-01T17:45:00.375567+00:00",
+        "age_us": 2094,
+        "bid": "3091.41",
+        "ask": "3091.42",
+        "bid_lots": 777,
+        "ask_lots": 118
+      },
+      "immediate_quote_result": "crosses_visible_one_lot",
+      "positive_size_on_one_lot_grid": true,
+      "integer_limit_on_0_01_grid": true,
+      "gtc_witness_window_end_utc": "2024-08-01T17:50:00+00:00",
+      "gtc_at_limit_contracts": 0,
+      "gtc_through_limit_contracts": 37970,
+      "first_gtc_through": {
+        "event_utc": "2024-08-01T17:45:01.689000+00:00",
+        "receipt_utc": "2024-08-01T17:45:01.695450+00:00",
+        "id": "1733980793007",
+        "price": "3091.62",
+        "contracts": 203,
+        "reported_aggressor_side": "buy"
+      }
+    },
+    {
+      "role": "hypothetical_held_long_exit",
+      "observed_utc": "2024-08-01T18:45:00.914743+00:00",
+      "model_arrival_utc": "2024-08-01T18:45:01.014743+00:00",
+      "source_order": [
+        "ETHUSDTM",
+        "sell",
+        3,
+        1,
+        3080
+      ],
+      "quote": {
+        "event_utc": "2024-08-01T18:45:00.973000+00:00",
+        "receipt_utc": "2024-08-01T18:45:00.977277+00:00",
+        "age_us": 37466,
+        "bid": "3081.38",
+        "ask": "3081.39",
+        "bid_lots": 794,
+        "ask_lots": 358
+      },
+      "immediate_quote_result": "crosses_visible_one_lot",
+      "positive_size_on_one_lot_grid": true,
+      "integer_limit_on_0_01_grid": true,
+      "gtc_witness_window_end_utc": "2024-08-01T18:50:00+00:00",
+      "gtc_at_limit_contracts": 0,
+      "gtc_through_limit_contracts": 18344,
+      "first_gtc_through": {
+        "event_utc": "2024-08-01T18:45:01.560000+00:00",
+        "receipt_utc": "2024-08-01T18:45:01.565507+00:00",
+        "id": "1733987888287",
+        "price": "3080.8",
+        "contracts": 2,
+        "reported_aggressor_side": "buy"
+      }
+    },
+    {
+      "role": "hypothetical_held_long_exit",
+      "observed_utc": "2024-08-01T18:45:00.914752+00:00",
+      "model_arrival_utc": "2024-08-01T18:45:01.014752+00:00",
+      "source_order": [
+        "ETHUSDTM",
+        "sell",
+        3,
+        1,
+        3080
+      ],
+      "quote": {
+        "event_utc": "2024-08-01T18:45:00.973000+00:00",
+        "receipt_utc": "2024-08-01T18:45:00.977277+00:00",
+        "age_us": 37475,
+        "bid": "3081.38",
+        "ask": "3081.39",
+        "bid_lots": 794,
+        "ask_lots": 358
+      },
+      "immediate_quote_result": "crosses_visible_one_lot",
+      "positive_size_on_one_lot_grid": true,
+      "integer_limit_on_0_01_grid": true,
+      "gtc_witness_window_end_utc": "2024-08-01T18:50:00+00:00",
+      "gtc_at_limit_contracts": 0,
+      "gtc_through_limit_contracts": 18344,
+      "first_gtc_through": {
+        "event_utc": "2024-08-01T18:45:01.560000+00:00",
+        "receipt_utc": "2024-08-01T18:45:01.565507+00:00",
+        "id": "1733987888287",
+        "price": "3080.8",
+        "contracts": 2,
+        "reported_aggressor_side": "buy"
+      }
+    },
+    {
+      "role": "hypothetical_held_long_exit",
+      "observed_utc": "2024-08-01T18:45:00.914754+00:00",
+      "model_arrival_utc": "2024-08-01T18:45:01.014754+00:00",
+      "source_order": [
+        "ETHUSDTM",
+        "sell",
+        3,
+        1,
+        3080
+      ],
+      "quote": {
+        "event_utc": "2024-08-01T18:45:00.973000+00:00",
+        "receipt_utc": "2024-08-01T18:45:00.977277+00:00",
+        "age_us": 37477,
+        "bid": "3081.38",
+        "ask": "3081.39",
+        "bid_lots": 794,
+        "ask_lots": 358
+      },
+      "immediate_quote_result": "crosses_visible_one_lot",
+      "positive_size_on_one_lot_grid": true,
+      "integer_limit_on_0_01_grid": true,
+      "gtc_witness_window_end_utc": "2024-08-01T18:50:00+00:00",
+      "gtc_at_limit_contracts": 0,
+      "gtc_through_limit_contracts": 18344,
+      "first_gtc_through": {
+        "event_utc": "2024-08-01T18:45:01.560000+00:00",
+        "receipt_utc": "2024-08-01T18:45:01.565507+00:00",
+        "id": "1733987888287",
+        "price": "3080.8",
+        "contracts": 2,
+        "reported_aggressor_side": "buy"
+      }
+    },
+    {
+      "role": "hypothetical_held_long_exit",
+      "observed_utc": "2024-08-01T18:45:00.914870+00:00",
+      "model_arrival_utc": "2024-08-01T18:45:01.014870+00:00",
+      "source_order": [
+        "ETHUSDTM",
+        "sell",
+        3,
+        1,
+        3080
+      ],
+      "quote": {
+        "event_utc": "2024-08-01T18:45:00.973000+00:00",
+        "receipt_utc": "2024-08-01T18:45:00.977277+00:00",
+        "age_us": 37593,
+        "bid": "3081.38",
+        "ask": "3081.39",
+        "bid_lots": 794,
+        "ask_lots": 358
+      },
+      "immediate_quote_result": "crosses_visible_one_lot",
+      "positive_size_on_one_lot_grid": true,
+      "integer_limit_on_0_01_grid": true,
+      "gtc_witness_window_end_utc": "2024-08-01T18:50:00+00:00",
+      "gtc_at_limit_contracts": 0,
+      "gtc_through_limit_contracts": 18344,
+      "first_gtc_through": {
+        "event_utc": "2024-08-01T18:45:01.560000+00:00",
+        "receipt_utc": "2024-08-01T18:45:01.565507+00:00",
+        "id": "1733987888287",
+        "price": "3080.8",
+        "contracts": 2,
+        "reported_aggressor_side": "buy"
+      }
+    },
+    {
+      "role": "hypothetical_held_long_exit",
+      "observed_utc": "2024-08-01T18:45:00.914903+00:00",
+      "model_arrival_utc": "2024-08-01T18:45:01.014903+00:00",
+      "source_order": [
+        "ETHUSDTM",
+        "sell",
+        3,
+        1,
+        3080
+      ],
+      "quote": {
+        "event_utc": "2024-08-01T18:45:00.973000+00:00",
+        "receipt_utc": "2024-08-01T18:45:00.977277+00:00",
+        "age_us": 37626,
+        "bid": "3081.38",
+        "ask": "3081.39",
+        "bid_lots": 794,
+        "ask_lots": 358
+      },
+      "immediate_quote_result": "crosses_visible_one_lot",
+      "positive_size_on_one_lot_grid": true,
+      "integer_limit_on_0_01_grid": true,
+      "gtc_witness_window_end_utc": "2024-08-01T18:50:00+00:00",
+      "gtc_at_limit_contracts": 0,
+      "gtc_through_limit_contracts": 18344,
+      "first_gtc_through": {
+        "event_utc": "2024-08-01T18:45:01.560000+00:00",
+        "receipt_utc": "2024-08-01T18:45:01.565507+00:00",
+        "id": "1733987888287",
+        "price": "3080.8",
+        "contracts": 2,
+        "reported_aggressor_side": "buy"
+      }
+    }
+  ],
+  "scope": {
+    "clock": "Use the last BBO received by signal receipt +100 ms, requiring venue clock no later than receipt.",
+    "gtc": "Opposite-side actual prints at or strictly through the hypothetical limit after the modeled arrival. For prior short candidates the horizon ends at the first hypothetical long arrival; for long and exit candidates it ends at the next five-minute boundary. Public prints have no strategy order IDs and do not establish queue, admission, any fill or position.",
+    "config": "The original valve, actual clock, SDK version and position are unknown. Each candidate is replayed independently under an explicit seeded position. The lower breach calls are conditional on a long having existed.",
+    "rules": "Positive one contract and prices on 0.01 grid pass the displayed public ETHUSDTM rules. The original per-account checks and margin are unverified. Historical KuMEX SDK forwards negative quantity even though the order size must be positive.",
+    "quotes": "The archive records top-of-book from collector receipt. No placement or authenticated call occurred."
+  },
+  "references": {
+    "dated_tick": "https://www.kucoin.com/announcement/en-announcement-of-the-adjustment-tick-size-for-eth-usdt-margined-perpetual-contract-on-july-15-2023",
+    "current_contract_fields": "https://www.kucoin.com/docs-new/rest/futures-trading/market-data/get-all-symbols",
+    "time_in_force": "https://www.kucoin.com/support/26686562304793",
+    "trade_sign": "https://docs.tardis.dev/downloadable-csv-files/data-types",
+    "strategy": "https://www.fmz.com/strategy/207155"
+  }
+}
