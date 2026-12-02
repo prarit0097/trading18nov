@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "round": 128,
+  "title": "Bybit Dual Asset Funding history linkage and dated launch cohort checks",
+  "coverage": [
+    [
+      6162,
+      "Pending · Funding settlement label verified and July BTC credits unlinked",
+      "Bybit’s tax partner confirms a Dual Asset Settlement entry in Funding Account History and reports that its integration cannot identify the entries for automated processing. The July 9 BTC illustrations still lack matched July 10 wallet credits and applicable charges."
+    ],
+    [
+      6163,
+      "Pending · ETH/BTC launch cohort and Funding linkage checked",
+      "Bybit’s dated ETH/BTC launch describes BTC-denominated Sell High outcomes without dated offer terms or realized settlements. Bybit’s tax partner confirms Funding History contains Dual Asset entries but cannot identify them for automated processing. The December ETH/USDT quote still lacks an accepted order, issuer fixing, applicable charges and matched ETH credit."
+    ]
+  ],
+  "results": [],
+  "prior_context": {
+    "6162": "Round 114 records two 100 USDT BTC Buy Low illustrations dated July 9, 2026, due July 10. Round 124 establishes that the July 22, 2026 terms postdate those illustrations.",
+    "6163": "Round 114 records ETH/USDT Sell High product 164529 as a public quote on December 1, 2026, with maturity on December 2 and an independently bounded market fixing. No acceptance or posted credit was documented."
+  },
+  "checks": [
+    {
+      "purpose": "Named funding entry and an importer's direct finding on reconciliation",
+      "sources": [
+        {
+          "url": "https://www.bybit.com/ed-ED/press/post/bybit-partners-with-crypto-tax-calculator-to-simplify-crypto-tax-compliance-for-users-blt6ba159d8631b865b",
+          "published": "2025-07-25",
+          "capture": "bybit-partners.html",
+          "sha256": "528d954ccdfedce676a7637db7c325caffe3f84e75cc5ef1a44577e89b649c4b"
+        },
+        {
+          "url": "https://support.cryptact.com/hc/en-us/articles/4416524143897-Our-Support-Status-for-Bybit",
+          "displayed_article_timestamp_utc": "2026-11-19T08:36:26Z",
+          "locators": [
+            "Dual Invest and Dual Asset support table entries",
+            "Footnotes 4 and 12"
+          ],
+          "capture": "cryptact.html",
+          "sha256": "46756f7951a140da6f1a4ab6dfaf3bbeea8f207956f4ce317f3bf8ba3e25b84f"
+        }
+      ],
+      "finding": "Bybit names Cryptact as an official tax partner. Cryptact identifies the funding-file label Dual Asset Settlement and confirms Dual Asset transactions are in the Funding Account History export. It reports insufficient identification for its automated processing. This establishes an export entry type and an observed reconciliation limitation. It supplies no dated BTC or ETH settlement row, product-specific fee or shared identifier and does not rule out separate issuer-provided linkage."
+    },
+    {
+      "purpose": "Issuer launch as a complete public BTC or ETH cohort candidate",
+      "sources": [
+        {
+          "url": "https://www.bybit.com/en/learn/bybit-360/dual-asset-eth-btc-innovative-tools",
+          "published": "2024-08-07",
+          "locators": [
+            "How to Trade",
+            "Disclaimer"
+          ],
+          "capture": "bybit-eth-btc-guide.html",
+          "sha256": "b5c73aad125ccd6a7e29bf5be2f83a8e0e4fabaf759bbd5edf663a634ab6aa9b"
+        },
+        {
+          "url": "https://www.prnewswire.com/news-releases/bybit-launches-eth-btc-dual-asset-product-for-crypto-trading-302217488.html",
+          "publisher": "Bybit",
+          "published": "2024-08-08",
+          "capture": "bybit-launch.html",
+          "sha256": "d016e167d37f258fc5f8e9ce1272e43816cf8afb45e8ea3b0a62f81484e9e81e"
+        }
+      ],
+      "finding": "The dated issuer release establishes launch of a distinct ETH/BTC product. The guide describes ETH purchased with BTC in its Buy Low branch and ETH sold for BTC in its Sell High branch. The dated portfolio comparison is an allocation illustration. Neither release gives a cohort with dated subscription terms, confirmed APR, strike, expiry, actual fixing, costs and payout, and the ETH/BTC payoffs cannot fill a BTC/USDT or ETH/USDT evidence gap."
+    },
+    {
+      "purpose": "Additional issuer competition route",
+      "source": {
+        "url": "https://www.bybit.com/en/promo/campaign/dual_trading_competition_april_v1",
+        "capture": "bybit-april.html",
+        "sha256": "7bbbad70157988268233fb2c6b4bc08c9b3d33e02eb57e15ce3b3d2d4754e4c8"
+      },
+      "finding": "Both public leaderboards displayed no records. The ranking method aggregates subscription trading volume regardless of product duration. It publishes no per-order terms, fixing, credit, or costs."
+    },
+    {
+      "purpose": "July 2026 legal archive route",
+      "source": {
+        "url": "https://archive.org/wayback/available?url=https%3A%2F%2Fwww.bybit.com%2Fen%2Flegal%2Fservice-specific-terms%2FDual-Asset-Terms-and-Conditions&timestamp=20260709",
+        "capture": "legal-wayback.json",
+        "sha256": "d4add86c8201705d1ae4bf877b17b20f9bfd7a68431d4ad3244d9738c60fa661"
+      },
+      "discovery": {
+        "url": "https://announcements.bybit.com/en/article/xstocks-dual-asset-expands-with-four-new-assets--art58b7ec5b6171/",
+        "published": "2026-08-06"
+      },
+      "finding": "The August press release links the issuer's Dual Asset legal landing page. The Wayback availability response for that exact URL on July 9 returns an empty archive snapshot object. This probe yielded no earlier fee version."
+    },
+    {
+      "purpose": "Public dashboard demonstration and field provenance",
+      "source": {
+        "url": "https://github.com/michaelnagy/bybit-dual-asset-dashboard/tree/e3a78a56cf0279447a5f161edf297d98e7980842/extension",
+        "revision": "e3a78a56cf0279447a5f161edf297d98e7980842",
+        "artifacts": [
+          {
+            "file": "screenshot-summary.png",
+            "sha256": "c12a722e0fb95725b788e7d5d020cdd69e666f97be1c51ccdc7a51a7107b4ea7"
+          },
+          {
+            "file": "screenshot-table.png",
+            "sha256": "32f4ddc5d7d077487e7bd8a831b1f5bdb50b8cc410ef4ba67b81c4850e009c06"
+          },
+          {
+            "file": "dashboard-content.js",
+            "sha256": "d8e0e235f123734921022e80e8f9a49932749bfd0d633c44bf762c027a660bb5"
+          }
+        ],
+        "locators": [
+          "content.js lines 249–297 and 627–639"
+        ]
+      },
+      "finding": "The March 2026 public sample only shows SOL order rows and an ETH Buy Low aggregate without an attributable ETH Sell High or BTC Buy Low row. The sample's table renders the order settlement_time and a calculated earned amount based on order proceeds less principal. It renders an APR recalculated by the overlay. These cells supply no independently posted Funding credit or fee. The authenticated order route described by the author was not called."
+    }
+  ],
+  "completion_evidence": [
+    "For BTC Buy Low, recover the July 9 accepted order terms, July 10 issuer fixing and itemized proceeds, then match the Funding amount, asset and posting time to the order and recover the applicable July 9 charge terms or posted deduction.",
+    "For ETH Sell High, recover order acceptance for the December offer or an independently attributable ETH/USDT cohort, with confirmed principal, strike, APR and term, issuer fixing, costs and matched terminal receipt.",
+    "When using a complete announced public cohort, require dated offer terms and a documented fixing, cost and terminal payout path. A competition ranking, marketing launch or untied Funding type alone is insufficient."
+  ],
+  "reviewed_utc_date": "2026-12-02",
+  "scope": "Public issuer, tax partner, archive and voluntarily published demonstration documents. No account, execution or payment access. Only this JSON is intended for the shared project record."
+}

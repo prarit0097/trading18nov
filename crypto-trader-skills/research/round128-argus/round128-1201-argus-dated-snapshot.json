@@ -1,0 +1,73 @@
+{
+  "strategy_id": 1201,
+  "results": [],
+  "coverage": [
+    [
+      1201,
+      "Pending · contemporary Argus BTC snapshot and disclosure time verified",
+      "AKShare PR 158 preserved one displayed BTC /predict score of 0.2961 and publicly disclosed it by 07:13:17 UTC on April 8, 2020. The provider's timestamp identifies last news at 07:03:44 UTC. Raw hourly /history values and their point-in-time availability remain missing."
+    ]
+  ],
+  "sources": {
+    "akshare_original_pull": "https://github.com/akfamily/akshare/pull/158",
+    "akshare_original_pull_diff": "https://github.com/akfamily/akshare/pull/158/files",
+    "akshare_fork_dated_record": "https://github.com/handgod/akshare/blob/604845030a71dc1b0692b746cca0a5cdefd7a991/docs/data/ws/ws.md#L118",
+    "provider_documentation": "https://www.quantinfo.com/Argus/",
+    "tencent_republication": "https://cloud.tencent.cn/developer/article/1613531"
+  },
+  "receipts": {
+    "argus-sample.md": {
+      "url": "https://raw.githubusercontent.com/handgod/akshare/604845030a71dc1b0692b746cca0a5cdefd7a991/docs/data/ws/ws.md",
+      "bytes": 5120,
+      "sha256": "887356f642342555fd02ce60f9c29d2a0f054881f7a507d1d135788db4873eb1"
+    },
+    "argus-adapter.txt": {
+      "url": "https://raw.githubusercontent.com/handgod/akshare/604845030a71dc1b0692b746cca0a5cdefd7a991/akshare/ws/argus.py",
+      "bytes": 908,
+      "sha256": "f5a4c2113e121924d162050c1a4b3dcf28a219f79fa71280ed2de4ef61c8b01c"
+    },
+    "argus-pull.json": {
+      "url": "https://api.github.com/repos/akfamily/akshare/pulls/158",
+      "bytes": 17276,
+      "sha256": "724121945e95d9349ec1c65d2b72efcb14a43a35f0db4196c90ed73685055834"
+    },
+    "argus-pull-files.json": {
+      "url": "https://api.github.com/repos/akfamily/akshare/pulls/158/files",
+      "bytes": 8809,
+      "sha256": "bc1a011e94454ec844689d32f7ca58641f608046a2d12cf2306393143f5a733e"
+    },
+    "argus-provider.html": {
+      "url": "https://www.quantinfo.com/Argus/",
+      "bytes": 32438,
+      "sha256": "ce39d90cc8761e016f00f6a48ba28da30ff37d8419b0b048cea96b6d3670389b"
+    },
+    "argus-tencent.html": {
+      "url": "https://cloud.tencent.cn/developer/article/1613531",
+      "bytes": 78620,
+      "sha256": "93c581bcc24a98ffe696c261301920fcba38cf36a487b4d1aeb3623e83976048"
+    }
+  },
+  "source_revision": "604845030a71dc1b0692b746cca0a5cdefd7a991",
+  "observed": {
+    "endpoint": "https://www.quantinfo.com/API/Argus/predict",
+    "label": 1001,
+    "name": "比特币",
+    "display_probability": "0.2961",
+    "display_news_count": 12,
+    "provider_last_news_time": "2020-04-08 15:03:44+08:00",
+    "provider_last_news_utc": "2020-04-08T07:03:44+00:00",
+    "public_pull_open_utc": "2020-04-08T07:13:17+00:00",
+    "public_pull_merge_utc": "2020-04-08T07:13:26+00:00",
+    "pull_open_minus_last_news_seconds": 573,
+    "pull_merge_minus_last_news_seconds": 582,
+    "tencent_republication_utc": "2020-04-14T03:20:09+00:00",
+    "total_display_rows": 36,
+    "rows_matching_btc_probability_count_and_news_time": 30
+  },
+  "evidence_boundary": {
+    "availability": "GitHub PR creation bounds public disclosure of the display sample. The provider's first release clock and the client's exact receipt time were not recorded.",
+    "endpoint_equivalence": "The adapter GETs /predict and transforms only the news timestamp. FMZ #1201 consumes /history with symbol=比特币. No mapping from the sample to an authored /history bucket is established.",
+    "numeric_precision": "0.2961 is preserved at the documentation's display precision. The underlying response bytes and extra precision were not recovered.",
+    "replay": "A single contemporary display sample cannot supply the strategy's rolling prior-five/prior-ten comparisons or its complete replay."
+  }
+}
