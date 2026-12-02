@@ -1,0 +1,305 @@
+{
+  "round": 148,
+  "source_tape_evidence": "research/round145-bybit/round145-bybit-6162-6163-alternate-fixing-tape.json",
+  "source_tape_evidence_sha256": "9983a29afc03072a003dffda711dfa1b4300d5f322501fea2ac9f32b6eee6261",
+  "public_method_reference": "https://www.bybit.com/en/help-center/article/Introduction-to-Dual-Asset",
+  "sampling_design": "Using the same hash-pinned tapes, evaluate two 30-minute windows on each of three timestamp fields. Within each clock, carry forward the last observed trade and weigh its price by elapsed nanoseconds. Also sample the carried price each second with ten evenly spaced phase offsets. Receipt times remain at nanosecond precision. No future timestamp is consulted under the chosen model.",
+  "scope": "These three clocks and eleven estimators per clock are sensitivity models on a public trade tape. None is established as Bybit's selected fixing input or weighting rule. The BTC comparison is for the frozen same-snapshot 60,000 recheck, not an accepted order or the initial 57,000 quote. A confirmed issuer fixing, actual order terms, charges and paid credit are still required.",
+  "verified_result": {
+    "BTCUSDT": {
+      "source_unchanged_hashes": {
+        "BTCUSDT-07.parquet": "f959875f600a395b3181c0bd8d70190a85c546874d75541e28300fdf6e0e96c8",
+        "BTCUSDT-08.parquet": "4834451b2a7f2956335e6d288decb5f085f28463b15b783457c49f91c246ecf3"
+      },
+      "strike": "60000",
+      "windows": {
+        "catalogue": {
+          "start_inclusive_utc": "2026-12-02T07:29:59.000+00:00",
+          "end_exclusive_utc": "2026-12-02T07:59:59.000+00:00",
+          "clock_results": {
+            "trade_time": {
+              "initial_available_print": "2026-12-02T07:29:56.115+00:00",
+              "one_second_sample_phase_ms": {
+                "0": "59985.37572222222222222222222",
+                "100": "59985.40177777777777777777778",
+                "200": "59985.46044444444444444444444",
+                "300": "59985.46338888888888888888889",
+                "400": "59985.487",
+                "500": "59985.50161111111111111111111",
+                "600": "59985.51461111111111111111111",
+                "700": "59985.51583333333333333333333",
+                "800": "59985.50116666666666666666667",
+                "900": "59985.52338888888888888888889"
+              },
+              "min_phase_average": "59985.37572222222222222222222",
+              "max_phase_average": "59985.52338888888888888888889",
+              "time_weighted_last_trade": "59985.48383983333333333333333",
+              "max_sample_staleness_ms": "3569"
+            },
+            "event_time": {
+              "initial_available_print": "2026-12-02T07:29:56.118+00:00",
+              "one_second_sample_phase_ms": {
+                "0": "59985.37527777777777777777778",
+                "100": "59985.40144444444444444444444",
+                "200": "59985.45961111111111111111111",
+                "300": "59985.46444444444444444444444",
+                "400": "59985.48533333333333333333333",
+                "500": "59985.50044444444444444444444",
+                "600": "59985.51488888888888888888889",
+                "700": "59985.51683333333333333333333",
+                "800": "59985.49861111111111111111111",
+                "900": "59985.52277777777777777777778"
+              },
+              "min_phase_average": "59985.37527777777777777777778",
+              "max_phase_average": "59985.52277777777777777777778",
+              "time_weighted_last_trade": "59985.48347461111111111111111",
+              "max_sample_staleness_ms": "3567"
+            },
+            "received_time": {
+              "initial_available_print": "2026-12-02T07:29:56.237+00:00",
+              "one_second_sample_phase_ms": {
+                "0": "59985.34255555555555555555556",
+                "100": "59985.36561111111111111111111",
+                "200": "59985.40611111111111111111111",
+                "300": "59985.46133333333333333333333",
+                "400": "59985.46272222222222222222222",
+                "500": "59985.47838888888888888888889",
+                "600": "59985.48155555555555555555556",
+                "700": "59985.51105555555555555555556",
+                "800": "59985.50455555555555555555556",
+                "900": "59985.49944444444444444444444"
+              },
+              "min_phase_average": "59985.34255555555555555555556",
+              "max_phase_average": "59985.51105555555555555555556",
+              "time_weighted_last_trade": "59985.46125562028816666666667",
+              "max_sample_staleness_ms": "3547.309919"
+            }
+          },
+          "estimators_above_strike": 0,
+          "estimators_equal_strike": 0,
+          "estimators_below_strike": 33
+        },
+        "nominal": {
+          "start_inclusive_utc": "2026-12-02T07:30:00.000+00:00",
+          "end_exclusive_utc": "2026-12-02T08:00:00.000+00:00",
+          "clock_results": {
+            "trade_time": {
+              "initial_available_print": "2026-12-02T07:29:59.678+00:00",
+              "one_second_sample_phase_ms": {
+                "0": "59985.55883333333333333333333",
+                "100": "59985.58488888888888888888889",
+                "200": "59985.64355555555555555555556",
+                "300": "59985.64644444444444444444444",
+                "400": "59985.67005555555555555555556",
+                "500": "59985.68466666666666666666667",
+                "600": "59985.69766666666666666666667",
+                "700": "59985.69894444444444444444444",
+                "800": "59985.68427777777777777777778",
+                "900": "59985.7065"
+              },
+              "min_phase_average": "59985.55883333333333333333333",
+              "max_phase_average": "59985.7065",
+              "time_weighted_last_trade": "59985.66692544444444444444444",
+              "max_sample_staleness_ms": "3569"
+            },
+            "event_time": {
+              "initial_available_print": "2026-12-02T07:29:59.680+00:00",
+              "one_second_sample_phase_ms": {
+                "0": "59985.55838888888888888888889",
+                "100": "59985.58455555555555555555556",
+                "200": "59985.64272222222222222222222",
+                "300": "59985.6475",
+                "400": "59985.66838888888888888888889",
+                "500": "59985.6835",
+                "600": "59985.69794444444444444444444",
+                "700": "59985.69994444444444444444444",
+                "800": "59985.68172222222222222222222",
+                "900": "59985.70588888888888888888889"
+              },
+              "min_phase_average": "59985.55838888888888888888889",
+              "max_phase_average": "59985.70588888888888888888889",
+              "time_weighted_last_trade": "59985.66656022222222222222222",
+              "max_sample_staleness_ms": "3567"
+            },
+            "received_time": {
+              "initial_available_print": "2026-12-02T07:29:59.799+00:00",
+              "one_second_sample_phase_ms": {
+                "0": "59985.52566666666666666666667",
+                "100": "59985.54872222222222222222222",
+                "200": "59985.58922222222222222222222",
+                "300": "59985.64444444444444444444444",
+                "400": "59985.64577777777777777777778",
+                "500": "59985.66144444444444444444444",
+                "600": "59985.66461111111111111111111",
+                "700": "59985.69411111111111111111111",
+                "800": "59985.68766666666666666666667",
+                "900": "59985.68255555555555555555556"
+              },
+              "min_phase_average": "59985.52566666666666666666667",
+              "max_phase_average": "59985.69411111111111111111111",
+              "time_weighted_last_trade": "59985.64434121262633333333333",
+              "max_sample_staleness_ms": "3547.309919"
+            }
+          },
+          "estimators_above_strike": 0,
+          "estimators_equal_strike": 0,
+          "estimators_below_strike": 33
+        }
+      }
+    },
+    "ETHUSDT": {
+      "source_unchanged_hashes": {
+        "ETHUSDT-07.parquet": "5120b80247f12e0b00b7d3a250189522492bf938e8eff5ca0343698e3ff60919",
+        "ETHUSDT-08.parquet": "4b6e0278b103dc60a54c8112986cc541599c101e08ee28032fc0a8fe87f366a9"
+      },
+      "strike": "1700",
+      "windows": {
+        "catalogue": {
+          "start_inclusive_utc": "2026-12-02T07:29:59.000+00:00",
+          "end_exclusive_utc": "2026-12-02T07:59:59.000+00:00",
+          "clock_results": {
+            "trade_time": {
+              "initial_available_print": "2026-12-02T07:29:58.893+00:00",
+              "one_second_sample_phase_ms": {
+                "0": "1671.615511111111111111111111",
+                "100": "1671.616655555555555555555556",
+                "200": "1671.619488888888888888888889",
+                "300": "1671.619633333333333333333333",
+                "400": "1671.622094444444444444444444",
+                "500": "1671.621561111111111111111111",
+                "600": "1671.621877777777777777777778",
+                "700": "1671.621511111111111111111111",
+                "800": "1671.620683333333333333333333",
+                "900": "1671.621805555555555555555556"
+              },
+              "min_phase_average": "1671.615511111111111111111111",
+              "max_phase_average": "1671.622094444444444444444444",
+              "time_weighted_last_trade": "1671.620395194444444444444444",
+              "max_sample_staleness_ms": "3635"
+            },
+            "event_time": {
+              "initial_available_print": "2026-12-02T07:29:58.895+00:00",
+              "one_second_sample_phase_ms": {
+                "0": "1671.6154",
+                "100": "1671.616605555555555555555556",
+                "200": "1671.619511111111111111111111",
+                "300": "1671.619761111111111111111111",
+                "400": "1671.622072222222222222222222",
+                "500": "1671.621622222222222222222222",
+                "600": "1671.621772222222222222222222",
+                "700": "1671.621522222222222222222222",
+                "800": "1671.620761111111111111111111",
+                "900": "1671.621594444444444444444444"
+              },
+              "min_phase_average": "1671.6154",
+              "max_phase_average": "1671.622072222222222222222222",
+              "time_weighted_last_trade": "1671.620381211111111111111111",
+              "max_sample_staleness_ms": "3634"
+            },
+            "received_time": {
+              "initial_available_print": "2026-12-02T07:29:52.411+00:00",
+              "one_second_sample_phase_ms": {
+                "0": "1671.6151",
+                "100": "1671.615416666666666666666667",
+                "200": "1671.616616666666666666666667",
+                "300": "1671.619344444444444444444444",
+                "400": "1671.619872222222222222222222",
+                "500": "1671.620516666666666666666667",
+                "600": "1671.621366666666666666666667",
+                "700": "1671.621322222222222222222222",
+                "800": "1671.621783333333333333333333",
+                "900": "1671.621005555555555555555556"
+              },
+              "min_phase_average": "1671.6151",
+              "max_phase_average": "1671.621783333333333333333333",
+              "time_weighted_last_trade": "1671.619621019000483333333333",
+              "max_sample_staleness_ms": "6588.365494"
+            }
+          },
+          "estimators_above_strike": 0,
+          "estimators_equal_strike": 0,
+          "estimators_below_strike": 33
+        },
+        "nominal": {
+          "start_inclusive_utc": "2026-12-02T07:30:00.000+00:00",
+          "end_exclusive_utc": "2026-12-02T08:00:00.000+00:00",
+          "clock_results": {
+            "trade_time": {
+              "initial_available_print": "2026-12-02T07:29:59.062+00:00",
+              "one_second_sample_phase_ms": {
+                "0": "1671.621711111111111111111111",
+                "100": "1671.622877777777777777777778",
+                "200": "1671.625711111111111111111111",
+                "300": "1671.625855555555555555555556",
+                "400": "1671.628316666666666666666667",
+                "500": "1671.627783333333333333333333",
+                "600": "1671.6281",
+                "700": "1671.627733333333333333333333",
+                "800": "1671.626905555555555555555556",
+                "900": "1671.628027777777777777777778"
+              },
+              "min_phase_average": "1671.621711111111111111111111",
+              "max_phase_average": "1671.628316666666666666666667",
+              "time_weighted_last_trade": "1671.626616038888888888888889",
+              "max_sample_staleness_ms": "3635"
+            },
+            "event_time": {
+              "initial_available_print": "2026-12-02T07:29:59.064+00:00",
+              "one_second_sample_phase_ms": {
+                "0": "1671.6216",
+                "100": "1671.622827777777777777777778",
+                "200": "1671.625733333333333333333333",
+                "300": "1671.625983333333333333333333",
+                "400": "1671.628294444444444444444444",
+                "500": "1671.627844444444444444444444",
+                "600": "1671.627994444444444444444444",
+                "700": "1671.627744444444444444444444",
+                "800": "1671.626983333333333333333333",
+                "900": "1671.627816666666666666666667"
+              },
+              "min_phase_average": "1671.6216",
+              "max_phase_average": "1671.628294444444444444444444",
+              "time_weighted_last_trade": "1671.626602011111111111111111",
+              "max_sample_staleness_ms": "3634"
+            },
+            "received_time": {
+              "initial_available_print": "2026-12-02T07:29:59.183+00:00",
+              "one_second_sample_phase_ms": {
+                "0": "1671.621272222222222222222222",
+                "100": "1671.621616666666666666666667",
+                "200": "1671.622838888888888888888889",
+                "300": "1671.625566666666666666666667",
+                "400": "1671.626094444444444444444444",
+                "500": "1671.626738888888888888888889",
+                "600": "1671.627588888888888888888889",
+                "700": "1671.627544444444444444444444",
+                "800": "1671.628005555555555555555556",
+                "900": "1671.627227777777777777777778"
+              },
+              "min_phase_average": "1671.621272222222222222222222",
+              "max_phase_average": "1671.628005555555555555555556",
+              "time_weighted_last_trade": "1671.625838872286338888888889",
+              "max_sample_staleness_ms": "3614.253427"
+            }
+          },
+          "estimators_above_strike": 0,
+          "estimators_equal_strike": 0,
+          "estimators_below_strike": 33
+        }
+      }
+    }
+  },
+  "coverage": [
+    [
+      6162,
+      "Pending · BTC fixing branch sensitive to time versus trade weighting",
+      "On both 30-minute windows all 33 last-trade time and 1-second sampling models per window produce BTC below 60,000, while the verified trade VWAP is above. The issuer sampling, accepted strike and paid credit remain unverified."
+    ],
+    [
+      6163,
+      "Pending · ETH branch consistent across public timing models",
+      "In both windows all 33 time and 1-second diagnostics per window produce ETH below 1,700. This corroborates the frozen Sell High quote retaining ETH. The actual fixing, accepted order, applicable costs and final credit remain missing."
+    ]
+  ],
+  "results": []
+}

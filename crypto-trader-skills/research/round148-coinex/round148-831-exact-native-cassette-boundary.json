@@ -1,0 +1,88 @@
+{
+  "round": 148,
+  "strategy_id": 831,
+  "native_cassette_pairs": {
+    "7983626d27169b700d300cee46aeef53f627521f": {
+      "order_book": {
+        "url": "https://raw.githubusercontent.com/coingecko/cryptoexchange/7983626d27169b700d300cee46aeef53f627521f/spec/cassettes/vcr_cassettes/Coinex/integration_specs_fetch_order_book.yml",
+        "sha256": "7f8428cd182af71bae4ea41c8c9662003cd9ee38218b072c2f41f2e02606ad3f",
+        "recorded_at": "Sat, 22 Sep 2018 01:16:58 GMT",
+        "endpoint": "https://api.coinex.com/v1/market/depth?market=BTCBCH&merge=0",
+        "ask_levels": 20,
+        "bid_levels": 20,
+        "best_ask": [
+          "13.55786016",
+          "0.001"
+        ],
+        "best_bid": [
+          "13.55691693",
+          "0.001"
+        ],
+        "last": "13.55753594"
+      },
+      "trade": {
+        "url": "https://raw.githubusercontent.com/coingecko/cryptoexchange/7983626d27169b700d300cee46aeef53f627521f/spec/cassettes/vcr_cassettes/Coinex/integration_specs_fetch_trade.yml",
+        "sha256": "85b44ae055c4fa42eda4eb2919409e6ca84dad6e349858973defcbe583409f31",
+        "recorded_at": "Sat, 22 Sep 2018 01:17:00 GMT",
+        "endpoint": "https://api.coinex.com/v1/market/deals?market=BTCBCH",
+        "trade_count": 1000,
+        "first_trade_utc": "2018-09-22T01:10:03.992000+00:00",
+        "last_trade_utc": "2018-09-22T01:16:43.232000+00:00",
+        "time_field": "date_ms",
+        "example_event_keys": [
+          "id",
+          "type",
+          "price",
+          "amount",
+          "date",
+          "date_ms"
+        ]
+      }
+    },
+    "0fdb02c9fada9aed021fb5a23fb2c0703eb2f976": {
+      "order_book": {
+        "url": "https://raw.githubusercontent.com/coingecko/cryptoexchange/0fdb02c9fada9aed021fb5a23fb2c0703eb2f976/spec/cassettes/vcr_cassettes/Coinex/integration_specs_fetch_order_book.yml",
+        "sha256": "b5c231781ab23f2310b05643b8677e80a129cf854b06ce23eb632c916b47108d",
+        "recorded_at": "Wed, 27 Jun 2018 06:22:30 GMT",
+        "endpoint": "https://api.coinex.com/v1/market/depth?market=BTCBCH&merge=0",
+        "ask_levels": 20,
+        "bid_levels": 20,
+        "best_ask": [
+          "8.6675325",
+          "0.00372679"
+        ],
+        "best_bid": [
+          "8.664481",
+          "0.01127044"
+        ],
+        "last": null
+      },
+      "trade": {
+        "url": "https://raw.githubusercontent.com/coingecko/cryptoexchange/0fdb02c9fada9aed021fb5a23fb2c0703eb2f976/spec/cassettes/vcr_cassettes/Coinex/integration_specs_fetch_trade.yml",
+        "sha256": "63c28e2baf8b6d233452c130ed5cbd4f74a9b718050a2e329081a216ebd91813",
+        "recorded_at": "Wed, 27 Jun 2018 06:22:31 GMT",
+        "endpoint": "https://api.coinex.com/v1/market/deals?market=BTCBCH",
+        "trade_count": 1000,
+        "first_trade_utc": "2018-06-26T19:26:52.918000+00:00",
+        "last_trade_utc": "2018-06-27T06:21:38.440000+00:00",
+        "time_field": "date_ms",
+        "example_event_keys": [
+          "id",
+          "type",
+          "price",
+          "amount",
+          "date",
+          "date_ms"
+        ]
+      }
+    }
+  },
+  "coverage": [
+    [
+      831,
+      "Pending · native CoinEx BTC/BCH snapshots and timed trades recovered",
+      "CoinGecko’s original integration cassettes preserve two exact BTC/BCH books with nearby timed trades from June and September 2018. The quotes are isolated and predate the strategy publication. A full causal warmup, consecutive books and original launch settings remain unavailable."
+    ]
+  ],
+  "results": []
+}

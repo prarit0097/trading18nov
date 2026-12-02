@@ -1,0 +1,328 @@
+{
+  "round": 148,
+  "strategy_id": 642,
+  "coverage": [
+    [
+      642,
+      "Pending \u00b7 original CoinMarketCap client releases verified",
+      "Twenty-five original 2018\u201319 distributions matched the historical PyPI upload hashes. The archived legacy v2 tests and cache wrapper supply no saved single-asset USDT response or quote availability clock."
+    ]
+  ],
+  "results": [],
+  "strategy_url": "https://www.fmz.com/strategy/157269",
+  "expected_request": "https://api.coinmarketcap.com/v2/ticker/825/",
+  "expected_field": "data.quotes.USD.price",
+  "source_effect": "The strategy multiplies spot Last by the quoted USDT/USD rate before choosing between its two hedge directions. Each poll requires a causally available value.",
+  "distribution_metadata_authority": "https://github.com/pypi/warehouse/blob/main/docs/user/api/bigquery.md",
+  "public_metadata_mirror": "https://github.com/ClickHouse/clickpy",
+  "historical_query_receipts": [
+    {
+      "url": "https://sql-clickhouse.clickhouse.com/?user=demo&query=SELECT+DISTINCT+name%2C+version%2C+filename%2C+path%2C+upload_time%2C+size%2C+sha256_digest+FROM+pypi.projects+WHERE+%28name+%3D+%27cmc%27+AND+version+IN+%28%272.0.0%27%2C%272.0.1%27%2C%272.0.2%27%2C%272.0.3.1%27%29%29+OR+%28name+%3D+%27coinmarketcap%27+AND+version+IN+%28%275.0.2%27%2C%275.0.3%27%29%29+OR+%28name+%3D+%27coinmarketcap-client%27+AND+version+%3D+%272.5.3%27%29+OR+%28name+%3D+%27pymarketcap%27+AND+version+IN+%28%274.0.14%27%2C%274.0.16%27%29%29+OR+%28name+%3D+%27coinmarketcap-api%27+AND+version+%3D+%270.0.2%27%29+OR+%28name+%3D+%27python-coinmarketcap%27+AND+version+%3D+%270.1a0%27%29+ORDER+BY+name%2Cupload_time+LIMIT+30+FORMAT+JSONEachRow",
+      "body_sha256": "8e83f45f796d12ba5d012fc822290690c709af94c94492feb38329a11fe42f7a",
+      "receipt_file": "legacy-upload-archive-receipts.json",
+      "local_receipt_sha256": "c0cce3c0c7fc92f866bf6dd9a02e378cb81ebfbb1a5cdfa82bd84bd1120e9801"
+    },
+    {
+      "url": "https://sql-clickhouse.clickhouse.com/?user=demo&query=SELECT+DISTINCT+name%2C+version%2C+filename%2C+path%2C+upload_time%2C+size%2C+sha256_digest+FROM+pypi.projects+WHERE+name+IN+%28%27coinmarketcap-with-cache%27%2C%27py-coinmarketcap%27%2C%27CoinMarketCapAPI%27%2C%27coinmarketcappy%27%29+AND+upload_time+%3E%3D+%272018-04-01%27+AND+upload_time+%3C+%272020-01-01%27+ORDER+BY+name%2Cupload_time+DESC+LIMIT+2+BY+name+FORMAT+JSONEachRow",
+      "body_sha256": "66ade697f33dcdd70863004f0ef730bb3732e7e048c42b6fe17b9369c067a249",
+      "receipt_file": "legacy-cache-archive-receipts.json",
+      "local_receipt_sha256": "1948a0a590a126db0ecc558d0bfad51f22172ed409f4ccc2413389958e336506"
+    }
+  ],
+  "observed_archive_files": 25,
+  "package_families": 10,
+  "scanned_members": 463,
+  "exact_tether_response_count": 0,
+  "archive_inventory": [
+    {
+      "package": "cmc",
+      "version": "2.0.0",
+      "filename": "cmc-2.0.0-py3-none-any.whl",
+      "host_url": "https://files.pythonhosted.org/packages/7a/d2/ee75c4f6e7deb8585da2764f522ff0d8035338d823a1b32fabda59373158/cmc-2.0.0-py3-none-any.whl",
+      "file_count": 11,
+      "uploaded_utc": "2018-07-06T17:14:09.315Z",
+      "size_bytes": 8208,
+      "sha256": "ea94e3bba041457adf20b954f2ec5724b76ce9848b5d934c6949c1d8de497cba"
+    },
+    {
+      "package": "cmc",
+      "version": "2.0.0",
+      "filename": "cmc-2.0.0.tar.gz",
+      "host_url": "https://files.pythonhosted.org/packages/44/85/ac36fbcc7eb6b69406e6021a795c55ae91bf6a35da95f60275b4155bc12e/cmc-2.0.0.tar.gz",
+      "file_count": 15,
+      "uploaded_utc": "2018-07-06T17:14:10.782Z",
+      "size_bytes": 6934,
+      "sha256": "afcf17d2c2f4e0955cc82c3a339631c4c2634f749120638e06376c5427015b97"
+    },
+    {
+      "package": "cmc",
+      "version": "2.0.1",
+      "filename": "cmc-2.0.1-py3-none-any.whl",
+      "host_url": "https://files.pythonhosted.org/packages/af/f6/b2be27a239256786fb1b3ff46c96d45e2793316339ed79d0e85d80495761/cmc-2.0.1-py3-none-any.whl",
+      "file_count": 11,
+      "uploaded_utc": "2018-07-06T19:27:00.229Z",
+      "size_bytes": 9053,
+      "sha256": "696cb46df19919bdfe5966a6b89252d91c0790cb2735555922ac761eab2417e6"
+    },
+    {
+      "package": "cmc",
+      "version": "2.0.1",
+      "filename": "cmc-2.0.1.tar.gz",
+      "host_url": "https://files.pythonhosted.org/packages/30/ac/4298433975fe55779cc467cac76a67445183d38c2e54dd81035d4964438c/cmc-2.0.1.tar.gz",
+      "file_count": 15,
+      "uploaded_utc": "2018-07-06T19:27:01.846Z",
+      "size_bytes": 7967,
+      "sha256": "eea96541759fa38b1cd23f60e3955c1ed35a9510b1b11c24dca88c78face8d36"
+    },
+    {
+      "package": "cmc",
+      "version": "2.0.2",
+      "filename": "cmc-2.0.2-py3-none-any.whl",
+      "host_url": "https://files.pythonhosted.org/packages/c8/54/b7b36c966f7ce6290db0e6470226ca558abad7e436688415df8d6902fde6/cmc-2.0.2-py3-none-any.whl",
+      "file_count": 12,
+      "uploaded_utc": "2019-05-31T02:35:37.277Z",
+      "size_bytes": 10162,
+      "sha256": "3dac74fc1685136edc45937820178165160903edc38b7ac8fb03a0074622d3c4"
+    },
+    {
+      "package": "cmc",
+      "version": "2.0.2",
+      "filename": "cmc-2.0.2.tar.gz",
+      "host_url": "https://files.pythonhosted.org/packages/a0/7e/1a3a81c6e4433a599697be92687bc0df34bc59978b2bc330ca3f47751ad8/cmc-2.0.2.tar.gz",
+      "file_count": 15,
+      "uploaded_utc": "2019-05-31T02:35:38.863Z",
+      "size_bytes": 8322,
+      "sha256": "506b048124893a26f485397967f59056a643631aa003a3a5d381d5082a69d30f"
+    },
+    {
+      "package": "cmc",
+      "version": "2.0.3.1",
+      "filename": "cmc-2.0.3.1-py3-none-any.whl",
+      "host_url": "https://files.pythonhosted.org/packages/e4/c1/88843f0e993694fe8a38e5afcaa9932310e43956351fc2085dee2766ee36/cmc-2.0.3.1-py3-none-any.whl",
+      "file_count": 12,
+      "uploaded_utc": "2019-05-31T04:20:39.098Z",
+      "size_bytes": 10292,
+      "sha256": "33196d288e163c4dec07f973f0ad4eaabe55e21f3414a9bb6c6b418992598f27"
+    },
+    {
+      "package": "cmc",
+      "version": "2.0.3.1",
+      "filename": "cmc-2.0.3.1.tar.gz",
+      "host_url": "https://files.pythonhosted.org/packages/2c/6b/841f738825e99f345659117f6ff39f2da645fffcc2ebb49a2cb426e6e1a1/cmc-2.0.3.1.tar.gz",
+      "file_count": 16,
+      "uploaded_utc": "2019-05-31T04:20:40.648Z",
+      "size_bytes": 8529,
+      "sha256": "e6064739e2baf08c20e40fcab80619e384c043f83e352c0c224154376389864e"
+    },
+    {
+      "package": "coinmarketcap",
+      "version": "5.0.2",
+      "filename": "coinmarketcap-5.0.2.tar.gz",
+      "host_url": "https://files.pythonhosted.org/packages/3b/19/d91868233ba7ee6dce036eacf4ba225dd86956d5ebc9d61524252e53eda3/coinmarketcap-5.0.2.tar.gz",
+      "file_count": 11,
+      "uploaded_utc": "2018-05-14T08:55:25.263Z",
+      "size_bytes": 7074,
+      "sha256": "41813c99bfb934e8ad20746df9e185fdca8a4a0199b35c4788f62554a37fdadc"
+    },
+    {
+      "package": "coinmarketcap",
+      "version": "5.0.3",
+      "filename": "coinmarketcap-5.0.3.tar.gz",
+      "host_url": "https://files.pythonhosted.org/packages/a8/da/c64662a91905017f237f5ff2778b68638946b0d6268513efadd4d1363669/coinmarketcap-5.0.3.tar.gz",
+      "file_count": 11,
+      "uploaded_utc": "2018-05-15T06:39:46.905Z",
+      "size_bytes": 7038,
+      "sha256": "1cfee31bf330a17cedf188e4e99588e6a4c6c969c93da71f55a9f4ec6a6c216f"
+    },
+    {
+      "package": "coinmarketcap-api",
+      "version": "0.0.2",
+      "filename": "coinmarketcap-api-0.0.2.tar.gz",
+      "host_url": "https://files.pythonhosted.org/packages/cb/70/77e4eecf24f6974b04857127a19c9970ac7d3cbafa9819df50aaf8322e48/coinmarketcap-api-0.0.2.tar.gz",
+      "file_count": 18,
+      "uploaded_utc": "2018-07-08T09:33:42.365Z",
+      "size_bytes": 11457,
+      "sha256": "cfdd5bc7ea007abc6351aba251771d6e348dd60045cb68042421b9e7e3bd9595"
+    },
+    {
+      "package": "coinmarketcap-client",
+      "version": "2.5.3",
+      "filename": "coinmarketcap_client-2.5.3-py3-none-any.whl",
+      "host_url": "https://files.pythonhosted.org/packages/ee/7a/3a3a4885330d2cd520369173482cb994f203079bdf92468c6f942ebfa2a6/coinmarketcap_client-2.5.3-py3-none-any.whl",
+      "file_count": 12,
+      "uploaded_utc": "2018-06-09T03:29:43.234Z",
+      "size_bytes": 7820,
+      "sha256": "d642831f18f6f766b82d14e8dd168c014f7fd3515c5ecaa152cc0ce19b63bd5c"
+    },
+    {
+      "package": "coinmarketcap-client",
+      "version": "2.5.3",
+      "filename": "coinmarketcap-client-2.5.3.tar.gz",
+      "host_url": "https://files.pythonhosted.org/packages/56/6f/a3be5d19c6516dfc68c9baf217c36ef1c935702335ef5b6ffe6d3c931d3d/coinmarketcap-client-2.5.3.tar.gz",
+      "file_count": 17,
+      "uploaded_utc": "2018-06-09T03:29:44.596Z",
+      "size_bytes": 5962,
+      "sha256": "583e4868b4adc24a66e137ef27bdcead537509f7024b2133982bbf12b760cc57"
+    },
+    {
+      "package": "pymarketcap",
+      "version": "4.0.14",
+      "filename": "pymarketcap-4.0.14.tar.gz",
+      "host_url": "https://files.pythonhosted.org/packages/5c/63/e21b6ebb0a039dd9c40c7365337a2084c86fc49e526a306f93978fb19dc8/pymarketcap-4.0.14.tar.gz",
+      "file_count": 87,
+      "uploaded_utc": "2018-07-16T22:51:51.996Z",
+      "size_bytes": 264609,
+      "sha256": "4efcf89eff0c53a40ad5c9609c75474778b28dd65284a6562cd82a5389279951"
+    },
+    {
+      "package": "pymarketcap",
+      "version": "4.0.16",
+      "filename": "pymarketcap-4.0.16.tar.gz",
+      "host_url": "https://files.pythonhosted.org/packages/ed/0a/a209ba22a6b8ddaedf870eeb1b5599d3ee9b23e6b9cf7e6ae4c10909afce/pymarketcap-4.0.16.tar.gz",
+      "file_count": 87,
+      "uploaded_utc": "2018-08-09T11:25:07.798Z",
+      "size_bytes": 267830,
+      "sha256": "230658964b6ddd759a5b5d1c964000fb827aadf1fea616319c134e4b4b55c9f7"
+    },
+    {
+      "package": "python-coinmarketcap",
+      "version": "0.1a0",
+      "filename": "python_coinmarketcap-0.1a0-py2-none-any.whl",
+      "host_url": "https://files.pythonhosted.org/packages/28/ef/399d31515f4e28d3591f6e24e261f53ab327df254d48c03ef3ecee8c358c/python_coinmarketcap-0.1a0-py2-none-any.whl",
+      "file_count": 6,
+      "uploaded_utc": "2019-04-06T16:46:53.583Z",
+      "size_bytes": 5719,
+      "sha256": "3ca32eb2c8244cf41e0164092f3ff32519c0b46b3dcd007386fb19caa2e42c1f"
+    },
+    {
+      "package": "python-coinmarketcap",
+      "version": "0.1a0",
+      "filename": "python_coinmarketcap-0.1a0-py3-none-any.whl",
+      "host_url": "https://files.pythonhosted.org/packages/53/55/5fc9169479cf3122dfc41d1c535844484f791c64842bd9168a5ab1392401/python_coinmarketcap-0.1a0-py3-none-any.whl",
+      "file_count": 7,
+      "uploaded_utc": "2019-04-06T16:46:54.727Z",
+      "size_bytes": 6935,
+      "sha256": "5004bda9c879f01fd0d92620156948e4d142fa96d853b9011c8cee126f457ad7"
+    },
+    {
+      "package": "CoinMarketCapAPI",
+      "version": "0.5",
+      "filename": "CoinMarketCapAPI-0.5.tar.gz",
+      "host_url": "https://files.pythonhosted.org/packages/bb/a5/3d3fa508ebee7d3062705aa97405a929bc58b9a91067ffc099d34ca1974b/CoinMarketCapAPI-0.5.tar.gz",
+      "file_count": 18,
+      "uploaded_utc": "2019-03-06T11:42:54.160Z",
+      "size_bytes": 11378,
+      "sha256": "dfb6db77683abda56e89fe8cc0126c5ca6c067f6f9cf5d4d99208b47463a0775"
+    },
+    {
+      "package": "CoinMarketCapAPI",
+      "version": "0.5",
+      "filename": "CoinMarketCapAPI-0.5-py3-none-any.whl",
+      "host_url": "https://files.pythonhosted.org/packages/06/7a/2e48939954ddbb23bcaa88965a99067c2cbb3c851d12a6ca14468cdaf418/CoinMarketCapAPI-0.5-py3-none-any.whl",
+      "file_count": 14,
+      "uploaded_utc": "2019-03-06T11:42:52.527Z",
+      "size_bytes": 17717,
+      "sha256": "754af0534dcccb665f45af1e0733d32ffd2c33640b82b2593b5eb0db7539c5f3"
+    },
+    {
+      "package": "coinmarketcap-with-cache",
+      "version": "5.1.0",
+      "filename": "coinmarketcap-with-cache-5.1.0.tar.gz",
+      "host_url": "https://files.pythonhosted.org/packages/44/29/20c34e64e485e758a53f2fbd88a8bfcc33e809a62b41306679846fbbf134/coinmarketcap-with-cache-5.1.0.tar.gz",
+      "file_count": 11,
+      "uploaded_utc": "2018-12-23T11:36:36.564Z",
+      "size_bytes": 7967,
+      "sha256": "18a5ae3582aecae0615a48f641d7a529361caa4b444d23f768b6b3ead81f02d2"
+    },
+    {
+      "package": "coinmarketcap-with-cache",
+      "version": "5.1.0",
+      "filename": "coinmarketcap_with_cache-5.1.0-py3-none-any.whl",
+      "host_url": "https://files.pythonhosted.org/packages/62/26/33ae928771fd7e985982e47f47eefbdd2fbc4fd06a09b5ab7902695c8833/coinmarketcap_with_cache-5.1.0-py3-none-any.whl",
+      "file_count": 7,
+      "uploaded_utc": "2018-12-23T11:36:34.011Z",
+      "size_bytes": 7537,
+      "sha256": "9984298840a2651c84e4c5d47b2b1061669a439e32e5b5d22961f04439a7cf85"
+    },
+    {
+      "package": "coinmarketcappy",
+      "version": "1.2.0",
+      "filename": "coinmarketcappy-1.2.0.tar.gz",
+      "host_url": "https://files.pythonhosted.org/packages/6c/70/e9b6bdeb3fe40ec67ef87f0dd86cc5db4e2bd8eafa0833b63d080fc4ce82/coinmarketcappy-1.2.0.tar.gz",
+      "file_count": 16,
+      "uploaded_utc": "2018-05-01T22:31:30.042Z",
+      "size_bytes": 10243,
+      "sha256": "bac5d9e68086fa213b83194901a56faad9f8a69e480cb27d7971f42aefe1295c"
+    },
+    {
+      "package": "coinmarketcappy",
+      "version": "1.1.0",
+      "filename": "coinmarketcappy-1.1.0.tar.gz",
+      "host_url": "https://files.pythonhosted.org/packages/ce/7d/f0e15c821d90dd2d49fd5e3453c966cab50c61593533af7ceab32e815356/coinmarketcappy-1.1.0.tar.gz",
+      "file_count": 16,
+      "uploaded_utc": "2018-05-01T04:32:39.469Z",
+      "size_bytes": 9811,
+      "sha256": "ad7cf780bdafbffbe7f37dd7ab18fd7d3409bd63a69fe4895d84cb4cba8c2f71"
+    },
+    {
+      "package": "py-coinmarketcap",
+      "version": "0.0.2",
+      "filename": "py_coinmarketcap-0.0.2-py3-none-any.whl",
+      "host_url": "https://files.pythonhosted.org/packages/a1/8f/39598d4a13c464ffc032e154448c39b7589cb0b4d40e38e425b4f65c8a20/py_coinmarketcap-0.0.2-py3-none-any.whl",
+      "file_count": 9,
+      "uploaded_utc": "2018-08-20T18:43:51.319Z",
+      "size_bytes": 3356,
+      "sha256": "aab46990f4508b14a5edb3b7595de004e2e4ac166ec89dc3bd7bb777844d5161"
+    },
+    {
+      "package": "py-coinmarketcap",
+      "version": "0.0.1",
+      "filename": "py_coinmarketcap-0.0.1-py3-none-any.whl",
+      "host_url": "https://files.pythonhosted.org/packages/bc/3e/3ea72eb53436f38a78f910d6c2fbd8a1f29789310ebdde05968395edc110/py_coinmarketcap-0.0.1-py3-none-any.whl",
+      "file_count": 9,
+      "uploaded_utc": "2018-08-20T18:43:49.803Z",
+      "size_bytes": 3354,
+      "sha256": "13c3e93b2b305783a21949eecf2031353ed149e47ea69928ec048e1e5a6c85d6"
+    }
+  ],
+  "verified_scope": {
+    "cmc_2.0.3.1": "A historical tables scraper with a user-local CSV cache. It does not query the authored public v2 ticker route and the wheel and sdist contain no saved data table.",
+    "coinmarketcap_with_cache_5.1.0": "The legacy v2 client uses a runtime SQLite cache. Both distributions contain no prepopulated SQLite cache or recording.",
+    "coinmarketcap_client_2.5.3": "Legacy v2 client route tests use mocks. The package contains no preserved Tether response.",
+    "coinmarketcap_api_0.0.2": "The single-asset v2 documented example and test request asset ID 1. USDT text labels occur only in the EOS market-pair examples.",
+    "pymarketcap_4.0.14_and_4.0.16": "Distributions contain public v2 ticker tests that make live requests. No recorded response bodies establish the exact Tether field.",
+    "python_coinmarketcap_0.1a0_and_CoinMarketCapAPI_0.5": "These dated distributions wrap the separate Pro service."
+  },
+  "near_match_member_receipts": [
+    {
+      "artifact": "coinmarketcap-api-0.0.2.tar.gz",
+      "member": "coinmarketcap-api-0.0.2/README.md",
+      "bytes": 10612,
+      "sha256": "59b1c4d0bdd812981085950d1fabace5a1f821074d750e829e89ce75950dabe4",
+      "counts": {
+        "tether_identity": 2,
+        "legacy": 2,
+        "quote": 13
+      },
+      "contexts": [
+        [
+          "tether_identity",
+          ": 'OKEx', \t\t'pair': 'EOS/USDT', \t\t'volume': { \t\t\t'volume_usd': '78479600.0', "
+        ],
+        [
+          "tether_identity",
+          "oinBene', \t\t'pair': 'EOS/USDT', \t\t'volume': { \t\t\t'volume_usd': '68980700.0', "
+        ],
+        [
+          "legacy",
+          "marketcap.com public API /v2/ticker/`coinid`/ - **`Description`** - This endpoint d"
+        ],
+        [
+          "legacy",
+          "marketcap.com public API /v2/ticker/ - **`Description`** - This endpoint displays c"
+        ]
+      ]
+    }
+  ],
+  "boundary": "No package data was executed. These distributions are an inspected corpus. The absence of a Tether fixture here does not establish that the exchange endpoint never served a valid result. No replay was run."
+}
