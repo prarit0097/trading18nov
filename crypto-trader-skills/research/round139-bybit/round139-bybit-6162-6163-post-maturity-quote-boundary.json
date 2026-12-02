@@ -1,0 +1,285 @@
+{
+  "schema_version": 1,
+  "round": 139,
+  "title": "After-maturity checks of two Bybit Dual Asset public product records",
+  "coverage": [
+    [
+      6162,
+      "Pending \u00b7 matured Bybit BTC offer unavailable to public lookup",
+      "After the December 2 fixing and scheduled credit, the issuer\u2019s anonymous product lookup returned Invalid Product for the saved BTC Buy Low offer. A new same-family offer returned quotes on that route. No accepted order, issuer fixing, charges or matched Funding credit were recovered."
+    ],
+    [
+      6163,
+      "Pending \u00b7 matured Bybit ETH offer unavailable to public lookup",
+      "After the December 2 fixing and scheduled credit, the issuer\u2019s anonymous product lookup returned Invalid Product for the saved ETH Sell High offer. A new same-family offer returned quotes on that route. The public maturity bounds identify the conditional asset branch, and the accepted order, issuer fixing and matched credit remain unverified."
+    ]
+  ],
+  "results": [],
+  "frozen_products_and_receipts": {
+    "btc": {
+      "strategy_id": 6162,
+      "direction": "Buy Low",
+      "contract": "BTC/USDT",
+      "expired_product_id": "164308",
+      "seconds_maturity_utc": "2026-12-02T07:59:59Z",
+      "expected_credit_utc": "2026-12-02T08:19:59Z",
+      "prior_source": "round119-bybit/round119-bybit-6162-6163-authored-selector.json",
+      "matured_quote_lookup": {
+        "url": "https://api.bybit.com/v5/earn/advance/product-extra-info?category=DualAssets&productId=164308",
+        "http_status": 200,
+        "http_date": "Wed, 02 Dec 2026 13:36:20 GMT",
+        "bytes": 94,
+        "sha256": "1630b4c0e9afec550cc400b214fbdc5aaf75fa0aa5c03f07feef400b4e3f417c",
+        "retCode": 180008,
+        "retMsg": "Invalid Product",
+        "server_ms": 1796218580491,
+        "result_keys": [],
+        "file": "btc-matured.json"
+      },
+      "later_catalogue_control": {
+        "url": "https://api.bybit.com/v5/earn/advance/product?category=DualAssets&coin=BTC",
+        "http_status": 200,
+        "http_date": "Wed, 02 Dec 2026 13:36:20 GMT",
+        "bytes": 13017,
+        "sha256": "a01ce1340193f0097e9eec2e9870c6b9962240a027fa6e4cfc7e53f2b194d406",
+        "retCode": 0,
+        "retMsg": "",
+        "server_ms": 1796218580495,
+        "result_keys": [
+          "category",
+          "list"
+        ],
+        "row_count": 26,
+        "product_ids": [
+          "164649",
+          "164714",
+          "164728",
+          "164730",
+          "164710",
+          "164715",
+          "164682",
+          "164722",
+          "164718",
+          "164716",
+          "164647",
+          "164745",
+          "164702",
+          "164717",
+          "164741",
+          "164746",
+          "164747",
+          "164646",
+          "164731",
+          "164740",
+          "164729",
+          "164732",
+          "164739",
+          "164748",
+          "164727",
+          "164711"
+        ],
+        "first_row_keys": [
+          "category",
+          "productId",
+          "baseCoin",
+          "quoteCoin",
+          "expectReceiveAt",
+          "duration",
+          "status",
+          "isVipProduct",
+          "subscribeStartAt",
+          "subscribeEndAt",
+          "applyStartAt",
+          "settlementTime",
+          "minPurchaseQuoteAmount",
+          "minPurchaseBaseAmount",
+          "remainingAmountQuote",
+          "remainingAmountBase",
+          "orderPrecisionDigitalQuote",
+          "orderPrecisionDigitalBase"
+        ],
+        "first_product_term": {
+          "productId": "164649",
+          "status": "Available",
+          "subscribeStartAt": "1796198400000",
+          "subscribeEndAt": "1796284799000",
+          "settlementTime": "1796716799000"
+        },
+        "file": "btc-catalogue.json"
+      },
+      "same_endpoint_active_control": {
+        "url": "https://api.bybit.com/v5/earn/advance/product-extra-info?category=DualAssets&productId=164646",
+        "http_status": 200,
+        "http_date": "Wed, 02 Dec 2026 13:36:45 GMT",
+        "bytes": 2085,
+        "sha256": "611fab77d9039ff9d8f98b7e2847151ff7735be77ea6e117519d40a51c128bd1",
+        "retCode": 0,
+        "retMsg": "",
+        "productId": "164646",
+        "quote_sections": [
+          "category",
+          "list"
+        ],
+        "server_ms": 1796218605267,
+        "duration": "1d",
+        "baseCoin": "BTC",
+        "quoteCoin": "USDT",
+        "response_shape": {
+          "category": "str",
+          "list": {
+            "rows": 1,
+            "sample_keys": [
+              "productId",
+              "currentPrice",
+              "buyLowPrice",
+              "sellHighPrice"
+            ]
+          }
+        },
+        "file": "btc-matching-current-extra.json"
+      }
+    },
+    "eth": {
+      "strategy_id": 6163,
+      "direction": "Sell High",
+      "contract": "ETH/USDT",
+      "expired_product_id": "164529",
+      "seconds_maturity_utc": "2026-12-02T07:59:59Z",
+      "expected_credit_utc": "2026-12-02T08:19:59Z",
+      "prior_source": "round112-6163/round112-6163-independent-maturity.json",
+      "matured_quote_lookup": {
+        "url": "https://api.bybit.com/v5/earn/advance/product-extra-info?category=DualAssets&productId=164529",
+        "http_status": 200,
+        "http_date": "Wed, 02 Dec 2026 13:36:20 GMT",
+        "bytes": 94,
+        "sha256": "cdd5a3696f40791ae961fa872735d83f8c2cc3d5e263edfc5b7a6806b804289d",
+        "retCode": 180008,
+        "retMsg": "Invalid Product",
+        "server_ms": 1796218580497,
+        "result_keys": [],
+        "file": "eth-matured.json"
+      },
+      "later_catalogue_control": {
+        "url": "https://api.bybit.com/v5/earn/advance/product?category=DualAssets&coin=ETH",
+        "http_status": 200,
+        "http_date": "Wed, 02 Dec 2026 13:36:20 GMT",
+        "bytes": 13016,
+        "sha256": "6afe3d0c4493bd0b38f257d2937ca2408a2b7bea500555e21d27332b5739f905",
+        "retCode": 0,
+        "retMsg": "",
+        "server_ms": 1796218580476,
+        "result_keys": [
+          "category",
+          "list"
+        ],
+        "row_count": 26,
+        "product_ids": [
+          "164740",
+          "164739",
+          "164651",
+          "164701",
+          "164715",
+          "164737",
+          "164716",
+          "164719",
+          "164751",
+          "164735",
+          "164648",
+          "164650",
+          "164750",
+          "164717",
+          "164733",
+          "164683",
+          "164734",
+          "164722",
+          "164736",
+          "164752",
+          "164713",
+          "164714",
+          "164741",
+          "164712",
+          "164738",
+          "164749"
+        ],
+        "first_row_keys": [
+          "category",
+          "productId",
+          "baseCoin",
+          "quoteCoin",
+          "expectReceiveAt",
+          "duration",
+          "status",
+          "isVipProduct",
+          "subscribeStartAt",
+          "subscribeEndAt",
+          "applyStartAt",
+          "settlementTime",
+          "minPurchaseQuoteAmount",
+          "minPurchaseBaseAmount",
+          "remainingAmountQuote",
+          "remainingAmountBase",
+          "orderPrecisionDigitalQuote",
+          "orderPrecisionDigitalBase"
+        ],
+        "first_product_term": {
+          "productId": "164740",
+          "status": "Available",
+          "subscribeStartAt": "1796198400000",
+          "subscribeEndAt": "1796284799000",
+          "settlementTime": "1796543999000"
+        },
+        "file": "eth-catalogue.json"
+      },
+      "same_endpoint_active_control": {
+        "url": "https://api.bybit.com/v5/earn/advance/product-extra-info?category=DualAssets&productId=164701",
+        "http_status": 200,
+        "http_date": "Wed, 02 Dec 2026 13:36:45 GMT",
+        "bytes": 1661,
+        "sha256": "e627d2a8506f54267d429a053aa3c2370e84c2d8b5ac0d130150513f0a03b7d7",
+        "retCode": 0,
+        "retMsg": "",
+        "productId": "164701",
+        "quote_sections": [
+          "category",
+          "list"
+        ],
+        "server_ms": 1796218605168,
+        "duration": "8h",
+        "baseCoin": "ETH",
+        "quoteCoin": "USDT",
+        "response_shape": {
+          "category": "str",
+          "list": {
+            "rows": 1,
+            "sample_keys": [
+              "productId",
+              "currentPrice",
+              "buyLowPrice",
+              "sellHighPrice"
+            ]
+          }
+        },
+        "file": "eth-matching-current-extra.json"
+      }
+    }
+  },
+  "official_sources": [
+    {
+      "url": "https://bybit-exchange.github.io/docs/v5/finance/advanced-earn/dual-asset/product-info",
+      "role": "Product details API documentation"
+    },
+    {
+      "url": "https://www.bybit.com/en/learn/bybit-earn/what-is-bybit-advanced-earn",
+      "published": "2026-11-26",
+      "finding": "The issuer describes account- and region-specific offers. This is educational material with no dated acceptance or actual settlement transcript."
+    },
+    {
+      "url": "https://www.bybit.com/en/learn/bybit-earn/what-is-bybit-dual-asset-mining",
+      "published": "2026-09-16",
+      "finding": "The worked scenarios are expressly illustrative and use BTC for both sides. The workflow ends at order confirmation and refers to a general settlement window."
+    }
+  ],
+  "scope": "Two frozen public offers and two active controls. Zero accepted or posted settlement records. The two error responses do not determine whether anyone subscribed, whether or when any account was credited, or whether a separate account report can retrieve the records. HTTP 200 is transport success. Bybit return code 180008 is an issuer-level error for these IDs. Public requests used no credentials and made no account, order, export or testnet calls.",
+  "required_evidence": "A documented final BTC Buy Low or ETH Sell High order with attributable principal, strike, rate, duration, exact issuer fixing, final proceeds, effective charge terms and a matched Funding posting or issuer cross-reference.",
+  "reviewed_date_utc": "2026-12-02"
+}

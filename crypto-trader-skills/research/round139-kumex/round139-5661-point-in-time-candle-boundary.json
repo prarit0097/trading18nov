@@ -1,0 +1,325 @@
+{
+  "round": 139,
+  "id": 5661,
+  "coverage": [
+    [
+      5661,
+      "Pending \u00b7 FMZ terminal bar carries later KuCoin data",
+      "KuCoin returned 35 contiguous prior XBTUSDM five-minute bars. The FMZ query ending at 02:15:00 labels its terminal row 02:15:00 while matching the full following one-minute candle. Extending the end restores the full five-minute candle. This confirms retrospective data equivalence for four complete bars, while the beginning-of-second Kitchen observation, authored settings and matched order lifecycle remain unverified."
+    ]
+  ],
+  "results": [],
+  "source": "https://www.fmz.com/strategy/207155",
+  "pinned_source_sha256": "e307a45a73eb6d86b29c69c00161a9961068133405bb0dfacf40942184dc1559",
+  "authored_requirements": {
+    "prod": "https://kitchen.kumex.com/kumex-kline/history",
+    "response": "Direct Kitchen s=ok, t/c/h/l arrays",
+    "poll_gate": "Requires time_to == data[t][-1] exactly in seconds; only then uses integer latest close and preceding 30 highs/lows.",
+    "configuration": "The published source reads omitted external config.json, with symbol, resolution, valve, leverage and size."
+  },
+  "primary_docs": {
+    "kucoin_classic": "https://www.kucoin.com/docs-new/rest/futures-trading/market-data/get-klines",
+    "kucoin_uta_v2": "https://www.kucoin.com/docs-new/v2/rest/ua/get-klines",
+    "kucoin_modern_ws_candle_fields": "https://www.kucoin.com/docs-new/3470356w0",
+    "fmz_history": "https://www.fmz.com/user-guide/backtesting-system/backtest-modes-and-order-matching"
+  },
+  "recovery_comparison": {
+    "instrument": "XBTUSDM",
+    "fmz_alias": "XBT_USD.swap",
+    "interval_minutes": 5,
+    "requested_terminal_second_utc": "2026-12-01T02:15:00Z",
+    "requested_terminal_second": 1796091300,
+    "prior_fmz_to_bar_open": [
+      1796091300000,
+      "59610.3",
+      "59900",
+      "59610.3",
+      "59899.2",
+      "4095"
+    ],
+    "issuer_following_one_minute_bar": [
+      1796091300000,
+      "59610.3",
+      "59900.0",
+      "59610.3",
+      "59899.2",
+      "4095"
+    ],
+    "issuer_full_five_minute_bar": [
+      1796091300000,
+      "59610.3",
+      "60057.6",
+      "59610.3",
+      "60057.6",
+      "7514"
+    ],
+    "fmz_extended_to_next_bar": [
+      1796091300000,
+      "59610.3",
+      "60057.6",
+      "59610.3",
+      "60057.6",
+      "7514"
+    ],
+    "source_integer_close_from_fmz_short_request": 59899,
+    "source_integer_close_from_full_issuer_bar": 60057,
+    "complete_prior_match_count_before_extension": 3,
+    "extended_complete_classic_match_count": 4,
+    "uta_classic_ohlc_match_count": 4,
+    "observed_uta_to_classic_volume_ratio": 2,
+    "interpretation": "The timestamp is a bucket start. The first query labels a bucket at the authored comparison second while obtaining the next completed one-minute aggregation. That retrospective match cannot set what was published during the first second."
+  },
+  "receipts": {
+    "prior_fmz_original": {
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Futures_KuCoin&depth=3&trades=0&custom=0&period=300000&symbol=XBT_USD.swap&from=1796090400&to=1796091300",
+      "sha256": "623d193fb644add716c5f58c0c826fbed341318480b676f7b68993f974fd3ea5"
+    },
+    "fmz_extended": {
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Futures_KuCoin&depth=3&trades=0&custom=0&period=300000&symbol=XBT_USD.swap&from=1796090400&to=1796091600",
+      "status": 200,
+      "sha256": "bfe0c090cbd3d93cbc90246f84b5f023d769f2eaa2a5a6c751044c14878aabe5",
+      "bytes": 679,
+      "response": {
+        "detail": {
+          "symbol": "XBT_USD.swap",
+          "alias": "XBTUSDM",
+          "baseCurrency": "XBT",
+          "basePrecision": 0,
+          "quoteCurrency": "USD",
+          "quotePrecision": 1,
+          "marginCurrency": "XBT",
+          "minQty": 0,
+          "maxQty": 1000000,
+          "minNotional": 0,
+          "maxNotional": "1.7976931348623157E+308",
+          "priceTick": "0.1",
+          "volumeTick": 1,
+          "eid": "Futures_KuCoin",
+          "contractType": "swap",
+          "marginLevel": 10,
+          "volumeMultiple": 1
+        },
+        "schema": [
+          "time",
+          "open",
+          "high",
+          "low",
+          "close",
+          "vol"
+        ],
+        "data": [
+          [
+            1796090400000,
+            592884,
+            595090,
+            592234,
+            595073,
+            3880
+          ],
+          [
+            1796090700000,
+            594665,
+            595636,
+            594307,
+            594436,
+            4182
+          ],
+          [
+            1796091000000,
+            594961,
+            596135,
+            594700,
+            595796,
+            6378
+          ],
+          [
+            1796091300000,
+            596103,
+            600576,
+            596103,
+            600576,
+            7514
+          ],
+          [
+            1796091600000,
+            600580,
+            603000,
+            600580,
+            602819,
+            1433
+          ]
+        ],
+        "executionTimeMs": 163
+      }
+    },
+    "issuer_classic_5m": {
+      "url": "https://api-futures.kucoin.com/api/v1/kline/query?symbol=XBTUSDM&granularity=5&from=1796090400000&to=1796091300000",
+      "end_url": "https://api-futures.kucoin.com/api/v1/kline/query?symbol=XBTUSDM&granularity=5&from=1796090400000&to=1796091300000",
+      "status": 200,
+      "sha256": "e30b525386725711a3641937a8b7b266f359f8c40e051f83d5dbf71c72d1ff05",
+      "bytes": 266,
+      "response": {
+        "code": "200000",
+        "data": [
+          [
+            1796090400000,
+            "59288.4",
+            "59509.0",
+            "59223.4",
+            "59507.3",
+            3880,
+            "3880.0"
+          ],
+          [
+            1796090700000,
+            "59466.5",
+            "59563.6",
+            "59430.7",
+            "59443.6",
+            4182,
+            "4182.0"
+          ],
+          [
+            1796091000000,
+            "59496.1",
+            "59613.5",
+            "59470.0",
+            "59579.6",
+            6378,
+            "6378.0"
+          ],
+          [
+            1796091300000,
+            "59610.3",
+            "60057.6",
+            "59610.3",
+            "60057.6",
+            7514,
+            "7514.0"
+          ]
+        ]
+      }
+    },
+    "issuer_uta_v2_5m": {
+      "url": "https://api.kucoin.com/api/ua/v2/market/kline?symbol=XBTUSDM&tradeType=FUTURES&klineType=TRADE&interval=5min&startAt=1796090400&endAt=1796091300",
+      "end_url": "https://api.kucoin.com/api/ua/v2/market/kline?symbol=XBTUSDM&tradeType=FUTURES&klineType=TRADE&interval=5min&startAt=1796090400&endAt=1796091300",
+      "status": 200,
+      "sha256": "e34c49083ceb08f1228cb877cc3ae3863c5b7b9772176169b5fc5b6ac537ce1f",
+      "bytes": 364,
+      "response": {
+        "code": "200000",
+        "data": {
+          "tradeType": "FUTURES",
+          "klineType": "TRADE",
+          "symbol": "XBTUSDM",
+          "list": [
+            [
+              1796091300,
+              "59610.3",
+              "60057.6",
+              "59610.3",
+              "60057.6",
+              "15028",
+              "15028"
+            ],
+            [
+              1796091000,
+              "59496.1",
+              "59613.5",
+              "59470",
+              "59579.6",
+              "12756",
+              "12756"
+            ],
+            [
+              1796090700,
+              "59466.5",
+              "59563.6",
+              "59430.7",
+              "59443.6",
+              "8364",
+              "8364"
+            ],
+            [
+              1796090400,
+              "59288.4",
+              "59509",
+              "59223.4",
+              "59507.3",
+              "7760",
+              "7760"
+            ]
+          ]
+        }
+      }
+    },
+    "issuer_classic_1m": {
+      "url": "https://api-futures.kucoin.com/api/v1/kline/query?symbol=XBTUSDM&granularity=1&from=1796091300000&to=1796091540000",
+      "status": 200,
+      "sha256": "780ac16eaa5c4ab22012a01c0673d27f80f3ecc40e9d7030abeda602b82fb821",
+      "bytes": 322,
+      "response": {
+        "code": "200000",
+        "data": [
+          [
+            1796091300000,
+            "59610.3",
+            "59900.0",
+            "59610.3",
+            "59899.2",
+            4095,
+            "4095.0"
+          ],
+          [
+            1796091360000,
+            "59798.7",
+            "59898.3",
+            "59773.9",
+            "59896.2",
+            1014,
+            "1014.0"
+          ],
+          [
+            1796091420000,
+            "59822.1",
+            "59917.3",
+            "59815.1",
+            "59917.3",
+            501,
+            "501.0"
+          ],
+          [
+            1796091480000,
+            "59868.4",
+            "59997.9",
+            "59843.2",
+            "59997.9",
+            843,
+            "843.0"
+          ],
+          [
+            1796091540000,
+            "59999.4",
+            "60057.6",
+            "59887.0",
+            "60057.6",
+            1061,
+            "1061.0"
+          ]
+        ]
+      }
+    },
+    "issuer_classic_source_sized_lookback": {
+      "url": "https://api-futures.kucoin.com/api/v1/kline/query?symbol=XBTUSDM&granularity=5&from=1796080800000&to=1796091300000",
+      "status": 200,
+      "sha256": "895d2703c4c2030201e00f4ead78fbc9583e78476e1f140bed72bd972900ff8d",
+      "rows": 36,
+      "first_ms": 1796080800000,
+      "last_ms": 1796091300000,
+      "prior_contiguous_count": 35
+    }
+  },
+  "coverage_boundary": "No legacy endpoint requests, no substituted feed, no account access, no orders or profitability results. The current public browser trade route and bounded entry chunks did not identify an exact Kitchen replacement.",
+  "script_sha256": "db8838fd6373cb10eda4c9e84a3c8bdad35fd2eb20e1c76ff515f1247fa052da",
+  "original_evidence_sha256": "5b858cc3895553cec14db3b821e125d83eb093f6ac39a452953ef49f468eb58a"
+}
