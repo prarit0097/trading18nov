@@ -1,0 +1,367 @@
+{
+  "round": 158,
+  "strategy_id": 6166,
+  "coverage": [
+    [
+      6166,
+      "Tested · Ribbon ETH autocall alternate",
+      "One completed on-chain ETH Autocall Vault round returned 10,100 USDC on 10,000 USDC. Both Opyn fixings and exact buyer gas were verified. Net after causal ETH/USDC gas valuation was +72.44134826 USDC. Drawdown uses carrying value. The original OKX lifecycle remains unresolved."
+    ]
+  ],
+  "results": [
+    {
+      "id": 6166,
+      "group": "Ribbon ETH Autocall Vault / alternate historical contract",
+      "market": "Ethereum mainnet / WETH oracle, USDC collateral",
+      "period": "2023-06-30 09:05:59–2023-07-16 15:07:35 UTC",
+      "exit": "Actual maturity redemption to buyer",
+      "interval": "Two weekly oracle observations",
+      "archive_interval": "Ethereum receipts and Binance spot 1m",
+      "order_family": "ETH Autocall fixed-coupon vault round",
+      "currency": "USDC",
+      "trades": 1,
+      "unsettled": 0,
+      "gross_wins": 1,
+      "fee_wins": 1,
+      "net_wins": 1,
+      "gross": 100.0,
+      "fees": 27.558651741742462,
+      "after_fees": 72.44134825825753,
+      "execution": 0,
+      "net": 72.44134825825753,
+      "gross_dd": 0,
+      "fee_dd": 23.137505322323896,
+      "net_dd": 23.137505322323896,
+      "net_dd_pct": 0.0023137505322323895,
+      "repairs": "Alternate venue. Actual USDC transfers and gas paid in ETH. Causal ETH/USDC marks for gas. Principal carried at par through withdrawal."
+    }
+  ],
+  "contract": {
+    "proxy": "0x21CFCEcaCB455da44DeFf585cfF04b6172BB48E6",
+    "implementation": "0x9490CCf93Cd750dc47f72402A163022cfB94CFC9",
+    "source": "https://github.com/ribbon-finance/ribbon-v2/tree/2d2f0d272bba3e4bc393f4ac2885ef2b8a3af327",
+    "deployment_tx_hash": "0xe791720dca94f9c2a7d574c0a1b81ad656e7f1d78e916d29797faac5821af01d",
+    "round": 1,
+    "buyer_role": "EOA that approved USDC, deposited principal, and withdrew. Corporate identity unverified.",
+    "opyn_otoken": "0xbb63E422f8EE48e522aa47D18E2742473039033e",
+    "initial_fixing_block": 17592009,
+    "initial_fixing_confirmed_by_archival_state_at_block": 17592013,
+    "initial_fixing_usd_per_eth": "1891.51",
+    "put_strike_usd_per_eth": "1607.7835",
+    "knock_in_strike_fraction": "0.85",
+    "autocall_trigger_fraction": "1.00",
+    "observation_cadence_seconds": 604800,
+    "coupon_fraction_per_week": "0.005",
+    "observation_prices": [
+      {
+        "fixing_utc": "2023-07-07T08:00:00+00:00",
+        "opyn_oracle_usd_per_eth": "1856.62",
+        "finalized": true
+      },
+      {
+        "fixing_utc": "2023-07-14T08:00:00+00:00",
+        "opyn_oracle_usd_per_eth": "1991.4399",
+        "finalized": true
+      }
+    ],
+    "branch": "Week one below call level. At maturity the final observation exceeds the initial reference and put strike. Full collateral is unlocked and both fixed coupons are retained.",
+    "execution_clock_utc": "2023-06-30T12:12:35.000000Z",
+    "settlement_clock_utc": "2023-07-15T20:45:59.000000Z",
+    "receipt_clock_utc": "2023-07-16T15:07:35.000000Z",
+    "events": {
+      "preliminary-approve": {
+        "time_utc": "2023-06-30T09:05:59.000000Z",
+        "tx_hash": "0xb6ad32a04c3f09aecfa436bef5dd2dfe1815bcf27b11fdf3eeb701da47fdaa17"
+      },
+      "approve": {
+        "time_utc": "2023-06-30T12:04:35.000000Z",
+        "tx_hash": "0xcd92779ebd17c49b8a7b773dfc46a402f069b984e06b3d71f3101b79146e2bc6"
+      },
+      "deposit": {
+        "time_utc": "2023-06-30T12:06:35.000000Z",
+        "tx_hash": "0x8cfe3aa9ce3bacb3c5b9a080f17e8cacfeb7625f1df10d5c6dcc17f0f3f9496b"
+      },
+      "mark-strike": {
+        "time_utc": "2023-06-30T12:11:35.000000Z",
+        "tx_hash": "0xd8a1040480fc6ccbf39e438c0a9de8f3fe0fc86526f2da34f25360253cc98ff3"
+      },
+      "roll": {
+        "time_utc": "2023-06-30T12:12:35.000000Z",
+        "tx_hash": "0xcffb7ea0e190f74aedc7d6ffc502afce87c2828000a16000bfd638e42674a1a9"
+      },
+      "coupon-funding": {
+        "time_utc": "2023-06-30T12:17:47.000000Z",
+        "tx_hash": "0xc0601c74a1579b67144e54326af9ab75fc8460be77fbd748d8940aba65204c98"
+      },
+      "initiate": {
+        "time_utc": "2023-07-14T14:27:59.000000Z",
+        "tx_hash": "0xde6710f8be1002d5b1a21b74eeb0ce2066d2c6841dd83289355940670a30ba77"
+      },
+      "maturity": {
+        "time_utc": "2023-07-15T20:45:59.000000Z",
+        "tx_hash": "0xafff1b1c2fbe6be218368a35fdc663afa66b995da290b88d90643e786a4f7674"
+      },
+      "withdraw": {
+        "time_utc": "2023-07-16T15:07:35.000000Z",
+        "tx_hash": "0x85389df556bfa055c05eec991a1463934d90e93a0e0e32fdafc83be500a3908c"
+      }
+    }
+  },
+  "accounting": {
+    "principal_actually_deposited_usdc": "10000",
+    "actual_withdrawal_usdc": "10100",
+    "actual_coupons_usdc": "100",
+    "separate_vault_management_and_performance_fees_usdc": "0",
+    "actual_buyer_gas_eth": "0.014328591153508196",
+    "buyer_gas_cost_converted_usdc": "27.55865174174246319220000000",
+    "net_cash_difference_after_gas_valuation_usdc": "72.44134825825753680780000000",
+    "net_percent_of_principal": "0.72441348258257536807800000",
+    "gas_inclusion": "Both same-day approvals specifically name this vault. The 5,000 USDC approval was superseded by the 10,000 USDC approval. Primary net deducts both. Only buyer-sent transactions are charged.",
+    "excluding_only_superseded_approval_net_usdc": "74.64504826632624433805000000",
+    "gas_asset_conversion": "Actual Ethereum gasUsed times effectiveGasPrice, marked using the latest fully elapsed positive-volume Binance spot ETHUSDC one-minute close in the bounded captured window.",
+    "costs": [
+      {
+        "event": "preliminary-approve",
+        "time_utc": "2023-06-30T09:05:59.000000Z",
+        "tx_hash": "0xb6ad32a04c3f09aecfa436bef5dd2dfe1815bcf27b11fdf3eeb701da47fdaa17",
+        "gas_used": "59975",
+        "effective_gas_price_wei": "19487376529",
+        "gas_paid_eth": "0.001168755407326775",
+        "gas_paid_wei": "1168755407326775",
+        "price_candle_open_utc": "2023-06-30T09:04:00+00:00",
+        "price_candle_close_boundary_utc": "2023-06-30T09:05:00+00:00",
+        "price_candle_trade_count": 8,
+        "ethusdc_candle_close": "1885.51000000",
+        "converted_cost_usdc": "2.20370000806870753025000000"
+      },
+      {
+        "event": "approve",
+        "time_utc": "2023-06-30T12:04:35.000000Z",
+        "tx_hash": "0xcd92779ebd17c49b8a7b773dfc46a402f069b984e06b3d71f3101b79146e2bc6",
+        "gas_used": "42875",
+        "effective_gas_price_wei": "49739943802",
+        "gas_paid_eth": "0.00213260009051075",
+        "gas_paid_wei": "2132600090510750",
+        "price_candle_open_utc": "2023-06-30T12:02:00+00:00",
+        "price_candle_close_boundary_utc": "2023-06-30T12:03:00+00:00",
+        "price_candle_trade_count": 4,
+        "ethusdc_candle_close": "1892.42000000",
+        "converted_cost_usdc": "4.0357750632843535150000000"
+      },
+      {
+        "event": "deposit",
+        "time_utc": "2023-06-30T12:06:35.000000Z",
+        "tx_hash": "0x8cfe3aa9ce3bacb3c5b9a080f17e8cacfeb7625f1df10d5c6dcc17f0f3f9496b",
+        "gas_used": "136031",
+        "effective_gas_price_wei": "40374059632",
+        "gas_paid_eth": "0.005492123705800592",
+        "gas_paid_wei": "5492123705800592",
+        "price_candle_open_utc": "2023-06-30T12:05:00+00:00",
+        "price_candle_close_boundary_utc": "2023-06-30T12:06:00+00:00",
+        "price_candle_trade_count": 3,
+        "ethusdc_candle_close": "1893.10000000",
+        "converted_cost_usdc": "10.39713938745110071520000000"
+      },
+      {
+        "event": "initiate",
+        "time_utc": "2023-07-14T14:27:59.000000Z",
+        "tx_hash": "0xde6710f8be1002d5b1a21b74eeb0ce2066d2c6841dd83289355940670a30ba77",
+        "gas_used": "103591",
+        "effective_gas_price_wei": "31431586937",
+        "gas_paid_eth": "0.003256029522390767",
+        "gas_paid_wei": "3256029522390767",
+        "price_candle_open_utc": "2023-07-14T14:26:00+00:00",
+        "price_candle_close_boundary_utc": "2023-07-14T14:27:00+00:00",
+        "price_candle_trade_count": 8,
+        "ethusdc_candle_close": "1996.57000000",
+        "converted_cost_usdc": "6.50089086351973366919000000"
+      },
+      {
+        "event": "withdraw",
+        "time_utc": "2023-07-16T15:07:35.000000Z",
+        "tx_hash": "0x85389df556bfa055c05eec991a1463934d90e93a0e0e32fdafc83be500a3908c",
+        "gas_used": "106288",
+        "effective_gas_price_wei": "21442518699",
+        "gas_paid_eth": "0.002279082427479312",
+        "gas_paid_wei": "2279082427479312",
+        "price_candle_open_utc": "2023-07-16T15:06:00+00:00",
+        "price_candle_close_boundary_utc": "2023-07-16T15:07:00+00:00",
+        "price_candle_trade_count": 2,
+        "ethusdc_candle_close": "1939.88000000",
+        "converted_cost_usdc": "4.42114641941856776256000000"
+      }
+    ],
+    "carrying_value_measure_usdc": [
+      {
+        "event": "before first approval",
+        "carrying_value_usdc": "10000"
+      },
+      {
+        "event": "preliminary-approve",
+        "time_utc": "2023-06-30T09:05:59.000000Z",
+        "carrying_value_usdc": "9997.79629999193129246975000000"
+      },
+      {
+        "event": "approve",
+        "time_utc": "2023-06-30T12:04:35.000000Z",
+        "carrying_value_usdc": "9993.76052492864693895475000000"
+      },
+      {
+        "event": "deposit",
+        "time_utc": "2023-06-30T12:06:35.000000Z",
+        "carrying_value_usdc": "9983.36338554119583823955000000"
+      },
+      {
+        "event": "initiate",
+        "time_utc": "2023-07-14T14:27:59.000000Z",
+        "carrying_value_usdc": "9976.86249467767610457036000000"
+      },
+      {
+        "event": "withdraw",
+        "time_utc": "2023-07-16T15:07:35.000000Z",
+        "carrying_value_usdc": "10072.44134825825753680780000000"
+      }
+    ],
+    "carrying_value_drawdown_usdc": "23.13750532232389542964000000",
+    "drawdown_scope": "Principal-normalized USDC carrying value. Principal is carried at par until credited. Book only causal converted buyer gas. Final credit and completion gas share one observation. No observable share-market or continuous vault NAV series is asserted."
+  },
+  "scope": "One real on-chain Ribbon ETH autocall vault round qualifying as an alternate product. The deployed code and transaction evidence establish the round, terms and payout. A participant publication reports a structurally matching Marex/MEV trade but names no address or hash. Buyer attribution by name and off-chain private charges are unverified. This replay does not assess the original OKX order.",
+  "provenance": {
+    "chain_explorer": "https://eth.blockscout.com/address/0x21CFCEcaCB455da44DeFf585cfF04b6172BB48E6",
+    "ribbon_audit": "https://raw.githubusercontent.com/chainsafe/audits/main/Ribbon%20Finance/ribbon-07-2023.pdf#page=3",
+    "participant_publication": "https://www.mevcapital.com/blog-posts/settling-first-on-chain-eth-autocallable-with-marex-and-ribbon-finance",
+    "spot_schema": "https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints",
+    "raw_receipts": {
+      "preliminary-approve": {
+        "url": "https://eth.blockscout.com/api/v2/transactions/0xb6ad32a04c3f09aecfa436bef5dd2dfe1815bcf27b11fdf3eeb701da47fdaa17",
+        "sha256": "e6f97a0b10583c7bb1edc30f365e3286dd55e3928c9b61c7e85b32dced77d35d",
+        "file": "preliminary-approve.json",
+        "bytes": 4188
+      },
+      "approve": {
+        "url": "https://eth.blockscout.com/api/v2/transactions/0xcd92779ebd17c49b8a7b773dfc46a402f069b984e06b3d71f3101b79146e2bc6",
+        "sha256": "0cd789ac88aded89c323dc06ba97225d1d42b94c4c792602a7906116238ddb48",
+        "file": "approve.json",
+        "bytes": 4188
+      },
+      "deposit": {
+        "url": "https://eth.blockscout.com/api/v2/transactions/0x8cfe3aa9ce3bacb3c5b9a080f17e8cacfeb7625f1df10d5c6dcc17f0f3f9496b",
+        "sha256": "a7b5c4440f10c98196842b53a3728302686c7a2c630ca66729de30ad13fcbb2b",
+        "file": "deposit.json",
+        "bytes": 3455
+      },
+      "mark-strike": {
+        "url": "https://eth.blockscout.com/api/v2/transactions/0xd8a1040480fc6ccbf39e438c0a9de8f3fe0fc86526f2da34f25360253cc98ff3",
+        "sha256": "36b797701fdd23b072b8cadb93ba9f7abb9afb75c2c8ec4b52bff5f2eb13921c",
+        "file": "mark-strike.json",
+        "bytes": 1833
+      },
+      "roll": {
+        "url": "https://eth.blockscout.com/api/v2/transactions/0xcffb7ea0e190f74aedc7d6ffc502afce87c2828000a16000bfd638e42674a1a9",
+        "sha256": "0d4c1a57a53015ace29e25a31f2ae291c185bcbff51cf18b2fbdf391ac67fcbd",
+        "file": "roll.json",
+        "bytes": 8779
+      },
+      "coupon-funding": {
+        "url": "https://eth.blockscout.com/api/v2/transactions/0xc0601c74a1579b67144e54326af9ab75fc8460be77fbd748d8940aba65204c98",
+        "sha256": "496d448d84fbe83823161946d656c130ebe8c97aa6acbb42a43f2482da7744bd",
+        "file": "coupon-funding.json",
+        "bytes": 5782
+      },
+      "initiate": {
+        "url": "https://eth.blockscout.com/api/v2/transactions/0xde6710f8be1002d5b1a21b74eeb0ce2066d2c6841dd83289355940670a30ba77",
+        "sha256": "cf1fca63dde07d701fe553e95eeb811f8f7e73ddc09b9c6b4ffed0adf4bdc2db",
+        "file": "initiate.json",
+        "bytes": 4752
+      },
+      "maturity": {
+        "url": "https://eth.blockscout.com/api/v2/transactions/0xafff1b1c2fbe6be218368a35fdc663afa66b995da290b88d90643e786a4f7674",
+        "sha256": "22ac2dff4afaf6cd683e462d72deee13c89d7713555c8ee9d116b0e9894b924a",
+        "file": "maturity.json",
+        "bytes": 3444
+      },
+      "withdraw": {
+        "url": "https://eth.blockscout.com/api/v2/transactions/0x85389df556bfa055c05eec991a1463934d90e93a0e0e32fdafc83be500a3908c",
+        "sha256": "5548c1f72dd51baf53d888ab7a273d04f2f032ec1792efcfeb923e3489e50b41",
+        "file": "withdraw.json",
+        "bytes": 6025
+      },
+      "preliminary-approve-ethusdc": {
+        "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDC&interval=1m&limit=1&startTime=1688115840000&endTime=1688115899999",
+        "sha256": "ee16ed7b50a907f5d22244e0bd328e3af60cdad4be4a96ca281faa459c951272",
+        "file": "preliminary-approve-ethusdc.json",
+        "bytes": 157
+      },
+      "approve-ethusdc-window": {
+        "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDC&interval=1m&startTime=1688126040000&endTime=1688126639999&limit=10",
+        "file": "approve-ethusdc-window.json",
+        "sha256": "b5205adf34cff7fb290c00f16ab795e4caf6b9cbd8ad4e0ec154387258141c33",
+        "bytes": 1581
+      },
+      "deposit-ethusdc": {
+        "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDC&interval=1m&startTime=1688126700000&endTime=1688126759999&limit=1",
+        "sha256": "61f8b0fac31873ee83bb10d944218b9a4edd36eeb730ef38cdbc812d37fd9351",
+        "file": "deposit-ethusdc.json",
+        "bytes": 158
+      },
+      "initiate-ethusdc": {
+        "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDC&interval=1m&startTime=1689344760000&endTime=1689344819999&limit=1",
+        "sha256": "f4632b34e3dd0cd49154d5f08e7682b7a6b38df5122a641311a3a77d1e4dde06",
+        "file": "initiate-ethusdc.json",
+        "bytes": 157
+      },
+      "withdraw-ethusdc": {
+        "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDC&interval=1m&startTime=1689519960000&endTime=1689520019999&limit=1",
+        "sha256": "b229dbb1e743d4633862932343809bc19e906a2a893081103405a68a01f0c33a",
+        "file": "withdraw-ethusdc.json",
+        "bytes": 157
+      },
+      "proxy-deployment": {
+        "url": "https://raw.githubusercontent.com/ribbon-finance/ribbon-v2/2d2f0d272bba3e4bc393f4ac2885ef2b8a3af327/deployments/mainnet/AutocallVaultWETH.json",
+        "sha256": "9c030fb95148675ee06c4f4c703bb1cadda5d2a2c74d195a360194d45b16a332",
+        "file": "proxy-deployment.json",
+        "bytes": 43655
+      },
+      "proxy-verification": {
+        "url": "https://eth.blockscout.com/api/v2/smart-contracts/0x21CFCEcaCB455da44DeFf585cfF04b6172BB48E6",
+        "sha256": "07828582144aa32e2daeedc15b47de9d411c8ba401f6d517c79b8e5c4b08844b",
+        "file": "proxy-verification.json",
+        "bytes": 37141
+      },
+      "mark-strike-logs": {
+        "url": "https://eth.blockscout.com/api/v2/transactions/0xd8a1040480fc6ccbf39e438c0a9de8f3fe0fc86526f2da34f25360253cc98ff3/logs",
+        "sha256": "ba6ec708cd1690739e2361672db4a9e556d0092c6fe0aa6cb38f90b6e8ea092b",
+        "file": "mark-strike-logs.json",
+        "bytes": 6640
+      },
+      "roll-logs": {
+        "url": "https://eth.blockscout.com/api/v2/transactions/0xcffb7ea0e190f74aedc7d6ffc502afce87c2828000a16000bfd638e42674a1a9/logs",
+        "sha256": "b12ec90cacdb8fb5596d00ce3eedf161fb7e1e168f4516acc1e273a48fbd2c8c",
+        "file": "roll-logs.json",
+        "bytes": 24807
+      },
+      "maturity-logs": {
+        "url": "https://eth.blockscout.com/api/v2/transactions/0xafff1b1c2fbe6be218368a35fdc663afa66b995da290b88d90643e786a4f7674/logs",
+        "sha256": "53ed7c341d60ca7cc948b946edbf4c49e4ed81a4535238c18d8e9d10183c5fff",
+        "file": "maturity-logs.json",
+        "bytes": 17283
+      },
+      "buyer-scope-transactions": {
+        "url": "https://eth.blockscout.com/api?module=account&action=txlist&address=0x5bB3a3A346227212a65a30d75d6f7BDC35c73896&startblock=17588257&endblock=17706636&sort=asc&offset=100&page=1",
+        "sha256": "b9d55728237449732087c0bfe2d351556c56fdf971537b0b7e675938869fc500",
+        "file": "buyer-scope-transactions.json",
+        "bytes": 5557
+      },
+      "deployer-script": {
+        "url": "https://raw.githubusercontent.com/ribbon-finance/ribbon-v2/2d2f0d272bba3e4bc393f4ac2885ef2b8a3af327/scripts/deploy/32_eth_autocall_vault.ts",
+        "sha256": "5684a20f44dbf926ad9f050dbfd88c6309f6a4824f0bcfdaf54f593a1541b2bf",
+        "file": "deployer-script.ts",
+        "bytes": 4641
+      }
+    },
+    "ethereum_rpc_receipts": {
+      "tenderly-evidence.json": "19ef137f5e2c1b2a8eacdc228b997575baf547cd46a802fbc011b3190d1958fa",
+      "oracle-and-chain-rpc-receipts.json": "78d5efa36809fc6482f8385fa0f165031a136a0830dd4021b728b107b307ae01"
+    }
+  }
+}

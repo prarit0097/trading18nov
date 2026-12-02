@@ -1,0 +1,441 @@
+{
+  "round": 158,
+  "strategy_id": 642,
+  "coverage": [
+    [
+      642,
+      "Pending \u00b7 new archived CMC Tether quote and FMZ candles verified",
+      "Common Crawl WARC records verify three additional 2019 CMC v2 Tether list quotes after the source conversion change. Thirty joined BTC and ETH spot and weekly-family candle envelopes stay below the 1.5% gate with each captured quote fixed. Capture of the original /825/ route, historical weekly instrument binding, and executable paired lifecycle remain missing."
+    ]
+  ],
+  "results": [],
+  "sources": {
+    "fmz_strategy": "https://www.fmz.com/strategy/157269",
+    "archive_index_documentation": "https://commoncrawl.org/blog/announcing-the-common-crawl-index",
+    "okx_official_public_retention": "https://www.okx.com/historical-data"
+  },
+  "index_method": "Search static Common Crawl ZipNum cluster index by API-subdomain SURT prefix. Decode and verify adjacent blocks using exact public byte ranges. The completed crawl subsets do not establish global archive absence.",
+  "successful_crawl_ids": [
+    "2019-18",
+    "2019-22",
+    "2019-26",
+    "2020-05",
+    "2019-30",
+    "2019-35",
+    "2019-39",
+    "2019-43",
+    "2019-47",
+    "2019-51",
+    "2020-10"
+  ],
+  "first_host_failures_recovered_on_official_alias": {
+    "2019-47": "HTTP Error 503: Service Unavailable",
+    "2019-51": "HTTP Error 503: Service Unavailable",
+    "2020-10": "HTTP Error 503: Service Unavailable"
+  },
+  "api_subdomain_capture_count": 246,
+  "neighboring_main_domain_positive_control_count": 14488,
+  "exact_v2_tether_url_captures": 0,
+  "prior_cmc_quote_scope": "Three Apr 23 captures predate the June conversion change in the source. Three other captures postdate source publication, and one Dec 13 capture independently corroborates R71. Each v2 issuer list variant certifies its value by the WARC capture, with no assertion of first availability or recurrence.",
+  "verified_Tether_list_quotes": [
+    {
+      "capture_utc": "2019-04-23T14:16:37+00:00",
+      "tether_last_updated_utc": "2019-04-23T14:16:11+00:00",
+      "metadata_timestamp_utc": "2019-04-23T13:55:58+00:00",
+      "USD_per_USDT": "1.0084696464",
+      "archived_http_url": "https://api.coinmarketcap.com/v2/ticker/?convert=BTC&limit=10",
+      "api_shape": "v2 indexed ticker collection",
+      "warc_url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2019-18/segments/1555578605510.53/warc/CC-MAIN-20190423134850-20190423160850-00146.warc.gz",
+      "warc_offset_bytes": 346177962,
+      "warc_compressed_length_bytes": 2652,
+      "payload_digest_cdx_base32_sha1": "VU7X3VEV4NEPHKOJOU5X7S4OFKVCFVE3",
+      "payload_sha256": "e0eb7e71dadfb568138fc4eb16d65874585ddebfdd3841afafc0768566af2bf8",
+      "warc_record_sha256": "3a19a925846aaf9a7d07f6224d253303049bc90a765fd8ffbbd30ef724287a07",
+      "previously_verified_in_round71": false
+    },
+    {
+      "capture_utc": "2019-04-23T14:01:32+00:00",
+      "tether_last_updated_utc": "2019-04-23T13:59:13+00:00",
+      "metadata_timestamp_utc": "2019-04-23T13:39:16+00:00",
+      "USD_per_USDT": "1.0085471858",
+      "archived_http_url": "https://api.coinmarketcap.com/v2/ticker/?convert=EUR&limit=10",
+      "api_shape": "v2 indexed ticker collection",
+      "warc_url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2019-18/segments/1555578605510.53/warc/CC-MAIN-20190423134850-20190423160850-00545.warc.gz",
+      "warc_offset_bytes": 338159417,
+      "warc_compressed_length_bytes": 2598,
+      "payload_digest_cdx_base32_sha1": "YI2PWTY7DPJMQ2CBJIDUCXWKXZXOTY2H",
+      "payload_sha256": "4f2911023bce0639f7bff951cc8e1304ee003212e6ca9e25e62bab0bd8110e88",
+      "warc_record_sha256": "3a2ade078d400d774fc515619c0cbaa856671ce80187083fafe3c09a536efa2d",
+      "previously_verified_in_round71": false
+    },
+    {
+      "capture_utc": "2019-04-23T14:03:08+00:00",
+      "tether_last_updated_utc": "2019-04-23T14:02:13+00:00",
+      "metadata_timestamp_utc": "2019-04-23T13:42:13+00:00",
+      "USD_per_USDT": "1.0090321099",
+      "archived_http_url": "https://api.coinmarketcap.com/v2/ticker/?limit=10",
+      "api_shape": "v2 indexed ticker collection",
+      "warc_url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2019-18/segments/1555578605510.53/warc/CC-MAIN-20190423134850-20190423160850-00531.warc.gz",
+      "warc_offset_bytes": 353892185,
+      "warc_compressed_length_bytes": 2165,
+      "payload_digest_cdx_base32_sha1": "M2V3552RQJBSMPV7TM753CA76Y3AT3E2",
+      "payload_sha256": "362fa1d3835ba7334247c96ff7e68304b2b946bca892b05cb1708a2a9faa6178",
+      "warc_record_sha256": "c3aa7ebf81dcfc277c8b0ac49169e0bbf931bf31368d381fd5d04f2e3d447299",
+      "previously_verified_in_round71": false
+    },
+    {
+      "capture_utc": "2019-08-17T12:50:36+00:00",
+      "tether_last_updated_utc": "2019-08-17T12:48:14+00:00",
+      "metadata_timestamp_utc": "2019-08-17T12:43:19+00:00",
+      "USD_per_USDT": "1.0046094339",
+      "archived_http_url": "https://api.coinmarketcap.com/v2/ticker/?start=1&limit=100",
+      "api_shape": "v2 indexed ticker collection",
+      "warc_url": "https://ds5q9oxwqwsfj.cloudfront.net/crawl-data/CC-MAIN-2019-35/segments/1566027313259.30/warc/CC-MAIN-20190817123129-20190817145129-00221.warc.gz",
+      "warc_offset_bytes": 361852492,
+      "warc_compressed_length_bytes": 10532,
+      "payload_digest_cdx_base32_sha1": "PIO56TBHOTFUNMTVBVM6IZVBZUFTRME4",
+      "payload_sha256": "cbd7cc2c3faaea2efc646792657d64c55031c51006796a8c83bf924df2d40a83",
+      "warc_record_sha256": "b6dc9049ce6fdbcc08546fde183852813b28f151ce8379715e9505425dc98b00",
+      "previously_verified_in_round71": false
+    },
+    {
+      "capture_utc": "2019-10-14T03:18:56+00:00",
+      "tether_last_updated_utc": "2019-10-14T03:18:17+00:00",
+      "metadata_timestamp_utc": "2019-10-14T03:10:39+00:00",
+      "USD_per_USDT": "1.0049157722",
+      "archived_http_url": "https://api.coinmarketcap.com/v2/ticker/?convert=EUR&limit=10",
+      "api_shape": "v2 indexed ticker collection",
+      "warc_url": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2019-43/segments/1570986649035.4/warc/CC-MAIN-20191014025508-20191014052508-00545.warc.gz",
+      "warc_offset_bytes": 467242473,
+      "warc_compressed_length_bytes": 2567,
+      "payload_digest_cdx_base32_sha1": "6HSWMNQHNFZ5DGQFE2PMMNXBXZ37LRDP",
+      "payload_sha256": "e4232889e1c5e5e5b985ddf3adb535ad6c3abda3dabda6d2728a9ac3cb28ab6d",
+      "warc_record_sha256": "5e546642d98b4d273f84edd6ee109949a0f6a6d877f303a54e607ce15296c2c1",
+      "previously_verified_in_round71": false
+    },
+    {
+      "capture_utc": "2019-12-13T16:28:34+00:00",
+      "tether_last_updated_utc": "2019-12-13T16:26:21+00:00",
+      "metadata_timestamp_utc": "2019-12-13T16:15:53+00:00",
+      "USD_per_USDT": "1.0018007856",
+      "archived_http_url": "https://api.coinmarketcap.com/v2/ticker/",
+      "api_shape": "v2 indexed ticker collection",
+      "warc_url": "https://ds5q9oxwqwsfj.cloudfront.net/crawl-data/CC-MAIN-2019-51/segments/1575540564599.32/warc/CC-MAIN-20191213150805-20191213174805-00221.warc.gz",
+      "warc_offset_bytes": 258379935,
+      "warc_compressed_length_bytes": 10533,
+      "payload_digest_cdx_base32_sha1": "FBJA5EJKY2IELLP6TAEP4QCSPY6XK3IX",
+      "payload_sha256": "db51573ae69c5e5d01c8c17a36c6b806232c6e7c420c29e32a5dcc91634349a9",
+      "warc_record_sha256": "bfdd5dca60037379c0862100aa7f7b3099effc76a11d679c8fb904df93e8cc21",
+      "previously_verified_in_round71": true
+    },
+    {
+      "capture_utc": "2019-12-13T15:29:54+00:00",
+      "tether_last_updated_utc": "2019-12-13T15:29:18+00:00",
+      "metadata_timestamp_utc": "2019-12-13T15:18:43+00:00",
+      "USD_per_USDT": "1.0014728624",
+      "archived_http_url": "https://api.coinmarketcap.com/v2/ticker/?convert=EUR&limit=10",
+      "api_shape": "v2 indexed ticker collection",
+      "warc_url": "https://ds5q9oxwqwsfj.cloudfront.net/crawl-data/CC-MAIN-2019-51/segments/1575540564599.32/warc/CC-MAIN-20191213150805-20191213174805-00545.warc.gz",
+      "warc_offset_bytes": 237368713,
+      "warc_compressed_length_bytes": 2578,
+      "payload_digest_cdx_base32_sha1": "ROSYLMEFZLS2IXPXFX5A36EZRIYFXCM7",
+      "payload_sha256": "00cf8b73f85e2dd78527f54a5b3297a1cce3142544910468865952dc2ab87b56",
+      "warc_record_sha256": "3a3e61a8639cf79d8c03a3442d40fba34bb149835d4ce72ba4e3db11889127c8",
+      "previously_verified_in_round71": false
+    }
+  ],
+  "venue_minute_diagnostic": {
+    "start_open_utc": "2019-10-14T03:18:00Z",
+    "last_open_utc": "2019-10-14T03:22:00Z",
+    "clock_limit": "Capture at 03:18:56. The first whole candle includes pre-capture prints retained solely to widen the envelope. Lack of a later recorded quote is not proof that the capture stayed current.",
+    "constant_indexed_quote_used": "1.0049157722",
+    "basis_formula": "future_last / (spot_last * USD_per_USDT) - 1",
+    "currency_guard": "Strict absolute basis above 1.5 percent.",
+    "price_range_calculation": "Pair future low / spot high and future high / spot low, with fixed FX conversion.",
+    "overlap_both_assets": {
+      "BTC": {
+        "rows": 5,
+        "maximum_absolute_basis_percent": "0.5455241006309476354881610000",
+        "gate_admissions_possible": 0
+      },
+      "ETH": {
+        "rows": 5,
+        "maximum_absolute_basis_percent": "0.4674013339638863565659456200",
+        "gate_admissions_possible": 0
+      }
+    },
+    "receipts": {
+      "oct14-BTC-spot-candles": {
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=OKX&depth=3&trades=0&custom=0&period=60000&symbol=BTC_USDT&from=1571023080&to=1571023320",
+        "status": 200,
+        "bytes": 623,
+        "sha256": "fc43e3537409df9208097a1c7f303bab4613d0458a7b72b963f10ea7cd7b73cf",
+        "schema": [
+          "time",
+          "open",
+          "high",
+          "low",
+          "close",
+          "vol"
+        ],
+        "rows": 5,
+        "alias": "BTC-USDT",
+        "price_tick": "0.1",
+        "archive_file": "oct14-BTC-spot-candles.json"
+      },
+      "oct14-BTC-weekly-candles": {
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Futures_OKX&depth=3&trades=0&custom=0&period=60000&symbol=BTC_USD.this_week&from=1571023080&to=1571023320",
+        "status": 200,
+        "bytes": 682,
+        "sha256": "800271b3b2c78a0d643150daf991b8635f5dc0a39add8fab98d573d19f2abc0d",
+        "schema": [
+          "time",
+          "open",
+          "high",
+          "low",
+          "close",
+          "vol"
+        ],
+        "rows": 5,
+        "alias": "BTC-USD-260904",
+        "price_tick": "0.1",
+        "archive_file": "oct14-BTC-weekly-candles.json"
+      },
+      "oct14-ETH-spot-candles": {
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=OKX&depth=3&trades=0&custom=0&period=60000&symbol=ETH_USDT&from=1571023080&to=1571023320",
+        "status": 200,
+        "bytes": 623,
+        "sha256": "95a485f544d3a8c604db418262d5c68b390c0523d3b88a8600b2aa35faa43ac4",
+        "schema": [
+          "time",
+          "open",
+          "high",
+          "low",
+          "close",
+          "vol"
+        ],
+        "rows": 5,
+        "alias": "ETH-USDT",
+        "price_tick": "0.01",
+        "archive_file": "oct14-ETH-spot-candles.json"
+      },
+      "oct14-ETH-weekly-candles": {
+        "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Futures_OKX&depth=3&trades=0&custom=0&period=60000&symbol=ETH_USD.this_week&from=1571023080&to=1571023320",
+        "status": 200,
+        "bytes": 672,
+        "sha256": "46055e5605f121c17afd4d0e03dab9df88016b40d3c2119f08dac4f67e1e396b",
+        "schema": [
+          "time",
+          "open",
+          "high",
+          "low",
+          "close",
+          "vol"
+        ],
+        "rows": 5,
+        "alias": "ETH-USD-260904",
+        "price_tick": "0.01",
+        "archive_file": "oct14-ETH-weekly-candles.json"
+      }
+    },
+    "limitation": "FMZ gives generic weekly-family historical candles with a 2026 contract alias, not executable book, contemporaneous quote reception, or exact 2019 weekly identity."
+  },
+  "supporting_artifact_sha256": {
+    "cc-static-2019-18-through-2020-10.json": "513ab3d3adcf2f569d8dfc242f460f2337c13a604f4044252253bb21404224d4",
+    "cc-static-2019-30-through-2019-43.json": "4d840b6d0fe8a4187d997d11ce8d00c04a433d82d88c2dd95c1de1ebe670deae",
+    "cc-static-2019-47-through-2020-10.json": "b424dc0928e8f0b6de15ee89a05c94e815e58ef95e7248e73d434fc365d4cfdc",
+    "cc-static-lookup.py": "8fea1d84a9d76b6fde10d5a43f6b4a5423f2ef1480f1b8a8dc4697c244faa2d5",
+    "recover-cmc-payloads.py": "4aa9456e9fbc361318705a66c6bb9cc7c3c2173f0643c045f3befedf47dfecc4",
+    "cmc-crawl-body-matches.json": "e2215c2d3d59260d05a7ea5aea02a61617c4bb7ae7fb533875bcb44173096916",
+    "oct14-venue-controls.py": "b970bfdb74f730041c6963927d44558b4c77c3504f34bbb61668b5fefd7c3290",
+    "oct14-cmc-venue-candle-controls.json": "d9fdd00caad17b643fb8733712ff204bed485093c008d09f4f9675da7d554feb",
+    "aug17-cmc-venue-candle-controls.json": "eaff8422c723e4b482a9ac134963079b5dafa8a490d8a318dcdf251f36b47f61",
+    "dec13-cmc-venue-candle-controls.json": "2ded78213b2f5ddb02d4351581d12aec722f95ecd8b2d870aaa50a8ed4d144af"
+  },
+  "additional_minute_diagnostics": {
+    "aug17": {
+      "start_open_utc": "2019-08-17T12:50:00+00:00",
+      "last_open_utc": "2019-08-17T12:54:00+00:00",
+      "constant_indexed_quote_used": "1.0046094339",
+      "overlap_both_assets": {
+        "BTC": {
+          "rows": 5,
+          "maximum_absolute_basis_percent": "0.5358615216758223873371631300",
+          "gate_admissions_possible": 0
+        },
+        "ETH": {
+          "rows": 5,
+          "maximum_absolute_basis_percent": "0.5774839433297950958116406400",
+          "gate_admissions_possible": 0
+        }
+      },
+      "receipts": {
+        "aug17-BTC-spot-candles": {
+          "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=OKX&depth=3&trades=0&custom=0&period=60000&symbol=BTC_USDT&from=1566046200&to=1566046440",
+          "status": 200,
+          "bytes": 643,
+          "sha256": "1e5c301e61513a0f5c63922a3f194c0ab841b8a2c46c00b83e08953afcf360c0",
+          "schema": [
+            "time",
+            "open",
+            "high",
+            "low",
+            "close",
+            "vol"
+          ],
+          "rows": 5,
+          "alias": "BTC-USDT",
+          "price_tick": "0.1",
+          "archive_file": "aug17-BTC-spot-candles.json"
+        },
+        "aug17-BTC-weekly-candles": {
+          "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Futures_OKX&depth=3&trades=0&custom=0&period=60000&symbol=BTC_USD.this_week&from=1566046200&to=1566046440",
+          "status": 200,
+          "bytes": 703,
+          "sha256": "75d957afac85246022b154a24fbbfc105deb6a340cd270ee12fc2091f50dd486",
+          "schema": [
+            "time",
+            "open",
+            "high",
+            "low",
+            "close",
+            "vol"
+          ],
+          "rows": 5,
+          "alias": "BTC-USD-260904",
+          "price_tick": "0.1",
+          "archive_file": "aug17-BTC-weekly-candles.json"
+        },
+        "aug17-ETH-spot-candles": {
+          "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=OKX&depth=3&trades=0&custom=0&period=60000&symbol=ETH_USDT&from=1566046200&to=1566046440",
+          "status": 200,
+          "bytes": 623,
+          "sha256": "70eb0d4aed506e1cd45da8d926994102236dfcc2c1b1400b8362674fe2841250",
+          "schema": [
+            "time",
+            "open",
+            "high",
+            "low",
+            "close",
+            "vol"
+          ],
+          "rows": 5,
+          "alias": "ETH-USDT",
+          "price_tick": "0.01",
+          "archive_file": "aug17-ETH-spot-candles.json"
+        },
+        "aug17-ETH-weekly-candles": {
+          "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Futures_OKX&depth=3&trades=0&custom=0&period=60000&symbol=ETH_USD.this_week&from=1566046200&to=1566046440",
+          "status": 200,
+          "bytes": 679,
+          "sha256": "c704da69aa87f87c5ad762ec965881be4a06ef71dda9f9bb0dbfff1e4e1b0fc3",
+          "schema": [
+            "time",
+            "open",
+            "high",
+            "low",
+            "close",
+            "vol"
+          ],
+          "rows": 5,
+          "alias": "ETH-USD-260904",
+          "price_tick": "0.01",
+          "archive_file": "aug17-ETH-weekly-candles.json"
+        }
+      },
+      "boundary": "The same formula and fixed-quote boundary apply. The partial first minute is retained only to widen the envelope."
+    },
+    "dec13": {
+      "start_open_utc": "2019-12-13T15:29:00+00:00",
+      "last_open_utc": "2019-12-13T15:33:00+00:00",
+      "constant_indexed_quote_used": "1.0014728624",
+      "overlap_both_assets": {
+        "BTC": {
+          "rows": 5,
+          "maximum_absolute_basis_percent": "0.859306936164887857445185300",
+          "gate_admissions_possible": 0
+        },
+        "ETH": {
+          "rows": 5,
+          "maximum_absolute_basis_percent": "0.3890619105062327492024853200",
+          "gate_admissions_possible": 0
+        }
+      },
+      "receipts": {
+        "dec13-BTC-spot-candles": {
+          "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=OKX&depth=3&trades=0&custom=0&period=60000&symbol=BTC_USDT&from=1576250940&to=1576251180",
+          "status": 200,
+          "bytes": 627,
+          "sha256": "e0e42151e6e7fe43f0f19c2c27330836f587a2b47d66120a0ef2e08f411f5f04",
+          "schema": [
+            "time",
+            "open",
+            "high",
+            "low",
+            "close",
+            "vol"
+          ],
+          "rows": 5,
+          "alias": "BTC-USDT",
+          "price_tick": "0.1",
+          "archive_file": "dec13-BTC-spot-candles.json"
+        },
+        "dec13-BTC-weekly-candles": {
+          "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Futures_OKX&depth=3&trades=0&custom=0&period=60000&symbol=BTC_USD.this_week&from=1576250940&to=1576251180",
+          "status": 200,
+          "bytes": 686,
+          "sha256": "79c9e276ad01e841fb3b8f41da201fb6507395b6d83603189c0ccbc9d8294a53",
+          "schema": [
+            "time",
+            "open",
+            "high",
+            "low",
+            "close",
+            "vol"
+          ],
+          "rows": 5,
+          "alias": "BTC-USD-260904",
+          "price_tick": "0.1",
+          "archive_file": "dec13-BTC-weekly-candles.json"
+        },
+        "dec13-ETH-spot-candles": {
+          "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=OKX&depth=3&trades=0&custom=0&period=60000&symbol=ETH_USDT&from=1576250940&to=1576251180",
+          "status": 200,
+          "bytes": 625,
+          "sha256": "79e3d1850db9024d560ded20de2012376646905a1d58bb065bd1f5f0f82e4e82",
+          "schema": [
+            "time",
+            "open",
+            "high",
+            "low",
+            "close",
+            "vol"
+          ],
+          "rows": 5,
+          "alias": "ETH-USDT",
+          "price_tick": "0.01",
+          "archive_file": "dec13-ETH-spot-candles.json"
+        },
+        "dec13-ETH-weekly-candles": {
+          "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Futures_OKX&depth=3&trades=0&custom=0&period=60000&symbol=ETH_USD.this_week&from=1576250940&to=1576251180",
+          "status": 200,
+          "bytes": 674,
+          "sha256": "daeac9212b9239824c40ac3f5f6a31cff7f30090dc670f0f665abd7e46b80f69",
+          "schema": [
+            "time",
+            "open",
+            "high",
+            "low",
+            "close",
+            "vol"
+          ],
+          "rows": 5,
+          "alias": "ETH-USD-260904",
+          "price_tick": "0.01",
+          "archive_file": "dec13-ETH-weekly-candles.json"
+        }
+      },
+      "boundary": "The same formula and fixed-quote boundary apply. The partial first minute is retained only to widen the envelope."
+    }
+  }
+}

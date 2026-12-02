@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "id": 831,
+  "round": 157,
+  "source_sha256": "6e961cda6ce0aff8ebce453c43fb5be201d0602ad68b5265c22be06fa242e27f",
+  "earliest_consensus_model_decision_and_followup": {
+    "decision_utc": "2018-06-27T03:30:05.000Z",
+    "last_event_utc": "2018-06-27T03:30:04.434Z",
+    "modeled_last_trade_BCH": 8.7082463,
+    "prior_RSI6_bounds": [
+      11.060093281143466,
+      51.12487715945072
+    ],
+    "rsi_change_bounds": [
+      3.6455798808485795,
+      40.0601415875647
+    ],
+    "rounded_order_quantity_BTC_bounds": [
+      0.10909199,
+      0.10909199
+    ],
+    "earliest_followup_utc_if_immediate_ack": "2018-06-27T03:32:05.000Z"
+  },
+  "available_native_sources": {
+    "order_book": {
+      "url": "https://raw.githubusercontent.com/coingecko/cryptoexchange/0fdb02c9fada9aed021fb5a23fb2c0703eb2f976/spec/cassettes/vcr_cassettes/Coinex/integration_specs_fetch_order_book.yml",
+      "sha256": "b5c231781ab23f2310b05643b8677e80a129cf854b06ce23eb632c916b47108d",
+      "recorded_at": "Wed, 27 Jun 2018 06:22:30 GMT",
+      "endpoint": "https://api.coinex.com/v1/market/depth?market=BTCBCH&merge=0",
+      "ask_levels": 20,
+      "bid_levels": 20,
+      "best_ask": [
+        "8.6675325",
+        "0.00372679"
+      ],
+      "best_bid": [
+        "8.664481",
+        "0.01127044"
+      ],
+      "last": null
+    },
+    "trade": {
+      "url": "https://raw.githubusercontent.com/coingecko/cryptoexchange/0fdb02c9fada9aed021fb5a23fb2c0703eb2f976/spec/cassettes/vcr_cassettes/Coinex/integration_specs_fetch_trade.yml",
+      "sha256": "63c28e2baf8b6d233452c130ed5cbd4f74a9b718050a2e329081a216ebd91813",
+      "recorded_at": "Wed, 27 Jun 2018 06:22:31 GMT",
+      "endpoint": "https://api.coinex.com/v1/market/deals?market=BTCBCH",
+      "trade_count": 1000,
+      "first_trade_utc": "2018-06-26T19:26:52.918000+00:00",
+      "last_trade_utc": "2018-06-27T06:21:38.440000+00:00",
+      "time_field": "date_ms",
+      "example_event_keys": [
+        "id",
+        "type",
+        "price",
+        "amount",
+        "date",
+        "date_ms"
+      ]
+    }
+  },
+  "dated_archive_queries": {
+    "wayback_exact": {
+      "url": "https://archive.org/wayback/available?url=https%3A%2F%2Fapi.coinex.com%2Fv1%2Fmarket%2Fdepth%3Fmarket%3DBTCBCH%26merge%3D0&timestamp=20180627033005",
+      "status": 200,
+      "sha256": "d10e671821c3e432dc29ad806ac70b17e50e7d4f170e95793a31790681e21154",
+      "bytes": 128,
+      "sample": "{\"url\": \"https://api.coinex.com/v1/market/depth?market=BTCBCH&merge=0\", \"archived_snapshots\": {}, \"timestamp\": \"20180627033005\"}"
+    },
+    "wayback_with_limit": {
+      "url": "https://archive.org/wayback/available?url=https%3A%2F%2Fapi.coinex.com%2Fv1%2Fmarket%2Fdepth%3Fmarket%3DBTCBCH%26merge%3D0%26limit%3D20&timestamp=20180627033005",
+      "status": 200,
+      "sha256": "fb94861040c220e30bc391937cd5f991c840ae50a556d43fc27c3ec6d4cf6186",
+      "bytes": 137,
+      "sample": "{\"url\": \"https://api.coinex.com/v1/market/depth?market=BTCBCH&merge=0&limit=20\", \"archived_snapshots\": {}, \"timestamp\": \"20180627033005\"}"
+    },
+    "common_crawl_event_month": {
+      "url": "https://index.commoncrawl.org/CC-MAIN-2018-26-index?url=https%3A%2F%2Fapi.coinex.com%2Fv1%2Fmarket%2Fdepth&matchType=prefix&output=json",
+      "error": "<urlopen error timed out>"
+    },
+    "wayback_urlkey_window": {
+      "url": "https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Fapi.coinex.com%2Fv1%2Fmarket%2Fdepth&matchType=prefix&from=20180626&to=20180628&output=json&limit=30",
+      "status": 200,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3,
+      "sample": "[]\n"
+    }
+  },
+  "other_dated_public_quote_source_checks": [
+    {
+      "url": "https://tuprints.ulb.tu-darmstadt.de/server/api/core/bitstreams/0f15143d-f6ba-4bb9-85b4-b9738ce0a690/content#page=67",
+      "document_section": "Table 5.2, June 2018",
+      "boundary": "Three June book datasets are BTC/USD, ETH/USD and BCH/USD. None concerns the required pair."
+    },
+    {
+      "url": "https://farside.co.uk/wp-content/uploads/2018/11/cryptocompare_exchange_review_october_2018.pdf#page=23",
+      "document_section": "October 2018 exchange review, order book depth",
+      "boundary": "CoinEx contributed to the venue-level cumulative depth aggregation from October 1 to 10. The public figures expose no historical BTCBCH bids or asks."
+    },
+    {
+      "url": "https://wikibitimg.tech002.com/attach/2020/10/630832601/WBE630832601_77691.pdf#page=2",
+      "document_section": "SouthXchange public market docs and market panel",
+      "boundary": "The dated copy shows native ETH/BCH. Its dated history endpoint specifies period OHLCV, and the other public APIs specify current book and latest trades. No saved joint quote and trade tape acquired."
+    }
+  ],
+  "prior_receipts": {
+    "round152-831-earlier-entry-boundary.json": "7c703ad4479957bf676c7a70497c38c419affa916a45a8c37155ed58e372e6d3",
+    "round156-831-strict-through-boundary.json": "b85aec8466d221d4fa4cc8632d17c1f2299f250d01dea3b0bf744ae4a2169a7b"
+  },
+  "coverage": [
+    [
+      831,
+      "Pending - no CoinEx depth archive at the first modeled order",
+      "Wayback returns empty capture indexes for the June BTCBCH depth URL at the first jointly triggered model timestamp. The only verified native June book arrived at 06:22:30 UTC, after all trade timestamps in the available cassette. A native timestamped book and complete subsequent trade window at order evaluation and expiry are still needed to test queue, fills and fallback."
+    ]
+  ],
+  "results": []
+}

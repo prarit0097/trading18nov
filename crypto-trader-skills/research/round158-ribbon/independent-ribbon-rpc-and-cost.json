@@ -1,0 +1,226 @@
+{
+  "method": "Independent transaction receipts queried at Ethereum mainnet RPC. USDC logs reconcile principal and net withdrawn. Gas is actual; USDC conversion uses completed Binance ETHUSDC minute reference. Capital is valued at principal until confirmed withdrawal for this cash-flow-only path.",
+  "rpc": "https://api.routescan.io/v2/network/mainnet/evm/1/etherscan/api",
+  "principal_usdc": "10000",
+  "proceeds_usdc": "10100",
+  "gas_usdc": "27.55865174174246319220",
+  "net_usdc": "72.44134825825753680780",
+  "cost_only_drawdown_usdc": "23.13750532232389542964",
+  "transactions": {
+    "approve_5000": {
+      "hash": "0xb6ad32a04c3f09aecfa436bef5dd2dfe1815bcf27b11fdf3eeb701da47fdaa17",
+      "block": 17591092,
+      "block_hash": "0xf22c6f90ecbaf64587c3d2184b422c938fd63f42766da78fa8bef552491ee7db",
+      "tx_status": "success",
+      "tx_from": "0x5bb3a3a346227212a65a30d75d6f7bdc35c73896",
+      "tx_to": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "clock_utc": "2023-06-30T09:05:59+00:00",
+      "receipt_url": "https://api.routescan.io/v2/network/mainnet/evm/1/etherscan/api?module=proxy&action=eth_getTransactionReceipt&txhash=0xb6ad32a04c3f09aecfa436bef5dd2dfe1815bcf27b11fdf3eeb701da47fdaa17",
+      "rpc_response_sha256": "38cf29f19c98a4c3122636fcf8d3e813ceb465b86299b14575b5010417cfaac6",
+      "gas_used": 59975,
+      "gas_effective_wei": 19487376529,
+      "gas_wei": 1168755407326775,
+      "usdc_logs": [
+        {
+          "type": "approval",
+          "from": "0x5bb3a3a346227212a65a30d75d6f7bdc35c73896",
+          "to": "0x21cfcecacb455da44deff585cff04b6172bb48e6",
+          "amount": "5000"
+        }
+      ],
+      "price_url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDC&interval=1m&startTime=1688115540000&endTime=1688115899999&limit=6",
+      "price_sha256": "b912227eb17684ae88af59d887a1b8344578609917d70c0b58dbd8d8d1e6903e",
+      "price_row": [
+        1688115840000,
+        "1886.32000000",
+        "1886.41000000",
+        "1885.51000000",
+        "1885.51000000",
+        "7.15190000",
+        1688115899999,
+        "13490.25577000",
+        8,
+        "0.00000000",
+        "0.00000000",
+        "0"
+      ],
+      "closed_mark_usdc": "1885.51000000",
+      "modeled_gas_usdc": "2.20370000806870753025"
+    },
+    "approve_10000": {
+      "hash": "0xcd92779ebd17c49b8a7b773dfc46a402f069b984e06b3d71f3101b79146e2bc6",
+      "block": 17591975,
+      "block_hash": "0x9c6550fbaed6c858c4822ace5cd829f80936916d05797bb2bc14a8a95081163a",
+      "tx_status": "success",
+      "tx_from": "0x5bb3a3a346227212a65a30d75d6f7bdc35c73896",
+      "tx_to": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "clock_utc": "2023-06-30T12:04:35+00:00",
+      "receipt_url": "https://api.routescan.io/v2/network/mainnet/evm/1/etherscan/api?module=proxy&action=eth_getTransactionReceipt&txhash=0xcd92779ebd17c49b8a7b773dfc46a402f069b984e06b3d71f3101b79146e2bc6",
+      "rpc_response_sha256": "a0bd8aed4e763e70d64eb40d6d3db10e066c8e2a0d019912529eb3c5e37c5b53",
+      "gas_used": 42875,
+      "gas_effective_wei": 49739943802,
+      "gas_wei": 2132600090510750,
+      "usdc_logs": [
+        {
+          "type": "approval",
+          "from": "0x5bb3a3a346227212a65a30d75d6f7bdc35c73896",
+          "to": "0x21cfcecacb455da44deff585cff04b6172bb48e6",
+          "amount": "10000"
+        }
+      ],
+      "price_url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDC&interval=1m&startTime=1688126280000&endTime=1688126639999&limit=6",
+      "price_sha256": "3d98eb8e7209a1d384ca15d62b49cae6eead78b4944cd0d89c61f8761d8b98ec",
+      "price_row": [
+        1688126520000,
+        "1892.43000000",
+        "1892.51000000",
+        "1892.42000000",
+        "1892.42000000",
+        "1.04000000",
+        1688126579999,
+        "1968.13638500",
+        4,
+        "0.26410000",
+        "499.80770700",
+        "0"
+      ],
+      "closed_mark_usdc": "1892.42000000",
+      "modeled_gas_usdc": "4.035775063284353515"
+    },
+    "deposit": {
+      "hash": "0x8cfe3aa9ce3bacb3c5b9a080f17e8cacfeb7625f1df10d5c6dcc17f0f3f9496b",
+      "block": 17591985,
+      "block_hash": "0x3d6a864e348984aafe16d00b0a22fd8af9c710ca5b0eb265fd6fe2f16681173b",
+      "tx_status": "success",
+      "tx_from": "0x5bb3a3a346227212a65a30d75d6f7bdc35c73896",
+      "tx_to": "0x21cfcecacb455da44deff585cff04b6172bb48e6",
+      "clock_utc": "2023-06-30T12:06:35+00:00",
+      "receipt_url": "https://api.routescan.io/v2/network/mainnet/evm/1/etherscan/api?module=proxy&action=eth_getTransactionReceipt&txhash=0x8cfe3aa9ce3bacb3c5b9a080f17e8cacfeb7625f1df10d5c6dcc17f0f3f9496b",
+      "rpc_response_sha256": "42f319da3405ec74c214f8b41a86a0d6abf2e43724665a8e0ee28f38207cd2a2",
+      "gas_used": 136031,
+      "gas_effective_wei": 40374059632,
+      "gas_wei": 5492123705800592,
+      "usdc_logs": [
+        {
+          "type": "transfer",
+          "from": "0x5bb3a3a346227212a65a30d75d6f7bdc35c73896",
+          "to": "0x21cfcecacb455da44deff585cff04b6172bb48e6",
+          "amount": "10000"
+        }
+      ],
+      "price_url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDC&interval=1m&startTime=1688126400000&endTime=1688126759999&limit=6",
+      "price_sha256": "bb79a1b329046c5bd4139e8d95cfa4db30a70a3913b863b8199822985fd38213",
+      "price_row": [
+        1688126700000,
+        "1892.88000000",
+        "1893.10000000",
+        "1892.88000000",
+        "1893.10000000",
+        "1.18880000",
+        1688126759999,
+        "2250.33174200",
+        3,
+        "0.29740000",
+        "563.00794000",
+        "0"
+      ],
+      "closed_mark_usdc": "1893.10000000",
+      "modeled_gas_usdc": "10.3971393874511007152"
+    },
+    "premium": {
+      "hash": "0xc0601c74a1579b67144e54326af9ab75fc8460be77fbd748d8940aba65204c98",
+      "block": 17592039,
+      "block_hash": "0x898078354271fdf47531fc5a813440fecaad7337f4087503a81cc967656bc6e3",
+      "tx_status": "success",
+      "tx_from": "0x349351261a5266e688807e949701e75f23d97f61",
+      "tx_to": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "clock_utc": "2023-06-30T12:17:47+00:00",
+      "receipt_url": "https://api.routescan.io/v2/network/mainnet/evm/1/etherscan/api?module=proxy&action=eth_getTransactionReceipt&txhash=0xc0601c74a1579b67144e54326af9ab75fc8460be77fbd748d8940aba65204c98",
+      "rpc_response_sha256": "fff67065f75b7cfb5df8946ac22d1320be070a5d7930936ec1842e1e9db68784",
+      "gas_used": 48513,
+      "gas_effective_wei": 39337307259,
+      "gas_wei": 1908370787055867,
+      "usdc_logs": [
+        {
+          "type": "transfer",
+          "from": "0x349351261a5266e688807e949701e75f23d97f61",
+          "to": "0x21cfcecacb455da44deff585cff04b6172bb48e6",
+          "amount": "100"
+        }
+      ]
+    },
+    "initiate": {
+      "hash": "0xde6710f8be1002d5b1a21b74eeb0ce2066d2c6841dd83289355940670a30ba77",
+      "block": 17692289,
+      "block_hash": "0x0b9a425f4f012fbc576db604d9e963e3b58d0834a22b97dfce9dd80b07470319",
+      "tx_status": "success",
+      "tx_from": "0x5bb3a3a346227212a65a30d75d6f7bdc35c73896",
+      "tx_to": "0x21cfcecacb455da44deff585cff04b6172bb48e6",
+      "clock_utc": "2023-07-14T14:27:59+00:00",
+      "receipt_url": "https://api.routescan.io/v2/network/mainnet/evm/1/etherscan/api?module=proxy&action=eth_getTransactionReceipt&txhash=0xde6710f8be1002d5b1a21b74eeb0ce2066d2c6841dd83289355940670a30ba77",
+      "rpc_response_sha256": "641b7a643d7117c5ea9293299777afa541f7e830ac93a7728bb6dba82c8457ad",
+      "gas_used": 103591,
+      "gas_effective_wei": 31431586937,
+      "gas_wei": 3256029522390767,
+      "usdc_logs": [],
+      "price_url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDC&interval=1m&startTime=1689344460000&endTime=1689344819999&limit=6",
+      "price_sha256": "e8442b33be76a26ad4fec78cbe690966c328278d30dac7e21309e8561639c13a",
+      "price_row": [
+        1689344760000,
+        "1996.95000000",
+        "1997.01000000",
+        "1996.57000000",
+        "1996.57000000",
+        "0.18480000",
+        1689344819999,
+        "369.01479000",
+        8,
+        "0.18480000",
+        "369.01479000",
+        "0"
+      ],
+      "closed_mark_usdc": "1996.57000000",
+      "modeled_gas_usdc": "6.50089086351973366919"
+    },
+    "payout": {
+      "hash": "0x85389df556bfa055c05eec991a1463934d90e93a0e0e32fdafc83be500a3908c",
+      "block": 17706636,
+      "block_hash": "0x811441ed65e41c6a4f4d26023e0caf2109065739c21e725cd3440fe9993f01c1",
+      "tx_status": "success",
+      "tx_from": "0x5bb3a3a346227212a65a30d75d6f7bdc35c73896",
+      "tx_to": "0x21cfcecacb455da44deff585cff04b6172bb48e6",
+      "clock_utc": "2023-07-16T15:07:35+00:00",
+      "receipt_url": "https://api.routescan.io/v2/network/mainnet/evm/1/etherscan/api?module=proxy&action=eth_getTransactionReceipt&txhash=0x85389df556bfa055c05eec991a1463934d90e93a0e0e32fdafc83be500a3908c",
+      "rpc_response_sha256": "edd7a1311b11963094ea5d103927dec6f069b9bd0066a9a76c3c90da9dc9c649",
+      "gas_used": 106288,
+      "gas_effective_wei": 21442518699,
+      "gas_wei": 2279082427479312,
+      "usdc_logs": [
+        {
+          "type": "transfer",
+          "from": "0x21cfcecacb455da44deff585cff04b6172bb48e6",
+          "to": "0x5bb3a3a346227212a65a30d75d6f7bdc35c73896",
+          "amount": "10100"
+        }
+      ],
+      "price_url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDC&interval=1m&startTime=1689519660000&endTime=1689520019999&limit=6",
+      "price_sha256": "0c6037e55a4b78c4f1d0754d9377222f0913eb420d2319a7e434b2181a1c49af",
+      "price_row": [
+        1689519960000,
+        "1939.67000000",
+        "1939.88000000",
+        "1939.67000000",
+        "1939.88000000",
+        "0.10120000",
+        1689520019999,
+        "196.30187000",
+        2,
+        "0.10120000",
+        "196.30187000",
+        "0"
+      ],
+      "closed_mark_usdc": "1939.88000000",
+      "modeled_gas_usdc": "4.42114641941856776256"
+    }
+  }
+}
