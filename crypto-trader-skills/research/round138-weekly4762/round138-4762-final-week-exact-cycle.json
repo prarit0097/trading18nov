@@ -1,0 +1,427 @@
+{
+  "id": 4762,
+  "round": 138,
+  "coverage": [
+    [
+      4762,
+      "Tested · final OKX weekly inverse reversal completed",
+      "The unchanged source completed its first reversal sequence on the final true OKX BTC inverse weekly contract. Two positions closed, the first target canceled unfilled, and no positions, orders or frozen collateral remained. Venue book sizes support all four modeled fills. The test was flat before delivery."
+    ]
+  ],
+  "results": [
+    {
+      "id": 4762,
+      "period": "2026-09-04 00:00–00:07:28.685 UTC",
+      "group": "FMZ source replay / inverse futures reversal",
+      "market": "OKX BTC-USD-260904 inverse weekly",
+      "exit": "First authored sequence recognized flat after normalized reversal target",
+      "trades": 2,
+      "unsettled": 0,
+      "gross_wins": 2,
+      "fee_wins": 1,
+      "net_wins": 1,
+      "win_rate": 0.5,
+      "quote_currency": "BTC",
+      "gross": 4.9672365745027526e-06,
+      "fees": 2.9545325950117395e-06,
+      "after_fees": 2.0127039794910135e-06,
+      "execution": 0,
+      "funding": 0,
+      "net": 2.0127039794910135e-06,
+      "gross_dd": 3.642908052922622e-06,
+      "fee_dd": 3.642908052922622e-06,
+      "net_dd": 3.642908052922622e-06,
+      "net_dd_pct": 3.6429006409204987e-06,
+      "realized_gross": 4.9672365745027526e-06,
+      "realized_after_fees": 2.0127039794910135e-06,
+      "realized_net": 2.0127039794910135e-06,
+      "archive_interval": "Native OKX books and trades on original inverse instrument",
+      "order_family": "Limit opening, cancel, stop exit and doubled reverse target",
+      "interval": "1 s source poll plus native FMZ request time",
+      "repairs": []
+    }
+  ],
+  "source": "https://www.fmz.com/strategy/3648",
+  "source_document_sha256": "fc2225faba6f0edda82124c2553d88f1fb0521e9c49f5232c5524b35f19938b3",
+  "source_code_sha256": "e4b9ab602f9b07f97b8d5d16b63a44a851563e33d9d22f0ff7e5ac9dd852728f",
+  "scope": "A configured successor-venue simulation with numeric authored defaults, 1 BTC modeled collateral and exact native books. The first complete sequence ends at the authored LogProfit before the source reopens. This scope has two closed position legs, one long and one doubled short, and one complete sequence. Price matching and rounding are pinned FMZ simulator behavior. Books establish crossing and displayed size, including a strict through for the resting target, without claiming actual venue fills. Nothing traded through a live account.",
+  "symbol_binding": {
+    "source_selector": "this_week",
+    "engine_eid": "Futures_OKX",
+    "native_contract": "BTC-USD-260904",
+    "face_usd": 100,
+    "price_tick_usd": 0.1,
+    "notice": "https://www.okx.com/en-sg/help/okx-to-discontinue-weekly-expiry-dates-for-coin-margined-expiry-futures",
+    "specification": "https://www.okx.com/en-gb/help/expiry-futures"
+  },
+  "fee_assumptions": {
+    "maker_pct": 0.02,
+    "taker_pct": 0.05,
+    "source": "https://www.okx.com/help/updates-to-global-fee-framework",
+    "mode": "Published BTC-USD regular-tier fee assumptions; no account tier used.",
+    "funding_and_settlement": "No perpetual funding; the modeled account is flat before the known 08:00 UTC final delivery and after the previous 08:00 UTC daily settlement had occurred."
+  },
+  "fill_clock_notes": "Immediate fills use as-of book at native order acknowledgment. The resting short target uses the first strict ask-through quote with enough displayed lots, 400 ms before native source flat recognition. Issuer trade IDs establish that Last remained on the exact recorded 23:25:11.035 UTC trade before the first test decision; no prints until after the cycle.",
+  "independent_check": {
+    "strategy_id": 4762,
+    "closed_authored_sequences": 1,
+    "closed_position_legs": 2,
+    "execution_book_witnesses": [
+      {
+        "order_id": 1,
+        "order_type": "buy",
+        "offset": "open",
+        "accepted_model_clock": "2026-09-04T00:00:01.400+00:00",
+        "quote_clock": "2026-09-04T00:00:00.907+00:00",
+        "model_fill_mark_clock": "2026-09-04T00:00:01.400+00:00",
+        "quote_side": "ask",
+        "top_resting_venue_price": "81262.5",
+        "top_resting_venue_contracts": "20.1",
+        "model_contracts": 1,
+        "stored_limit_usd": "81262.6",
+        "model_fill_usd": "81262.5",
+        "assumed_fee_rate": "0.0005",
+        "calculated_fee_btc": "6.152899553914782341178280265E-7"
+      },
+      {
+        "order_id": 3,
+        "order_type": "sell",
+        "offset": "close",
+        "accepted_model_clock": "2026-09-04T00:00:08.500+00:00",
+        "quote_clock": "2026-09-04T00:00:08.376+00:00",
+        "model_fill_mark_clock": "2026-09-04T00:00:08.500+00:00",
+        "quote_side": "bid",
+        "top_resting_venue_price": "81264.8",
+        "top_resting_venue_contracts": "24",
+        "model_contracts": 1,
+        "stored_limit_usd": "81264.8",
+        "model_fill_usd": "81264.8",
+        "assumed_fee_rate": "0.0005",
+        "calculated_fee_btc": "6.152725411248166487827448045E-7"
+      },
+      {
+        "order_id": 4,
+        "order_type": "sell",
+        "offset": "open",
+        "accepted_model_clock": "2026-09-04T00:00:12.100+00:00",
+        "quote_clock": "2026-09-04T00:00:11.706+00:00",
+        "model_fill_mark_clock": "2026-09-04T00:00:12.100+00:00",
+        "quote_side": "bid",
+        "top_resting_venue_price": "81254.4",
+        "top_resting_venue_contracts": "24",
+        "model_contracts": 2,
+        "stored_limit_usd": "81254.3",
+        "model_fill_usd": "81254.4",
+        "assumed_fee_rate": "0.0005",
+        "calculated_fee_btc": "0.000001230702583490863264020163831"
+      },
+      {
+        "order_id": 5,
+        "order_type": "buy",
+        "offset": "close",
+        "accepted_model_clock": "2026-09-04T00:00:16.500+00:00",
+        "quote_clock": "2026-09-04T00:07:28.285+00:00",
+        "model_fill_mark_clock": "2026-09-04T00:07:28.285+00:00",
+        "quote_side": "ask",
+        "top_resting_venue_price": "81090.9",
+        "top_resting_venue_contracts": "20.1",
+        "model_contracts": 2,
+        "stored_limit_usd": "81091.9",
+        "model_fill_usd": "81091.9",
+        "assumed_fee_rate": "0.0002",
+        "calculated_fee_btc": "4.932675150045812220456050480E-7"
+      }
+    ],
+    "canceled_unfilled_target_id": 2,
+    "source_profit_recognition_utc": "2026-09-04T00:07:28.685+00:00",
+    "last_trade_before_open": [
+      1788477911035,
+      25284,
+      0,
+      811692,
+      10
+    ],
+    "trades_printed_in_executed_window": 0,
+    "final_exchange_delivery_after_cycle": {
+      "details": [
+        {
+          "insId": "BTC-USD-260904",
+          "px": "80758.0793433037220285",
+          "type": "delivery"
+        }
+      ],
+      "ts": "1788508800000"
+    },
+    "inverse_accounting": {
+      "side_rules": "Inverse executable BTC valuation using top bid for a long and top ask for a short on each causal native quote; charges modeled maker/taker fees at fills. The passive fill is marked at the first strictly through quote with sufficient size.",
+      "valuation_rows": 2156,
+      "gross_max_drawdown_btc": "0.000003642908052922622069824",
+      "net_max_drawdown_btc": "0.0000036429080529226220698237",
+      "net_max_drawdown_pct": "0.0003642900640920498539156793019",
+      "long_cycle_gross_btc": "3.482853332317067016644400E-8",
+      "short_reversal_gross_btc": "0.00000493240804117958218769757800",
+      "long_cycle_net_btc": "-0.000001195733963193124212734128831",
+      "short_reversal_net_btc": "0.000003208437942684137701631809121",
+      "gross_btc": "0.00000496723657450275285786402200",
+      "fees_btc": "0.000002954532595011739368966341710",
+      "net_btc": "0.000002012703979491013488897680290",
+      "native_final_btc": "1.0000020127039795",
+      "reference_one_btc_passive_balance": 1
+    },
+    "engine_proof_sha256": "fa0ee9ef28dff7d42333923211f02aa4438abae7087465378fa4eb51198d64ef"
+  },
+  "local_engine": {
+    "original_url": "https://raw.githubusercontent.com/fmzquant/backtest_javascript/342baf9e74fdf83f3ef0b4c010200b1c3ddb9924/backtest_javascript_wasm.js",
+    "original_sha256": "d2cac831db3b2cdce8c9bf1e5aa35bdbdc695d91464ca6dbf7fe0259a0509be8",
+    "offline_sha256": "10759660cb8d8979176908703326e8e2a83d9f25edc31e11e0b22330f7d3b483",
+    "patch_description": "One byte-preserving replacement at the httpGet entry inserts return globalThis.__offlineProbe(url); before let options. The local callback is bound to Futures_OKX and BTC_USD.this_week."
+  },
+  "native_archives": {
+    "1": {
+      "url_without_ephemeral_query": "https://static.okx.com/cdn/okex/traderecords/trades/daily/20260904/BTC-USD-futureschain-trades-2026-09-04.zip",
+      "bytes": 265392,
+      "sha256": "bcfed4b98b888a98cad33a5c6bfeb9efa6eb29be60475fa001eeba01eb7d30a6",
+      "status": 200,
+      "filename": "BTC-USD-futureschain-trades-2026-09-04.zip",
+      "etag": "\"FF715BD1896CF755AA4577ABC1CC24E2\"",
+      "archive_members": [
+        "BTC-USD-futureschain-trades-2026-09-04.csv"
+      ],
+      "first_rows": [
+        "instrument_name,trade_id,side,price,size,created_time,source",
+        "BTC-USD-260904,24933,sell,81341.5,38.5,1788451202461,0"
+      ]
+    },
+    "6": {
+      "url_without_ephemeral_query": "https://qp-pri-hk.oss-cn-hongkong.aliyuncs.com/qp-storage/public_tbt/20260904/future/BTC-USD-260904.OK.csv.gz",
+      "bytes": 6256469,
+      "sha256": "2287d6536625435f56ae664e50319479ba62b5408430f37514032a2e2a10eabf",
+      "status": 200,
+      "filename": "BTC-USD-260904.OK.csv.gz",
+      "etag": "\"E70640DE21B802BCAC65BE46B23D0516\"",
+      "initial_header": [
+        "timeMs",
+        "exchTimeMs",
+        "bid_1_px",
+        "bid_1_qty",
+        "bid_1_ordCnt",
+        "ask_1_px",
+        "ask_1_qty",
+        "ask_1_ordCnt",
+        "bid_2_px",
+        "bid_2_qty",
+        "bid_2_ordCnt",
+        "ask_2_px"
+      ],
+      "initial_row": [
+        "1788480000118",
+        "1788480000093",
+        "81253.4",
+        "24",
+        "1",
+        "81271.9",
+        "18.2",
+        "1",
+        "81241.5",
+        "0.1",
+        "1",
+        "81272",
+        "1",
+        "BTC-USD-260904.OK"
+      ]
+    }
+  },
+  "issuer_source_urls": {
+    "1": {
+      "url": "https://tr.okx.com/api/v5/public/market-data-history?module=1&instType=FUTURES&instFamilyList=BTC-USD&dateAggrType=daily&begin=1788480000000&end=1788512400000",
+      "status": 200,
+      "sha256": "b2d51cf6e616bd09c40a77ecba42a7c911c1a7b119b53ddc392328ec3bf36464",
+      "bytes": 502,
+      "msg": "",
+      "code": "0",
+      "objects": [
+        {
+          "name": "BTC-USD-futureschain-trades-2026-09-04.zip",
+          "sizeMB": "0.25",
+          "path": "/cdn/okex/traderecords/trades/daily/20260904/BTC-USD-futureschain-trades-2026-09-04.zip"
+        }
+      ]
+    },
+    "4": {
+      "url": "https://tr.okx.com/api/v5/public/market-data-history?module=4&instType=FUTURES&instFamilyList=BTC-USD&dateAggrType=daily&begin=1788480000000&end=1788512400000",
+      "status": 200,
+      "sha256": "7caa6c2aa1ddca5fed854f6e4ce83b278964460a07f9699cf777ec24fef74668",
+      "bytes": 534,
+      "msg": "",
+      "code": "0",
+      "objects": [
+        {
+          "name": "BTC-USD-futureschain-L2orderbook-400lv-2026-09-04.tar.gz",
+          "sizeMB": "45.03",
+          "path": "/cdn/okx/match/orderbook/pro/L2/400lv/daily/20260904/BTC-USD-futureschain-L2orderbook-400lv-2026-09-04.tar.gz"
+        }
+      ]
+    },
+    "5": {
+      "url": "https://tr.okx.com/api/v5/public/market-data-history?module=5&instType=FUTURES&instFamilyList=BTC-USD&dateAggrType=daily&begin=1788480000000&end=1788512400000",
+      "status": 200,
+      "sha256": "2339a037b47a257cd6c734b0a3b79ba5d148d28a13f4e01b4c78704d54ac8716",
+      "bytes": 537,
+      "msg": "",
+      "code": "0",
+      "objects": [
+        {
+          "name": "BTC-USD-futureschain-L2orderbook-5000lv-2026-09-04.tar.gz",
+          "sizeMB": "18.53",
+          "path": "/cdn/okx/match/orderbook/pro/L2/5000lv/daily/20260904/BTC-USD-futureschain-L2orderbook-5000lv-2026-09-04.tar.gz"
+        }
+      ]
+    },
+    "6": {
+      "url": "https://tr.okx.com/api/v5/public/market-data-history?module=6&instType=FUTURES&instFamilyList=BTC-USD&dateAggrType=daily&begin=1788480000000&end=1788512400000",
+      "status": 200,
+      "sha256": "154f13964210c51b97ca85fcef1f3c19ec08ed9142aeed4b8dfd9f25871da485",
+      "bytes": 4061,
+      "msg": "",
+      "code": "0",
+      "objects": [
+        {
+          "name": "BTC-USD-260904.OK.csv.gz",
+          "sizeMB": "5.97",
+          "path": "/qp-storage/public_tbt/20260904/future/BTC-USD-260904.OK.csv.gz"
+        },
+        {
+          "name": "BTC-USD-260925.OK.csv.gz",
+          "sizeMB": "87.03",
+          "path": "/qp-storage/public_tbt/20260904/future/BTC-USD-260925.OK.csv.gz"
+        },
+        {
+          "name": "BTC-USD-261030.OK.csv.gz",
+          "sizeMB": "12.98",
+          "path": "/qp-storage/public_tbt/20260904/future/BTC-USD-261030.OK.csv.gz"
+        },
+        {
+          "name": "BTC-USD-261225.OK.csv.gz",
+          "sizeMB": "41.35",
+          "path": "/qp-storage/public_tbt/20260904/future/BTC-USD-261225.OK.csv.gz"
+        },
+        {
+          "name": "BTC-USD-270326.OK.csv.gz",
+          "sizeMB": "18.18",
+          "path": "/qp-storage/public_tbt/20260904/future/BTC-USD-270326.OK.csv.gz"
+        },
+        {
+          "name": "BTC-USD-270625.OK.csv.gz",
+          "sizeMB": "2.64",
+          "path": "/qp-storage/public_tbt/20260904/future/BTC-USD-270625.OK.csv.gz"
+        },
+        {
+          "name": "BTC-USD-270924.OK.csv.gz",
+          "sizeMB": "2.34",
+          "path": "/qp-storage/public_tbt/20260904/future/BTC-USD-270924.OK.csv.gz"
+        },
+        {
+          "name": "BTC-USD_UM-260925.OK.csv.gz",
+          "sizeMB": "11.33",
+          "path": "/qp-storage/public_tbt/20260904/future/BTC-USD_UM-260925.OK.csv.gz"
+        },
+        {
+          "name": "BTC-USD_UM-261030.OK.csv.gz",
+          "sizeMB": "1.36",
+          "path": "/qp-storage/public_tbt/20260904/future/BTC-USD_UM-261030.OK.csv.gz"
+        },
+        {
+          "name": "BTC-USD_UM-261225.OK.csv.gz",
+          "sizeMB": "1.93",
+          "path": "/qp-storage/public_tbt/20260904/future/BTC-USD_UM-261225.OK.csv.gz"
+        },
+        {
+          "name": "BTC-USD_UM-270326.OK.csv.gz",
+          "sizeMB": "1.2",
+          "path": "/qp-storage/public_tbt/20260904/future/BTC-USD_UM-270326.OK.csv.gz"
+        }
+      ]
+    }
+  },
+  "settlements": {
+    "final-week-delivery": {
+      "url": "https://openapi.okx.com/api/v5/public/delivery-exercise-history?instType=FUTURES&instFamily=BTC-USD&after=1788566400000&before=1788393600000&limit=5",
+      "status": 200,
+      "sha256": "ff9efdec501bff22a95f841eac38a5517bb1f04fe58781373dbabf87dfc3dfad",
+      "retry_after": null,
+      "bytes": 140,
+      "code": "0",
+      "data_rows": 1,
+      "response": {
+        "code": "0",
+        "data": [
+          {
+            "details": [
+              {
+                "insId": "BTC-USD-260904",
+                "px": "80758.0793433037220285",
+                "type": "delivery"
+              }
+            ],
+            "ts": "1788508800000"
+          }
+        ],
+        "msg": ""
+      }
+    },
+    "final-week-prior-day-settlement": {
+      "url": "https://openapi.okx.com/api/v5/public/settlement-history?instFamily=BTC-USD&after=1788480000000&before=1788307200000&limit=3",
+      "status": 200,
+      "sha256": "b4eb9075696375ef4539e53d97847be5e0b41f9c7d9266b1e10b3d990f6c7147",
+      "retry_after": null,
+      "bytes": 385,
+      "code": "0",
+      "data_rows": 1,
+      "response": {
+        "code": "0",
+        "data": [
+          {
+            "details": [
+              {
+                "instId": "BTC-USD-270326",
+                "settlePx": "79872.9646979715342373"
+              },
+              {
+                "instId": "BTC-USD-261225",
+                "settlePx": "78912.7537599462064328"
+              },
+              {
+                "instId": "BTC-USD-261030",
+                "settlePx": "78316.1946766782472262"
+              },
+              {
+                "instId": "BTC-USD-260925",
+                "settlePx": "77971.5075310994060293"
+              },
+              {
+                "instId": "BTC-USD-260904",
+                "settlePx": "77811.5637565841084836"
+              }
+            ],
+            "ts": "1788422400000"
+          }
+        ],
+        "msg": ""
+      }
+    }
+  },
+  "proof_hashes": {
+    "protocol.md": "735a0d3d17b28a08c6332e5a586af1ed45ae1ba0922502d1bca02260e1784243",
+    "stage-last-week.py": "8ef8b82666ddcd103e34901aa14c12008c04ed353a072244d994c803ed96e9fe",
+    "run-last-week.cjs": "15472f7ebd6397dbf8913d3aca34bee620d1c3368f24185629ee64016567347b",
+    "verify-last-week-cycle.py": "0de451547af0bd79754702f445b8ac809adc78af1cc732bb3f27126d72739f23",
+    "official-engine-first-cycle.json": "fa0ee9ef28dff7d42333923211f02aa4438abae7087465378fa4eb51198d64ef",
+    "independent-last-week-cycle.json": "e33cfda61df7ce6999ee6e123469f78917f7ae0495936e81025f92cc9e0225f9",
+    "tape-derivation.json": "ce6dcb6898375a58fe066f04c568796bd249643c203042d64f4eef54799ec9ce"
+  },
+  "worksheet_percentage_basis": {
+    "independent_report_percent": "0.0003642900640920498539156793019",
+    "worksheet_ratio": "0.000003642900640920498539156793019"
+  },
+  "upstream_agent_report_sha256": "81229ce5af17e693c11cb5035e38cfdc4505e83cb746882f7ab2fba25e50277c"
+}

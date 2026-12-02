@@ -1,0 +1,75 @@
+{
+  "coverage": [
+    [
+      4807,
+      "Tested · HTX and OKX matched BTC/USDT legs",
+      "All 280 native orders reconcile to fees and balances. Of 140 paired decisions, 139 had a matched quantity and 12 matched in full. The net matched result was -1,914.84 USDT, with no net wins. Residual inventory changed by -1.67172712 BTC and one HTX buy remained open."
+    ]
+  ],
+  "results": [
+    {
+      "id": 4807,
+      "period": "2026-12-02 13:00–13:16 UTC",
+      "group": "FMZ / paired spot ladder",
+      "market": "HTX + OKX BTC/USDT spot",
+      "exit": "Equal-quantity portions of opposite legs in each source decision",
+      "trades": 139,
+      "unsettled": 128,
+      "gross_wins": 76,
+      "fee_wins": 0,
+      "net_wins": 0,
+      "quote_currency": "USDT",
+      "gross": 24.8463732279,
+      "fees": 1939.6835019721666,
+      "after_fees": -1914.8371287442667,
+      "execution": 0,
+      "net": -1914.8371287442667,
+      "gross_dd": 1.531675,
+      "fee_dd": 1914.8371287442667,
+      "net_dd": 1914.8371287442667,
+      "net_dd_pct": 0.007088733799085852,
+      "realized_gross": 24.8463732279,
+      "realized_after_fees": -1914.8371287442667,
+      "realized_net": -1914.8371287442667,
+      "interval": "Native request clock; account-confirmed fill intervals",
+      "archive_interval": "Received trades and 3-level books",
+      "order_family": "Opposing spot limits",
+      "funding": 0
+    }
+  ],
+  "source": "https://www.fmz.com/strategy/30573",
+  "scope": "Recorded HTX and OKX BTC/USDT books in the pinned FMZ offline simulator. Limit and resting behavior use the published engine. The original 2017 BTC/CNY deployment remains separately unresolved.",
+  "fee_note": "Matched fees are prorated from native executed notional within each decision. Fee on residual fills remains separately reported. Replayed prices include matched execution and there is no extra spread surcharge.",
+  "count_note": "Unsettled counts groups with an unequal leg quantity or no matching quantity. Matched portions of unequal groups are included in the 139 scored lots.",
+  "drawdown": {
+    "basis": "Cumulative matched realized P&L starting at zero. Percentage uses combined initial marked seed at each venue’s first bid.",
+    "opening_marked_usdt": "270124.00",
+    "admissible_close_sequences": 1152,
+    "gross_drawdown_all_sequences": "1.5316750000",
+    "net_drawdown_all_sequences": "1914.83712874426660",
+    "reason_net_invariant": "Every scored matched lot was negative after fees."
+  },
+  "strict_equal_group_only": {
+    "matches": 12,
+    "gross_wins": 6,
+    "net_wins": 0,
+    "gross": "0.6495",
+    "fees": "45.26392410",
+    "net": "-44.61442410",
+    "net_realized_drawdown": "44.61442410",
+    "gross_drawdown_earliest_close_order": "0.0690",
+    "close_intervals_touch_or_overlap": []
+  },
+  "residual": {
+    "unsettled_groups": 128,
+    "BTC_inventory_change_after_all_fills": "-1.67172712",
+    "HTX_resting_buy_id": 140,
+    "HTX_resting_buy_frozen_usdt": "24945.96033192186",
+    "residual_fills_fees_usdt": "197.09691111630940",
+    "all_fills_fees_usdt": "2136.780413088476"
+  },
+  "proof_sha256": {
+    "terminal-reads-4807.json": "12d4457154fd6982902d7d9593e077215d80f38f078dd9b9b6c1319286473fde",
+    "fill-intervals-4807.json": "8524451e5ec70ce88fc51f8176c484135e01c3a62bc20c1d7c207118a71eda18"
+  }
+}

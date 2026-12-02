@@ -1,0 +1,289 @@
+{
+  "round": 138,
+  "id": 4807,
+  "purpose": "Order-history API clock behavior in pinned FMZ offline dual-venue first-minute scope",
+  "engine_sha256": "10759660cb8d8979176908703326e8e2a83d9f25edc31e11e0b22330f7d3b483",
+  "source_sha256": "49011090fefe430b2c37c522b7637b4af8849c1d482a6e6f864a5342f8607434",
+  "feed_manifest_sha256": "e19dfdad902bdabfb3cbd45fb98a566a514ac4b85d04a8b118cda9aa768ddae5",
+  "start": 1796216400000,
+  "end_exclusive": 1796216460000,
+  "context_own_keys": [
+    "scope",
+    "Join"
+  ],
+  "join_result_keys": [
+    "BacktestStatus",
+    "Chart",
+    "Elapsed",
+    "Finished",
+    "Indicators",
+    "LoadBytes",
+    "LoadElapsed",
+    "LogsCount",
+    "Memory",
+    "ProfitLogs",
+    "Progress",
+    "RuntimeLogs",
+    "Snapshots",
+    "Status",
+    "Task",
+    "TaskStatus",
+    "Time",
+    "Version"
+  ],
+  "official_api": "https://www.fmz.com/syntax-guide/fun/trade/exchange.gethistoryorders",
+  "runs": {
+    "baseline": {
+      "sha256": "6484446abf3a81f56852db66834caea91b3581fc72dbe8a7556a1708c0dd8674",
+      "end_reason": "FMZ native EOF",
+      "source_clock": 1796216460000,
+      "pre_join_clock": 1796216460000,
+      "post_join_clock": 1796216460000,
+      "recorded_order_calls": 46,
+      "trace_equal_to_baseline": true,
+      "getters": []
+    },
+    "fork": {
+      "sha256": "fc07c26540445921ce952b7dc425315da8208d2d56e848aa4a91e9cdf95dc4ac",
+      "end_reason": "isolated history fork",
+      "source_clock": 1796216401800,
+      "pre_join_clock": 1796216403000,
+      "post_join_clock": 1796216460000,
+      "recorded_order_calls": 2,
+      "trace_equal_to_baseline": false,
+      "getters": [
+        {
+          "label": "post-source pre-Join HTX HistoryOrders",
+          "before": 1796216401800,
+          "value": [
+            {
+              "Id": 1,
+              "Time": 1796216401600,
+              "Price": 60034.61,
+              "Amount": 0.02,
+              "DealAmount": 0.02,
+              "AvgPrice": 60034.03,
+              "Type": 0,
+              "Offset": 0,
+              "Status": 1,
+              "Symbol": "BTC_USDT"
+            }
+          ],
+          "after": 1796216402000
+        },
+        {
+          "label": "post-source pre-Join HTX HistoryOrdersNoArgs",
+          "before": 1796216402000,
+          "value": [
+            {
+              "Id": 1,
+              "Time": 1796216401600,
+              "Price": 60034.61,
+              "Amount": 0.02,
+              "DealAmount": 0.02,
+              "AvgPrice": 60034.03,
+              "Type": 0,
+              "Offset": 0,
+              "Status": 1,
+              "Symbol": "BTC_USDT"
+            }
+          ],
+          "after": 1796216402200
+        },
+        {
+          "label": "post-source pre-Join HTX OpenOrders",
+          "before": 1796216402200,
+          "value": [],
+          "after": 1796216402400
+        },
+        {
+          "label": "post-source pre-Join OKX HistoryOrders",
+          "before": 1796216402400,
+          "value": [
+            {
+              "Id": 1,
+              "Time": 1796216401800,
+              "Price": 60031.6,
+              "Amount": 0.02,
+              "DealAmount": 0.02,
+              "AvgPrice": 60032.2,
+              "Type": 1,
+              "Offset": 0,
+              "Status": 1,
+              "Symbol": "BTC_USDT"
+            }
+          ],
+          "after": 1796216402600
+        },
+        {
+          "label": "post-source pre-Join OKX HistoryOrdersNoArgs",
+          "before": 1796216402600,
+          "value": [
+            {
+              "Id": 1,
+              "Time": 1796216401800,
+              "Price": 60031.6,
+              "Amount": 0.02,
+              "DealAmount": 0.02,
+              "AvgPrice": 60032.2,
+              "Type": 1,
+              "Offset": 0,
+              "Status": 1,
+              "Symbol": "BTC_USDT"
+            }
+          ],
+          "after": 1796216402800
+        },
+        {
+          "label": "post-source pre-Join OKX OpenOrders",
+          "before": 1796216402800,
+          "value": [],
+          "after": 1796216403000
+        }
+      ]
+    },
+    "entry": {
+      "sha256": "f8ebd676f45d8e64ea8242f09f2d6b05917bf5a036439e2d079e0b5f2db68656",
+      "end_reason": "FMZ native EOF",
+      "source_clock": 1796216460000,
+      "pre_join_clock": 1796216460000,
+      "post_join_clock": 1796216460000,
+      "recorded_order_calls": 42,
+      "trace_equal_to_baseline": false,
+      "getters": [
+        {
+          "label": "pre-source HTX HistoryOrders",
+          "before": 1796216400000,
+          "value": [],
+          "after": 1796216400200
+        },
+        {
+          "label": "pre-source HTX HistoryOrdersNoArgs",
+          "before": 1796216400200,
+          "value": [],
+          "after": 1796216400400
+        },
+        {
+          "label": "pre-source HTX OpenOrders",
+          "before": 1796216400400,
+          "value": [],
+          "after": 1796216400600
+        },
+        {
+          "label": "pre-source OKX HistoryOrders",
+          "before": 1796216400600,
+          "value": [],
+          "after": 1796216400800
+        },
+        {
+          "label": "pre-source OKX HistoryOrdersNoArgs",
+          "before": 1796216400800,
+          "value": [],
+          "after": 1796216401000
+        },
+        {
+          "label": "pre-source OKX OpenOrders",
+          "before": 1796216401000,
+          "value": [],
+          "after": 1796216401200
+        }
+      ]
+    },
+    "after": {
+      "sha256": "cdd657dc406b2441c3407316f0c929aa9bf37452d07fef1ca001c1d4c527fa88",
+      "end_reason": "FMZ native EOF",
+      "source_clock": 1796216460000,
+      "pre_join_clock": 1796216460000,
+      "post_join_clock": 1796216460000,
+      "recorded_order_calls": 46,
+      "trace_equal_to_baseline": true,
+      "getters": [
+        {
+          "label": "post-source pre-Join HTX HistoryOrders",
+          "before": 1796216460000,
+          "error": "EOF",
+          "after": 1796216460000
+        },
+        {
+          "label": "post-source pre-Join HTX HistoryOrdersNoArgs",
+          "before": 1796216460000,
+          "error": "EOF",
+          "after": 1796216460000
+        },
+        {
+          "label": "post-source pre-Join HTX OpenOrders",
+          "before": 1796216460000,
+          "error": "EOF",
+          "after": 1796216460000
+        },
+        {
+          "label": "post-source pre-Join OKX HistoryOrders",
+          "before": 1796216460000,
+          "error": "EOF",
+          "after": 1796216460000
+        },
+        {
+          "label": "post-source pre-Join OKX HistoryOrdersNoArgs",
+          "before": 1796216460000,
+          "error": "EOF",
+          "after": 1796216460000
+        },
+        {
+          "label": "post-source pre-Join OKX OpenOrders",
+          "before": 1796216460000,
+          "error": "EOF",
+          "after": 1796216460000
+        }
+      ]
+    },
+    "after-join": {
+      "sha256": "ca25d0ba7790b76cfac786b395156fb5b9e7145ec64da02e6e68ba64312bcdf5",
+      "end_reason": "FMZ native EOF",
+      "source_clock": 1796216460000,
+      "pre_join_clock": 1796216460000,
+      "post_join_clock": 1796216460000,
+      "recorded_order_calls": 46,
+      "trace_equal_to_baseline": true,
+      "getters": [
+        {
+          "label": "post-Join HTX HistoryOrders",
+          "before": 1796216460000,
+          "error": "internal error: tick 51 not available (window 52..52)",
+          "after": 1796216460000
+        },
+        {
+          "label": "post-Join HTX HistoryOrdersNoArgs",
+          "before": 1796216460000,
+          "error": "internal error: tick 51 not available (window 52..52)",
+          "after": 1796216460000
+        },
+        {
+          "label": "post-Join HTX OpenOrders",
+          "before": 1796216460000,
+          "error": "internal error: tick 51 not available (window 52..52)",
+          "after": 1796216460000
+        },
+        {
+          "label": "post-Join OKX HistoryOrders",
+          "before": 1796216460000,
+          "error": "internal error: tick 451 not available (window 452..452)",
+          "after": 1796216460000
+        },
+        {
+          "label": "post-Join OKX HistoryOrdersNoArgs",
+          "before": 1796216460000,
+          "error": "internal error: tick 451 not available (window 452..452)",
+          "after": 1796216460000
+        },
+        {
+          "label": "post-Join OKX OpenOrders",
+          "before": 1796216460000,
+          "error": "internal error: tick 451 not available (window 452..452)",
+          "after": 1796216460000
+        }
+      ]
+    }
+  },
+  "conclusion": "The working history and open-order getter calls each advance the virtual clock by 200 ms. After normal source EOF the getters supply no results. Join returns aggregate snapshots and runtime logs without a historical order array. The pinned VCtx wrapper hardcodes NetDelay:200; its history exchange wrapper has no query-level delay or read-only parameter.",
+  "results": []
+}

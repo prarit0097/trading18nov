@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "round": 138,
+  "title": "Dated public mirrors of the Exodus #4756 startup dependencies",
+  "coverage": [
+    [
+      4756,
+      "Pending \u00b7 dated Exodus mirror snapshots lack compatible startup exports",
+      "March 2022 and October 2023 snapshots preserve the pinned caller and its same-author companion files. Neither contains compatible definitions for the startup template. The original template and liquidation route remain unresolved."
+    ]
+  ],
+  "results": [],
+  "source": {
+    "url": "https://www.fmz.com/strategy/323894",
+    "author": "Exodus",
+    "source_javascript_sha256": "2e1288878ceda613b9fedc505225188c2d67ef0583664b9f8cd7680fc5eba1e0",
+    "startup_calls": [
+      "$.GetPrecision(exchange_handle)",
+      "$.GetPricePrecision(currency_string)",
+      "$.GetAmountPrecision(currency_string)"
+    ],
+    "post_startup_dependencies": [
+      "$.GetPosByDirection",
+      "$.CloseAmount",
+      "$.CancelAllOrder"
+    ]
+  },
+  "mirrors": {
+    "hyxxsfwy/FMZ-Strategies": {
+      "ref": "05ebc4f0458d061de047782e37c8504c366b702a",
+      "url": "https://codeload.github.com/hyxxsfwy/FMZ-Strategies/zip/05ebc4f0458d061de047782e37c8504c366b702a",
+      "zip_bytes": 1656189,
+      "zip_sha256": "784956e1ca6f98b8dc3cb4f0880347d9da87743ffa2248dafd3b1bfc2cae25ff",
+      "files": 603,
+      "same_author_documents": [
+        "\u4e09\u5747\u7ebf\u7cfb\u7edf\u3010Exodus\u3011.md",
+        "\u6709\u4eba\u7206\u4ed3\u65f6\u5f00\u53cd\u5411\u5355.md"
+      ],
+      "commit_utc": "2022-03-09T08:09:19Z",
+      "commit_metadata_url": "https://api.github.com/repos/hyxxsfwy/FMZ-Strategies/commits/05ebc4f0458d061de047782e37c8504c366b702a",
+      "matching_direct_export_signatures": {
+        "GetPricePrecision": [
+          [
+            "\u4ea4\u6613\u6240\u6700\u5c0f\u6570\u91cf\u548c\u7cbe\u5ea6.md",
+            160,
+            "$.GetPricePrecision = function (jiaoyisuo, bidui) {"
+          ]
+        ],
+        "GetAmountPrecision": [
+          [
+            "\u4ea4\u6613\u6240\u6700\u5c0f\u6570\u91cf\u548c\u7cbe\u5ea6.md",
+            123,
+            "$.GetAmountPrecision = function (jiaoyisuo, bidui) {"
+          ]
+        ]
+      },
+      "complete_xml_count": 0
+    },
+    "WoolenWang/fmz_strategies": {
+      "ref": "286d50b04c5b4ea7750270c2d5318a0201b304d0",
+      "url": "https://codeload.github.com/WoolenWang/fmz_strategies/zip/286d50b04c5b4ea7750270c2d5318a0201b304d0",
+      "zip_bytes": 5635368,
+      "zip_sha256": "73ceecbd951689d99029ad61fde5dc77a685d8da4b80a5cbd7a018823aedfc3a",
+      "files": 1613,
+      "same_author_documents": [
+        "Okex\u4ea4\u6613\u6240\u83b7\u53d6\u6307\u5b9a\u5e01\u79cd\u6301\u4ed3\u8fd4\u56de\u53d1\u660e\u8005Position\u7ed3\u6784\u6570\u7ec4.md",
+        "Okex\u5f20\u5e01\u8f6c\u6362\u6b27\u610f\u5f20\u6362\u7b97\u4e3a\u5e01\u6570\u6216\u8005\u5e01\u6570\u6362\u7b97\u4e3a\u5f20.md",
+        "\u4e09\u5747\u7ebf\u7cfb\u7edfExodus.md",
+        "\u6709\u4eba\u7206\u4ed3\u65f6\u5f00\u53cd\u5411\u5355.md"
+      ],
+      "commit_utc": "2023-10-31T04:29:56Z",
+      "commit_metadata_url": "https://api.github.com/repos/WoolenWang/fmz_strategies/commits/286d50b04c5b4ea7750270c2d5318a0201b304d0",
+      "matching_direct_export_signatures": {
+        "GetPrecision": [
+          [
+            "\u4ea4\u6613\u5bf9\u7cbe\u5ea6\u6807\u5b9a.md",
+            46,
+            "$.GetPrecision = function(depth) {"
+          ]
+        ],
+        "GetPricePrecision": [
+          [
+            "\u4ea4\u6613\u6240\u6700\u5c0f\u6570\u91cf\u548c\u7cbe\u5ea6.md",
+            160,
+            "$.GetPricePrecision = function (jiaoyisuo, bidui) {"
+          ]
+        ],
+        "GetAmountPrecision": [
+          [
+            "\u4ea4\u6613\u6240\u6700\u5c0f\u6570\u91cf\u548c\u7cbe\u5ea6.md",
+            123,
+            "$.GetAmountPrecision = function (jiaoyisuo, bidui) {"
+          ]
+        ]
+      },
+      "complete_xml_count": 0
+    }
+  },
+  "scan_scope": "GitHub lists both repositories as forks of fmzquant/strategies. Every .md, .js, .xml, .json, .py and .ts member was scanned for conventional JavaScript dollar-namespace exports including bracket syntax, named JS/Python declarations and object-function literal definitions. No XML files existed in either pinned tree. Matching names were checked for author and parameter signature. This establishes a bounded source snapshot, without a claim about unindexed code or all forks.",
+  "near_matches": "The reusable price and amount functions in both mirrors take an exchange and a pair, while the caller supplies only its currency string. The 2023 mirror includes a GetPrecision export that takes a depth object. None of the same-author documents defines a requested helper. A standalone local function with the same name does not satisfy an FMZ dollar-namespace export.",
+  "scan_receipt_file": "mirror-scan.json",
+  "scan_receipt_sha256": "46183db240b58e86e467580b90cb3eb81b8ef33fba825ac2b7063ce8e54a19a9",
+  "required_evidence": "The complete 2021 FMZ strategy export containing the template body and version or another dated author release explicitly linking all three startup signatures. Before scoring, the original position close/cancellation exports and a dated signal/collateral mapping must also be verified.",
+  "observed_date_utc": "2026-12-02"
+}

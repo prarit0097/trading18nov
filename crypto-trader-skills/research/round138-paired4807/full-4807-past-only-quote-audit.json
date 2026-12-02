@@ -1,0 +1,68 @@
+{
+  "strategy_id": 4807,
+  "trace_sha256": "12d4457154fd6982902d7d9593e077215d80f38f078dd9b9b6c1319286473fde",
+  "feed_manifest_sha256": "120ebb6c01af2209d3060cc2c6b382a458819bb0074bafc3bf2ab799550efb5e",
+  "capture_gap_report_sha256": "ccf462072b43689f91db3ce1f27c48f6be59cbde6403d50971e3d49c127c365f",
+  "capture_checks": {
+    "HTX": {
+      "book_rows": 817,
+      "trade_records": 187,
+      "carry_from": 1796216399822,
+      "normalized_sha256": "fe4ad3f78eacf2efd81656353dd6e8b23cfa60649437ef3a5612c642c8ea12bc"
+    },
+    "OKX": {
+      "book_rows": 7589,
+      "trade_records": 2759,
+      "carry_from": 1796216399996,
+      "normalized_sha256": "51d8a58dfad334af4d0b222b9ada4bf29596428fc1346c50cc4e9cf8a2984a0a"
+    }
+  },
+  "pairs": 140,
+  "legs": 280,
+  "no_submissions_overlap_gap": true,
+  "max_latest_same_venue_age_ms_at_submission_or_ack": {
+    "HTX": 1701,
+    "OKX": 523
+  },
+  "source_price_sum_matches_nominal_depth_end_clocks": 139,
+  "source_price_sum_consistent_with_past_only_prior_rows": 140,
+  "prior_row_exception": [
+    {
+      "pair_id": 28,
+      "decision": 1796216508821,
+      "selected_prior_OKX_time": 1796216508596,
+      "latest_OKX_time_at_decision": 1796216508696,
+      "HTX_time": 1796216507820
+    }
+  ],
+  "all_pairs_past_only_price_witness_max_age_at_decision_ms": 1501,
+  "all_pairs_past_only_price_witness_max_age_at_second_ack_ms": 1901,
+  "gap_htx_open_ids_zero_executed_checks": {
+    "ids": [
+      6,
+      23,
+      25
+    ],
+    "reads": 15,
+    "last_unchanged_end": 1796216502222,
+    "first_order_25_missing_read_start": 1796216502622,
+    "first_order_25_missing_read_end": 1796216502822,
+    "earliest_recovery_quote_HTX": 1796216502617,
+    "terminal_order_25": {
+      "Id": 25,
+      "Time": 1796216461822,
+      "Price": 59893.43,
+      "Amount": 0.0125,
+      "DealAmount": 0.0125,
+      "AvgPrice": 59893.43,
+      "Type": 0,
+      "Offset": 0,
+      "Status": 1,
+      "Symbol": "BTC_USDT"
+    },
+    "last_stale_ask": "59895.51",
+    "first_recovery_ask": "59893.15"
+  },
+  "gap_okx_unchanged_account_reads": 16,
+  "limit": "Order Time is submission time. Native exact fill timestamps are absent. Across the gap HTX 25 has a zero-then-filled interval bracketing recovery; the stale HTX ask 59895.51 was above its 59893.43 buy limit, and first recovery ask 59893.15 was below it. No trades were captured during the common gap. Source quote identity is a price-sum witness, not a full depth return trace for the 16-minute run."
+}
