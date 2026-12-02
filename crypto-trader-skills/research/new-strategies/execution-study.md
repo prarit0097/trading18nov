@@ -9,3 +9,19 @@ Register at most one four-symbol trial batch in the first operational checkpoint
 Each order must use a deterministic ID, post-only GTC limit and attached protective mark-trigger stop and target. The broker cannot guarantee atomic execution across four products. Stage all four before sending, collect acknowledgements, revoke incomplete admission and retain ownership evidence for every accepted leg. Request cancellation of any remainder at expiry, record actual acknowledgment time including any lateness, and manage owned residual fills until flat. A ten-minute exit runs from the earliest confirmed fill, including a partial fill. Reconcile any timeout by ID before retrying. Never use a public print as evidence of a user's fill. Future order deployment requires a tested broker adapter, a running supervisor able to restore its durable journal, current experimental permission, and the hard account checks above; live trading funds are outside scope.
 
 Preserve a testnet-private journal of signal/placement/accepted IDs, fills, cancellations, actual prices, commissions, funding and balance postings. Publish only the reviewed shareable ledger and summary. A declined or unfilled batch is execution-quality evidence and cannot be assigned a zero-return winning trade. Stop entries pending resolution of any ambiguous outstanding order or position.
+
+## Running and verifying the first trial
+
+The public observer stores each decision and its later placement in distinct records. The default supervisor command checks the current pair and the authenticated testnet account. The armed command accepts one exact UTC decision slot and one frozen rule version. A read-only review records a decline when any market, time, inventory, margin or risk check fails. The optional margin adjustment uses a fresh, account-bound approval for that same slot, queries the new product setting and repeats the entire preflight.
+
+The private journal admits at most one batch in this study checkpoint. On restart, recovery disables new entries and follows existing private receipts through cancellation or owned reduce-only closure. A shared deadline starts at the earliest owned fill. An elapsed timer requests action; the exchange acknowledgment and actual exit time determine whether it was on time. Settlement requires linked orders, fills and wallet postings. An unfilled terminal order retains an empty P&L. Pending deposits, journal records and order IDs are excluded from the public research summaries.
+
+Run the following with the local Python environment that contains the pinned Delta Exchange MCP 0.7.2. The final two commands recover an existing cohort and independently check its settlement.
+
+```powershell
+python -B pilot_supervisor.py
+python -B pilot_supervisor.py --recover
+python -B pilot_settlement.py
+```
+
+The account supervisor has passed synthetic end-to-end tests covering all four accepted orders, partial fills, lost replies, scoped cancellations and time-based exits. Only a subsequent testnet order receipt establishes a real paper order. The locally saved settlement outcome can be rebuilt by the reconciliation command.

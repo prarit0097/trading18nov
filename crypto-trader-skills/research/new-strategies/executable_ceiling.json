@@ -1,0 +1,576 @@
+{
+  "capital": "136.80",
+  "caveat": "Displayed fees-plus-spread endpoint benchmark, zero additional impact or latency; no account executions, stops, queue, funding or repeated-bet inference. One-second neighbors overlap.",
+  "contracts": 3,
+  "fee_per_side": "0.00059",
+  "horizon_seconds": 600,
+  "leverage": 5,
+  "margin_share": "0.8",
+  "maximum_quote_age_seconds": 3,
+  "named_clocks_with_both_endpoints": 0,
+  "named_four_direction_signal_clocks": 0,
+  "products_sha256": "0cc63c409288c82afb45284574d19a79fdc5dc4dda899792b917bc93e3bc92a1",
+  "receipt_counts": {
+    "archived_depth": 240,
+    "basket-v1/basket-forward.sqlite/observations": 28,
+    "four-ready-quotes.sqlite3/deadline_books": 51,
+    "four-ready-quotes.sqlite3/observations": 92,
+    "round2-forward.sqlite/observations": 4,
+    "round2/round2-forward.sqlite/observations": 8,
+    "round3/passive-forward-v1.sqlite/observations": 16,
+    "round3/passive-forward-v1.sqlite/placements": 6,
+    "round3/passive-forward-v2.sqlite/observations": 28,
+    "round3/passive-forward-v2.sqlite/placements": 10,
+    "websocket": 99658
+  },
+  "results": {
+    "nonoverlap_utc_10m": {
+      "counts": {
+        "all_directions_nonpositive": 0,
+        "any_direction_passes_margin_and_risk": 0,
+        "entry_four_books": 2,
+        "exclude_funding_hour_crossing": 0,
+        "funding_clear_pairs": 0,
+        "ten_minute_pairs": 0
+      },
+      "dates": {},
+      "matched_momentum": {
+        "same_clocks": 0
+      },
+      "max_disjoint_intervals": 0,
+      "patterns": {},
+      "slots": []
+    },
+    "overlapping_utc_1s": {
+      "counts": {
+        "all_directions_nonpositive": 303,
+        "any_direction_passes_margin_and_risk": 328,
+        "entry_four_books": 994,
+        "exclude_funding_hour_crossing": 161,
+        "funding_clear_pairs": 328,
+        "ten_minute_pairs": 489
+      },
+      "dates": {
+        "2026-12-02": 328
+      },
+      "matched_momentum": {
+        "always_long_positive": 4,
+        "always_long_sum_net_usd": -33.38563338,
+        "always_short_positive": 0,
+        "always_short_sum_net_usd": -64.07563161,
+        "same_clocks": 82,
+        "trailing_10m_momentum_positive": 0,
+        "trailing_10m_momentum_sum_net_usd": -52.104130725
+      },
+      "max_disjoint_intervals": 3,
+      "patterns": {
+        "LLLL": {
+          "margin_and_risk_pass": 328,
+          "positive_before_fee": 204,
+          "positive_before_spread_and_fee": 235,
+          "positive_net": 25,
+          "positive_net_and_pass": 25,
+          "sum_fees_usd": 175.39031598,
+          "sum_net_usd": -137.58731598,
+          "sum_spread_cost_usd": 19.53975
+        },
+        "LLLS": {
+          "margin_and_risk_pass": 328,
+          "positive_before_fee": 205,
+          "positive_before_spread_and_fee": 238,
+          "positive_net": 25,
+          "positive_net_and_pass": 25,
+          "sum_fees_usd": 175.39031598,
+          "sum_net_usd": -137.95031598,
+          "sum_spread_cost_usd": 19.53975
+        },
+        "LLSL": {
+          "margin_and_risk_pass": 328,
+          "positive_before_fee": 79,
+          "positive_before_spread_and_fee": 152,
+          "positive_net": 0,
+          "positive_net_and_pass": 0,
+          "sum_fees_usd": 175.39030359,
+          "sum_net_usd": -202.45030359,
+          "sum_spread_cost_usd": 19.53975
+        },
+        "LLSS": {
+          "margin_and_risk_pass": 328,
+          "positive_before_fee": 79,
+          "positive_before_spread_and_fee": 152,
+          "positive_net": 0,
+          "positive_net_and_pass": 0,
+          "sum_fees_usd": 175.39030359,
+          "sum_net_usd": -202.81330359,
+          "sum_spread_cost_usd": 19.53975
+        },
+        "LSLL": {
+          "margin_and_risk_pass": 328,
+          "positive_before_fee": 211,
+          "positive_before_spread_and_fee": 244,
+          "positive_net": 4,
+          "positive_net_and_pass": 4,
+          "sum_fees_usd": 175.39031598,
+          "sum_net_usd": -144.50231598,
+          "sum_spread_cost_usd": 19.53975
+        },
+        "LSLS": {
+          "margin_and_risk_pass": 328,
+          "positive_before_fee": 212,
+          "positive_before_spread_and_fee": 247,
+          "positive_net": 4,
+          "positive_net_and_pass": 4,
+          "sum_fees_usd": 175.39031598,
+          "sum_net_usd": -144.86531598,
+          "sum_spread_cost_usd": 19.53975
+        },
+        "LSSL": {
+          "margin_and_risk_pass": 328,
+          "positive_before_fee": 89,
+          "positive_before_spread_and_fee": 149,
+          "positive_net": 0,
+          "positive_net_and_pass": 0,
+          "sum_fees_usd": 175.39030359,
+          "sum_net_usd": -209.36530359,
+          "sum_spread_cost_usd": 19.53975
+        },
+        "LSSS": {
+          "margin_and_risk_pass": 328,
+          "positive_before_fee": 93,
+          "positive_before_spread_and_fee": 148,
+          "positive_net": 0,
+          "positive_net_and_pass": 0,
+          "sum_fees_usd": 175.39030359,
+          "sum_net_usd": -209.72830359,
+          "sum_spread_cost_usd": 19.53975
+        },
+        "SLLL": {
+          "margin_and_risk_pass": 328,
+          "positive_before_fee": 141,
+          "positive_before_spread_and_fee": 178,
+          "positive_net": 0,
+          "positive_net_and_pass": 0,
+          "sum_fees_usd": 175.390320405,
+          "sum_net_usd": -180.131820405,
+          "sum_spread_cost_usd": 19.53975
+        },
+        "SLLS": {
+          "margin_and_risk_pass": 328,
+          "positive_before_fee": 142,
+          "positive_before_spread_and_fee": 179,
+          "positive_net": 0,
+          "positive_net_and_pass": 0,
+          "sum_fees_usd": 175.390320405,
+          "sum_net_usd": -180.494820405,
+          "sum_spread_cost_usd": 19.53975
+        },
+        "SLSL": {
+          "margin_and_risk_pass": 328,
+          "positive_before_fee": 50,
+          "positive_before_spread_and_fee": 81,
+          "positive_net": 0,
+          "positive_net_and_pass": 0,
+          "sum_fees_usd": 175.390308015,
+          "sum_net_usd": -244.994808015,
+          "sum_spread_cost_usd": 19.53975
+        },
+        "SLSS": {
+          "margin_and_risk_pass": 328,
+          "positive_before_fee": 51,
+          "positive_before_spread_and_fee": 83,
+          "positive_net": 0,
+          "positive_net_and_pass": 0,
+          "sum_fees_usd": 175.390308015,
+          "sum_net_usd": -245.357808015,
+          "sum_spread_cost_usd": 19.53975
+        },
+        "SSLL": {
+          "margin_and_risk_pass": 328,
+          "positive_before_fee": 138,
+          "positive_before_spread_and_fee": 174,
+          "positive_net": 0,
+          "positive_net_and_pass": 0,
+          "sum_fees_usd": 175.390320405,
+          "sum_net_usd": -187.046820405,
+          "sum_spread_cost_usd": 19.53975
+        },
+        "SSLS": {
+          "margin_and_risk_pass": 328,
+          "positive_before_fee": 131,
+          "positive_before_spread_and_fee": 176,
+          "positive_net": 0,
+          "positive_net_and_pass": 0,
+          "sum_fees_usd": 175.390320405,
+          "sum_net_usd": -187.409820405,
+          "sum_spread_cost_usd": 19.53975
+        },
+        "SSSL": {
+          "margin_and_risk_pass": 328,
+          "positive_before_fee": 61,
+          "positive_before_spread_and_fee": 90,
+          "positive_net": 0,
+          "positive_net_and_pass": 0,
+          "sum_fees_usd": 175.390308015,
+          "sum_net_usd": -251.909808015,
+          "sum_spread_cost_usd": 19.53975
+        },
+        "SSSS": {
+          "margin_and_risk_pass": 328,
+          "positive_before_fee": 64,
+          "positive_before_spread_and_fee": 91,
+          "positive_net": 0,
+          "positive_net_and_pass": 0,
+          "sum_fees_usd": 175.390308015,
+          "sum_net_usd": -252.272808015,
+          "sum_spread_cost_usd": 19.53975
+        },
+        "oracle": {
+          "margin_and_risk_pass": 328,
+          "positive_before_fee": 314,
+          "positive_before_spread_and_fee": 328,
+          "positive_net": 25,
+          "positive_net_and_pass": 25,
+          "sum_fees_usd": 175.3903089,
+          "sum_net_usd": -106.1533089,
+          "sum_spread_cost_usd": 19.53975
+        }
+      },
+      "slots": []
+    },
+    "utc_5m": {
+      "counts": {
+        "all_directions_nonpositive": 1,
+        "any_direction_passes_margin_and_risk": 1,
+        "entry_four_books": 5,
+        "exclude_funding_hour_crossing": 0,
+        "funding_clear_pairs": 1,
+        "ten_minute_pairs": 1
+      },
+      "dates": {
+        "2026-12-02": 1
+      },
+      "matched_momentum": {
+        "same_clocks": 0
+      },
+      "max_disjoint_intervals": 1,
+      "patterns": {
+        "LLLL": {
+          "margin_and_risk_pass": 1,
+          "positive_before_fee": 1,
+          "positive_before_spread_and_fee": 1,
+          "positive_net": 0,
+          "positive_net_and_pass": 0,
+          "sum_fees_usd": 0.53455416,
+          "sum_net_usd": -0.52855416,
+          "sum_spread_cost_usd": 0.05925
+        },
+        "LLLS": {
+          "margin_and_risk_pass": 1,
+          "positive_before_fee": 0,
+          "positive_before_spread_and_fee": 1,
+          "positive_net": 0,
+          "positive_net_and_pass": 0,
+          "sum_fees_usd": 0.53455416,
+          "sum_net_usd": -0.53455416,
+          "sum_spread_cost_usd": 0.05925
+        },
+        "LLSL": {
+          "margin_and_risk_pass": 1,
+          "positive_before_fee": 0,
+          "positive_before_spread_and_fee": 0,
+          "positive_net": 0,
+          "positive_net_and_pass": 0,
+          "sum_fees_usd": 0.53455416,
+          "sum_net_usd": -0.62455416,
+          "sum_spread_cost_usd": 0.05925
+        },
+        "LLSS": {
+          "margin_and_risk_pass": 1,
+          "positive_before_fee": 0,
+          "positive_before_spread_and_fee": 0,
+          "positive_net": 0,
+          "positive_net_and_pass": 0,
+          "sum_fees_usd": 0.53455416,
+          "sum_net_usd": -0.63055416,
+          "sum_spread_cost_usd": 0.05925
+        },
+        "LSLL": {
+          "margin_and_risk_pass": 1,
+          "positive_before_fee": 1,
+          "positive_before_spread_and_fee": 1,
+          "positive_net": 0,
+          "positive_net_and_pass": 0,
+          "sum_fees_usd": 0.53455416,
+          "sum_net_usd": -0.52255416,
+          "sum_spread_cost_usd": 0.05925
+        },
+        "LSLS": {
+          "margin_and_risk_pass": 1,
+          "positive_before_fee": 1,
+          "positive_before_spread_and_fee": 1,
+          "positive_net": 0,
+          "positive_net_and_pass": 0,
+          "sum_fees_usd": 0.53455416,
+          "sum_net_usd": -0.52855416,
+          "sum_spread_cost_usd": 0.05925
+        },
+        "LSSL": {
+          "margin_and_risk_pass": 1,
+          "positive_before_fee": 0,
+          "positive_before_spread_and_fee": 0,
+          "positive_net": 0,
+          "positive_net_and_pass": 0,
+          "sum_fees_usd": 0.53455416,
+          "sum_net_usd": -0.61855416,
+          "sum_spread_cost_usd": 0.05925
+        },
+        "LSSS": {
+          "margin_and_risk_pass": 1,
+          "positive_before_fee": 0,
+          "positive_before_spread_and_fee": 0,
+          "positive_net": 0,
+          "positive_net_and_pass": 0,
+          "sum_fees_usd": 0.53455416,
+          "sum_net_usd": -0.62455416,
+          "sum_spread_cost_usd": 0.05925
+        },
+        "SLLL": {
+          "margin_and_risk_pass": 1,
+          "positive_before_fee": 0,
+          "positive_before_spread_and_fee": 1,
+          "positive_net": 0,
+          "positive_net_and_pass": 0,
+          "sum_fees_usd": 0.534553275,
+          "sum_net_usd": -0.563053275,
+          "sum_spread_cost_usd": 0.05925
+        },
+        "SLLS": {
+          "margin_and_risk_pass": 1,
+          "positive_before_fee": 0,
+          "positive_before_spread_and_fee": 1,
+          "positive_net": 0,
+          "positive_net_and_pass": 0,
+          "sum_fees_usd": 0.534553275,
+          "sum_net_usd": -0.569053275,
+          "sum_spread_cost_usd": 0.05925
+        },
+        "SLSL": {
+          "margin_and_risk_pass": 1,
+          "positive_before_fee": 0,
+          "positive_before_spread_and_fee": 0,
+          "positive_net": 0,
+          "positive_net_and_pass": 0,
+          "sum_fees_usd": 0.534553275,
+          "sum_net_usd": -0.659053275,
+          "sum_spread_cost_usd": 0.05925
+        },
+        "SLSS": {
+          "margin_and_risk_pass": 1,
+          "positive_before_fee": 0,
+          "positive_before_spread_and_fee": 0,
+          "positive_net": 0,
+          "positive_net_and_pass": 0,
+          "sum_fees_usd": 0.534553275,
+          "sum_net_usd": -0.665053275,
+          "sum_spread_cost_usd": 0.05925
+        },
+        "SSLL": {
+          "margin_and_risk_pass": 1,
+          "positive_before_fee": 0,
+          "positive_before_spread_and_fee": 1,
+          "positive_net": 0,
+          "positive_net_and_pass": 0,
+          "sum_fees_usd": 0.534553275,
+          "sum_net_usd": -0.557053275,
+          "sum_spread_cost_usd": 0.05925
+        },
+        "SSLS": {
+          "margin_and_risk_pass": 1,
+          "positive_before_fee": 0,
+          "positive_before_spread_and_fee": 1,
+          "positive_net": 0,
+          "positive_net_and_pass": 0,
+          "sum_fees_usd": 0.534553275,
+          "sum_net_usd": -0.563053275,
+          "sum_spread_cost_usd": 0.05925
+        },
+        "SSSL": {
+          "margin_and_risk_pass": 1,
+          "positive_before_fee": 0,
+          "positive_before_spread_and_fee": 0,
+          "positive_net": 0,
+          "positive_net_and_pass": 0,
+          "sum_fees_usd": 0.534553275,
+          "sum_net_usd": -0.653053275,
+          "sum_spread_cost_usd": 0.05925
+        },
+        "SSSS": {
+          "margin_and_risk_pass": 1,
+          "positive_before_fee": 0,
+          "positive_before_spread_and_fee": 0,
+          "positive_net": 0,
+          "positive_net_and_pass": 0,
+          "sum_fees_usd": 0.534553275,
+          "sum_net_usd": -0.659053275,
+          "sum_spread_cost_usd": 0.05925
+        },
+        "oracle": {
+          "margin_and_risk_pass": 1,
+          "positive_before_fee": 1,
+          "positive_before_spread_and_fee": 1,
+          "positive_net": 0,
+          "positive_net_and_pass": 0,
+          "sum_fees_usd": 0.53455416,
+          "sum_net_usd": -0.52255416,
+          "sum_spread_cost_usd": 0.05925
+        }
+      },
+      "slots": [
+        {
+          "all_long_net_usd": -0.52855416,
+          "all_short_net_usd": -0.659053275,
+          "best_ex_post_pattern": "LSLL",
+          "best_net_usd": -0.52255416,
+          "end_utc": "2026-12-02T19:45:00+00:00",
+          "entry_books": {
+            "BTCUSD": {
+              "ask": "59753.5",
+              "ask_contracts": "13210",
+              "bid": "59752.5",
+              "bid_contracts": "3294",
+              "exchange_us": 1796240099512663,
+              "publication_or_exchange_us": 1796240099934617,
+              "receipt_us": 1796240099960000
+            },
+            "ETHUSD": {
+              "ask": "1677.15",
+              "ask_contracts": "772",
+              "bid": "1677.10",
+              "bid_contracts": "3923",
+              "exchange_us": 1796240097978778,
+              "publication_or_exchange_us": 1796240099931651,
+              "receipt_us": 1796240099953000
+            },
+            "SOLUSD": {
+              "ask": "73.5370",
+              "ask_contracts": "1358",
+              "bid": "73.5190",
+              "bid_contracts": "1061",
+              "exchange_us": 1796240099816584,
+              "publication_or_exchange_us": 1796240099934617,
+              "receipt_us": 1796240099958000
+            },
+            "XRPUSD": {
+              "ask": "0.9410",
+              "ask_contracts": "75130",
+              "bid": "0.9405",
+              "bid_contracts": "220611",
+              "exchange_us": 1796240098598527,
+              "publication_or_exchange_us": 1796240099931651,
+              "receipt_us": 1796240099953000
+            }
+          },
+          "entry_utc": "2026-12-02T19:35:00+00:00",
+          "exit_books": {
+            "BTCUSD": {
+              "ask": "59759.0",
+              "ask_contracts": "1320",
+              "bid": "59758.5",
+              "bid_contracts": "17571",
+              "exchange_us": 1796240699008682,
+              "publication_or_exchange_us": 1796240699935744,
+              "receipt_us": 1796240699967000
+            },
+            "ETHUSD": {
+              "ask": "1677.05",
+              "ask_contracts": "1607",
+              "bid": "1677.00",
+              "bid_contracts": "3923",
+              "exchange_us": 1796240698108711,
+              "publication_or_exchange_us": 1796240699938678,
+              "receipt_us": 1796240699967000
+            },
+            "SOLUSD": {
+              "ask": "73.5530",
+              "ask_contracts": "1360",
+              "bid": "73.5350",
+              "bid_contracts": "1217",
+              "exchange_us": 1796240699788535,
+              "publication_or_exchange_us": 1796240699935744,
+              "receipt_us": 1796240699967000
+            },
+            "XRPUSD": {
+              "ask": "0.9420",
+              "ask_contracts": "89926",
+              "bid": "0.9415",
+              "bid_contracts": "220501",
+              "exchange_us": 1796240699858656,
+              "publication_or_exchange_us": 1796240699938678,
+              "receipt_us": 1796240699967000
+            }
+          }
+        }
+      ]
+    }
+  },
+  "source": "public Delta India testnet displayed L1",
+  "sources": {
+    "archived_depth": {
+      "files": 85,
+      "sha256": "44168699fbedc7cc3859996c14c716b4664399ae327e6fc4961ec72d101760ab"
+    },
+    "basket-v1/basket-forward.sqlite/observations": "9ef133e395675a92a5c8aa7da04ed0cfc807136ce30600de3982585e05c9753a",
+    "four-ready-quotes.sqlite3/deadline_books": "b62011bec7bed96ee7ec21293755ed30d5f720f8a12bdddd2a861b39646da5c2",
+    "four-ready-quotes.sqlite3/observations": "693f6c27395d9228f6837c0071131686d8618bcc410ae01f223a6c27c3f11c4d",
+    "round2-forward.sqlite/observations": "aa10e7b702dbcd5fb0d0af351e8953889b7660b1c074931eb2536b1b317cf03a",
+    "round2/round2-forward.sqlite/observations": "5ba8abd385d41455284563ac7e078ced0af59002f0519ca6b66d705a4d27c524",
+    "round3/passive-forward-v1.sqlite/observations": "2caba5147b19fb08cb0afdaf6ac4cb3c3e102cea4184cdb9ae81e0e98e6ca7fe",
+    "round3/passive-forward-v1.sqlite/placements": "d8d069c379d0a7775e8cc105de0d36d3ea38076abbd03224a77f52981398e89a",
+    "round3/passive-forward-v2.sqlite/observations": "383c0db9db355f668290848aada2f31c3b0d7c405ff2b7efbc115481ad6e5910",
+    "round3/passive-forward-v2.sqlite/placements": "45843bd0398c6133585c582f1fe55648cff4106233596fe269cd537202b4d68f",
+    "run-1796239693917-5572": [
+      {
+        "file": "1796239500000.jsonl.gz",
+        "sha256": "eff907a65ffc2935d66a0588ba24c3e43f20cc17745db7bfcabf6e3210391f1c"
+      },
+      {
+        "file": "1796239800000.jsonl.gz",
+        "sha256": "2909a2cb7c1fcd31f6bd7f59dd8f9f7ad93c08275b72a3ec4e57c48841fb4ee4"
+      },
+      {
+        "file": "1796240100000.jsonl.gz",
+        "sha256": "e142a05029340e22df8120d7f270b596a7387d455ef91b71825dfac73d9398c0"
+      },
+      {
+        "file": "1796240400000.jsonl.gz",
+        "sha256": "a196492739007b7b94e63a8022f65fc0b0fb1ce9abebdc78328781fe94cb4295"
+      },
+      {
+        "file": "1796240700000.jsonl.gz",
+        "sha256": "048997a95ce04b0263fcb39b78b59546fdaafe24bbfdae52ed2511933e6415e9"
+      },
+      {
+        "file": "1796241000000.jsonl.gz",
+        "sha256": "b1bd8238858305fe07fa58947f79132060eda0217c245267b0bd8bfb5c021469"
+      },
+      {
+        "file": "1796241300000.jsonl.gz",
+        "sha256": "d28709d9b6910ebeb50ee3bc9b5a2cb1e5fbe372b86a8e6f6925d665b31db547"
+      },
+      {
+        "file": "1796241600000.jsonl.gz",
+        "sha256": "37710b2f1e12ccc5f0139bf5994f3001814ab111dc0f2b4da21cded5768d082d"
+      },
+      {
+        "file": "1796241900000.jsonl.gz",
+        "sha256": "4cc26ecfecc685d59fc1263f4e0fba330fec10cc68a3253826c561f0767d52c3"
+      }
+    ]
+  },
+  "symbols": [
+    "BTCUSD",
+    "ETHUSD",
+    "SOLUSD",
+    "XRPUSD"
+  ]
+}
