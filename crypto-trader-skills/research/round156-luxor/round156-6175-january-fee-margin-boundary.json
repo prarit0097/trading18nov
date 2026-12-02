@@ -1,0 +1,59 @@
+{
+  "round": 156,
+  "strategy_id": 6175,
+  "coverage": [
+    [
+      6175,
+      "Pending · January USD NDF fee and collateral still unverified",
+      "The Dec 30 $63 execution cohort and January $70.69 settlement rate give $238.39 gross to a normalized one-PH/s buyer. Luxor dated the flat 35% USD initial-margin adjustment to April 2024 and the introduction of dynamic margin to July 2023. January fee and collateral remain unverified."
+    ]
+  ],
+  "results": [],
+  "january_usd_ndf": {
+    "execution_cohort_date": "2022-12-30",
+    "period_start": "2023-01-01",
+    "period_end_exclusive": "2023-02-01",
+    "calendar_days": 31,
+    "execution_usd_per_ph_s_day": "63",
+    "published_fixing_usd_per_ph_s_day": "70.69",
+    "normalized_buyer_gross_usd_per_ph_s": "238.39",
+    "normalized_notional_usd_per_ph_s": "1953",
+    "buyer_gross_percent_of_notional": "12.20634920634920634920634921",
+    "actual_trade_size_ph_s": null,
+    "separate_fee_usd": null,
+    "initial_margin_percent": null,
+    "maintenance_margin_percent": null,
+    "actual_remittance": null
+  },
+  "controls": [
+    {
+      "source": "https://hashrateindex.com/blog/january-luxor-hashrate-derivatives-recap/",
+      "finding": "Issuer reports that the majority of activity occurred Dec 30 at $63 and prints a $70.69 January final rate. It does not state fees, individual size or margin percentage."
+    },
+    {
+      "source": "https://hashrateindex.com/blog/luxor-launches-standardized-monthly-btc-denominated-hashprice-forwards/",
+      "date": "2022-12-19",
+      "finding": "First auction Dec 19 to 31; contract begins Jan 1. No USD fee or collateral schedule."
+    },
+    {
+      "source": "https://hashrateindex.com/blog/evaluating-luxors-hashprice-ndf-with-historical-data/",
+      "date": "2022-11-23",
+      "finding": "Luxor acted as settlement agent and names unit hashprice, daily hashrate and duration. The explainer does not establish a separate fee or a guarantee that rates include all charges."
+    },
+    {
+      "source": "https://hashrateindex.com/blog/luxor-now-offers-6-month-forward-contracts-bullet-monthlies-daily-settlement-and-dynamic-margin/",
+      "date": "2023-07-10",
+      "finding": "Legacy procedure collects initial margin at entry, cash-settles P&L at expiry, and returns remaining margin at expiry. The article announces the change to daily settlement and dynamic margin."
+    },
+    {
+      "source": "https://docs.luxor.tech/platform/changelog#2024-04-03",
+      "date": "2024-04-03",
+      "finding": "Luxor dated its flat 35% USD and 18% BTC initial-margin adjustment to April 3, 2024. It gives no earlier schedule."
+    },
+    {
+      "source": "https://docs.luxor.tech/platform/derivatives/luxor-contract-and-market-details/margin-requirements-policies-and-procedures",
+      "finding": "The current USD initial/maintenance percentages are 35/28 following an evaluation dated November 14, 2025. This cannot establish December 2022 terms."
+    }
+  ],
+  "needed": "Contemporaneous matched USD NDF confirmation or fee/collateral schedule with stated applicability to the December 30 cohort. A realized claim additionally requires attributable settlement and actual contract size."
+}

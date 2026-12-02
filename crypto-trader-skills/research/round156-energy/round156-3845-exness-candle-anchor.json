@@ -1,0 +1,74 @@
+{
+  "round": 156,
+  "strategy_id": 3845,
+  "scope": "The broker tick archive and alternate broker candle receipts establish same-family gas CFD availability and support UTC bid-bar reconstruction. No identification of the original FMZ NGAS input, no order simulation and no trading metrics are claimed here. Equal OHLC prices alone do not prove exact feed identity.",
+  "sources": {
+    "publisher_pine": "https://www.fmz.com/strategy/439065",
+    "algospecial_export": "https://www.algospecial.com/energy-historical-data/natural-gas-csv.php",
+    "exness_quote_archive": "https://ticks.ex2archive.com/ticks/XNGUSDm/2024/01/Exness_XNGUSDm_2024_01.zip",
+    "exness_native_historical_index": "https://www.exness.com/tick-history/",
+    "exness_mt_clock": "https://get.exness.help/hc/en-us/articles/360014390760-What-is-the-default-timezone-set-for-MetaTrader",
+    "exness_older_server_time_terms": "https://www.exness.com/cdn/media/venico/venico_capital_limited_general_business_terms.pdf#page=22",
+    "exness_mt_suffix": "https://get.exness.help/hc/en-us/articles/360014560220-Account-type-suffixes",
+    "mt5_quote_side": "https://www.metatrader5.com/en/terminal/help/charts_analysis/charts",
+    "fxcm_native_data": "https://www.fxcm.com/pro/market-data/cfd-price-feed/"
+  },
+  "archive": {
+    "sha256": "86fbd45c23974bd32a81509bf13dcdc6382b5ef56e445d802c87be56e41f0c25",
+    "bytes": 1851595,
+    "csv": "Exness_XNGUSDm_2024_01.csv",
+    "quotes": 198517,
+    "instrument": "XNGUSDm",
+    "first_utc": "2024-01-01T23:12:10.342Z",
+    "last_utc": "2024-01-31T23:58:18.194Z",
+    "decreasing_timestamps": 0,
+    "equal_timestamp_neighbor_pairs": 23
+  },
+  "joined_candles": {
+    "matching_method": "Aggregate Bid, Ask or midpoint per calendar bucket at UTC integer offsets -12 through +14. Require all 4 values within 0.00005 US dollars to count a complete price match. Preserve archive ordering for equal times.",
+    "unique_complete_match_clock": "UTC+00:00",
+    "unique_complete_match_quote_side": "Bid",
+    "H4": {
+      "bars_compared": 37,
+      "complete_price_matches": 33,
+      "price_cell_matches": 144,
+      "price_cells_compared": 148,
+      "equal_tick_counts": 0
+    },
+    "D1": {
+      "bars_compared": 3,
+      "complete_price_matches": 3,
+      "price_cell_matches": 12,
+      "price_cells_compared": 12,
+      "equal_tick_counts": 0
+    },
+    "closest_alternatives": "All other 80 combinations of clock and quote side reproduce zero complete bars for each timeframe. Different tick counts for every compared candle and four differing H4 price cells limit exact attribution.",
+    "original_binding_boundary": "Publisher uses bare NGAS for D1 and H4 without a symbol/provider override. FXCM markets an NGAS CFD and offers native historical CFD data via a commercial channel. This work did not retrieve a public FXCM historical candle series or bind the hardcoded FMZ lookup.",
+    "prior_timing_boundary": "The older R152 AlgoSpecial check matched publisher immediate short under closed-bar merging at assumed UTC+8 to UTC+14 only. The independently anchored Exness comparison supports UTC+0 and does not justify calibrating the clock to the published chart."
+  },
+  "quote_window": {
+    "start_utc": "2024-01-08T16:00:00Z",
+    "end_exclusive_utc": "2024-01-15T16:00:00Z",
+    "quotes": 64090,
+    "nonempty_h4_buckets": 31,
+    "utc_dates_with_quotes": 7,
+    "empty_h4_bucket_run": {
+      "first_open_utc": "2024-01-13T00:00:00Z",
+      "last_open_utc": "2024-01-14T16:00:00Z",
+      "count": 11
+    },
+    "noteworthy_observed_gaps": {
+      "weekday_count": 4,
+      "weekday_range": "87–89 minutes",
+      "weekend_from_utc": "2024-01-12T21:43:47.516Z",
+      "weekend_to_utc": "2024-01-14T23:10:39.948Z"
+    },
+    "scope": "Observed quote timing, without claiming every planned exchange or OTC session is represented. Never synthesize a bar for an empty bucket."
+  },
+  "input_digests": {
+    "gas-jan-h4.source.json": "08c61e662ffd7d34c62e825e36a544739e42fc54bdad3a9912a97ba96b5d3c4c",
+    "XNGUSD-D1-2024-01-14-2024-01-16.source.json": "4e5a0f7debde7d2ce82eac18c9006c564142686151f4697559d5535258585b17",
+    "compare-exness.py": "0c8788653f929a3fb755ba3074899ceaf8201aebb2ed8416f396583db147c34c",
+    "exness-bars-match.json": "79deb741cf0c450c6926e8b318b46e121b903aec13ee0583a93b20bdf2cb6afe"
+  }
+}
