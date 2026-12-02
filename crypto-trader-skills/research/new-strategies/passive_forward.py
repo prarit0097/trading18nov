@@ -9,11 +9,15 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 from decimal import Decimal
+from email.utils import parsedate_to_datetime
 from hashlib import sha256
 import json
+from math import isfinite
 from pathlib import Path
 import sqlite3
 import time
+from urllib.parse import urlencode
+from urllib.request import urlopen
 
 import passive_quotes
 import passive_replay as replay
@@ -49,10 +53,58 @@ def parallel(jobs):
     return data, errors
 
 
-def book_fresh(book, boundary, now):
-    return bool(book and boundary <= book["received_at"] <= now and book["exchange_at"] >= boundary
-                and -2 <= now-book["exchange_at"] <= MAX_QUOTE_AGE
-                and -2 <= book["received_at"]-book["exchange_at"] <= MAX_QUOTE_AGE)
+def snapshot_book(symbol, fetch, clock):
+    started, monotonic_start = clock(), time.monotonic()
+    server_date = None
+
+    def with_date(path, **params):
+        nonlocal server_date
+        if fetch is not public_result:
+            result = fetch(path, **params)
+            server_date = result.get("http_date_epoch")
+            return result
+        with urlopen(BASE+path+"?"+urlencode(params), timeout=5) as response:
+            data = json.load(response)
+            if data.get("success") is not True:
+                raise ValueError("Delta declined the public book request")
+            header = response.headers.get("Date")
+            if header:
+                server_date = parsedate_to_datetime(header).timestamp()
+            return data["result"]
+
+    book = quote(symbol, with_date, clock)
+    book.update(requested_at=started, http_date_epoch=server_date,
+                monotonic_elapsed=time.monotonic()-monotonic_start)
+    return book
+
+
+def freshness(book, boundary, now):
+    """Verify current REST snapshot timing separately from its book update time."""
+    evidence = dict(boundary=boundary, checked_at=now, maximum_age_seconds=MAX_QUOTE_AGE,
+                    policy="round3_v2_bounded_update_age")
+    if not book:
+        return dict(evidence, fresh=False, reason="book_unavailable")
+    req, recv, exchange = book["requested_at"], book["received_at"], book["exchange_at"]
+    http, monotonic = book["http_date_epoch"], book["monotonic_elapsed"]
+    if not all(isfinite(x) for x in (req,recv,exchange,now,boundary,monotonic)):
+        return dict(evidence, fresh=False, reason="invalid_clock")
+    age = recv-exchange
+    evidence.update(age_at_receipt=age, age_at_check=now-exchange, update_after_boundary=exchange>=boundary)
+    if not boundary <= req <= recv <= now:
+        reason = "request_outside_phase_or_clock_reversed"
+    elif age < 0:
+        reason = "exchange_update_in_future"
+    elif abs((recv-req)-monotonic) > .25 or http is None or not isfinite(http):
+        reason = "clock_unverifiable"
+    elif http > recv or http+1 < req:
+        # HTTP Date is whole-second precision. An incompatible server/CDN clock
+        # or cached response time prevents verification of this observation.
+        reason = "server_response_time_inconsistent"
+    elif now-exchange > MAX_QUOTE_AGE:
+        reason = "stale_exchange_update"
+    else:
+        reason = "bounded_age_response"
+    return dict(evidence, fresh=reason=="bounded_age_response", reason=reason)
 
 
 def resting(side, price, book):
@@ -76,13 +128,14 @@ def decision(slot, fetch=public_result, clock=time.time):
     jobs = {}
     for s in replay.PAIRS:
         jobs["minute:"+s] = tape,(s,start,slot,fetch)
-        jobs["book:"+s] = quote,(s,fetch,clock)
+        jobs["book:"+s] = snapshot_book,(s,fetch,clock)
         jobs["product:"+s] = product,(s,fetch)
     data, errors = parallel(jobs)
     seen = clock()
     fresh = 0 <= seen-slot < 60
     funding = slot%3600 != 0 and slot//3600 == (slot+660)//3600
     books = {s:data.get("book:"+s) for s in replay.PAIRS}
+    timing = {s:freshness(book,slot,seen) for s,book in books.items()}
     products = {s:data.get("product:"+s) for s in replay.PAIRS}
     bars = {s:replay.five_minute(data.get("minute:"+s,{})) for s in replay.PAIRS}
     proposals = {name:{} for name in passive_quotes.NAMES}
@@ -100,14 +153,14 @@ def decision(slot, fetch=public_result, clock=time.time):
             risk = qty*(abs(limit-stop)+limit*(2.02*.001+1.02*replay.DRAG))+.50
             eligible = (funding and limit>0 and side*(own[-1]["close"]-limit)>0
                         and risk<=10 and terms_match(s, products[s]))
-            fresh_book = book_fresh(books[s],slot,seen)
+            fresh_book = timing[s]["fresh"]
             proposals[name][s] = dict(side=side, raw=raw, limit=limit, estimated_risk=risk,
                 price_and_risk_eligible=eligible, decision_book_fresh=fresh_book,
                 passive_on_decision_book=fresh_book and resting(side,limit,books[s]))
     four = [n for n,items in proposals.items() if len(items)==4 and
             all(v["price_and_risk_eligible"] and v["passive_on_decision_book"] for v in items.values())
             and sum(v["estimated_risk"] for v in items.values())<=30]
-    return dict(slot=slot,seen_at=seen,fresh=fresh,funding_clear=funding,errors=errors,books=books,
+    return dict(slot=slot,seen_at=seen,fresh=fresh,funding_clear=funding,errors=errors,books=books,book_freshness=timing,
                 product_terms=products, minute_counts={s:len(data.get("minute:"+s,{})) for s in replay.PAIRS},
                 five_minute_bars={s:list(sorted(x.values(),key=lambda b:b["time"])) for s,x in bars.items()},
                 proposals=proposals,four_price_and_book_candidates=four)
@@ -116,18 +169,19 @@ def decision(slot, fetch=public_result, clock=time.time):
 def placement(d, fetch=public_result, clock=time.time):
     slot=d["slot"]
     planned={s for items in d["proposals"].values() for s,r in items.items() if r["price_and_risk_eligible"]}
-    books, errors=parallel({s:(quote,(s,fetch,clock)) for s in planned})
+    books, errors=parallel({s:(snapshot_book,(s,fetch,clock)) for s in planned})
     seen=clock()
+    timing={s:freshness(books.get(s),slot+60,seen) for s in planned}
     in_window=0<=seen-(slot+60)<=MAX_QUOTE_AGE
     eligible={n:[] for n in d["proposals"]}
     for n,items in d["proposals"].items():
         for s,r in items.items():
-            if (in_window and r["price_and_risk_eligible"] and book_fresh(books.get(s),slot+60,seen)
+            if (in_window and r["price_and_risk_eligible"] and timing[s]["fresh"]
                     and resting(r["side"],r["limit"],books[s])):
                 eligible[n].append(s)
     four=[n for n,syms in eligible.items() if len(syms)==4 and
           sum(d["proposals"][n][s]["estimated_risk"] for s in syms)<=30]
-    return dict(seen_at=seen,books=books,errors=errors,eligible=eligible,four_resting_quotes=four,
+    return dict(seen_at=seen,books=books,errors=errors,book_freshness=timing,eligible=eligible,four_resting_quotes=four,
                 status="observed" if in_window else "missed")
 
 
@@ -219,7 +273,8 @@ def main():
     with closing(sqlite3.connect(a.directory/"passive-forward-v2.sqlite",timeout=20)) as db:
         modules=(passive_quotes,replay)
         hashes={m.__name__:sha256(Path(m.__file__).read_bytes().replace(b"\r\n",b"\n")).hexdigest() for m in modules}
-        init_store(db,dict(venue=BASE,version="round3-passive-forward-v2",hashes=hashes))
+        init_store(db,dict(venue=BASE,version="round3-passive-forward-v2",hashes=hashes,
+                           book_freshness="round3_v2_bounded_update_age"))
         for table in ("placements","outcomes"):
             db.execute(f"CREATE TABLE IF NOT EXISTS {table}(slot INTEGER PRIMARY KEY,payload TEXT NOT NULL)")
         def observe(take):
