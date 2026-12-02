@@ -1,0 +1,412 @@
+{
+  "id": 831,
+  "title": "CoinEx published spot delisting boundary and synchronized market catalogue",
+  "coverage": [
+    [
+      831,
+      "Pending · Official BCH delisting and six CoinEx market histories mapped",
+      "CoinEx scheduled the ETH/BCH, CET/BCH, LTC/BCH and XRP/BCH cutoff for 08:00 UTC on May 9, 2023 and provided for automatic cancellation of unexecuted orders. Kaiko records the last trade for each 3–14 minutes before the cutoff and ends DASH/BCH and EOS/BCH in November 2021. CoinDesk's historical candle endpoints required access. Original settings, warmup bars, synchronized tape and executable closes remain unverified."
+    ]
+  ],
+  "results": [],
+  "metrics": [],
+  "original_source": {
+    "pinned_listing": "https://github.com/fmzquant/strategies/blob/7853bb2bf262c4567ac238d3552d97f0e50cb801/RSI%E7%BB%9F%E8%AE%A1%E5%A5%97%E5%88%A9%E7%AD%96%E7%95%A5.md",
+    "sha256": "6e961cda6ce0aff8ebce453c43fb5be201d0602ad68b5265c22be06fa242e27f",
+    "original_publication": "https://www.fmz.com/strategy/157366",
+    "original_publication_sha256": "ad1a941f78e7225e25134879478331c298f646e80e30ce6e3829b2c307cbed7a",
+    "market_keys": [
+      "BTC_BCH",
+      "ETH_BCH",
+      "CET_BCH",
+      "DASH_BCH",
+      "EOS_BCH",
+      "LTC_BCH",
+      "XRP_BCH"
+    ],
+    "minimum_records": 51,
+    "poll_clock": "A processor runs synchronously for each FMZ exchanges item in its configured order. Each work pass reads account, ticker, depth and records sequentially. The 1 s regular pause and 120 s order waits delay later lanes. RSI and ATR use the last returned bar, so the adapter's handling of a forming bar affects decision timing.",
+    "historical_effect": "An order sent after 07:58:00 UTC would reach its earliest 120 s source status poll after the scheduled 08:00 UTC cutoff. A limit exit's market fallback cannot execute on the cut venue after the cutoff. The issuer's pending-order refund releases reserves and supplies no sale of previously held inventory.",
+    "earliest_order_sent_with_poll_at_cutoff_utc": "2023-05-09T07:58:00+00:00",
+    "configuration": "The publisher describes configurable timeframes, venues and pairs. The actual array order, candle period, starting holdings and binding of the published example remain unverified."
+  },
+  "official_2023_bch_delisting": {
+    "effective_utc": "2023-05-09T08:00:00+00:00",
+    "covered_source_markets": [
+      "CET/BCH",
+      "ETH/BCH",
+      "LTC/BCH",
+      "XRP/BCH"
+    ],
+    "lifecycle": "CoinEx scheduled trading termination, automatic cancellation and release of reserved assets for remaining unexecuted orders, and withdrawal of remaining AMM liquidity.",
+    "receipts": {
+      "notice-official-new": {
+        "url": "https://www.coinex.com/en/announcements/detail/15377235225748",
+        "resolved_url": "https://www.coinex.com/en/announcements/detail/15377235225748",
+        "http": 200,
+        "bytes": 520190,
+        "sha256": "a6bfb11f57e96c9223ac8f7612a46dbc8e46ec215de9d1f6d995158ff81b8ced",
+        "file": "notice-official-new.body"
+      },
+      "notice-official-api": {
+        "url": "https://coinex-announcement.zendesk.com/api/v2/help_center/zh-tw/articles/15377235225748.json",
+        "resolved_url": "https://coinex-announcement.zendesk.com/api/v2/help_center/zh-tw/articles/15377235225748.json",
+        "http": 200,
+        "bytes": 3252,
+        "sha256": "8e26da0d8e68cad9c916bd4f414be453ab10dfe9f70b2240db77849931e0298b",
+        "file": "notice-official-api.body"
+      }
+    }
+  },
+  "catalogue": {
+    "venue_code": "cnex",
+    "markets": {
+      "BTC/BCH": {
+        "catalogue_entry": null
+      },
+      "ETH/BCH": {
+        "symbol": "ETHBCH",
+        "first_provider_trade_utc": "2019-04-08T02:46:04.29Z",
+        "last_provider_trade_utc": "2023-05-09T07:56:12.428Z",
+        "provider_trade_count": 11113398,
+        "last_trade_seconds_before_announced_cutoff": 227.572
+      },
+      "CET/BCH": {
+        "symbol": "CETBCH",
+        "first_provider_trade_utc": "2019-04-09T05:49:15.109Z",
+        "last_provider_trade_utc": "2023-05-09T07:53:06.949Z",
+        "provider_trade_count": 3917051,
+        "last_trade_seconds_before_announced_cutoff": 413.051
+      },
+      "DASH/BCH": {
+        "symbol": "DASHBCH",
+        "first_provider_trade_utc": "2019-04-09T03:32:49.994Z",
+        "last_provider_trade_utc": "2021-11-12T06:47:17.602Z",
+        "provider_trade_count": 7434679
+      },
+      "EOS/BCH": {
+        "symbol": "EOSBCH",
+        "first_provider_trade_utc": "2019-04-04T10:09:54.68Z",
+        "last_provider_trade_utc": "2021-11-12T06:52:17.568Z",
+        "provider_trade_count": 6985749
+      },
+      "LTC/BCH": {
+        "symbol": "LTCBCH",
+        "first_provider_trade_utc": "2019-04-05T04:09:22.106Z",
+        "last_provider_trade_utc": "2023-05-09T07:46:14.047Z",
+        "provider_trade_count": 7285070,
+        "last_trade_seconds_before_announced_cutoff": 825.953
+      },
+      "XRP/BCH": {
+        "symbol": "XRPBCH",
+        "first_provider_trade_utc": "2019-04-06T16:46:06.126Z",
+        "last_provider_trade_utc": "2023-05-09T07:56:22.118Z",
+        "provider_trade_count": 6414347,
+        "last_trade_seconds_before_announced_cutoff": 217.882
+      }
+    },
+    "intersection_of_six_provider_range_envelopes": [
+      "2019-04-09T05:49:15.109000+00:00",
+      "2021-11-12T06:47:17.602000+00:00"
+    ],
+    "limitations": "Range endpoints and trade counts per instrument. Actual continuity, matching top of book and the author configuration require separate evidence. The BTC/BCH catalogue query returned no row for CoinEx. Inverse BCH/BTC is a different instrument.",
+    "receipts": {
+      "kaiko-eth-bch-catalog": {
+        "url": "https://instruments.kaiko.com/api/v1/instruments?limit=200&offset=0&include_total=false&base_asset=eth&quote_asset=bch&class=spot",
+        "resolved_url": "https://instruments.kaiko.com/api/v1/instruments?limit=200&offset=0&include_total=false&base_asset=eth&quote_asset=bch&class=spot",
+        "http": 200,
+        "bytes": 1477,
+        "sha256": "3232de2d572af144f6bac35582d127ea7336a2687da8b68b54d52c746e9eaa7e",
+        "file": "kaiko-eth-bch-catalog.body",
+        "coinex": [
+          {
+            "kaiko_legacy_exchange_slug": "cx",
+            "trade_start_time": "2019-04-08T02:46:04.29Z",
+            "trade_end_time": "2023-05-09T07:56:12.428Z",
+            "exchange_code": "cnex",
+            "exchange_pair_code": "ETHBCH",
+            "base_asset": "eth",
+            "quote_asset": "bch",
+            "kaiko_legacy_symbol": "ethbch",
+            "code": "eth-bch",
+            "class": "spot",
+            "metadata": null,
+            "trade_start_timestamp": 1554691564290,
+            "trade_end_timestamp": 1683618972428,
+            "trade_expiry_timestamp": null,
+            "trade_compressed_size": 0,
+            "trade_count": 11113398
+          }
+        ]
+      },
+      "kaiko-btc-bch-catalog": {
+        "url": "https://instruments.kaiko.com/api/v1/instruments?limit=200&offset=0&include_total=false&base_asset=btc&quote_asset=bch&class=spot",
+        "resolved_url": "https://instruments.kaiko.com/api/v1/instruments?limit=200&offset=0&include_total=false&base_asset=btc&quote_asset=bch&class=spot",
+        "http": 200,
+        "bytes": 86,
+        "sha256": "e575b2040beed715dfe64fa5067c58c556ae61127acc894e0852f84e3d64a496",
+        "file": "kaiko-btc-bch-catalog.body",
+        "coinex": []
+      },
+      "kaiko-cet-bch-catalog": {
+        "url": "https://instruments.kaiko.com/api/v1/instruments?limit=200&offset=0&include_total=false&base_asset=cet&quote_asset=bch&class=spot",
+        "resolved_url": "https://instruments.kaiko.com/api/v1/instruments?limit=200&offset=0&include_total=false&base_asset=cet&quote_asset=bch&class=spot",
+        "http": 200,
+        "bytes": 534,
+        "sha256": "6563e8cf3fa778794969689d8a0097f5ed08c254fcb76d796ea4bd472dd028a0",
+        "file": "kaiko-cet-bch-catalog.body",
+        "coinex": [
+          {
+            "kaiko_legacy_exchange_slug": "cx",
+            "trade_start_time": "2019-04-09T05:49:15.109Z",
+            "trade_end_time": "2023-05-09T07:53:06.949Z",
+            "exchange_code": "cnex",
+            "exchange_pair_code": "CETBCH",
+            "base_asset": "cet",
+            "quote_asset": "bch",
+            "kaiko_legacy_symbol": "cetbch",
+            "code": "cet-bch",
+            "class": "spot",
+            "metadata": null,
+            "trade_start_timestamp": 1554788955109,
+            "trade_end_timestamp": 1683618786949,
+            "trade_expiry_timestamp": null,
+            "trade_compressed_size": 0,
+            "trade_count": 3917051
+          }
+        ]
+      },
+      "kaiko-dash-bch-catalog": {
+        "url": "https://instruments.kaiko.com/api/v1/instruments?limit=200&offset=0&include_total=false&base_asset=dash&quote_asset=bch&class=spot",
+        "resolved_url": "https://instruments.kaiko.com/api/v1/instruments?limit=200&offset=0&include_total=false&base_asset=dash&quote_asset=bch&class=spot",
+        "http": 200,
+        "bytes": 1433,
+        "sha256": "dee42b28c0d775c4828e8cb091265dc5236abbc02decf8d31d753e0b0e3fab3d",
+        "file": "kaiko-dash-bch-catalog.body",
+        "coinex": [
+          {
+            "kaiko_legacy_exchange_slug": "cx",
+            "trade_start_time": "2019-04-09T03:32:49.994Z",
+            "trade_end_time": "2021-11-12T06:47:17.602Z",
+            "exchange_code": "cnex",
+            "exchange_pair_code": "DASHBCH",
+            "base_asset": "dash",
+            "quote_asset": "bch",
+            "kaiko_legacy_symbol": "dashbch",
+            "code": "dash-bch",
+            "class": "spot",
+            "metadata": null,
+            "trade_start_timestamp": 1554780769994,
+            "trade_end_timestamp": 1636699637602,
+            "trade_expiry_timestamp": null,
+            "trade_compressed_size": 0,
+            "trade_count": 7434679
+          }
+        ]
+      },
+      "kaiko-eos-bch-catalog": {
+        "url": "https://instruments.kaiko.com/api/v1/instruments?limit=200&offset=0&include_total=false&base_asset=eos&quote_asset=bch&class=spot",
+        "resolved_url": "https://instruments.kaiko.com/api/v1/instruments?limit=200&offset=0&include_total=false&base_asset=eos&quote_asset=bch&class=spot",
+        "http": 200,
+        "bytes": 1428,
+        "sha256": "56bfab0ce08168ce0e19f420b411528069b1ad36556ae5243a4de8607bb888a2",
+        "file": "kaiko-eos-bch-catalog.body",
+        "coinex": [
+          {
+            "kaiko_legacy_exchange_slug": "cx",
+            "trade_start_time": "2019-04-04T10:09:54.68Z",
+            "trade_end_time": "2021-11-12T06:52:17.568Z",
+            "exchange_code": "cnex",
+            "exchange_pair_code": "EOSBCH",
+            "base_asset": "eos",
+            "quote_asset": "bch",
+            "kaiko_legacy_symbol": "eosbch",
+            "code": "eos-bch",
+            "class": "spot",
+            "metadata": null,
+            "trade_start_timestamp": 1554372594680,
+            "trade_end_timestamp": 1636699937568,
+            "trade_expiry_timestamp": null,
+            "trade_compressed_size": 0,
+            "trade_count": 6985749
+          }
+        ]
+      },
+      "kaiko-ltc-bch-catalog": {
+        "url": "https://instruments.kaiko.com/api/v1/instruments?limit=200&offset=0&include_total=false&base_asset=ltc&quote_asset=bch&class=spot",
+        "resolved_url": "https://instruments.kaiko.com/api/v1/instruments?limit=200&offset=0&include_total=false&base_asset=ltc&quote_asset=bch&class=spot",
+        "http": 200,
+        "bytes": 1982,
+        "sha256": "85805085a3fe785ff3f0292d322cb874cacaa09e2a6bb78035969c968ed3bc8e",
+        "file": "kaiko-ltc-bch-catalog.body",
+        "coinex": [
+          {
+            "kaiko_legacy_exchange_slug": "cx",
+            "trade_start_time": "2019-04-05T04:09:22.106Z",
+            "trade_end_time": "2023-05-09T07:46:14.047Z",
+            "exchange_code": "cnex",
+            "exchange_pair_code": "LTCBCH",
+            "base_asset": "ltc",
+            "quote_asset": "bch",
+            "kaiko_legacy_symbol": "ltcbch",
+            "code": "ltc-bch",
+            "class": "spot",
+            "metadata": null,
+            "trade_start_timestamp": 1554437362106,
+            "trade_end_timestamp": 1683618374047,
+            "trade_expiry_timestamp": null,
+            "trade_compressed_size": 0,
+            "trade_count": 7285070
+          }
+        ]
+      },
+      "kaiko-xrp-bch-catalog": {
+        "url": "https://instruments.kaiko.com/api/v1/instruments?limit=200&offset=0&include_total=false&base_asset=xrp&quote_asset=bch&class=spot",
+        "resolved_url": "https://instruments.kaiko.com/api/v1/instruments?limit=200&offset=0&include_total=false&base_asset=xrp&quote_asset=bch&class=spot",
+        "http": 200,
+        "bytes": 981,
+        "sha256": "489ff3926635eab4488fa131943ffe88610c6e81f249d75884e786fad210ea41",
+        "file": "kaiko-xrp-bch-catalog.body",
+        "coinex": [
+          {
+            "kaiko_legacy_exchange_slug": "cx",
+            "trade_start_time": "2019-04-06T16:46:06.126Z",
+            "trade_end_time": "2023-05-09T07:56:22.118Z",
+            "exchange_code": "cnex",
+            "exchange_pair_code": "XRPBCH",
+            "base_asset": "xrp",
+            "quote_asset": "bch",
+            "kaiko_legacy_symbol": "xrpbch",
+            "code": "xrp-bch",
+            "class": "spot",
+            "metadata": null,
+            "trade_start_timestamp": 1554569166126,
+            "trade_end_timestamp": 1683618982118,
+            "trade_expiry_timestamp": null,
+            "trade_compressed_size": 0,
+            "trade_count": 6414347
+          }
+        ]
+      }
+    }
+  },
+  "public_warmup_access": {
+    "coindesk_crypto_compare": {
+      "cc-ethbch-warmup": {
+        "url": "https://min-api.cryptocompare.com/data/v2/histohour?fsym=ETH&tsym=BCH&e=CoinEx&tryConversion=false&toTs=1682899199&limit=256",
+        "resolved_url": "https://min-api.cryptocompare.com/data/v2/histohour?fsym=ETH&tsym=BCH&e=CoinEx&tryConversion=false&toTs=1682899199&limit=256",
+        "http": 401,
+        "bytes": 273,
+        "sha256": "e54a34359ebeb4245031b742ee300e3fdd72ccf608d481d57caca1fc16147f17",
+        "file": "cc-ethbch-warmup.body",
+        "response": null,
+        "message": null,
+        "rows": 0,
+        "positive": 0,
+        "first_trade_bar": null,
+        "last_trade_bar": null
+      },
+      "cc-ethbch-overlap": {
+        "url": "https://min-api.cryptocompare.com/data/v2/histohour?fsym=ETH&tsym=BCH&e=CoinEx&tryConversion=false&toTs=1683618972&limit=256",
+        "resolved_url": "https://min-api.cryptocompare.com/data/v2/histohour?fsym=ETH&tsym=BCH&e=CoinEx&tryConversion=false&toTs=1683618972&limit=256",
+        "http": 401,
+        "bytes": 273,
+        "sha256": "e54a34359ebeb4245031b742ee300e3fdd72ccf608d481d57caca1fc16147f17",
+        "file": "cc-ethbch-overlap.body",
+        "response": null,
+        "message": null,
+        "rows": 0,
+        "positive": 0,
+        "first_trade_bar": null,
+        "last_trade_bar": null
+      },
+      "cc-btcbch-overlap": {
+        "url": "https://min-api.cryptocompare.com/data/v2/histohour?fsym=BTC&tsym=BCH&e=CoinEx&tryConversion=false&toTs=1683618972&limit=256",
+        "resolved_url": "https://min-api.cryptocompare.com/data/v2/histohour?fsym=BTC&tsym=BCH&e=CoinEx&tryConversion=false&toTs=1683618972&limit=256",
+        "http": 401,
+        "bytes": 273,
+        "sha256": "e54a34359ebeb4245031b742ee300e3fdd72ccf608d481d57caca1fc16147f17",
+        "file": "cc-btcbch-overlap.body",
+        "response": null,
+        "message": null,
+        "rows": 0,
+        "positive": 0,
+        "first_trade_bar": null,
+        "last_trade_bar": null
+      },
+      "cc-btccontrol-april": {
+        "url": "https://min-api.cryptocompare.com/data/v2/histohour?fsym=BTC&tsym=USDT&e=CoinEx&tryConversion=false&toTs=1682899199&limit=256",
+        "resolved_url": "https://min-api.cryptocompare.com/data/v2/histohour?fsym=BTC&tsym=USDT&e=CoinEx&tryConversion=false&toTs=1682899199&limit=256",
+        "http": 401,
+        "bytes": 273,
+        "sha256": "e54a34359ebeb4245031b742ee300e3fdd72ccf608d481d57caca1fc16147f17",
+        "file": "cc-btccontrol-april.body",
+        "response": null,
+        "message": null,
+        "rows": 0,
+        "positive": 0,
+        "first_trade_bar": null,
+        "last_trade_bar": null
+      },
+      "cc-ethbtccontrol-april": {
+        "url": "https://min-api.cryptocompare.com/data/v2/histohour?fsym=ETH&tsym=BTC&e=CoinEx&tryConversion=false&toTs=1682899199&limit=256",
+        "resolved_url": "https://min-api.cryptocompare.com/data/v2/histohour?fsym=ETH&tsym=BTC&e=CoinEx&tryConversion=false&toTs=1682899199&limit=256",
+        "http": 401,
+        "bytes": 273,
+        "sha256": "e54a34359ebeb4245031b742ee300e3fdd72ccf608d481d57caca1fc16147f17",
+        "file": "cc-ethbtccontrol-april.body",
+        "response": null,
+        "message": null,
+        "rows": 0,
+        "positive": 0,
+        "first_trade_bar": null,
+        "last_trade_bar": null
+      },
+      "cd-ethbch": {
+        "url": "https://data-api.coindesk.com/spot/v1/historical/hours?market=coinex&instrument=ETH-BCH&to_ts=1682899199&limit=256",
+        "final_url": "https://data-api.coindesk.com/spot/v1/historical/hours?market=coinex&instrument=ETH-BCH&to_ts=1682899199&limit=256",
+        "http": 401,
+        "bytes": 273,
+        "sha256": "e54a34359ebeb4245031b742ee300e3fdd72ccf608d481d57caca1fc16147f17",
+        "file": "cd-ethbch.body",
+        "rows": 0,
+        "error_message": "API key required, please refer to the documentation at https://developers.coindesk.com/"
+      },
+      "cd-ethbtc": {
+        "url": "https://data-api.coindesk.com/spot/v1/historical/hours?market=coinex&instrument=ETH-BTC&to_ts=1682899199&limit=256",
+        "final_url": "https://data-api.coindesk.com/spot/v1/historical/hours?market=coinex&instrument=ETH-BTC&to_ts=1682899199&limit=256",
+        "http": 401,
+        "bytes": 273,
+        "sha256": "e54a34359ebeb4245031b742ee300e3fdd72ccf608d481d57caca1fc16147f17",
+        "file": "cd-ethbtc.body",
+        "rows": 0,
+        "error_message": "API key required, please refer to the documentation at https://developers.coindesk.com/"
+      },
+      "cd-btcusd-coinbase": {
+        "url": "https://data-api.coindesk.com/spot/v1/historical/hours?market=coinbase&instrument=BTC-USD&to_ts=1682899199&limit=256",
+        "final_url": "https://data-api.coindesk.com/spot/v1/historical/hours?market=coinbase&instrument=BTC-USD&to_ts=1682899199&limit=256",
+        "http": 401,
+        "bytes": 273,
+        "sha256": "e54a34359ebeb4245031b742ee300e3fdd72ccf608d481d57caca1fc16147f17",
+        "file": "cd-btcusd-coinbase.body",
+        "rows": 0,
+        "error_message": "API key required, please refer to the documentation at https://developers.coindesk.com/"
+      }
+    },
+    "interpretation": "The identical access responses, including the cross-venue Coinbase control, establish an unauthenticated access boundary. This probe yielded no exact pre-May or May candles and supplies no instrument retention finding."
+  },
+  "official_2026_platform_scope": {
+    "exchange_spot_service_cessation_date_as_published": "2026-09-29",
+    "exchange_platform_closure_date_as_published": "2026-12-22",
+    "scope": "The issuer's global English CoinEx.com site describes its exchange platform. Section III says all spot trading services will cease, and section VII defines the scope with CoinEx Wallet and CoinEx Vault as separate operations. This explains why an apparently major ticker cannot be presumed a live control following the published cutoff. It establishes neither 2023 historical retention nor the cause of the endpoint status.",
+    "receipt": {
+      "url": "https://www.coinex.com/en/announcements/detail/53539656293908",
+      "final_url": "https://www.coinex.com/en/announcements/detail/53539656293908",
+      "http": 200,
+      "bytes": 557503,
+      "sha256": "2328210b217b1dff1435101eddab704f9083e94c6d4d01057192b7c5a1b1ea40",
+      "file": "platform-cessation.body"
+    }
+  },
+  "remaining": "Recover the authored venue, timeframe and market configuration and date-matched native warmup, causal trades and quote-side depth, market filters and fees, and filled order lifecycles. Use the published cancellation cutoff if testing a lane near May 9, 2023."
+}
