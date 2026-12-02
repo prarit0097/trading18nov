@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "round": 136,
+  "coverage": [
+    [
+      642,
+      "Pending \u00b7 February FMZ weekly-family candle premium verified",
+      "Four matching FMZ spot and weekly-family minute candles imply a premium above 1.5% using archived full-ticker FX. Spot tick rows were empty and weekly tick lookups failed. The dated weekly contract identity, original USD helper response and executable lifecycle remain unverified."
+    ]
+  ],
+  "results": [],
+  "source": "https://www.cnblogs.com/alinwo/p/10037351.html",
+  "fmz_data_docs": "https://www.fmz.com/user-guide/backtesting-system/backtest-modes-and-order-matching",
+  "fx_witness": {
+    "url": "https://web.archive.org/web/20200217141708id_/https://api.coinmarketcap.com/v2/ticker/",
+    "captured_utc": "2020-02-17T14:17:08Z",
+    "usd_per_usdt": "0.9995858368",
+    "scope": "Legacy full ticker. The original code requires a single-token /825/ response. The February capture is used solely to illustrate sensitivity in a narrow window."
+  },
+  "requested_utc": [
+    "2020-02-17T14:16:00Z",
+    "2020-02-17T14:19:00Z"
+  ],
+  "quote_receipts": {
+    "spot-ticks": {
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=OKX&depth=3&trades=1&custom=0&period=1000&symbol=BTC_USDT&from=1581948960&to=1581949140",
+      "status": 200,
+      "bytes": 389,
+      "sha256": "2a0d407700092440d9de96eb4004d032e7c2bdd07485b6bcb70c1bad15cc8191",
+      "schema": [
+        "time",
+        "asks",
+        "bids",
+        "close",
+        "vol",
+        "position",
+        "trades"
+      ],
+      "rows": 0,
+      "alias": "BTC-USDT",
+      "price_tick": "0.1"
+    },
+    "weekly-alias-ticks": {
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Futures_OKX&depth=3&trades=1&custom=0&period=1000&symbol=BTC_USD.this_week&from=1581948960&to=1581949140",
+      "status": 500,
+      "bytes": 288,
+      "sha256": "9bfbe2d8ec860f3eb34cd1520e814387efc83b1a2ad60cacab73c2e4522bf0d5",
+      "error": "code: 60, message: Unknown table expression identifier 'market.futures_okx_this_week'"
+    },
+    "dated-weekly-ticks": {
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Futures_OKX&depth=3&trades=1&custom=0&period=1000&symbol=BTC_USD.BTC-USD-200221&from=1581948960&to=1581949140",
+      "status": 500,
+      "bytes": 45,
+      "sha256": "1b0ac59e78a93e4e36d6d2685f833e92d232f8b2b707a8f3c28931e91fa22c20",
+      "error": "Futures_OKX.BTC_USD.BTC-USD-200221 not found"
+    },
+    "spot-candles": {
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=OKX&depth=3&trades=0&custom=0&period=60000&symbol=BTC_USDT&from=1581948960&to=1581949140",
+      "status": 200,
+      "bytes": 577,
+      "sha256": "4578d7b9c1b69cc30a33b6687532095cd85ef15004c3a9376cd85407bc0c1ac5",
+      "schema": [
+        "time",
+        "open",
+        "high",
+        "low",
+        "close",
+        "vol"
+      ],
+      "rows": 4,
+      "alias": "BTC-USDT",
+      "price_tick": "0.1",
+      "archive_file": "spot-candles.json"
+    },
+    "weekly-alias-candles": {
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=Futures_OKX&depth=3&trades=0&custom=0&period=60000&symbol=BTC_USD.this_week&from=1581948960&to=1581949140",
+      "status": 200,
+      "bytes": 639,
+      "sha256": "86e2887ed9f1a748cc76e4637dca5baf16d1cc86bccf34e1e64a8ce331e9e377",
+      "schema": [
+        "time",
+        "open",
+        "high",
+        "low",
+        "close",
+        "vol"
+      ],
+      "rows": 4,
+      "alias": "BTC-USD-260904",
+      "price_tick": "0.1",
+      "archive_file": "weekly-alias-candles.json"
+    }
+  },
+  "conditional_candle_arithmetic": [
+    {
+      "bar_timestamp_utc": "2020-02-17T14:16:00+00:00",
+      "spot_close_usdt": "9491.4",
+      "weekly_family_close_usd": "9783.4",
+      "conditional_premium_pct": "3.119177"
+    },
+    {
+      "bar_timestamp_utc": "2020-02-17T14:17:00+00:00",
+      "spot_close_usdt": "9507.2",
+      "weekly_family_close_usd": "9802.2",
+      "conditional_premium_pct": "3.145631"
+    },
+    {
+      "bar_timestamp_utc": "2020-02-17T14:18:00+00:00",
+      "spot_close_usdt": "9499.6",
+      "weekly_family_close_usd": "9792.1",
+      "conditional_premium_pct": "3.121786"
+    },
+    {
+      "bar_timestamp_utc": "2020-02-17T14:19:00+00:00",
+      "spot_close_usdt": "9492.7",
+      "weekly_family_close_usd": "9780.8",
+      "conditional_premium_pct": "3.077655"
+    }
+  ],
+  "formula": "Futures close in USD / (spot close in USDT * recovered USD per USDT) - 1",
+  "gate_pct": "1.500000",
+  "scope": "The 14:16 candle timestamp precedes capture of the FX witness, and later observations have no repeated FX observations. The OHLC payload gives an unverified 2026 contract alias for the historical weekly family, with no date-specific contract attribution or depth. Candle arithmetic gives no source-time executable entry or settled P&L."
+}

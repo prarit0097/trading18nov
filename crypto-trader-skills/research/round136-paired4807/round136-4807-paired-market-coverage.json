@@ -1,0 +1,34 @@
+{
+  "coverage": [
+    [
+      4807,
+      "Pending · paired BTC/USDT source intents observed; order admission unverified",
+      "FMZ supplied the full December 1 OKX tape. Its HTX real-tick route lacked the market table. In a separate December 2 paired public capture, the unchanged source requested an HTX buy and OKX sell of 0.02 BTC each. The OKX limit 60031.11 was off the 0.1 price grid in the FMZ instrument metadata. Admission, normalization and matched fills remain unverified."
+    ]
+  ],
+  "results": [],
+  "snapshot_scope": "The compact public witness contains only depth packets received through the first paired order intent. The full prospective capture remains separate.",
+  "first_minute_depth_counts_including_preroll": [
+    79,
+    631
+  ],
+  "prefix_sha256": {
+    "htx.ndjson": "7463c155e79137a43d324f44f1cd9459553184645e404a06919cdeb232c06eaf",
+    "okx.ndjson": "3f413f659de9368953556ee2a87b9b33d93c513f98267e60f665e417f405036a"
+  },
+  "supplementary_report": [
+    "host-paired-receipts.json",
+    "host-alias-controls.json",
+    "ws-qa-prefix.json",
+    "decision-replay.json"
+  ],
+  "timing_assumption": "Prior R78 host fixture durations applied to packets observed on this workstation. The recorded receiver clock is the availability boundary.",
+  "okx_grid_diagnostic": {
+    "raw_limit": "60031.11",
+    "FMZ_metadata_price_tick": "0.1",
+    "tick_remainder": "0.01",
+    "host_reference": "../round136-fmz-host/fmz-host-receipts.json",
+    "FMZ_precision_documentation": "https://www.fmz.com/syntax-guide/fun/exchange/exchange.setprecision",
+    "scope": "Decimal arithmetic on a requested price. No exchange rejection, admission or fill was inferred."
+  }
+}

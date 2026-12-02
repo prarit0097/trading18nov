@@ -1,0 +1,291 @@
+{
+  "id": 5092,
+  "round": 136,
+  "coverage": [
+    [
+      5092,
+      "Tested \u00b7 Dec 1 hosted FMZ OKX tick replay, zero orders",
+      "The unchanged port used FMZ\u2019s OKX BTC/USDT native trade and three-level depth archive. All 65 decisions had valid books and engine trade lists. The 27 price triggers stayed below 0.1 BTC after sizing. No orders, fills, fees or realized P&L in this 12-minute configuration. Win rate is undefined."
+    ]
+  ],
+  "results": [
+    {
+      "id": 5092,
+      "period": "2026-12-01 00:00\u201300:12 UTC",
+      "group": "FMZ source replay / spot liquidity",
+      "market": "OKX BTC/USDT spot",
+      "exit": "No eligible order in the tested window",
+      "trades": 0,
+      "unsettled": 0,
+      "gross_wins": 0,
+      "fee_wins": 0,
+      "net_wins": 0,
+      "win_rate": null,
+      "quote_currency": "USDT",
+      "gross": 0,
+      "fees": 0,
+      "after_fees": 0,
+      "execution": 0,
+      "funding": 0,
+      "net": 0,
+      "gross_dd": 0,
+      "fee_dd": 0,
+      "net_dd": 0,
+      "net_dd_pct": 0,
+      "realized_gross": 0,
+      "realized_after_fees": 0,
+      "realized_net": 0,
+      "archive_interval": "FMZ OKX native trades and 3-level books",
+      "order_family": "Spot limit, balance and burst rules",
+      "interval": "280 ms plus 10 s balance wait and engine processing",
+      "repairs": []
+    }
+  ],
+  "source": "https://www.fmz.com/strategy/124178",
+  "source_sha256": "e9ecc4457e5e537a34d4f73c9b05f9a01f0a1edf5778898bc8ecbc1a1ce3d848",
+  "venue_clock": "2026-12-01T00:00:00Z inclusive to 2026-12-01T00:12:00Z exclusive",
+  "sampling_decision": "The first December UTC minute was selected in advance as the recent archive-capability control. The extension preserves its venue, start, funded fixture and the prior fixed 12-minute duration. The retained 16-minute source was independently selected for Round 136 #4807.",
+  "scope": "Local pinned official FMZ simulator with the self-contained authored JavaScript port and the documented public FMZ historical tick response. The market callback is offline and instrument- and end-bound. Native FMZ batching emits 1,704 of the 2,791 archived prints using simulator IDs. Every returned print matches an earlier or contemporaneous wire event. Native runtime preserves its own 200 ms request processing. After the last decision, only a waiting interval is clipped at the fixed end. No private account, live order, historical live adapter guarantee or original 2016\u20132017 BTC/CNY replay.",
+  "reference_inventory": {
+    "initial_base_btc": 1,
+    "initial_cash_usdt": 59619.95,
+    "initial_cash_rule": "One BTC at the midpoint of the first complete archived three-level book",
+    "valuation": "Passive holdings marked to the native top bid; same initial inventory and cash as the no-order strategy",
+    "initial_bid_equity_usdt": "119239.85",
+    "terminal_bid_equity_usdt": "119099.75",
+    "terminal_change_usdt": "-140.10",
+    "max_drawdown_pct": "0.2091380936148731230296344654",
+    "source_log_mark_drawdown_pct": "0.1486919012393927030267146428",
+    "strategy_increment_vs_this_baseline_usdt": 0
+  },
+  "archive": {
+    "full_wire": {
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=OKX&depth=3&trades=1&custom=0&period=1000&symbol=BTC_USDT&to=1796084160&from=1796083200",
+      "status": 200,
+      "bytes": 1231140,
+      "sha256": "a2585c07819a5e41efa056e134b585645d55614755658c7c66073d0dcef6d921",
+      "content_type": "application/json; charset=utf-8",
+      "retry_after": null,
+      "detail": {
+        "symbol": "BTC_USDT",
+        "alias": "BTC-USDT",
+        "baseCurrency": "BTC",
+        "basePrecision": 8,
+        "quoteCurrency": "USDT",
+        "quotePrecision": 1,
+        "marginCurrency": "USDT",
+        "minQty": 1e-05,
+        "maxQty": 1000000,
+        "minNotional": 0,
+        "maxNotional": 1000000,
+        "priceTick": 0.1,
+        "volumeTick": 1e-08,
+        "eid": "OKX",
+        "marginLevel": 10
+      },
+      "rows": 10260,
+      "books": 6759,
+      "trades": 3501,
+      "books_with_trades": 0,
+      "first_depth": {
+        "ms": 1796083200134,
+        "bid": "59619.9",
+        "ask": "59620.0",
+        "bid_amount": "1.91656518",
+        "ask_amount": "1.63354254",
+        "levels": [
+          3,
+          3
+        ]
+      },
+      "last_depth": {
+        "ms": 1796084159917,
+        "bid": "59529.3",
+        "ask": "59529.4",
+        "bid_amount": "0.85493844",
+        "ask_amount": "0.33300700",
+        "levels": [
+          3,
+          3
+        ]
+      },
+      "max_book_gap_ms": 2403,
+      "last_update_ms": 1796084159971,
+      "first_update_ms": 1796083200100,
+      "count_distinct_minutes": 16
+    },
+    "one_minute_independent_wire": {
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=OKX&depth=3&trades=1&custom=0&period=1000&symbol=BTC_USDT&from=1796083200&to=1796083260",
+      "http_status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "retry_after": null,
+      "bytes": 128980,
+      "sha256": "3d3338ac15ba3b3647265fe5b91341ddd7b79f3805da547b9eca1a7ad2e20b24",
+      "exact_after_and_before_seconds": [
+        1796083200,
+        1796083260
+      ],
+      "schema": [
+        "time",
+        "asks",
+        "bids",
+        "close",
+        "vol",
+        "position",
+        "trades"
+      ],
+      "rows": 1253,
+      "instrument_metadata": {
+        "symbol": "BTC_USDT",
+        "alias": "BTC-USDT",
+        "baseCurrency": "BTC",
+        "basePrecision": 8,
+        "quoteCurrency": "USDT",
+        "quotePrecision": 1,
+        "marginCurrency": "USDT",
+        "minQty": 1e-05,
+        "maxQty": 1000000,
+        "minNotional": 0,
+        "maxNotional": 1000000,
+        "priceTick": 0.1,
+        "volumeTick": 1e-08,
+        "eid": "OKX",
+        "marginLevel": 10
+      },
+      "trade_list_size_histogram": {
+        "1": 727,
+        "0": 526
+      },
+      "first_row": [
+        1796083200100,
+        1
+      ]
+    },
+    "december_1_12m_derived_input_sha256": "0f04e95c2eec7dec1f33943e5bfd20803f65c852c607af36befde59a2e883f9f",
+    "prior_july_1_real_tick": {
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=OKX&depth=3&trades=1&custom=0&period=1000&symbol=BTC_USDT&from=1782864000&to=1782864720",
+      "http_status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "retry_after": null,
+      "bytes": 388,
+      "sha256": "0bc583003721cb2b2fc4e5051e9cb5d8d3c8050cd6165618fadd40767d248b85",
+      "exact_after_and_before_seconds": [
+        1782864000,
+        1782864720
+      ],
+      "schema": [
+        "time",
+        "asks",
+        "bids",
+        "close",
+        "vol",
+        "position",
+        "trades"
+      ],
+      "rows": 0,
+      "instrument_metadata": {
+        "symbol": "BTC_USDT",
+        "alias": "BTC-USDT",
+        "baseCurrency": "BTC",
+        "basePrecision": 8,
+        "quoteCurrency": "USDT",
+        "quotePrecision": 1,
+        "marginCurrency": "USDT",
+        "minQty": 1e-05,
+        "maxQty": 1000000,
+        "minNotional": 0,
+        "maxNotional": 1000000,
+        "priceTick": 0.1,
+        "volumeTick": 1e-08,
+        "eid": "OKX",
+        "marginLevel": 10
+      }
+    },
+    "prior_july_1_minute_positive_control": {
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=OKX&depth=3&trades=0&custom=0&period=60000&symbol=BTC_USDT&from=1782864000&to=1782864720",
+      "http_status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "retry_after": null,
+      "bytes": 1074,
+      "sha256": "ef580143e3ce9d913bc6b4e12c944d8546523b25ca861090d091e13a9154b9f8",
+      "exact_after_and_before_seconds": [
+        1782864000,
+        1782864720
+      ],
+      "schema": [
+        "time",
+        "open",
+        "high",
+        "low",
+        "close",
+        "vol"
+      ],
+      "rows": 13,
+      "instrument_metadata": {
+        "symbol": "BTC_USDT",
+        "alias": "BTC-USDT",
+        "baseCurrency": "BTC",
+        "basePrecision": 8,
+        "quoteCurrency": "USDT",
+        "quotePrecision": 1,
+        "marginCurrency": "USDT",
+        "minQty": 1e-05,
+        "maxQty": 1000000,
+        "minNotional": 0,
+        "maxNotional": 1000000,
+        "priceTick": 0.1,
+        "volumeTick": 1e-08,
+        "eid": "OKX",
+        "marginLevel": 10
+      }
+    }
+  },
+  "engine": {
+    "upstream_url": "https://github.com/fmzquant/backtest_javascript/tree/342baf9e74fdf83f3ef0b4c010200b1c3ddb9924",
+    "upstream_sha256": "d2cac831db3b2cdce8c9bf1e5aa35bdbdc695d91464ca6dbf7fe0259a0509be8",
+    "offline_callback_engine_sha256": "10759660cb8d8979176908703326e8e2a83d9f25edc31e11e0b22330f7d3b483",
+    "mode_documentation": "https://www.fmz.com/user-guide/backtesting-system/backtest-modes-and-order-matching",
+    "trade_documentation": "https://www.fmz.com/syntax-guide/fun/market/exchange.gettrades"
+  },
+  "independent_checks": {
+    "polls": 65,
+    "fully_elapsed_poll_intervals": 64,
+    "final_poll_sleep_ms": 80,
+    "archive_rows": 7961,
+    "archive_trade_rows": 2791,
+    "archive_book_rows": 5170,
+    "engine_consumed_verified_tape_trades": 1704,
+    "trade_list_min": 4,
+    "trade_list_max": 132,
+    "book_match_age_max_ms": 685,
+    "min_btc_position_weight": "0.4990710078364533525448697103",
+    "max_btc_position_weight": "0.5000307973572051916167958430",
+    "price_triggers": 27,
+    "largest_signal_size_btc": "0.06961515327407516314273102910",
+    "source_mark_samples": 11,
+    "source_logged_inventory_drawdown_pct": "0.1486919012393927030267146428",
+    "baseline_initial_bid_equity_usdt": "119239.85",
+    "baseline_final_bid_equity_usdt": "119099.75",
+    "baseline_terminal_delta_usdt": "-140.10",
+    "baseline_max_drawdown_pct": "0.2091380936148731230296344654",
+    "executions": {
+      "BuyDealAmount": 0,
+      "BuyOrderCount": 0,
+      "SellDealAmount": 0,
+      "SellOrderCount": 0
+    },
+    "fees_paid_usdt": 0,
+    "realized_net_usdt": 0,
+    "native_replay_sha256": "3e72a5096c163b08411165fee38a5c47955c3e1c9dbb9b08218354bd9398ada8",
+    "first_minute_matches": true
+  },
+  "proof_file_hashes": {
+    "stage-host-slice.py": "e96bee096d9dd142c3800c0ab4617b66c7d491758e3c9f206a938ec7219482d2",
+    "verify-hosted5092.cjs": "78ee20c81ab3f2af0b29917c6a60bc3fb74d20484a21004d829199a806137140",
+    "validate-fmz-5092.py": "5d3fa1cd0c4393172baed0fe940b6edefd5da9cee4b62886c3949a7d66196448",
+    "official-fmz-tick-run-1m.json": "66e8f377fb7e34a3f4e59fa25db5e6d17e2fe5c5ce185d37956f3cd97bd47214",
+    "official-fmz-tick-run-12m.json": "3e72a5096c163b08411165fee38a5c47955c3e1c9dbb9b08218354bd9398ada8",
+    "independent-fmz-5092.json": "467c56e5ba1c17d6e2ce6abb79cecd04854f6134875b5e0bbe70b8c2475b5b24",
+    "fmz-host-receipts.json": "3fae6810b6df6c001b2ab6f2783f7aad4521dba8a348a4fc52bc1e7e96a0115a"
+  }
+}

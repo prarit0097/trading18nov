@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "round": 136,
+  "title": "FMZ Data Explorer public energy reference catalogue boundary",
+  "coverage": [
+    [1013, "Pending · FMZ Data Explorer catalogue unavailable", "FMZ’s Data Explorer backend returned HTTP 502 for USOIL and the Binance control. The August–September 2023 reference provider and timestamped D/H4 bars remain unresolved."],
+    [2248, "Pending · FMZ Data Explorer catalogue unavailable", "FMZ’s Data Explorer backend returned HTTP 502 for USOIL and the Binance control. The November 2023 reference provider and timestamped D/H4 bars remain unresolved."],
+    [3845, "Pending · FMZ Data Explorer catalogue unavailable", "FMZ’s Data Explorer backend returned HTTP 502 for NGAS and the Binance control. The January 2024 reference provider and timestamped D/H4 bars remain unresolved."],
+    [4021, "Pending · FMZ Data Explorer catalogue unavailable", "FMZ’s Data Explorer backend returned HTTP 502 for NGAS and the Binance control. The August–September 2023 reference provider and timestamped D/H4 bars remain unresolved."]
+  ],
+  "results": [],
+  "authored_cases": [
+    {"id": 1013, "publication": "https://www.fmz.com/strategy/426474", "symbol": "USOIL", "start": "2023-08-12 00:00:00", "end": "2023-09-11 00:00:00"},
+    {"id": 2248, "publication": "https://www.fmz.com/strategy/432892", "symbol": "USOIL", "start": "2023-11-14 00:00:00", "end": "2023-11-15 10:00:00"},
+    {"id": 3845, "publication": "https://www.fmz.com/strategy/439065", "symbol": "NGAS", "start": "2024-01-09 00:00:00", "end": "2024-01-16 00:00:00"},
+    {"id": 4021, "publication": "https://www.fmz.com/strategy/426558", "symbol": "NGAS", "start": "2023-08-13 00:00:00", "end": "2023-09-12 00:00:00"}
+  ],
+  "authored_case_scope": "The four pinned scripts use unqualified energy reference symbols at D and 240 minutes while their saved Futures_Binance deployment trades BTC_USDT. The start and end strings preserve the dates displayed in the source. No common author timezone is asserted.",
+  "official_sources": {
+    "fmz_integration": "https://www.fmz.com/lang/en/user-guide/data-explorer",
+    "anonymous_catalogue_api": "https://github.com/datadata-team/datadata-skills/blob/master/skills/datadata-rest-api/references/api.md",
+    "pine_symbol_reference": "https://www.fmz.com/bbs-topic/9293"
+  },
+  "paired_catalogue_requests": {
+    "base_url": "https://www.datadata.com/api/search-engine/indexes/datasource/search",
+    "method": "GET without authentication",
+    "observed_status": 502,
+    "body_code": "bad_gateway",
+    "body_message": "remote server unreachable, could not proxy request",
+    "queries": [
+      {"q": "USOIL", "role": "target", "sha256": "559346895a354b39c93444fda49f593a4a1aceb45299f582e6981f0fcde7c6f2"},
+      {"q": "NGAS", "role": "target", "sha256": "9acb1a70e5fec6a55ab1efe5ab180161eef042fcbe7a03466b86c6f216858def"},
+      {"q": "Binance", "role": "known catalogue subject control", "sha256": "d58d41a6dc9d2b79811ccbe771fdbcd85b0f5ae49d579a979aca3026e437a2d8"}
+    ],
+    "other_502_checks": ["FXCM", "TVC", "WTI", "natural gas", "crypto tick"],
+    "hash_note": "Raw response hashes include service-generated request identifiers and can vary between otherwise equivalent runs."
+  },
+  "route_controls": [
+    {"url": "https://www.datadata.com/explore/datasources", "status": 200, "bytes": 161451, "sha256": "f580ed92a3ffcce09186d818a7614e2e99ef1f00e9d46d804f3119877f05d425", "finding": "The public explorer page responded over the same host."},
+    {"url": "https://www.datadata.com/api/v1/query/ebe46218-c5c6-4366-8c72-413694417976/data", "status": 404, "bytes": 204, "sha256": "ecdb691e47b262d3f03770a773780780b57f7242ff25660abf1f663785dd23dc", "finding": "The fixed BTC data-link example identified in the FMZ Pine manual returned JSON not_found."}
+  ],
+  "source_limit": "The tested cataloguing service failed for known subjects as well as the requested symbols. It did not return a catalogue to inspect. The current Pine reference shows namespace-qualified lookup and documents invalid symbol failure; it does not identify the historical FMZ provider of these bare symbols.",
+  "required_evidence": "One dated FMZ reference-data export or preserved host trace identifying the source provider, resolved instrument and price/rollover conventions, with timestamped native daily and H4 values, availability clocks and indicator warmup for each claimed replay window.",
+  "observed_date_utc": "2026-12-02"
+}

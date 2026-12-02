@@ -1,0 +1,74 @@
+{
+  "id": 4807,
+  "start_utc_seconds": 1796083200,
+  "end_exclusive_utc_seconds": 1796084160,
+  "venue_ids_doc": "https://www.fmz.com/user-guide/backtesting-system/supported-languages-and-exchanges",
+  "source": "https://q.fmz.com/data/history",
+  "receipts": {
+    "HTX": {
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=HTX&depth=3&trades=1&custom=0&period=1000&symbol=BTC_USDT&to=1796084160&from=1796083200",
+      "status": 500,
+      "bytes": 253,
+      "sha256": "34e49588c84aba8b3c620bbfc68348da6b8f999b794dce6496d17ce4a1fd95bb",
+      "content_type": "text/plain; charset=utf-8",
+      "retry_after": null,
+      "response_preview": "code: 60, message: Unknown table expression identifier 'market.htx' in scope SELECT timestamp, event, data FROM market.htx WHERE (symbol = 'btc_usdt') AND (timestamp >= 1796083200000) AND (timestamp <= 1796084160000) ORDER BY timestamp ASC LIMIT 530000\n"
+    },
+    "OKX": {
+      "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&eid=OKX&depth=3&trades=1&custom=0&period=1000&symbol=BTC_USDT&to=1796084160&from=1796083200",
+      "status": 200,
+      "bytes": 1231140,
+      "sha256": "a2585c07819a5e41efa056e134b585645d55614755658c7c66073d0dcef6d921",
+      "content_type": "application/json; charset=utf-8",
+      "retry_after": null,
+      "detail": {
+        "symbol": "BTC_USDT",
+        "alias": "BTC-USDT",
+        "baseCurrency": "BTC",
+        "basePrecision": 8,
+        "quoteCurrency": "USDT",
+        "quotePrecision": 1,
+        "marginCurrency": "USDT",
+        "minQty": 1e-05,
+        "maxQty": 1000000,
+        "minNotional": 0,
+        "maxNotional": 1000000,
+        "priceTick": 0.1,
+        "volumeTick": 1e-08,
+        "eid": "OKX",
+        "marginLevel": 10
+      },
+      "rows": 10260,
+      "books": 6759,
+      "trades": 3501,
+      "books_with_trades": 0,
+      "first_depth": {
+        "ms": 1796083200134,
+        "bid": "59619.9",
+        "ask": "59620.0",
+        "bid_amount": "1.91656518",
+        "ask_amount": "1.63354254",
+        "levels": [
+          3,
+          3
+        ]
+      },
+      "last_depth": {
+        "ms": 1796084159917,
+        "bid": "59529.3",
+        "ask": "59529.4",
+        "bid_amount": "0.85493844",
+        "ask_amount": "0.33300700",
+        "levels": [
+          3,
+          3
+        ]
+      },
+      "max_book_gap_ms": 2403,
+      "last_update_ms": 1796084159971,
+      "first_update_ms": 1796083200100,
+      "count_distinct_minutes": 16
+    }
+  },
+  "results": []
+}

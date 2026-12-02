@@ -1,0 +1,61 @@
+{
+  "htx-candles": {
+    "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&depth=3&custom=0&symbol=BTC_USDT&from=1796083200&to=1796083260&eid=HTX&period=60000&trades=0",
+    "status": 200,
+    "bytes": 513,
+    "sha256": "87808e6bf2fd1678cc07362b9170bb33c308af4f411087f964b9bc55757a950e",
+    "retry_after": null,
+    "detail": {
+      "symbol": "BTC_USDT",
+      "alias": "btcusdt",
+      "baseCurrency": "BTC",
+      "basePrecision": 6,
+      "quoteCurrency": "USDT",
+      "quotePrecision": 2,
+      "marginCurrency": "USDT",
+      "minQty": 1e-05,
+      "maxQty": 1000,
+      "minNotional": 1,
+      "maxNotional": 1.7976931348623157e+308,
+      "priceTick": 0.01,
+      "volumeTick": 1e-06,
+      "eid": "HTX",
+      "marginLevel": 10
+    },
+    "schema": [
+      "time",
+      "open",
+      "high",
+      "low",
+      "close",
+      "vol"
+    ],
+    "rows": 2,
+    "first": [
+      [
+        1796083200000,
+        5963184,
+        5963184,
+        5953009,
+        5953009,
+        1270448488535
+      ]
+    ]
+  },
+  "huobi-alias-real": {
+    "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&depth=3&custom=0&symbol=BTC_USDT&from=1796083200&to=1796083260&eid=Huobi&period=1000&trades=1",
+    "status": 500,
+    "bytes": 25,
+    "sha256": "a05941938e42efaac7990f49ae4a5cd1daeb713dcd6083ca9b3d3f9da9750100",
+    "retry_after": null,
+    "response_preview": "Huobi.BTC_USDT not found\n"
+  },
+  "htx-books-only": {
+    "url": "https://q.fmz.com/data/history?detail=true&round=true&feeder=local&event=feed&depth=3&custom=0&symbol=BTC_USDT&from=1796083200&to=1796083260&eid=HTX&period=1000&trades=0",
+    "status": 500,
+    "bytes": 253,
+    "sha256": "c71c3f72baa6ed19ecf6be13a21c74c3ce8724bc6522367be93cea08dd7fd605",
+    "retry_after": null,
+    "response_preview": "code: 60, message: Unknown table expression identifier 'market.htx' in scope SELECT timestamp, event, data FROM market.htx WHERE (symbol = 'btc_usdt') AND (timestamp >= 1796083200000) AND (timestamp <= 1796083260000) ORDER BY timestamp ASC LIMIT 530000\n"
+  }
+}
