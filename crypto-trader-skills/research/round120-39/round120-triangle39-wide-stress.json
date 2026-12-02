@@ -1,0 +1,1408 @@
+{
+  "id": 39,
+  "results": [],
+  "coverage": [
+    [
+      39,
+      "Pending · 42 venue routes below the source entry threshold",
+      "June and December 2021 screens covered 42 full route-days and 104,777,516 usable receipt-time events. The largest raw gap was 0.00069631 BTC per ETH and none passed 0.0007. The configured routes are alternate deployments. Original accounts and completed legs remain unverified."
+    ]
+  ],
+  "scope": "The date and venue matrix was fixed before screening. A differs from B/C, which share one exchange. One screen uses receive-time 500ms UTC ticks. One screens every unique received BBO change time, using same-lane row order for exact-time ties. The strict sensitivity requires both exchange-event and local-receipt ages at most five seconds. This is a diagnostic restriction rather than a source gate, and an old quote timestamp does not prove a market outage. These are signals and capacities only.",
+  "settings": {
+    "threshold_btc_per_eth": "0.0007",
+    "hedge_amount_eth": "0.1",
+    "fixed_clock_seconds": "0.5"
+  },
+  "counts": {
+    "route_days": 42,
+    "recorded_bbo_messages": 19627258,
+    "usable_500ms_polls": 7257414,
+    "usable_event_polls": 104777516,
+    "raw_500ms_threshold_polls": 0,
+    "raw_all_event_threshold_polls": 0,
+    "event_threshold_polls_causal_5s": 0
+  },
+  "largest_raw": {
+    "day": "2021-12-01",
+    "route": [
+      [
+        "huobi",
+        "ETHBTC"
+      ],
+      [
+        "okex",
+        "ETH-USDT"
+      ],
+      [
+        "okex",
+        "BTC-USDT"
+      ]
+    ],
+    "at_utc": "2021-12-01T13:11:26.272965+00:00",
+    "side": "direct sell",
+    "gap": "0.00069630751738664188931930991",
+    "age_us": 254252,
+    "market_clock_causal": true
+  },
+  "largest_two_clock_recent": {
+    "day": "2021-12-01",
+    "route": [
+      [
+        "huobi",
+        "ETHBTC"
+      ],
+      [
+        "okex",
+        "ETH-USDT"
+      ],
+      [
+        "okex",
+        "BTC-USDT"
+      ]
+    ],
+    "at_utc": "2021-12-01T13:11:26.272965+00:00",
+    "side": "direct sell",
+    "gap": "0.00069630751738664188931930991",
+    "age_us": 254252,
+    "market_clock_causal": true
+  },
+  "routes": [
+    {
+      "day": "2021-06-01",
+      "route": [
+        [
+          "huobi",
+          "ETHBTC"
+        ],
+        [
+          "binance",
+          "ETHUSDT"
+        ],
+        [
+          "binance",
+          "BTCUSDT"
+        ]
+      ],
+      "fixed_usable": 172798,
+      "event_usable": 2124200,
+      "event_threshold_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "day": "2021-06-01",
+      "route": [
+        [
+          "okex",
+          "ETH-BTC"
+        ],
+        [
+          "binance",
+          "ETHUSDT"
+        ],
+        [
+          "binance",
+          "BTCUSDT"
+        ]
+      ],
+      "fixed_usable": 172795,
+      "event_usable": 1842699,
+      "event_threshold_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "day": "2021-06-01",
+      "route": [
+        [
+          "coinbase",
+          "ETH-BTC"
+        ],
+        [
+          "binance",
+          "ETHUSDT"
+        ],
+        [
+          "binance",
+          "BTCUSDT"
+        ]
+      ],
+      "fixed_usable": 172798,
+      "event_usable": 3175630,
+      "event_threshold_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "day": "2021-06-01",
+      "route": [
+        [
+          "bitstamp",
+          "ETHBTC"
+        ],
+        [
+          "binance",
+          "ETHUSDT"
+        ],
+        [
+          "binance",
+          "BTCUSDT"
+        ]
+      ],
+      "fixed_usable": 172797,
+      "event_usable": 1660529,
+      "event_threshold_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "day": "2021-06-01",
+      "route": [
+        [
+          "kraken",
+          "ETH/XBT"
+        ],
+        [
+          "binance",
+          "ETHUSDT"
+        ],
+        [
+          "binance",
+          "BTCUSDT"
+        ]
+      ],
+      "fixed_usable": 172795,
+      "event_usable": 1915693,
+      "event_threshold_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "day": "2021-06-01",
+      "route": [
+        [
+          "bitfinex",
+          "ETHBTC"
+        ],
+        [
+          "binance",
+          "ETHUSDT"
+        ],
+        [
+          "binance",
+          "BTCUSDT"
+        ]
+      ],
+      "fixed_usable": 172795,
+      "event_usable": 2031841,
+      "event_threshold_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "day": "2021-06-01",
+      "route": [
+        [
+          "poloniex",
+          "BTC_ETH"
+        ],
+        [
+          "binance",
+          "ETHUSDT"
+        ],
+        [
+          "binance",
+          "BTCUSDT"
+        ]
+      ],
+      "fixed_usable": 172797,
+      "event_usable": 1785023,
+      "event_threshold_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "day": "2021-06-01",
+      "route": [
+        [
+          "binance",
+          "ETHBTC"
+        ],
+        [
+          "huobi",
+          "ETHUSDT"
+        ],
+        [
+          "huobi",
+          "BTCUSDT"
+        ]
+      ],
+      "fixed_usable": 172798,
+      "event_usable": 2013821,
+      "event_threshold_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "day": "2021-06-01",
+      "route": [
+        [
+          "okex",
+          "ETH-BTC"
+        ],
+        [
+          "huobi",
+          "ETHUSDT"
+        ],
+        [
+          "huobi",
+          "BTCUSDT"
+        ]
+      ],
+      "fixed_usable": 172795,
+      "event_usable": 1713485,
+      "event_threshold_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "day": "2021-06-01",
+      "route": [
+        [
+          "coinbase",
+          "ETH-BTC"
+        ],
+        [
+          "huobi",
+          "ETHUSDT"
+        ],
+        [
+          "huobi",
+          "BTCUSDT"
+        ]
+      ],
+      "fixed_usable": 172799,
+      "event_usable": 3046419,
+      "event_threshold_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "day": "2021-06-01",
+      "route": [
+        [
+          "bitstamp",
+          "ETHBTC"
+        ],
+        [
+          "huobi",
+          "ETHUSDT"
+        ],
+        [
+          "huobi",
+          "BTCUSDT"
+        ]
+      ],
+      "fixed_usable": 172797,
+      "event_usable": 1531310,
+      "event_threshold_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "day": "2021-06-01",
+      "route": [
+        [
+          "kraken",
+          "ETH/XBT"
+        ],
+        [
+          "huobi",
+          "ETHUSDT"
+        ],
+        [
+          "huobi",
+          "BTCUSDT"
+        ]
+      ],
+      "fixed_usable": 172795,
+      "event_usable": 1786480,
+      "event_threshold_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "day": "2021-06-01",
+      "route": [
+        [
+          "bitfinex",
+          "ETHBTC"
+        ],
+        [
+          "huobi",
+          "ETHUSDT"
+        ],
+        [
+          "huobi",
+          "BTCUSDT"
+        ]
+      ],
+      "fixed_usable": 172795,
+      "event_usable": 1902628,
+      "event_threshold_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "day": "2021-06-01",
+      "route": [
+        [
+          "poloniex",
+          "BTC_ETH"
+        ],
+        [
+          "huobi",
+          "ETHUSDT"
+        ],
+        [
+          "huobi",
+          "BTCUSDT"
+        ]
+      ],
+      "fixed_usable": 172797,
+      "event_usable": 1655810,
+      "event_threshold_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "day": "2021-06-01",
+      "route": [
+        [
+          "binance",
+          "ETHBTC"
+        ],
+        [
+          "okex",
+          "ETH-USDT"
+        ],
+        [
+          "okex",
+          "BTC-USDT"
+        ]
+      ],
+      "fixed_usable": 172795,
+      "event_usable": 4317307,
+      "event_threshold_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "day": "2021-06-01",
+      "route": [
+        [
+          "huobi",
+          "ETHBTC"
+        ],
+        [
+          "okex",
+          "ETH-USDT"
+        ],
+        [
+          "okex",
+          "BTC-USDT"
+        ]
+      ],
+      "fixed_usable": 172795,
+      "event_usable": 4298476,
+      "event_threshold_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "day": "2021-06-01",
+      "route": [
+        [
+          "coinbase",
+          "ETH-BTC"
+        ],
+        [
+          "okex",
+          "ETH-USDT"
+        ],
+        [
+          "okex",
+          "BTC-USDT"
+        ]
+      ],
+      "fixed_usable": 172795,
+      "event_usable": 5349866,
+      "event_threshold_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "day": "2021-06-01",
+      "route": [
+        [
+          "bitstamp",
+          "ETHBTC"
+        ],
+        [
+          "okex",
+          "ETH-USDT"
+        ],
+        [
+          "okex",
+          "BTC-USDT"
+        ]
+      ],
+      "fixed_usable": 172795,
+      "event_usable": 3834828,
+      "event_threshold_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "day": "2021-06-01",
+      "route": [
+        [
+          "kraken",
+          "ETH/XBT"
+        ],
+        [
+          "okex",
+          "ETH-USDT"
+        ],
+        [
+          "okex",
+          "BTC-USDT"
+        ]
+      ],
+      "fixed_usable": 172795,
+      "event_usable": 4090001,
+      "event_threshold_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "day": "2021-06-01",
+      "route": [
+        [
+          "bitfinex",
+          "ETHBTC"
+        ],
+        [
+          "okex",
+          "ETH-USDT"
+        ],
+        [
+          "okex",
+          "BTC-USDT"
+        ]
+      ],
+      "fixed_usable": 172795,
+      "event_usable": 4206149,
+      "event_threshold_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "day": "2021-06-01",
+      "route": [
+        [
+          "poloniex",
+          "BTC_ETH"
+        ],
+        [
+          "okex",
+          "ETH-USDT"
+        ],
+        [
+          "okex",
+          "BTC-USDT"
+        ]
+      ],
+      "fixed_usable": 172795,
+      "event_usable": 3959325,
+      "event_threshold_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "day": "2021-12-01",
+      "route": [
+        [
+          "huobi",
+          "ETHBTC"
+        ],
+        [
+          "binance",
+          "ETHUSDT"
+        ],
+        [
+          "binance",
+          "BTCUSDT"
+        ]
+      ],
+      "fixed_usable": 172794,
+      "event_usable": 1703015,
+      "event_threshold_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "day": "2021-12-01",
+      "route": [
+        [
+          "okex",
+          "ETH-BTC"
+        ],
+        [
+          "binance",
+          "ETHUSDT"
+        ],
+        [
+          "binance",
+          "BTCUSDT"
+        ]
+      ],
+      "fixed_usable": 172794,
+      "event_usable": 1925334,
+      "event_threshold_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "day": "2021-12-01",
+      "route": [
+        [
+          "coinbase",
+          "ETH-BTC"
+        ],
+        [
+          "binance",
+          "ETHUSDT"
+        ],
+        [
+          "binance",
+          "BTCUSDT"
+        ]
+      ],
+      "fixed_usable": 172794,
+      "event_usable": 1736860,
+      "event_threshold_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "day": "2021-12-01",
+      "route": [
+        [
+          "bitstamp",
+          "ETHBTC"
+        ],
+        [
+          "binance",
+          "ETHUSDT"
+        ],
+        [
+          "binance",
+          "BTCUSDT"
+        ]
+      ],
+      "fixed_usable": 172794,
+      "event_usable": 1411777,
+      "event_threshold_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "day": "2021-12-01",
+      "route": [
+        [
+          "kraken",
+          "ETH/XBT"
+        ],
+        [
+          "binance",
+          "ETHUSDT"
+        ],
+        [
+          "binance",
+          "BTCUSDT"
+        ]
+      ],
+      "fixed_usable": 172794,
+      "event_usable": 1608240,
+      "event_threshold_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "day": "2021-12-01",
+      "route": [
+        [
+          "bitfinex",
+          "ETHBTC"
+        ],
+        [
+          "binance",
+          "ETHUSDT"
+        ],
+        [
+          "binance",
+          "BTCUSDT"
+        ]
+      ],
+      "fixed_usable": 172794,
+      "event_usable": 1663427,
+      "event_threshold_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "day": "2021-12-01",
+      "route": [
+        [
+          "poloniex",
+          "BTC_ETH"
+        ],
+        [
+          "binance",
+          "ETHUSDT"
+        ],
+        [
+          "binance",
+          "BTCUSDT"
+        ]
+      ],
+      "fixed_usable": 172794,
+      "event_usable": 1483750,
+      "event_threshold_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "day": "2021-12-01",
+      "route": [
+        [
+          "binance",
+          "ETHBTC"
+        ],
+        [
+          "huobi",
+          "ETHUSDT"
+        ],
+        [
+          "huobi",
+          "BTCUSDT"
+        ]
+      ],
+      "fixed_usable": 172795,
+      "event_usable": 1493385,
+      "event_threshold_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "day": "2021-12-01",
+      "route": [
+        [
+          "okex",
+          "ETH-BTC"
+        ],
+        [
+          "huobi",
+          "ETHUSDT"
+        ],
+        [
+          "huobi",
+          "BTCUSDT"
+        ]
+      ],
+      "fixed_usable": 172795,
+      "event_usable": 1657005,
+      "event_threshold_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "day": "2021-12-01",
+      "route": [
+        [
+          "coinbase",
+          "ETH-BTC"
+        ],
+        [
+          "huobi",
+          "ETHUSDT"
+        ],
+        [
+          "huobi",
+          "BTCUSDT"
+        ]
+      ],
+      "fixed_usable": 172799,
+      "event_usable": 1468570,
+      "event_threshold_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "day": "2021-12-01",
+      "route": [
+        [
+          "bitstamp",
+          "ETHBTC"
+        ],
+        [
+          "huobi",
+          "ETHUSDT"
+        ],
+        [
+          "huobi",
+          "BTCUSDT"
+        ]
+      ],
+      "fixed_usable": 172797,
+      "event_usable": 1143448,
+      "event_threshold_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "day": "2021-12-01",
+      "route": [
+        [
+          "kraken",
+          "ETH/XBT"
+        ],
+        [
+          "huobi",
+          "ETHUSDT"
+        ],
+        [
+          "huobi",
+          "BTCUSDT"
+        ]
+      ],
+      "fixed_usable": 172795,
+      "event_usable": 1339911,
+      "event_threshold_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "day": "2021-12-01",
+      "route": [
+        [
+          "bitfinex",
+          "ETHBTC"
+        ],
+        [
+          "huobi",
+          "ETHUSDT"
+        ],
+        [
+          "huobi",
+          "BTCUSDT"
+        ]
+      ],
+      "fixed_usable": 172797,
+      "event_usable": 1395098,
+      "event_threshold_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "day": "2021-12-01",
+      "route": [
+        [
+          "poloniex",
+          "BTC_ETH"
+        ],
+        [
+          "huobi",
+          "ETHUSDT"
+        ],
+        [
+          "huobi",
+          "BTCUSDT"
+        ]
+      ],
+      "fixed_usable": 172797,
+      "event_usable": 1215427,
+      "event_threshold_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "day": "2021-12-01",
+      "route": [
+        [
+          "binance",
+          "ETHBTC"
+        ],
+        [
+          "okex",
+          "ETH-USDT"
+        ],
+        [
+          "okex",
+          "BTC-USDT"
+        ]
+      ],
+      "fixed_usable": 172795,
+      "event_usable": 3750580,
+      "event_threshold_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "day": "2021-12-01",
+      "route": [
+        [
+          "huobi",
+          "ETHBTC"
+        ],
+        [
+          "okex",
+          "ETH-USDT"
+        ],
+        [
+          "okex",
+          "BTC-USDT"
+        ]
+      ],
+      "fixed_usable": 172795,
+      "event_usable": 3691854,
+      "event_threshold_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "day": "2021-12-01",
+      "route": [
+        [
+          "coinbase",
+          "ETH-BTC"
+        ],
+        [
+          "okex",
+          "ETH-USDT"
+        ],
+        [
+          "okex",
+          "BTC-USDT"
+        ]
+      ],
+      "fixed_usable": 172795,
+      "event_usable": 3725711,
+      "event_threshold_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "day": "2021-12-01",
+      "route": [
+        [
+          "bitstamp",
+          "ETHBTC"
+        ],
+        [
+          "okex",
+          "ETH-USDT"
+        ],
+        [
+          "okex",
+          "BTC-USDT"
+        ]
+      ],
+      "fixed_usable": 172795,
+      "event_usable": 3400632,
+      "event_threshold_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "day": "2021-12-01",
+      "route": [
+        [
+          "kraken",
+          "ETH/XBT"
+        ],
+        [
+          "okex",
+          "ETH-USDT"
+        ],
+        [
+          "okex",
+          "BTC-USDT"
+        ]
+      ],
+      "fixed_usable": 172795,
+      "event_usable": 3597092,
+      "event_threshold_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "day": "2021-12-01",
+      "route": [
+        [
+          "bitfinex",
+          "ETHBTC"
+        ],
+        [
+          "okex",
+          "ETH-USDT"
+        ],
+        [
+          "okex",
+          "BTC-USDT"
+        ]
+      ],
+      "fixed_usable": 172795,
+      "event_usable": 3652275,
+      "event_threshold_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "day": "2021-12-01",
+      "route": [
+        [
+          "poloniex",
+          "BTC_ETH"
+        ],
+        [
+          "okex",
+          "ETH-USDT"
+        ],
+        [
+          "okex",
+          "BTC-USDT"
+        ]
+      ],
+      "fixed_usable": 172795,
+      "event_usable": 3472605,
+      "event_threshold_counts": [
+        0,
+        0
+      ]
+    }
+  ],
+  "feed_receipts": [
+    {
+      "day": "2021-06-01",
+      "venue": "binance",
+      "symbol": "ETHBTC",
+      "url": "https://datasets.tardis.dev/v1/binance/quotes/2021/06/01/ETHBTC.csv.gz",
+      "http": 200,
+      "file": "2021-06-01-binance-ETHBTC-quotes.csv.gz",
+      "bytes": 8660234,
+      "sha256": "d26dc9fc648cf6a19ef2ac2330efd368d0cf7273aa091b902838c640b8adb775",
+      "has_quote_rows": true,
+      "message_count": 628597,
+      "exchange_ahead_of_receive_rows": 0
+    },
+    {
+      "day": "2021-06-01",
+      "venue": "binance",
+      "symbol": "ETHUSDT",
+      "url": "https://datasets.tardis.dev/v1/binance/quotes/2021/06/01/ETHUSDT.csv.gz",
+      "http": 200,
+      "file": "2021-06-01-binance-ETHUSDT-quotes.csv.gz",
+      "bytes": 13195796,
+      "sha256": "cf2d39449e885e83ef38435e384211355791c9ea55d528d4eb45d6c423bc179b",
+      "has_quote_rows": true,
+      "message_count": 788228,
+      "exchange_ahead_of_receive_rows": 0
+    },
+    {
+      "day": "2021-06-01",
+      "venue": "binance",
+      "symbol": "BTCUSDT",
+      "url": "https://datasets.tardis.dev/v1/binance/quotes/2021/06/01/BTCUSDT.csv.gz",
+      "http": 200,
+      "file": "2021-06-01-binance-BTCUSDT-quotes.csv.gz",
+      "bytes": 12229272,
+      "sha256": "f86f5baf9ce6cbc886d6622e7cc91a0f2f64c1fb1eef188c0bf402453588bca8",
+      "has_quote_rows": true,
+      "message_count": 726233,
+      "exchange_ahead_of_receive_rows": 0
+    },
+    {
+      "day": "2021-06-01",
+      "venue": "huobi",
+      "symbol": "ETHBTC",
+      "url": "https://datasets.tardis.dev/v1/huobi/quotes/2021/06/01/ETHBTC.csv.gz",
+      "http": 200,
+      "file": "2021-06-01-huobi-ETHBTC-quotes.csv.gz",
+      "bytes": 8352131,
+      "sha256": "fb44e8d3ba3a7193b88e0b35f896721c904af5280f1903409aa7fc28ea842bf4",
+      "has_quote_rows": true,
+      "message_count": 609757,
+      "exchange_ahead_of_receive_rows": 0
+    },
+    {
+      "day": "2021-06-01",
+      "venue": "huobi",
+      "symbol": "ETHUSDT",
+      "url": "https://datasets.tardis.dev/v1/huobi/quotes/2021/06/01/ETHUSDT.csv.gz",
+      "http": 200,
+      "file": "2021-06-01-huobi-ETHUSDT-quotes.csv.gz",
+      "bytes": 11410276,
+      "sha256": "f05ffbd96c683ced8617a0424120ea1133db03fead0e6d8cff71fd0dae5e976f",
+      "has_quote_rows": true,
+      "message_count": 716171,
+      "exchange_ahead_of_receive_rows": 0
+    },
+    {
+      "day": "2021-06-01",
+      "venue": "huobi",
+      "symbol": "BTCUSDT",
+      "url": "https://datasets.tardis.dev/v1/huobi/quotes/2021/06/01/BTCUSDT.csv.gz",
+      "http": 200,
+      "file": "2021-06-01-huobi-BTCUSDT-quotes.csv.gz",
+      "bytes": 11058161,
+      "sha256": "d8941e557aa9df3414d76887122a9fdc72a8b94335ab3cf488db1aaea00bdc2b",
+      "has_quote_rows": true,
+      "message_count": 669234,
+      "exchange_ahead_of_receive_rows": 0
+    },
+    {
+      "day": "2021-06-01",
+      "venue": "okex",
+      "symbol": "ETH-BTC",
+      "url": "https://datasets.tardis.dev/v1/okex/quotes/2021/06/01/ETH-BTC.csv.gz",
+      "http": 200,
+      "file": "2021-06-01-okex-ETH-BTC-quotes.csv.gz",
+      "bytes": 4319913,
+      "sha256": "82d2742ab8708d2b8a7884c0a1d8a41b1f834b9ac8e3b460679c02857ce0c29c",
+      "has_quote_rows": true,
+      "message_count": 328315,
+      "exchange_ahead_of_receive_rows": 0
+    },
+    {
+      "day": "2021-06-01",
+      "venue": "okex",
+      "symbol": "ETH-USDT",
+      "url": "https://datasets.tardis.dev/v1/okex/quotes/2021/06/01/ETH-USDT.csv.gz",
+      "http": 200,
+      "file": "2021-06-01-okex-ETH-USDT-quotes.csv.gz",
+      "bytes": 28200280,
+      "sha256": "a70b1b9cb2a3e332d55e2716404afedcd9561e0842657bc44b307719f87157ad",
+      "has_quote_rows": true,
+      "message_count": 2008843,
+      "exchange_ahead_of_receive_rows": 0
+    },
+    {
+      "day": "2021-06-01",
+      "venue": "okex",
+      "symbol": "BTC-USDT",
+      "url": "https://datasets.tardis.dev/v1/okex/quotes/2021/06/01/BTC-USDT.csv.gz",
+      "http": 200,
+      "file": "2021-06-01-okex-BTC-USDT-quotes.csv.gz",
+      "bytes": 23951283,
+      "sha256": "1119bc6918db6f4c8b045421af06276c6e65f723645fa3ac2801a17c67b1d0f5",
+      "has_quote_rows": true,
+      "message_count": 1681842,
+      "exchange_ahead_of_receive_rows": 0
+    },
+    {
+      "day": "2021-06-01",
+      "venue": "coinbase",
+      "symbol": "ETH-BTC",
+      "url": "https://datasets.tardis.dev/v1/coinbase/quotes/2021/06/01/ETH-BTC.csv.gz",
+      "http": 200,
+      "file": "2021-06-01-coinbase-ETH-BTC-quotes.csv.gz",
+      "bytes": 22619285,
+      "sha256": "019dece6f48100f9fa9df1dbc76903d8312ab52ed4bf01e524acf7f73f7311e1",
+      "has_quote_rows": true,
+      "message_count": 1661291,
+      "exchange_ahead_of_receive_rows": 0
+    },
+    {
+      "day": "2021-06-01",
+      "venue": "bitstamp",
+      "symbol": "ETHBTC",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/quotes/2021/06/01/ETHBTC.csv.gz",
+      "http": 200,
+      "file": "2021-06-01-bitstamp-ETHBTC-quotes.csv.gz",
+      "bytes": 2520695,
+      "sha256": "c03b7cd7bc1fe2f705335097f38de10eb82861baa19a458f464dfe82bb6bfd38",
+      "has_quote_rows": true,
+      "message_count": 146089,
+      "exchange_ahead_of_receive_rows": 0
+    },
+    {
+      "day": "2021-06-01",
+      "venue": "kraken",
+      "symbol": "ETH/XBT",
+      "url": "https://datasets.tardis.dev/v1/kraken/quotes/2021/06/01/ETH%2FXBT.csv.gz",
+      "http": 200,
+      "file": "2021-06-01-kraken-ETH%2FXBT-quotes.csv.gz",
+      "bytes": 6033813,
+      "sha256": "2ffe330cdac3f4790c3e9a382a49a9490f4acc60a96c972eec6a8de9cc883687",
+      "has_quote_rows": true,
+      "message_count": 401290,
+      "exchange_ahead_of_receive_rows": 0
+    },
+    {
+      "day": "2021-06-01",
+      "venue": "bitfinex",
+      "symbol": "ETHBTC",
+      "url": "https://datasets.tardis.dev/v1/bitfinex/quotes/2021/06/01/ETHBTC.csv.gz",
+      "http": 200,
+      "file": "2021-06-01-bitfinex-ETHBTC-quotes.csv.gz",
+      "bytes": 6518576,
+      "sha256": "abfef27a1d0cb2e3af4dc39658adf2f021fd5176c1e3127ac608dacfc7e0b9e3",
+      "has_quote_rows": true,
+      "message_count": 553617,
+      "exchange_ahead_of_receive_rows": 0
+    },
+    {
+      "day": "2021-06-01",
+      "venue": "poloniex",
+      "symbol": "BTC_ETH",
+      "url": "https://datasets.tardis.dev/v1/poloniex/quotes/2021/06/01/BTC_ETH.csv.gz",
+      "http": 200,
+      "file": "2021-06-01-poloniex-BTC_ETH-quotes.csv.gz",
+      "bytes": 3405893,
+      "sha256": "433eda506f6c5bf8a630ab2cf6f214928ef6222e57dea27c1dcb5346f9a0f26e",
+      "has_quote_rows": true,
+      "message_count": 273360,
+      "exchange_ahead_of_receive_rows": 0
+    },
+    {
+      "day": "2021-12-01",
+      "venue": "binance",
+      "symbol": "ETHBTC",
+      "url": "https://datasets.tardis.dev/v1/binance/quotes/2021/12/01/ETHBTC.csv.gz",
+      "http": 200,
+      "file": "2021-12-01-binance-ETHBTC-quotes.csv.gz",
+      "bytes": 6109048,
+      "sha256": "9888927bc5b56bb1d7eb73a0d749109e6b5e5d2ff4827c84926286b11d7da433",
+      "has_quote_rows": true,
+      "message_count": 441145,
+      "exchange_ahead_of_receive_rows": 0
+    },
+    {
+      "day": "2021-12-01",
+      "venue": "binance",
+      "symbol": "ETHUSDT",
+      "url": "https://datasets.tardis.dev/v1/binance/quotes/2021/12/01/ETHUSDT.csv.gz",
+      "http": 200,
+      "file": "2021-12-01-binance-ETHUSDT-quotes.csv.gz",
+      "bytes": 10165547,
+      "sha256": "9cba00dc8d2fde52763f73f29bb3b07f67618cafa4c152355c94c9f90af857c0",
+      "has_quote_rows": true,
+      "message_count": 661833,
+      "exchange_ahead_of_receive_rows": 0
+    },
+    {
+      "day": "2021-12-01",
+      "venue": "binance",
+      "symbol": "BTCUSDT",
+      "url": "https://datasets.tardis.dev/v1/binance/quotes/2021/12/01/BTCUSDT.csv.gz",
+      "http": 200,
+      "file": "2021-12-01-binance-BTCUSDT-quotes.csv.gz",
+      "bytes": 10195302,
+      "sha256": "bcd173e232e1780a5352732d54924c6463eeb56ee1642f8fdf563ab0394fede7",
+      "has_quote_rows": true,
+      "message_count": 658782,
+      "exchange_ahead_of_receive_rows": 0
+    },
+    {
+      "day": "2021-12-01",
+      "venue": "huobi",
+      "symbol": "ETHBTC",
+      "url": "https://datasets.tardis.dev/v1/huobi/quotes/2021/12/01/ETHBTC.csv.gz",
+      "http": 200,
+      "file": "2021-12-01-huobi-ETHBTC-quotes.csv.gz",
+      "bytes": 4867726,
+      "sha256": "97a045b2e56bd05aa75629ecdf5c62bf2e5c66b09baddfaf828451c4b74c29f3",
+      "has_quote_rows": true,
+      "message_count": 382432,
+      "exchange_ahead_of_receive_rows": 0
+    },
+    {
+      "day": "2021-12-01",
+      "venue": "huobi",
+      "symbol": "ETHUSDT",
+      "url": "https://datasets.tardis.dev/v1/huobi/quotes/2021/12/01/ETHUSDT.csv.gz",
+      "http": 200,
+      "file": "2021-12-01-huobi-ETHUSDT-quotes.csv.gz",
+      "bytes": 7223412,
+      "sha256": "c092ed2dc6ce9b56399479fee2e9c2b637a1754c9bd3f644500a641936653ca9",
+      "has_quote_rows": true,
+      "message_count": 489302,
+      "exchange_ahead_of_receive_rows": 0
+    },
+    {
+      "day": "2021-12-01",
+      "venue": "huobi",
+      "symbol": "BTCUSDT",
+      "url": "https://datasets.tardis.dev/v1/huobi/quotes/2021/12/01/BTCUSDT.csv.gz",
+      "http": 200,
+      "file": "2021-12-01-huobi-BTCUSDT-quotes.csv.gz",
+      "bytes": 9094822,
+      "sha256": "13be51be54a263628317687287ee2afe562a402d17b46c083afcfb077ed42c8f",
+      "has_quote_rows": true,
+      "message_count": 563115,
+      "exchange_ahead_of_receive_rows": 0
+    },
+    {
+      "day": "2021-12-01",
+      "venue": "okex",
+      "symbol": "ETH-BTC",
+      "url": "https://datasets.tardis.dev/v1/okex/quotes/2021/12/01/ETH-BTC.csv.gz",
+      "http": 200,
+      "file": "2021-12-01-okex-ETH-BTC-quotes.csv.gz",
+      "bytes": 7289558,
+      "sha256": "ebf4290b1e1f7d54478e01d424ef8935d366197d0d1467a1135343beb3478a19",
+      "has_quote_rows": true,
+      "message_count": 604779,
+      "exchange_ahead_of_receive_rows": 0
+    },
+    {
+      "day": "2021-12-01",
+      "venue": "okex",
+      "symbol": "ETH-USDT",
+      "url": "https://datasets.tardis.dev/v1/okex/quotes/2021/12/01/ETH-USDT.csv.gz",
+      "http": 200,
+      "file": "2021-12-01-okex-ETH-USDT-quotes.csv.gz",
+      "bytes": 20926626,
+      "sha256": "b3bbc05fb4961461c18a46975f7c0291715c777613f64b71c36a15e58a409771",
+      "has_quote_rows": true,
+      "message_count": 1671411,
+      "exchange_ahead_of_receive_rows": 0
+    },
+    {
+      "day": "2021-12-01",
+      "venue": "okex",
+      "symbol": "BTC-USDT",
+      "url": "https://datasets.tardis.dev/v1/okex/quotes/2021/12/01/BTC-USDT.csv.gz",
+      "http": 200,
+      "file": "2021-12-01-okex-BTC-USDT-quotes.csv.gz",
+      "bytes": 21154776,
+      "sha256": "3cd521182b1d624473f7693c81e4b349b2263ab2def23a4bdd4f87f478f6b248",
+      "has_quote_rows": true,
+      "message_count": 1638422,
+      "exchange_ahead_of_receive_rows": 0
+    },
+    {
+      "day": "2021-12-01",
+      "venue": "coinbase",
+      "symbol": "ETH-BTC",
+      "url": "https://datasets.tardis.dev/v1/coinbase/quotes/2021/12/01/ETH-BTC.csv.gz",
+      "http": 200,
+      "file": "2021-12-01-coinbase-ETH-BTC-quotes.csv.gz",
+      "bytes": 5994617,
+      "sha256": "6337236314bd571bd2c2d834be8beffeb7753099212afdc84138a596a4146ec9",
+      "has_quote_rows": true,
+      "message_count": 416301,
+      "exchange_ahead_of_receive_rows": 0
+    },
+    {
+      "day": "2021-12-01",
+      "venue": "bitstamp",
+      "symbol": "ETHBTC",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/quotes/2021/12/01/ETHBTC.csv.gz",
+      "http": 200,
+      "file": "2021-12-01-bitstamp-ETHBTC-quotes.csv.gz",
+      "bytes": 1593865,
+      "sha256": "4798c230be43048162823b7f94eec4265f4766899af98ab4e81e670cea9ca3f7",
+      "has_quote_rows": true,
+      "message_count": 91189,
+      "exchange_ahead_of_receive_rows": 0
+    },
+    {
+      "day": "2021-12-01",
+      "venue": "kraken",
+      "symbol": "ETH/XBT",
+      "url": "https://datasets.tardis.dev/v1/kraken/quotes/2021/12/01/ETH%2FXBT.csv.gz",
+      "http": 200,
+      "file": "2021-12-01-kraken-ETH%2FXBT-quotes.csv.gz",
+      "bytes": 4379464,
+      "sha256": "20c0e150bc8dcee5dfa8c12cdd00abbad34a897566e4dc41fdcd6f19b9f691bb",
+      "has_quote_rows": true,
+      "message_count": 287712,
+      "exchange_ahead_of_receive_rows": 0
+    },
+    {
+      "day": "2021-12-01",
+      "venue": "bitfinex",
+      "symbol": "ETHBTC",
+      "url": "https://datasets.tardis.dev/v1/bitfinex/quotes/2021/12/01/ETHBTC.csv.gz",
+      "http": 200,
+      "file": "2021-12-01-bitfinex-ETHBTC-quotes.csv.gz",
+      "bytes": 4022465,
+      "sha256": "f6dce320ea2cdc2dc03233ed912c6766b521d47306126ff4bf8d21133540977a",
+      "has_quote_rows": true,
+      "message_count": 363112,
+      "exchange_ahead_of_receive_rows": 0
+    },
+    {
+      "day": "2021-12-01",
+      "venue": "poloniex",
+      "symbol": "BTC_ETH",
+      "url": "https://datasets.tardis.dev/v1/poloniex/quotes/2021/12/01/BTC_ETH.csv.gz",
+      "http": 200,
+      "file": "2021-12-01-poloniex-BTC_ETH-quotes.csv.gz",
+      "bytes": 2096126,
+      "sha256": "d8f5f190fae8af5073d673cdd91efa117bc47ca1d707f7517349724d34cf107f",
+      "has_quote_rows": true,
+      "message_count": 164856,
+      "exchange_ahead_of_receive_rows": 0
+    }
+  ],
+  "scan_sha256": "753c25e5043d98b8bb404ff300ce5b8762f00667a86195f2ea1c385c5729196c",
+  "protocol_sha256": "2a74d3558945f1b1c852e7f218eb11473c3af7532b8cec99fbdc1c3cfcba42fc",
+  "source_document_sha256": "256e03f1cbd2f4338bda518c9ce5a1c43dab2a5f60d4852b5dca21261d277c3f",
+  "source": "https://www.fmz.com/strategy/144257"
+}

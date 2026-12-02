@@ -1,0 +1,58 @@
+{
+  "strategy_id": 4650,
+  "results": [],
+  "coverage": [],
+  "input_sources": {
+    "depth_and_checksum": "https://data.binance.vision/data/futures/um/daily/bookDepth/BTCUSDT/BTCUSDT-bookDepth-2023-02-13.zip",
+    "signed_trades": "https://data.binance.vision/data/futures/um/daily/aggTrades/BTCUSDT/BTCUSDT-aggTrades-2023-02-13.zip",
+    "depth_definition": "https://github.com/binance/binance-public-data/issues/447"
+  },
+  "reproduction": "Run python -B verify4650_depth.py SCRATCH SIGNED_TRADE_ZIP with the depth ZIP and its public checksum saved in SCRATCH.",
+  "depth_sha256": "90d5965b89117e1fdee38175831584afc64c9ee47a8310b1b275e68065482353",
+  "snapshots": 2857,
+  "stop_threshold": "21401.4360",
+  "first_trade_at_or_below_stop": {
+    "agg_trade_id": "1598425140",
+    "price": "21401.40",
+    "quantity": "0.430",
+    "first_trade_id": "3284247884",
+    "last_trade_id": "3284247885",
+    "transact_time": "1676306294951",
+    "is_buyer_maker": "true"
+  },
+  "first_seller_aggressor": {
+    "agg_trade_id": "1598425140",
+    "price": "21401.40",
+    "quantity": "0.430",
+    "first_trade_id": "3284247884",
+    "last_trade_id": "3284247885",
+    "transact_time": "1676306294951",
+    "is_buyer_maker": "true"
+  },
+  "seller_aggressor_full_quantity_witness": {
+    "agg_trade_id": "1598425142",
+    "price": "21401.10",
+    "quantity": "8.219",
+    "first_trade_id": "3284247888",
+    "last_trade_id": "3284247901",
+    "transact_time": "1676306294951",
+    "is_buyer_maker": "true"
+  },
+  "cumulative_seller_aggressor_btc": "9.114",
+  "trigger_utc": "2023-02-13T16:38:14.951000+00:00",
+  "preceding_snapshot_minus_one_percent": {
+    "timestamp": "2023-02-13 16:38:03",
+    "percentage": "-1",
+    "depth": "6478.63000000",
+    "notional": "138256971.46721000"
+  },
+  "preceding_snapshot_age_s": 11.951,
+  "following_snapshot_minus_one_percent": {
+    "timestamp": "2023-02-13 16:38:31",
+    "percentage": "-1",
+    "depth": "4640.26900000",
+    "notional": "98981894.98967000"
+  },
+  "following_snapshot_delay_s": 16.049,
+  "depth_semantics": "At discrete seconds, archive reports aggregated quantity and notional at a percentage from mid. No individual prices, update sequence, or executable quotes at the trigger. The stale snapshot and future snapshot cannot be joined to create a fill."
+}

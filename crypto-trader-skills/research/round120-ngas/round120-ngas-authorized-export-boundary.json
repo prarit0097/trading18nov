@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "round": 120,
+  "coverage": [
+    [
+      3845,
+      "Pending - FXCM dated NGAS H4/D export and licence identified",
+      "The same FXCM NGAS candidate has a dated bid/ask export route documented by its broker. The route requires an account and instrument subscription. Original FMZ provider mapping and authorised dated inputs remain unverified."
+    ],
+    [
+      4021,
+      "Pending - FXCM dated NGAS H4/D export and licence identified",
+      "FXCM describes an H4 and daily CFD export route that would cover the authored August-September dates, subject to account access and NGAS subscription. Original FMZ provider mapping, rollover basis and authorised inputs remain unverified."
+    ]
+  ],
+  "results": [],
+  "requested_windows": {
+    "3845": {
+      "author_fmz_local": {
+        "start": "2024-01-09 00:00:00",
+        "end": "2024-01-16 00:00:00"
+      },
+      "prior_publisher_chart_clock_utc": {
+        "start": "2024-01-08T16:00:00Z",
+        "end": "2024-01-15T16:00:00Z"
+      },
+      "external_resolutions": [
+        "D",
+        "240"
+      ],
+      "source": "https://www.fmz.com/strategy/439065"
+    },
+    "4021": {
+      "author_fmz_clock": {
+        "start": "2023-08-13 00:00:00",
+        "end": "2023-09-12 00:00:00",
+        "timezone": "unresolved"
+      },
+      "external_resolutions": [
+        "D",
+        "240"
+      ],
+      "source": "https://github.com/fmzquant/strategies/blob/7853bb2bf262c4567ac238d3552d97f0e50cb801/%E5%A4%9A%E6%97%B6%E6%AE%B5MACD-StochRSI%E7%BB%84%E5%90%88%E7%AD%96%E7%95%A5Multi-Timeframe-MACD-StochRSI-Combo-Strategy.md"
+    }
+  },
+  "primary_routes": [
+    {
+      "route": "FXCM Basic Historical Data Downloader",
+      "url": "https://www.fxcmapps.com/en/apps/basic-historical-data-downloader/",
+      "finding": "FXCM expressly documents backtesting, settable dates and times, up to ten years of data, CFDs including commodities, separate bid and ask, and native H4 and daily intervals. A Trading Station account and subscription to the instrument are required. FXCM offers practice accounts. The product description grants no public redistribution permission."
+    },
+    {
+      "route": "FXCM Pro institutional CFD price feed",
+      "url": "https://www.fxcm.com/pro/market-data/cfd-price-feed/",
+      "finding": "FXCM offers historical candles down to tick level on its CFD symbols and says that most CFD instruments are available for redistribution via the commercial service. An agreement explicitly covering NGAS, both periods and the intended use would be needed to rely on that offer."
+    },
+    {
+      "route": "FXCM MarketData free candle samples",
+      "url": "https://github.com/fxcm/MarketData#candledata",
+      "finding": "The documented static sample covers 20 FX pairs in m1, H1 and D1 and specifies personal use. NGAS is absent. Prior Round 97 tested the relevant path with a working FX control and a 404 commodity response. This round did not repeat those probes."
+    },
+    {
+      "route": "FXCM ForexConnect SDK",
+      "url": "https://github.com/fxcm/ForexConnectAPI",
+      "finding": "Publisher documents historical-price retrieval using a Trading Station account. A public SDK alone grants no right to access or redistribute the dated broker data."
+    },
+    {
+      "route": "Public TradingView FXCM NGAS chart and use terms",
+      "url": "https://www.tradingview.com/symbols/NGAS/",
+      "terms_url": "https://www.tradingview.com/policies/",
+      "finding": "The FXCM chart is visible publicly. TradingView sections 3 and 6 limit market data to display use and prohibit automated extraction and redistribution absent appropriate permission. This report includes only public links and route findings. No chart candles or derived performance measures are included."
+    }
+  ],
+  "export_requirements": [
+    "Native NGAS H4 and D bids and asks with UTC timestamps across each dated authored window and sufficient pre-window history for MACD and StochRSI warmup.",
+    "Preserve rollover schedule, any historical rescaling or session changes, timestamp semantics and source terms. Confirm original FMZ bare NGAS resolver, adjustment method and quote basis against dated evidence before treating FXCM output as the authored feed."
+  ],
+  "prior_reference": "research/round118-ngas/round118-ngas-fxcm-routing-and-h4.json",
+  "observed_at_utc_date": "2026-12-02"
+}

@@ -1,0 +1,123 @@
+{
+  "strategy_id": 4650,
+  "results": [],
+  "coverage": [
+    [
+      4650,
+      "Pending \u00b7 original zero-quantity closes verified in TradingView",
+      "The original Pine v4 source and author chart show equal-size stop and target closes. The FMZ chart shows a later short. Binance's sampled depth cannot establish the bid or fill after the reconstructed February stop, so a complete historical outcome remains unverified."
+    ]
+  ],
+  "qualification": "Pending historical FMZ replay. The TradingView author's closed long examples do not establish order normalization, quantities, fill prices or settlement for the later FMZ run.",
+  "original_publication": {
+    "publisher": "ROBO_Trading",
+    "title": "Noro's ShiftMA+TP+SL Strategy",
+    "script_title": "Stop-loss",
+    "url": "https://www.tradingview.com/script/m2a04xmb-noro-s-shiftma-tp-sl-strategy/",
+    "published_utc": "2019-08-12T00:42:17+00:00",
+    "source_created_utc": "2019-08-12T00:42:15.61613Z",
+    "source_version": "1.0",
+    "script_access": "open_no_auth",
+    "compiled": true,
+    "market": "BITMEX:BTCUSD.P",
+    "interval_minutes": 60,
+    "intent": "Long limit opening, with protective take-profit limit and stop-loss stop.",
+    "catalog_receipts": [
+      {
+        "url": "https://www.tradingview.com/scripts/search/ShiftMA%20TP%20SL/",
+        "sha256": "76f8155ab4594101257bc895d584b4a4290713d8eff233e339bac2daceb33c6f",
+        "status": 200,
+        "bytes": 201928
+      },
+      {
+        "url": "https://www.tradingview.com/scripts/search/shiftma/",
+        "sha256": "0f1e5f28b9a2efef2c0aa11090531b7ba23ac5c10b3a87aa71d60085055f0af6",
+        "status": 200,
+        "bytes": 283029
+      }
+    ],
+    "source_receipt": {
+      "url": "https://pine-facade.tradingview.com/pine-facade/get/PUB%3BfY7xqUqZZQ3Dh2hFFTzMPNkUnvYkipRy/1",
+      "sha256": "6e9b328f9d744f636a81d269b0621b03fb18381ec69d11d83e783909c8d08340",
+      "status": 200,
+      "bytes": 1604
+    }
+  },
+  "source_comparison": {
+    "fmz_publisher": "https://www.fmz.com/strategy/431665",
+    "archived_fmz": "https://web.archive.org/web/20231206180135id_/https://www.fmz.com/strategy/431665",
+    "pinned_fmz_source_sha256": "f76283aab8d7edaf96390e79f1ef205368dd728826ed3a7b063084c9f229af7c",
+    "pine_version_both": 4,
+    "matching_executable_lines_after_title_normalization": 21,
+    "after_core_non_order_lines_added_by_fmz": 11,
+    "differences": "FMZ added embedded market and backtest settings, renamed the strategy, linked this publication and appended panel calculations and commented panel calls. Sizing, signals, entry, stop, take, cancellation and price plot expressions are unchanged.",
+    "explicit_quantity_zero_calls": [
+      "Take limit",
+      "Stop stop"
+    ],
+    "explicit_exit_calls": 0
+  },
+  "original_visual_witness": {
+    "url": "https://s3.tradingview.com/m/m2a04xmb_mid.png?v=1565570537",
+    "sha256": "fc01d3fe53b2e713eb359b5b98bfa016079bf2a4c1a12a3230ba8aa60f7a8dd1",
+    "size_pixels": [
+      932,
+      550
+    ],
+    "method": "Manual inspection of the publisher-linked chart. The plus/minus labels are shown to the displayed precision. The screenshot does not export calendar bounds, fills or fees.",
+    "examples": [
+      {
+        "entry_label": "Long",
+        "entry_quantity": "15.702",
+        "exit_label": "Stop",
+        "exit_quantity": "-15.702",
+        "entry_near_x_px": 264,
+        "exit_near_x_px": 324
+      },
+      {
+        "entry_label": "Long",
+        "entry_quantity": "16.2402",
+        "exit_label": "Stop",
+        "exit_quantity": "-16.2402",
+        "entry_near_x_px": 555,
+        "exit_near_x_px": 579
+      },
+      {
+        "entry_label": "Long",
+        "entry_quantity": "17.3384",
+        "exit_label": "Take",
+        "exit_quantity": "-17.3384",
+        "entry_near_x_px": 614,
+        "exit_near_x_px": 667
+      }
+    ],
+    "inference": "The chart associates literal-zero opposite entry intents with visible simulated same-quantity closes. The displayed net position goes flat in these pairs, with no separate short marker visible for them."
+  },
+  "tradingview_v4_reference": {
+    "url": "https://www.tradingview.com/pine-script-docs/v4/essential/strategies/#order-placement-commands",
+    "sha256": "7dc189e6aa73a12d0b5dafb0a25b0f80faaa62858385058301b24fb2a85610da",
+    "rule": "When an opposite entry is generated while a position is open, the emulator adds existing size to the transaction and opens the specified residual quantity. A residual of zero yields a close-to-flat if the command is admitted. The chart supplies the admission witness.",
+    "scope": "Versioned TradingView documentation. FMZ runtime equivalence remains unverified."
+  },
+  "fmz_native_boundary": {
+    "public_2023_image": "https://www.fmz.com/upload/asset/d761aeb2d9d27ca74e.png",
+    "prior_report_sha256": "a1a6e63d8781e9a8d01faf365635099a194d8ab6cde5f9c14cf795d57fd46210",
+    "observation": "The published 2023 FMZ chart shows distinct long-close and short-open markers and continuing short exposure. Attribution to the pinned source remains conditional on publication provenance, with no saved build, order ledger or exact zero normalization.",
+    "new_historical_worker_indexes": [
+      {
+        "url": "https://web.archive.org/cdx/search/cdx?url=fmz.com%2Fscripts%2Fworker_detours.393054f7.js&matchType=exact&output=json&fl=timestamp%2Coriginal%2Cstatuscode&from=2022&to=2024&limit=20",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "status": 200,
+        "records": 0
+      },
+      {
+        "url": "https://web.archive.org/cdx/search/cdx?url=www.fmz.com%2Fscripts%2Fworker_detours.&matchType=prefix&output=json&fl=timestamp%2Coriginal%2Cstatuscode&from=2022&to=2024&limit=25",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "status": 200,
+        "records": 0
+      }
+    ],
+    "playback": "No licensed historical FMZ compiler or equivalent runtime recovered. Implementing the TradingView rule inside FMZ would assume away the discrepancy."
+  },
+  "round39_3835_scope": "Shows explicit calculated zero quantity on a separate flat-start strategy under an offline Pine Compat run after a declaration relocation. It supplies no held opposite-position or historical FMZ rule."
+}
