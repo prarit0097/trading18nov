@@ -1,0 +1,461 @@
+{
+  "round": 151,
+  "strategy_id": 831,
+  "source_sha256": "6e961cda6ce0aff8ebce453c43fb5be201d0602ad68b5265c22be06fa242e27f",
+  "cassettes": {
+    "order_book": {
+      "url": "https://raw.githubusercontent.com/coingecko/cryptoexchange/0fdb02c9fada9aed021fb5a23fb2c0703eb2f976/spec/cassettes/vcr_cassettes/Coinex/integration_specs_fetch_order_book.yml",
+      "sha256": "b5c231781ab23f2310b05643b8677e80a129cf854b06ce23eb632c916b47108d",
+      "recorded_at": "Wed, 27 Jun 2018 06:22:30 GMT",
+      "endpoint": "https://api.coinex.com/v1/market/depth?market=BTCBCH&merge=0",
+      "ask_levels": 20,
+      "bid_levels": 20,
+      "best_ask": [
+        "8.6675325",
+        "0.00372679"
+      ],
+      "best_bid": [
+        "8.664481",
+        "0.01127044"
+      ],
+      "last": null
+    },
+    "trade": {
+      "url": "https://raw.githubusercontent.com/coingecko/cryptoexchange/0fdb02c9fada9aed021fb5a23fb2c0703eb2f976/spec/cassettes/vcr_cassettes/Coinex/integration_specs_fetch_trade.yml",
+      "sha256": "63c28e2baf8b6d233452c130ed5cbd4f74a9b718050a2e329081a216ebd91813",
+      "recorded_at": "Wed, 27 Jun 2018 06:22:31 GMT",
+      "endpoint": "https://api.coinex.com/v1/market/deals?market=BTCBCH",
+      "trade_count": 1000,
+      "first_trade_utc": "2018-06-26T19:26:52.918000+00:00",
+      "last_trade_utc": "2018-06-27T06:21:38.440000+00:00",
+      "time_field": "date_ms",
+      "example_event_keys": [
+        "id",
+        "type",
+        "price",
+        "amount",
+        "date",
+        "date_ms"
+      ]
+    }
+  },
+  "clock": "2018-06-27T06:22:30.000+00:00",
+  "event_latest": "2018-06-27T06:21:38.440+00:00",
+  "ticker_last_assumption": "Latest captured past-only print used as the modeled ticker Last. June depth has no last field; equality to best ask does not authenticate actual order execution. The separate trades HTTP receipt follows depth by one second; earliest availability of its response at the strategy is not established.",
+  "model": "Five-minute UTC periods chosen for this diagnostic only. Exclude partial first bucket, choose drop-versus-flat missing bars, finalized versus latest partial candle, all bars versus 51, and independently check Wilder recursion by a high-precision closed-form calculation. 1 BCH is a modeled starting account balance; source constant manage_assets=1 controls risk allocation and does not set actual exchange balance.",
+  "best_bid_BCH": "8.664481",
+  "best_ask_BCH": "8.6675325",
+  "modeled_ticker_last": "8.6675325",
+  "source_position_state": "Empty internal positions at constructor startup. No sell/add path until an order fills.",
+  "sensitivity": {
+    "variants": 16,
+    "admitted_count_under_modeled_funded_balance": 8,
+    "delta_range": [
+      -0.828872180337,
+      1.824706345301
+    ],
+    "quantity_range_BTC": [
+      0.109604434711,
+      0.109604434711
+    ]
+  },
+  "entry_variants": {
+    "omit empty buckets / finalized buckets only / all / SMA seed": {
+      "bars": 100,
+      "first_bar": "2018-06-26T19:30:00.000+00:00",
+      "last_bar": "2018-06-27T06:15:00.000+00:00",
+      "previous_RSI6": 29.933504687923,
+      "latest_RSI6": 31.722687269504,
+      "RSI_change": 1.789182581581,
+      "ATR20_BCH": 0.020625675196,
+      "ATR_size_cap_BTC": 0.484832612991,
+      "cash_size_cap_BTC": 0.109604434711,
+      "initial_size_BTC_at_modeled_1_BCH_balance": 0.109604434711,
+      "minimum_balance_boundary_bch_exclusive": "0.00912371842105263157894736842105263157894737",
+      "raw_size_gate_at_modeled_balance": true,
+      "RSI_entry_gate": true,
+      "would_visit_120s_lifecycle_if_order_acknowledged": true
+    },
+    "omit empty buckets / finalized buckets only / all / first observation seed": {
+      "bars": 100,
+      "first_bar": "2018-06-26T19:30:00.000+00:00",
+      "last_bar": "2018-06-27T06:15:00.000+00:00",
+      "previous_RSI6": 29.93350429008,
+      "latest_RSI6": 31.722686896048,
+      "RSI_change": 1.789182605967,
+      "ATR20_BCH": 0.020442216157,
+      "ATR_size_cap_BTC": 0.489183752055,
+      "cash_size_cap_BTC": 0.109604434711,
+      "initial_size_BTC_at_modeled_1_BCH_balance": 0.109604434711,
+      "minimum_balance_boundary_bch_exclusive": "0.00912371842105263157894736842105263157894737",
+      "raw_size_gate_at_modeled_balance": true,
+      "RSI_entry_gate": true,
+      "would_visit_120s_lifecycle_if_order_acknowledged": true
+    },
+    "omit empty buckets / finalized buckets only / last 51 / SMA seed": {
+      "bars": 51,
+      "first_bar": "2018-06-27T01:25:00.000+00:00",
+      "last_bar": "2018-06-27T06:15:00.000+00:00",
+      "previous_RSI6": 29.932685644573,
+      "latest_RSI6": 31.722018290374,
+      "RSI_change": 1.789332645802,
+      "ATR20_BCH": 0.018287695276,
+      "ATR_size_cap_BTC": 0.546815760494,
+      "cash_size_cap_BTC": 0.109604434711,
+      "initial_size_BTC_at_modeled_1_BCH_balance": 0.109604434711,
+      "minimum_balance_boundary_bch_exclusive": "0.00912371842105263157894736842105263157894737",
+      "raw_size_gate_at_modeled_balance": true,
+      "RSI_entry_gate": true,
+      "would_visit_120s_lifecycle_if_order_acknowledged": true
+    },
+    "omit empty buckets / finalized buckets only / last 51 / first observation seed": {
+      "bars": 51,
+      "first_bar": "2018-06-27T01:25:00.000+00:00",
+      "last_bar": "2018-06-27T06:15:00.000+00:00",
+      "previous_RSI6": 29.93952972022,
+      "latest_RSI6": 31.728621188101,
+      "RSI_change": 1.78909146788,
+      "ATR20_BCH": 0.018589649155,
+      "ATR_size_cap_BTC": 0.537933767151,
+      "cash_size_cap_BTC": 0.109604434711,
+      "initial_size_BTC_at_modeled_1_BCH_balance": 0.109604434711,
+      "minimum_balance_boundary_bch_exclusive": "0.00912371842105263157894736842105263157894737",
+      "raw_size_gate_at_modeled_balance": true,
+      "RSI_entry_gate": true,
+      "would_visit_120s_lifecycle_if_order_acknowledged": true
+    },
+    "omit empty buckets / include 06:20 live bucket as of 06:22:30 / all / SMA seed": {
+      "bars": 101,
+      "first_bar": "2018-06-26T19:30:00.000+00:00",
+      "last_bar": "2018-06-27T06:20:00.000+00:00",
+      "previous_RSI6": 31.722687269504,
+      "latest_RSI6": 30.899733337061,
+      "RSI_change": -0.822953932442,
+      "ATR20_BCH": 0.019871652936,
+      "ATR_size_cap_BTC": 0.5032294008,
+      "cash_size_cap_BTC": 0.109604434711,
+      "initial_size_BTC_at_modeled_1_BCH_balance": 0.109604434711,
+      "minimum_balance_boundary_bch_exclusive": "0.00912371842105263157894736842105263157894737",
+      "raw_size_gate_at_modeled_balance": true,
+      "RSI_entry_gate": false,
+      "would_visit_120s_lifecycle_if_order_acknowledged": false
+    },
+    "omit empty buckets / include 06:20 live bucket as of 06:22:30 / all / first observation seed": {
+      "bars": 101,
+      "first_bar": "2018-06-26T19:30:00.000+00:00",
+      "last_bar": "2018-06-27T06:20:00.000+00:00",
+      "previous_RSI6": 31.722686896048,
+      "latest_RSI6": 30.899732966919,
+      "RSI_change": -0.822953929128,
+      "ATR20_BCH": 0.019697366849,
+      "ATR_size_cap_BTC": 0.507682071243,
+      "cash_size_cap_BTC": 0.109604434711,
+      "initial_size_BTC_at_modeled_1_BCH_balance": 0.109604434711,
+      "minimum_balance_boundary_bch_exclusive": "0.00912371842105263157894736842105263157894737",
+      "raw_size_gate_at_modeled_balance": true,
+      "RSI_entry_gate": false,
+      "would_visit_120s_lifecycle_if_order_acknowledged": false
+    },
+    "omit empty buckets / include 06:20 live bucket as of 06:22:30 / last 51 / SMA seed": {
+      "bars": 51,
+      "first_bar": "2018-06-27T01:30:00.000+00:00",
+      "last_bar": "2018-06-27T06:20:00.000+00:00",
+      "previous_RSI6": 31.717226504963,
+      "latest_RSI6": 30.894318586708,
+      "RSI_change": -0.822907918255,
+      "ATR20_BCH": 0.017737114093,
+      "ATR_size_cap_BTC": 0.56378957407,
+      "cash_size_cap_BTC": 0.109604434711,
+      "initial_size_BTC_at_modeled_1_BCH_balance": 0.109604434711,
+      "minimum_balance_boundary_bch_exclusive": "0.00912371842105263157894736842105263157894737",
+      "raw_size_gate_at_modeled_balance": true,
+      "RSI_entry_gate": false,
+      "would_visit_120s_lifecycle_if_order_acknowledged": false
+    },
+    "omit empty buckets / include 06:20 live bucket as of 06:22:30 / last 51 / first observation seed": {
+      "bars": 51,
+      "first_bar": "2018-06-27T01:30:00.000+00:00",
+      "last_bar": "2018-06-27T06:20:00.000+00:00",
+      "previous_RSI6": 31.709671091788,
+      "latest_RSI6": 30.887026727179,
+      "RSI_change": -0.822644364609,
+      "ATR20_BCH": 0.017937428197,
+      "ATR_size_cap_BTC": 0.55749352081,
+      "cash_size_cap_BTC": 0.109604434711,
+      "initial_size_BTC_at_modeled_1_BCH_balance": 0.109604434711,
+      "minimum_balance_boundary_bch_exclusive": "0.00912371842105263157894736842105263157894737",
+      "raw_size_gate_at_modeled_balance": true,
+      "RSI_entry_gate": false,
+      "would_visit_120s_lifecycle_if_order_acknowledged": false
+    },
+    "carry last close through empty buckets / finalized buckets only / all / SMA seed": {
+      "bars": 130,
+      "first_bar": "2018-06-26T19:30:00.000+00:00",
+      "last_bar": "2018-06-27T06:15:00.000+00:00",
+      "previous_RSI6": 29.647532521619,
+      "latest_RSI6": 31.472081797627,
+      "RSI_change": 1.824549276009,
+      "ATR20_BCH": 0.017980646932,
+      "ATR_size_cap_BTC": 0.556153515386,
+      "cash_size_cap_BTC": 0.109604434711,
+      "initial_size_BTC_at_modeled_1_BCH_balance": 0.109604434711,
+      "minimum_balance_boundary_bch_exclusive": "0.00912371842105263157894736842105263157894737",
+      "raw_size_gate_at_modeled_balance": true,
+      "RSI_entry_gate": true,
+      "would_visit_120s_lifecycle_if_order_acknowledged": true
+    },
+    "carry last close through empty buckets / finalized buckets only / all / first observation seed": {
+      "bars": 130,
+      "first_bar": "2018-06-26T19:30:00.000+00:00",
+      "last_bar": "2018-06-27T06:15:00.000+00:00",
+      "previous_RSI6": 29.647532521925,
+      "latest_RSI6": 31.472081798049,
+      "RSI_change": 1.824549276124,
+      "ATR20_BCH": 0.017951464192,
+      "ATR_size_cap_BTC": 0.557057624561,
+      "cash_size_cap_BTC": 0.109604434711,
+      "initial_size_BTC_at_modeled_1_BCH_balance": 0.109604434711,
+      "minimum_balance_boundary_bch_exclusive": "0.00912371842105263157894736842105263157894737",
+      "raw_size_gate_at_modeled_balance": true,
+      "RSI_entry_gate": true,
+      "would_visit_120s_lifecycle_if_order_acknowledged": true
+    },
+    "carry last close through empty buckets / finalized buckets only / last 51 / SMA seed": {
+      "bars": 51,
+      "first_bar": "2018-06-27T02:05:00.000+00:00",
+      "last_bar": "2018-06-27T06:15:00.000+00:00",
+      "previous_RSI6": 29.64534795272,
+      "latest_RSI6": 31.470030847902,
+      "RSI_change": 1.824682895182,
+      "ATR20_BCH": 0.01743601377,
+      "ATR_size_cap_BTC": 0.573525585154,
+      "cash_size_cap_BTC": 0.109604434711,
+      "initial_size_BTC_at_modeled_1_BCH_balance": 0.109604434711,
+      "minimum_balance_boundary_bch_exclusive": "0.00912371842105263157894736842105263157894737",
+      "raw_size_gate_at_modeled_balance": true,
+      "RSI_entry_gate": true,
+      "would_visit_120s_lifecycle_if_order_acknowledged": true
+    },
+    "carry last close through empty buckets / finalized buckets only / last 51 / first observation seed": {
+      "bars": 51,
+      "first_bar": "2018-06-27T02:05:00.000+00:00",
+      "last_bar": "2018-06-27T06:15:00.000+00:00",
+      "previous_RSI6": 29.645611017001,
+      "latest_RSI6": 31.470317362302,
+      "RSI_change": 1.824706345301,
+      "ATR20_BCH": 0.016180886456,
+      "ATR_size_cap_BTC": 0.618013112377,
+      "cash_size_cap_BTC": 0.109604434711,
+      "initial_size_BTC_at_modeled_1_BCH_balance": 0.109604434711,
+      "minimum_balance_boundary_bch_exclusive": "0.00912371842105263157894736842105263157894737",
+      "raw_size_gate_at_modeled_balance": true,
+      "RSI_entry_gate": true,
+      "would_visit_120s_lifecycle_if_order_acknowledged": true
+    },
+    "carry last close through empty buckets / include 06:20 live bucket as of 06:22:30 / all / SMA seed": {
+      "bars": 131,
+      "first_bar": "2018-06-26T19:30:00.000+00:00",
+      "last_bar": "2018-06-27T06:20:00.000+00:00",
+      "previous_RSI6": 31.472081797627,
+      "latest_RSI6": 30.643210587234,
+      "RSI_change": -0.828871210393,
+      "ATR20_BCH": 0.017358876085,
+      "ATR_size_cap_BTC": 0.576074162344,
+      "cash_size_cap_BTC": 0.109604434711,
+      "initial_size_BTC_at_modeled_1_BCH_balance": 0.109604434711,
+      "minimum_balance_boundary_bch_exclusive": "0.00912371842105263157894736842105263157894737",
+      "raw_size_gate_at_modeled_balance": true,
+      "RSI_entry_gate": false,
+      "would_visit_120s_lifecycle_if_order_acknowledged": false
+    },
+    "carry last close through empty buckets / include 06:20 live bucket as of 06:22:30 / all / first observation seed": {
+      "bars": 131,
+      "first_bar": "2018-06-26T19:30:00.000+00:00",
+      "last_bar": "2018-06-27T06:20:00.000+00:00",
+      "previous_RSI6": 31.472081798049,
+      "latest_RSI6": 30.643210587591,
+      "RSI_change": -0.828871210459,
+      "ATR20_BCH": 0.017331152482,
+      "ATR_size_cap_BTC": 0.576995673562,
+      "cash_size_cap_BTC": 0.109604434711,
+      "initial_size_BTC_at_modeled_1_BCH_balance": 0.109604434711,
+      "minimum_balance_boundary_bch_exclusive": "0.00912371842105263157894736842105263157894737",
+      "raw_size_gate_at_modeled_balance": true,
+      "RSI_entry_gate": false,
+      "would_visit_120s_lifecycle_if_order_acknowledged": false
+    },
+    "carry last close through empty buckets / include 06:20 live bucket as of 06:22:30 / last 51 / SMA seed": {
+      "bars": 51,
+      "first_bar": "2018-06-27T02:10:00.000+00:00",
+      "last_bar": "2018-06-27T06:20:00.000+00:00",
+      "previous_RSI6": 31.469190180627,
+      "latest_RSI6": 30.640385512335,
+      "RSI_change": -0.828804668292,
+      "ATR20_BCH": 0.017113591438,
+      "ATR_size_cap_BTC": 0.584330883209,
+      "cash_size_cap_BTC": 0.109604434711,
+      "initial_size_BTC_at_modeled_1_BCH_balance": 0.109604434711,
+      "minimum_balance_boundary_bch_exclusive": "0.00912371842105263157894736842105263157894737",
+      "raw_size_gate_at_modeled_balance": true,
+      "RSI_entry_gate": false,
+      "would_visit_120s_lifecycle_if_order_acknowledged": false
+    },
+    "carry last close through empty buckets / include 06:20 live bucket as of 06:22:30 / last 51 / first observation seed": {
+      "bars": 51,
+      "first_bar": "2018-06-27T02:10:00.000+00:00",
+      "last_bar": "2018-06-27T06:20:00.000+00:00",
+      "previous_RSI6": 31.47031806799,
+      "latest_RSI6": 30.641445887653,
+      "RSI_change": -0.828872180337,
+      "ATR20_BCH": 0.015649180579,
+      "ATR_size_cap_BTC": 0.639011093887,
+      "cash_size_cap_BTC": 0.109604434711,
+      "initial_size_BTC_at_modeled_1_BCH_balance": 0.109604434711,
+      "minimum_balance_boundary_bch_exclusive": "0.00912371842105263157894736842105263157894737",
+      "raw_size_gate_at_modeled_balance": true,
+      "RSI_entry_gate": false,
+      "would_visit_120s_lifecycle_if_order_acknowledged": false
+    }
+  },
+  "coverage": [
+    [
+      831,
+      "Pending · CoinEx candle convention reverses the native entry decision",
+      "For the June 2018 five-minute diagnostic, the unchanged FMZ strategy requested a buy in all four completed-candle variants and in none of four variants including the current candle. The original candle convention, quote availability and order state after the 120-second wait remain unverified."
+    ]
+  ],
+  "results": [],
+  "original_source_decision_check": {
+    "clock": 1530080550000,
+    "public_host_bundle_sha256": "423ee34ab945fdfc165ee3f539c5ae1891cf51bac6d94c48a0373f64b5732e5d",
+    "source_sha256": "6e961cda6ce0aff8ebce453c43fb5be201d0602ad68b5265c22be06fa242e27f",
+    "scope": "Official FMZ TA and numeric helpers. Exact authored work() invoked with diagnostic account/book/ticker/bar inputs. Simulated nonzero Buy ID solely verifies that the authored 120s wait is reached. No fill, order history or results scored.",
+    "vector_sha256": "1f7a7b4658e846212d91157e718fd5b3b39947d544914b5e17b7efd725b4d5ef",
+    "variants": {
+      "omit empty / finalized buckets only / all": {
+        "bar_count": 100,
+        "prior_rsi6": 29.93350468792306,
+        "current_rsi6": 31.722687269503467,
+        "rsi_change": 1.7891825815804054,
+        "atr20": 0.020593226979294468,
+        "modeled_order_intents": [
+          [
+            8.6675325,
+            0.10960443
+          ]
+        ],
+        "sleeps_ms": [
+          1000,
+          120000
+        ],
+        "terminal": "stopped before absent order history"
+      },
+      "omit empty / finalized buckets only / last 51": {
+        "bar_count": 51,
+        "prior_rsi6": 29.932685644573297,
+        "current_rsi6": 31.72201829037391,
+        "rsi_change": 1.789332645800613,
+        "atr20": 0.0180269547455826,
+        "modeled_order_intents": [
+          [
+            8.6675325,
+            0.10960443
+          ]
+        ],
+        "sleeps_ms": [
+          1000,
+          120000
+        ],
+        "terminal": "stopped before absent order history"
+      },
+      "omit empty / partial / all": {
+        "bar_count": 101,
+        "prior_rsi6": 31.722687269503467,
+        "current_rsi6": 30.899733337061406,
+        "rsi_change": -0.8229539324420614,
+        "atr20": 0.019840827130329704,
+        "modeled_order_intents": [],
+        "sleeps_ms": [
+          1000,
+          1000
+        ],
+        "terminal": "work returned"
+      },
+      "omit empty / partial / last 51": {
+        "bar_count": 51,
+        "prior_rsi6": 31.717226504962568,
+        "current_rsi6": 30.894318586708053,
+        "rsi_change": -0.8229079182545149,
+        "atr20": 0.017650572012165452,
+        "modeled_order_intents": [],
+        "sleeps_ms": [
+          1000,
+          1000
+        ],
+        "terminal": "work returned"
+      },
+      "carry empty / finalized buckets only / all": {
+        "bar_count": 130,
+        "prior_rsi6": 29.647532521619212,
+        "current_rsi6": 31.47208179762697,
+        "rsi_change": 1.8245492760077582,
+        "atr20": 0.01797785572295066,
+        "modeled_order_intents": [
+          [
+            8.6675325,
+            0.10960443
+          ]
+        ],
+        "sleeps_ms": [
+          1000,
+          120000
+        ],
+        "terminal": "stopped before absent order history"
+      },
+      "carry empty / finalized buckets only / last 51": {
+        "bar_count": 51,
+        "prior_rsi6": 29.645347952720897,
+        "current_rsi6": 31.47003084790194,
+        "rsi_change": 1.8246828951810414,
+        "atr20": 0.017178975060399445,
+        "modeled_order_intents": [
+          [
+            8.6675325,
+            0.10960443
+          ]
+        ],
+        "sleeps_ms": [
+          1000,
+          120000
+        ],
+        "terminal": "stopped before absent order history"
+      },
+      "carry empty / partial / all": {
+        "bar_count": 131,
+        "prior_rsi6": 31.47208179762697,
+        "current_rsi6": 30.643210587234307,
+        "rsi_change": -0.8288712103926628,
+        "atr20": 0.017356224436803087,
+        "modeled_order_intents": [],
+        "sleeps_ms": [
+          1000,
+          1000
+        ],
+        "terminal": "work returned"
+      },
+      "carry empty / partial / last 51": {
+        "bar_count": 51,
+        "prior_rsi6": 31.469190180626782,
+        "current_rsi6": 30.640385512335342,
+        "rsi_change": -0.8288046682914398,
+        "atr20": 0.01684147458119453,
+        "modeled_order_intents": [],
+        "sleeps_ms": [
+          1000,
+          1000
+        ],
+        "terminal": "work returned"
+      }
+    }
+  }
+}

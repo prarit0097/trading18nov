@@ -1,0 +1,73 @@
+{
+  "round": 151,
+  "strategy_id": 4756,
+  "coverage": [
+    [
+      4756,
+      "Pending \u00b7 native FMZ default template namespace verified",
+      "The pinned official offline FMZ context exposes its native template namespace and working data controls, but none of the six authored helper names. FMZ documents newest-only, buffer-discarding reads for the exact read(-2) call. Original helper binding and executable liquidation replay remain unresolved."
+    ]
+  ],
+  "results": [],
+  "source_url": "https://www.fmz.com/strategy/323894",
+  "source_javascript_sha256": "2e1288878ceda613b9fedc505225188c2d67ef0583664b9f8cd7680fc5eba1e0",
+  "native_host_probe": {
+    "runtime_sha256": "a6be6bc1e19bbc0a8d477d11f7b184f51f6a949789e819a262d3cc6ccb1b84e2",
+    "local_control_feed_sha256": "51d8a58dfad334af4d0b222b9ada4bf29596428fc1346c50cc4e9cf8a2984a0a",
+    "control_rows": 1115,
+    "from_utc": "2026-12-02 13:00:00",
+    "until_utc": "2026-12-02 13:01:00",
+    "native_book_read_and_simulated_balance_checks_passed": true,
+    "scope": "Existing OKX tape is a positive control for local VCtx initialization only. No strategy execution or template was loaded. This confirms default host exports, not the identity of the publisher's missing template.",
+    "facts": {
+      "virtual": true,
+      "tickerControl": "function",
+      "roundingControl": "function",
+      "templateNS": "object",
+      "names": {
+        "GetPrecision": {
+          "global": "undefined",
+          "template": "undefined"
+        },
+        "GetPricePrecision": {
+          "global": "undefined",
+          "template": "undefined"
+        },
+        "GetAmountPrecision": {
+          "global": "undefined",
+          "template": "undefined"
+        },
+        "GetPosByDirection": {
+          "global": "undefined",
+          "template": "undefined"
+        },
+        "CloseAmount": {
+          "global": "undefined",
+          "template": "undefined"
+        },
+        "CancelAllOrder": {
+          "global": "undefined",
+          "template": "undefined"
+        },
+        "GetTradePrecision": {
+          "global": "undefined",
+          "template": "undefined"
+        }
+      }
+    },
+    "local_raw_probe_sha256": "c2df6d298d96a33eee31159747e428e05f71f3bcb565fa45471bff85fcf7676b"
+  },
+  "exact_read_semantics": {
+    "line": 128,
+    "source_expression": "JSON.parse(this.streamClient.read(-2))",
+    "platform_api": "https://www.fmz.com/syntax-guide/fun/network/dial",
+    "contemporaneous_platform_guide": "https://www.fmz.com/bbs-topic/3635",
+    "same_author_dated_example": "https://www.fmz.com/bbs-topic/8313",
+    "meaning": "Immediate read of latest buffered WebSocket frame, discarding all older frames. An event-by-event replay of all rows would change source behavior. Windows must use receive order and preserve the original polling boundary."
+  },
+  "related_precision_tool": {
+    "url": "https://www.fmz.com/strategy/322632",
+    "finding": "The strategy page's nearby October 2021 suggestion is GCC's Python example and explicitly calls SetPrecision from DAPI rules. It is not an authorized definition for the Exodus JavaScript template exports."
+  },
+  "new_market_requests": 0
+}
