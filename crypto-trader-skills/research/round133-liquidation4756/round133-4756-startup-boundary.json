@@ -1,0 +1,130 @@
+{
+  "id": 4756,
+  "round": 133,
+  "coverage": [
+    [
+      4756,
+      "Pending · original startup template blocks every dated market lane",
+      "The pinned JavaScript requires three template exports before dialing any market stream. The 2021 FMZ archive offers only two same-named precision functions with incompatible arguments. A later GetPrecision export takes a depth object and postdates the original. The embedded linear aliases cannot bind coin collateral. The inverse aliases under the public default can bind collateral but dial the separate USD-M signal."
+    ]
+  ],
+  "results": [],
+  "source": "https://www.fmz.com/strategy/323894",
+  "source_javascript_sha256": "2e1288878ceda613b9fedc505225188c2d67ef0583664b9f8cd7680fc5eba1e0",
+  "startup_proof_sha256": "32186c9f6e2dc024b86404b5cc592183606db8c6ad0e909b0f6596fd03a03bbf",
+  "startup_scope": "The exact program stops on GetPrecision before Dial, market/account calls and the first scheduled decision for all four aliases. Supplying only one and then two predecessor exports as diagnostic no-ops separately proves the next awaited export. No tape was fed or simulated as empty.",
+  "balance_stream_routes": [
+    {
+      "currency": "BTC_USD",
+      "balance_alias": true,
+      "default_url": "wss://fstream.binance.com/ws/btcusdt@forceOrder",
+      "override_url": "wss://fstream.binance.com/ws/btcusd@forceOrder"
+    },
+    {
+      "currency": "ETH_USD",
+      "balance_alias": true,
+      "default_url": "wss://fstream.binance.com/ws/ethusdt@forceOrder",
+      "override_url": "wss://fstream.binance.com/ws/ethusd@forceOrder"
+    },
+    {
+      "currency": "BTC_USDT",
+      "balance_alias": false,
+      "default_url": "wss://fstream.binance.com/ws/btcusdtt@forceOrder",
+      "override_url": "wss://fstream.binance.com/ws/btcusdt@forceOrder"
+    },
+    {
+      "currency": "ETH_USDT",
+      "balance_alias": false,
+      "default_url": "wss://fstream.binance.com/ws/ethusdtt@forceOrder",
+      "override_url": "wss://fstream.binance.com/ws/ethusdt@forceOrder"
+    }
+  ],
+  "archive_scans": {
+    "0266943430b105e721102c86baf5eaa86895e40d": {
+      "archive_url": "https://codeload.github.com/fmzquant/strategies/zip/0266943430b105e721102c86baf5eaa86895e40d",
+      "archive_sha256": "f3944ce9250104dde67d15a93b1a480ee519ac03abfee1bc0cce1522f3bfb6ec",
+      "members": 573,
+      "literal_identifier_file_counts": {
+        "CancelAllOrder": 1,
+        "CloseAmount": 2,
+        "GetAmountPrecision": 3,
+        "GetPosByDirection": 1,
+        "GetPrecision": 8,
+        "GetPricePrecision": 3
+      },
+      "matching_assignment_export_counts": {
+        "GetAmountPrecision": 1,
+        "GetPricePrecision": 1
+      },
+      "matching_assignment_files": [
+        {
+          "file": "交易所最小数量和精度.md",
+          "sha256": "9faeece6c83730cc1c8ca6a3eea39d3c0cad6f02225187ff6e3465e84bc07bff",
+          "exports": [
+            "GetAmountPrecision",
+            "GetPricePrecision"
+          ],
+          "strategy_url": "https://www.fmz.com/strategy/108887"
+        }
+      ]
+    },
+    "7853bb2bf262c4567ac238d3552d97f0e50cb801": {
+      "archive_url": "https://codeload.github.com/fmzquant/strategies/zip/7853bb2bf262c4567ac238d3552d97f0e50cb801",
+      "archive_sha256": "a231a84e9f994446fe8a2ba89a7fda15e804b02f175c0bf608214a7f55295a9f",
+      "members": 5807,
+      "literal_identifier_file_counts": {
+        "CancelAllOrder": 1,
+        "CloseAmount": 3,
+        "GetAmountPrecision": 3,
+        "GetPosByDirection": 1,
+        "GetPrecision": 9,
+        "GetPricePrecision": 3
+      },
+      "matching_assignment_export_counts": {
+        "GetAmountPrecision": 1,
+        "GetPrecision": 1,
+        "GetPricePrecision": 1
+      },
+      "matching_assignment_files": [
+        {
+          "file": "交易对精度标定.md",
+          "sha256": "9f533d43891b52689fe00ab320199bc6ae075cdb9c5b8dfa459a8ff0bc47daac",
+          "exports": [
+            "GetPrecision"
+          ],
+          "strategy_url": "https://www.fmz.com/strategy/372101"
+        },
+        {
+          "file": "交易所最小数量和精度.md",
+          "sha256": "0fa0abefa85cbeffba0fe261f7f3169bec84f49e6bfac518dfe2d410f46c0a22",
+          "exports": [
+            "GetAmountPrecision",
+            "GetPricePrecision"
+          ],
+          "strategy_url": "https://www.fmz.com/strategy/108887"
+        }
+      ]
+    }
+  },
+  "template_candidate_notes": [
+    {
+      "url": "https://www.fmz.com/strategy/108887",
+      "published_date": "2018-07-29",
+      "limits": "The exported precision methods require exchange and pair arguments. The published defaults concern Huobi/OKEx support, and the #4756 calls pass one currency string."
+    },
+    {
+      "url": "https://www.fmz.com/strategy/372101",
+      "published_date": "2022-07-05",
+      "limits": "The export expects a depth object, while the caller supplies an exchange handle. The publication follows the 2021 release."
+    },
+    {
+      "url": "https://www.fmz.com/strategy/301620",
+      "limits": "2021 same-author companion used linear BTC in its own backtest and does not supply any of the six helpers or authorize #4756 cross-settlement liquidation signals."
+    }
+  ],
+  "issuer_refs": [
+    "https://www.binance.com/en/support/announcement/detail/bcc9e902421a46398771c5f15f550685",
+    "https://www.binance.com/en/support/announcement/detail/5b006e97f5b8434f98f86d7e0be4e6c7"
+  ],
+  "remaining": "Original exact startup and reversal helper binding plus date-matched authorization for the signal/settlement mapping, or a different authenticated author revision. A missing feed or constructor abort supplies no historical zero-order performance."
+}

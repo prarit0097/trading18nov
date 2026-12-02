@@ -1,0 +1,173 @@
+{
+  "strategy_id": 4762,
+  "results": [],
+  "coverage": [
+    [
+      4762,
+      "Pending · weekly OKX config and price-grid boundary checked",
+      "The latest published source accepts the OKX weekly inverse contract. Its first default long limit crosses the causal one-contract book, but the subsequent four-decimal profit price is off the observed 0.1 USD tick in every modeled full-size opportunity at the tested first decision. The dated connector price conversion and venue order lifecycle remain unverified."
+    ]
+  ],
+  "pinned_strategy": {
+    "url": "https://www.fmz.com/strategy/3648",
+    "sha256": "fc2225faba6f0edda82124c2553d88f1fb0521e9c49f5232c5524b35f19938b3",
+    "code_sha256": "e4b9ab602f9b07f97b8d5d16b63a44a851563e33d9d22f0ff7e5ac9dd852728f",
+    "defaults": {
+      "Symbol": "this_week",
+      "MarginLevel": 10,
+      "OpAmount": 1,
+      "MaxSpace": 0.5,
+      "SlidePrice": 0.1,
+      "StopProfit": 0.2,
+      "StopLoss": 0.1,
+      "ReverseRate": 2,
+      "MaxLoss": 10,
+      "MinStock": 0.01,
+      "SaveLocal": false,
+      "Interval": 1,
+      "OpType": 0,
+      "OpMode": 0,
+      "ReverseMode": 0
+    }
+  },
+  "venue_config": {
+    "adapter": "Futures_OKCoin",
+    "pair": "BTC_USD",
+    "contract": "BTC-USD-260703",
+    "selector": "this_week",
+    "hypothetical_free_collateral_btc": 1,
+    "contract_face_usd": 100,
+    "quote_tick_check_usd": ".1",
+    "entry_quantity_contracts": "1",
+    "base_fee_currency": "BTC"
+  },
+  "prior_sources": {
+    "BTC-USD-260703.csv.gz": {
+      "url": "https://datasets.tardis.dev/v1/okex-futures/quotes/2026/07/01/BTC-USD-260703.csv.gz",
+      "bytes": 3204808,
+      "sha256": "050a3f14b4d6ba83c72ede9758c34d9f6b4bad3257974c1b86857d302759f5b0"
+    },
+    "BTC-USD-futureschain-trades-2026-07-01.zip": {
+      "url": "https://static.okx.com/cdn/okex/traderecords/trades/daily/20260701/BTC-USD-futureschain-trades-2026-07-01.zip?v=1001",
+      "bytes": 381252,
+      "sha256": "2f2fd01c10e3b666822783da2f06e0c5a5e20c3e912fb9a386d503199373fd29"
+    }
+  },
+  "book_and_print_source": {
+    "historic_quote_rows": 261740,
+    "historic_weekly_trade_rows_from_july_1_zip": 4185,
+    "fixed_start_utc": "2026-07-01T00:00:01.000000+00:00",
+    "first_quote": {
+      "exchange": "okex-futures",
+      "symbol": "BTC-USD-260703",
+      "timestamp": "1782864000801000",
+      "local_timestamp": "1782864000836804",
+      "ask_amount": "2.2",
+      "ask_price": "58572.9",
+      "bid_price": "58566",
+      "bid_amount": "2.2"
+    },
+    "last_exchange_trade_asof": {
+      "instrument_name": "BTC-USD-260703",
+      "trade_id": "18484",
+      "side": "sell",
+      "price": "58570.9",
+      "size": "0.2",
+      "created_time": "1782863993223",
+      "source": "0"
+    },
+    "following_12_second_prints": []
+  },
+  "conditional_arrival_observations": [
+    {
+      "delay_ms": 0,
+      "quote": {
+        "exchange": "okex-futures",
+        "symbol": "BTC-USD-260703",
+        "timestamp": "1782864000801000",
+        "local_timestamp": "1782864000836804",
+        "ask_amount": "2.2",
+        "ask_price": "58572.9",
+        "bid_price": "58566",
+        "bid_amount": "2.2"
+      },
+      "limit_marketable_at_observed_price": true,
+      "displayed_size_covers_one_contract": true,
+      "maximum_order_price": "58573.0000",
+      "conditional_entry_at_displayed_price": "58572.9",
+      "source_target_from_displayed_price": "58690.0458",
+      "source_stop_from_displayed_price": "58514.3271",
+      "target_on_venue_tick": false
+    },
+    {
+      "delay_ms": 25,
+      "quote": {
+        "exchange": "okex-futures",
+        "symbol": "BTC-USD-260703",
+        "timestamp": "1782864000801000",
+        "local_timestamp": "1782864000836804",
+        "ask_amount": "2.2",
+        "ask_price": "58572.9",
+        "bid_price": "58566",
+        "bid_amount": "2.2"
+      },
+      "limit_marketable_at_observed_price": true,
+      "displayed_size_covers_one_contract": true,
+      "maximum_order_price": "58573.0000",
+      "conditional_entry_at_displayed_price": "58572.9",
+      "source_target_from_displayed_price": "58690.0458",
+      "source_stop_from_displayed_price": "58514.3271",
+      "target_on_venue_tick": false
+    },
+    {
+      "delay_ms": 100,
+      "quote": {
+        "exchange": "okex-futures",
+        "symbol": "BTC-USD-260703",
+        "timestamp": "1782864001001000",
+        "local_timestamp": "1782864001035613",
+        "ask_amount": "0.2",
+        "ask_price": "58573",
+        "bid_price": "58572.1",
+        "bid_amount": "2.2"
+      },
+      "limit_marketable_at_observed_price": true,
+      "displayed_size_covers_one_contract": false,
+      "maximum_order_price": "58573.0000",
+      "conditional_entry_at_displayed_price": "58573",
+      "source_target_from_displayed_price": "58690.1460",
+      "source_stop_from_displayed_price": "58514.4270",
+      "target_on_venue_tick": false
+    },
+    {
+      "delay_ms": 250,
+      "quote": {
+        "exchange": "okex-futures",
+        "symbol": "BTC-USD-260703",
+        "timestamp": "1782864001101000",
+        "local_timestamp": "1782864001146777",
+        "ask_amount": "0.2",
+        "ask_price": "58573",
+        "bid_price": "58566",
+        "bid_amount": "2.2"
+      },
+      "limit_marketable_at_observed_price": true,
+      "displayed_size_covers_one_contract": false,
+      "maximum_order_price": "58573.0000",
+      "conditional_entry_at_displayed_price": "58573",
+      "source_target_from_displayed_price": "58690.1460",
+      "source_stop_from_displayed_price": "58514.4270",
+      "target_on_venue_tick": false
+    }
+  ],
+  "analyzed_guard": "Four-decimal target computed with the default 0.2% take profit. On 0.1 USD entry ticks the long target lies on the same tick only if the entry is a multiple of 50 USD. Adapter rounding could change this.",
+  "finite_precision_consequence": "The source retries cover placement up to ten times. With no cover ID, it cancels resting orders and throws. Its exit hook also only cancels orders. The source cannot infer a flat position from this failure.",
+  "scope": "Feasibility only at the first complete whole second of the previously selected July 1 window. Quotes use provider receipt times, signed trade prints use exchange time and no collector receive time is asserted. No order posted, queue placement, admission, expiry, funding, or fee booked. The amount column is quoted in contracts by the documented OKX adapter while the original cap consumes BTC available collateral, so the check uses 1 BTC explicitly without changing source arithmetic.",
+  "references": {
+    "fmz_okx_adapter": "https://www.fmz.com/syntax-guide/exchanges/cex/okx",
+    "fmz_coin_balance_field": "https://www.fmz.com/syntax-guide/struct/account",
+    "issuer_inverse_specs": "https://www.okx.com/en-us/help/expiry-futures",
+    "issuer_price_limits": "https://www.okx.com/en-gb/help/iii-price-limit-rules",
+    "issuer_inverse_fees": "https://www.okx.com/en-us/help/how-to-calculate-the-contract-transaction-fee"
+  }
+}

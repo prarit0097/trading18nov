@@ -1,0 +1,168 @@
+{
+  "id": 4629,
+  "round": 133,
+  "coverage": [
+    [
+      4629,
+      "Tested · repaired BTC/ETH basket, zero IOC requests",
+      "With a one-line Python import repair, the published main loop completed 1,440 causal polls on its configurable BTC/ETH index. An independent Decimal check confirmed the unchanged ±20 USDT gates were never reached. No orders, fees, funding or P&L accrued in this scoped model. The prior default-basket conditional ETH closes remain unverified."
+    ]
+  ],
+  "results": [
+    {
+      "id": 4629,
+      "period": "2021-11-01 00:00:05–02:00 UTC",
+      "group": "FMZ source replay / USD-M index hedge",
+      "market": "Binance BTCUSDT + ETHUSDT perpetuals",
+      "exit": "No eligible order in the fixed window",
+      "archive_interval": "Native top of book",
+      "quote_currency": "USDT",
+      "interval": "5s",
+      "order_family": "IOC limit",
+      "repairs": [
+        "Add import json; all original statements unchanged"
+      ],
+      "trades": 0,
+      "unsettled": 0,
+      "gross_wins": 0,
+      "fee_wins": 0,
+      "net_wins": 0,
+      "gross": 0,
+      "fees": 0,
+      "after_fees": 0,
+      "execution": 0,
+      "funding": 0,
+      "net": 0,
+      "gross_dd": 0,
+      "fee_dd": 0,
+      "net_dd": 0,
+      "net_dd_pct": 0,
+      "realized_gross": 0,
+      "realized_after_fees": 0,
+      "realized_net": 0
+    }
+  ],
+  "source": {
+    "url": "https://raw.githubusercontent.com/fmzquant/strategies/7853bb2bf262c4567ac238d3552d97f0e50cb801/%E6%8C%87%E6%95%B0%E5%AF%B9%E5%86%B2%E4%BF%AE%E7%BD%97%E5%9C%BA-001.md",
+    "document_sha256": "68054f6cd423202ba1912c49a4c5626c734f2d9327eaab8e6841e66244e62bd6",
+    "code_sha256": "eb429c868590b130a968bfde09e3b32552a9f9405a64b48ea7d2c97031e53484",
+    "config": {
+      "TradeSymbols": "BTC,ETH",
+      "TradeValue": 50,
+      "DeviateValue": 20,
+      "IceValue": 20,
+      "LogInterval": 600,
+      "Interval": 5,
+      "MockTrading": false,
+      "MockTradingValue": 100000,
+      "Reset": false
+    }
+  },
+  "repaired_python_sha256": "e69cd71740493aefb0ea72d3d8aafcd2cd714ac456c24341b40c9f0f8964d165",
+  "causal_quote_receipts": {
+    "manifest_sha256": "d57932b126418588688b99d3bbc990e21f103c7e74272c398e72e5ab8b3254cb",
+    "quote_receipts": {
+      "BTC": {
+        "bounded_slice_sha256": "3178a2f6d4ec394fd34b5ba9f6171788703c340736baa46ca5dcfa7bdb26d526",
+        "etag": "\"3263428006c434a8dbf172d2e704a0be\"",
+        "full_file_content_length": "23501660",
+        "round74_prefix_quote_rows": 19431,
+        "round74_prefix_sha256": "5d20fde65e1868bae7387f13d7ea9a24b1164abf6121270997cc48163b79bbb1",
+        "rows": 132592,
+        "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2021/11/01/BTCUSDT.csv.gz"
+      },
+      "ETH": {
+        "bounded_slice_sha256": "172fc736aa4c04704400eaecc8e4e677fe9de2a31c952af3bdbf9fec658ae660",
+        "etag": "\"1cba1a699fd068c9037429d0d162c149\"",
+        "full_file_content_length": "22092718",
+        "round74_prefix_quote_rows": 19140,
+        "round74_prefix_sha256": "217a20a821e3f733054f51161041722522a5006bc367cdf39e98e36f37f5e857",
+        "rows": 125536,
+        "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2021/11/01/ETHUSDT.csv.gz"
+      }
+    },
+    "bracketing_issuer_filter_receipts": [
+      {
+        "url": "https://web.archive.org/web/20211014214606id_/https://fapi.binance.com/fapi/v1/exchangeInfo",
+        "sha256": "5ddf57c2d2693b18acb4bf3000d7cf917e35e28cf5807e38abe5e278814fee2b"
+      },
+      {
+        "url": "https://web.archive.org/web/20211113214732id_/https://fapi.binance.com/fapi/v1/exchangeInfo",
+        "sha256": "6fb38da3c0b67dd8042f5f938c5b5a83a5a2d26a8555dd9543c873b2d0408985"
+      }
+    ]
+  },
+  "maximum_quote_age_us": {
+    "BTC": 5424926,
+    "ETH": 8972192
+  },
+  "complete_loop": {
+    "start_utc": "2021-11-01T00:00:05+00:00",
+    "end_utc": "2021-11-01T02:00:00+00:00",
+    "polls": 1440,
+    "status_updates": 2880,
+    "funded_seed_wallet_usdt": 1000,
+    "end_wallet_usdt": 1000,
+    "last_positions": {
+      "BTC": 0,
+      "ETH": 0
+    },
+    "target_ranges": {
+      "BTC": {
+        "target_usdt_min": -5.0,
+        "target_usdt_max": 7.5
+      },
+      "ETH": {
+        "target_usdt_min": -8.0,
+        "target_usdt_max": 5.0
+      }
+    },
+    "order_dispatches": 0,
+    "ending_modeled_cash_delta": 0,
+    "ending_modeled_fees": 0,
+    "end_mechanism": "The infinite source loop was stopped when the 1,440th iteration reached its final Sleep at the inherited fixed window boundary."
+  },
+  "original_exact_controls": {
+    "eth_only": {
+      "error_type": "KeyError",
+      "error_name": "BTC",
+      "completed_market_calls": 1,
+      "order_dispatches": 0
+    },
+    "btc_eth_without_json_binding": {
+      "error_type": "NameError",
+      "error_name": "json",
+      "completed_market_calls": 0,
+      "order_dispatches": 0
+    }
+  },
+  "independent_target_ranges": {
+    "BTC": [
+      -5.0,
+      7.5
+    ],
+    "ETH": [
+      -8.0,
+      5.0
+    ]
+  },
+  "account_and_position_contract": {
+    "dated_binance_docs": {
+      "url": "https://web.archive.org/web/20211103091620id_/https://binance-docs.github.io/apidocs/futures/en/",
+      "sha256": "c5517aeb999a9e40a2066696c64cfbb2dd6a2fb9dd4de819ecd15ce070e230ad"
+    },
+    "fmz_raw_response": "https://www.fmz.com/syntax-guide/fun/market/exchange.getrawjson",
+    "fmz_flat_positions_and_contract": "https://www.fmz.com/bbs-topic/5447",
+    "historically_documented_zero_rows": "https://www.fmz.com/bbs-topic/6278",
+    "verified_repaired_shapes": [
+      "FMZ flat GetPosition and empty venue array",
+      "FMZ flat GetPosition and explicit native BOTH zero rows"
+    ],
+    "modeled_max_leverage_request": 20,
+    "position_reads_per_run": 1440,
+    "all_positions_flat_through_stop_check": true,
+    "order_IO_invoked": false
+  },
+  "default_24_market_status": "The two prior conditional ETH closes use the 24-symbol index with other orders inert. The current result contains no attributed default-basket fills and makes no claim about the historical production signer or original portfolio P&L.",
+  "scope": "Fixed prior November 1 two-hour feed, published five-second loop and economic settings, its explicit BTC,ETH parameter, one standard import, and a fresh modeled USDT-only 1,000 wallet with both positions flat. The quote model uses the last recorded BBO available at each poll and zero extra polling transport. The source intentionally disables its native backtest, so the offline host models the documented live API without external calls. Only the scoped zero-order outcome is scored."
+}

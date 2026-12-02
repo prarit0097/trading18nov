@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "round": 133,
+  "id": 4855,
+  "title": "FMZ Turtle Soup on the preselected August BTC quarter session",
+  "coverage": [
+    [
+      4855,
+      "Tested · configured BTC daily Turtle, zero orders",
+      "The unchanged Turtle Soup caller with an author-permitted BTC daily configuration ran all 28,799 August 1 polls using 51 confirmed UTC daily bars and issuer BBO. All 884,562 raw quote states stayed inside the author’s entry bounds. Separate exact-source controls exercised both opening and closing branches. No orders or inventory opened in the historical scope."
+    ]
+  ],
+  "results": [
+    {
+      "id": 4855,
+      "period": "2026-08-01 00:00:03–23:59:57 UTC",
+      "group": "FMZ / configured BTC daily Turtle Soup",
+      "market": "OKX BTC-USD-260925 inverse expiry",
+      "quote_currency": "BTC",
+      "exit": "No order or open position",
+      "interval": "3-second polling / D1 UTC completed bars",
+      "archive_interval": "OKX 50-level states and confirmed D1 OHLC",
+      "order_family": "Turtle breakout-fade limit orders",
+      "repairs": "Author-permitted BTC settings, original strategy logic, FMZ TA functions",
+      "trades": 0,
+      "unsettled": 0,
+      "gross_wins": 0,
+      "fee_wins": 0,
+      "net_wins": 0,
+      "gross": 0,
+      "fees": 0,
+      "after_fees": 0,
+      "execution": 0,
+      "funding": 0,
+      "net": 0,
+      "gross_dd": 0,
+      "fee_dd": 0,
+      "net_dd": 0,
+      "net_dd_pct": 0,
+      "realized_gross": 0,
+      "realized_after_fees": 0,
+      "realized_net": 0
+    }
+  ],
+  "scope": {
+    "selection": "The only alternate window was fixed in the time-stamped scratch protocol before downloading or inspecting August data. August 1 is the next public first-of-month date after the July candidate and uses the same daily timeframe and dated BTC quarter. The first applicable 3-second clock follows the first sampled book state.",
+    "authorization": "The source supports arbitrary pairs, venues and host periods and discusses 20-day Turtle levels. The supplied BSV dictionary is kept in the original executable. A runtime preamble adds the BTC/USD key, one decimal price and size, 0.1 size and tick settings and a USD 100 face value. These order parameters are unused in the historical no-order scope. The 20/10 bar gates, ATR, 3000 ms sleep and 15000 ms helper wait remain authored.",
+    "clock": "Issuer module 6 archive carries both timeMs and exchTimeMs. Ordering by the later of those two fields keeps each recorded state causal at every tested poll. The source archive has 39 file timestamp regressions and 404 exchange-later-than-archive rows, which are disclosed and resolved by the sort. Across all observed full book states independently, the minimum ask remains 343.0 USD above the low gate and the maximum bid remains 3918.1 USD below the high gate. This bound holds for any choice among observed states. Unobserved market states, actual original GetDepth latency and original deployment are outside the scope.",
+    "warmup": "51 distinct confirmed UTC daily bars for exact BTC-USD-260925 with no gaps. The independently pinned FMZ pure TA path excludes the final record for high/low. Its result on 51 completed records and on 51 completed records plus a forming record is identical, because both earlier 20-day windows produce the same extrema.",
+    "helper": "The original botvs_tools ZIP 5404 and its actual order helper were unavailable. Startup/account/time facades are disclosed. A positive one BTC flat account permitted the strategy to reach every entry check. The exact historical host traps all order-direction and order-helper calls. Mock fill responses are isolated to source branch controls. The July 1 configuration had positive triggers and retains an unresolved historical order and settlement lifecycle.",
+    "accounting": "Zero historical trades means zero realized trade P&L, costs and realized trade drawdown. Win rate and net per trade have no denominator. The BTC seed is a collateral fixture and may have unrelated mark movement if translated to US dollars."
+  },
+  "references": [
+    {
+      "name": "Pinned author strategy and supported periods",
+      "url": "https://www.fmz.com/strategy/157372"
+    },
+    {
+      "name": "Pinned FMZ numeric and TA bundle",
+      "url": "https://github.com/fmzquant/backtest_javascript/blob/fdf1a5fa55c800fcd3d796ab3c1c98e541d82345/backtest_javascript_wasm.js"
+    },
+    {
+      "name": "OKX archive modules and clocks",
+      "url": "https://www.okx.com/docs-v5/en/#public-data-rest-api-get-historical-market-data"
+    },
+    {
+      "name": "Issuer 51 confirmed D1 bars",
+      "url": "https://tr.okx.com/api/v5/market/history-candles?instId=BTC-USD-260925&bar=1Dutc&after=1785542400000&before=1781049600000&limit=60"
+    },
+    {
+      "name": "Issuer August 1 D1 candle",
+      "url": "https://tr.okx.com/api/v5/market/history-candles?instId=BTC-USD-260925&bar=1Dutc&after=1785628800000&before=1785456000000&limit=3"
+    }
+  ],
+  "verification": {
+    "inputs": [
+      "preceding-daily.json",
+      "session-daily.json",
+      "issuer-book-receipt.json",
+      "BTC-USD-260925.OK.csv.gz"
+    ],
+    "commands": [
+      "python -B issuer_gate.py SCRATCH",
+      "node native.cjs SCRATCH PINNED_4855_MARKDOWN PINNED_FMZ_HOST_JS"
+    ],
+    "file_sha256": {
+      "protocol.md": "9e64c1a7700ae20d05886def564e10ff622638c264843499cfcbbb693c742aa8",
+      "issuer_gate.py": "c1ae633fe4c0919c74cac5f16bab136595c6f16742dfb432aaca8117785fac3f",
+      "native.cjs": "ffcbd0ccd7d0495f30027e92e7d003c650c829fbbf055049ad614fc55ed37f77",
+      "issuer-gate-proof.json": "7a56151200935b9e8de5043c48eae39b58b7a81860c40ff7c0df1946b0fa35cb",
+      "native-proof.json": "08f62537fec4a13a15989816a18f488c504d8cfff56caf725c9bb917e982bc09",
+      "preceding-daily.json": "8a3aaa80db4b29dff99ed97f5fd4879bdf95465bde0ff1d7aa8a8374e78d03b6",
+      "session-daily.json": "5ce712a438e171ed131264a4280c8dcd5cb311a3ce55f6a3b1319b8bc4ed29e3",
+      "issuer-book-receipt.json": "e18332747acb7b028c2e506f45a21a931edaa2ad5d7a7ea8a35a47867ee3afc5",
+      "BTC-USD-260925.OK.csv.gz": "5296f27da442ef4b57771fcbad8573e74f8d534f711594256cc897bd2640d751"
+    }
+  },
+  "market_evidence": {
+    "source_book_sha256": "5296f27da442ef4b57771fcbad8573e74f8d534f711594256cc897bd2640d751",
+    "raw_snapshot_rows": 884562,
+    "scope_utc": [
+      "2026-08-01T00:00:03Z",
+      "2026-08-01T23:59:57Z"
+    ],
+    "confirmed_d1_warmup": 51,
+    "source_gate": {
+      "ask_at_or_below": 62256.0,
+      "bid_at_or_above": 67394.4
+    },
+    "min_ask": {
+      "price": 62599.0,
+      "archive_ms": 1785609075096,
+      "exchange_ms": 1785609075094,
+      "size": 3.5
+    },
+    "max_bid": {
+      "price": 63476.3,
+      "archive_ms": 1785574669153,
+      "exchange_ms": 1785574669151,
+      "size": 7.5
+    },
+    "all_states_pass_sides_bound": true,
+    "raw_invalid_snapshots": 0,
+    "archive_order": {
+      "first_archive_ms": 1785542400062,
+      "last_archive_ms": 1785628799971,
+      "max_consecutive_archive_gap_ms": 10121,
+      "file_clock_regressions": 39,
+      "max_file_clock_regression_ms": 53,
+      "exchange_later_than_archive_rows": 404,
+      "max_archive_minus_exchange_ms": 189
+    },
+    "polls": 28799,
+    "eligible_gates": 0,
+    "archive_exchange_age_ms_max": [
+      9831,
+      9832
+    ],
+    "polls_with_both_clocks_fresh_seconds": {
+      "5": 28629,
+      "10": 28799
+    },
+    "source_note": "Full quoted states with archive and exchange timestamp fields. Availability is the later field. No actual FMZ latency or private book assumed. Both completed-record and extra forming-day-record extrema are equal; native TA excludes the final record."
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "round": 133,
+  "coverage": [
+    [
+      4807,
+      "Pending · paired successor-market quote archive access checked",
+      "The prespecified HTX and OKX BTC/USDT follow-up lacked paired books. The OKX and older fallback recorder probes were rate-limited. OKX documents a typical T+3 issuer depth release, and HTX documents live depth. The original BTC/CNY feeds and both order lifecycles remain unverified."
+    ],
+    [
+      5141,
+      "Pending · original helper and inventory stream required at startup",
+      "The pinned source imports both unpublished wrapper modules before starting. Its hedge gate depends on fresh small-venue balances and persisted SQLite inventory, not order-book prices. No authored single-venue BTC/ETH mode or matching account history was recovered."
+    ]
+  ],
+  "results": [],
+  "4807": {
+    "probe_scope": "Read only the first four bytes of the documented public CSV gzip object using a bounded range request. A gzip header does not establish complete quote coverage. No full tape or replay was attempted after the provider rate limit.",
+    "protocol": "Prespecified venue configuration of HTX and OKX BTC/USDT spot. UTC December 1, 2026 00:00 through 00:16. Preserve published strategy parameters and the previous funded balance fixture. A zero order result requires native causal market inputs and completion of both source gates. A triggered case requires separately verified lifecycle.",
+    "market_archive_probes": [
+      {
+        "url": "https://datasets.tardis.dev/v1/huobi/quotes/2026/12/01/BTCUSDT.csv.gz",
+        "status": 206,
+        "magic": "1f8b0800",
+        "etag": "\"b8126c9fb7a71d29b2a84e1309446807\""
+      },
+      {
+        "url": "https://datasets.tardis.dev/v1/okex/quotes/2026/12/01/BTC-USDT.csv.gz",
+        "status": 429,
+        "retry_after": "2452318"
+      },
+      {
+        "url": "https://datasets.tardis.dev/v1/huobi/quotes/2020/01/01/BTCUSDT.csv.gz",
+        "status": 429,
+        "retry_after": "2452310"
+      },
+      {
+        "url": "https://datasets.tardis.dev/v1/okex/quotes/2020/01/01/BTC-USDT.csv.gz",
+        "status": 429,
+        "retry_after": "2452301"
+      }
+    ],
+    "provider_docs": [
+      "https://docs.tardis.dev/historical-data-details/huobi",
+      "https://docs.tardis.dev/historical-data-details/okex"
+    ],
+    "prior_original_market_report": "../fmz-native-round78-4807-cny-book-fees.json",
+    "issuer_alternatives": [
+      {
+        "source": "https://www.okx.com/docs-v5/en/#public-data-rest-api-get-historical-market-data",
+        "finding": "OKX specifies typical T+3 publication for order book modules 4, 5 and 6. The December 1, 2026 UTC spot archive was within that publication lag at the December 2 check."
+      },
+      {
+        "source": "https://huobiapi.github.io/docs/spot/v1/en/",
+        "finding": "The documented public depth endpoint supplies a current snapshot. The historical trade and candle routes do not provide the historical order book sequence."
+      }
+    ]
+  },
+  "5141": {
+    "pinned_markdown_sha256": "7ad9ece11b07d423ba777d502ed1f5a029e4282a498784b33fe3b67b2ac7911b",
+    "original_python_compile": {
+      "type": "TabError",
+      "line": 53
+    },
+    "imports": [
+      "api",
+      "Huobiapi"
+    ],
+    "cycle_reads_balance_before_delta": true,
+    "gate": "Current available-plus-frozen balance minus persisted balance, rounded to five places.",
+    "quote_only_test_supported": false,
+    "scope": "Indentation normalization is used for structural inspection only. Original venue wrappers, joined account and SQLite observations and acknowledged hedges remain missing.",
+    "prior_adapter_report": "../round112-5141/round112-5141-issuer-order-boundary.json"
+  }
+}
