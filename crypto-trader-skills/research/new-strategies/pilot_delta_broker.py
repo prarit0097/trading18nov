@@ -181,6 +181,7 @@ class DeltaPilotBroker:
             require(db.execute("SELECT account FROM owner WHERE id=1").fetchone()==(account,),
                     "Receipts belong to another account")
             db.execute("CREATE TABLE IF NOT EXISTS attempts (id TEXT PRIMARY KEY, request TEXT NOT NULL)")
+            db.execute("CREATE TABLE IF NOT EXISTS local_refusals (id TEXT PRIMARY KEY, batch_id TEXT NOT NULL)")
             db.execute("CREATE TABLE IF NOT EXISTS children (id TEXT PRIMARY KEY, parent TEXT NOT NULL, product INTEGER NOT NULL)")
 
     def db(self):
@@ -206,7 +207,7 @@ class DeltaPilotBroker:
         midnight=int(datetime.fromtimestamp(begin,zone).replace(hour=0,minute=0,second=0,microsecond=0).timestamp()*1e6)
         since=int(batch["start"])*1_000_000-1
         await demo(call)
-        before, markets=await asyncio.gather(private(call,since,midnight),asyncio.gather(*(market(call,s) for s in SYMBOLS)))
+        before, markets=await asyncio.gather(private(call,since,midnight),asyncio.gather(*(self.market_snapshot(call,s) for s in SYMBOLS)))
         after=await private(call,since,midnight)
         await demo(call)
         end=self.clock()
@@ -243,6 +244,53 @@ class DeltaPilotBroker:
                     available=str(min(D(usd["available_balance"]),D(first_usd["available_balance"]))),
                     legs=legs,commands=status)
 
+    market_snapshot = staticmethod(market)
+
+    @staticmethod
+    def validate_entry_order(o, c):
+        require(o["order_type"]=="limit_order" and o["time_in_force"]=="gtc" and
+                o.get("post_only") is not False and D(o["limit_price"])==D(c["limit"])
+                and D(o["bracket_stop_loss_price"])==D(c["bracket_stop_loss_price"])
+                and D(o["bracket_take_profit_price"])==D(c["bracket_take_profit_price"])
+                and (o.get("meta_data") or {}).get("bracket_stop_trigger_method",
+                    o.get("bracket_stop_trigger_method"))=="mark_price","Attached price/trigger mismatch")
+
+    @staticmethod
+    def validate_entry_fill(f, entry, pid):
+        require(integer(f["size"])>0 and f["role"]=="maker" and f["product_id"]==pid and f["side"]==entry["side"]
+                and (D(str(f["price"]))-D(entry["limit_price"]))*signed(entry["side"])<=0,
+                "Entry execution deviates from confirmed passive intent")
+
+    async def prepare_entry(self, call, batch, c, v):
+        s=c["symbol"]
+        leg=v["legs"][s]
+        term=batch["terms"][s]
+        pid=term["product_id"]
+        now=self.clock()
+        require(self.permission==(batch["candidate"],batch["version"]) and not any(x["kind"]=="entry" and x["symbol"]==s for x in batch["commands"]) and not v["foreign_activity"]
+                and v["daily_postings_linked"] and leg["entry_state"]=="absent" and leg["position"]==0
+                and c["size"]==3 and c["side"]==term["side"] and c["limit"]==term["limit"]
+                and c["post_only"] is True and c["reduce_only"] is False and c["time_in_force"]=="gtc"
+                and c["order_type"]=="limit" and c["bracket_stop_loss_price"]==term["stop"]
+                and c["bracket_take_profit_price"]==term["target"] and c["bracket_stop_trigger_method"]=="mark_price"
+                and c["cancel_at"]==c["dispatch_before"]==batch["expiry"] and now<batch["expiry"],
+                "Expired, unapproved or altered entry")
+        pending=[sym for sym in SYMBOLS if not any(x["kind"]=="entry" and x["symbol"]==sym for x in batch["commands"])]
+        for sym in pending:
+            require(Pilot.terms(batch["quotes"][sym],v["markets"][sym],D(str(now)))==batch["terms"][sym],
+                    "Approved market terms changed")
+        require(sum(D(batch["terms"][sym]["margin"]) for sym in pending)<=D(v["available"])*D(".8")
+                and sum(D(t["risk"]) for t in batch["terms"].values())+D(v["daily_loss"])<=30,
+                "Private margin/risk budget changed")
+        for sym in set(SYMBOLS)-set(pending):
+            other=v["legs"][sym]
+            require(other["attributable"] and not other["exited"] and other["entry_state"] in ("filled","open")
+                    and Pilot.protected(batch,sym,batch["terms"][sym],other),"Earlier pilot leg changed")
+        return dict(product_id=pid,client_order_id=c["id"],size=3,side=c["side"],order_type="limit_order",
+                  limit_price=c["limit"],time_in_force="gtc",post_only=True,reduce_only=False,
+                  bracket_stop_loss_price=term["stop"],bracket_take_profit_price=term["target"],
+                  bracket_stop_trigger_method="mark_price")
+
     def _owned(self,batch,markets,positions,opened,closed,fills):
         cmds=batch["commands"]
         ids={c["id"]:c for c in cmds}
@@ -264,12 +312,7 @@ class DeltaPilotBroker:
                     and o.get("reduce_only") is (c["kind"]=="close"),"Order does not match durable intent")
             require(cid not in linked,"Repeated venue client ID")
             if c["kind"]=="entry":
-                require(o["order_type"]=="limit_order" and o["time_in_force"]=="gtc" and
-                        o.get("post_only") is not False and D(o["limit_price"])==D(c["limit"])
-                        and D(o["bracket_stop_loss_price"])==D(c["bracket_stop_loss_price"])
-                        and D(o["bracket_take_profit_price"])==D(c["bracket_take_profit_price"])
-                        and (o.get("meta_data") or {}).get("bracket_stop_trigger_method",
-                            o.get("bracket_stop_trigger_method"))=="mark_price","Attached price/trigger mismatch")
+                self.validate_entry_order(o,c)
             else:
                 require(o["order_type"]=="market_order","Exit type mismatch")
             linked[cid]=o;recognized.add(k)
@@ -280,6 +323,11 @@ class DeltaPilotBroker:
         for f in episode:
             fills_by.setdefault(str(f["order_id"]),[]).append(f)
         with closing(self.db()) as db, db:
+            unsent={r[0] for r in db.execute("SELECT id FROM local_refusals WHERE batch_id=? AND "
+                    "NOT EXISTS (SELECT 1 FROM attempts WHERE attempts.id=local_refusals.id)",(batch["id"],))}
+            require(unsent.isdisjoint(linked),"Locally unsent action has an exchange order")
+            for cid in unsent.intersection(ids):
+                statuses[cid]="absent"
             for s in SYMBOLS:
                 pid=markets[s]["product_id"]
                 parent=order_id(batch["id"],"entry",s,0)
@@ -289,12 +337,10 @@ class DeltaPilotBroker:
                 qty=integer(position.get("size",0))
                 entry_fills=fills_by.get(str(entry["id"]),[]) if entry else []
                 for f in entry_fills:
-                    require(integer(f["size"])>0 and f["role"]=="maker" and f["product_id"]==pid and f["side"]==entry["side"]
-                            and (D(str(f["price"]))-D(entry["limit_price"]))*signed(entry["side"])<=0,
-                            "Entry execution deviates from confirmed passive intent")
+                    self.validate_entry_fill(f,entry,pid)
                 filled=sum(integer(f["size"]) for f in entry_fills)
                 first=min((stamp(f["created_at"]) for f in entry_fills),default=None)
-                state="unknown" if parent in ids else "absent"
+                state="unknown" if parent in ids and parent not in unsent else "absent"
                 terminal=None
                 if entry:
                     state={"open":"open","pending":"open","closed":"filled","cancelled":"cancelled","rejected":"rejected"}[entry["state"]]
@@ -366,7 +412,16 @@ class DeltaPilotBroker:
     def dispatch(self, command):
         require(self.write and self.batch is not None and self.batch_id==self.batch["id"],
                 "Demo dispatch disabled or missing exact batch binding")
-        return self.run(partial(self._dispatch,command=command,batch=self.batch))
+        try:
+            return self.run(partial(self._dispatch,command=command,batch=self.batch))
+        except Exception:
+            # All venue mutations commit an attempt before sending. A local validation
+            # failure can therefore be proved unsent, while a lost venue reply stays unknown.
+            with closing(self.db()) as db,db:
+                db.execute("INSERT OR IGNORE INTO local_refusals SELECT ?,? WHERE NOT EXISTS "
+                           "(SELECT 1 FROM attempts WHERE id=?)",
+                           (command["id"],self.batch_id,command["id"]))
+            raise
 
     async def _dispatch(self,call,*,command,batch):
         c=command
@@ -382,30 +437,7 @@ class DeltaPilotBroker:
         require(pid==c["product_id"]==v["markets"][s]["product_id"],"Changed product binding")
         name="place_order"
         if kind=="entry":
-            now=self.clock()
-            require(self.permission==(batch["candidate"],batch["version"]) and not prior and not v["foreign_activity"]
-                    and v["daily_postings_linked"] and leg["entry_state"]=="absent" and leg["position"]==0
-                    and c["size"]==3 and c["side"]==term["side"] and c["limit"]==term["limit"]
-                    and c["post_only"] is True and c["reduce_only"] is False and c["time_in_force"]=="gtc"
-                    and c["order_type"]=="limit" and c["bracket_stop_loss_price"]==term["stop"]
-                    and c["bracket_take_profit_price"]==term["target"] and c["bracket_stop_trigger_method"]=="mark_price"
-                    and c["cancel_at"]==c["dispatch_before"]==batch["expiry"] and now<batch["expiry"],
-                    "Expired, unapproved or altered entry")
-            pending=[sym for sym in SYMBOLS if not any(x["kind"]=="entry" and x["symbol"]==sym for x in batch["commands"])]
-            for sym in pending:
-                require(Pilot.terms(batch["quotes"][sym],v["markets"][sym],D(str(now)))==batch["terms"][sym],
-                        "Approved market terms changed")
-            require(sum(D(batch["terms"][sym]["margin"]) for sym in pending)<=D(v["available"])*D(".8")
-                    and sum(D(t["risk"]) for t in batch["terms"].values())+D(v["daily_loss"])<=30,
-                    "Private margin/risk budget changed")
-            for sym in set(SYMBOLS)-set(pending):
-                other=v["legs"][sym]
-                require(other["attributable"] and not other["exited"] and other["entry_state"] in ("filled","open")
-                        and Pilot.protected(batch,sym,batch["terms"][sym],other),"Earlier pilot leg changed")
-            args=dict(product_id=pid,client_order_id=c["id"],size=3,side=c["side"],order_type="limit_order",
-                      limit_price=c["limit"],time_in_force="gtc",post_only=True,reduce_only=False,
-                      bracket_stop_loss_price=term["stop"],bracket_take_profit_price=term["target"],
-                      bracket_stop_trigger_method="mark_price")
+            args=await self.prepare_entry(call,batch,c,v)
         elif kind=="close":
             rem=leg["filled"]-leg["exited"]
             require(leg["entry_state"] in ("filled","cancelled") and leg["attributable"]

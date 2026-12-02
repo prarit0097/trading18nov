@@ -1,6 +1,6 @@
 # Delta demo strategy research · 3 December 2026 IST
 
-The target is three independently constructed strategies with repeatable, after-cost performance on the Delta demo account. The five completed design rounds contain 15 candidates. No candidate has demonstrated that result. The project defines originality by its dated rule, source code and comparison with the studied catalogue. Unpublished strategies and all possible market rules cannot be enumerated. An observed win rate is sample evidence; any claim about future profitability needs new observations.
+The target is three independently constructed strategies with repeatable, after-cost performance on the Delta demo account. Nine research rounds have evaluated 21 candidate rules or policies. No candidate has demonstrated repeatable positive net P&L on the demo account. The December 2 20:30 UTC account-study checkpoint had zero new verified paper fills. The project defines originality by its dated rule, source code and comparison with the studied catalogue. Unpublished strategies and all possible market rules cannot be enumerated. An observed win rate is sample evidence; any claim about future profitability needs new observations.
 
 ## What the experiments establish
 
@@ -20,7 +20,7 @@ The December capture logs public books, marks, displayed contract sizes, exchang
 
 Each experiment retains its failed cases. Rules selected after seeing a period need independent future evidence. The gate for claiming profitability, the smaller controlled demo test that measures execution quality, and the account's hard exposure limits serve different purposes. Before submitting a bounded demo experiment, require a registered experimental rule and fresh four-symbol signal, verified india_testnet account, flat inventory, current per-product terms and leverage, authorized combined margin and daily loss, protected partial fills, owned-order cancellation at expiry and timed reduce-only exits. A risk preflight alone does not constitute a test result.
 
-[Workbook with all 15 candidates](strategy-research.xlsx) · [Original workbook analysis](../workbook-analysis-2026-12-03.md) · [Passive fill diagnosis](passive-diagnosis.md) · [Book audit](book-audit.md) · [Basket repeat results](basket-repeat.json)
+[Workbook with all 21 candidates](strategy-research.xlsx) · [Original workbook analysis](../workbook-analysis-2026-12-03.md) · [Passive fill diagnosis](passive-diagnosis.md) · [Book audit](book-audit.md) · [Basket repeat results](basket-repeat.json)
 
 ## Ten-minute friction and forward observations
 
@@ -30,7 +30,7 @@ The first v2 forward placement had eight proposals across two rules. No eligible
 
 ## External futures positioning and cross-venue quotes
 
-Round 6 brought the tested count to 18 candidates. Its three external positioning rules used the two source workbooks, 204 verified Binance archives and four Delta testnet markets. The independent tally reconciled 35 simulated four-coin baskets and 140 legs. Large-trader divergence earned $0.041 in July and $5.35 in August at base costs. July's result became a $5.54 loss under higher costs. In September all 216 proposals exceeded the margin budget even at 5x leverage. No strategy has yet qualified. The companion workbook covers rounds 1–5; the next three candidates and their cost and coverage breakdowns are in the [round 6 results](round6-report.md).
+Round 6 brought the tested count to 18 candidates. Its three external positioning rules used the two source workbooks, 204 verified Binance archives and four Delta testnet markets. The independent tally reconciled 35 simulated four-coin baskets and 140 legs. Large-trader divergence earned $0.041 in July and $5.35 in August at base costs. July's result became a $5.54 loss under higher costs. In September all 216 proposals exceeded the margin budget even at 5x leverage. No strategy has yet qualified. The companion workbook includes the three positioning candidates. Their cost and coverage breakdowns are in the [round 6 results](round6-report.md).
 
 A separate cross-venue check matched 17 symbol observations at six prospective-capture decision times. Just one timestamp had observations on all four coins. SOL's demo premium persisted through all three observable ten-minute exits, which each lost 22–26 basis points after modeled costs. There were zero simultaneous four-coin opportunities above the registered diagnostic cost allowance. [Cross-venue evidence](crossvenue-observations.md)
 
@@ -54,3 +54,13 @@ On the 64 previously settled round 5–7 basket observations, all four direction
 Round 9 reviewed 22 actual US CPI and jobs releases from the publisher's archives. The first five-minute market move exceeded its prior-week control on 12 of 16 observable paired dates. Trading the subsequent continuation produced four settled modeled baskets and a $4.55 net loss. One exit was unresolved. [Event-study coverage and controls](round9-report.md)
 
 The exchange distinguishes the publication timestamp of a best quote from its last book-change timestamp and documents republication of unchanged L1 quotes. A sensitivity analysis admitted unchanged prices and sizes only after two fresh, matching publications on a continuous stream, with the last book update at most 15 seconds old. This expanded the five-minute-grid sample from one complete ten-minute interval to four. All 16 directions still lost in every interval. This check keeps the original rule and private order permissions intact. [Quote clock sensitivity](executable_heartbeat.md) · [Delta public-feed documentation](https://docs.delta.exchange/#ob_l1)
+
+## Prospective studies after round 7
+
+Round 8 registered a two-sided passive basket with a passive profit exit and a mandatory ten-minute taker fallback. Historical November records had no individual trade prints to verify passive execution. The first eligible December forward clock recorded fresh message receipts but insufficiently recent BTC and ETH book changes under the original rule. Zero baskets entered at that boundary. [Dual-passive forward report](round8-readout.md)
+
+The external positioning observer began 18 scheduled live decision checks at 20:30 UTC through 21:55 UTC, with public source receipts stored separately. All 16 external input responses were obtained before the first decision. XRP's preceding Delta candle had zero volume and three decision books exceeded the freshness allowance. No signal or order resulted. The proposed first on-account test of large-trader divergence is separate from the passive study. It requires independently verified signal directions, a price-capped immediate-or-cancel entry, attached mark brackets and a shared account lock. [Live source verification](round6_live-report.md) · [Account study registration](round6-execution-study.md)
+
+The first 12 passive decision slots have finished. Seven subsequent operational placements checked after the original adapter was ready had no four-symbol peer-dip batch. In the first sealed archive 39 proposed individual orders had complete public print windows. One accumulated at least three visible trade-through contracts; none represented a private order. Neither new account study had an admitted cohort at the checkpoint. [First-window receipts](first-forward-window.json)
+
+At the second R8 forward clock, all four quotes passed the initial budget and the first ETH book gap appeared after two seconds. Strict fill evidence was zero up to that gap. The remaining exposure path is unknown. The original capture ended before its possible ten-minute deadline. The workbook records one unresolved observation and leaves its net P&L blank.

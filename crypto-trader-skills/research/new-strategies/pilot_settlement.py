@@ -77,7 +77,7 @@ async def evidence(call, batch):
     return second
 
 
-def leg_report(s,b,attempts,children,private):
+def leg_report(s,b,attempts,children,private, *, ioc=False):
     wallets,positions,open_orders,history,fills,cash=private
     usd,=(w for w in wallets if w["asset_symbol"]=="USD")
     owner,asset=usd["user_id"],usd["asset_id"]
@@ -115,9 +115,19 @@ def leg_report(s,b,attempts,children,private):
     parent=by_client[entry]
     entry_oid=str(parent["id"])
     p=b["terms"][s]
-    require(parent["order_type"]=="limit_order" and parent["side"]=="buy" and
-            attempts[entry]["post_only"] is True and number(parent["limit_price"])==number(p["limit"]),
-            "Entry price or type mismatch")
+    side=p["side"]
+    require(side in ("buy","sell") and parent["order_type"]=="limit_order" and parent["side"]==side and
+            number(parent["limit_price"])==number(p["limit"]), "Entry side or limit mismatch")
+    if ioc:
+        req=attempts[entry]
+        require(req["time_in_force"]==parent["time_in_force"]=="ioc" and req["post_only"] is False and
+                parent.get("post_only") is not True and number(req["limit_price"])==number(p["limit"])
+                and number(parent["bracket_stop_loss_price"])==number(p["stop"])
+                and number(parent["bracket_take_profit_price"])==number(p["target"])
+                and (parent.get("meta_data") or {}).get("bracket_stop_trigger_method",parent.get("bracket_stop_trigger_method"))=="mark_price",
+                "Unknown IOC order terms")
+    else:
+        require(side=="buy" and attempts[entry]["post_only"] is True,"Invalid original passive buy")
     tracked={str(o["id"]) for o in by_client.values()}
     for o in orders:
         oid=str(o["id"])
@@ -137,8 +147,9 @@ def leg_report(s,b,attempts,children,private):
         oid=str(f["order_id"])
         require(f.get("user_id",owner)==owner and f.get("settling_asset_id")==asset and
                 integer(f["size"])>0 and number(f["price"])>0 and number(f["commission"]).is_finite() and
-                ((oid==entry_oid and f["side"]=="buy" and f["role"]=="maker" and
-                  number(f["price"])<=number(p["limit"])) or (oid in exits and f["side"]=="sell")),
+                ((oid==entry_oid and f["side"]==side and f["role"]==("taker" if ioc else "maker") and
+                  (number(f["price"])-number(p["limit"]))*(1 if side=="buy" else -1)<=0)
+                 or (oid in exits and f["side"]==opposite(side))),
                 "Foreign execution or wrong asset/side")
         totals[oid]+=integer(f["size"])
     require(all(totals[str(o["id"])]==integer(o["size"])-integer(o["unfilled_size"]) for o in orders),
@@ -155,7 +166,7 @@ def leg_report(s,b,attempts,children,private):
     postings=[(str((t.get("meta_data") or {}).get("fill_uuid")),-number(t["amount"]))
               for t in tx if t["transaction_type"]=="commission"]
     require(len(fees)==len(owned_fills)==len(postings) and dict(postings)==fees,"Fee-to-fill linkage incomplete")
-    trade=dict(order_id=entry_oid,contracts=n,position="long",product_id=pid,contract_value=str(VALUES[s]))
+    trade=dict(order_id=entry_oid,contracts=n,position="long" if side=="buy" else "short",product_id=pid,contract_value=str(VALUES[s]))
     row=reconcile_trade(trade,owned_fills,cash,positions,entry_contracts={entry_oid:n})
     require(row["status"]=="closed" and set(row["fill_ids"])=={f["id"] for f in owned_fills},
             "Fill, cashflow or funding reconciliation incomplete")

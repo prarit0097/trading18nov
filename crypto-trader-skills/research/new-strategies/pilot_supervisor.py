@@ -17,6 +17,9 @@ VERSION = PINNED["passive_quotes"]
 PRIVATE = Path("F:/Trade-research-scratch/triad-forward")
 LEDGER = PRIVATE / "round3/passive-forward-v2.sqlite"
 DIRECTORY = PRIVATE / "execution-study-v1"
+ACCOUNT_MUTEX = PRIVATE / "execution-account"
+IOC_DIRECTORY = PRIVATE / "round6-execution-study-v1"
+IOC_JOURNAL = IOC_DIRECTORY / "lifecycle.sqlite"
 JOURNAL = DIRECTORY / "lifecycle.sqlite"
 RECEIPTS = DIRECTORY / "receipts.sqlite"
 
@@ -122,7 +125,7 @@ def run(transport, mode, slot, allow_adjustment=False):
         notify(status=report["status"],slot=report.get("slot"),reasons=report["reasons"])
         return
     DIRECTORY.mkdir(parents=True,exist_ok=True)
-    with exclusive(DIRECTORY/"supervisor"):
+    with exclusive(ACCOUNT_MUTEX), exclusive(DIRECTORY/"supervisor"):
         prior = previous(JOURNAL)
         if prior:
             require(prior["account"]==owner and prior["candidate"]==RULE and prior["version"]==VERSION,
@@ -135,6 +138,8 @@ def run(transport, mode, slot, allow_adjustment=False):
             if mode == "recover":
                 notify(status="no_private_trial_to_recover")
                 return
+            other=previous(IOC_JOURNAL)
+            require(other is None or other["phase"]=="complete","Other registered study needs recovery")
             require(not (DIRECTORY/"ENTRY_HOLD").exists() and all(p.is_file() for p in HOLDS),
                     "Pilot held or older campaign holds missing")
             d,p,digest = newest(LEDGER)

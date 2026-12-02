@@ -1,5 +1,5 @@
 """Regression tests covering the user-facing demo pilot command. All private calls are injected."""
-from contextlib import ExitStack, redirect_stdout
+from contextlib import ExitStack, closing, redirect_stdout
 from datetime import datetime, timezone
 from io import StringIO
 from pathlib import Path
@@ -28,7 +28,7 @@ class TestRunner(TestCase):
             legs={s:dict(side="buy",contracts=3,post_only=True,limit=str(p))
                   for s,p in zip(SYMBOLS,self.fx.prices)},reasons=[])
         ctx.enter_context(patch.multiple(runner,DIRECTORY=root,JOURNAL=root/"journal.sqlite",
-            RECEIPTS=root/"receipts.sqlite",HOLDS=(root/"old_hold",)))
+            RECEIPTS=root/"receipts.sqlite",ACCOUNT_MUTEX=root/"mutex",IOC_JOURNAL=root/"ioc.sqlite",HOLDS=(root/"old_hold",)))
         (root/"old_hold").touch()
         ctx.enter_context(patch.object(runner,"newest",return_value=({"slot":self.slot},{},self.digest)))
         ctx.enter_context(patch.object(runner,"original",return_value=None))
@@ -61,6 +61,15 @@ class TestRunner(TestCase):
         self.report["review_expires_at"]=NOW
         with self.assertRaises(ValueError): runner.run(self.fx,"arm",self.slot)
         with self.assertRaises(ValueError): runner.run(self.fx,"arm",self.slot+300)
+        self.assertFalse(self.fx.writes)
+
+    def test_foreign_study_journal_blocks_new_cohort(self):
+        import sqlite3, json
+        with closing(sqlite3.connect(runner.IOC_JOURNAL)) as db, db:
+            db.execute("CREATE TABLE batches (state TEXT)")
+            db.execute("INSERT INTO batches VALUES(?)",(json.dumps(dict(phase="rollback")),))
+        with self.assertRaisesRegex(ValueError,"Other registered study"):
+            runner.run(self.fx,"arm",self.slot)
         self.assertFalse(self.fx.writes)
 
     def test_empty_recover_and_missing_hold(self):

@@ -91,6 +91,15 @@ def exclusive(path):
 
 
 class Pilot:
+    seconds_from_slot_to_expiry = 120
+
+    @staticmethod
+    def eligible_price(side,limit,bid,ask,market,now):
+        return limit < ask if side == "buy" else limit > bid
+
+    def bind_study(self,state):
+        """Dedicated study coordinators may attach a verified source registration."""
+
     def __init__(self, journal, broker, *, account, permission=None, clock=time):
         self.path = Path(journal)
         self.broker = broker
@@ -128,8 +137,8 @@ class Pilot:
         require(set(view["legs"]) == set(SYMBOLS), "Incomplete ownership receipt")
         return view,received
 
-    @staticmethod
-    def terms(quote, market, now):
+    @classmethod
+    def terms(cls, quote, market, now):
         side, limit = quote["side"], number(quote["limit"])
         require(side in ("buy", "sell") and quote.get("contracts") == 3 and
                 type(quote["contracts"]) is int, "Require signed three-contract quote")
@@ -141,7 +150,7 @@ class Pilot:
                 and 0 <= number(now)-number(market["timestamp"]) <= FRESH, "Market or leverage unverified")
         require(tick > 0 and limit > 0 and limit%tick == 0 and value == VALUES[quote["symbol"]]
                 and 0 < bid < ask and (ask-bid)/bid <= D(".003") and
-                (limit < ask if side == "buy" else limit > bid), "Invalid or marketable quote")
+                cls.eligible_price(side,limit,bid,ask,market,now), "Ineligible limit price or book")
         s = signed(side)
         def rounded(p, up):
             return (p/tick).to_integral_value(rounding=ROUND_CEILING if up else ROUND_FLOOR)*tick
@@ -179,7 +188,7 @@ class Pilot:
                 for x in (batch_id,candidate,version,self.account)), "Invalid pilot identity or clock")
         require(set(quotes)==set(SYMBOLS) and all(k==v["symbol"] for k,v in quotes.items()),
                 "Exactly four distinct registered symbols required")
-        require(type(expires_at) is int and all(q.get("scheduled_slot",expires_at-120)+120==expires_at
+        require(type(expires_at) is int and all(q.get("scheduled_slot",expires_at-self.seconds_from_slot_to_expiry)+self.seconds_from_slot_to_expiry==expires_at
                 for q in quotes.values()), "Inconsistent shared scheduled expiration")
         with exclusive(self.path), self.connect() as db:
             for (encoded,) in db.execute("SELECT state FROM batches"):
@@ -197,6 +206,7 @@ class Pilot:
             state=dict(id=batch_id,account=self.account,candidate=candidate,version=version,
                        quotes=quotes,start=now,registered_expiry=expires_at,
                        expiry=min(expires_at,now+TTL),phase="entry",commands=[],seen={})
+            self.bind_study(state)
             view,now=self.snapshot(state,now)
             require(all(x["entry_state"]=="absent" and x["filled"]==x["exited"]==x["position"]==0
                         and not x["brackets"] and x["attributable"] is True for x in view["legs"].values()),

@@ -108,6 +108,14 @@ class BrokerTests(unittest.TestCase):
         names=[q[1]["client_order_id"] for q in self.f.writes]
         self.assertEqual(len(set(names)),2)
 
+    def test_pretransmission_veto_leaves_provably_unsubmitted_batch(self):
+        async def refuse(*args):
+            raise ValueError("Recheck veto")
+        self.b.prepare_entry=refuse
+        with self.assertRaises(ValueError): self.p.step("slot",NOW)
+        state=self.p.step("slot",NOW)
+        self.assertEqual((state["phase"],self.f.writes),("complete",[]))
+
     def test_missing_terminal_is_unknown(self):
         s=self.p.step("slot",NOW)
         self.f.open.clear()
