@@ -1,0 +1,813 @@
+{
+  "round": 145,
+  "ids": [
+    6162,
+    6163
+  ],
+  "coverage": [
+    [
+      6162,
+      "Pending · alternate public BTC fixing-window trade tape available",
+      "Bybit spot archive recovered 16,345 unique prints in the nominal window and matches issuer minute volume and turnover. The 60,000 recheck strike lies inside the trade range. The minute-close mean and trade VWAP imply opposite branches. No actual product fixing, booking or credit was recovered."
+    ],
+    [
+      6163,
+      "Pending · alternate public ETH fixing-window trade tape available",
+      "Bybit spot archive recovered 12,519 unique prints below the 1,700 strike and matches issuer minute volume and turnover. The observed spot bounds corroborate the frozen quote retaining ETH. No actual issuer fixing, accepted order, applied charges or final credit was recovered."
+    ]
+  ],
+  "results": [],
+  "trade_archive_documentation": "https://www.cryptohftdata.com/datasets/bybit-trades-data",
+  "source_scope": "Provider documents live venue spot executions in an hourly normalized archive. Uses millisecond trade_time, not connector receive time, and both adjacent files to include delayed prints when available. The published sample path uses derivative bybit; these captures explicitly use bybit_spot.",
+  "method_limits": "These are unweighted and size-weighted public print averages, not the issuer's fixing. They carry no verified acceptance, order-specific charge, final credit, or funding account evidence.",
+  "archives": [
+    {
+      "url": "https://api.cryptohftdata.com/download?file=bybit_spot/2026-12-02/07/BTCUSDT_trades.parquet",
+      "status": 200,
+      "instrument": "BTCUSDT",
+      "hour": 7,
+      "row_count": 29311,
+      "content_bytes": 326283,
+      "sha256": "f959875f600a395b3181c0bd8d70190a85c546874d75541e28300fdf6e0e96c8",
+      "file": "BTCUSDT-07.parquet",
+      "content_date": "Wed, 02 Dec 2026 14:29:58 GMT"
+    },
+    {
+      "url": "https://api.cryptohftdata.com/download?file=bybit_spot/2026-12-02/08/BTCUSDT_trades.parquet",
+      "status": 200,
+      "instrument": "BTCUSDT",
+      "hour": 8,
+      "row_count": 81172,
+      "content_bytes": 856557,
+      "sha256": "4834451b2a7f2956335e6d288decb5f085f28463b15b783457c49f91c246ecf3",
+      "file": "BTCUSDT-08.parquet",
+      "content_date": "Wed, 02 Dec 2026 14:29:58 GMT"
+    },
+    {
+      "url": "https://api.cryptohftdata.com/download?file=bybit_spot/2026-12-02/07/ETHUSDT_trades.parquet",
+      "status": 200,
+      "instrument": "ETHUSDT",
+      "hour": 7,
+      "row_count": 16812,
+      "content_bytes": 213942,
+      "sha256": "5120b80247f12e0b00b7d3a250189522492bf938e8eff5ca0343698e3ff60919",
+      "file": "ETHUSDT-07.parquet",
+      "content_date": "Wed, 02 Dec 2026 14:29:57 GMT"
+    },
+    {
+      "url": "https://api.cryptohftdata.com/download?file=bybit_spot/2026-12-02/08/ETHUSDT_trades.parquet",
+      "status": 200,
+      "instrument": "ETHUSDT",
+      "hour": 8,
+      "row_count": 22177,
+      "content_bytes": 319049,
+      "sha256": "4b6e0278b103dc60a54c8112986cc541599c101e08ee28032fc0a8fe87f366a9",
+      "file": "ETHUSDT-08.parquet",
+      "content_date": "Wed, 02 Dec 2026 14:29:58 GMT"
+    }
+  ],
+  "event_windows": {
+    "BTCUSDT": {
+      "nominal": {
+        "start_utc": "2026-12-02T07:30:00+00:00",
+        "end_utc": "2026-12-02T08:00:00+00:00",
+        "inclusion": "start inclusive, end exclusive",
+        "first_included_utc": "2026-12-02T07:30:00.353+00:00",
+        "last_included_utc": "2026-12-02T07:59:57.938+00:00",
+        "count": 16345,
+        "unique_trade_ids": 16345,
+        "price_min": "59759",
+        "price_max": "60237",
+        "equal_trade_average": "60001.07747690425206485163659",
+        "quantity_weighted_average": "60005.52418445962186125061908"
+      },
+      "catalogue": {
+        "start_utc": "2026-12-02T07:29:59+00:00",
+        "end_utc": "2026-12-02T07:59:59+00:00",
+        "inclusion": "start inclusive, end exclusive",
+        "first_included_utc": "2026-12-02T07:29:59.219+00:00",
+        "last_included_utc": "2026-12-02T07:59:57.938+00:00",
+        "count": 16347,
+        "unique_trade_ids": 16347,
+        "price_min": "59759",
+        "price_max": "60237",
+        "equal_trade_average": "60001.06001468159295283538264",
+        "quantity_weighted_average": "60005.51924996804446533105774"
+      }
+    },
+    "ETHUSDT": {
+      "nominal": {
+        "start_utc": "2026-12-02T07:30:00+00:00",
+        "end_utc": "2026-12-02T08:00:00+00:00",
+        "inclusion": "start inclusive, end exclusive",
+        "first_included_utc": "2026-12-02T07:30:00.371+00:00",
+        "last_included_utc": "2026-12-02T07:59:58.041+00:00",
+        "count": 12519,
+        "unique_trade_ids": 12519,
+        "price_min": "1664.64",
+        "price_max": "1680.77",
+        "equal_trade_average": "1672.878745107436696221742951",
+        "quantity_weighted_average": "1673.377547311904225550886615"
+      },
+      "catalogue": {
+        "start_utc": "2026-12-02T07:29:59+00:00",
+        "end_utc": "2026-12-02T07:59:59+00:00",
+        "inclusion": "start inclusive, end exclusive",
+        "first_included_utc": "2026-12-02T07:29:59.062+00:00",
+        "last_included_utc": "2026-12-02T07:59:58.041+00:00",
+        "count": 12520,
+        "unique_trade_ids": 12520,
+        "price_min": "1664.64",
+        "price_max": "1680.77",
+        "equal_trade_average": "1672.878220447284345047923323",
+        "quantity_weighted_average": "1673.377385067044510511246671"
+      }
+    }
+  },
+  "provider_integrity": {
+    "url": "https://www.cryptohftdata.com/docs/data-gaps-and-corrections",
+    "checked_date": "2026-12-02",
+    "finding": "The public register showed no Dec 2 Bybit spot trade gap. The dataset records venue WebSocket or REST execution packets and normalizes one row per execution; historical trade backfill and archive completeness are provider-dependent."
+  },
+  "frozen_offer_comparisons": {
+    "BTCUSDT": {
+      "product_id": "164308",
+      "catalogue_class": "ordinary one-day Buy Low",
+      "initial_strike_usdt": "57000",
+      "initial_strike_observed_branch": "All selected trades in both windows exceed 57000. Any weighted mean of just those trades retains USDT under the published Buy Low rule.",
+      "same_saved_snapshot_recheck_strike_usdt": "60000",
+      "recheck_observed_branch": "Both trade windows span 60000. Their equal-print averages and print VWAPs exceed 60000. The previously preserved nominal issuer spot minute-close mean is below 60000, so the price-side conclusion depends on the unverified fixing sampler. The historical live refresh is unverified.",
+      "r119_prior_issuer_spot_minute_close_mean": "59988.09333333333333333333333",
+      "r119_prior_issuer_spot_volume_vwap": "60005.52418445962186125061908",
+      "issuer_aggregate_crosscheck": "Alternate nominal print VWAP matches the issuer spot minute-volume VWAP reported in R119.",
+      "prior_evidence_file": "round119-bybit/round119-bybit-6162-6163-authored-selector.json"
+    },
+    "ETHUSDT": {
+      "product_id": "164529",
+      "catalogue_class": "ordinary eight-hour Sell High",
+      "strike_usdt": "1700",
+      "observed_branch": "All selected trades in both windows are below 1700. Any weighted mean of just those trades retains ETH under the published Sell High rule.",
+      "prior_evidence_file": "round96-6163/nonpine-round97-bybit-sell-high-6163.json"
+    },
+    "issuer_policy_url": "https://www.bybit.com/en/help-center/article/Introduction-to-Dual-Asset"
+  },
+  "issuer_minute_control": {
+    "source_docs": "https://bybit-exchange.github.io/docs/v5/market/kline",
+    "method": "Compare decimal minute trade quantity and price-times-quantity to the corresponding one-minute venue spot bars in the nominal UTC window.",
+    "finding": "For both markets all 30 minutes match base volume and quote turnover exactly, with identical window VWAP. Individual high/low and opening/closing prices diverge in some minutes. The comparison reports that divergence without attributing it to a specific cause, and establishes no issuer fixing method.",
+    "comparisons": [
+      {
+        "symbol": "BTCUSDT",
+        "issuer_url": "https://api.bybit.com/v5/market/kline?category=spot&symbol=BTCUSDT&interval=1&start=1796196600000&end=1796198399999&limit=30",
+        "issuer_candles_sha256": "1f7197967d83f639f172f68a6b0301371c6cbd211e59b1f2aa82671041278704",
+        "objects_sha256": {
+          "BTCUSDT-07.parquet": "f959875f600a395b3181c0bd8d70190a85c546874d75541e28300fdf6e0e96c8",
+          "BTCUSDT-08.parquet": "4834451b2a7f2956335e6d288decb5f085f28463b15b783457c49f91c246ecf3"
+        },
+        "closed_minute_count": 30,
+        "archive_trade_count": 16345,
+        "exact_minutes_with_matching_ohlc_under_id_sort": 14,
+        "exact_minutes_with_matching_high_low": 26,
+        "exact_minutes_with_issuer_open_and_close_prices_at_correct_boundary_times": 14,
+        "exact_minutes_with_matching_volume": 30,
+        "exact_minutes_with_matching_turnover": 30,
+        "volume_weighted_price_from_issuer_candle_turnover": "60005.52418445962186125061908",
+        "mean_of_issuer_minute_closes": "59988.09333333333333333333333",
+        "differences": [
+          {
+            "utc": "2026-12-02T07:33:00+00:00",
+            "open_close_tie_counts": [
+              1,
+              1
+            ],
+            "matching_fields": [
+              false,
+              true,
+              false,
+              true,
+              true,
+              true
+            ],
+            "open_close_prices_at_boundary_times": false,
+            "volume_difference": "0.000000",
+            "turnover_difference": "0E-7"
+          },
+          {
+            "utc": "2026-12-02T07:34:00+00:00",
+            "open_close_tie_counts": [
+              7,
+              2
+            ],
+            "matching_fields": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "open_close_prices_at_boundary_times": false,
+            "volume_difference": "0.000000",
+            "turnover_difference": "0E-7"
+          },
+          {
+            "utc": "2026-12-02T07:37:00+00:00",
+            "open_close_tie_counts": [
+              1,
+              2
+            ],
+            "matching_fields": [
+              false,
+              true,
+              false,
+              true,
+              true,
+              true
+            ],
+            "open_close_prices_at_boundary_times": false,
+            "volume_difference": "0.000000",
+            "turnover_difference": "0E-7"
+          },
+          {
+            "utc": "2026-12-02T07:38:00+00:00",
+            "open_close_tie_counts": [
+              1,
+              1
+            ],
+            "matching_fields": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "open_close_prices_at_boundary_times": false,
+            "volume_difference": "0.000000",
+            "turnover_difference": "0E-7"
+          },
+          {
+            "utc": "2026-12-02T07:39:00+00:00",
+            "open_close_tie_counts": [
+              1,
+              1
+            ],
+            "matching_fields": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "open_close_prices_at_boundary_times": false,
+            "volume_difference": "0.000000",
+            "turnover_difference": "0E-7"
+          },
+          {
+            "utc": "2026-12-02T07:41:00+00:00",
+            "open_close_tie_counts": [
+              1,
+              1
+            ],
+            "matching_fields": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "open_close_prices_at_boundary_times": false,
+            "volume_difference": "0.000000",
+            "turnover_difference": "0E-7"
+          },
+          {
+            "utc": "2026-12-02T07:42:00+00:00",
+            "open_close_tie_counts": [
+              1,
+              1
+            ],
+            "matching_fields": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "open_close_prices_at_boundary_times": false,
+            "volume_difference": "0.000000",
+            "turnover_difference": "0E-7"
+          },
+          {
+            "utc": "2026-12-02T07:44:00+00:00",
+            "open_close_tie_counts": [
+              1,
+              4
+            ],
+            "matching_fields": [
+              false,
+              true,
+              false,
+              true,
+              true,
+              true
+            ],
+            "open_close_prices_at_boundary_times": false,
+            "volume_difference": "0.000000",
+            "turnover_difference": "0E-7"
+          },
+          {
+            "utc": "2026-12-02T07:45:00+00:00",
+            "open_close_tie_counts": [
+              2,
+              1
+            ],
+            "matching_fields": [
+              false,
+              true,
+              false,
+              true,
+              true,
+              true
+            ],
+            "open_close_prices_at_boundary_times": false,
+            "volume_difference": "0.000000",
+            "turnover_difference": "0E-7"
+          },
+          {
+            "utc": "2026-12-02T07:47:00+00:00",
+            "open_close_tie_counts": [
+              3,
+              4
+            ],
+            "matching_fields": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "open_close_prices_at_boundary_times": false,
+            "volume_difference": "0.000000",
+            "turnover_difference": "0E-7"
+          },
+          {
+            "utc": "2026-12-02T07:48:00+00:00",
+            "open_close_tie_counts": [
+              1,
+              1
+            ],
+            "matching_fields": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "open_close_prices_at_boundary_times": false,
+            "volume_difference": "0.000000",
+            "turnover_difference": "0E-7"
+          },
+          {
+            "utc": "2026-12-02T07:49:00+00:00",
+            "open_close_tie_counts": [
+              3,
+              1
+            ],
+            "matching_fields": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "open_close_prices_at_boundary_times": false,
+            "volume_difference": "0.000000",
+            "turnover_difference": "0E-7"
+          },
+          {
+            "utc": "2026-12-02T07:53:00+00:00",
+            "open_close_tie_counts": [
+              1,
+              2
+            ],
+            "matching_fields": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "open_close_prices_at_boundary_times": false,
+            "volume_difference": "0.000000",
+            "turnover_difference": "0E-7"
+          },
+          {
+            "utc": "2026-12-02T07:54:00+00:00",
+            "open_close_tie_counts": [
+              1,
+              1
+            ],
+            "matching_fields": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "open_close_prices_at_boundary_times": false,
+            "volume_difference": "0.000000",
+            "turnover_difference": "0E-7"
+          },
+          {
+            "utc": "2026-12-02T07:56:00+00:00",
+            "open_close_tie_counts": [
+              7,
+              1
+            ],
+            "matching_fields": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "open_close_prices_at_boundary_times": false,
+            "volume_difference": "0.000000",
+            "turnover_difference": "0E-7"
+          },
+          {
+            "utc": "2026-12-02T07:58:00+00:00",
+            "open_close_tie_counts": [
+              1,
+              1
+            ],
+            "matching_fields": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "open_close_prices_at_boundary_times": false,
+            "volume_difference": "0.000000",
+            "turnover_difference": "0E-7"
+          }
+        ]
+      },
+      {
+        "symbol": "ETHUSDT",
+        "issuer_url": "https://api.bybit.com/v5/market/kline?category=spot&symbol=ETHUSDT&interval=1&start=1796196600000&end=1796198399999&limit=30",
+        "issuer_candles_sha256": "47a4bed8049d9d26596342fe6f9badf5a4bc638fe4bab501c0afb93e3326a430",
+        "objects_sha256": {
+          "ETHUSDT-07.parquet": "5120b80247f12e0b00b7d3a250189522492bf938e8eff5ca0343698e3ff60919",
+          "ETHUSDT-08.parquet": "4b6e0278b103dc60a54c8112986cc541599c101e08ee28032fc0a8fe87f366a9"
+        },
+        "closed_minute_count": 30,
+        "archive_trade_count": 12519,
+        "exact_minutes_with_matching_ohlc_under_id_sort": 12,
+        "exact_minutes_with_matching_high_low": 25,
+        "exact_minutes_with_issuer_open_and_close_prices_at_correct_boundary_times": 12,
+        "exact_minutes_with_matching_volume": 30,
+        "exact_minutes_with_matching_turnover": 30,
+        "volume_weighted_price_from_issuer_candle_turnover": "1673.377547311904225550886615",
+        "mean_of_issuer_minute_closes": "1671.678333333333333333333333",
+        "differences": [
+          {
+            "utc": "2026-12-02T07:30:00+00:00",
+            "open_close_tie_counts": [
+              2,
+              1
+            ],
+            "matching_fields": [
+              false,
+              false,
+              true,
+              true,
+              true,
+              true
+            ],
+            "open_close_prices_at_boundary_times": false,
+            "volume_difference": "0.00000",
+            "turnover_difference": "0E-7"
+          },
+          {
+            "utc": "2026-12-02T07:32:00+00:00",
+            "open_close_tie_counts": [
+              1,
+              1
+            ],
+            "matching_fields": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "open_close_prices_at_boundary_times": false,
+            "volume_difference": "0.00000",
+            "turnover_difference": "0E-7"
+          },
+          {
+            "utc": "2026-12-02T07:33:00+00:00",
+            "open_close_tie_counts": [
+              3,
+              4
+            ],
+            "matching_fields": [
+              false,
+              true,
+              false,
+              true,
+              true,
+              true
+            ],
+            "open_close_prices_at_boundary_times": false,
+            "volume_difference": "0.00000",
+            "turnover_difference": "0E-7"
+          },
+          {
+            "utc": "2026-12-02T07:35:00+00:00",
+            "open_close_tie_counts": [
+              8,
+              3
+            ],
+            "matching_fields": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "open_close_prices_at_boundary_times": false,
+            "volume_difference": "0.00000",
+            "turnover_difference": "0E-7"
+          },
+          {
+            "utc": "2026-12-02T07:36:00+00:00",
+            "open_close_tie_counts": [
+              2,
+              1
+            ],
+            "matching_fields": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "open_close_prices_at_boundary_times": false,
+            "volume_difference": "0.00000",
+            "turnover_difference": "0E-7"
+          },
+          {
+            "utc": "2026-12-02T07:41:00+00:00",
+            "open_close_tie_counts": [
+              15,
+              2
+            ],
+            "matching_fields": [
+              false,
+              true,
+              false,
+              true,
+              true,
+              true
+            ],
+            "open_close_prices_at_boundary_times": false,
+            "volume_difference": "0.00000",
+            "turnover_difference": "0E-7"
+          },
+          {
+            "utc": "2026-12-02T07:42:00+00:00",
+            "open_close_tie_counts": [
+              3,
+              1
+            ],
+            "matching_fields": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "open_close_prices_at_boundary_times": false,
+            "volume_difference": "0.00000",
+            "turnover_difference": "0E-7"
+          },
+          {
+            "utc": "2026-12-02T07:45:00+00:00",
+            "open_close_tie_counts": [
+              3,
+              4
+            ],
+            "matching_fields": [
+              false,
+              true,
+              false,
+              true,
+              true,
+              true
+            ],
+            "open_close_prices_at_boundary_times": false,
+            "volume_difference": "0.00000",
+            "turnover_difference": "0E-7"
+          },
+          {
+            "utc": "2026-12-02T07:46:00+00:00",
+            "open_close_tie_counts": [
+              2,
+              3
+            ],
+            "matching_fields": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "open_close_prices_at_boundary_times": false,
+            "volume_difference": "0.00000",
+            "turnover_difference": "0E-7"
+          },
+          {
+            "utc": "2026-12-02T07:47:00+00:00",
+            "open_close_tie_counts": [
+              4,
+              4
+            ],
+            "matching_fields": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "open_close_prices_at_boundary_times": false,
+            "volume_difference": "0.00000",
+            "turnover_difference": "0E-7"
+          },
+          {
+            "utc": "2026-12-02T07:48:00+00:00",
+            "open_close_tie_counts": [
+              1,
+              1
+            ],
+            "matching_fields": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "open_close_prices_at_boundary_times": false,
+            "volume_difference": "0.00000",
+            "turnover_difference": "0E-7"
+          },
+          {
+            "utc": "2026-12-02T07:50:00+00:00",
+            "open_close_tie_counts": [
+              3,
+              3
+            ],
+            "matching_fields": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "open_close_prices_at_boundary_times": false,
+            "volume_difference": "0.00000",
+            "turnover_difference": "0E-7"
+          },
+          {
+            "utc": "2026-12-02T07:52:00+00:00",
+            "open_close_tie_counts": [
+              2,
+              1
+            ],
+            "matching_fields": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "open_close_prices_at_boundary_times": false,
+            "volume_difference": "0.00000",
+            "turnover_difference": "0E-7"
+          },
+          {
+            "utc": "2026-12-02T07:53:00+00:00",
+            "open_close_tie_counts": [
+              1,
+              2
+            ],
+            "matching_fields": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "open_close_prices_at_boundary_times": false,
+            "volume_difference": "0.00000",
+            "turnover_difference": "0E-7"
+          },
+          {
+            "utc": "2026-12-02T07:54:00+00:00",
+            "open_close_tie_counts": [
+              1,
+              4
+            ],
+            "matching_fields": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "open_close_prices_at_boundary_times": false,
+            "volume_difference": "0.00000",
+            "turnover_difference": "0E-7"
+          },
+          {
+            "utc": "2026-12-02T07:56:00+00:00",
+            "open_close_tie_counts": [
+              2,
+              1
+            ],
+            "matching_fields": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "open_close_prices_at_boundary_times": false,
+            "volume_difference": "0.00000",
+            "turnover_difference": "0E-7"
+          },
+          {
+            "utc": "2026-12-02T07:57:00+00:00",
+            "open_close_tie_counts": [
+              55,
+              1
+            ],
+            "matching_fields": [
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "open_close_prices_at_boundary_times": false,
+            "volume_difference": "0.00000",
+            "turnover_difference": "0E-7"
+          },
+          {
+            "utc": "2026-12-02T07:59:00+00:00",
+            "open_close_tie_counts": [
+              19,
+              5
+            ],
+            "matching_fields": [
+              false,
+              true,
+              false,
+              true,
+              true,
+              true
+            ],
+            "open_close_prices_at_boundary_times": false,
+            "volume_difference": "0.00000",
+            "turnover_difference": "0E-7"
+          }
+        ]
+      }
+    ]
+  }
+}
