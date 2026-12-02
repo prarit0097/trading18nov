@@ -136,10 +136,11 @@ async def settled(call,batch):
                 net_usd=str(sum(number(r["net_usd"]) for r in rows)) if rows else None)
 
 
-def execute(connection,slot,mode,clock=time.time,source=unpack):
+def execute(connection,slot,mode,clock=time.time,source=unpack,allow_margin=False):
+    from ioc_margin import account_guard, preview as margin_review, adjust_locked
     owner=connection.request(common.identity)
     common.IOC_DIRECTORY.mkdir(parents=True,exist_ok=True)
-    with exclusive(common.ACCOUNT_MUTEX):
+    with account_guard() as lease:
         state=common.previous(common.IOC_JOURNAL)
         if state:
             binding=registration(owner,state["binding"]["slot"])
@@ -170,12 +171,27 @@ def execute(connection,slot,mode,clock=time.time,source=unpack):
                 return dict(status="private_preview_passed",sides=signal["sides"])
             pilot=RegisteredIOC(common.IOC_JOURNAL,broker,account=owner,permission=broker.permission,clock=clock)
             if state is None:
+                margin_attempted=False
                 for n in range(3):
                     try:
                         quotes=initial(broker,signal,clock)
                         state=pilot.start(broker.batch_id,RULE,RULE_HASH,quotes,int(clock()),expires_at=slot+60)
                         break
                     except ValueError as err:
+                        if (str(err)=="Cash or loss reserve insufficient" and allow_margin and mode=="arm"
+                                and not margin_attempted and n<2):
+                            margin_attempted=True
+                            review=margin_review(broker,clock)
+                            if review["status"]=="current_levels_pass":
+                                continue
+                            if review["status"]!="margin_only_review" or clock()>=review["deadline"]:
+                                return dict(status="current_account_budget_veto")
+                            grant=dict(review,approved=True,issued_at=clock(),expires_at=review["deadline"])
+                            change=adjust_locked(broker,common.IOC_DIRECTORY/"margin-settings.sqlite",grant,lease,clock)
+                            common.notify(margin_check=change["status"],changed_symbols=change["verified_symbols"])
+                            if change["status"]=="settings_verified_new_full_plan_required":
+                                continue
+                            return dict(status=change["status"])
                         temporary=str(err) in ("Unknown, stale or thin product","Ineligible limit price or book")
                         if not temporary or n==2 or clock()>slot+50 or common.previous(common.IOC_JOURNAL) is not None:
                             raise
@@ -190,11 +206,13 @@ async def main():
     mode.add_argument("--preview-slot",type=int)
     mode.add_argument("--arm-slot",type=int)
     mode.add_argument("--recover",action="store_true")
+    parser.add_argument("--allow-margin-adjustment",action="store_true",help="Enable the smallest authorized same-slot product setting change on a pure margin veto")
     args=parser.parse_args()
     async def session(call):
         linked=common.Connected(call,asyncio.get_running_loop())
         return await asyncio.to_thread(execute,linked,args.arm_slot or args.preview_slot,
-                                      "recover" if args.recover else "arm" if args.arm_slot else "preview")
+                                      "recover" if args.recover else "arm" if args.arm_slot else "preview",
+                                      allow_margin=args.allow_margin_adjustment)
     try:
         outcome=await authenticated(session)
     except Exception as err:
