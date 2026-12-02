@@ -1,0 +1,5 @@
+# July ZigZag candidate
+
+Use the July 1, 2023 to August 17, 2023 candidate from the prior frozen first-day screen. This is the earliest unused candidate where both Thursday variants agree and both endpoint quote archives have issuer checksums. Thursday is the native weekly phase corroborated by the published FMZ chart. The confirmed Thursday variant controls the trade; the legacy variant is only a sensitivity. No new date filtering based on execution results.
+
+Start flat with 50,000 USDT at the July 1 UTC rollover and preserve the source's default long/zero-short and 100%-equity size model. Use the first observed inclusive trigger, a fixed 40 ms delay, and top-of-book quantity from the last eligible native exchange quote. Require the entire modeled position at both sides. Retain the 0, 20 and 100 ms cuts only as sensitivity. Resolve any earlier inclusive stop touch before accounting. Apply the regular 4 bp taker model, nominal 10% margin convention and actual observed funding schedule with minute-open marks. Keep the original FMZ ledger separate. No trading credentials or raw tape in publication.

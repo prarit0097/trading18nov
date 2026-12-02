@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "round": 123,
+  "id": 6175,
+  "title": "Luxor public paired financing confirmations and swap reporting boundary",
+  "coverage": [
+    [
+      6175,
+      "Pending · signed Luxor financing pair and public swap archive checked",
+      "Two signed BitMine filings bind exact dated opposite 90 PH/s hashpower purchase and sale contracts and a separately reported cash closeout. Both contracts require delivery. CME publicly lists dated commodity swap archives, whose data would not by itself establish a linked NDF fee or net receipt. The original 16 PH/s price-difference leg remains verified and unscored."
+    ]
+  ],
+  "results": [],
+  "reconciled_original": {
+    "trade_date": "2024-08-09",
+    "side": "sell",
+    "hashrate_ph_per_second": 16,
+    "observation_start": "2024-09-01",
+    "observation_end_inclusive": "2024-12-31",
+    "observations": 122,
+    "gross_price_difference_btc": "0.06362368",
+    "net_receipt_btc": null,
+    "fees_btc": null,
+    "prior_reference": "research/round100-6175/luxor-fee-boundary6175.json",
+    "prior_sha256": "b3cc551ee7b25c137dac09844f8e006a2bbf086ea4bb232c08a97b2056cd052b"
+  },
+  "filed_transactions": {
+    "record": "The public filings disclose physical delivery and an initial payment. Their distinct rates and matching remaining term are not evidence of a hidden cash-settled NDF.",
+    "first": {
+      "party_selling": "BitMine Immersion Technologies",
+      "party_buying": "Luxor Technology Corporation",
+      "confirmation_date": "2024-11-14",
+      "start_utc": "2024-11-15T00:00:00Z",
+      "end_utc_inclusive": "2025-11-14T23:59:59Z",
+      "daily_ph_per_second": 90,
+      "term_days": 365,
+      "units_ph_days": 32850,
+      "unit_btc_per_ph_day": "0.00050000",
+      "fixed_consideration_btc": "16.42500000",
+      "initial_payment_btc": "8.6930955",
+      "residual_payment_btc": "7.7319045",
+      "payout_basis": "Daily hashrate times Bitcoin Hashprice. The underlying agreement specifies the transfer and delivery process.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1829311/000168316824008555/bitmine_ex1013.htm",
+      "locator": "Exhibit A signed confirmation"
+    },
+    "filed_closeout": {
+      "reported_closeout_date": "2025-05-22",
+      "reported_cash_payment_usd": 706833,
+      "source": "https://www.sec.gov/Archives/edgar/data/1829311/000168316825004889/bitmine_i10q-053125.htm",
+      "locator": "Note 7, November 2024 Luxor Agreement",
+      "finding": "The participant reports delivered hashrate and a cash payment closing the financing contract. The filing does not identify that payment as an NDF differential or assess an NDF charge."
+    },
+    "opposite": {
+      "party_selling": "Luxor Technology Corporation",
+      "party_buying": "BitMine Immersion Technologies",
+      "confirmation_date": "2025-05-22",
+      "start_utc": "2025-05-23T00:00:00Z",
+      "end_utc_inclusive": "2025-11-14T23:59:59Z",
+      "daily_ph_per_second": 90,
+      "term_days": 176,
+      "units_ph_days": 15840,
+      "unit_btc_per_ph_day": "0.00051500",
+      "fixed_consideration_btc": "8.15760000",
+      "payout_basis": "Daily delivery quota is 90 PH times the Luxor BTC Hashprice Index. Title and risk pass at the delivery point.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1829311/000168316825004030/bitmine_ex1020.htm",
+      "locator": "Clause 8 and signed confirmation"
+    }
+  },
+  "public_regulatory_route": {
+    "scope": "A check of public disclosure only. Nothing establishes whether the August 2024 example or other named deals were reported to this repository.",
+    "cme_instructions": "https://www.cmegroup.com/market-data/repository/data.html",
+    "archive_checks": [
+      {
+        "context": "Original reported booking date",
+        "date": "2024-08-09",
+        "public_index": "https://www.cmegroup.com/ftp/sdr/commodities/2024/08/",
+        "filename": "RT.COMMODITY.20240809.csv.zip",
+        "indexed_size": "21K"
+      },
+      {
+        "context": "DPO announcement date, with booking time unresolved",
+        "date": "2023-02-08",
+        "public_index": "https://www.cmegroup.com/ftp/sdr/commodities/2023/02/",
+        "filename": "RT.COMMODITY.20230208.csv.zip",
+        "indexed_size": "15K"
+      },
+      {
+        "context": "Previously examined USD January NDF auction activity date",
+        "date": "2022-12-30",
+        "public_index": "https://www.cmegroup.com/ftp/sdr/commodities/2022/12/",
+        "filename": "RT.COMMODITY.20221230.csv.zip",
+        "indexed_size": "67K"
+      }
+    ],
+    "status": "The three public directory listings confirmed the dated archive links. Direct fetch attempts timed out and the browser retrieval service did not return the ZIP payloads. No records were read and no absence of trades at CME or elsewhere is inferred.",
+    "dissemination_rule": {
+      "url": "https://www.ecfr.gov/current/title-17/chapter-I/part-43/section-43.4",
+      "historical_publication": "https://www.cftc.gov/LawRegulation/FederalRegister/finalrules/2020-21568.html",
+      "locator": "17 CFR 43.4(c)–(f)",
+      "finding": "Part 43 public dissemination protects counterparty identity, can generalize pricing geography for certain other-commodity swaps, and requires rounding or capping of displayed notionals as applicable. Public price and transactional fields can corroborate candidate economics where a matching record exists. They do not intrinsically identify a broker account remittance or its separately charged fees."
+    }
+  },
+  "completion_evidence": "For the August 9 16 PH/s case, obtain a publicly attributable issuer or counterparty confirmation specifying the executed NDF classification, fixed price and dates, plus its contract-linked daily settlement and marked-paid statement or reconciliation, specifying separate charges or explicit zero charges. An anonymous repository row, a physical delivery confirmation or a pool balance cannot alone establish that linkage.",
+  "reviewed_utc_date": "2026-12-02"
+}

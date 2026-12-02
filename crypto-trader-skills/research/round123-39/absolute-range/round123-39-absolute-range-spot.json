@@ -1,0 +1,902 @@
+{
+  "strategy_id": 39,
+  "results": [],
+  "qualification": "Quotes provide source-price threshold observations only. No executed order, lifecycle or performance is inferred.",
+  "source": "https://www.fmz.com/strategy/144257",
+  "source_sha256": "256e03f1cbd2f4338bda518c9ce5a1c43dab2a5f60d4852b5dca21261d277c3f",
+  "protocol_sha256": "47df37bb1ebdde3b454f78dac968f7924c7bd318d66de259fd8d667a21707130",
+  "scan_sha256": "5559eeb3cc38c92a987143b60eb1a6252dcad32728a138f3f4a4f949efe7c6ec",
+  "conditions": {
+    "threshold_strict_btc_per_eth": "0.0007",
+    "hedge_amount_eth": "0.1",
+    "spot_shared_pair_account": true,
+    "direct_spot_account_distinct": true
+  },
+  "scope": "The complete August 1 day was selected independently from the Binance ETHBTC absolute daily range before obtaining quotes. Tests use alternate modeled shared B/C physical spot accounts.",
+  "counts": {
+    "route_days": 10,
+    "recorded_bbo_messages": 2500104,
+    "usable_500ms_polls": 1727919,
+    "usable_event_polls": 10764206,
+    "raw_500ms_threshold_polls": 0,
+    "raw_all_event_threshold_polls": 0,
+    "event_threshold_polls_causal_5s": 0
+  },
+  "date_selection": {
+    "selection_rule": "Highest absolute ETHBTC daily high-minus-low for a remaining unused first UTC day",
+    "body_sha256": "f742ffd3dbc8f95355292a1cb66c8886a950223aebb6dd01a23ada59335230cf",
+    "issuer_url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHBTC&interval=1d&startTime=1609459200000&endTime=1672531199999&limit=750",
+    "prior_exclusions": [
+      "2021-01-01",
+      "2021-05-01",
+      "2021-06-01",
+      "2021-09-01",
+      "2021-10-01",
+      "2021-11-01",
+      "2021-12-01",
+      "2022-04-01",
+      "2022-06-01",
+      "2022-07-01"
+    ],
+    "selected_range_btc": {
+      "2021-08-01": "0.00401800"
+    }
+  },
+  "new_download_bytes": 36383003,
+  "max_gaps": {
+    "utc_500ms": {
+      "receipt": {
+        "asof_utc": "2021-08-01T23:27:42.000000+00:00",
+        "gap_btc_per_eth": 0.0001350548357374748,
+        "direction": "direct buy",
+        "lanes": [
+          {
+            "recv": 1627860461626467,
+            "exch": 1627860461521205,
+            "ask_size": 0.02901424,
+            "ask": 0.06415012,
+            "bid": 0.06409829,
+            "bid_size": 0.7845126
+          },
+          {
+            "recv": 1627860461974672,
+            "exch": 1627860461966000,
+            "ask_size": 6.05440633,
+            "ask": 2554.7,
+            "bid": 2553.6,
+            "bid_size": 4.43247047
+          },
+          {
+            "recv": 1627860461949619,
+            "exch": 1627860461938000,
+            "ask_size": 1.6954402,
+            "ask": 39723.0,
+            "bid": 39716.0,
+            "bid_size": 0.0002
+          }
+        ],
+        "all_exchange_clock_le_cut": true,
+        "oldest_latest_update_age_us": 373533,
+        "gap_decimal": "0.00013505483573748206328827128",
+        "date": "2021-08-01",
+        "route": [
+          [
+            "bitstamp",
+            "ETHBTC"
+          ],
+          [
+            "bitfinex",
+            "ETHUST"
+          ],
+          [
+            "bitfinex",
+            "BTCUST"
+          ]
+        ]
+      },
+      "receipt_and_native_within_5s": {
+        "asof_utc": "2021-08-01T23:27:42.000000+00:00",
+        "gap_btc_per_eth": 0.0001350548357374748,
+        "direction": "direct buy",
+        "lanes": [
+          {
+            "recv": 1627860461626467,
+            "exch": 1627860461521205,
+            "ask_size": 0.02901424,
+            "ask": 0.06415012,
+            "bid": 0.06409829,
+            "bid_size": 0.7845126
+          },
+          {
+            "recv": 1627860461974672,
+            "exch": 1627860461966000,
+            "ask_size": 6.05440633,
+            "ask": 2554.7,
+            "bid": 2553.6,
+            "bid_size": 4.43247047
+          },
+          {
+            "recv": 1627860461949619,
+            "exch": 1627860461938000,
+            "ask_size": 1.6954402,
+            "ask": 39723.0,
+            "bid": 39716.0,
+            "bid_size": 0.0002
+          }
+        ],
+        "all_exchange_clock_le_cut": true,
+        "oldest_latest_update_age_us": 373533,
+        "gap_decimal": "0.00013505483573748206328827128",
+        "date": "2021-08-01",
+        "route": [
+          [
+            "bitstamp",
+            "ETHBTC"
+          ],
+          [
+            "bitfinex",
+            "ETHUST"
+          ],
+          [
+            "bitfinex",
+            "BTCUST"
+          ]
+        ]
+      }
+    },
+    "market_change_clock": {
+      "receipt": {
+        "asof_utc": "2021-08-01T22:31:33.165722+00:00",
+        "gap_btc_per_eth": 0.0003294731647131427,
+        "direction": "direct sell",
+        "lanes": [
+          {
+            "recv": 1627857092883020,
+            "exch": 1627857092883020,
+            "ask_size": 0.04533123,
+            "ask": 0.064619,
+            "bid": 0.064556,
+            "bid_size": 2.49083
+          },
+          {
+            "recv": 1627857093123127,
+            "exch": 1627857093064000,
+            "ask_size": 1.89772,
+            "ask": 2602.78,
+            "bid": 2602.03,
+            "bid_size": 3.8
+          },
+          {
+            "recv": 1627857093165722,
+            "exch": 1627857093063000,
+            "ask_size": 0.35,
+            "ask": 40529.28,
+            "bid": 40525.0,
+            "bid_size": 0.05026
+          }
+        ],
+        "all_exchange_clock_le_cut": true,
+        "oldest_latest_update_age_us": 282702,
+        "gap_decimal": "0.00032947316471314003701418877",
+        "date": "2021-08-01",
+        "route": [
+          [
+            "poloniex",
+            "BTC_ETH"
+          ],
+          [
+            "binance",
+            "ETHUSDT"
+          ],
+          [
+            "binance",
+            "BTCUSDT"
+          ]
+        ]
+      },
+      "receipt_and_native_within_5s": {
+        "asof_utc": "2021-08-01T22:31:33.165722+00:00",
+        "gap_btc_per_eth": 0.0003294731647131427,
+        "direction": "direct sell",
+        "lanes": [
+          {
+            "recv": 1627857092883020,
+            "exch": 1627857092883020,
+            "ask_size": 0.04533123,
+            "ask": 0.064619,
+            "bid": 0.064556,
+            "bid_size": 2.49083
+          },
+          {
+            "recv": 1627857093123127,
+            "exch": 1627857093064000,
+            "ask_size": 1.89772,
+            "ask": 2602.78,
+            "bid": 2602.03,
+            "bid_size": 3.8
+          },
+          {
+            "recv": 1627857093165722,
+            "exch": 1627857093063000,
+            "ask_size": 0.35,
+            "ask": 40529.28,
+            "bid": 40525.0,
+            "bid_size": 0.05026
+          }
+        ],
+        "all_exchange_clock_le_cut": true,
+        "oldest_latest_update_age_us": 282702,
+        "gap_decimal": "0.00032947316471314003701418877",
+        "date": "2021-08-01",
+        "route": [
+          [
+            "poloniex",
+            "BTC_ETH"
+          ],
+          [
+            "binance",
+            "ETHUSDT"
+          ],
+          [
+            "binance",
+            "BTCUSDT"
+          ]
+        ]
+      }
+    }
+  },
+  "date_max_event_quotes": {
+    "2021-08-01": {
+      "receipt": {
+        "asof_utc": "2021-08-01T22:31:33.165722+00:00",
+        "gap_btc_per_eth": 0.0003294731647131427,
+        "direction": "direct sell",
+        "lanes": [
+          {
+            "recv": 1627857092883020,
+            "exch": 1627857092883020,
+            "ask_size": 0.04533123,
+            "ask": 0.064619,
+            "bid": 0.064556,
+            "bid_size": 2.49083
+          },
+          {
+            "recv": 1627857093123127,
+            "exch": 1627857093064000,
+            "ask_size": 1.89772,
+            "ask": 2602.78,
+            "bid": 2602.03,
+            "bid_size": 3.8
+          },
+          {
+            "recv": 1627857093165722,
+            "exch": 1627857093063000,
+            "ask_size": 0.35,
+            "ask": 40529.28,
+            "bid": 40525.0,
+            "bid_size": 0.05026
+          }
+        ],
+        "all_exchange_clock_le_cut": true,
+        "oldest_latest_update_age_us": 282702,
+        "gap_decimal": "0.00032947316471314003701418877",
+        "date": "2021-08-01",
+        "route": [
+          [
+            "poloniex",
+            "BTC_ETH"
+          ],
+          [
+            "binance",
+            "ETHUSDT"
+          ],
+          [
+            "binance",
+            "BTCUSDT"
+          ]
+        ]
+      },
+      "receipt_and_native_within_5s": {
+        "asof_utc": "2021-08-01T22:31:33.165722+00:00",
+        "gap_btc_per_eth": 0.0003294731647131427,
+        "direction": "direct sell",
+        "lanes": [
+          {
+            "recv": 1627857092883020,
+            "exch": 1627857092883020,
+            "ask_size": 0.04533123,
+            "ask": 0.064619,
+            "bid": 0.064556,
+            "bid_size": 2.49083
+          },
+          {
+            "recv": 1627857093123127,
+            "exch": 1627857093064000,
+            "ask_size": 1.89772,
+            "ask": 2602.78,
+            "bid": 2602.03,
+            "bid_size": 3.8
+          },
+          {
+            "recv": 1627857093165722,
+            "exch": 1627857093063000,
+            "ask_size": 0.35,
+            "ask": 40529.28,
+            "bid": 40525.0,
+            "bid_size": 0.05026
+          }
+        ],
+        "all_exchange_clock_le_cut": true,
+        "oldest_latest_update_age_us": 282702,
+        "gap_decimal": "0.00032947316471314003701418877",
+        "date": "2021-08-01",
+        "route": [
+          [
+            "poloniex",
+            "BTC_ETH"
+          ],
+          [
+            "binance",
+            "ETHUSDT"
+          ],
+          [
+            "binance",
+            "BTCUSDT"
+          ]
+        ]
+      }
+    }
+  },
+  "first_causal_quotes": [],
+  "routes": [
+    {
+      "date": "2021-08-01",
+      "route": [
+        [
+          "bitstamp",
+          "ETHBTC"
+        ],
+        [
+          "binance",
+          "ETHUSDT"
+        ],
+        [
+          "binance",
+          "BTCUSDT"
+        ]
+      ],
+      "clocks": {
+        "utc_500ms": {
+          "usable": 172788,
+          "usable_causal_and_fresh": 149198,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        },
+        "market_change_clock": {
+          "usable": 1455494,
+          "usable_causal_and_fresh": 1283437,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "date": "2021-08-01",
+      "route": [
+        [
+          "poloniex",
+          "BTC_ETH"
+        ],
+        [
+          "binance",
+          "ETHUSDT"
+        ],
+        [
+          "binance",
+          "BTCUSDT"
+        ]
+      ],
+      "clocks": {
+        "utc_500ms": {
+          "usable": 172788,
+          "usable_causal_and_fresh": 157313,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        },
+        "market_change_clock": {
+          "usable": 1546652,
+          "usable_causal_and_fresh": 1431675,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "date": "2021-08-01",
+      "route": [
+        [
+          "gate-io",
+          "ETH_BTC"
+        ],
+        [
+          "binance",
+          "ETHUSDT"
+        ],
+        [
+          "binance",
+          "BTCUSDT"
+        ]
+      ],
+      "clocks": {
+        "utc_500ms": {
+          "usable": 172788,
+          "usable_causal_and_fresh": 155015,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        },
+        "market_change_clock": {
+          "usable": 1432088,
+          "usable_causal_and_fresh": 1293568,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "date": "2021-08-01",
+      "route": [
+        [
+          "gemini",
+          "ETHBTC"
+        ],
+        [
+          "binance",
+          "ETHUSDT"
+        ],
+        [
+          "binance",
+          "BTCUSDT"
+        ]
+      ],
+      "clocks": {
+        "utc_500ms": {
+          "usable": 172788,
+          "usable_causal_and_fresh": 116929,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        },
+        "market_change_clock": {
+          "usable": 1412692,
+          "usable_causal_and_fresh": 997540,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "date": "2021-08-01",
+      "route": [
+        [
+          "ftx-us",
+          "ETH/BTC"
+        ],
+        [
+          "binance",
+          "ETHUSDT"
+        ],
+        [
+          "binance",
+          "BTCUSDT"
+        ]
+      ],
+      "clocks": {
+        "utc_500ms": {
+          "usable": 172788,
+          "usable_causal_and_fresh": 158116,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        },
+        "market_change_clock": {
+          "usable": 1511904,
+          "usable_causal_and_fresh": 1406011,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "date": "2021-08-01",
+      "route": [
+        [
+          "bitstamp",
+          "ETHBTC"
+        ],
+        [
+          "bitfinex",
+          "ETHUST"
+        ],
+        [
+          "bitfinex",
+          "BTCUST"
+        ]
+      ],
+      "clocks": {
+        "utc_500ms": {
+          "usable": 172796,
+          "usable_causal_and_fresh": 138989,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        },
+        "market_change_clock": {
+          "usable": 664804,
+          "usable_causal_and_fresh": 591226,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "date": "2021-08-01",
+      "route": [
+        [
+          "poloniex",
+          "BTC_ETH"
+        ],
+        [
+          "bitfinex",
+          "ETHUST"
+        ],
+        [
+          "bitfinex",
+          "BTCUST"
+        ]
+      ],
+      "clocks": {
+        "utc_500ms": {
+          "usable": 172795,
+          "usable_causal_and_fresh": 145173,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        },
+        "market_change_clock": {
+          "usable": 755961,
+          "usable_causal_and_fresh": 689203,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "date": "2021-08-01",
+      "route": [
+        [
+          "gate-io",
+          "ETH_BTC"
+        ],
+        [
+          "bitfinex",
+          "ETHUST"
+        ],
+        [
+          "bitfinex",
+          "BTCUST"
+        ]
+      ],
+      "clocks": {
+        "utc_500ms": {
+          "usable": 172796,
+          "usable_causal_and_fresh": 141905,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        },
+        "market_change_clock": {
+          "usable": 641397,
+          "usable_causal_and_fresh": 563643,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "date": "2021-08-01",
+      "route": [
+        [
+          "gemini",
+          "ETHBTC"
+        ],
+        [
+          "bitfinex",
+          "ETHUST"
+        ],
+        [
+          "bitfinex",
+          "BTCUST"
+        ]
+      ],
+      "clocks": {
+        "utc_500ms": {
+          "usable": 172796,
+          "usable_causal_and_fresh": 111111,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        },
+        "market_change_clock": {
+          "usable": 622002,
+          "usable_causal_and_fresh": 480802,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "date": "2021-08-01",
+      "route": [
+        [
+          "ftx-us",
+          "ETH/BTC"
+        ],
+        [
+          "bitfinex",
+          "ETHUST"
+        ],
+        [
+          "bitfinex",
+          "BTCUST"
+        ]
+      ],
+      "clocks": {
+        "utc_500ms": {
+          "usable": 172796,
+          "usable_causal_and_fresh": 146401,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        },
+        "market_change_clock": {
+          "usable": 721212,
+          "usable_causal_and_fresh": 664794,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        }
+      }
+    }
+  ],
+  "feed_receipts": [
+    {
+      "day": "2021-08-01",
+      "venue": "bitstamp",
+      "symbol": "ETHBTC",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/quotes/2021/08/01/ETHBTC.csv.gz",
+      "http": 200,
+      "file": "2021-08-01-bitstamp-ETHBTC-quotes.csv.gz",
+      "bytes": 1539247,
+      "sha256": "7d9d267f4620a08fa45b707cde368f60cd06691cd4229f987428c4b016ce0421",
+      "has_quote_rows": true,
+      "message_count": 92555,
+      "exchange_ahead_of_receive_rows": 0
+    },
+    {
+      "day": "2021-08-01",
+      "venue": "poloniex",
+      "symbol": "BTC_ETH",
+      "url": "https://datasets.tardis.dev/v1/poloniex/quotes/2021/08/01/BTC_ETH.csv.gz",
+      "http": 200,
+      "file": "2021-08-01-poloniex-BTC_ETH-quotes.csv.gz",
+      "bytes": 2392114,
+      "sha256": "8757f1a3e59ed0c9fa855d860db61a5134431d834a8a719df382ee1579a46f6d",
+      "has_quote_rows": true,
+      "message_count": 185456,
+      "exchange_ahead_of_receive_rows": 0
+    },
+    {
+      "day": "2021-08-01",
+      "venue": "gate-io",
+      "symbol": "ETH_BTC",
+      "url": "https://datasets.tardis.dev/v1/gate-io/quotes/2021/08/01/ETH_BTC.csv.gz",
+      "http": 200,
+      "file": "2021-08-01-gate-io-ETH_BTC-quotes.csv.gz",
+      "bytes": 780405,
+      "sha256": "f4891b9d21dfcb969d179ed70be08f187bdbbdff10d0ae45f2c0915ad292edfe",
+      "has_quote_rows": true,
+      "message_count": 69148,
+      "exchange_ahead_of_receive_rows": 0
+    },
+    {
+      "day": "2021-08-01",
+      "venue": "gemini",
+      "symbol": "ETHBTC",
+      "url": "https://datasets.tardis.dev/v1/gemini/quotes/2021/08/01/ETHBTC.csv.gz",
+      "http": 200,
+      "file": "2021-08-01-gemini-ETHBTC-quotes.csv.gz",
+      "bytes": 566168,
+      "sha256": "02dbe20cd0f913cbb5f9928eb84c14c5339aad8b72cab5fd9576e8cfd2fc8d8d",
+      "has_quote_rows": true,
+      "message_count": 49750,
+      "exchange_ahead_of_receive_rows": 0
+    },
+    {
+      "day": "2021-08-01",
+      "venue": "ftx-us",
+      "symbol": "ETH/BTC",
+      "url": "https://datasets.tardis.dev/v1/ftx-us/quotes/2021/08/01/ETH%2FBTC.csv.gz",
+      "http": 200,
+      "file": "2021-08-01-ftx-us-ETH%2FBTC-quotes.csv.gz",
+      "bytes": 2136610,
+      "sha256": "8408ffeb641a187864554df32991230c744b6681bd0a1acfbfb34f71d16c37e5",
+      "has_quote_rows": true,
+      "message_count": 148963,
+      "exchange_ahead_of_receive_rows": 0
+    },
+    {
+      "day": "2021-08-01",
+      "venue": "binance",
+      "symbol": "ETHUSDT",
+      "url": "https://datasets.tardis.dev/v1/binance/quotes/2021/08/01/ETHUSDT.csv.gz",
+      "http": 200,
+      "file": "2021-08-01-binance-ETHUSDT-quotes.csv.gz",
+      "bytes": 11300782,
+      "sha256": "6f3005cff216814f3388c9c2e0df2dc7c9193ab2760140ab1f74fed07452b342",
+      "has_quote_rows": true,
+      "message_count": 711644,
+      "exchange_ahead_of_receive_rows": 0
+    },
+    {
+      "day": "2021-08-01",
+      "venue": "binance",
+      "symbol": "BTCUSDT",
+      "url": "https://datasets.tardis.dev/v1/binance/quotes/2021/08/01/BTCUSDT.csv.gz",
+      "http": 200,
+      "file": "2021-08-01-binance-BTCUSDT-quotes.csv.gz",
+      "bytes": 10332960,
+      "sha256": "a870b0816c128722e4571ff2eea5d14eae0c8a254fe5d1fe539bf2dbae1aadd2",
+      "has_quote_rows": true,
+      "message_count": 651305,
+      "exchange_ahead_of_receive_rows": 0
+    },
+    {
+      "day": "2021-08-01",
+      "venue": "bitfinex",
+      "symbol": "ETHUST",
+      "url": "https://datasets.tardis.dev/v1/bitfinex/quotes/2021/08/01/ETHUST.csv.gz",
+      "http": 200,
+      "file": "2021-08-01-bitfinex-ETHUST-quotes.csv.gz",
+      "bytes": 2778226,
+      "sha256": "3cf07575f464bc3fbda5326fee933d2ef9437d449dc0f278067bb97ae13dcf2f",
+      "has_quote_rows": true,
+      "message_count": 216900,
+      "exchange_ahead_of_receive_rows": 0
+    },
+    {
+      "day": "2021-08-01",
+      "venue": "bitfinex",
+      "symbol": "BTCUST",
+      "url": "https://datasets.tardis.dev/v1/bitfinex/quotes/2021/08/01/BTCUST.csv.gz",
+      "http": 200,
+      "file": "2021-08-01-bitfinex-BTCUST-quotes.csv.gz",
+      "bytes": 4556491,
+      "sha256": "661e29c5f17545405777e4c93fd3404318bb65a60e14eccd6a0a94b1315dc8e5",
+      "has_quote_rows": true,
+      "message_count": 374383,
+      "exchange_ahead_of_receive_rows": 0
+    }
+  ]
+}

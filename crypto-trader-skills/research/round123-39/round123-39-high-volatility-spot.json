@@ -1,0 +1,2747 @@
+{
+  "strategy_id": 39,
+  "results": [],
+  "qualification": "Quotes provide source-price threshold observations only. No executed order, lifecycle or performance is inferred.",
+  "source": "https://www.fmz.com/strategy/144257",
+  "source_sha256": "256e03f1cbd2f4338bda518c9ce5a1c43dab2a5f60d4852b5dca21261d277c3f",
+  "protocol_sha256": "82d8401557220d51e741ea718e4043b4a2e2a2a0c05653989df021f3bd096274",
+  "scan_sha256": "fc1a9bf85ff11031178885bfe33364e46522c07f3c329c7b465635dc6cf83ff8",
+  "conditions": {
+    "threshold_strict_btc_per_eth": "0.0007",
+    "hedge_amount_eth": "0.1",
+    "spot_shared_pair_account": true,
+    "direct_spot_account_distinct": true
+  },
+  "scope": "Both complete dates were selected independently from the Binance ETHBTC daily range before observing quotes. Neither date was used in the prior challenge. Tests use alternate modeled shared B/C physical spot accounts.",
+  "counts": {
+    "route_days": 45,
+    "recorded_bbo_messages": 11834122,
+    "usable_500ms_polls": 7775793,
+    "usable_event_polls": 82187727,
+    "raw_500ms_threshold_polls": 0,
+    "raw_all_event_threshold_polls": 0,
+    "event_threshold_polls_causal_5s": 0
+  },
+  "date_selection": {
+    "selection_rule": "Highest ETHBTC range divided by open for unused first UTC day in each year",
+    "body_sha256": "f742ffd3dbc8f95355292a1cb66c8886a950223aebb6dd01a23ada59335230cf",
+    "issuer_url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHBTC&interval=1d&startTime=1609459200000&endTime=1672531199999&limit=750",
+    "prior_exclusions": [
+      "2021-01-01",
+      "2021-06-01",
+      "2021-09-01",
+      "2021-10-01",
+      "2021-11-01",
+      "2021-12-01",
+      "2022-06-01",
+      "2022-07-01"
+    ],
+    "selected_range_percent": {
+      "2021-05-01": "8.113788654430432430182711117",
+      "2022-04-01": "3.963774045462740801353619128"
+    }
+  },
+  "new_download_bytes": 162920653,
+  "max_gaps": {
+    "utc_500ms": {
+      "receipt": {
+        "asof_utc": "2021-05-01T19:28:57.000000+00:00",
+        "gap_btc_per_eth": 0.0003779754927487264,
+        "direction": "direct sell",
+        "lanes": [
+          {
+            "recv": 1619897336802309,
+            "exch": 1619897336664861,
+            "ask_size": 53.19458627,
+            "ask": 0.05051,
+            "bid": 0.0505,
+            "bid_size": 10.173
+          },
+          {
+            "recv": 1619897336921874,
+            "exch": 1619897336616000,
+            "ask_size": 3.92992,
+            "ask": 2899.1,
+            "bid": 2898.01,
+            "bid_size": 5.65587
+          },
+          {
+            "recv": 1619897336950583,
+            "exch": 1619897336717000,
+            "ask_size": 0.423688,
+            "ask": 57878.81,
+            "bid": 57840.84,
+            "bid_size": 0.051
+          }
+        ],
+        "all_exchange_clock_le_cut": true,
+        "oldest_latest_update_age_us": 197691,
+        "gap_decimal": "0.00037797549274872218314948400",
+        "date": "2021-05-01",
+        "route": [
+          [
+            "kraken",
+            "ETH/XBT"
+          ],
+          [
+            "binance",
+            "ETHUSDT"
+          ],
+          [
+            "binance",
+            "BTCUSDT"
+          ]
+        ]
+      },
+      "receipt_and_native_within_5s": {
+        "asof_utc": "2021-05-01T19:28:57.000000+00:00",
+        "gap_btc_per_eth": 0.0003779754927487264,
+        "direction": "direct sell",
+        "lanes": [
+          {
+            "recv": 1619897336802309,
+            "exch": 1619897336664861,
+            "ask_size": 53.19458627,
+            "ask": 0.05051,
+            "bid": 0.0505,
+            "bid_size": 10.173
+          },
+          {
+            "recv": 1619897336921874,
+            "exch": 1619897336616000,
+            "ask_size": 3.92992,
+            "ask": 2899.1,
+            "bid": 2898.01,
+            "bid_size": 5.65587
+          },
+          {
+            "recv": 1619897336950583,
+            "exch": 1619897336717000,
+            "ask_size": 0.423688,
+            "ask": 57878.81,
+            "bid": 57840.84,
+            "bid_size": 0.051
+          }
+        ],
+        "all_exchange_clock_le_cut": true,
+        "oldest_latest_update_age_us": 197691,
+        "gap_decimal": "0.00037797549274872218314948400",
+        "date": "2021-05-01",
+        "route": [
+          [
+            "kraken",
+            "ETH/XBT"
+          ],
+          [
+            "binance",
+            "ETHUSDT"
+          ],
+          [
+            "binance",
+            "BTCUSDT"
+          ]
+        ]
+      }
+    },
+    "market_change_clock": {
+      "receipt": {
+        "asof_utc": "2021-05-01T19:28:56.921874+00:00",
+        "gap_btc_per_eth": 0.00041091741927280073,
+        "direction": "direct sell",
+        "lanes": [
+          {
+            "recv": 1619897336802309,
+            "exch": 1619897336664861,
+            "ask_size": 53.19458627,
+            "ask": 0.05051,
+            "bid": 0.0505,
+            "bid_size": 10.173
+          },
+          {
+            "recv": 1619897336921874,
+            "exch": 1619897336616000,
+            "ask_size": 3.92992,
+            "ask": 2899.1,
+            "bid": 2898.01,
+            "bid_size": 5.65587
+          },
+          {
+            "recv": 1619897336776437,
+            "exch": 1619897336616000,
+            "ask_size": 1.331957,
+            "ask": 57880.01,
+            "bid": 57878.88,
+            "bid_size": 2.2e-05
+          }
+        ],
+        "all_exchange_clock_le_cut": true,
+        "oldest_latest_update_age_us": 145437,
+        "gap_decimal": "0.00041091741927279864434142471",
+        "date": "2021-05-01",
+        "route": [
+          [
+            "kraken",
+            "ETH/XBT"
+          ],
+          [
+            "binance",
+            "ETHUSDT"
+          ],
+          [
+            "binance",
+            "BTCUSDT"
+          ]
+        ]
+      },
+      "receipt_and_native_within_5s": {
+        "asof_utc": "2021-05-01T19:28:56.921874+00:00",
+        "gap_btc_per_eth": 0.00041091741927280073,
+        "direction": "direct sell",
+        "lanes": [
+          {
+            "recv": 1619897336802309,
+            "exch": 1619897336664861,
+            "ask_size": 53.19458627,
+            "ask": 0.05051,
+            "bid": 0.0505,
+            "bid_size": 10.173
+          },
+          {
+            "recv": 1619897336921874,
+            "exch": 1619897336616000,
+            "ask_size": 3.92992,
+            "ask": 2899.1,
+            "bid": 2898.01,
+            "bid_size": 5.65587
+          },
+          {
+            "recv": 1619897336776437,
+            "exch": 1619897336616000,
+            "ask_size": 1.331957,
+            "ask": 57880.01,
+            "bid": 57878.88,
+            "bid_size": 2.2e-05
+          }
+        ],
+        "all_exchange_clock_le_cut": true,
+        "oldest_latest_update_age_us": 145437,
+        "gap_decimal": "0.00041091741927279864434142471",
+        "date": "2021-05-01",
+        "route": [
+          [
+            "kraken",
+            "ETH/XBT"
+          ],
+          [
+            "binance",
+            "ETHUSDT"
+          ],
+          [
+            "binance",
+            "BTCUSDT"
+          ]
+        ]
+      }
+    }
+  },
+  "date_max_event_quotes": {
+    "2021-05-01": {
+      "receipt": {
+        "asof_utc": "2021-05-01T19:28:56.921874+00:00",
+        "gap_btc_per_eth": 0.00041091741927280073,
+        "direction": "direct sell",
+        "lanes": [
+          {
+            "recv": 1619897336802309,
+            "exch": 1619897336664861,
+            "ask_size": 53.19458627,
+            "ask": 0.05051,
+            "bid": 0.0505,
+            "bid_size": 10.173
+          },
+          {
+            "recv": 1619897336921874,
+            "exch": 1619897336616000,
+            "ask_size": 3.92992,
+            "ask": 2899.1,
+            "bid": 2898.01,
+            "bid_size": 5.65587
+          },
+          {
+            "recv": 1619897336776437,
+            "exch": 1619897336616000,
+            "ask_size": 1.331957,
+            "ask": 57880.01,
+            "bid": 57878.88,
+            "bid_size": 2.2e-05
+          }
+        ],
+        "all_exchange_clock_le_cut": true,
+        "oldest_latest_update_age_us": 145437,
+        "gap_decimal": "0.00041091741927279864434142471",
+        "date": "2021-05-01",
+        "route": [
+          [
+            "kraken",
+            "ETH/XBT"
+          ],
+          [
+            "binance",
+            "ETHUSDT"
+          ],
+          [
+            "binance",
+            "BTCUSDT"
+          ]
+        ]
+      },
+      "receipt_and_native_within_5s": {
+        "asof_utc": "2021-05-01T19:28:56.921874+00:00",
+        "gap_btc_per_eth": 0.00041091741927280073,
+        "direction": "direct sell",
+        "lanes": [
+          {
+            "recv": 1619897336802309,
+            "exch": 1619897336664861,
+            "ask_size": 53.19458627,
+            "ask": 0.05051,
+            "bid": 0.0505,
+            "bid_size": 10.173
+          },
+          {
+            "recv": 1619897336921874,
+            "exch": 1619897336616000,
+            "ask_size": 3.92992,
+            "ask": 2899.1,
+            "bid": 2898.01,
+            "bid_size": 5.65587
+          },
+          {
+            "recv": 1619897336776437,
+            "exch": 1619897336616000,
+            "ask_size": 1.331957,
+            "ask": 57880.01,
+            "bid": 57878.88,
+            "bid_size": 2.2e-05
+          }
+        ],
+        "all_exchange_clock_le_cut": true,
+        "oldest_latest_update_age_us": 145437,
+        "gap_decimal": "0.00041091741927279864434142471",
+        "date": "2021-05-01",
+        "route": [
+          [
+            "kraken",
+            "ETH/XBT"
+          ],
+          [
+            "binance",
+            "ETHUSDT"
+          ],
+          [
+            "binance",
+            "BTCUSDT"
+          ]
+        ]
+      }
+    },
+    "2022-04-01": {
+      "receipt": {
+        "asof_utc": "2022-04-01T15:16:11.582906+00:00",
+        "gap_btc_per_eth": 0.0003094654192966617,
+        "direction": "direct buy",
+        "lanes": [
+          {
+            "recv": 1648826171420106,
+            "exch": 1648826171420106,
+            "ask_size": 1.0,
+            "ask": 0.07369865,
+            "bid": 0.07365726,
+            "bid_size": 4.09825236
+          },
+          {
+            "recv": 1648826171582906,
+            "exch": 1648826171350000,
+            "ask_size": 15.104391,
+            "ask": 3447.58,
+            "bid": 3447.15,
+            "bid_size": 9.975085
+          },
+          {
+            "recv": 1648826171576715,
+            "exch": 1648826171551000,
+            "ask_size": 1.697e-05,
+            "ask": 46578.0,
+            "bid": 46577.9,
+            "bid_size": 1.20434073
+          }
+        ],
+        "all_exchange_clock_le_cut": true,
+        "oldest_latest_update_age_us": 162800,
+        "gap_decimal": "0.00030946541929666366095581605",
+        "date": "2022-04-01",
+        "route": [
+          [
+            "poloniex",
+            "BTC_ETH"
+          ],
+          [
+            "okex",
+            "ETH-USDT"
+          ],
+          [
+            "okex",
+            "BTC-USDT"
+          ]
+        ]
+      },
+      "receipt_and_native_within_5s": {
+        "asof_utc": "2022-04-01T15:16:11.582906+00:00",
+        "gap_btc_per_eth": 0.0003094654192966617,
+        "direction": "direct buy",
+        "lanes": [
+          {
+            "recv": 1648826171420106,
+            "exch": 1648826171420106,
+            "ask_size": 1.0,
+            "ask": 0.07369865,
+            "bid": 0.07365726,
+            "bid_size": 4.09825236
+          },
+          {
+            "recv": 1648826171582906,
+            "exch": 1648826171350000,
+            "ask_size": 15.104391,
+            "ask": 3447.58,
+            "bid": 3447.15,
+            "bid_size": 9.975085
+          },
+          {
+            "recv": 1648826171576715,
+            "exch": 1648826171551000,
+            "ask_size": 1.697e-05,
+            "ask": 46578.0,
+            "bid": 46577.9,
+            "bid_size": 1.20434073
+          }
+        ],
+        "all_exchange_clock_le_cut": true,
+        "oldest_latest_update_age_us": 162800,
+        "gap_decimal": "0.00030946541929666366095581605",
+        "date": "2022-04-01",
+        "route": [
+          [
+            "poloniex",
+            "BTC_ETH"
+          ],
+          [
+            "okex",
+            "ETH-USDT"
+          ],
+          [
+            "okex",
+            "BTC-USDT"
+          ]
+        ]
+      }
+    }
+  },
+  "first_causal_quotes": [],
+  "routes": [
+    {
+      "date": "2021-05-01",
+      "route": [
+        [
+          "bitstamp",
+          "ETHBTC"
+        ],
+        [
+          "binance",
+          "ETHUSDT"
+        ],
+        [
+          "binance",
+          "BTCUSDT"
+        ]
+      ],
+      "clocks": {
+        "utc_500ms": {
+          "usable": 172797,
+          "usable_causal_and_fresh": 134139,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        },
+        "market_change_clock": {
+          "usable": 1489522,
+          "usable_causal_and_fresh": 1176972,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "date": "2021-05-01",
+      "route": [
+        [
+          "poloniex",
+          "BTC_ETH"
+        ],
+        [
+          "binance",
+          "ETHUSDT"
+        ],
+        [
+          "binance",
+          "BTCUSDT"
+        ]
+      ],
+      "clocks": {
+        "utc_500ms": {
+          "usable": 172797,
+          "usable_causal_and_fresh": 151733,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        },
+        "market_change_clock": {
+          "usable": 1581886,
+          "usable_causal_and_fresh": 1412736,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "date": "2021-05-01",
+      "route": [
+        [
+          "gate-io",
+          "ETH_BTC"
+        ],
+        [
+          "binance",
+          "ETHUSDT"
+        ],
+        [
+          "binance",
+          "BTCUSDT"
+        ]
+      ],
+      "clocks": {
+        "utc_500ms": {
+          "usable": 172798,
+          "usable_causal_and_fresh": 149393,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        },
+        "market_change_clock": {
+          "usable": 1507977,
+          "usable_causal_and_fresh": 1317029,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "date": "2021-05-01",
+      "route": [
+        [
+          "gemini",
+          "ETHBTC"
+        ],
+        [
+          "binance",
+          "ETHUSDT"
+        ],
+        [
+          "binance",
+          "BTCUSDT"
+        ]
+      ],
+      "clocks": {
+        "utc_500ms": {
+          "usable": 172796,
+          "usable_causal_and_fresh": 94563,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        },
+        "market_change_clock": {
+          "usable": 1464525,
+          "usable_causal_and_fresh": 828903,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "date": "2021-05-01",
+      "route": [
+        [
+          "kraken",
+          "ETH/XBT"
+        ],
+        [
+          "binance",
+          "ETHUSDT"
+        ],
+        [
+          "binance",
+          "BTCUSDT"
+        ]
+      ],
+      "clocks": {
+        "utc_500ms": {
+          "usable": 172790,
+          "usable_causal_and_fresh": 164327,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        },
+        "market_change_clock": {
+          "usable": 1669213,
+          "usable_causal_and_fresh": 1599631,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "date": "2021-05-01",
+      "route": [
+        [
+          "ftx",
+          "ETH/BTC"
+        ],
+        [
+          "binance",
+          "ETHUSDT"
+        ],
+        [
+          "binance",
+          "BTCUSDT"
+        ]
+      ],
+      "clocks": {
+        "utc_500ms": {
+          "usable": 172797,
+          "usable_causal_and_fresh": 145712,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        },
+        "market_change_clock": {
+          "usable": 1538410,
+          "usable_causal_and_fresh": 1321084,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "date": "2021-05-01",
+      "route": [
+        [
+          "ftx-us",
+          "ETH/BTC"
+        ],
+        [
+          "binance",
+          "ETHUSDT"
+        ],
+        [
+          "binance",
+          "BTCUSDT"
+        ]
+      ],
+      "clocks": {
+        "utc_500ms": {
+          "usable": 172797,
+          "usable_causal_and_fresh": 133232,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        },
+        "market_change_clock": {
+          "usable": 1491484,
+          "usable_causal_and_fresh": 1169047,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "date": "2021-05-01",
+      "route": [
+        [
+          "bitstamp",
+          "ETHBTC"
+        ],
+        [
+          "okex",
+          "ETH-USDT"
+        ],
+        [
+          "okex",
+          "BTC-USDT"
+        ]
+      ],
+      "clocks": {
+        "utc_500ms": {
+          "usable": 172797,
+          "usable_causal_and_fresh": 134135,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        },
+        "market_change_clock": {
+          "usable": 3161832,
+          "usable_causal_and_fresh": 2515270,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "date": "2021-05-01",
+      "route": [
+        [
+          "poloniex",
+          "BTC_ETH"
+        ],
+        [
+          "okex",
+          "ETH-USDT"
+        ],
+        [
+          "okex",
+          "BTC-USDT"
+        ]
+      ],
+      "clocks": {
+        "utc_500ms": {
+          "usable": 172797,
+          "usable_causal_and_fresh": 151728,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        },
+        "market_change_clock": {
+          "usable": 3254189,
+          "usable_causal_and_fresh": 2908659,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "date": "2021-05-01",
+      "route": [
+        [
+          "gate-io",
+          "ETH_BTC"
+        ],
+        [
+          "okex",
+          "ETH-USDT"
+        ],
+        [
+          "okex",
+          "BTC-USDT"
+        ]
+      ],
+      "clocks": {
+        "utc_500ms": {
+          "usable": 172798,
+          "usable_causal_and_fresh": 149388,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        },
+        "market_change_clock": {
+          "usable": 3180292,
+          "usable_causal_and_fresh": 2780051,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "date": "2021-05-01",
+      "route": [
+        [
+          "gemini",
+          "ETHBTC"
+        ],
+        [
+          "okex",
+          "ETH-USDT"
+        ],
+        [
+          "okex",
+          "BTC-USDT"
+        ]
+      ],
+      "clocks": {
+        "utc_500ms": {
+          "usable": 172796,
+          "usable_causal_and_fresh": 94563,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        },
+        "market_change_clock": {
+          "usable": 3136842,
+          "usable_causal_and_fresh": 1801605,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "date": "2021-05-01",
+      "route": [
+        [
+          "kraken",
+          "ETH/XBT"
+        ],
+        [
+          "okex",
+          "ETH-USDT"
+        ],
+        [
+          "okex",
+          "BTC-USDT"
+        ]
+      ],
+      "clocks": {
+        "utc_500ms": {
+          "usable": 172790,
+          "usable_causal_and_fresh": 164322,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        },
+        "market_change_clock": {
+          "usable": 3341494,
+          "usable_causal_and_fresh": 3193812,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "date": "2021-05-01",
+      "route": [
+        [
+          "ftx",
+          "ETH/BTC"
+        ],
+        [
+          "okex",
+          "ETH-USDT"
+        ],
+        [
+          "okex",
+          "BTC-USDT"
+        ]
+      ],
+      "clocks": {
+        "utc_500ms": {
+          "usable": 172797,
+          "usable_causal_and_fresh": 145707,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        },
+        "market_change_clock": {
+          "usable": 3210720,
+          "usable_causal_and_fresh": 2767943,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "date": "2021-05-01",
+      "route": [
+        [
+          "ftx-us",
+          "ETH/BTC"
+        ],
+        [
+          "okex",
+          "ETH-USDT"
+        ],
+        [
+          "okex",
+          "BTC-USDT"
+        ]
+      ],
+      "clocks": {
+        "utc_500ms": {
+          "usable": 172797,
+          "usable_causal_and_fresh": 133227,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        },
+        "market_change_clock": {
+          "usable": 3163798,
+          "usable_causal_and_fresh": 2489768,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "date": "2021-05-01",
+      "route": [
+        [
+          "bitstamp",
+          "ETHBTC"
+        ],
+        [
+          "bitfinex",
+          "ETHUST"
+        ],
+        [
+          "bitfinex",
+          "BTCUST"
+        ]
+      ],
+      "clocks": {
+        "utc_500ms": {
+          "usable": 172794,
+          "usable_causal_and_fresh": 126552,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        },
+        "market_change_clock": {
+          "usable": 511283,
+          "usable_causal_and_fresh": 420757,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "date": "2021-05-01",
+      "route": [
+        [
+          "poloniex",
+          "BTC_ETH"
+        ],
+        [
+          "bitfinex",
+          "ETHUST"
+        ],
+        [
+          "bitfinex",
+          "BTCUST"
+        ]
+      ],
+      "clocks": {
+        "utc_500ms": {
+          "usable": 172794,
+          "usable_causal_and_fresh": 142564,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        },
+        "market_change_clock": {
+          "usable": 603646,
+          "usable_causal_and_fresh": 546179,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "date": "2021-05-01",
+      "route": [
+        [
+          "gate-io",
+          "ETH_BTC"
+        ],
+        [
+          "bitfinex",
+          "ETHUST"
+        ],
+        [
+          "bitfinex",
+          "BTCUST"
+        ]
+      ],
+      "clocks": {
+        "utc_500ms": {
+          "usable": 172794,
+          "usable_causal_and_fresh": 139789,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        },
+        "market_change_clock": {
+          "usable": 529731,
+          "usable_causal_and_fresh": 462306,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "date": "2021-05-01",
+      "route": [
+        [
+          "gemini",
+          "ETHBTC"
+        ],
+        [
+          "bitfinex",
+          "ETHUST"
+        ],
+        [
+          "bitfinex",
+          "BTCUST"
+        ]
+      ],
+      "clocks": {
+        "utc_500ms": {
+          "usable": 172794,
+          "usable_causal_and_fresh": 90217,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        },
+        "market_change_clock": {
+          "usable": 486293,
+          "usable_causal_and_fresh": 306527,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "date": "2021-05-01",
+      "route": [
+        [
+          "kraken",
+          "ETH/XBT"
+        ],
+        [
+          "bitfinex",
+          "ETHUST"
+        ],
+        [
+          "bitfinex",
+          "BTCUST"
+        ]
+      ],
+      "clocks": {
+        "utc_500ms": {
+          "usable": 172790,
+          "usable_causal_and_fresh": 153381,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        },
+        "market_change_clock": {
+          "usable": 691026,
+          "usable_causal_and_fresh": 650540,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "date": "2021-05-01",
+      "route": [
+        [
+          "ftx",
+          "ETH/BTC"
+        ],
+        [
+          "bitfinex",
+          "ETHUST"
+        ],
+        [
+          "bitfinex",
+          "BTCUST"
+        ]
+      ],
+      "clocks": {
+        "utc_500ms": {
+          "usable": 172794,
+          "usable_causal_and_fresh": 137062,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        },
+        "market_change_clock": {
+          "usable": 560169,
+          "usable_causal_and_fresh": 493567,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "date": "2021-05-01",
+      "route": [
+        [
+          "ftx-us",
+          "ETH/BTC"
+        ],
+        [
+          "bitfinex",
+          "ETHUST"
+        ],
+        [
+          "bitfinex",
+          "BTCUST"
+        ]
+      ],
+      "clocks": {
+        "utc_500ms": {
+          "usable": 172794,
+          "usable_causal_and_fresh": 125363,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        },
+        "market_change_clock": {
+          "usable": 513242,
+          "usable_causal_and_fresh": 408961,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "date": "2022-04-01",
+      "route": [
+        [
+          "bitstamp",
+          "ETHBTC"
+        ],
+        [
+          "binance",
+          "ETHUSDT"
+        ],
+        [
+          "binance",
+          "BTCUSDT"
+        ]
+      ],
+      "clocks": {
+        "utc_500ms": {
+          "usable": 172793,
+          "usable_causal_and_fresh": 136272,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        },
+        "market_change_clock": {
+          "usable": 1323768,
+          "usable_causal_and_fresh": 1075718,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "date": "2022-04-01",
+      "route": [
+        [
+          "poloniex",
+          "BTC_ETH"
+        ],
+        [
+          "binance",
+          "ETHUSDT"
+        ],
+        [
+          "binance",
+          "BTCUSDT"
+        ]
+      ],
+      "clocks": {
+        "utc_500ms": {
+          "usable": 172793,
+          "usable_causal_and_fresh": 135778,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        },
+        "market_change_clock": {
+          "usable": 1391980,
+          "usable_causal_and_fresh": 1138746,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "date": "2022-04-01",
+      "route": [
+        [
+          "gate-io",
+          "ETH_BTC"
+        ],
+        [
+          "binance",
+          "ETHUSDT"
+        ],
+        [
+          "binance",
+          "BTCUSDT"
+        ]
+      ],
+      "clocks": {
+        "utc_500ms": {
+          "usable": 172793,
+          "usable_causal_and_fresh": 162179,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        },
+        "market_change_clock": {
+          "usable": 1334660,
+          "usable_causal_and_fresh": 1264818,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "date": "2022-04-01",
+      "route": [
+        [
+          "gemini",
+          "ETHBTC"
+        ],
+        [
+          "binance",
+          "ETHUSDT"
+        ],
+        [
+          "binance",
+          "BTCUSDT"
+        ]
+      ],
+      "clocks": {
+        "utc_500ms": {
+          "usable": 172793,
+          "usable_causal_and_fresh": 130701,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        },
+        "market_change_clock": {
+          "usable": 1307950,
+          "usable_causal_and_fresh": 1031600,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "date": "2022-04-01",
+      "route": [
+        [
+          "kraken",
+          "ETH/XBT"
+        ],
+        [
+          "binance",
+          "ETHUSDT"
+        ],
+        [
+          "binance",
+          "BTCUSDT"
+        ]
+      ],
+      "clocks": {
+        "utc_500ms": {
+          "usable": 172793,
+          "usable_causal_and_fresh": 153576,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        },
+        "market_change_clock": {
+          "usable": 1463840,
+          "usable_causal_and_fresh": 1339246,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "date": "2022-04-01",
+      "route": [
+        [
+          "ftx",
+          "ETH/BTC"
+        ],
+        [
+          "binance",
+          "ETHUSDT"
+        ],
+        [
+          "binance",
+          "BTCUSDT"
+        ]
+      ],
+      "clocks": {
+        "utc_500ms": {
+          "usable": 172793,
+          "usable_causal_and_fresh": 151328,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        },
+        "market_change_clock": {
+          "usable": 1359130,
+          "usable_causal_and_fresh": 1220199,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "date": "2022-04-01",
+      "route": [
+        [
+          "ftx-us",
+          "ETH/BTC"
+        ],
+        [
+          "binance",
+          "ETHUSDT"
+        ],
+        [
+          "binance",
+          "BTCUSDT"
+        ]
+      ],
+      "clocks": {
+        "utc_500ms": {
+          "usable": 172793,
+          "usable_causal_and_fresh": 127000,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        },
+        "market_change_clock": {
+          "usable": 1347142,
+          "usable_causal_and_fresh": 1035551,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "date": "2022-04-01",
+      "route": [
+        [
+          "bybit-spot",
+          "ETHBTC"
+        ],
+        [
+          "binance",
+          "ETHUSDT"
+        ],
+        [
+          "binance",
+          "BTCUSDT"
+        ]
+      ],
+      "clocks": {
+        "utc_500ms": {
+          "usable": 172793,
+          "usable_causal_and_fresh": 117071,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        },
+        "market_change_clock": {
+          "usable": 1297337,
+          "usable_causal_and_fresh": 920959,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "date": "2022-04-01",
+      "route": [
+        [
+          "bitstamp",
+          "ETHBTC"
+        ],
+        [
+          "okex",
+          "ETH-USDT"
+        ],
+        [
+          "okex",
+          "BTC-USDT"
+        ]
+      ],
+      "clocks": {
+        "utc_500ms": {
+          "usable": 172797,
+          "usable_causal_and_fresh": 136226,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        },
+        "market_change_clock": {
+          "usable": 3482057,
+          "usable_causal_and_fresh": 2878086,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "date": "2022-04-01",
+      "route": [
+        [
+          "poloniex",
+          "BTC_ETH"
+        ],
+        [
+          "okex",
+          "ETH-USDT"
+        ],
+        [
+          "okex",
+          "BTC-USDT"
+        ]
+      ],
+      "clocks": {
+        "utc_500ms": {
+          "usable": 172798,
+          "usable_causal_and_fresh": 135694,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        },
+        "market_change_clock": {
+          "usable": 3550277,
+          "usable_causal_and_fresh": 2917434,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "date": "2022-04-01",
+      "route": [
+        [
+          "gate-io",
+          "ETH_BTC"
+        ],
+        [
+          "okex",
+          "ETH-USDT"
+        ],
+        [
+          "okex",
+          "BTC-USDT"
+        ]
+      ],
+      "clocks": {
+        "utc_500ms": {
+          "usable": 172799,
+          "usable_causal_and_fresh": 162096,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        },
+        "market_change_clock": {
+          "usable": 3492962,
+          "usable_causal_and_fresh": 3324826,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "date": "2022-04-01",
+      "route": [
+        [
+          "gemini",
+          "ETHBTC"
+        ],
+        [
+          "okex",
+          "ETH-USDT"
+        ],
+        [
+          "okex",
+          "BTC-USDT"
+        ]
+      ],
+      "clocks": {
+        "utc_500ms": {
+          "usable": 172796,
+          "usable_causal_and_fresh": 130682,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        },
+        "market_change_clock": {
+          "usable": 3466221,
+          "usable_causal_and_fresh": 2789697,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "date": "2022-04-01",
+      "route": [
+        [
+          "kraken",
+          "ETH/XBT"
+        ],
+        [
+          "okex",
+          "ETH-USDT"
+        ],
+        [
+          "okex",
+          "BTC-USDT"
+        ]
+      ],
+      "clocks": {
+        "utc_500ms": {
+          "usable": 172795,
+          "usable_causal_and_fresh": 153514,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        },
+        "market_change_clock": {
+          "usable": 3622098,
+          "usable_causal_and_fresh": 3330709,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "date": "2022-04-01",
+      "route": [
+        [
+          "ftx",
+          "ETH/BTC"
+        ],
+        [
+          "okex",
+          "ETH-USDT"
+        ],
+        [
+          "okex",
+          "BTC-USDT"
+        ]
+      ],
+      "clocks": {
+        "utc_500ms": {
+          "usable": 172798,
+          "usable_causal_and_fresh": 151264,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        },
+        "market_change_clock": {
+          "usable": 3517428,
+          "usable_causal_and_fresh": 3188058,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "date": "2022-04-01",
+      "route": [
+        [
+          "ftx-us",
+          "ETH/BTC"
+        ],
+        [
+          "okex",
+          "ETH-USDT"
+        ],
+        [
+          "okex",
+          "BTC-USDT"
+        ]
+      ],
+      "clocks": {
+        "utc_500ms": {
+          "usable": 172795,
+          "usable_causal_and_fresh": 126979,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        },
+        "market_change_clock": {
+          "usable": 3505406,
+          "usable_causal_and_fresh": 2733624,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "date": "2022-04-01",
+      "route": [
+        [
+          "bybit-spot",
+          "ETHBTC"
+        ],
+        [
+          "okex",
+          "ETH-USDT"
+        ],
+        [
+          "okex",
+          "BTC-USDT"
+        ]
+      ],
+      "clocks": {
+        "utc_500ms": {
+          "usable": 172798,
+          "usable_causal_and_fresh": 117050,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        },
+        "market_change_clock": {
+          "usable": 3455635,
+          "usable_causal_and_fresh": 2522949,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "date": "2022-04-01",
+      "route": [
+        [
+          "bitstamp",
+          "ETHBTC"
+        ],
+        [
+          "bitfinex",
+          "ETHUST"
+        ],
+        [
+          "bitfinex",
+          "BTCUST"
+        ]
+      ],
+      "clocks": {
+        "utc_500ms": {
+          "usable": 172797,
+          "usable_causal_and_fresh": 129605,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        },
+        "market_change_clock": {
+          "usable": 743326,
+          "usable_causal_and_fresh": 616663,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "date": "2022-04-01",
+      "route": [
+        [
+          "poloniex",
+          "BTC_ETH"
+        ],
+        [
+          "bitfinex",
+          "ETHUST"
+        ],
+        [
+          "bitfinex",
+          "BTCUST"
+        ]
+      ],
+      "clocks": {
+        "utc_500ms": {
+          "usable": 172798,
+          "usable_causal_and_fresh": 128670,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        },
+        "market_change_clock": {
+          "usable": 811534,
+          "usable_causal_and_fresh": 673845,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "date": "2022-04-01",
+      "route": [
+        [
+          "gate-io",
+          "ETH_BTC"
+        ],
+        [
+          "bitfinex",
+          "ETHUST"
+        ],
+        [
+          "bitfinex",
+          "BTCUST"
+        ]
+      ],
+      "clocks": {
+        "utc_500ms": {
+          "usable": 172798,
+          "usable_causal_and_fresh": 152706,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        },
+        "market_change_clock": {
+          "usable": 754219,
+          "usable_causal_and_fresh": 705083,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "date": "2022-04-01",
+      "route": [
+        [
+          "gemini",
+          "ETHBTC"
+        ],
+        [
+          "bitfinex",
+          "ETHUST"
+        ],
+        [
+          "bitfinex",
+          "BTCUST"
+        ]
+      ],
+      "clocks": {
+        "utc_500ms": {
+          "usable": 172796,
+          "usable_causal_and_fresh": 124558,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        },
+        "market_change_clock": {
+          "usable": 727506,
+          "usable_causal_and_fresh": 590816,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "date": "2022-04-01",
+      "route": [
+        [
+          "kraken",
+          "ETH/XBT"
+        ],
+        [
+          "bitfinex",
+          "ETHUST"
+        ],
+        [
+          "bitfinex",
+          "BTCUST"
+        ]
+      ],
+      "clocks": {
+        "utc_500ms": {
+          "usable": 172795,
+          "usable_causal_and_fresh": 145349,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        },
+        "market_change_clock": {
+          "usable": 883396,
+          "usable_causal_and_fresh": 808366,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "date": "2022-04-01",
+      "route": [
+        [
+          "ftx",
+          "ETH/BTC"
+        ],
+        [
+          "bitfinex",
+          "ETHUST"
+        ],
+        [
+          "bitfinex",
+          "BTCUST"
+        ]
+      ],
+      "clocks": {
+        "utc_500ms": {
+          "usable": 172798,
+          "usable_causal_and_fresh": 143279,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        },
+        "market_change_clock": {
+          "usable": 778688,
+          "usable_causal_and_fresh": 701958,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "date": "2022-04-01",
+      "route": [
+        [
+          "ftx-us",
+          "ETH/BTC"
+        ],
+        [
+          "bitfinex",
+          "ETHUST"
+        ],
+        [
+          "bitfinex",
+          "BTCUST"
+        ]
+      ],
+      "clocks": {
+        "utc_500ms": {
+          "usable": 172795,
+          "usable_causal_and_fresh": 121322,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        },
+        "market_change_clock": {
+          "usable": 766700,
+          "usable_causal_and_fresh": 616062,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "date": "2022-04-01",
+      "route": [
+        [
+          "bybit-spot",
+          "ETHBTC"
+        ],
+        [
+          "bitfinex",
+          "ETHUST"
+        ],
+        [
+          "bitfinex",
+          "BTCUST"
+        ]
+      ],
+      "clocks": {
+        "utc_500ms": {
+          "usable": 172798,
+          "usable_causal_and_fresh": 111998,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        },
+        "market_change_clock": {
+          "usable": 716893,
+          "usable_causal_and_fresh": 534551,
+          "raw_counts": [
+            0,
+            0
+          ],
+          "fresh_counts": [
+            0,
+            0
+          ]
+        }
+      }
+    }
+  ],
+  "feed_receipts": [
+    {
+      "day": "2021-05-01",
+      "venue": "bitstamp",
+      "symbol": "ETHBTC",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/quotes/2021/05/01/ETHBTC.csv.gz",
+      "http": 200,
+      "file": "2021-05-01-bitstamp-ETHBTC-quotes.csv.gz",
+      "bytes": 897523,
+      "sha256": "5a3128ac12e54eb48876a2dd82846b3131c6ccf7fef38306e142be19c23e1847",
+      "has_quote_rows": true,
+      "message_count": 51894,
+      "exchange_ahead_of_receive_rows": 0
+    },
+    {
+      "day": "2021-05-01",
+      "venue": "poloniex",
+      "symbol": "BTC_ETH",
+      "url": "https://datasets.tardis.dev/v1/poloniex/quotes/2021/05/01/BTC_ETH.csv.gz",
+      "http": 200,
+      "file": "2021-05-01-poloniex-BTC_ETH-quotes.csv.gz",
+      "bytes": 1903952,
+      "sha256": "ab72053cc88793f3dbea3e8a8b335e6d811fec8bdefd600f012f26a5d883358a",
+      "has_quote_rows": true,
+      "message_count": 145809,
+      "exchange_ahead_of_receive_rows": 0
+    },
+    {
+      "day": "2021-05-01",
+      "venue": "gate-io",
+      "symbol": "ETH_BTC",
+      "url": "https://datasets.tardis.dev/v1/gate-io/quotes/2021/05/01/ETH_BTC.csv.gz",
+      "http": 200,
+      "file": "2021-05-01-gate-io-ETH_BTC-quotes.csv.gz",
+      "bytes": 786020,
+      "sha256": "4592f5818dac47aecfbba4eb1b8cdcd94e2f0ca20466088c66fe1e9cd178bdf0",
+      "has_quote_rows": true,
+      "message_count": 70341,
+      "exchange_ahead_of_receive_rows": 0
+    },
+    {
+      "day": "2021-05-01",
+      "venue": "gemini",
+      "symbol": "ETHBTC",
+      "url": "https://datasets.tardis.dev/v1/gemini/quotes/2021/05/01/ETHBTC.csv.gz",
+      "http": 200,
+      "file": "2021-05-01-gemini-ETHBTC-quotes.csv.gz",
+      "bytes": 307576,
+      "sha256": "5de5dc7adf7319ec738de5c2da9b364310211126ff3a77b2878a009ce6f46651",
+      "has_quote_rows": true,
+      "message_count": 26903,
+      "exchange_ahead_of_receive_rows": 0
+    },
+    {
+      "day": "2021-05-01",
+      "venue": "kraken",
+      "symbol": "ETH/XBT",
+      "url": "https://datasets.tardis.dev/v1/kraken/quotes/2021/05/01/ETH%2FXBT.csv.gz",
+      "http": 200,
+      "file": "2021-05-01-kraken-ETH%2FXBT-quotes.csv.gz",
+      "bytes": 3589275,
+      "sha256": "8639947d150587fd0e0166734af60cbcc0286917be34f5b1c45283bd95f8a91f",
+      "has_quote_rows": true,
+      "message_count": 231692,
+      "exchange_ahead_of_receive_rows": 0
+    },
+    {
+      "day": "2021-05-01",
+      "venue": "ftx",
+      "symbol": "ETH/BTC",
+      "url": "https://datasets.tardis.dev/v1/ftx/quotes/2021/05/01/ETH%2FBTC.csv.gz",
+      "http": 200,
+      "file": "2021-05-01-ftx-ETH%2FBTC-quotes.csv.gz",
+      "bytes": 1418287,
+      "sha256": "fa309067457ae3f5ccf5fe5812d506ab4370ec159808a04e70e241d28f560f08",
+      "has_quote_rows": true,
+      "message_count": 100780,
+      "exchange_ahead_of_receive_rows": 0
+    },
+    {
+      "day": "2021-05-01",
+      "venue": "ftx-us",
+      "symbol": "ETH/BTC",
+      "url": "https://datasets.tardis.dev/v1/ftx-us/quotes/2021/05/01/ETH%2FBTC.csv.gz",
+      "http": 200,
+      "file": "2021-05-01-ftx-us-ETH%2FBTC-quotes.csv.gz",
+      "bytes": 876832,
+      "sha256": "fd461a6b4a102758a16b1872a0a19c24a9d3546d8fd5b50041287b6064f7ddf9",
+      "has_quote_rows": true,
+      "message_count": 53853,
+      "exchange_ahead_of_receive_rows": 0
+    },
+    {
+      "day": "2021-05-01",
+      "venue": "bybit-spot",
+      "symbol": "ETHBTC",
+      "url": "https://datasets.tardis.dev/v1/bybit-spot/quotes/2021/05/01/ETHBTC.csv.gz",
+      "http": 400
+    },
+    {
+      "day": "2021-05-01",
+      "venue": "binance",
+      "symbol": "ETHUSDT",
+      "url": "https://datasets.tardis.dev/v1/binance/quotes/2021/05/01/ETHUSDT.csv.gz",
+      "http": 200,
+      "file": "2021-05-01-binance-ETHUSDT-quotes.csv.gz",
+      "bytes": 11485187,
+      "sha256": "10950b964e1efe683158211e1fd1645a326ccc45029c42f789ee50dbb0ada88d",
+      "has_quote_rows": true,
+      "message_count": 721173,
+      "exchange_ahead_of_receive_rows": 0
+    },
+    {
+      "day": "2021-05-01",
+      "venue": "binance",
+      "symbol": "BTCUSDT",
+      "url": "https://datasets.tardis.dev/v1/binance/quotes/2021/05/01/BTCUSDT.csv.gz",
+      "http": 200,
+      "file": "2021-05-01-binance-BTCUSDT-quotes.csv.gz",
+      "bytes": 11669165,
+      "sha256": "6514e9e5d77a8976ba8beb3da9311ad4caf6070d86e7627315237507eb471b6b",
+      "has_quote_rows": true,
+      "message_count": 716468,
+      "exchange_ahead_of_receive_rows": 0
+    },
+    {
+      "day": "2021-05-01",
+      "venue": "okex",
+      "symbol": "ETH-USDT",
+      "url": "https://datasets.tardis.dev/v1/okex/quotes/2021/05/01/ETH-USDT.csv.gz",
+      "http": 200,
+      "file": "2021-05-01-okex-ETH-USDT-quotes.csv.gz",
+      "bytes": 19305249,
+      "sha256": "5fe9f16b4da819ca72d743b34602502b3b15ad1fb8fa315d6a6951f9680fcf5b",
+      "has_quote_rows": true,
+      "message_count": 1410274,
+      "exchange_ahead_of_receive_rows": 0
+    },
+    {
+      "day": "2021-05-01",
+      "venue": "okex",
+      "symbol": "BTC-USDT",
+      "url": "https://datasets.tardis.dev/v1/okex/quotes/2021/05/01/BTC-USDT.csv.gz",
+      "http": 200,
+      "file": "2021-05-01-okex-BTC-USDT-quotes.csv.gz",
+      "bytes": 24412747,
+      "sha256": "cbb787212e9cc635b72e61f7bae350e941b483c077f712dc5501c81a85d96623",
+      "has_quote_rows": true,
+      "message_count": 1700437,
+      "exchange_ahead_of_receive_rows": 0
+    },
+    {
+      "day": "2021-05-01",
+      "venue": "bitfinex",
+      "symbol": "ETHUST",
+      "url": "https://datasets.tardis.dev/v1/bitfinex/quotes/2021/05/01/ETHUST.csv.gz",
+      "http": 200,
+      "file": "2021-05-01-bitfinex-ETHUST-quotes.csv.gz",
+      "bytes": 2825707,
+      "sha256": "2aac836c7f0f3728eed4812d802ed17037038861a214d51fb4484646f1ab67a3",
+      "has_quote_rows": true,
+      "message_count": 227938,
+      "exchange_ahead_of_receive_rows": 0
+    },
+    {
+      "day": "2021-05-01",
+      "venue": "bitfinex",
+      "symbol": "BTCUST",
+      "url": "https://datasets.tardis.dev/v1/bitfinex/quotes/2021/05/01/BTCUST.csv.gz",
+      "http": 200,
+      "file": "2021-05-01-bitfinex-BTCUST-quotes.csv.gz",
+      "bytes": 2966052,
+      "sha256": "0734b9742ce85422f2c838ecadf8dc52ba8d8e10149b11661243d13b92dc8175",
+      "has_quote_rows": true,
+      "message_count": 253900,
+      "exchange_ahead_of_receive_rows": 0
+    },
+    {
+      "day": "2022-04-01",
+      "venue": "bitstamp",
+      "symbol": "ETHBTC",
+      "url": "https://datasets.tardis.dev/v1/bitstamp/quotes/2022/04/01/ETHBTC.csv.gz",
+      "http": 200,
+      "file": "2022-04-01-bitstamp-ETHBTC-quotes.csv.gz",
+      "bytes": 1092911,
+      "sha256": "b81052e838cbf7159138741686c9b039699cdd5940738e9e0faa3f7a7bbe17ca",
+      "has_quote_rows": true,
+      "message_count": 64982,
+      "exchange_ahead_of_receive_rows": 0
+    },
+    {
+      "day": "2022-04-01",
+      "venue": "poloniex",
+      "symbol": "BTC_ETH",
+      "url": "https://datasets.tardis.dev/v1/poloniex/quotes/2022/04/01/BTC_ETH.csv.gz",
+      "http": 200,
+      "file": "2022-04-01-poloniex-BTC_ETH-quotes.csv.gz",
+      "bytes": 1730730,
+      "sha256": "c9edd53284f01ec9e50d18fdf5207778914c1094779cd3f4da9ea72ca0494c1c",
+      "has_quote_rows": true,
+      "message_count": 134174,
+      "exchange_ahead_of_receive_rows": 0
+    },
+    {
+      "day": "2022-04-01",
+      "venue": "gate-io",
+      "symbol": "ETH_BTC",
+      "url": "https://datasets.tardis.dev/v1/gate-io/quotes/2022/04/01/ETH_BTC.csv.gz",
+      "http": 200,
+      "file": "2022-04-01-gate-io-ETH_BTC-quotes.csv.gz",
+      "bytes": 913054,
+      "sha256": "8517cb80e909d7323a4f2b9248d020b7c7bfff3acff5c9c06f1908174550af6a",
+      "has_quote_rows": true,
+      "message_count": 75875,
+      "exchange_ahead_of_receive_rows": 0
+    },
+    {
+      "day": "2022-04-01",
+      "venue": "gemini",
+      "symbol": "ETHBTC",
+      "url": "https://datasets.tardis.dev/v1/gemini/quotes/2022/04/01/ETHBTC.csv.gz",
+      "http": 200,
+      "file": "2022-04-01-gemini-ETHBTC-quotes.csv.gz",
+      "bytes": 560580,
+      "sha256": "0e3b1fdbc8be945acef0f152c4ba93a8809cefbdbc1fcd357dee2f338f6ba421",
+      "has_quote_rows": true,
+      "message_count": 49164,
+      "exchange_ahead_of_receive_rows": 0
+    },
+    {
+      "day": "2022-04-01",
+      "venue": "kraken",
+      "symbol": "ETH/XBT",
+      "url": "https://datasets.tardis.dev/v1/kraken/quotes/2022/04/01/ETH%2FXBT.csv.gz",
+      "http": 200,
+      "file": "2022-04-01-kraken-ETH%2FXBT-quotes.csv.gz",
+      "bytes": 3135261,
+      "sha256": "fa79790f04574a677e043fa4fc32ddf4dec1dfa3bdeec75078aff356edb33464",
+      "has_quote_rows": true,
+      "message_count": 205471,
+      "exchange_ahead_of_receive_rows": 0
+    },
+    {
+      "day": "2022-04-01",
+      "venue": "ftx",
+      "symbol": "ETH/BTC",
+      "url": "https://datasets.tardis.dev/v1/ftx/quotes/2022/04/01/ETH%2FBTC.csv.gz",
+      "http": 200,
+      "file": "2022-04-01-ftx-ETH%2FBTC-quotes.csv.gz",
+      "bytes": 1416601,
+      "sha256": "f06ec2c8c1253a7a7c8eaf6a48c38057120f42ac75312397975bfb1c489a55f0",
+      "has_quote_rows": true,
+      "message_count": 100345,
+      "exchange_ahead_of_receive_rows": 0
+    },
+    {
+      "day": "2022-04-01",
+      "venue": "ftx-us",
+      "symbol": "ETH/BTC",
+      "url": "https://datasets.tardis.dev/v1/ftx-us/quotes/2022/04/01/ETH%2FBTC.csv.gz",
+      "http": 200,
+      "file": "2022-04-01-ftx-us-ETH%2FBTC-quotes.csv.gz",
+      "bytes": 1259241,
+      "sha256": "e15a706ab576239dc53e3b4d58f45ec7dc2bd5284c4e371d1cf69808378b265f",
+      "has_quote_rows": true,
+      "message_count": 88357,
+      "exchange_ahead_of_receive_rows": 0
+    },
+    {
+      "day": "2022-04-01",
+      "venue": "bybit-spot",
+      "symbol": "ETHBTC",
+      "url": "https://datasets.tardis.dev/v1/bybit-spot/quotes/2022/04/01/ETHBTC.csv.gz",
+      "http": 200,
+      "file": "2022-04-01-bybit-spot-ETHBTC-quotes.csv.gz",
+      "bytes": 517199,
+      "sha256": "bf3d591bf1ca1743c215c8e32ea7c47abb168984edfd80e560b8ba73293038aa",
+      "has_quote_rows": true,
+      "message_count": 38549,
+      "exchange_ahead_of_receive_rows": 0
+    },
+    {
+      "day": "2022-04-01",
+      "venue": "binance",
+      "symbol": "ETHUSDT",
+      "url": "https://datasets.tardis.dev/v1/binance/quotes/2022/04/01/ETHUSDT.csv.gz",
+      "http": 200,
+      "file": "2022-04-01-binance-ETHUSDT-quotes.csv.gz",
+      "bytes": 9142091,
+      "sha256": "7c61aeb9480022258fe63f7ee4390057e5dad24a516fb2159179b4382a4956b5",
+      "has_quote_rows": true,
+      "message_count": 603338,
+      "exchange_ahead_of_receive_rows": 0
+    },
+    {
+      "day": "2022-04-01",
+      "venue": "binance",
+      "symbol": "BTCUSDT",
+      "url": "https://datasets.tardis.dev/v1/binance/quotes/2022/04/01/BTCUSDT.csv.gz",
+      "http": 200,
+      "file": "2022-04-01-binance-BTCUSDT-quotes.csv.gz",
+      "bytes": 10033051,
+      "sha256": "b3344c1db6e4d3179b3136877cf3a669b959d8fbf4d80ce0ae6fb2f536925def",
+      "has_quote_rows": true,
+      "message_count": 655496,
+      "exchange_ahead_of_receive_rows": 0
+    },
+    {
+      "day": "2022-04-01",
+      "venue": "okex",
+      "symbol": "ETH-USDT",
+      "url": "https://datasets.tardis.dev/v1/okex/quotes/2022/04/01/ETH-USDT.csv.gz",
+      "http": 200,
+      "file": "2022-04-01-okex-ETH-USDT-quotes.csv.gz",
+      "bytes": 23015867,
+      "sha256": "3a61308a1e2e5ba7995bafd328f9c2c7b8b5b0886ea3f50c88969dcdd4cf838b",
+      "has_quote_rows": true,
+      "message_count": 1858793,
+      "exchange_ahead_of_receive_rows": 0
+    },
+    {
+      "day": "2022-04-01",
+      "venue": "okex",
+      "symbol": "BTC-USDT",
+      "url": "https://datasets.tardis.dev/v1/okex/quotes/2022/04/01/BTC-USDT.csv.gz",
+      "http": 200,
+      "file": "2022-04-01-okex-BTC-USDT-quotes.csv.gz",
+      "bytes": 19612296,
+      "sha256": "211d3a69d6fe086c3a4dcf0ac01aacbe06f7a97e903a3f0f91dc6b2daaf04c18",
+      "has_quote_rows": true,
+      "message_count": 1559141,
+      "exchange_ahead_of_receive_rows": 0
+    },
+    {
+      "day": "2022-04-01",
+      "venue": "bitfinex",
+      "symbol": "ETHUST",
+      "url": "https://datasets.tardis.dev/v1/bitfinex/quotes/2022/04/01/ETHUST.csv.gz",
+      "http": 200,
+      "file": "2022-04-01-bitfinex-ETHUST-quotes.csv.gz",
+      "bytes": 4537587,
+      "sha256": "ea7a9baff6d4ee8ff9ef2bc10f158c0e6026289e40785b919a4ae8570f36cea9",
+      "has_quote_rows": true,
+      "message_count": 378191,
+      "exchange_ahead_of_receive_rows": 0
+    },
+    {
+      "day": "2022-04-01",
+      "venue": "bitfinex",
+      "symbol": "BTCUST",
+      "url": "https://datasets.tardis.dev/v1/bitfinex/quotes/2022/04/01/BTCUST.csv.gz",
+      "http": 200,
+      "file": "2022-04-01-bitfinex-BTCUST-quotes.csv.gz",
+      "bytes": 3510612,
+      "sha256": "c1d0e91376ba212cc2175c33e94746f80de42f2b477317230ed7c9b13397adda",
+      "has_quote_rows": true,
+      "message_count": 310784,
+      "exchange_ahead_of_receive_rows": 0
+    }
+  ]
+}

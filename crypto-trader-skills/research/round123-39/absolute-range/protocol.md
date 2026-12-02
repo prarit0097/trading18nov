@@ -1,0 +1,5 @@
+# Supplemental absolute-range selection
+
+Use the remaining unused first-of-month UTC day with the largest absolute ETH/BTC Binance daily high-minus-low, independently selected from the same 730 candles, after excluding May 1, 2021 and April 1, 2022. August 1, 2021 was selected at 0.004018 BTC. Test the Gemini, Poloniex, Gate.io, Bitstamp and FTX US ETH/BTC direct lanes against paired Binance and Bitfinex USDT spot lanes. Freeze the route and date before archive retrieval. Keep the same threshold, size, chronological clocks and shared B/C wallet constraint. Additional compressed quote staging is capped at 36 MB, within 200 MB actual combined quote storage including the original 162,920,653 bytes.
+
+The first retrieval hit the supplemental limit while downloading the already-selected Binance ETHUSDT quote file. Raise the supplemental byte limit to 42 MB and reuse every completed file. The original 230 MB aggregate constraint, route matrix, threshold and date selection remain intact. The primary quote files occupy 162,920,653 bytes.
