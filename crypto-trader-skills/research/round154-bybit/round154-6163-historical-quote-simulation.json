@@ -1,0 +1,80 @@
+{
+  "round": 154,
+  "strategy_id": 6163,
+  "coverage": [
+    [
+      6163,
+      "Tested · Bybit frozen-quote historical simulation",
+      "One simulated ETH Sell High subscription at the historical offered APR floor and standard separate fees. All observed fixing-window trades were below strike. Marked maturity P&L was negative in USDT and the simulated ETH settlement increased ETH units. Drawdown marks locked principal on spot."
+    ]
+  ],
+  "results": [
+    {
+      "id": 6163,
+      "group": "Bybit Dual Asset / historical quote simulation",
+      "market": "Bybit ETH/USDT (USDT mark)",
+      "period": "2026-12-01 15:30:39–2026-12-02 07:59:59 UTC",
+      "exit": "Modeled maturity, ETH retained",
+      "interval": "Frozen quote and maturity",
+      "archive_interval": "Spot trades and 1m remainder bounds",
+      "order_family": "Dual Asset hold to maturity",
+      "currency": "USDT",
+      "trades": 1,
+      "unsettled": 0,
+      "gross_wins": 0,
+      "fee_wins": 0,
+      "net_wins": 0,
+      "gross": -0.050639024190508766,
+      "fees": 0,
+      "after_fees": -0.050639024190508766,
+      "execution": 0,
+      "net": -0.050639024190508766,
+      "gross_dd": 0.50652,
+      "fee_dd": 0.50652,
+      "net_dd": 0.50652,
+      "net_dd_pct": 0.03299795961443749,
+      "repairs": "Offer-floor fill assumption, standard fees, payout valued at maturity, underlying spot-mark drawdown"
+    }
+  ],
+  "model_scope": "Historical backtest is a single hypothetical subscription accepted within the captured offer lifetime at the submitted rate floor, for the advertised eight-hour accrual, using published standard fees. Use the documented same-asset settlement branch when any weighted average of observed spot execution prices stays below strike in either candidate window. USDT P&L is a valuation change on ETH, with no conversion trade. Contract fair value, account booking, accepted coupon, exact fixing, rounding and actual credit are outside the simulation.",
+  "execution_sensitivity": "Issuer can reject a submission or confirm a greater rate. The standard fee can have disclosed exceptions. At the modeled floor the result is negative at the product maturity print. Using the catalog's later scheduled-credit print gives a positive alternate P&L with the same modeled ETH payout. Credit timing is not assumed for the primary row.",
+  "accounting": {
+    "entry_quote_clock_utc": "2026-12-01T15:30:39.026000+00:00",
+    "entry_quote_expiry_utc": "2026-12-01T15:30:58.802000+00:00",
+    "accrual_basis": "8/(24*365) years",
+    "retained_payout_currency": "ETH",
+    "amount_eth": "0.009",
+    "submitted_annual_rate_floor_fraction": "9.15384631",
+    "modeled_interest_eth_before_rounding": "0.00007523709295890410958904109589041095890410955",
+    "modeled_credit_eth_before_rounding": "0.00907523709295890410958904109589041095890410955",
+    "modeled_standard_separate_fee_eth": "0",
+    "entry_spot_mark_usdt_per_eth": "1697.16",
+    "value_at_entry_usdt": "15.27444",
+    "maturity_utc": "2026-12-02T07:59:59.000+00:00",
+    "maturity_spot_mark_usdt_per_eth": "1677.51",
+    "maturity_value_usdt": "15.2238009758094912328767123287671232876712328",
+    "maturity_pnl_usdt": "-0.0506390241905087671232876712328767123287672",
+    "maturity_return_pct": "-0.331527860861077506758268527244708888370160870",
+    "maturity_break_even_annual_rate_fraction": "12.8266001394924620419550405064649391061752232",
+    "underlying_spot_mark_dd_usdt": "0.50652",
+    "underlying_spot_mark_dd_pct": "3.29979596144374868078519665095335256455357771",
+    "post_midnight_dd_upper_bound_pct": "3.00898238701658106428387157297309974436548700",
+    "alternative_scheduled_credit_mark_utc": "2026-12-02T08:19:59.000+00:00",
+    "alternative_scheduled_credit_spot_price_usdt_per_eth": "1689.41",
+    "alternative_scheduled_credit_value_usdt": "15.3317962972157021917808219178082191780821917",
+    "alternative_scheduled_credit_pnl_usdt": "0.0573562972157021917808219178082191780821917",
+    "maturity_epoch_ms": "1796198399000"
+  },
+  "reproduction": {
+    "frozen_offer_evidence": "../round100-6163/nonpine-round103-6163-eth-maturity-gate.json",
+    "spot_fixing_tape_evidence": "../round145-bybit/round145-bybit-6162-6163-alternate-fixing-tape.json",
+    "full_eth_mark_path": "eth-usdt-locked-chronological.csv",
+    "matched_public_candles_receipts": "eth-minute-fetch-receipts.json",
+    "supporting_mark_path_evidence": "round154-6163-bybit-mark-source-evidence.json",
+    "drawdown_proof": "locked-principal-trade-drawdown-proof.json",
+    "rule": "https://www.bybit.com/en/help-center/article/FAQ-Dual-Asset",
+    "order_qualification": "https://bybit-exchange.github.io/docs/v5/finance/advanced-earn/dual-asset/create-order",
+    "standard_fee_terms": "https://www.bybit.com/common-static/compliance/legal/BYBIT/bf25b3dc46f6202a02c4f14b54682151.pdf",
+    "standard_fee_terms_sha256": "2fc8cb63eb8277a4b6b3d3a07c0bf3fdb7fd7859d799bb64d9429792cf690ecf"
+  }
+}
