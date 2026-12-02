@@ -1,0 +1,370 @@
+{
+  "strategy_id": 4547,
+  "coverage": [
+    [
+      4547,
+      "Pending · native June quotes bracket both modeled AXS closes",
+      "Exact source rotated through one AXS long and one short against dated native displayed prices. The AXS position returned to zero in the scenario. Historical FMZ configuration, actual admission and account results remain unverified. All eligible free first-day markets in the exact 51-pair vintage were previously audited without a BTC or ETH selection."
+    ]
+  ],
+  "results": [],
+  "source_revision": "7853bb2bf262c4567ac238d3552d97f0e50cb801",
+  "source_defaults": {
+    "leverage": 1,
+    "tickInterval": 3000,
+    "orderValue": 50,
+    "bfCount": 168,
+    "isFlag": 0,
+    "stopSurplus": 3,
+    "stopSurplusCount": 50
+  },
+  "prior_long_receipt_sha256": "e4a18e59b83e60b381d3077c9032103cf90a24c6b242b008da56497064cc897a",
+  "prior_signed_rank_sha256": "4eb556c56bd733b360a0dc8dfa476c4f0fecc0766c21665c11498ed157de4a3a",
+  "btc_eth_free_cohort_boundary": {
+    "full_basket_first_month_days_already_audited": [
+      "2022-04-01",
+      "2022-05-01",
+      "2022-06-01"
+    ],
+    "qualifying_btc_eth_ranks": 0,
+    "ape_launch": "https://www.binance.com/lo-LA/support/announcement/detail/bb98f3f2625143fc9d5d98c3aae55b1a",
+    "sc_settlement": "https://www.binance.com/en/support/announcement/detail/6ce355dedc5d438abde7b5dc99b3a56d",
+    "public_first_day_policy": "https://docs.tardis.dev/api/http-api-reference",
+    "round105_report_sha256": "1287d3e4892b89d8fff554fb732a5488235a77eba7321cb4db8d62e492f890ba",
+    "scope": "No fresh first-of-month date exists in the documented overlap of the unchanged 51-symbol vintage. No repeated June 14 access probe."
+  },
+  "new_depth_slice_manifest_sha256": "d9d10723dd41a9edd0326022f406b3375c477ea004fd74ab14647772e35d3b2b",
+  "new_depth_slices": [
+    {
+      "offset": 1,
+      "minutes": 10,
+      "file": "tardis-axsusdt-20220601-depth001-010.jsonl",
+      "url": "https://api.tardis.dev/v1/data-feeds/binance-futures?from=2022-06-01&offset=1&sliceSize=10&filters=%5B%7B%22channel%22%3A%22depthSnapshot%22%2C%22symbols%22%3A%5B%22axsusdt%22%5D%7D%2C%7B%22channel%22%3A%22depth%22%2C%22symbols%22%3A%5B%22axsusdt%22%5D%7D%5D",
+      "bytes": 6848045,
+      "sha256": "cfbd8aa551aa85364babf75e81a91ca821089459ac8c312d9b93f3c8c7ff8376"
+    },
+    {
+      "offset": 11,
+      "minutes": 10,
+      "file": "tardis-axsusdt-20220601-depth011-020.jsonl",
+      "url": "https://api.tardis.dev/v1/data-feeds/binance-futures?from=2022-06-01&offset=11&sliceSize=10&filters=%5B%7B%22channel%22%3A%22depthSnapshot%22%2C%22symbols%22%3A%5B%22axsusdt%22%5D%7D%2C%7B%22channel%22%3A%22depth%22%2C%22symbols%22%3A%5B%22axsusdt%22%5D%7D%5D",
+      "bytes": 6158071,
+      "sha256": "46435fb9882da6770175a593499dd4b22ae9c2498de3dd36234bb44b8c5d2c8c"
+    },
+    {
+      "offset": 21,
+      "minutes": 9,
+      "file": "tardis-axsusdt-20220601-depth021-029.jsonl",
+      "url": "https://api.tardis.dev/v1/data-feeds/binance-futures?from=2022-06-01&offset=21&sliceSize=9&filters=%5B%7B%22channel%22%3A%22depthSnapshot%22%2C%22symbols%22%3A%5B%22axsusdt%22%5D%7D%2C%7B%22channel%22%3A%22depth%22%2C%22symbols%22%3A%5B%22axsusdt%22%5D%7D%5D",
+      "bytes": 5611043,
+      "sha256": "008d04b81dc489751e4b8d375b4aaf76009a38530875cf4899a270219bd02139"
+    }
+  ],
+  "additional_native_depth_updates_in_29_minutes": 44288,
+  "rotation_minute_reused_receipt_sha256": "93baa3e722cc3269fa9d5d963f161e089834e4ff6f93e7f03adc7c4aaf1cf87f",
+  "issuer_historical_filter_receipt_sha256": "9668cb8fe6f7d12ef684783a48f61aeb1a370f856a2955ae95ac6cb12a82b866",
+  "issuer_historical_filter_urls": [
+    "https://web.archive.org/web/20220318130953id_/https://fapi.binance.com/fapi/v1/exchangeInfo",
+    "https://web.archive.org/web/20220908123350id_/https://fapi.binance.com/fapi/v1/exchangeInfo"
+  ],
+  "independent_filter_check": "20 and 21 AXS are within the bracketed integer market lot, and each displayed crossing price and notional satisfy the quoted precision and threshold.",
+  "clock": {
+    "candle_interval_ms": 900000,
+    "scan_after_candle_completion_ms": 15000,
+    "route_ms": 40,
+    "local_order_simulated_ack": "The simulated state updates at venue arrival, with no extra return delay. The short sizing poll and submit occur after the previous close is processed by the fixture and the short market arrival 40 ms later.",
+    "scope": "Causal same prices on observer and exchange clocks. Each order uses the smaller displayed size on those clocks. A positive size is a conditional marketability check."
+  },
+  "selector_decisions": [
+    {
+      "symbol": "AXS_USDT",
+      "initPrice": 19.1,
+      "close": 23.69,
+      "side": 1,
+      "chg": 0.24031413612565442,
+      "decision_utc": "2022-06-01T00:00:00.500000+00:00",
+      "decision_ms": 1654041600500,
+      "bar_open_ms": 1654040700000
+    },
+    {
+      "symbol": "AXS_USDT",
+      "initPrice": 19.27,
+      "close": 23.8,
+      "side": 1,
+      "chg": 0.23508043591074215,
+      "decision_utc": "2022-06-01T00:15:00.500000+00:00",
+      "decision_ms": 1654042500500,
+      "bar_open_ms": 1654041600000
+    },
+    {
+      "symbol": "AXS_USDT",
+      "initPrice": 19.47,
+      "close": 23.1,
+      "side": 1,
+      "chg": 0.18644067796610184,
+      "decision_utc": "2022-06-01T00:30:00.500000+00:00",
+      "decision_ms": 1654043400500,
+      "bar_open_ms": 1654042500000
+    },
+    {
+      "symbol": "AXS_USDT",
+      "initPrice": 19.66,
+      "close": 22.96,
+      "side": 1,
+      "chg": 0.16785350966429302,
+      "decision_utc": "2022-06-01T00:45:00.500000+00:00",
+      "decision_ms": 1654044300500,
+      "bar_open_ms": 1654043400000
+    },
+    {
+      "symbol": "AXS_USDT",
+      "initPrice": 19.84,
+      "close": 22.93,
+      "side": 1,
+      "chg": 0.15574596774193547,
+      "decision_utc": "2022-06-01T01:00:00.500000+00:00",
+      "decision_ms": 1654045200500,
+      "bar_open_ms": 1654044300000
+    },
+    {
+      "symbol": "AXS_USDT",
+      "initPrice": 20.11,
+      "close": 22.96,
+      "side": 1,
+      "chg": 0.14172053704624574,
+      "decision_utc": "2022-06-01T01:15:00.500000+00:00",
+      "decision_ms": 1654046100500,
+      "bar_open_ms": 1654045200000
+    },
+    {
+      "symbol": "SUSHI_USDT",
+      "initPrice": 1.593,
+      "close": 1.813,
+      "side": 1,
+      "chg": 0.13810420590081607,
+      "decision_utc": "2022-06-01T01:30:00.500000+00:00",
+      "decision_ms": 1654047000500,
+      "bar_open_ms": 1654046100000
+    }
+  ],
+  "initial_and_reversal_depth_polls": [
+    {
+      "poll_ms": 1654041615000,
+      "numeric_ask_levels": 996,
+      "wallet_before_order": "1000",
+      "best_ask": [
+        "23.86000",
+        "594"
+      ]
+    },
+    {
+      "poll_ms": 1654043415040,
+      "numeric_ask_levels": 1127,
+      "wallet_before_order": "982.2252000000",
+      "best_ask": [
+        "23.00000",
+        "497"
+      ]
+    }
+  ],
+  "initial_depth_continuity": {
+    "snapshot_exchange_ms": 1654041600055,
+    "snapshot_received_us": 1654041601048134,
+    "snapshot_start_ask_levels": 1000,
+    "snapshot_start_bid_levels": 1000,
+    "applied_native_depth_updates": 352,
+    "last_depth_update_id": 1562359898285
+  },
+  "reversal_depth_continuity": {
+    "snapshot_exchange_ms": 1654041600055,
+    "snapshot_received_us": 1654041601048134,
+    "snapshot_start_ask_levels": 1000,
+    "snapshot_start_bid_levels": 1000,
+    "applied_native_depth_updates": 46193,
+    "last_depth_update_id": 1562453595548
+  },
+  "take_profit_filter": {
+    "long_upper_bound": "23.88000",
+    "short_lower_bound": "22.52000",
+    "profit_threshold_fraction": "0.03",
+    "long_take_profit_trigger_at_or_above": "24.5758",
+    "short_take_profit_trigger_at_or_below": "22.3003",
+    "scope": "Signed 15-minute trade highs and lows enclose every held minute. Exact callback did not trigger at the most favorable bound for each position."
+  },
+  "marketable_order_witnesses": [
+    {
+      "direction": "buy",
+      "submitted_ms": 1654041615000,
+      "arrival_ms": 1654041615040,
+      "conditional_price": "23.86000",
+      "conditional_base_quantity": "20.0",
+      "minimum_displayed_size": "594",
+      "fee_usdt": "0.1908800000",
+      "realized_usdt_before_fees": "0",
+      "wallet_after": "999.8091200000",
+      "position_after_axs": "20.0",
+      "native_bbo": {
+        "collector_clock": {
+          "update_id": 1562359900228,
+          "received_us": 1654041615025296,
+          "exchange_ms": 1654041615012,
+          "bid": "23.85000",
+          "bid_size": "1173",
+          "ask": "23.86000",
+          "ask_size": "594"
+        },
+        "exchange_clock": {
+          "update_id": 1562359901490,
+          "received_us": 1654041615048959,
+          "exchange_ms": 1654041615037,
+          "bid": "23.85000",
+          "bid_size": "1173",
+          "ask": "23.86000",
+          "ask_size": "594"
+        }
+      },
+      "amount_places": 0,
+      "price_places": 2
+    },
+    {
+      "direction": "closebuy",
+      "submitted_ms": 1654043415000,
+      "arrival_ms": 1654043415040,
+      "conditional_price": "22.99000",
+      "conditional_base_quantity": "20.0",
+      "minimum_displayed_size": "376",
+      "fee_usdt": "0.1839200000",
+      "realized_usdt_before_fees": "-17.400000",
+      "wallet_after": "982.2252000000",
+      "position_after_axs": "0",
+      "native_bbo": {
+        "collector_clock": {
+          "update_id": 1562453593223,
+          "received_us": 1654043414976321,
+          "exchange_ms": 1654043414960,
+          "bid": "22.99000",
+          "bid_size": "376",
+          "ask": "23.00000",
+          "ask_size": "497"
+        },
+        "exchange_clock": {
+          "update_id": 1562453593223,
+          "received_us": 1654043414976321,
+          "exchange_ms": 1654043414960,
+          "bid": "22.99000",
+          "bid_size": "376",
+          "ask": "23.00000",
+          "ask_size": "497"
+        }
+      },
+      "amount_places": 0,
+      "price_places": 2
+    },
+    {
+      "direction": "sell",
+      "submitted_ms": 1654043415040,
+      "arrival_ms": 1654043415080,
+      "conditional_price": "22.99000",
+      "conditional_base_quantity": "21.0",
+      "minimum_displayed_size": "308",
+      "fee_usdt": "0.1931160000",
+      "realized_usdt_before_fees": "0",
+      "wallet_after": "982.0320840000",
+      "position_after_axs": "-21.0",
+      "native_bbo": {
+        "collector_clock": {
+          "update_id": 1562453593223,
+          "received_us": 1654043414976321,
+          "exchange_ms": 1654043414960,
+          "bid": "22.99000",
+          "bid_size": "376",
+          "ask": "23.00000",
+          "ask_size": "497"
+        },
+        "exchange_clock": {
+          "update_id": 1562453601161,
+          "received_us": 1654043415093840,
+          "exchange_ms": 1654043415078,
+          "bid": "22.99000",
+          "bid_size": "308",
+          "ask": "23.00000",
+          "ask_size": "497"
+        }
+      },
+      "amount_places": 0,
+      "price_places": 2
+    },
+    {
+      "direction": "closesell",
+      "submitted_ms": 1654047015000,
+      "arrival_ms": 1654047015040,
+      "conditional_price": "22.76000",
+      "conditional_base_quantity": "21.0",
+      "minimum_displayed_size": "692",
+      "fee_usdt": "0.1911840000",
+      "realized_usdt_before_fees": "4.830000",
+      "wallet_after": "986.6709000000",
+      "position_after_axs": "0",
+      "native_bbo": {
+        "collector_clock": {
+          "update_id": 1562608699249,
+          "received_us": 1654047015025683,
+          "exchange_ms": 1654047015011,
+          "bid": "22.75000",
+          "bid_size": "134",
+          "ask": "22.76000",
+          "ask_size": "928"
+        },
+        "exchange_clock": {
+          "update_id": 1562608700531,
+          "received_us": 1654047015054897,
+          "exchange_ms": 1654047015039,
+          "bid": "22.75000",
+          "bid_size": "97",
+          "ask": "22.76000",
+          "ask_size": "692"
+        }
+      },
+      "amount_places": 0,
+      "price_places": 2
+    }
+  ],
+  "conditional_short": {
+    "position_at_exit_axs": 0,
+    "gross_usdt": "4.830000",
+    "fees_usdt": "0.3843000000",
+    "funding_usdt": 0,
+    "net_usdt": "4.4457000000",
+    "complete_marks": 59,
+    "sampled_drawdown_usdt": "6.5826894000",
+    "sampled_drawdown_fraction": "0.006660268041434359580583540399",
+    "peak_ms": 1654044600000,
+    "trough_ms": 1654045260000
+  },
+  "conditional_combined": {
+    "starting_usdt": "1000",
+    "closing_usdt": "986.6709000000",
+    "net_usdt": "-13.3291000000",
+    "terminal_axs_quantity": "0",
+    "whole_strategy_ends_here": false,
+    "complete_marks": 88,
+    "sampled_drawdown_usdt": "22.6909094000",
+    "sampled_drawdown_fraction": "0.0226909094",
+    "peak_ms": 1654041615000,
+    "trough_ms": 1654043040000
+  },
+  "signed_independent_sources": {
+    "mark_sha256": "9d057b497a91a8a2f589ed883743ef8013067216994ba606ca137fc8a3707cb5",
+    "funding_sha256": "3a6757c3af29a6f571831e2c09cdb11e3e78f865d4522613397a4479ddf0de0d",
+    "funding_event_before_ms": 1654041600000,
+    "funding_event_after_ms": 1654070400011,
+    "market_archive": "https://github.com/binance/binance-public-data",
+    "native_docs": "https://docs.tardis.dev/historical-data-details/binance-futures",
+    "fee_table": "https://www.binance.com/en/support/announcement/detail/88ee9834fef947de96e01b77e888414e"
+  },
+  "limits": [
+    "Past books show marketability under modeled times and full fill at the displayed level. No strategy/account/order identifier or actual fills are attributed.",
+    "The explicit starting 1,000 USDT wallet, zero BUSD, retained swap, observed-book normalization, 4bp standard taker fee and latency remain modeling inputs. Sampled drawdown uses completed minute marks and fee-adjusted equity, with intraminute path unmeasured.",
+    "The fixture stops at the exact attempted SUSHI switch after covering AXS, so the terminal strategy portfolio is unknown. The BTC/ETH June 14 path and original FMZ deploy remain pending."
+  ]
+}

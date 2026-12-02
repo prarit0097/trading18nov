@@ -1,0 +1,5 @@
+# FMEX legacy strategy source lineage
+
+November 2019 publisher archives independently confirm both programs before the January 2020 GitHub export. The 2019 #358 quotes top of book and refreshes position on a timer. The October 2020 and April 2021 captures both use the later four-value helper call. The published body supplies no matching helper. The #359 legacy two-value helper and the sibling resting-order implementation have different interfaces. The legacy #359 requests a scheduled cover and immediately cancels its returned order ID. Historical admission, fills and credit postings remain unavailable.
+
+Save the public captures by the filenames in capture-receipts.json. The collector can refresh the discovery probes. Copy the verifier and manifests into scratch and run python -B verify_publisher.py with --scratch and --archive-root, where the latter holds the earlier Round 70 mirror and Round 97 pinned source inputs. Use Beautiful Soup. [Legacy #358 archive](https://web.archive.org/web/20191115073320id_/https://www.fmz.com/strategy/171560) · [Legacy #359 archive](https://web.archive.org/web/20191115073252id_/https://www.fmz.com/strategy/171042)

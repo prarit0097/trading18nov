@@ -1,0 +1,259 @@
+{
+  "id": 6166,
+  "results": [],
+  "coverage": [
+    [
+      6166,
+      "Pending · dated issuer clauses expose bearish conversion wording gap",
+      "Global Scenario G models above-strike bearish conversion without knock-in, while the expiry clause omits that branch. The August Australia terms state the branch and require a dated confirmation for coupon periods, fees and settlement. Public example arithmetic reproduces. No accepted ticket or credited payments found."
+    ]
+  ],
+  "sources": {
+    "retrieval": "Rendered public issuer pages; direct raw HTML downloads timed out.",
+    "source_clause_checks_sha256": "0d39f5bf3edb79d791afc3fd51881ac8e0f408bf09acecd6bf5041916dec0c5f",
+    "checks": [
+      {
+        "id": "global-us-scenario-G3",
+        "url": "https://www.okx.com/en-us/help/fixed-coupon-product-terms#4-2-7-scenario-g-btc-bearish-product-ko-only",
+        "matches": [
+          {
+            "matched": true,
+            "source_line": 200
+          },
+          {
+            "matched": true,
+            "source_line": 206
+          },
+          {
+            "matched": true,
+            "source_line": 204
+          }
+        ]
+      },
+      {
+        "id": "global-us-expiry-clause",
+        "url": "https://www.okx.com/en-us/help/fixed-coupon-product-terms#4-4-settlement-at-expiry",
+        "matches": [
+          {
+            "matched": true,
+            "source_line": 244
+          },
+          {
+            "matched": true,
+            "source_line": 262
+          }
+        ]
+      },
+      {
+        "id": "global-uk-same-gap",
+        "url": "https://www.okx.com/en-gb/help/okx-financial-fixed-coupon-product-terms",
+        "matches": [
+          {
+            "matched": true,
+            "source_line": 201
+          },
+          {
+            "matched": true,
+            "source_line": 207
+          },
+          {
+            "matched": true,
+            "source_line": 262
+          }
+        ]
+      },
+      {
+        "id": "global-coupon-cash-credit",
+        "url": "https://www.okx.com/en-us/help/fixed-coupon-product-terms#4-5-early-termination-knock-out",
+        "matches": [
+          {
+            "matched": true,
+            "source_line": 221
+          },
+          {
+            "matched": true,
+            "source_line": 225
+          },
+          {
+            "matched": true,
+            "source_line": 275
+          },
+          {
+            "matched": true,
+            "source_line": 225
+          }
+        ]
+      },
+      {
+        "id": "au-accepted-order-fields",
+        "url": "https://www.okx.com/en-au/help/fixed-coupon-product-terms-au#4-order-terms-and-subscription",
+        "matches": [
+          {
+            "matched": true,
+            "source_line": 106
+          },
+          {
+            "matched": true,
+            "source_line": 111
+          },
+          {
+            "matched": true,
+            "source_line": 113
+          },
+          {
+            "matched": true,
+            "source_line": 115
+          },
+          {
+            "matched": true,
+            "source_line": 118
+          }
+        ]
+      },
+      {
+        "id": "au-expiry-and-accrual",
+        "url": "https://www.okx.com/en-au/help/fixed-coupon-product-terms-au#7-settlement-at-expiry",
+        "matches": [
+          {
+            "matched": true,
+            "source_line": 122
+          },
+          {
+            "matched": true,
+            "source_line": 126
+          },
+          {
+            "matched": true,
+            "source_line": 150
+          },
+          {
+            "matched": true,
+            "source_line": 158
+          },
+          {
+            "matched": true,
+            "source_line": 161
+          },
+          {
+            "matched": true,
+            "source_line": 154
+          }
+        ]
+      },
+      {
+        "id": "au-document-version",
+        "url": "https://www.okx.com/en-au/help/fixed-coupon-product-terms-au#13-document-version",
+        "matches": [
+          {
+            "matched": true,
+            "source_line": 204
+          },
+          {
+            "matched": true,
+            "source_line": 204
+          }
+        ]
+      },
+      {
+        "id": "master-separate-orders",
+        "url": "https://www.okx.com/help/structured-products-subscription-terms",
+        "matches": [
+          {
+            "matched": true,
+            "source_line": 136
+          },
+          {
+            "matched": true,
+            "source_line": 139
+          }
+        ]
+      },
+      {
+        "id": "otc-faq",
+        "url": "https://www.okx.com/en-gb/help/okx-otc-structured-products-faq",
+        "matches": [
+          {
+            "matched": true,
+            "source_line": 42
+          },
+          {
+            "matched": true,
+            "source_line": 47
+          }
+        ]
+      },
+      {
+        "id": "product-expansion",
+        "url": "https://www.okx.com/en-gb/help/okx-otc-structured-products-now-live-1",
+        "matches": [
+          {
+            "matched": true,
+            "source_line": null
+          },
+          {
+            "matched": true,
+            "source_line": null
+          }
+        ]
+      },
+      {
+        "id": "issuer-publication-dates",
+        "url": "https://www.okx.com/en-us/help/fixed-coupon-product-terms",
+        "matches": [
+          {
+            "matched": true,
+            "source_line": 45
+          },
+          {
+            "matched": true,
+            "source_line": 42
+          }
+        ],
+        "comparison_source": "https://www.okx.com/en-au/help/fixed-coupon-product-terms-au"
+      }
+    ]
+  },
+  "comparison": {
+    "global_scenario_G3": {
+      "display": "June-updated public terms illustrate a KO-only bearish note with above-strike conversion at expiry.",
+      "condition": "No KO, no KI barrier, expiry above strike.",
+      "illustrative_principal": "1 BTC converted at 99,000 strike",
+      "coupon": "Four weekly BTC coupons, rate unspecified."
+    },
+    "global_section_4_4_f": {
+      "documentary_gap": "The operative bearish expiry subclause requires a KI event for above-strike conversion and omits express no-KI wording. The bullish counterpart includes express no-KI wording.",
+      "explanation": "No-KI above-strike bearish settlement is stated in the illustration and omitted from the operative list. This is a public wording gap, not a finding about any accepted ticket."
+    },
+    "australia_2026_08_13_sections_4_5_7_13": {
+      "treatment": "Express above-strike bearish conversion where no KI barrier applies.",
+      "preconditions": "Accepted confirmation supplies accrual start, coupon periods/payment dates, any fee, alternate observation method/precision, settlement override, and governing document version.",
+      "day_count": "Actual number of coupon-period days divided by 365. The coupon ends on the KO date inclusive even if credit is processed later.",
+      "payment_record_needed": true
+    },
+    "version_boundary": "Separate geographic documents published on different dates. The Australia terms do not amend a global note, and later regional terms cannot be assigned to an earlier note without the confirmation.",
+    "public_discovery": "Subscription master terms, updated OTC FAQ and June launch expansion provide procedural evidence only. The later expansion covers different products."
+  },
+  "arithmetic": {
+    "australia_worked_examples_only": {
+      "bullish_principal_btc": "1.0526315789473684210526315789473684",
+      "illustrative_expiry_mark_usdt": "84210.526315789473684210526315789472",
+      "bullish_principal_value_change_before_coupon_usdt": "-15789.473684210526315789473684210528",
+      "bearish_principal_usdt": "105000",
+      "bearish_principal_mark_vs_holding_change_usdt": "-7000",
+      "coupon_fee_and_rounding_excluded_by_issuer": true
+    },
+    "campaign_day_count_sensitivity": {
+      "illustrative_principal_usdt": "100000",
+      "illustrative_annual_rate": "0.10",
+      "one_day_gross_coupon_usdt": "27.397260273972602739726027397260274",
+      "extra_day_accrual_after_ko": false,
+      "claim": "This is a one-day model sensitivity, not a paid amount. The actual confirmation determines the count."
+    }
+  },
+  "remaining": [
+    "Dated accepted note/written confirmation with jurisdiction and governing text version.",
+    "Accepted coupon rate, prior coupons, accrual date, observation/fixing, settlement date, rounding and fees.",
+    "Credited coupon and principal amounts and their assets/timestamps."
+  ],
+  "scope": "Only public issuer documents and illustrative principal/coupon arithmetic. No historical proxy pricing, account records, or valued actual P&L."
+}

@@ -1,0 +1,46 @@
+{
+  "strategy_id": 6175,
+  "round": 113,
+  "status": "pending",
+  "coverage": [[6175, "Pending", "New named issuer cases and 2024 signed services agreement supply distinct fee and settlement mechanisms. The anonymous 16 PH/s BTC NDF still lacks trade-level fee or credit attribution."]],
+  "results": [],
+  "subject": {
+    "trade_date": "2024-08-09",
+    "side": "sell",
+    "hashrate_ph_per_second": 16,
+    "settlement_currency": "BTC",
+    "gross_pnl_btc_from_round100": "0.06362368",
+    "actual_fee_btc": null,
+    "actual_credit_btc": null,
+    "net_pnl_btc": null
+  },
+  "checks": [
+    {
+      "record": "Ethereal Tech ME Limited and Luxor signed hashrate service agreement",
+      "effective_date": "2024-12-07",
+      "filed_date": "2026-04-28",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/1921158/000121390026048533/ea028681601ex10-5.htm",
+        "https://www.sec.gov/Archives/edgar/data/1921158/000121390026048533/0001213900-26-048533-index.htm"
+      ],
+      "observed": "Both parties signed the physical hashrate services agreement. The contract recognizes monthly reconciliation and a buyer settlement statement. Exhibit A derives a USD service charge from quantity actually provided and the unit price. The public order template leaves the order identifiers, hashrate and unit rate blank, and the payment schedule is redacted.",
+      "relevance": "The record describes a separate counterparty, product and currency. It establishes how an actual service settlement can be documented and supplies no fee or transfer attributed to the BTC NDF."
+    },
+    {
+      "record": "Named Steelhead forward, pool and firmware arrangements",
+      "sources": [
+        "https://luxor.tech/case-studies/lending-into-mining-how-steelhead-used-luxors-hashrate-forwards-to-lend-with-confidence",
+        "https://hashrateindex.com/blog/case-study-full-stack-mining-with-steelhead-power-company-2/"
+      ],
+      "observed": "The issuer describes a purchased prepaid physical DF paired with an NDF. Its separate operating case reports zero pool fees and a 2.8% LuxOS firmware fee. The lending case describes daily flow through the pool.",
+      "relevance": "The named rates apply to pool and firmware services. The case supplies no NDF fee debit or credit, contract ID or connection to the anonymous 2024 transaction."
+    },
+    {
+      "record": "Luxor derivatives watcher-link changelog",
+      "sources": ["https://docs.luxor.tech/platform/changelog#2024-02-06"],
+      "observed": "Issuer documentation identifies watcher links as a mechanism for viewing shared contract information.",
+      "relevance": "No issuer-published watcher link attributable to the subject trade was found in this search."
+    }
+  ],
+  "completion_evidence_needed": "A contemporaneous issuer trade confirmation, payment record or settlement statement that identifies the 16 PH/s BTC NDF and gives the separately assessed debit or credit, or confirms that none applied and identifies how any embedded charge affected the agreed fixed price. Tradewise reconciliation also requires avoiding double counting any charge already embedded in the fixed rate."
+}

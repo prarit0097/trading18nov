@@ -1,0 +1,73 @@
+{
+  "strategy_ids": [
+    358,
+    359
+  ],
+  "status": "pending",
+  "author": "小草",
+  "source_archive_evidence": {
+    "358-20191115073320": {
+      "url": "https://web.archive.org/web/20191115073320id_/https://www.fmz.com/strategy/171560",
+      "final_url": "https://web.archive.org/web/20191115073320id_/https://www.fmz.com/strategy/171560",
+      "status": 200,
+      "bytes": 11928,
+      "sha256": "9ba25f46a2fed57ccd846f97c249dbc0fb8a24a73ada5162ab65f52e4a5e898e",
+      "normalized_source_sha256": "55120336c4b33b417c35e1487e05c96e651e0e4ff0e84d921de1038b3f9d44b5"
+    },
+    "359-20191115073252": {
+      "url": "https://web.archive.org/web/20191115073252id_/https://www.fmz.com/strategy/171042",
+      "final_url": "https://web.archive.org/web/20191115073252id_/https://www.fmz.com/strategy/171042",
+      "status": 200,
+      "bytes": 14807,
+      "sha256": "1399b514500d6ff26dc684ffc0cdbcebec7b95785ce83ed3aee5eab8021450c1",
+      "normalized_source_sha256": "a7640a44b44268ff6fc95de50d7da6693a4acaf5a771dbbcab8101ab6c59a140"
+    },
+    "resting-20191115083611": {
+      "url": "https://web.archive.org/web/20191115083611id_/https://www.fmz.com/strategy/171258",
+      "final_url": "https://web.archive.org/web/20191115083611id_/https://www.fmz.com/strategy/171258",
+      "status": 200,
+      "bytes": 18574,
+      "sha256": "a6c1856627a2f9994b171eba84dca6435189465eb37b459a05ff5dc0d848835e",
+      "normalized_source_sha256": "4dc53c2bff66ede7dbfb4c0d59e4b0d96cb1cc7d6ce486573c8746a60ecdd02c"
+    },
+    "358-20201026094721": {
+      "url": "https://web.archive.org/web/20201026094721id_/https://www.fmz.com/strategy/171560",
+      "final_url": "https://web.archive.org/web/20201026094721id_/https://www.fmz.com/strategy/171560",
+      "status": 200,
+      "bytes": 14097,
+      "sha256": "9716f103305c972ed3fd9301f46baa0af283380a92a9b5f64588ad125440c1e1",
+      "normalized_source_sha256": "94e7c2688a2540f5bea28413f9b14354351ec57dbb1bafbc1898c8cebc7277c3"
+    },
+    "358-20210415105724": {
+      "url": "https://web.archive.org/web/20210415105724id_/https://www.fmz.com/strategy/171560",
+      "final_url": "https://web.archive.org/web/20210415105724id_/https://www.fmz.com/strategy/171560",
+      "status": 200,
+      "bytes": 14150,
+      "sha256": "cffe400b5845648dd574f80b8c2fd69ae05bd77d0f03b30f312e49a2c51dad3b",
+      "normalized_source_sha256": "94e7c2688a2540f5bea28413f9b14354351ec57dbb1bafbc1898c8cebc7277c3"
+    }
+  },
+  "mirrored_legacy": {
+    "commit": "276639d2f093ece1c8d933c9368b87985cbf2fdb",
+    "commit_author_date_utc": "2020-01-02",
+    "normalized_source_matches_2019_publisher_for_both": true
+  },
+  "legacy_358": "Publisher date 2019-10-25. November archive uses top-of-book ticker bid and ask with Amount and position bounds. CoverTime schedules a position refresh. There is no calcDepth call or dedicated position close method.",
+  "pinned_lineage_358": "October 2020 and April 2021 captures match the pinned executable. The sole calcDepth(depth) call reads ask price at slot 0 and bid price at slot 2, using slots 1 and 3 as numeric order log arguments. The archive has no calcDepth implementation, and coverPosition only appears in its declaration.",
+  "legacy_359": "Publisher date 2019-10-23. November archive contains the two-slot rank helper [ask, bid] and periodically invokes a cover function that requests top-of-book closure and cancels any returned order ID immediately.",
+  "later_359_capture": {
+    "url": "https://web.archive.org/web/20200809165125id_/https://www.fmz.com/strategy/171042",
+    "final_url": "https://web.archive.org/web/20200809165125id_/https://www.fmz.com/strategy/171042",
+    "status": 200,
+    "bytes": 986,
+    "sha256": "ea7e7c7817107bc902a396734c7f3eb473d7af6913426a2e8f7ce35bb948ca1c",
+    "result": "HTTP 200 with an archived not-found page. No executable body."
+  },
+  "resting_sibling_171258": "Publisher date 2019-10-24. This separately published same-author resting-order bot runs the L150 raw endpoint and returns two price slots with group boundary offsets. It supplies neither slot 2 nor slot 3 for the later #358 call.",
+  "remaining": [
+    "An original compatible four-slot helper and runtime bindings for pinned #358.",
+    "Chronological FMEX order/book and fill records anchoring opening and closing execution.",
+    "The attributable FMEX fees, funding and confirmed mining or creditor posting."
+  ],
+  "results": []
+}

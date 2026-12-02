@@ -1,0 +1,64 @@
+{
+  "strategy_id": 4426,
+  "status": "pending",
+  "author": "汇链资本",
+  "published_runtime_version": "0.1.3",
+  "publisher_captures": {
+    "publisher-20200810042834": {
+      "url": "https://web.archive.org/web/20200810042834id_/https://www.fmz.com/strategy/201963",
+      "final_url": "https://web.archive.org/web/20200810042834id_/https://www.fmz.com/strategy/201963",
+      "status": 200,
+      "sha256": "9e4f2216159e0ab636f93b545e790d78b7a49450a1adb3da6f580e6bcdb94fe9",
+      "bytes": 36470,
+      "executable_sha256": "aa44c3f467a23427ddf05ede88bbd3d8d4740a4f838e220c6c37a974c7b97fc8"
+    },
+    "publisher-20201023044529": {
+      "url": "https://web.archive.org/web/20201023044529id_/https://www.fmz.com/strategy/201963",
+      "final_url": "https://web.archive.org/web/20201023044529id_/https://www.fmz.com/strategy/201963",
+      "status": 200,
+      "sha256": "0610e25777a1459729065d7b856be7c0887140e17c45103042afeaa3f81efcf2",
+      "bytes": 37294,
+      "executable_sha256": "aa44c3f467a23427ddf05ede88bbd3d8d4740a4f838e220c6c37a974c7b97fc8"
+    },
+    "publisher-20210413153555": {
+      "url": "https://web.archive.org/web/20210413153555id_/https://www.fmz.com/strategy/201963",
+      "final_url": "https://web.archive.org/web/20210413153555id_/https://www.fmz.com/strategy/201963",
+      "status": 200,
+      "sha256": "36914871c84312e812f38f6504b22a102429af971afcecd06c0166e7b325c122",
+      "bytes": 37271,
+      "executable_sha256": "aa44c3f467a23427ddf05ede88bbd3d8d4740a4f838e220c6c37a974c7b97fc8"
+    }
+  },
+  "issuer_api_captures": {
+    "futures-api-20200510231243": {
+      "url": "https://web.archive.org/web/20200510231243id_/https://binance-docs.github.io/apidocs/futures/en/",
+      "final_url": "https://web.archive.org/web/20200510231243id_/https://binance-docs.github.io/apidocs/futures/en/",
+      "status": 200,
+      "sha256": "e097e5aba2899a30b842988ccaa03a6e3d28c38a57fb22483914ef625859ae65",
+      "bytes": 280658,
+      "documented_position_side_rule": "Default BOTH for One-way Mode ; LONG or SHORT for Hedge Mode. It must be sent with Hedge Mode.",
+      "documented_order_response_mode": "\"ACK\", \"RESULT\", default \"ACK\"",
+      "may_confirm_fill_with_order_event_or_trade_record": true,
+      "event_payload_example_includes_position_side": false,
+      "has_conditional_close_position_parameter": false
+    },
+    "futures-api-20200613014232": {
+      "url": "https://web.archive.org/web/20200613014232id_/https://binance-docs.github.io/apidocs/futures/en/",
+      "final_url": "https://web.archive.org/web/20200613014232id_/https://binance-docs.github.io/apidocs/futures/en/",
+      "status": 200,
+      "sha256": "958d63cc7cc897aee142a8a40df19a904cb1a2709c72bb31b25270110b7d5832",
+      "bytes": 313166,
+      "documented_position_side_rule": "Default BOTH for One-way Mode ; LONG or SHORT for Hedge Mode. It must be sent in Hedge Mode.",
+      "documented_order_response_mode": "\"ACK\", \"RESULT\", default \"ACK\"",
+      "may_confirm_fill_with_order_event_or_trade_record": true,
+      "event_payload_example_includes_position_side": false,
+      "has_conditional_close_position_parameter": true
+    }
+  },
+  "issuer_mode_launch": "https://www.binance.com/en/support/announcement/detail/360041952611",
+  "publisher_scope": "Three dated archives prove the pinned-equivalent release applies its configured trade list to owned positions, strategy trades and emergency close attempts, and uses BTC as the additional benchmark symbol. The dated pages expose no alternative author configuration that includes BTC or ETH.",
+  "account_binding": "The executable consumes BOTH positions and ignores LONG or SHORT rows. Binance announced One-way as its original default on 2020-04-06 and had introduced optional Hedge Mode before this strategy was published. Actual account mode requires account evidence.",
+  "manual_close_boundary": "The manual handler requests a signed-amount-derived market side without reading a position or confirming an execution. In one-way mode an actual opposite fill can reduce an existing net exposure, with equal filled quantity needed to flatten it. Hedge mode requires an explicit LONG or SHORT side at the venue. The exact FMZ translation, historical account mode, command and paired fills remain unverified.",
+  "issuer_fill_boundary": "The May and June API captures establish ACK as default and a final FILLED market response for an explicit RESULT request. An order ID alone leaves the outcome open. Matching order-trade updates or user-trade records provide position side, executed quantities and linked identifiers. Example payloads are schema examples.",
+  "results": []
+}

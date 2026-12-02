@@ -9,8 +9,10 @@
 
 Read the weekly Codex quota before starting or resuming a research round and during sustained work. Use the reported 10,080-minute window and subtract its consumed percentage from 100. When 15% or less of that weekly window remains, stop starting research, finish the minimal safe checkpoint, and pause this goal. Save reproducible results, verification and the remaining strategy IDs. Resume after the quota replenishes and the owner asks to continue. The owner's rolling five-hour reserve still applies when reported.
 
-Fill the available parallel agent slots when independent strategy research or verification is ready. Rotate finished slots to the next work, and give agents separate scratch files and clear scope. Check live quota before starting another substantial wave.
+The lead agent keeps the pending queue and assigns work to every available sub-agent slot when independent work is ready. Check live quota before each substantial wave. Give each agent a distinct evidence dependency, separate scratch files and a concrete result to return. Reassign a free slot as soon as useful work is ready.
 
-Use the latest checkpoint queue to assign each free agent a distinct group with a shared evidence dependency. Prioritize cases with dated source and market inputs that can already run. Reuse verified archives across all applicable IDs, avoid repeated probes with the same scope and inputs, and rotate an agent to the next group after recording a bounded search and its exact unresolved dependency.
+Give first priority to candidates that can reach a complete replay with dated inputs already available. Group other candidates when one missing source, market tape or execution rule can advance several IDs. Have one agent collect each shared input and let the other agents reuse its saved receipt and hash. Keep other slots on independent replays or reviews while a data download or workbook build is running.
+
+Timebox a search when it has no fresh lead. Before rotating, record the strategy IDs, sources checked, the evidence still missing and the next distinct route. Reopen a checked route when its inputs, access or available evidence change.
 
 For every completed replay, independently check order chronology, fills, fees, funding and drawdown where applicable. Keep diagnostic runs with unknown material inputs pending. Merge the round's verified results and coverage updates into one workbook update, then publish and verify the GitHub checkpoint as above.

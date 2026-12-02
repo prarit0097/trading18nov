@@ -1,0 +1,5 @@
+# July 2020 BTC and ETH calendar gate
+
+Fix July 1, 2020, all 24 UTC hours, and the exact six BTC and ETH dated contracts identified by the prior issuer trade and provider quote receipts. Use all three expiry roles per asset. Replay the unchanged calendar normalization and ratio gates on 3-second UTC polls. Test a five-second exchange/receive freshness restriction separately.
+
+For exact July bars, take the last dated trade per UTC hour by exchange timestamp and row order. For pre-July warmup use only the original eight candidate FMZ lanes that match the prior full July high/low overlap. Report how well their closes agree with actual dated July closes. Include each earlier candidate by asset without an account assumption. Use both fully completed 30-bar averages and a forming-hour sensitivity from the latest received dated trade. No data from a future hour can change an earlier gate. Confirming the original helper, earlier exact history, pair configuration, order acceptance and fee terms remains necessary for a score.
