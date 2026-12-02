@@ -1,0 +1,122 @@
+{
+  "rule": "crosscoin-v1",
+  "signal_sha256": "40ed71c53b44b58227f46e96436ac30def6c9f9f27182eaaa7a7feb81335b8c6",
+  "status": "exploratory screen; no claim of profitability",
+  "provenance": "Local Binance USD-M 5-minute ZIP archives verified against their saved CHECKSUM sidecars. Market type differs from Delta India demo.",
+  "data_manifest": [
+    {
+      "file": "BTCUSDT-5m-2026-09.zip",
+      "sha256": "3a2d163a2bd28ca614fa0840a92ecbcde0d9c4962b278dd619d5bf81a9918e26",
+      "bars": 8640
+    },
+    {
+      "file": "BTCUSDT-5m-2026-10.zip",
+      "sha256": "31dcc9c67516101f495ef9e290d271dd87b592d323dcb9aba50a5535c50d1d8d",
+      "bars": 8928
+    },
+    {
+      "file": "BTCUSDT-5m-2026-11-01.zip",
+      "sha256": "b7b4bada20d9e14362cd03aab06ef56359e61de540cd8ef1a5dd86e27511fa00",
+      "bars": 288
+    },
+    {
+      "file": "BTCUSDT-5m-2026-11-02.zip",
+      "sha256": "a06e4a63421f5a390d781b58ada19f789bdcaf2d65ee7c9efb532210e1dfaf6f",
+      "bars": 288
+    },
+    {
+      "file": "BTCUSDT-5m-2026-11-03.zip",
+      "sha256": "0fa6b637e93a57fd2fb48cc7186eedd31b084b16ef2b1a2df4c152800bc72060",
+      "bars": 288
+    },
+    {
+      "file": "ETHUSDT-5m-2026-09.zip",
+      "sha256": "143312487ffcc01c174156343fbf05ea48cbfa4e4602937caafb3e0ad3dbca9a",
+      "bars": 8640
+    },
+    {
+      "file": "ETHUSDT-5m-2026-10.zip",
+      "sha256": "10d747c6a14da77843520e78bbce65f9c2b685f6512cb8cea7fb2de5d3cc3908",
+      "bars": 8928
+    },
+    {
+      "file": "ETHUSDT-5m-2026-11-01.zip",
+      "sha256": "1752bdbd9a329241f4e85651fc17850a3db709f8ba0ddca8ba1e51645f39b804",
+      "bars": 288
+    },
+    {
+      "file": "ETHUSDT-5m-2026-11-02.zip",
+      "sha256": "2c35c58457a9687486b2ae1028ef7c96558393503ac294a1321b34fc2cdbb473",
+      "bars": 288
+    },
+    {
+      "file": "ETHUSDT-5m-2026-11-03.zip",
+      "sha256": "0730a2a1b4f14b551a64c8254d1831d876545d5545e3d05143439b2d35de25e8",
+      "bars": 288
+    }
+  ],
+  "bar_count_per_asset": 18432,
+  "start": "2026-09-01T00:00:00+00:00",
+  "end_exclusive": "2026-11-04T00:00:00+00:00",
+  "workbook_motivation": [
+    "stratergies.xlsx: none of the comparable 13 fixed-hold configurations repeated positive after costs across the two historical windows, motivating a cross-asset condition.",
+    "trade1.xlsx: 209 three-contract longs made 49 after-cost wins and paid $21.80788456 commission, motivating a symmetric direction and an explicit 26.7 bp cost hurdle."
+  ],
+  "design": "27 aligned completed bars. Use median high/low log range in 24 historical bars to scale the peer's 3-bar move to the target. Require peer movement >= 2 peer ranges, target at 0-50% of implied move, residual >=26.7 bp, target body and last close both in peer direction, peer still holding. Signal is a fixed hypothesis; a residual is not a P&L forecast.",
+  "method": "Each instrument independently trades a signal at next bar open and exits at open 2 bars later, 10-minute hold. No same-symbol overlap. Entry and exit at 0.0003 adverse price, fees 0.00059 on each affected fill notional. Stress scales both rates by 1.5. Gross and net are sum of basis points on equal reference entry notional. Starting equity peak zero. Exclude positions at or across UTC 00/08/16 fixed funding boundaries. Historical funding schedules are unverified. No stops, market depth, actual Delta fills, shared portfolio loss stops or leverage modeled here.",
+  "funding_note": "No funding payments modeled. Use verified funding and account constraints before execution conclusions.",
+  "independence": "Exploratory only: these archives overlap prior catalogue study periods. No hyperparameter search performed in this candidate round.",
+  "novelty": "New explicit combined rule authored for this repository; worldwide exclusivity unproven. Known related families include cross-asset lead-lag and volatility-normalized momentum.",
+  "checks": [
+    "sidecar SHA256",
+    "paired 5-minute chronology/no duplicates",
+    "bar field bounds",
+    "synthetic long, short, neutral, short input, inactive volume, tolerance of earlier history"
+  ],
+  "metrics": {
+    "BTCUSDT September": {
+      "count": 10,
+      "long": 6,
+      "short": 4,
+      "net_wins": 3,
+      "gross_bps": 99.4535,
+      "net_bps": -78.582,
+      "mean_net_bps": -7.8582,
+      "stress_net_bps": -167.5997,
+      "drawdown_bps": 80.7129
+    },
+    "BTCUSDT October_to_Nov03": {
+      "count": 10,
+      "long": 5,
+      "short": 5,
+      "net_wins": 0,
+      "gross_bps": -43.8744,
+      "net_bps": -221.8625,
+      "mean_net_bps": -22.1862,
+      "stress_net_bps": -310.8565,
+      "drawdown_bps": 221.8625
+    },
+    "ETHUSDT September": {
+      "count": 21,
+      "long": 17,
+      "short": 4,
+      "net_wins": 3,
+      "gross_bps": -55.2681,
+      "net_bps": -429.1537,
+      "mean_net_bps": -20.4359,
+      "stress_net_bps": -616.0964,
+      "drawdown_bps": 430.3199
+    },
+    "ETHUSDT October_to_Nov03": {
+      "count": 23,
+      "long": 14,
+      "short": 9,
+      "net_wins": 3,
+      "gross_bps": 121.5534,
+      "net_bps": -287.8803,
+      "mean_net_bps": -12.5165,
+      "stress_net_bps": -492.5971,
+      "drawdown_bps": 352.1969
+    }
+  }
+}

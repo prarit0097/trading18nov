@@ -1,0 +1,19 @@
+# BTC and ETH candidate research protocol · round 1
+
+The evidence motivating these rules is recorded in [the paired workbook audit](../workbook-analysis-2026-12-03.md). The earlier campaign lost $23.90 across 209 three-contract trades in one day. The 13 directional rules yielded no repeat after-cost winners in the comparable BTC and ETH screens. Each new rule can stay flat, act in either direction and applies a pre-entry hurdle for trading costs. Their units of observation are individual entries and calendar days. The three candidates test different mechanisms.
+
+- Crosscoin tests a delayed response to a move in the other asset.
+- Reversal tests a failed hourly breakout on one asset while its peer holds the corresponding boundary.
+- Compression tests a breakout from a quiet range that survives its first retest.
+
+## Frozen before the common Delta replay
+
+Use closed five-minute BTCUSD and ETHUSD trade candles with aligned, uninterrupted warm-up. Three contracts at 0.001 BTC or 0.01 ETH per contract. Entry and the ten-minute deadline use the next bar's first traded price as an approximation. Stop at 1% and target at 2% of entry. Use adverse gap prices at the stop and stop first on ambiguous bars. Model 5.9 bp commission and 3 bp adverse execution per side. Also score identical fills with both costs raised by 50%. Skip hour crossings including an exit on the hour to avoid scheduled funding ambiguity. Intrabar timing, book depth, actual fees, margin, unscheduled funding and exchange fills require separate demo evidence. No balance or four-coin basket simulation is implied. For each candidate use one concurrent simulated position per symbol, a $10 estimated per-trade loss ceiling with $0.50 contingency and conservative fee allowance, and pause new entries at $30 realized daily loss (IST). Cap results with unresolved entry/exit coverage as inconclusive.
+
+Use August 1–15 and August 16–31, 2026 UTC as two historical design diagnostics. Use November 4–18, 2026 UTC as a locked cross-check. Exclude November 19 and preserve the earlier registered prospective four-READY cohort. These periods have not been used to select these three rules in this round. Prior use elsewhere in the project is possible. Freeze all three before reading any common test outcome. Altering a rule creates a new version and consumes a new test period. Retain failed versions and avoid repeatedly optimizing on the same validation days.
+
+## Decision and loop
+
+Score trades, wins, net win rate, gross and after-cost P&L, stressed net, mean, settled-equity drawdown and independent trading days. To graduate to a separate execution experiment, require each of the three blocks to have positive base and stressed net, at least 30 resolved trades across 10 separate UTC entry dates in each, and no unresolved triggered exits. These are minimum screens. Estimate uncertainty by resampling whole calendar days. An economic claim also needs positive lower day-block confidence bounds for net expectancy adjusted for the three candidates, plus prospective account fills with fees, funding and daily reconciliation. A forward capture on public candles and an exchange account fill are distinct evidence. The existing demo account uses four-coin batches, three contracts, $10 planned risk per trade, $30 daily loss and ten-minute exits. An eligible batch must also meet actual available margin and existing portfolio rules. A historical green result alone cannot submit an order.
+
+After each round archive data hashes, lagged rules, exact metrics and rejection reasons. Diagnose gross edge, costs, coverage and concentration independently. A replacement needs a distinct economic rationale and new evidence. Preserve previous signatures and outcomes. Worldwide novelty and the maximum possible probability among unknown designs cannot be certified. Local originality, measured win rates and held-out net results can be audited.
