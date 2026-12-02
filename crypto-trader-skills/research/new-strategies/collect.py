@@ -22,8 +22,8 @@ def utc(day):
 
 
 def page(args):
-    symbol, start, end = args
-    query = urlencode(dict(symbol=symbol, resolution="5m", start=start, end=end-1))
+    symbol, start, end, resolution = args
+    query = urlencode(dict(symbol=symbol, resolution=resolution, start=start, end=end-1))
     for retry in range(3):
         try:
             with urlopen(f"{BASE}?{query}", timeout=15) as response:
@@ -37,18 +37,20 @@ def page(args):
             time.sleep(2 ** retry)
 
 
-def collect(output):
+def collect(output, blocks=BLOCKS, symbols=SYMBOLS, resolution="5m"):
+    step = {"1m": 60, "5m": 300}[resolution]
+    span = min(2 * 86400, step * 1440)
     result = {}
-    for label, first, last in BLOCKS:
+    for label, first, last in blocks:
         start, end = utc(first) - 288 * 300, utc(last)
-        jobs = [(s, t, min(t + 86400 * 2, end)) for s in SYMBOLS
-                for t in range(start, end, 86400 * 2)]
-        index = {s: {} for s in SYMBOLS}
+        jobs = [(s, t, min(t + span, end), resolution) for s in symbols
+                for t in range(start, end, span)]
+        index = {s: {} for s in symbols}
         with ThreadPoolExecutor(max_workers=3) as pool:
             for symbol, rows in pool.map(page, jobs):
                 for row in rows:
                     t = row["time"]
-                    if t in index[symbol] or t % 300:
+                    if t in index[symbol] or t % step:
                         raise ValueError("Duplicate or off-grid time")
                     index[symbol][t] = row
         result[label] = {s: [rows[t] for t in sorted(rows)] for s, rows in index.items()}

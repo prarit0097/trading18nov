@@ -58,7 +58,7 @@ def day(t):
     return datetime.fromtimestamp(t, timezone.utc).date().isoformat()
 
 
-def summarize(rows, first, end):
+def summarize(rows, first, end, attempts=len(RULES)):
     gross = sum(r["gross"] for r in rows)
     fee = sum(r["fee"] for r in rows)
     drag = sum(r["drag"] for r in rows)
@@ -85,7 +85,7 @@ def summarize(rows, first, end):
         count = sum(x[0] for x in batch)
         if count:
             samples.append(sum(x[1] for x in batch) / count)
-    lower = sorted(samples)[int(len(samples) * (.05 / len(RULES)))] if samples else None
+    lower = sorted(samples)[int(len(samples) * (.05 / attempts))] if samples else None
     return dict(trades=len(rows), wins=wins, win_rate=wins/len(rows) if rows else None,
                 trading_days=len(per_day), gross_usd=gross, fees_usd=fee, drag_usd=drag,
                 net_usd=gross-fee-drag, stress_net_usd=gross-1.5*(fee+drag),
@@ -93,25 +93,31 @@ def summarize(rows, first, end):
                 lower_day_bootstrap_mean_usd=lower, closed_drawdown_usd=drawdown)
 
 
-def screen(rule, warm, source, first, end):
+def screen(rule, warm, source, first, end, *, pairs=(SYMBOLS, SYMBOLS[::-1]), units=UNITS,
+           with_marks=False, attempts=len(RULES)):
     out, counts, pending = [], Counter(), []
     closed = defaultdict(float)
     busy = defaultdict(int)
+    unresolved = set()
     for t in range(first, end - 2*BAR, BAR):
         while pending and pending[0][0] <= t:
             when, pnl = heapq.heappop(pending)
             closed[day(when + 19800)] += pnl
-        if t // 3600 != (t + 2*BAR) // 3600:
+        if t % 3600 == 0 or t // 3600 != (t + 2*BAR) // 3600:
             counts["funding_boundary_slots"] += 1
             continue
         if closed[day(t + 19800)] <= -30:
             counts["daily_limit_slots"] += 1
             continue
-        for symbol, peer in (SYMBOLS, SYMBOLS[::-1]):
+        for symbol, peer in pairs:
+            if symbol in unresolved:
+                counts["symbol_slots_after_unresolved_exit"] += 1
+                continue
             if busy[symbol] > t:
                 continue
+            keys = (symbol, "MARK:"+symbol, peer, "MARK:"+peer) if with_marks else (symbol, peer)
             history = [[source[s].get(k) for k in range(t - BAR*warm, t, BAR)]
-                       for s in (symbol, peer)]
+                       for s in keys]
             if any(None in series for series in history):
                 counts["missing_history_symbol_slots"] += 1
                 continue
@@ -126,7 +132,7 @@ def screen(rule, warm, source, first, end):
                 counts["entry_unobservable"] += 1
                 continue
             entry = bar["open"]
-            quantity = UNITS[symbol]
+            quantity = units[symbol]
             if entry*quantity*(.01 + 2.02*.001 + 2.02*DRAG) + .50 > 10:
                 counts["risk_veto"] += 1
                 continue
@@ -134,7 +140,7 @@ def screen(rule, warm, source, first, end):
             # Without a witnessed exit, report uncertainty and prevent cascading fills.
             if exit_info is None:
                 counts["exit_unobservable"] += 1
-                busy[symbol] = end
+                unresolved.add(symbol)
                 continue
             price, when, why = exit_info
             turnover = quantity * (entry + price)
@@ -144,7 +150,7 @@ def screen(rule, warm, source, first, end):
             heapq.heappush(pending, (when, gross-fee-drag))
             out.append(dict(symbol=symbol, side=direction, entry=t, entry_price=entry,
                             exit=when, exit_price=price, reason=why, gross=gross, fee=fee, drag=drag))
-    summary = summarize(out, first, end)
+    summary = summarize(out, first, end, attempts)
     return dict(summary=summary, counters=dict(counts), fills=out,
                 passes=(summary["trades"] >= 30 and summary["trading_days"] >= 10
                         and summary["net_usd"] > 0 and summary["stress_net_usd"] > 0
