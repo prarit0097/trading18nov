@@ -1,0 +1,34 @@
+{
+  "round": 149,
+  "strategy_ids": [358, 359],
+  "coverage": [
+    [358, "Pending · public FMEX backup scope verified", "The public FMEX community backup stores hourly all-ticker snapshots grouped by day. Its shipped BTC and FMEX token report manifests are blank, begin in 2020, and expose only aggregate balance fields. No dated inverse execution or attributable turnover-mining credit was recovered."],
+    [359, "Pending · public FMEX backup scope verified", "The public FMEX community backup stores hourly all-ticker snapshots and aggregate asset reports. It contains no sequenced inverse depth, random rank-snapshot clock, timed cover record or credited reward."]
+  ],
+  "results": [],
+  "backup_source": {
+    "first_repository_commit": "6387bdcefc578ac42e552499fba4ebfc83fecf3e",
+    "first_commit_time_utc": "2020-07-12T11:30:04Z",
+    "history_url": "https://api.github.com/repos/ftfan/fmex-database/commits?per_page=60",
+    "history_body_sha256": "2cb81f6a9bc606c129cf80eee9eefd6bd5f55abda1310ef30c7d92879c4c40fc",
+    "writer_url": "https://raw.githubusercontent.com/ftfan/fmex-database/ec3ed67f97e31222e4fbc8531acb5046ce794f34/src/bak-up.ts",
+    "writer_sha256": "73ed00da47ffb8cd147119915f97bec0c6b33219554584ff8ef5ea44eff6fa88",
+    "writer_relevant_lines": [125, 154],
+    "writer_inputs": {"origin":"https://api.fmex.com/v2/market/all-tickers","cadence":"H1","output_grouping":"daily"},
+    "viewer_url": "https://raw.githubusercontent.com/ftfan/fmex-page/55e01eb6db87091525eac8f403307f5bc2bcb80a/src/views/Analysis/BtcVolPrice.vue",
+    "viewer_sha256": "12fd700c8db09b038df0ab85dc2d3d1283171f4fbbb4be4638eb295fec2d9be9",
+    "viewer_relevant_lines": [66, 588, 591],
+    "documented_public_prefix": "https://foss.imconfig.com/fmex/v2/market/all-tickers/"
+  },
+  "platform_asset_manifests": [
+    {"symbol":"BTC","begin_date":"2020-07-12","end_date":"","data_rows":0,"url":"https://raw.githubusercontent.com/ftfan/fmex-database/ec3ed67f97e31222e4fbc8531acb5046ce794f34/resource/report/platform/snapshot/BTC.json","sha256":"7ea9b25c7b3d54c40df1c7f75d86c902afe2e41bad5123bbe3ad7f58b28fda97"},
+    {"symbol":"FMEX","begin_date":"2020-11-05","end_date":"","data_rows":0,"url":"https://raw.githubusercontent.com/ftfan/fmex-database/ec3ed67f97e31222e4fbc8531acb5046ce794f34/resource/report/platform/snapshot/FMEX.json","sha256":"3ed006dbdf2f13b7d78bb3fa73a3a11235fd3fb6b2345e287efe1e1b43e4e4d3"}
+  ],
+  "platform_manifest_fields": ["snapshot_time","platform_total_amount","user_total_amount","assets_rate"],
+  "public_host": {"url":"https://dns.google/resolve?name=foss.imconfig.com&type=A","http_status":200,"dns_status":3,"sha256":"cc95d69982218c9808eef432b910e9acdfe9691cc30c75697a948485d42011df"},
+  "public_archive_lookups": [
+    {"url":"https://archive.org/wayback/available?url=https%3A%2F%2Ffoss.imconfig.com%2Ffmex%2Fv2%2Fmarket%2Fall-tickers%2F2019%2F11%2F15.json&timestamp=20191115","http_status":200,"snapshot_count":0,"sha256":"2eba6fe992e031feb2cd9de5b4f8e7a16dc8b70c740fd480df2f961f26d61b1e"},
+    {"url":"https://archive.org/wayback/available?url=https%3A%2F%2Ffoss.imconfig.com%2Ffmex%2Fv2%2Fmarket%2Fall-tickers%2F2020%2F07%2F20.json&timestamp=20200720","http_status":200,"snapshot_count":0,"sha256":"0efbebfd1d12ebaa177c8edef3e38113918f723c3842263fbbebc0b0ee70b662"}
+  ],
+  "boundary": "These are public community aggregate backup manifests and collection source. Even a historical all-tickers file would not resolve missing order sequences, issuer coefficient schedules or per-order/account credit attribution. Existing 2020 restart debt-unlock rules remain a separate regime from original mining."
+}
