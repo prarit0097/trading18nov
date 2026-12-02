@@ -1,0 +1,166 @@
+{
+  "strategy_ids": [
+    4426,
+    643,
+    4855
+  ],
+  "coverage": [
+    [
+      4426,
+      "Pending · original terminates and repaired diagnostic closes only a VET lot",
+      "The unchanged Python release stops on the first VET order attempt with or without an order ID. An isolated two-access repair and sequence-linked VET books support a conditional VET lot offset, then leave 3,133 VET short. The published basket uses BTC solely as its benchmark and has no ETH leg. Prior configurable BTC order intents lack attributable fills or a close."
+    ],
+    [
+      643,
+      "Pending · published calendar caller requires BTC/ETH collateral and instrument settings",
+      "The publisher describes BTC/ETH support after instrument setup. The exact caller supplies five BSV-only maps and explicitly reads the bsv collateral row. A separately retained Gitee copy matches the dated executable. A currency change or helper recovery alone leaves the wrong collateral binding and missing per-market settings. The publisher helper and attributable lifecycle remain unavailable."
+    ],
+    [
+      4855,
+      "Pending · Turtle Soup helper and BTC/ETH contract settings unavailable",
+      "The publisher describes arbitrary pairs. The exact caller takes its exchange currency from the host but computes order size from a local BSV-only contract-value map. A genuine BTC/ETH market key supplies no divisor and produces NaN before any order helper can size the request. The original helper, deployable instrument settings and attributable lifecycle remain unavailable."
+    ]
+  ],
+  "results": [],
+  "closed_replays": 0,
+  "metrics": null,
+  "python_4426": {
+    "publisher": "https://www.fmz.com/strategy/201963",
+    "published_executable_sha256": "aa44c3f467a23427ddf05ede88bbd3d8d4740a4f838e220c6c37a974c7b97fc8",
+    "related_earlier_javascript_release": "https://www.fmz.com/strategy/196784",
+    "related_javascript_executable_sha256": "a418cc925cd4314de78279bdc6b1ea59cbd3273718003ccb15af7cee44af436b",
+    "repair_provenance": "Both implementations initialize the same five counters, increment the same buy or sell counter after cancel and read those counters in the dashboard. The Python initializer and dashboard use mapping keys. No corrected Python publisher release was found.",
+    "native_backtest": "Original and two-access diagnostic both exit at IsVirtual. The ordinary Python boot separately requires the host name false. The offline fixture supplies false and json to exercise the original live branch without network or trading.",
+    "original": {
+      "original_ack_without_fill": {
+        "polls": 12,
+        "completed": 11,
+        "terminal": {
+          "name": "AttributeError",
+          "message": "'dict' object has no attribute 'buyNumber'",
+          "field": "buyNumber"
+        }
+      },
+      "original_no_ack": {
+        "polls": 12,
+        "completed": 11,
+        "terminal": {
+          "name": "AttributeError",
+          "message": "'dict' object has no attribute 'buyNumber'",
+          "field": "buyNumber"
+        }
+      }
+    },
+    "diagnostic_executable_sha256": "ba50fdbff0876a469b25978b3301cb576b73bb5b7403e1fdbf6025d5dc22581d",
+    "diagnostic_output_sha256": "7ba162ec9e45a112ff4db33fbc38126a8c9b7fb7dac17e22a7d9b3a62886312a",
+    "gate_assumptions": "Historical receipt-clock basket quotes. The published loop sleeps five seconds plus 40 ms per order/cancel host action, preserving source callback order. Initial account 1000 USDT, otherwise fixed balances to isolate the rebalance, no manual command, no funding, integer lot fixture. The first-fill-only condition simulates the first VET fill at the native venue ask. The conditional native VET lane fills only VET orders whose full size can cross the sequence-linked native venue top at modeled arrival, with no resting matches or impact. The lane holds other symbols flat. Stop loss stays above its funding floor in the host and no run scores a trade.",
+    "conditional_native_vet_only": {
+      "polls": 185,
+      "orders": 424,
+      "cancels": 424,
+      "modeled_vet_matches": [
+        {
+          "venue_arrival_ms": 1590969660040,
+          "side": "buy",
+          "submitted_limit": "0.006192",
+          "execution_price_model": "0.006192",
+          "displayed_size": "21352",
+          "book_sequence": 34656395030,
+          "quantity": "3229.0",
+          "VET_position_before": "0",
+          "VET_position_after": "3229.0",
+          "FIFO_offset_of_first_long": "0",
+          "first_long_remaining": "3229.0"
+        },
+        {
+          "venue_arrival_ms": 1590970091840,
+          "side": "sell",
+          "submitted_limit": "0.006263",
+          "execution_price_model": "0.006263",
+          "displayed_size": "394952",
+          "book_sequence": 34658038865,
+          "quantity": "3193.0",
+          "VET_position_before": "3229.0",
+          "VET_position_after": "36.0",
+          "FIFO_offset_of_first_long": "3193.0",
+          "first_long_remaining": "36.0"
+        },
+        {
+          "venue_arrival_ms": 1590970253960,
+          "side": "sell",
+          "submitted_limit": "0.006311",
+          "execution_price_model": "0.006311",
+          "displayed_size": "11399",
+          "book_sequence": 34658731256,
+          "quantity": "3169.0",
+          "VET_position_before": "36.0",
+          "VET_position_after": "-3133.0",
+          "FIFO_offset_of_first_long": "36.0",
+          "first_long_remaining": "0.0"
+        }
+      ],
+      "end_vet": "-3133.0",
+      "attribution": "No strategy order admission, fills, dated venue lot rules, fees or P&L are verified. A VET lot reaching zero FIFO while the account flips short supplies no qualifying complete BTC/ETH trade."
+    },
+    "native_feed_receipts": [
+      {
+        "url": "https://api.tardis.dev/v1/data-feeds/binance-futures?from=2020-06-01&offset=0&sliceSize=10&filters=%5B%7B%22channel%22%3A%22depthSnapshot%22%2C%22symbols%22%3A%5B%22vetusdt%22%5D%7D%2C%7B%22channel%22%3A%22depth%22%2C%22symbols%22%3A%5B%22vetusdt%22%5D%7D%2C%7B%22channel%22%3A%22bookTicker%22%2C%22symbols%22%3A%5B%22vetusdt%22%5D%7D%2C%7B%22channel%22%3A%22trade%22%2C%22symbols%22%3A%5B%22vetusdt%22%5D%7D%5D",
+        "http": 200,
+        "compressed_sha256": "518e64937949b89ebfd867ac7891872bc9835a728b7514c2c05f074741f66794",
+        "uncompressed_sha256": "5d8df24c386e9f4f2f0047a6a935916c50c8e0f15beb784d7826384eafaa4c94"
+      },
+      {
+        "url": "https://api.tardis.dev/v1/data-feeds/binance-futures?from=2020-06-01&offset=10&sliceSize=7&filters=%5B%7B%22channel%22%3A%22depthSnapshot%22%2C%22symbols%22%3A%5B%22vetusdt%22%5D%7D%2C%7B%22channel%22%3A%22depth%22%2C%22symbols%22%3A%5B%22vetusdt%22%5D%7D%2C%7B%22channel%22%3A%22bookTicker%22%2C%22symbols%22%3A%5B%22vetusdt%22%5D%7D%2C%7B%22channel%22%3A%22trade%22%2C%22symbols%22%3A%5B%22vetusdt%22%5D%7D%5D",
+        "http": 200,
+        "compressed_sha256": "27357bbdbeb52493395537add3dd1704e3fe23b277244783564b95df5bdfad01",
+        "uncompressed_sha256": "a477a6e1814d572819ab3824ea0a37a18bbffc23149e391ce4e1554409aaa71c"
+      }
+    ],
+    "related_run_scope": "Round 98 found BTC order intents under a deliberate change to the published Trade_symbols input, including 59 in the BTC extension and 56 in the BTC+ETH extension. No ETH order intent appeared there."
+  },
+  "caller_configuration": {
+    "643": {
+      "publisher": "https://www.fmz.com/strategy/157635",
+      "dated_executable_sha256": "c3025ac822b8e3cf28765ab87fde138adb307c7b6237d8b63684456e196578a7",
+      "independent_gitee_copy": "https://gitee.com/giitee/FMZ-strategies/blob/master/OKEx%E8%B7%A8%E6%9C%9F%E5%AF%B9%E5%86%B2%E7%AD%96%E7%95%A5.md",
+      "same_executable": true,
+      "maps": {
+        "price_n": "2",
+        "num_n": "0",
+        "minestbuy": "1",
+        "price_step": "0.05",
+        "contract_min": "10"
+      },
+      "sole_key": "Futures_OKCoin_BSV_USD",
+      "hardcoded_collateral": "bsv",
+      "direct_collateral_reads": 5,
+      "local_contract_face_value_reads": 6,
+      "order_helper_calls": 36,
+      "remaining_evidence": "Original Botvstools package 23363, dated BTC/ETH parameters and matching closed cycle."
+    },
+    "4855": {
+      "publisher": "https://www.fmz.com/strategy/157372",
+      "dated_author_description": "https://www.cnblogs.com/alinwo/p/10468723.html",
+      "dated_executable_sha256": "ef1ea54d6ce0e18ac43e4ee56d5a6f2716828014d6ef5107aacd377af47304b7",
+      "maps": {
+        "price_n": "2",
+        "num_n": "0",
+        "minestbuy": "1",
+        "price_step": "0.05",
+        "contract_min": "10"
+      },
+      "sole_key": "Futures_OKCoin_BSV_USD",
+      "hardcoded_collateral": null,
+      "local_contract_face_value_reads": 4,
+      "order_helper_calls": 10,
+      "remaining_evidence": "Original botvs_tools package 5404, dated BTC/ETH parameters and matching closed cycle."
+    },
+    "publisher_package_recovery": "The fresh Gitee copy supplies the calendar caller only. Public author blog/index checks yielded no executable helper or BTC/ETH preset."
+  },
+  "reproduction": [
+    "Keep the earlier Round 74 and 119 market receipts and Round 113 and 120 author captures under the research data root.",
+    "Fetch both exact native-feed URLs with Accept-Encoding gzip, compare their compressed and expanded hashes and concatenate their compressed frames in chronological order. The native tape receipt expected by the runner is vet-native-receipt.json.",
+    "Run python -B verify_4426_diagnostic.py --repo <checkout> --data-root <research data root> --scratch <round scratch>.",
+    "Keep the calendar raw Gitee mirror and RedSword Markdown in the round scratch. Run python -B verify_basket_coverage.py --data-root <research data root> --scratch <round scratch> to reproduce this report."
+  ]
+}

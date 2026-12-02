@@ -1,0 +1,464 @@
+{
+  "round": 126,
+  "schema_version": 1,
+  "title": "FMZ oil and natural gas signals on authored Binance BTC futures",
+  "observed_at_utc": "2026-12-02T10:53:25+00:00",
+  "coverage": [
+    [
+      1013,
+      "Pending · BTC deployment verified and FXCM tick archive access-gated",
+      "FXCM's tick archive redirected sampled dated USOIL paths and the documented EURUSD control to an access portal. Sierra Chart documents FXCM history for both symbols and omits them from its trial. The authored Binance BTC futures replay still requires native D/H4 inputs and a verified closed lifecycle."
+    ],
+    [
+      2248,
+      "Pending · BTC deployment verified and FXCM tick archive access-gated",
+      "FXCM's tick archive redirected sampled dated USOIL paths and the documented EURUSD control to an access portal. Sierra Chart documents FXCM history for both symbols and omits them from its trial. The authored Binance BTC futures replay still requires native D/H4 inputs and a verified closed lifecycle."
+    ],
+    [
+      3845,
+      "Pending · BTC deployment verified and FXCM tick archive access-gated",
+      "FXCM's tick archive redirected sampled dated NGAS paths and the documented EURUSD control to an access portal. Sierra Chart documents FXCM history for both symbols and omits them from its trial. The authored Binance BTC futures replay still requires native D/H4 inputs and a verified closed lifecycle."
+    ],
+    [
+      4021,
+      "Pending · BTC deployment verified and FXCM tick archive access-gated",
+      "FXCM's tick archive redirected sampled dated NGAS paths and the documented EURUSD control to an access portal. Sierra Chart documents FXCM history for both symbols and omits them from its trial. The authored Binance BTC futures replay still requires native D/H4 inputs and a verified closed lifecycle."
+    ]
+  ],
+  "results": [],
+  "exclusions": [],
+  "source_facts": {
+    "1013": {
+      "pinned_source": "https://raw.githubusercontent.com/fmzquant/strategies/7853bb2bf262c4567ac238d3552d97f0e50cb801/Trading-Strategy-Following-Dual-Timeframe-Trends.md",
+      "pinned_document_sha256": "368304b010df2a54a5dc8af6a7c238af568fd3221d459cd78cb143cffaf42219",
+      "publisher": "https://www.fmz.com/strategy/426474",
+      "publisher_html_sha256": "7ae6309cf776f9e2a5846a2fadbfe1ad3b323aa02b00bde499e9a678f5282f13",
+      "matching_pine_sha256": "557bd606743247ea08549b0642dd4e3bdc532b4bcba191e7575005666fe01173",
+      "pine_version": 2,
+      "configured_chart_market": {
+        "eid": "Futures_Binance",
+        "currency": "BTC_USDT"
+      },
+      "configured_chart_window_as_displayed_no_timezone": {
+        "start": "2023-08-12 00:00:00",
+        "end": "2023-09-11 00:00:00",
+        "period": "1h",
+        "basePeriod": "15m"
+      },
+      "reference_security_calls_in_order": [
+        [
+          "USOIL",
+          "D"
+        ],
+        [
+          "USOIL",
+          "240"
+        ]
+      ],
+      "indicator_gate": "On the referenced commodity closes, EMA(12)-EMA(26) >= its SMA(9) AND stochastic RSI >= the SMA of the smoothed stochastic RSI.",
+      "stochastic_rsi_lengths": [
+        14,
+        14,
+        14,
+        14
+      ],
+      "source_strategy_declaration": "// strategy(title='[RS]Khizon (DWTI) Strategy V0', shorttitle='K', overlay=false, pyramiding=0, initial_capital=100000, currency=currency.USD)",
+      "source_trade_size": "trade_size = 10000",
+      "source_signal_expressions": [
+        "sel_open = daily_trigger and h4_trigger",
+        "buy_open = not daily_trigger and not h4_trigger"
+      ],
+      "source_order_calls_in_order": [
+        "strategy.entry('sel', long=false,  comment='sel', when=sel_open)",
+        "strategy.entry('buy', long=true,  comment='buy', when=buy_open)"
+      ],
+      "scope": "In scope via the authored FMZ BTC future deployment. The fixed commodity calls supply signals; strategy orders use the BTC chart. The saved source has no ETH preset."
+    },
+    "2248": {
+      "pinned_source": "https://raw.githubusercontent.com/fmzquant/strategies/7853bb2bf262c4567ac238d3552d97f0e50cb801/%E5%8F%8C%E8%BD%A8%E7%B3%BB%E7%BB%9F%E5%8A%A8%E9%87%8F%E4%BA%A4%E6%98%93%E7%AD%96%E7%95%A5Dual-track-System-Momentum-Trading-Strategy.md",
+      "pinned_document_sha256": "214b356a2221021f5c4f85087c5c75c81384a8f7313a7d5fc49004d9426e1d0c",
+      "publisher": "https://www.fmz.com/strategy/432892",
+      "publisher_html_sha256": "9477863cd1ecd4f0ea7b58bb8d3ba51a9dec211e70f05a0d7f796fd02a17d02a",
+      "matching_pine_sha256": "ead54f3e20db1341b6d1d669a1d3237c2eac9eed9c6c645df023936719ede595",
+      "pine_version": 2,
+      "configured_chart_market": {
+        "eid": "Futures_Binance",
+        "currency": "BTC_USDT"
+      },
+      "configured_chart_window_as_displayed_no_timezone": {
+        "start": "2023-11-14 00:00:00",
+        "end": "2023-11-15 10:00:00",
+        "period": "3m",
+        "basePeriod": "1m"
+      },
+      "reference_security_calls_in_order": [
+        [
+          "USOIL",
+          "D"
+        ],
+        [
+          "USOIL",
+          "240"
+        ]
+      ],
+      "indicator_gate": "On the referenced commodity closes, EMA(12)-EMA(26) >= its SMA(9) AND stochastic RSI >= the SMA of the smoothed stochastic RSI.",
+      "stochastic_rsi_lengths": [
+        14,
+        14,
+        3,
+        3
+      ],
+      "source_strategy_declaration": "strategy(title='[RS]Khizon (UWTI) Strategy V0', shorttitle='K', overlay=false, pyramiding=0, initial_capital=100000, currency=currency.USD)",
+      "source_trade_size": "trade_size = input(title='Trade Size in USD:', type=float, defval=1)",
+      "source_signal_expressions": [
+        "sel_open = sel_trade and not daily_trigger and not h4_trigger",
+        "buy_open = buy_trade and daily_trigger and h4_trigger",
+        "sel_close = not buy_trade and daily_trigger and h4_trigger",
+        "buy_close = not sel_trade and not daily_trigger and not h4_trigger"
+      ],
+      "source_order_calls_in_order": [
+        "strategy.entry('sel', long=false, qty=trade_size, comment='sel', when=sel_open)",
+        "strategy.close('sel', when=sel_close)",
+        "strategy.entry('buy', long=true, qty=trade_size, comment='buy', when=buy_open)",
+        "strategy.close('buy', when=buy_close)"
+      ],
+      "scope": "In scope via the authored FMZ BTC future deployment. The fixed commodity calls supply signals; strategy orders use the BTC chart. The saved source has no ETH preset."
+    },
+    "3845": {
+      "pinned_source": "https://raw.githubusercontent.com/fmzquant/strategies/7853bb2bf262c4567ac238d3552d97f0e50cb801/%E5%A4%9A%E5%9B%A0%E5%AD%90%E9%A9%B1%E5%8A%A8%E8%B6%8B%E5%8A%BF%E8%BF%BD%E8%B8%AA%E7%AD%96%E7%95%A5Multifactor-Driven-Trend-Trading-Strategy.md",
+      "pinned_document_sha256": "d2cb6ab96f7af90578cb38787eba29d3410872d191963e7bc992ca4136efb090",
+      "publisher": "https://www.fmz.com/strategy/439065",
+      "publisher_html_sha256": "028f5028e0f89d75d1c7b85892e92f3d09856b7e7287c069928018fa0aae25ef",
+      "matching_pine_sha256": "e2cb76f37cf25e97874d8f1539e304bdc5101693288b208fced3ece894879e17",
+      "pine_version": 4,
+      "configured_chart_market": {
+        "eid": "Futures_Binance",
+        "currency": "BTC_USDT"
+      },
+      "configured_chart_window_as_displayed_no_timezone": {
+        "start": "2024-01-09 00:00:00",
+        "end": "2024-01-16 00:00:00",
+        "period": "1m",
+        "basePeriod": "1m"
+      },
+      "reference_security_calls_in_order": [
+        [
+          "NGAS",
+          "D"
+        ],
+        [
+          "NGAS",
+          "240"
+        ]
+      ],
+      "indicator_gate": "On the referenced commodity closes, EMA(12)-EMA(26) >= its SMA(9) AND stochastic RSI >= the SMA of the smoothed stochastic RSI.",
+      "stochastic_rsi_lengths": [
+        14,
+        14,
+        3,
+        3
+      ],
+      "source_strategy_declaration": "strategy(title='[RS]Khizon (UGAZ) Strategy V0', shorttitle='K', overlay=false, pyramiding=0, initial_capital=100000, currency=currency.USD)",
+      "source_trade_size": "trade_size = input(title='Trade Size in USD:', type=float, defval=1)",
+      "source_signal_expressions": [
+        "sel_open = sel_trade and not daily_trigger and not h4_trigger",
+        "buy_open = buy_trade and daily_trigger and h4_trigger",
+        "sel_close = not buy_trade and daily_trigger and h4_trigger",
+        "buy_close = not sel_trade and not daily_trigger and not h4_trigger"
+      ],
+      "source_order_calls_in_order": [
+        "strategy.entry('sel', long=false, qty=trade_size, comment='sel', when=sel_open)",
+        "strategy.close('sel', when=sel_close)",
+        "strategy.entry('buy', long=true, qty=trade_size, comment='buy', when=buy_open)",
+        "strategy.close('buy', when=buy_close)"
+      ],
+      "scope": "In scope via the authored FMZ BTC future deployment. The fixed commodity calls supply signals; strategy orders use the BTC chart. The saved source has no ETH preset."
+    },
+    "4021": {
+      "pinned_source": "https://raw.githubusercontent.com/fmzquant/strategies/7853bb2bf262c4567ac238d3552d97f0e50cb801/%E5%A4%9A%E6%97%B6%E6%AE%B5MACD-StochRSI%E7%BB%84%E5%90%88%E7%AD%96%E7%95%A5Multi-Timeframe-MACD-StochRSI-Combo-Strategy.md",
+      "pinned_document_sha256": "6a2514b6109866ad2b5bd44438222741c88f7e7e25355a0acdb9152001e46834",
+      "publisher": "https://www.fmz.com/strategy/426558",
+      "publisher_html_sha256": "80f8b007a678dad688a13d5112c766cd46abc2f3c826370f25274ab5337a6792",
+      "matching_pine_sha256": "9503970ca3c419fbe41a8072d5213387b16fb9cd8b59085192afdadf3b6debbe",
+      "pine_version": 2,
+      "configured_chart_market": {
+        "eid": "Futures_Binance",
+        "currency": "BTC_USDT"
+      },
+      "configured_chart_window_as_displayed_no_timezone": {
+        "start": "2023-08-13 00:00:00",
+        "end": "2023-09-12 00:00:00",
+        "period": "1h",
+        "basePeriod": "15m"
+      },
+      "reference_security_calls_in_order": [
+        [
+          "NGAS",
+          "D"
+        ],
+        [
+          "NGAS",
+          "240"
+        ]
+      ],
+      "indicator_gate": "On the referenced commodity closes, EMA(12)-EMA(26) >= its SMA(9) AND stochastic RSI >= the SMA of the smoothed stochastic RSI.",
+      "stochastic_rsi_lengths": [
+        14,
+        14,
+        3,
+        3
+      ],
+      "source_strategy_declaration": "// strategy(title='[RS]Khizon (DGAZ) Strategy V0', shorttitle='K', overlay=false, pyramiding=0, initial_capital=100000, currency=currency.USD)",
+      "source_trade_size": "trade_size = input(title='Trade Size in BTC:',  defval=1)",
+      "source_signal_expressions": [
+        "sel_open = sel_trade and daily_trigger and h4_trigger",
+        "buy_open = buy_trade and not daily_trigger and not h4_trigger",
+        "sel_close = not buy_trade and not daily_trigger and not h4_trigger",
+        "buy_close = not sel_trade and daily_trigger and h4_trigger"
+      ],
+      "source_order_calls_in_order": [
+        "strategy.entry('sel', long=false, qty=trade_size, comment='sel', when=sel_open)",
+        "strategy.close('sel', when=sel_close)",
+        "strategy.entry('buy', long=true, qty=trade_size, comment='buy', when=buy_open)",
+        "strategy.close('buy', when=buy_close)"
+      ],
+      "scope": "In scope via the authored FMZ BTC future deployment. The fixed commodity calls supply signals; strategy orders use the BTC chart. The saved source has no ETH preset."
+    }
+  },
+  "prior_evidence_sha256": {
+    "research/remaining-backtest-round125-coverage.json": "2866f34a7868ef8caee3928ab7d2e24b4bc9b96f56c9ef0a9473e508b053de21",
+    "research/round99-commodity-binding/fmz-commodity-binding-round100.json": "3a8d582f6290ca5d4c78d8b5a12e4bab5bc571bc5f6ce8ff134e0d7b7fbaea6d",
+    "research/round92-2248/fmz-native-round92-2248-usoil-clock.json": "7933b98d683af1a9d6ccb9342a2dfe1ebbee2855d8e1705daf556e46b520c4c6",
+    "research/round93-3845/fmz-native-round95-3845-ngas-four-hour-and-valuation.json": "c1c13878bc897baaddc06dcd6c0e77e84302149fe73b9021a5c5b09eb8417111",
+    "research/round117-usoil/fxcm-usoil-round117-evidence.json": "520c9a44559db90c988ed77c99cc750a3e077555c1777ca8dbaccd233090c298",
+    "research/round118-ngas/round118-ngas-fxcm-routing-and-h4.json": "0d60c97239a6f2834d999ad06c5abf27ecf94481093c8fe497700e3308eec907",
+    "research/round120-ngas/round120-ngas-authorized-export-boundary.json": "1b3bdaca9b6af15df72a4c0027d6e79162bd5c604c0806e9fe845405c6c993fd"
+  },
+  "fxcm_public_tick_probes": {
+    "USOil-2023-W33": {
+      "url": "https://tickdata.fxcorporate.com/USOil/2023/33.csv.gz",
+      "role": "tick",
+      "http": 200,
+      "final_url": "https://fxcorporate.cloudflareaccess.com/cdn-cgi/access/login/tickdata.fxcorporate.com",
+      "bytes_inspected": 64815,
+      "sha256": "a9943f220a2ad28ff95abb1870f11453a418e55ca1ed0a1d492b15b7c57c0d99",
+      "content_type": "text/html;charset=UTF-8",
+      "access_gateway": true,
+      "gzip": false
+    },
+    "USOil-2023-W34": {
+      "url": "https://tickdata.fxcorporate.com/USOil/2023/34.csv.gz",
+      "role": "tick",
+      "http": 200,
+      "final_url": "https://fxcorporate.cloudflareaccess.com/cdn-cgi/access/login/tickdata.fxcorporate.com",
+      "bytes_inspected": 64815,
+      "sha256": "16d0007490c999807fa283392b0ae96b8fc117859b25369e5105313d9e46b614",
+      "content_type": "text/html;charset=UTF-8",
+      "access_gateway": true,
+      "gzip": false
+    },
+    "USOil-2023-W36": {
+      "url": "https://tickdata.fxcorporate.com/USOil/2023/36.csv.gz",
+      "role": "tick",
+      "http": 200,
+      "final_url": "https://fxcorporate.cloudflareaccess.com/cdn-cgi/access/login/tickdata.fxcorporate.com",
+      "bytes_inspected": 64815,
+      "sha256": "a8d98a60422be5e6d1afeb2fd65510d2ea9a9cac2b565823a1a95c36bbb42c81",
+      "content_type": "text/html;charset=UTF-8",
+      "access_gateway": true,
+      "gzip": false
+    },
+    "USOil-2023-W46": {
+      "url": "https://tickdata.fxcorporate.com/USOil/2023/46.csv.gz",
+      "role": "tick",
+      "http": 200,
+      "final_url": "https://fxcorporate.cloudflareaccess.com/cdn-cgi/access/login/tickdata.fxcorporate.com",
+      "bytes_inspected": 64815,
+      "sha256": "78a8a0c0ed8b380d9e96172d0425b6354cae7b1789fb2988ae308b5f43380dec",
+      "content_type": "text/html;charset=UTF-8",
+      "access_gateway": true,
+      "gzip": false
+    },
+    "NGAS-2023-W33": {
+      "url": "https://tickdata.fxcorporate.com/NGAS/2023/33.csv.gz",
+      "role": "tick",
+      "http": 200,
+      "final_url": "https://fxcorporate.cloudflareaccess.com/cdn-cgi/access/login/tickdata.fxcorporate.com",
+      "bytes_inspected": 64813,
+      "sha256": "291d65e3187960dac83c01e22522ceadc0a5326f83c07aae2648948023512795",
+      "content_type": "text/html;charset=UTF-8",
+      "access_gateway": true,
+      "gzip": false
+    },
+    "NGAS-2023-W34": {
+      "url": "https://tickdata.fxcorporate.com/NGAS/2023/34.csv.gz",
+      "role": "tick",
+      "http": 200,
+      "final_url": "https://fxcorporate.cloudflareaccess.com/cdn-cgi/access/login/tickdata.fxcorporate.com",
+      "bytes_inspected": 64813,
+      "sha256": "a3cfcb1d05b31546e111544c6c0a1c12e3456e4d261c8c0f9cf98e35b12cbdc8",
+      "content_type": "text/html;charset=UTF-8",
+      "access_gateway": true,
+      "gzip": false
+    },
+    "NGAS-2023-W36": {
+      "url": "https://tickdata.fxcorporate.com/NGAS/2023/36.csv.gz",
+      "role": "tick",
+      "http": 200,
+      "final_url": "https://fxcorporate.cloudflareaccess.com/cdn-cgi/access/login/tickdata.fxcorporate.com",
+      "bytes_inspected": 64813,
+      "sha256": "716c1954770b954a81076bf1dafd35fcd6be03e4d877e104df99ce441bb6dbcc",
+      "content_type": "text/html;charset=UTF-8",
+      "access_gateway": true,
+      "gzip": false
+    },
+    "NGAS-2024-W2": {
+      "url": "https://tickdata.fxcorporate.com/NGAS/2024/2.csv.gz",
+      "role": "tick",
+      "http": 200,
+      "final_url": "https://fxcorporate.cloudflareaccess.com/cdn-cgi/access/login/tickdata.fxcorporate.com",
+      "bytes_inspected": 64811,
+      "sha256": "41980c5ca25af873bbbbc6397d6a2bfd813cfdc30bbd7222af2dda3701808fc9",
+      "content_type": "text/html;charset=UTF-8",
+      "access_gateway": true,
+      "gzip": false
+    },
+    "NGAS-2024-W3": {
+      "url": "https://tickdata.fxcorporate.com/NGAS/2024/3.csv.gz",
+      "role": "tick",
+      "http": 200,
+      "final_url": "https://fxcorporate.cloudflareaccess.com/cdn-cgi/access/login/tickdata.fxcorporate.com",
+      "bytes_inspected": 64811,
+      "sha256": "f12ef914af9ec17e475ee4974f0c3211bf2e576ea1331e7791fd191a0f805591",
+      "content_type": "text/html;charset=UTF-8",
+      "access_gateway": true,
+      "gzip": false
+    },
+    "EURUSD-2022-W1": {
+      "url": "https://tickdata.fxcorporate.com/EURUSD/2022/1.csv.gz",
+      "role": "tick",
+      "http": 200,
+      "final_url": "https://fxcorporate.cloudflareaccess.com/cdn-cgi/access/login/tickdata.fxcorporate.com",
+      "bytes_inspected": 64815,
+      "sha256": "1dabe24082b3fab958c896c51a6315275ef297e0e9f966e1d3f1f1d650b3a6f8",
+      "content_type": "text/html;charset=UTF-8",
+      "access_gateway": true,
+      "gzip": false
+    },
+    "EURUSD-2023-W34": {
+      "url": "https://tickdata.fxcorporate.com/EURUSD/2023/34.csv.gz",
+      "role": "tick",
+      "http": 200,
+      "final_url": "https://fxcorporate.cloudflareaccess.com/cdn-cgi/access/login/tickdata.fxcorporate.com",
+      "bytes_inspected": 64818,
+      "sha256": "9f629535518c880e4e566a43e80794863132c0ffcf5126d2229294fb5a3cea41",
+      "content_type": "text/html;charset=UTF-8",
+      "access_gateway": true,
+      "gzip": false
+    },
+    "EURUSD-2023-W46": {
+      "url": "https://tickdata.fxcorporate.com/EURUSD/2023/46.csv.gz",
+      "role": "tick",
+      "http": 200,
+      "final_url": "https://fxcorporate.cloudflareaccess.com/cdn-cgi/access/login/tickdata.fxcorporate.com",
+      "bytes_inspected": 64818,
+      "sha256": "46bcd41c63506054b09336c0dab5c37ffa2f16231830cc279205193d779e84d1",
+      "content_type": "text/html;charset=UTF-8",
+      "access_gateway": true,
+      "gzip": false
+    },
+    "EURUSD-2024-W2": {
+      "url": "https://tickdata.fxcorporate.com/EURUSD/2024/2.csv.gz",
+      "role": "tick",
+      "http": 200,
+      "final_url": "https://fxcorporate.cloudflareaccess.com/cdn-cgi/access/login/tickdata.fxcorporate.com",
+      "bytes_inspected": 64815,
+      "sha256": "ddc62ff9bbf0250e26f68b40a16fdfd5d30a58ca72b670013a33298746f01ef0",
+      "content_type": "text/html;charset=UTF-8",
+      "access_gateway": true,
+      "gzip": false
+    }
+  },
+  "route_documentation_receipts": {
+    "fxcm-public-tick-catalog": {
+      "url": "https://raw.githubusercontent.com/fxcm/MarketData/master/TickData/README.md",
+      "role": "documentation",
+      "http": 200,
+      "final_url": "https://raw.githubusercontent.com/fxcm/MarketData/master/TickData/README.md",
+      "bytes_inspected": 1510,
+      "sha256": "2bb3cc09d41a7e632e2ff51d600ad42c8d5094768d8c513028ce8ed64f21fc21",
+      "content_type": "text/plain; charset=utf-8"
+    },
+    "sierra-fxcm-reference": {
+      "url": "https://www.sierrachart.com/index.php?l=doc/SCRealTimeFOREX.php",
+      "role": "documentation",
+      "http": 200,
+      "final_url": "https://www.sierrachart.com/index.php",
+      "bytes_inspected": 29679,
+      "sha256": "86621283fbef0b4341a83d246eca11a74dbdfb3efc38335f17084ad58c4c0070",
+      "content_type": "text/html; charset=UTF-8"
+    },
+    "sierra-trial-limits": {
+      "url": "https://www.sierrachart.com/index.php?l=doc/TrialAccountsAndActivations.php",
+      "role": "documentation",
+      "http": 200,
+      "final_url": "https://www.sierrachart.com/index.php",
+      "bytes_inspected": 18685,
+      "sha256": "aa197ae9773eae701fbfa0640ced703a65321a1c4ee797eb13d109ad77aa4d5d",
+      "content_type": "text/html; charset=UTF-8"
+    },
+    "sierra-fxcm-symbols": {
+      "url": "https://www.sierrachart.com/SupportBoard.php?ThreadID=80259",
+      "role": "documentation",
+      "http": 200,
+      "final_url": "https://www.sierrachart.com/SupportBoard.php",
+      "bytes_inspected": 22087,
+      "sha256": "0d9130b2f6c38d1a0c15af2c7df0b91cf5e5a236cb641746ccdf1d5ba53a6686",
+      "content_type": "text/html; charset=UTF-8"
+    },
+    "sierra-ngas-historical-check": {
+      "url": "https://www.sierrachart.com/SupportBoard.php?ThreadID=81902",
+      "role": "documentation",
+      "http": 200,
+      "final_url": "https://www.sierrachart.com/SupportBoard.php",
+      "bytes_inspected": 23378,
+      "sha256": "5e131877f4f87d70370191cd78844e7d57ec491b1f222e9f8f457895aa1cdcc6",
+      "content_type": "text/html; charset=UTF-8"
+    },
+    "fmz-pine-doc": {
+      "url": "https://www.fmz.com/doc/9293",
+      "role": "documentation",
+      "http": 200,
+      "final_url": "https://www.fmz.com/doc/9293",
+      "bytes_inspected": 2475624,
+      "sha256": "3b703cda0bcfde89c20288b698e2d004874a5e18170ad5f01f76e06e7313e7ca",
+      "content_type": "text/html; charset=utf-8"
+    },
+    "quantconnect-cfd-catalog": {
+      "url": "https://www.quantconnect.com/docs/v2/writing-algorithms/datasets/quantconnect/cfd-data",
+      "role": "documentation",
+      "http": 200,
+      "final_url": "https://www.quantconnect.com/docs/v2/writing-algorithms/datasets/quantconnect/cfd-data",
+      "bytes_inspected": 441955,
+      "sha256": "84651917abe8a49a7d40e7faeaeb8e3cd566eb8e1321f9cc1e86a0b7a84f717e",
+      "content_type": "text/html; charset=UTF-8"
+    },
+    "getdata-vendor-doc": {
+      "url": "https://getdata.finance/documentation",
+      "role": "documentation",
+      "http": 530,
+      "final_url": "https://getdata.finance/documentation",
+      "bytes_inspected": 17,
+      "sha256": "764ac7d5e8b966adcdcf56e0fe583a848c828957209c0881aa733675c3edd4df",
+      "content_type": "text/plain; charset=UTF-8"
+    }
+  },
+  "route_findings": {
+    "fxcm_tick_host": "Publisher documents UTC quote ticks for FX symbols only, 2019–2023. Sampled energy files are inferred public archive paths following the documented pattern. The documented positive-control URL and three same-period EURUSD controls all redirected to the same access gateway as the nine candidate files. The HTTP 200 responses were HTML login pages. This verifies a host-level access boundary and yields no evidence on whether the commodity files exist behind it.",
+    "sierra_chart": "Service vendor names FXCM and both USOil and NGAS. Default charts use quote midpoints, historical daily bars begin at 17:00 US Eastern, intraday bid/ask recording modes exist, and older intraday history may use 4-second units. Its dated NGAS support thread records prior actual availability as early as August 2022 as of February 2023. The free trial requires verified email, limits the history, and omits both energy symbols. FMZ's own provider and roll policy remain open.",
+    "quantconnect": "Current CFD catalogue attributes its historical energy candles to OANDA. The present catalogue cannot establish FXCM lineage.",
+    "getdata": "WTI vendor offers a free sample covering only the latest six months. Its catalogued older archive is paid. Methodology describes midpoint candles from FXCM and Capital.com without identifying the individual quote provider in the reviewed documentation.",
+    "fmz": "Publisher reference describes separate referenced series and the D/240 bar merge. Its manual states lookahead_off is the default beginning with Pine v3. The specific historical hosted merge still needs attribution."
+  },
+  "next_evidence": "Recover a dated hosted FMZ run or provider configuration, then acquire the provider's D/H4 series with warmup, session boundaries, quote basis, rollover rules and historical availability clock. An authorised FXCM export can test the candidate once linked to the FMZ resolver."
+}

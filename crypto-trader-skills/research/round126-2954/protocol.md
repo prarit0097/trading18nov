@@ -1,0 +1,5 @@
+# Later-history execution screen for ZigZag #2954
+
+Use only published daily bars from June 28, 2025 through November 30, 2026 and the already verified warmup. Recalculate confirmed and legacy Thursday weekly pivots. Preserve the 50,000 USDT initial account, 100% quantity with 0.001 BTC steps, both authored stop thresholds and the 40 ms execution clock. Begin each candidate flat at the UTC open. Select shared entry triggers crossed after the open, on a day where no stop exit is touched. Select the first later exit shared by both weekly interpretations with no earlier crossing under either interpretation.
+
+Choose up to four distinct exit dates by shortest calendar holding time, then earliest entry day. Freeze the list before checking quote size, funding or net P&L. The October 2025 case already researched in Round 124 remains a control and cannot fill a new candidate slot. Read issuer signed prints and an independently anchored order book. A later-captured sequence or a print alone cannot prove arrival capacity. If a full position and complete close qualify, account for fees and funding using the existing 4 bp baseline plus its 5 bp sensitivity.
