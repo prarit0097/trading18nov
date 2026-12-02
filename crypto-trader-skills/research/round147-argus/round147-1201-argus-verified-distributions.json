@@ -1,0 +1,182 @@
+{
+  "round": 147,
+  "strategy_id": 1201,
+  "coverage": [
+    [
+      1201,
+      "Pending \u00b7 April 2020 AKShare release artifacts verified",
+      "Recovered both original AKShare 0.4.71 distributions from PyPI using immutable historical upload metadata. Both contain the same live Argus prediction adapter and no hourly BTC score dataset or first-availability clocks."
+    ]
+  ],
+  "results": [],
+  "metadata": {
+    "url": "https://sql-clickhouse.clickhouse.com/?user=demo&query=SELECT+name%2C+version%2C+filename%2C+path%2C+upload_time%2C+size%2C+sha256_digest%2C+packagetype+FROM+pypi.projects+WHERE+name%3D%27akshare%27+AND+version%3D%270.4.71%27+ORDER+BY+upload_time+LIMIT+10+FORMAT+JSONEachRow",
+    "sha256": "b52e7e40f66bd1a33326fbff8df292fb2bc3012bc0645e78d9f2fb30f05540ba",
+    "rows": [
+      {
+        "name": "akshare",
+        "version": "0.4.71",
+        "filename": "akshare-0.4.71-py3-none-any.whl",
+        "path": "db/31/4dd2d924adbf940b8358934bfe57079dcdc34400f84ebeaca3059c6653c3/akshare-0.4.71-py3-none-any.whl",
+        "upload_time": "2020-04-08 07:16:19.355",
+        "size": "370041",
+        "sha256_digest": "69bc6d6eb8978bac6924d99009e8d36f0227f24303428ddc223cf66d8b8dc070",
+        "packagetype": "bdist_wheel"
+      },
+      {
+        "name": "akshare",
+        "version": "0.4.71",
+        "filename": "akshare-0.4.71.tar.gz",
+        "path": "1d/7f/04f5c59ce1e1c6b97ca0dc8c308b33af65a82b8f3dd47b5ae6550f80c5fc/akshare-0.4.71.tar.gz",
+        "upload_time": "2020-04-08 07:16:22.923",
+        "size": "290757",
+        "sha256_digest": "fbc0239c7919d9170cb4f0f0be05093b524d55ac385740d5e69ef7fd856bbaa7",
+        "packagetype": "sdist"
+      }
+    ]
+  },
+  "historical_metadata_authority": "https://github.com/pypi/warehouse/blob/main/docs/user/api/bigquery.md",
+  "immutable_metadata_mirror": "https://github.com/ClickHouse/clickpy",
+  "maintainer_removal_confirmation": "https://github.com/akfamily/akshare/issues/6094",
+  "distributions": {
+    "akshare-0.4.71-py3-none-any.whl": {
+      "sha256": "69bc6d6eb8978bac6924d99009e8d36f0227f24303428ddc223cf66d8b8dc070",
+      "bytes": 370041,
+      "uploaded_utc": "2020-04-08T07:16:19.355Z",
+      "primary_download": "https://files.pythonhosted.org/packages/db/31/4dd2d924adbf940b8358934bfe57079dcdc34400f84ebeaca3059c6653c3/akshare-0.4.71-py3-none-any.whl",
+      "captured_utc": "Wed, 02 Dec 2026 14:47:24 GMT",
+      "mirror_downloads_matching": [
+        "https://mirrors.aliyun.com/pypi/packages/db/31/4dd2d924adbf940b8358934bfe57079dcdc34400f84ebeaca3059c6653c3/akshare-0.4.71-py3-none-any.whl",
+        "https://pypi.org/packages/db/31/4dd2d924adbf940b8358934bfe57079dcdc34400f84ebeaca3059c6653c3/akshare-0.4.71-py3-none-any.whl"
+      ],
+      "files": 204,
+      "suffix_inventory": {
+        "(none)": 4,
+        ".json": 1,
+        ".pk": 3,
+        ".py": 189,
+        ".txt": 1,
+        ".woff": 6
+      },
+      "argus_members": [
+        {
+          "file": "akshare/__init__.py",
+          "bytes": 53353,
+          "sha256": "d1bdeee1aa68dfd6d20d196f3aeaf0476fb901ecd27ff5697a16b83d96c1db95",
+          "term_counts": [
+            {
+              "name": "argus",
+              "count": 4
+            }
+          ]
+        },
+        {
+          "file": "akshare/ws/argus.py",
+          "bytes": 908,
+          "sha256": "f5a4c2113e121924d162050c1a4b3dcf28a219f79fa71280ed2de4ef61c8b01c",
+          "term_counts": [
+            {
+              "name": "argus",
+              "count": 7
+            },
+            {
+              "name": "argus_predict",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "calendar_entries": 4850
+    },
+    "akshare-0.4.71.tar.gz": {
+      "sha256": "fbc0239c7919d9170cb4f0f0be05093b524d55ac385740d5e69ef7fd856bbaa7",
+      "bytes": 290757,
+      "uploaded_utc": "2020-04-08T07:16:22.923Z",
+      "primary_download": "https://files.pythonhosted.org/packages/1d/7f/04f5c59ce1e1c6b97ca0dc8c308b33af65a82b8f3dd47b5ae6550f80c5fc/akshare-0.4.71.tar.gz",
+      "captured_utc": "Wed, 02 Dec 2026 14:47:24 GMT",
+      "mirror_downloads_matching": [
+        "https://mirrors.aliyun.com/pypi/packages/1d/7f/04f5c59ce1e1c6b97ca0dc8c308b33af65a82b8f3dd47b5ae6550f80c5fc/akshare-0.4.71.tar.gz",
+        "https://pypi.org/packages/1d/7f/04f5c59ce1e1c6b97ca0dc8c308b33af65a82b8f3dd47b5ae6550f80c5fc/akshare-0.4.71.tar.gz"
+      ],
+      "files": 208,
+      "suffix_inventory": {
+        "(none)": 2,
+        ".cfg": 1,
+        ".json": 1,
+        ".md": 1,
+        ".pk": 3,
+        ".py": 190,
+        ".txt": 4,
+        ".woff": 6
+      },
+      "argus_members": [
+        {
+          "file": "akshare-0.4.71/akshare/__init__.py",
+          "bytes": 53353,
+          "sha256": "d1bdeee1aa68dfd6d20d196f3aeaf0476fb901ecd27ff5697a16b83d96c1db95",
+          "term_counts": [
+            {
+              "name": "argus",
+              "count": 4
+            }
+          ]
+        },
+        {
+          "file": "akshare-0.4.71/akshare/ws/argus.py",
+          "bytes": 908,
+          "sha256": "f5a4c2113e121924d162050c1a4b3dcf28a219f79fa71280ed2de4ef61c8b01c",
+          "term_counts": [
+            {
+              "name": "argus",
+              "count": 7
+            },
+            {
+              "name": "argus_predict",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "file": "akshare-0.4.71/akshare.egg-info/SOURCES.txt",
+          "bytes": 6198,
+          "sha256": "1b641d82021dec6cb3fadd3e7f8d7dea734bdbd05aa3e5cfc6aef45895b16f9a",
+          "term_counts": [
+            {
+              "name": "argus",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "calendar_entries": 4850
+    }
+  },
+  "scope": "The 908-byte wrapper matches the already pinned source and requests only the live /predict endpoint. Package publication time bounds when the wrapper could be distributed. It does not date individual Argus values, supply /history, or establish the availability of an hourly sequence.",
+  "score_fixture_rows": 0,
+  "serialized_members_static_inspection": [
+    {
+      "path": "akshare/file_fold/code_exchange_name_dict.pk",
+      "bytes": 261,
+      "sha256": "4c70bc0e5e379706dee24fc1d40d91a39d080bab8969680c971336e6c6d8bcd1",
+      "both_distributions_identical": true,
+      "opcode_count": 42,
+      "relevant_text_hits": 0
+    },
+    {
+      "path": "akshare/file_fold/exchange_symbol_list.pk",
+      "bytes": 1112,
+      "sha256": "2e92dfb4db136352a1ac8c76577a6370fefe3426b64fe27b66505c6a6202ba0d",
+      "both_distributions_identical": true,
+      "opcode_count": 193,
+      "relevant_text_hits": 0
+    },
+    {
+      "path": "akshare/file_fold/exchange_symbol_value_list.pk",
+      "bytes": 719,
+      "sha256": "4f548a28c24afd57664b399fc915d251cb256fba2c4dcc0ac182ba1c096ab02e",
+      "both_distributions_identical": true,
+      "opcode_count": 190,
+      "relevant_text_hits": 0
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "round": 147,
+  "strategies": [
+    1013,
+    2248,
+    3845,
+    4021
+  ],
+  "provider_symbol_reference": "https://www.dukascopy.com/swiss/english/cfd/range-of-markets/?lang=en",
+  "provider_trading_hours": "https://wiki.dukascopy.com/en/page/preview/?url=%2Fdevelopment%2Fdata-export%2Ftrading-sessions",
+  "observed_utc_date": "2026-12-02",
+  "initial_samples": [
+    {
+      "instrument": "LIGHTCMDUSD",
+      "source_month_utc": "2023-08",
+      "uri": "https://datafeed.dukascopy.com/datafeed/LIGHTCMDUSD/2023/07/BID_candles_hour_1.bi5",
+      "initial_http_status": 200,
+      "initial_lzma_bytes": 6943,
+      "initial_decoded_records": 744,
+      "first_observed_native_open": 81613,
+      "last_observed_native_close": 83583
+    },
+    {
+      "instrument": "GASCMDUSD",
+      "source_month_utc": "2024-01",
+      "uri": "https://datafeed.dukascopy.com/datafeed/GASCMDUSD/2024/00/BID_candles_hour_1.bi5",
+      "initial_http_status": 200,
+      "initial_lzma_bytes": 6811,
+      "initial_decoded_records": 744,
+      "first_observed_native_open": 24931,
+      "last_observed_native_close": 21271
+    },
+    {
+      "instrument": "EURUSD",
+      "source_month_utc": "2023-08",
+      "uri": "https://datafeed.dukascopy.com/datafeed/EURUSD/2023/07/BID_candles_hour_1.bi5",
+      "initial_http_status": 200,
+      "initial_lzma_bytes": 6678,
+      "initial_decoded_records": 744,
+      "first_observed_native_open": 109967,
+      "last_observed_native_close": 108424
+    }
+  ],
+  "verified_limit": "The initial sample probe decoded the responses in memory and did not retain raw bytes or hashes. A second probe intended to cache the two inputs and the EURUSD control got HTTP 503 for oil and timed out on gas and EURUSD. The longer May 2023 to January 2024 download attempts did not produce a verified contiguous warmup.",
+  "decision": "The alternative broker candles are a lead for a clock sensitivity diagnostic. The exact FMZ provider is independently unresolved. No sensitivity output, performance or scored coverage was produced."
+}
