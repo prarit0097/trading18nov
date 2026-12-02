@@ -1,0 +1,238 @@
+{
+  "strategy_id": 4426,
+  "results": [],
+  "coverage": [
+    [
+      4426,
+      "Pending · first native VET request and unhandled exit verified",
+      "The unchanged source running on a deterministic offline host reaches its first VET buy at the published basket settings. Native displayed size covers the capped request at a fixed modeled arrival. The source raises during first-order bookkeeping with or without an order ID, leaving no subsequent cycle."
+    ]
+  ],
+  "source_sha256": "aa44c3f467a23427ddf05ede88bbd3d8d4740a4f838e220c6c37a974c7b97fc8",
+  "trade_symbols": [
+    "IOST",
+    "TRX",
+    "XLM",
+    "QTUM",
+    "DASH",
+    "ADA",
+    "BNB",
+    "XMR",
+    "ZEC",
+    "ATOM",
+    "IOTA",
+    "NEO",
+    "ONT",
+    "XRP",
+    "BAT",
+    "VET",
+    "EOS",
+    "ETC",
+    "LTC"
+  ],
+  "benchmark": "BTCUSDT",
+  "published_parameters": {
+    "Trade_symbols": "IOST,TRX,XLM,QTUM,DASH,ADA,BNB,XMR,ZEC,ATOM,IOTA,NEO,ONT,XRP,BAT,VET,EOS,ETC,LTC",
+    "Trade_value": 50,
+    "Adjust_value": 20,
+    "Ice_value": 20,
+    "Log_profit_interval": 600,
+    "Interval": 5,
+    "Reset": false
+  },
+  "compiled_original_native_backtest_disabled": true,
+  "host_fixture": "Literal false and json supplied so the unchanged live-source branch can be inspected offline. Fresh one-way shape, 1000 USDT wallet, zero positions, no user commands. Other assets use inert metadata to initialize their prices. No network or trading methods called by source.",
+  "venue_symbol_rules": {
+    "status": "conditional integer VET rule, dated June 2020 minimum and step still absent",
+    "source_tick": "0.000001",
+    "source_quantity_step": "1",
+    "source_min_qty": "1"
+  },
+  "native_tape": {
+    "url": "https://api.tardis.dev/v1/data-feeds/binance-futures?from=2020-06-01&offset=0&sliceSize=3&filters=%5B%7B%22channel%22%3A%22depthSnapshot%22%2C%22symbols%22%3A%5B%22vetusdt%22%5D%7D%2C%7B%22channel%22%3A%22depth%22%2C%22symbols%22%3A%5B%22vetusdt%22%5D%7D%2C%7B%22channel%22%3A%22bookTicker%22%2C%22symbols%22%3A%5B%22vetusdt%22%5D%7D%2C%7B%22channel%22%3A%22trade%22%2C%22symbols%22%3A%5B%22vetusdt%22%5D%7D%5D",
+    "file": "tardis-vetusdt-20200601-full000-002.jsonl.gz",
+    "http": 200,
+    "compressed_bytes": 274711,
+    "compressed_sha256": "d2f35468df5c92fc4ce6f95ef706c77ecb1016ca9e2b582d162434ad625932a0",
+    "uncompressed_sha256": "f297b6df37621c3bba08bca8cb2f1a4c489fe28cfc1ddc7a90edc786f89cb35a",
+    "event_counts": {
+      "vetusdt@depth@0ms": 4532,
+      "vetusdt@depthSnapshot": 1,
+      "vetusdt@trade": 1149,
+      "vetusdt@bookTicker": 4124
+    }
+  },
+  "native_manifest_sha256": "125a0f528cda26d1c07cb64d5402175af1cbcd205e921d86f7aa519e83c98091",
+  "frozen_scenario": {
+    "start_utc": "2020-06-01 00:00:00",
+    "first_poll_after_ms": 5000,
+    "declared_route_ms": 40,
+    "initial_ask_both_clocks": [
+      {
+        "clock": "collector",
+        "received_100ns": 15909696599827990,
+        "exchange_ms": 1590969659965,
+        "update_id": 34656394547,
+        "ask": "0.006192",
+        "ask_quantity": "19365",
+        "bid": "0.006187",
+        "bid_quantity": "27422"
+      },
+      {
+        "clock": "venue",
+        "received_100ns": 15909696600154251,
+        "exchange_ms": 1590969660000,
+        "update_id": 34656394738,
+        "ask": "0.006192",
+        "ask_quantity": "20425",
+        "bid": "0.006187",
+        "bid_quantity": "27422"
+      }
+    ],
+    "arrival_bbo": [
+      {
+        "clock": "collector",
+        "received_100ns": 15909696600154251,
+        "exchange_ms": 1590969660000,
+        "update_id": 34656394738,
+        "ask": "0.006192",
+        "ask_quantity": "20425",
+        "bid": "0.006187",
+        "bid_quantity": "27422"
+      },
+      {
+        "clock": "venue",
+        "received_100ns": 15909696600745262,
+        "exchange_ms": 1590969660040,
+        "update_id": 34656395055,
+        "ask": "0.006192",
+        "ask_quantity": "21352",
+        "bid": "0.006187",
+        "bid_quantity": "27422"
+      }
+    ],
+    "arrival_depth_collector": {
+      "applied_depth_updates": 2425,
+      "last_update_id": 34656394714,
+      "best_ask": [
+        "0.006194",
+        "15677"
+      ],
+      "best_bid": [
+        "0.006190",
+        "14974"
+      ],
+      "last_native_update": {
+        "exchange_ms": 1590969659995,
+        "received_100ns": 15909696600142147,
+        "update_id": 34656394714
+      }
+    },
+    "arrival_depth_exchange": {
+      "applied_depth_updates": 2430,
+      "last_update_id": 34656395030,
+      "best_ask": [
+        "0.006192",
+        "21352"
+      ],
+      "best_bid": [
+        "0.006190",
+        "15380"
+      ],
+      "last_native_update": {
+        "exchange_ms": 1590969660036,
+        "received_100ns": 15909696600707856,
+        "update_id": 34656395030
+      }
+    },
+    "native_prints_during_modeled_order_cancel_interval": [
+      {
+        "price": "0.006190",
+        "amount": "19681",
+        "trade_id": 3568141,
+        "buyer_was_maker": true,
+        "exchange_ms": 1590969660063,
+        "received_100ns": 15909696600832133
+      }
+    ],
+    "maximum_source_qty_base": "3229.974160206718346253229974",
+    "arrival_minimum_displayed_qty": "20425",
+    "conditional_marketability": "Both top quote clocks and the linked exchange-time depth show ask 0.006192 above the full size requirement. The receipt-time depth remains at 0.006194. The delayed 0.006192 depth packet describes exchange state before the predeclared arrival. Valid modeled admission and routing are explicit dependencies. Venue prints do not identify a fill of the strategy request."
+  },
+  "original_main_results": [
+    {
+      "fixture_returns_order_id": true,
+      "terminal_error": "'dict' object has no attribute 'buyNumber'",
+      "completed_5s_polls_before_terminal": 11,
+      "calls_in_source_order": [
+        [
+          "IO",
+          "currency",
+          "VET_USDT"
+        ],
+        [
+          "SetContractType",
+          "swap"
+        ],
+        [
+          "SetDirection",
+          "buy"
+        ],
+        [
+          "Buy",
+          0.006192,
+          3229.0,
+          "VET",
+          1590969660000
+        ],
+        [
+          "CancelOrder",
+          701,
+          1590969660040
+        ]
+      ],
+      "last_source_poll_ms": 1590969660000,
+      "next_5s_poll_reached": false,
+      "actual_counter_trades": 1,
+      "bookkeeping_type": "built-in Python dict"
+    },
+    {
+      "fixture_returns_order_id": false,
+      "terminal_error": "'dict' object has no attribute 'buyNumber'",
+      "completed_5s_polls_before_terminal": 11,
+      "calls_in_source_order": [
+        [
+          "IO",
+          "currency",
+          "VET_USDT"
+        ],
+        [
+          "SetContractType",
+          "swap"
+        ],
+        [
+          "SetDirection",
+          "buy"
+        ],
+        [
+          "Buy",
+          0.006192,
+          3229.0,
+          "VET",
+          1590969660000
+        ]
+      ],
+      "last_source_poll_ms": 1590969660000,
+      "next_5s_poll_reached": false,
+      "actual_counter_trades": 1,
+      "bookkeeping_type": "built-in Python dict"
+    }
+  ],
+  "terminal_boundary": "No second order/exit callback after the first fresh-start trade attempt. An order ID and cancel request alone do not establish order admission, fill or flattening. A separately attributed original release or host behavior is needed to extend this source faithfully.",
+  "public_references": [
+    "https://www.fmz.com/strategy/201963",
+    "https://www.binance.com/en/support/announcement/detail/360039757391",
+    "https://www.binance.com/en/support/announcement/detail/790cd97ae5d54cd6897ad4fc81ab477b",
+    "https://docs.tardis.dev/historical-data-details/binance-futures"
+  ]
+}

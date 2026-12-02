@@ -1,0 +1,27 @@
+{
+  "strategy_id": 1201,
+  "revision": "7853bb2bf262c4567ac238d3552d97f0e50cb801",
+  "documents": {
+    "检查https-quantla-Argus-是否正常.md": "cb5d1da434318c7e1e7842bd846afe138b7c9a9d280eed70cc71e9f6a9193089",
+    "三行代码实现阿尔戈斯机器学习快速解读行业新闻的反指策略.md": "b7f39f85d896f2e42923f87a96c01e576d7ca520b834e80e35ba3e1a0566630a"
+  },
+  "sources": {
+    "health_monitor": "https://www.fmz.com/strategy/100344",
+    "trading_strategy": "https://www.fmz.com/strategy/201665",
+    "provider_method": "https://www.quantinfo.com/Article/View/817.html"
+  },
+  "monitor": {
+    "method": "GET",
+    "url": "https://quant.la/API/Argus/predict",
+    "timeout_seconds": 15,
+    "sleep_between_attempts_seconds": 600,
+    "path": "Checks whether opening the URL raises. The response body is never read or retained."
+  },
+  "strategy_history_url": "https://www.quantinfo.com/API/Argus/history?symbol=比特币",
+  "results": [],
+  "coverage": [
+    1201,
+    "Pending · historical Argus score series unavailable",
+    "The 2018 FMZ Argus monitor confirms the legacy prediction endpoint. Its ten-minute loop logs whether the request opens and discards the body. The authored historical BTC probability values and their availability clock remain missing."
+  ]
+}

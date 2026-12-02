@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "round": 119,
+  "coverage": [
+    [
+      6162,
+      "Pending - issuer source replay chooses two different strikes",
+      "The precise frozen December BTC catalog and issuer logic produce a 57,000 first selection and a 60,000 first eligible same-snapshot recheck. The former model retains USDT. The latter lies between different spot price estimators, and the actual refresh, precise product fixing and credit are unavailable."
+    ],
+    [
+      6163,
+      "Pending - prior December ETH maturity verified but accepted amount unavailable",
+      "The independently bounds-checked ETH public quote still lacks an order confirmation, product-specific charges and an attributable terminal credit."
+    ]
+  ],
+  "results": [],
+  "issuer_source": {
+    "commit": "https://github.com/bybit-exchange/advanced-skills/commit/0bf0eb6dc3b25ca8dde90fb9f7705a619a940aa0",
+    "author_date_utc": "2026-07-02T06:54:06Z",
+    "commit_receipt_sha256": "a0f82bb35894f4e225c04ca03e9d8db790ef53f0cbc2ec5bd30ff5319bdbf2b7",
+    "script_url": "https://raw.githubusercontent.com/bybit-exchange/advanced-skills/0bf0eb6dc3b25ca8dde90fb9f7705a619a940aa0/dual-asset-buy-low/scripts/buy_low.py",
+    "script_sha256": "feadc70c8c3fe0b00fb3956b748b84be32afac8346dd963fbd852bb0698f8dcf",
+    "description_sha256": "e6f2eb5699395fb854d873c0d9b145e2029ccd26a63fc9dc35bca0b9ab969655",
+    "scope": "Run the two pure issuer functions with the saved public quote and simulated read time. No client, order placement, private API or historical refresh executed."
+  },
+  "frozen_inputs": {
+    "round61_ref": "bybit-dual-asset-6162-6163-evidence.json",
+    "round61_sha256": "3c24de41bfad5bb6b09376c067f68663cb5f706f3c026a23d43507056e0b5aa8",
+    "catalog_clock_utc": "2026-12-01T06:28:58.843000+00:00",
+    "quote_clock_utc": "2026-12-01T06:28:59.022000+00:00",
+    "quote_endpoint": "https://api.bybit.com/v5/earn/advance/product-extra-info?category=DualAssets&productId=164308",
+    "ordinary_unique_shortest_product": {
+      "category": "DualAssets",
+      "productId": "164308",
+      "baseCoin": "BTC",
+      "quoteCoin": "USDT",
+      "expectReceiveAt": "1796199599000",
+      "duration": "1d",
+      "status": "Available",
+      "isVipProduct": false,
+      "subscribeStartAt": "1796025600000",
+      "subscribeEndAt": "1796111999000",
+      "applyStartAt": "1796025600000",
+      "settlementTime": "1796198399000",
+      "minPurchaseQuoteAmount": "20",
+      "minPurchaseBaseAmount": "0.0003",
+      "remainingAmountQuote": "4000000",
+      "remainingAmountBase": "66.2667",
+      "orderPrecisionDigitalQuote": 4,
+      "orderPrecisionDigitalBase": 8
+    },
+    "scope": "Ordinary BTC/USDT cohort. The saved catalog has eight ordinary available matching products and one ordinary 1d minimum-duration product, plus a separate VIP 1d product. This study uses the issuer's 60,000 cap, 10% minimum annual rate and illustrative 500 USDT."
+  },
+  "initial_selector": {
+    "quote": {
+      "selectPrice": "57000",
+      "apyE8": "23320154",
+      "maxInvestmentAmount": "780000",
+      "expiredAt": "1796106558459"
+    },
+    "strike_usdt": "57000.0",
+    "annual_rate_fraction": "0.23320154",
+    "illustrative_principal_usdt": "500",
+    "usdt_branch_payout_before_rounding": "500.3194541643835616438356165",
+    "btc_branch_payout_before_rounding": "0.008777534283585676520067291518",
+    "branch_if_priced_at_initial_terms": "USDT"
+  },
+  "same_snapshot_recheck": {
+    "quote": {
+      "selectPrice": "60000",
+      "apyE8": "261865646",
+      "maxInvestmentAmount": "780000",
+      "expiredAt": "1796106558459"
+    },
+    "strike_usdt": "60000.0",
+    "annual_rate_fraction": "2.61865646",
+    "illustrative_principal_usdt": "500",
+    "usdt_branch_payout_before_rounding": "503.5872006301369863013698630",
+    "btc_branch_payout_before_rounding": "0.00839312001050228310502283105",
+    "branch": null,
+    "historical_refresh_receipt": null,
+    "scope": "The original submission path refreshes and replaces strike and rate using the first eligible result. Reapplying that rule to the old response returns a different quote. The frozen check cannot recover any live refresh, approval or booking."
+  },
+  "native_market": {
+    "spot_receipts": [
+      {
+        "host": "api.bybit.com",
+        "http": 200,
+        "file": "dec2-btc-fixing-api.bybit.com.json",
+        "url": "https://api.bybit.com/v5/market/kline?category=spot&symbol=BTCUSDT&interval=1&start=1796196540000&end=1796198399999&limit=40",
+        "sha256": "7a22e32145fe2d980fbc6421a3c73612992ae29a3b5bc4fd975788c23d9b114c"
+      },
+      {
+        "host": "api.bybitglobal.com",
+        "http": 200,
+        "file": "dec2-btc-fixing-api.bybitglobal.com.json",
+        "url": "https://api.bybitglobal.com/v5/market/kline?category=spot&symbol=BTCUSDT&interval=1&start=1796196540000&end=1796198399999&limit=40",
+        "sha256": "407915a5e3f8c474fe5018aa2f5db79893b7a567daae2fda931dc064c9a86926"
+      }
+    ],
+    "linear_index_receipts": [
+      {
+        "host": "api.bybit.com",
+        "file": "dec2-btc-index-api.bybit.com.json",
+        "url": "https://api.bybit.com/v5/market/index-price-kline?category=linear&symbol=BTCUSDT&interval=1&start=1796196540000&end=1796198399999&limit=40",
+        "sha256": "73de56bc96607dd5270396cf0d3a32876a91a1e79bdb4852249907593b88267a"
+      },
+      {
+        "host": "api.bybitglobal.com",
+        "file": "dec2-btc-index-api.bybitglobal.com.json",
+        "url": "https://api.bybitglobal.com/v5/market/index-price-kline?category=linear&symbol=BTCUSDT&interval=1&start=1796196540000&end=1796198399999&limit=40",
+        "sha256": "d544f853dccf422bf0833fc08a1907fa7da78deefa086399822df0720dc0246c"
+      }
+    ],
+    "modeled_fixing_window_utc": [
+      "2026-12-02T07:30:00+00:00",
+      "2026-12-02T08:00:00+00:00"
+    ],
+    "enclosing_window_utc": [
+      "2026-12-02T07:29:00+00:00",
+      "2026-12-02T08:00:00+00:00"
+    ],
+    "counterpart_product_clock": [
+      "2026-12-02T07:29:59+00:00",
+      "2026-12-02T07:59:59+00:00"
+    ],
+    "bounds_and_diagnostic_estimates": {
+      "spot": {
+        "nominal_30m": {
+          "low": "59759",
+          "high": "60237",
+          "equal_minute_close_mean_diagnostic": "59988.09333333333333333333333",
+          "time_weighted_extrema_bounds_if_uniform_time_sampling": [
+            "59966.09666666666666666666667",
+            "60004.18666666666666666666667"
+          ],
+          "all_trades_vwap_diagnostic": "60005.52418445962186125061908"
+        },
+        "enclosing_31m": {
+          "low": "59759",
+          "high": "60237",
+          "equal_minute_close_mean_diagnostic": "59983.90645161290322580645161",
+          "all_trades_vwap_diagnostic": "60003.16087600560201292430978"
+        },
+        "exact_product_clock_time_weighted_extrema_if_uniform": [
+          "59965.92533333333333333333333",
+          "60004.00405555555555555555556"
+        ]
+      },
+      "linear_index": {
+        "nominal_30m": {
+          "low": "59760.03",
+          "high": "60234.6",
+          "equal_minute_close_mean_diagnostic": "59988.77766666666666666666667",
+          "time_weighted_extrema_bounds_if_uniform_time_sampling": [
+            "59967.48333333333333333333333",
+            "60004.48266666666666666666667"
+          ]
+        },
+        "enclosing_31m": {
+          "low": "59760.03",
+          "high": "60234.6",
+          "equal_minute_close_mean_diagnostic": "59984.56419354838709677419355"
+        },
+        "exact_product_clock_time_weighted_extrema_if_uniform": [
+          "59967.31236111111111111111111",
+          "60004.30004444444444444444444"
+        ]
+      }
+    },
+    "scope": "Official terms identify an average spot price determined by Bybit. There is no published weighting rule in the checked terms. The separate linear index is a diagnostic. A 31-minute arithmetic mean is a different window and cannot identify the exact fixing."
+  },
+  "fees": {
+    "terms_url": "https://www.bybit.com/common-static/compliance/legal/BYBIT/bf25b3dc46f6202a02c4f14b54682151.pdf",
+    "terms_sha256": "2fc8cb63eb8277a4b6b3d3a07c0bf3fdb7fd7859d799bb64d9429792cf690ecf",
+    "effective_date": "2026-07-22",
+    "fee_clause": "7",
+    "scope": "No separate subscription or redemption fee in the standard published policy. The policy permits exceptions disclosed before subscription. Model amounts use zero separate fees as a standard-policy case and one-day simple ACT/365. The product-specific disclosure, applied charge and credit for an accepted order are unobserved."
+  },
+  "eth_control": {
+    "round112_ref": "round112-6163-independent-maturity.json",
+    "sha256": "4060ce61f6cd29b0eb56250648fb6b9d8e771a467787e5ebe6b5fbc68691e6b5",
+    "quote_product": "164529",
+    "conditional_eth_payout": "0.00907523709295890410958904109589041096",
+    "scope": "Prior verified spot range supports the ETH branch for an 8-hour Sell High quote. This research supplied no new ETH acceptance or terminal credit."
+  },
+  "actual_settlements_verified": 0
+}

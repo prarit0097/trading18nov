@@ -1,0 +1,165 @@
+{
+  "strategy_id": 1384,
+  "results": [],
+  "coverage": [
+    1384,
+    "Pending · Binance opening-day symbol rule unverified",
+    "Binance's pre-listing docs confirm quote-sized market orders can be disabled per symbol. The first DARUSDT-specific archive with the setting enabled is November 21. The November 4 launch setting, executable fills and costs remain unverified."
+  ],
+  "listing": {
+    "url": "https://www.binance.com/en/support/announcement/detail/28c68286fe9340cd97740774b4e13af9",
+    "published_date": "2021-10-28",
+    "scheduled_open_utc": "2021-11-04T08:00:00Z",
+    "pairs": [
+      "DARBTC",
+      "DARBNB",
+      "DARBUSD",
+      "DARUSDT"
+    ],
+    "zone": "Innovation Zone",
+    "quote_order_qty_rule_found": false,
+    "inspection": "Issuer announcement inspected as rendered page. A separate command-line request returned 202 with an empty body."
+  },
+  "binance_spot_historical_docs": [
+    {
+      "date": "2019-11-13",
+      "fact": "The issuer documented the per-symbol quoteOrderQtyMarketAllowed field and quoteOrderQty parameter. Activation timing was pending.",
+      "anchor": "2019-11-13",
+      "input": {
+        "url": "https://raw.githubusercontent.com/binance/binance-spot-api-docs/859b5b0ffead28c4d6ce051faa5f695e0c901643/CHANGELOG.md",
+        "status": 200,
+        "bytes": 18841,
+        "sha256": "1b135bc8030f1d89e98a255a0577469445e5686e6c24db66543638579a56ec00",
+        "exit_code": 0
+      }
+    },
+    {
+      "date": "2019-11-22",
+      "fact": "The issuer documented activation on all then-listed symbols and BUY spend / SELL receive semantics.",
+      "anchor": "2019-11-22",
+      "input": {
+        "url": "https://raw.githubusercontent.com/binance/binance-spot-api-docs/859b5b0ffead28c4d6ce051faa5f695e0c901643/CHANGELOG.md",
+        "status": 200,
+        "bytes": 18841,
+        "sha256": "1b135bc8030f1d89e98a255a0577469445e5686e6c24db66543638579a56ec00",
+        "exit_code": 0
+      }
+    },
+    {
+      "date": "2021-11-02T13:33:43Z",
+      "fact": "The REST revision before the listing documents quote-sized MARKET acceptance syntax, liquidity-dependent base quantity and compliance with LOT_SIZE.",
+      "anchor": "new-order-trade",
+      "input": {
+        "url": "https://raw.githubusercontent.com/binance/binance-spot-api-docs/01dd3ed2221a68f1d29a7414aff12e14e8419d3a/rest-api.md",
+        "status": 200,
+        "bytes": 59900,
+        "sha256": "f953c5980af9f6be61e5b605470708844797b8f451023c9f6de9f5f6af73a079",
+        "exit_code": 0
+      }
+    },
+    {
+      "date": "2021-05-04T08:53:23Z",
+      "fact": "The errors revision before the listing documents that MARKET using quoteOrderQty can be disabled at the symbol level.",
+      "anchor": "messages-for--1010-error_msg_received--2010-new_order_rejected-and--2011-cancel_rejected",
+      "input": {
+        "url": "https://raw.githubusercontent.com/binance/binance-spot-api-docs/f4552def7041e1ee1e911c0d5d654b65ef5cb15a/errors.md",
+        "status": 200,
+        "bytes": 8062,
+        "sha256": "47ec6a5c2956fabbcec16cc98e2425ce1126ee7e97bd55d92d1c2f1551ae2ac7",
+        "exit_code": 0
+      }
+    },
+    {
+      "date": "2023-07-11",
+      "fact": "The issuer published fixes to extreme-market partial, zero or negative results and to enforcing MARKET_LOT_SIZE.maxQty for reverse MARKET orders. Effect was scheduled approximately a week after release.",
+      "anchor": "2023-07-11",
+      "input": {
+        "url": "https://raw.githubusercontent.com/binance/binance-spot-api-docs/master/CHANGELOG.md",
+        "status": 200,
+        "bytes": 147129,
+        "sha256": "4ef4d5fd08f5a9ecb3122873c3d243d067d5c4eee9fe472696f090c6ecb91ba2",
+        "exit_code": 0
+      }
+    }
+  ],
+  "additional_cdx": [
+    {
+      "url": "https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Fapi3.binance.com%2Fapi%2Fv3%2FexchangeInfo&from=20211025&to=20211120&output=json&filter=statuscode%3A200&limit=40",
+      "status": 200,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "records": 0
+    },
+    {
+      "url": "https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Fapi3.binance.com%2Fapi%2Fv3%2FexchangeInfo%3Fsymbol%3DDARUSDT&from=20211025&to=20211120&output=json&filter=statuscode%3A200&limit=40",
+      "status": 200,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "records": 0
+    }
+  ],
+  "prior_pair_capture_report_sha256": "9666f02181cb055c4d1975a78bf00b8c6f0d2966222f29454880dae50d2bf13e",
+  "prior_pair_captures": [
+    {
+      "capture": "20211121030201",
+      "url": "https://web.archive.org/web/20211121030201id_/https://api.binance.com/api/v3/exchangeInfo",
+      "sha256": "210683ab16830557ed21ebd884b730651b892bb375bb1051a9ad3f56e659daab",
+      "DARUSDT": {
+        "status": "TRADING",
+        "quote_order_qty_market_allowed": true,
+        "filters": {
+          "PRICE_FILTER": {
+            "minPrice": "0.00001000",
+            "maxPrice": "1000.00000000",
+            "tickSize": "0.00001000"
+          },
+          "LOT_SIZE": {
+            "minQty": "1.00000000",
+            "maxQty": "92141578.00000000",
+            "stepSize": "1.00000000"
+          },
+          "MIN_NOTIONAL": {
+            "minNotional": "10.00000000",
+            "applyToMarket": true,
+            "avgPriceMins": 5
+          },
+          "MARKET_LOT_SIZE": {
+            "minQty": "0.00000000",
+            "maxQty": "516882.57291666",
+            "stepSize": "0.00000000"
+          }
+        }
+      }
+    },
+    {
+      "capture": "20220102134838",
+      "url": "https://web.archive.org/web/20220102134838id_/https://api.binance.com/api/v3/exchangeInfo",
+      "sha256": "7af23d860c3e71bfa4e1494464189c6eafaee5426994fc7956b3d796142b8d5b",
+      "DARUSDT": {
+        "status": "TRADING",
+        "quote_order_qty_market_allowed": true,
+        "filters": {
+          "PRICE_FILTER": {
+            "minPrice": "0.00001000",
+            "maxPrice": "1000.00000000",
+            "tickSize": "0.00001000"
+          },
+          "LOT_SIZE": {
+            "minQty": "1.00000000",
+            "maxQty": "92141578.00000000",
+            "stepSize": "1.00000000"
+          },
+          "MIN_NOTIONAL": {
+            "minNotional": "10.00000000",
+            "applyToMarket": true,
+            "avgPriceMins": 5
+          },
+          "MARKET_LOT_SIZE": {
+            "minQty": "0.00000000",
+            "maxQty": "252412.05072967",
+            "stepSize": "0.00000000"
+          }
+        }
+      }
+    }
+  ],
+  "qualification_boundary": "The historical interface supported quote-sized MARKET requests at listing time. The venue's DARUSDT-specific support flag and opening filters are unverified for November 4. The earliest retained pair evidence is November 21. A quote budget or public print alone cannot establish account-specific acceptance, executed quantity or fees."
+}

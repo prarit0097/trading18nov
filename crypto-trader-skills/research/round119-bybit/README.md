@@ -1,0 +1,5 @@
+# Bybit Dual Asset selector and fixing evidence
+
+The pinned issuer code chooses a 57,000 USDT strike for its initial BTC Buy Low selection from the frozen December 1 catalog. Applying the submission recheck to that same catalog chooses 60,000 USDT. December 2 public spot data place the average minute close and volume-weighted trade price on opposite sides of 60,000 USDT. The actual refresh and the product’s exact fixing would be required to determine the payout. A verified quote, a confirmed subscription and a credited payment are separate records. [Issuer selector source](https://github.com/bybit-exchange/advanced-skills/commit/0bf0eb6dc3b25ca8dde90fb9f7705a619a940aa0) · [Bybit settlement FAQ](https://www.bybit.com/en/help-center/article/FAQ-Dual-Asset)
+
+The report and receipts list the checked input digests. With the retained captures in a scratch directory, run `python -B verify_bybit_round119.py CAPTURES ../bybit-dual-asset-6162-6163-evidence.json ../round112-6163/round112-6163-independent-maturity.json`. Live API responses may have a different response timestamp even for the same candles.
