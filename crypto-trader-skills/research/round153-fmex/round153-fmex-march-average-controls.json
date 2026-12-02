@@ -1,0 +1,91 @@
+{
+  "round": 153,
+  "strategy_ids": [
+    10,
+    11
+  ],
+  "coverage": [
+    [
+      10,
+      "Pending · March conversion benchmarks diverge across candidate clocks",
+      "Checksum-verified Binance spot candles give March 1 average candidates spanning 43.251632 USDT/BTC across UTC and UTC+8 day boundaries and two averaging rules. This is not an issuer fixing or bound. The original conversion, BTCUSD_P lifecycle and matched credits remain missing."
+    ],
+    [
+      11,
+      "Pending · March conversion benchmarks diverge across candidate clocks",
+      "Checksum-verified Binance spot candles give March 1 average candidates spanning 43.251632 USDT/BTC across UTC and UTC+8 day boundaries and two averaging rules. This is not an issuer fixing or bound. The original conversion, BTCUSD_P lifecycle and matched credits remain missing."
+    ]
+  ],
+  "results": [],
+  "market_controls": {
+    "method": "Two candidate calendar windows for the issuer statement naming the March 1 market average. Both use Binance spot BTCUSDT, quoted in USDT per BTC. The arithmetic mean of minute closes and quote volume divided by base volume are separate alternatives.",
+    "price_controls": {
+      "UTC calendar": {
+        "start_utc": "2020-03-01T00:00:00+00:00",
+        "end_exclusive_utc": "2020-03-02T00:00:00+00:00",
+        "complete_one_minute_candles": 1440,
+        "arithmetic_minute_close_average": "8561.469632",
+        "trade_volume_weighted_average_from_quote_and_base_totals": "8560.274947",
+        "first_minute_open": "8523.61000000",
+        "last_minute_close": "8531.88000000",
+        "base_volume": "43892.20177900",
+        "quote_volume": "375729315.25408258",
+        "min_minute_low": "8411.00000000",
+        "max_minute_high": "8750.00000000"
+      },
+      "UTC+08 calendar": {
+        "start_utc": "2020-02-29T16:00:00+00:00",
+        "end_exclusive_utc": "2020-03-01T16:00:00+00:00",
+        "complete_one_minute_candles": 1440,
+        "arithmetic_minute_close_average": "8601.573167",
+        "trade_volume_weighted_average_from_quote_and_base_totals": "8603.526579",
+        "first_minute_open": "8650.00000000",
+        "last_minute_close": "8557.80000000",
+        "base_volume": "37331.44317200",
+        "quote_volume": "321182063.57203414",
+        "min_minute_low": "8511.11000000",
+        "max_minute_high": "8750.00000000"
+      }
+    },
+    "maximum_spread_usdt_per_btc": "43.251632",
+    "download_receipts": {
+      "BTCUSDT-1m-2020-02-29.zip": {
+        "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2020-02-29.zip",
+        "http": 200,
+        "sha256": "b9496f7d32cb88f75b064292e8e08eaf53e271d766c1075e41d1a54f29e2c62b",
+        "bytes": 72215
+      },
+      "BTCUSDT-1m-2020-02-29.zip.CHECKSUM": {
+        "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2020-02-29.zip.CHECKSUM",
+        "http": 200,
+        "sha256": "90c2e36d618f4820ccbe5357f25679976b2af6975903b7d55461c56bf07132d1",
+        "bytes": 91
+      },
+      "BTCUSDT-1m-2020-03-01.zip": {
+        "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2020-03-01.zip",
+        "http": 200,
+        "sha256": "e9838aa1b1a2757eb1163f08c526ea4bc0cca01fbc9aa1ec4361396b2a162f64",
+        "bytes": 72977
+      },
+      "BTCUSDT-1m-2020-03-01.zip.CHECKSUM": {
+        "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1m/BTCUSDT-1m-2020-03-01.zip.CHECKSUM",
+        "http": 200,
+        "sha256": "67fb22076d29b079f7226006d95185fc8049514313a608aba8ec526f496a0833",
+        "bytes": 91
+      },
+      "period-fcoin-recovery-image.jpg": {
+        "url": "https://static.aicoinstorge.com/attachment/article/20200315/158428013733498.jpg",
+        "http": 200,
+        "sha256": "6e2364761236940a163cec54e823f02d59f0ea3c9085d883213683e831a42d0b",
+        "bytes": 14170
+      }
+    }
+  },
+  "primary_archive_method": "https://github.com/binance/binance-public-data#checksum",
+  "issuer_pricing_method_evidence": "../round112-fmex/round112-fmex-conversion-boundary.json",
+  "period_recovery_picture": {
+    "public_article": "https://www.aicoin.com/zh-Hans/article/109535",
+    "finding": "The public illustration shows the FUSD-filtered recovered wallet interface. It supplies no paired pre-conversion BTC contract equity, FUSD credit, or later matching debit."
+  },
+  "verification": "Independent Decimal calculation confirmed ZIP and checksum receipt hashes, continuity and totals for both complete 1,440-minute windows, and all four average prices. No data files or images are republished."
+}

@@ -1,0 +1,100 @@
+{
+  "round": 153,
+  "id": 5661,
+  "pinned_source_sha256": "e307a45a73eb6d86b29c69c00161a9961068133405bb0dfacf40942184dc1559",
+  "source_url": "https://www.fmz.com/strategy/207155",
+  "markdown_line_references": {
+    "response_status_and_json": [
+      46,
+      59
+    ],
+    "request_builder_and_get": [
+      62,
+      82
+    ],
+    "loop_capture": [
+      108,
+      108
+    ],
+    "loop_fetch": [
+      110,
+      110
+    ],
+    "loop_final_t_test": [
+      113,
+      114
+    ],
+    "first_price_read": [
+      115,
+      115
+    ]
+  },
+  "proof": "The source samples n=int(time.time()) once per iteration, serializes n unchanged as request to, then tests final t against the same n without any clock resampling. If an actual successful response implements t_i < to for every returned bar t_i, its nonempty final numeric t is strictly less than n and the source continues before any price or order logic. Request duration and external clock drift do not change the comparison.",
+  "admissible_counterexample": "An inclusive or otherwise nonconforming response with HTTP 200, s=ok, and nonempty numeric t ending exactly at n reaches the price read. This need not establish the current bar is finalized or available at n. Absent s yields implicit None and a TypeError before checking time. s=no_data throws even when nextTime equals n.",
+  "protocol_reference": "https://www.tradingview.com/charting-library-docs/latest/connecting_data/UDF/",
+  "specimen_scope": "Nine offline fixtures invoke the exact authored request and response functions and the exact AST equality predicate. No live HTTP, real order or assertion of historical KuMEX behavior.",
+  "fixtures": {
+    "strict_close_previous": {
+      "method": "GET",
+      "url": "https://kitchen.kumex.com/kumex-kline/history?symbol=XBTUSDM&resolution=5&from=1593205500&to=1593216000",
+      "numeric_to": 1593216000,
+      "reaches_price_line": false
+    },
+    "inclusive_equal_prod": {
+      "method": "GET",
+      "url": "https://kitchen.kumex.com/kumex-kline/history?symbol=XBTUSDM&resolution=5&from=1593205500&to=1593216000",
+      "numeric_to": 1593216000,
+      "reaches_price_line": true
+    },
+    "inclusive_equal_sandbox": {
+      "method": "GET",
+      "url": "https://kitchen-sdb.kumex.com/kumex-kline/history?symbol=XBTUSDM&resolution=5&from=1593205500&to=1593216000",
+      "numeric_to": 1593216000,
+      "reaches_price_line": true
+    },
+    "numeric_string": {
+      "method": "GET",
+      "url": "https://kitchen.kumex.com/kumex-kline/history?symbol=XBTUSDM&resolution=5&from=1593205500&to=1593216000",
+      "numeric_to": 1593216000,
+      "reaches_price_line": false
+    },
+    "no_data_with_next_timestamp": {
+      "method": "GET",
+      "url": "https://kitchen.kumex.com/kumex-kline/history?symbol=XBTUSDM&resolution=5&from=1593205500&to=1593216000",
+      "numeric_to": 1593216000,
+      "failure_class": "Exception"
+    },
+    "ok_missing_t": {
+      "method": "GET",
+      "url": "https://kitchen.kumex.com/kumex-kline/history?symbol=XBTUSDM&resolution=5&from=1593205500&to=1593216000",
+      "numeric_to": 1593216000,
+      "failure_class": "KeyError"
+    },
+    "ok_empty_t": {
+      "method": "GET",
+      "url": "https://kitchen.kumex.com/kumex-kline/history?symbol=XBTUSDM&resolution=5&from=1593205500&to=1593216000",
+      "numeric_to": 1593216000,
+      "failure_class": "IndexError"
+    },
+    "absent_s": {
+      "method": "GET",
+      "url": "https://kitchen.kumex.com/kumex-kline/history?symbol=XBTUSDM&resolution=5&from=1593205500&to=1593216000",
+      "numeric_to": 1593216000,
+      "failure_class": "TypeError"
+    },
+    "non_200": {
+      "method": "GET",
+      "url": "https://kitchen.kumex.com/kumex-kline/history?symbol=XBTUSDM&resolution=5&from=1593205500&to=1593216000",
+      "numeric_to": 1593216000,
+      "failure_class": "Exception"
+    }
+  },
+  "coverage": [
+    [
+      5661,
+      "Pending · exclusive-end timing gate formally checked",
+      "The request to and the final response comparison are the same sampled second. A strictly exclusive Kitchen response cannot reach price processing. An inclusive response can pass. Historical Kitchen behavior, original settings and fills remain unverified."
+    ]
+  ],
+  "results": []
+}
