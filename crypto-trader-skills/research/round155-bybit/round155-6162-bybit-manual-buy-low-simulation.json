@@ -1,0 +1,149 @@
+{
+  "round": 155,
+  "strategy_id": 6162,
+  "coverage": [
+    [
+      6162,
+      "Tested · Bybit manual Buy Low illustration replay",
+      "One simulated 100-USDT July manual Buy Low subscription uses the displayed 61,000 strike and 119.25% APR on historical Bybit spot data. All fixing prices stay above strike. The modeled zero-separate-charge case retains USDT and adds 0.326712 USDT. The December automated quote refresh remains unresolved."
+    ]
+  ],
+  "results": [
+    {
+      "id": 6162,
+      "group": "Bybit Dual Asset / manual illustration simulation",
+      "market": "Bybit BTC/USDT (USDT settlement)",
+      "period": "2026-07-09 03:15:34–2026-07-10 08:00 UTC",
+      "exit": "Modeled maturity, USDT retained",
+      "interval": "Documented one-day accrual",
+      "archive_interval": "Venue spot trade stream",
+      "order_family": "Dual Asset hold to maturity",
+      "currency": "USDT",
+      "trades": 1,
+      "unsettled": 0,
+      "gross_wins": 1,
+      "fee_wins": 1,
+      "net_wins": 1,
+      "gross": 0.3267123287671233,
+      "fees": 0,
+      "after_fees": 0.3267123287671233,
+      "execution": 0,
+      "net": 0.3267123287671233,
+      "gross_dd": 0,
+      "fee_dd": 0,
+      "net_dd": 0,
+      "net_dd_pct": 0,
+      "repairs": "Publisher manual example; modeled zero separate charges; principal-only USDT mark and maturity payout"
+    }
+  ],
+  "scope": "One hypothetical manual-playbook historical payoff. The issuer tutorial supplies dated position economics and the official production spot archive supplies historical fixing inputs. The illustration is served from the issuer's testnet asset host, and its underlying environment and order identity are unknown. Actual account acceptance, payout and fee history are outside this simulation. The frozen December API automation case is outside this July sample.",
+  "manual_playbook": {
+    "entry_clock_utc": "2026-07-09T03:15:34Z",
+    "maturity_minute_as_displayed": "2026-07-10T07:59:00Z",
+    "maturity_clock_used": "2026-07-10T08:00:00.000+00:00",
+    "coupon_accrual_days": 1,
+    "named_principal_usdt": "100",
+    "strike_usdt_per_btc": "61000",
+    "displayed_apr_percent": "119.25",
+    "estimated_apr_in_success_panel_percent": "119.13",
+    "payout_currency": "USDT",
+    "yield_usdt": "0.326712328767123287671232876712328767123287671",
+    "standard_scenario_fee_usdt": "0",
+    "payout_usdt": "100.326712328767123287671232876712328767123288",
+    "cost_that_erases_gain_usdt": "0.326712328767123287671232876712328767123287671",
+    "coupon_range_from_two_decimal_apr_display": [
+      "0.326698630136986301369863013698630136986301370",
+      "0.326726027397260273972602739726027397260273973"
+    ],
+    "case_selection": "The later illustrated position has the closest matching separate success/timing panel and a legible holdings APR. One case is counted. The related earlier position only checks the displayed aggregate estimate."
+  },
+  "modeled_fee_basis": {
+    "cohort_displayed_estimate_usdt": "200.62",
+    "two_illustrated_positions_gross_formula_usdt": "200.621808219178082191780821917808219178082192",
+    "rounding_check": "Gross two-ticket formula rounds to the depicted 200.62 combined estimate. The scored simulation assumes zero separately deducted charges. Contemporary actual deductions are not determined by the exhibit or by the later July 22 terms.",
+    "prior_scope": "Earlier illustrated position is used for the displayed total check only; its separate maturity display is clipped.",
+    "implied_combined_fee_ceiling_under_nearest_cent_and_same_two_projected_cashflows": "0.006808219178082191780821917808219178082192 USDT at the displayed APRs. This arithmetic on the displayed estimate does not bound actually charged fees."
+  },
+  "observed_spot": {
+    "raw_prints_in_holding_window_by_day": {
+      "20260709": 506637,
+      "20260710": 155402
+    },
+    "last_known_at_entry": [
+      "2026-07-09T03:15:33.547+00:00",
+      "61853.5"
+    ],
+    "entire_holding_window_print_range_usdt_per_btc": [
+      "61729.7",
+      "64206.9"
+    ],
+    "min_print_clock_utc": "2026-07-09T03:19:24.222+00:00",
+    "max_print_clock_utc": "2026-07-10T05:44:32.710+00:00",
+    "full_path_minimum_over_strike": "729.7",
+    "fixing_windows": {
+      "screen_minute_end": {
+        "start_utc": "2026-07-10T07:29:00.000+00:00",
+        "end_exclusive_utc": "2026-07-10T07:59:00.000+00:00",
+        "trade_count": 8296,
+        "min_price": "63913.5",
+        "max_price": "64000"
+      },
+      "rule_0800": {
+        "start_utc": "2026-07-10T07:30:00.000+00:00",
+        "end_exclusive_utc": "2026-07-10T08:00:00.000+00:00",
+        "trade_count": 8747,
+        "min_price": "63913.5",
+        "max_price": "64007.7"
+      },
+      "minute_precision_envelope": {
+        "start_utc": "2026-07-10T07:29:00.000+00:00",
+        "end_exclusive_utc": "2026-07-10T08:00:00.000+00:00",
+        "trade_count": 8864,
+        "min_price": "63913.5",
+        "max_price": "64007.7"
+      }
+    },
+    "drawdown_basis": "Treat the locked USDT principal at par until payout. As a cross-check, the lower of principal and immediate-conversion intrinsic value is also flat, since every observed holding-window spot print exceeds strike. USDT/USD fluctuations, account credit availability and option time value are outside this valuation."
+  },
+  "sources": {
+    "guide": "https://www.bybit.com/en/help-center/article/How-to-Get-Started-With-Dual-Asset",
+    "public_faq": "https://www.bybit.com/en/help-center/article/FAQ-Dual-Asset",
+    "verified_guide_figures": {
+      "web_success": {
+        "url": "https://testnet.bybit.com/common-static/cht-static/help-center-svc/article/21ee7ce819411badb752113a4d7b068f.png",
+        "sha256": "57bb9e1fc25d5f5d64595291fa5bdadfdd8fb09fcdb11d8f4b63563f292e42c2"
+      },
+      "active_estimated_aggregate": {
+        "url": "https://testnet.bybit.com/common-static/cht-static/help-center-svc/article/c5dd51e50706efda57f7a22ccc036661.png",
+        "sha256": "19d2c640f09d30954379fd9953af588c2637ee833b9d364c523e8959f18c45be"
+      },
+      "active_holdings": {
+        "url": "https://testnet.bybit.com/common-static/cht-static/help-center-svc/article/684f37584066dbf91a75c392ce9f1320.png",
+        "sha256": "3f9d7ddfd02023ea8467c9948f5cc9f4bfbc80e14f4b11f4fb27ba0e4dab20bc"
+      },
+      "history_and_mnt_control": {
+        "url": "https://testnet.bybit.com/common-static/cht-static/help-center-svc/article/c6e33c3d2c20f3de2079198dbfec86d3.png",
+        "sha256": "7fa8356bf6b922814660f0722e434ee24054d47584a488103089b5d6563f2bf2"
+      }
+    },
+    "original_trade_archive_sources": {
+      "issuer_spot_entry_archive": {
+        "url": "https://public.bybit.com/spot/BTCUSDT/BTCUSDT_2026-07-09.csv.gz",
+        "sha256": "7e9127860fe69988293698d5ea03b927d6710e6860b86739756eaa78b935679f"
+      },
+      "issuer_spot_expiry_archive": {
+        "url": "https://public.bybit.com/spot/BTCUSDT/BTCUSDT_2026-07-10.csv.gz",
+        "sha256": "ba9bc6db9076c32ada1d1a76f6ca46af6a397557f785e23a0ba840da775a6562"
+      }
+    },
+    "previous_source_evidence": {
+      "path": "../round78-buy6162/bybit-buy-low-6162-round78-evidence.json",
+      "sha256": "c93fb3acfde6bc1e30fd7bafca265a3751c5f9e850cb71a1a1288bacff17fdcf"
+    },
+    "previous_second_review": {
+      "path": "../round95-6162/nonpine-round96-bybit-buy-low-6162.json",
+      "sha256": "e0104893d8d279ac56342864ea93ec21b442ce167fcd644d79a028d9574eeeca"
+    },
+    "quote_refresh_diagnostics": "round154-6162-prior-quote-refresh-boundary.json"
+  }
+}

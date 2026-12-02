@@ -1,0 +1,231 @@
+{
+  "round": 154,
+  "id": 6162,
+  "source_sha256": "feadc70c8c3fe0b00fb3956b748b84be32afac8346dd963fbd852bb0698f8dcf",
+  "r61_sha256": "3c24de41bfad5bb6b09376c067f68663cb5f706f3c026a23d43507056e0b5aa8",
+  "r145_sha256": "9983a29afc03072a003dffda711dfa1b4300d5f322501fea2ac9f32b6eee6261",
+  "source_line_refs": {
+    "find_best_quote": [
+      108,
+      172
+    ],
+    "check_conditions": [
+      175,
+      198
+    ],
+    "build_order_body": [
+      224,
+      238
+    ],
+    "execute_with_split": [
+      241,
+      318
+    ]
+  },
+  "strategy_rule": "Before each suborder, run a fresh REST check, choose first unexpired quote with strike <= configured cap and sufficient APY, replace candidate terms, and build the body. Debug also follows this rule. No evidence of quote-token lock.",
+  "archived_initial_rest": {
+    "time": 1796106539022,
+    "initial_60k_cap_preview": {
+      "strike": 57000.0,
+      "apyE8": 23320154
+    },
+    "same_snapshot_check": {
+      "57000": {
+        "strike": 57000.0,
+        "apyE8": 23320154,
+        "annual_yield": 0.23320154
+      },
+      "60000": {
+        "strike": 60000.0,
+        "apyE8": 261865646,
+        "annual_yield": 2.61865646
+      }
+    }
+  },
+  "later_issuer_ws_capture": {
+    "local_subscribe_ms": 1796106632745,
+    "subscribed_ms_after_rest": 93723,
+    "sequence": [
+      {
+        "witness": 1,
+        "selector_asof_bound_only_ms": 1796106632745,
+        "rows": [
+          {
+            "selectPrice": "56500",
+            "apyE8": "2920750",
+            "maxInvestmentAmount": "5000000",
+            "expiredAt": "1796106692359"
+          },
+          {
+            "selectPrice": "56000",
+            "apyE8": "3854656",
+            "maxInvestmentAmount": "5000000",
+            "expiredAt": "1796106692359"
+          },
+          {
+            "selectPrice": "60364.2",
+            "apyE8": "316850139",
+            "maxInvestmentAmount": "212483.6736",
+            "expiredAt": "1796106640519"
+          },
+          {
+            "selectPrice": "60000",
+            "apyE8": "260027242",
+            "maxInvestmentAmount": "780000",
+            "expiredAt": "1796106652833"
+          },
+          {
+            "selectPrice": "58500",
+            "apyE8": "75900148",
+            "maxInvestmentAmount": "780000",
+            "expiredAt": "1796106652833"
+          },
+          {
+            "selectPrice": "59500",
+            "apyE8": "177784540",
+            "maxInvestmentAmount": "780000",
+            "expiredAt": "1796106652833"
+          },
+          {
+            "selectPrice": "59000",
+            "apyE8": "117908100",
+            "maxInvestmentAmount": "780000",
+            "expiredAt": "1796106652833"
+          },
+          {
+            "selectPrice": "57500",
+            "apyE8": "35134441",
+            "maxInvestmentAmount": "2623207.534",
+            "expiredAt": "1796106637519"
+          },
+          {
+            "selectPrice": "58000",
+            "apyE8": "51024952",
+            "maxInvestmentAmount": "780000",
+            "expiredAt": "1796106652833"
+          },
+          {
+            "selectPrice": "57000",
+            "apyE8": "23320154",
+            "maxInvestmentAmount": "780000",
+            "expiredAt": "1796106652833"
+          }
+        ],
+        "counterfactual_order_preserving_mapping": {
+          "57000": {
+            "strike": 57000.0,
+            "apyE8": 23320154,
+            "annual_yield": 0.23320154
+          },
+          "60000": {
+            "strike": 60000.0,
+            "apyE8": 260027242,
+            "annual_yield": 2.60027242
+          }
+        }
+      },
+      {
+        "witness": 2,
+        "selector_asof_bound_only_ms": 1796106632745,
+        "rows": [
+          {
+            "selectPrice": "60000",
+            "apyE8": "260027242",
+            "maxInvestmentAmount": "780000",
+            "expiredAt": "1796106653854"
+          },
+          {
+            "selectPrice": "58000",
+            "apyE8": "51024952",
+            "maxInvestmentAmount": "780000",
+            "expiredAt": "1796106653854"
+          },
+          {
+            "selectPrice": "57000",
+            "apyE8": "23320154",
+            "maxInvestmentAmount": "780000",
+            "expiredAt": "1796106653854"
+          },
+          {
+            "selectPrice": "57500",
+            "apyE8": "35134441",
+            "maxInvestmentAmount": "2623207.534",
+            "expiredAt": "1796106637519"
+          },
+          {
+            "selectPrice": "59000",
+            "apyE8": "117908100",
+            "maxInvestmentAmount": "780000",
+            "expiredAt": "1796106653854"
+          },
+          {
+            "selectPrice": "56500",
+            "apyE8": "2920750",
+            "maxInvestmentAmount": "5000000",
+            "expiredAt": "1796106692359"
+          },
+          {
+            "selectPrice": "58500",
+            "apyE8": "75900148",
+            "maxInvestmentAmount": "780000",
+            "expiredAt": "1796106653854"
+          },
+          {
+            "selectPrice": "59500",
+            "apyE8": "177784540",
+            "maxInvestmentAmount": "780000",
+            "expiredAt": "1796106653854"
+          },
+          {
+            "selectPrice": "56000",
+            "apyE8": "3854656",
+            "maxInvestmentAmount": "5000000",
+            "expiredAt": "1796106692359"
+          },
+          {
+            "selectPrice": "60364.2",
+            "apyE8": "316850139",
+            "maxInvestmentAmount": "212483.6736",
+            "expiredAt": "1796106640519"
+          }
+        ],
+        "counterfactual_order_preserving_mapping": {
+          "57000": {
+            "strike": 57000.0,
+            "apyE8": 23320154,
+            "annual_yield": 0.23320154
+          },
+          "60000": {
+            "strike": 60000.0,
+            "apyE8": 260027242,
+            "annual_yield": 2.60027242
+          }
+        }
+      }
+    ],
+    "scope": "Separate issuer public observations for product 164308, after the earlier REST expiry. The archive contains no server time field for each frame. Observation time is bounded by subscribe start; the reported output is valid conditional on those rows still being live. Field mapping preserves WebSocket order, which cannot prove same-time REST order or actual refreshed result."
+  },
+  "fixing_witnesses": {
+    "nominal": {
+      "count": 16345,
+      "low": "59759",
+      "high": "60237",
+      "vwap": "60005.52418445962186125061908"
+    },
+    "catalogue": {
+      "count": 16347,
+      "low": "59759",
+      "high": "60237",
+      "vwap": "60005.51924996804446533105774"
+    }
+  },
+  "next_data": "Public independently timestamped product list and two ordered REST product-extra-info responses before expiry, with cap fixed in advance. Require official fixing or a strike outside both fully authenticated public fixing windows. A separate 57k cap was valid in the archived later stream and far below both windows, but changes the original 60k example and cannot replace the missing REST refresh.",
+  "coverage": [
+    [
+      6162,
+      "Pending · mandatory BTC quote refresh and later stream verified",
+      "Both later public quote streams support a 60k first eligible strike under the frozen strategy cap. The 57k preview does not survive the original recheck path as a lock. Existing market marks straddle 60k, and no same-time historical REST refresh or exact Dual Asset fixing was recovered."
+    ]
+  ],
+  "results": []
+}

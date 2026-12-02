@@ -1,0 +1,53 @@
+{
+  "round": 155,
+  "id": 6175,
+  "source": {
+    "illustration": "https://docs.luxor.tech/images/specific-contract.png",
+    "illustration_sha256": "7d882d6765bf5bdd0fe63c4d1b82269bcb507004c309535721785ddce4f04630",
+    "daily_index": "https://data.hashrateindex.com/hi-api/hashrateindex/hashprice?span=5Y&currency=BTC&hashunit=PHS&bucket=1D",
+    "daily_index_sha256": "f89781e5f0054e9ba6c5504b5616fd6fc8cb004c5e6d1e836275bdad8c8f5349",
+    "issuer_mark_rule": "https://docs.luxor.tech/platform/derivatives/luxor-contract-and-market-details/margin-requirements-policies-and-procedures",
+    "dated_margin": "https://hashrateindex.com/blog/luxor-derivatives-lowers-margin-requirements-for-forwards/",
+    "fee_disclosure": "https://storage.googleapis.com/luxcorp-assets/images/corp-site-premium/pdf/ISDA_Updated_General_Disclosure_Statement_July_2021.pdf"
+  },
+  "known_trade_terms": {
+    "published_trade_date": "2024-08-09",
+    "published_terms_start_inclusive_utc": "2024-09-01",
+    "published_terms_end_inclusive_utc": "2024-12-31",
+    "published_type": "STANDARD",
+    "side": "Sell",
+    "denomination": "BTC",
+    "fixed_rate_btc_per_ph_day": "0.0007",
+    "daily_hashrate_ph": "16",
+    "displayed_notional_btc": "1.3664"
+  },
+  "modeled_daily_equity": {
+    "starting_18_percent_collateral_BTC": "0.245952",
+    "scaled_mark_drawdown_BTC": "0.19127648",
+    "peak_marked_equity_BTC": "0.245952",
+    "trough_marked_equity_BTC": "0.05467552",
+    "peak_date_utc_cutoff": "2024-08-09",
+    "trough_date_utc_cutoff": "2024-08-24",
+    "marked_equity_drawdown_pct": "77.76984126984126984126984127",
+    "final_before_explicit_charge_BTC": "0.30957568",
+    "gross_cash_BTC": "0.06362368",
+    "cumulative_daily_cashflow_drawdown_BTC": "0.01142208",
+    "path_sha256": "4fd7f8c424dcbc11656e98de1da9eb96d68a5074587417dee4ba6d863d9de5ca",
+    "path_points": 146
+  },
+  "method": "One illustrative short treated hypothetically as a cash-settled leg. First entry marked zero at fixed trade rate. After each UTC daily fixing interval has ended, value remaining PH-days at the most recent issuer daily index as documented in the published margin procedure. Add accrued cash differences and keep 18% initial collateral as a fixed reference with no extra margin or withdrawals. This model measures daily spot-index marked equity and does not establish actual account or settlement valuation. The exact Aug9 execution time and historical vintage of the mark procedure are unverified.",
+  "net_cost_boundary": {
+    "standalone_ndf_type_confirmed": false,
+    "standard_explicit_charge_schedule_found": false,
+    "identified_explicit_btc_fee": null,
+    "net_btc_formula": "0.06362368 minus separate charges F, with embedded economics already in the published fixed rate. A zero-extra-charge scenario is conditional only."
+  },
+  "coverage": [
+    [
+      6175,
+      "Pending · issuer-rule hashprice marking rebuilt",
+      "A hypothetical short from the pictured trade date through all 122 fixing days is modeled with the published daily mark procedure and 18% initial collateral. Gross cash difference matches the exhibit. Standalone NDF classification and separate fee terms remain unverified."
+    ]
+  ],
+  "results": []
+}

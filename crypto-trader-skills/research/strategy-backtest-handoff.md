@@ -4,17 +4,19 @@ The requested cutoff for Codex work is **2 December 2026 at 10:00 p.m. IST (16:3
 
 ## Checkpoint
 
-The original backlog was 785. This checkpoint has **18 pending (2.29%)**. The workbook covers 6,184 catalogue entries, including 5,815 tested and 351 excluded or represented by existing reports. Round 154 added one historical simulation for #6163. The modeled subscription used a valid archived rate floor and standard zero separate fees.
+The original backlog was 785. This checkpoint has **17 pending (2.17%)**. The workbook covers 6,184 catalogue entries, including 5,816 tested and 351 excluded or represented by existing reports. Round 155 added one historical simulation for #6162 using the terms shown in the issuer guide and a disclosed zero-separate-charge scenario.
 
 - [Workbook](../outputs/01a1df70-6789-76b0-9431-f0c905a7987a/stratergies.xlsx)
-- [Round 154 audit and decision history](remaining-backtest-round154-coverage.json)
-- [Round 153 audit](remaining-backtest-round153-coverage.json)
+- [Round 155 audit and decision history](remaining-backtest-round155-coverage.json)
+- [Round 154 audit](remaining-backtest-round154-coverage.json)
 
 Both project Delta Demo entry holds were enabled while this historical research ran. Keep Demo entries paused for this backtesting task.
 
-## Verified historical simulation
+## Verified historical simulations
 
 **#6163 Bybit ETH Sell High.** The 0.009 ETH simulated subscription retained ETH and earned 0.000075237093 ETH before rounding. The mark at maturity gives a 0.050639 USDT loss before and after standard fees, with 3.2998% underlying spot-mark drawdown. The later scheduled-credit mark gives a 0.057356 USDT gain using the same modeled payout. The workbook scores one scenario at maturity. [Replay, valuation conventions and source evidence](round154-bybit/round154-6163-historical-quote-simulation.json)
+
+**#6162 Bybit BTC Buy Low.** One 100-USDT issuer illustration at 61,000 and displayed 119.25% APR was replayed against July Bybit spot. All observed prices stayed above strike. Retaining USDT at maturity earned 0.326712 USDT in the modeled zero-separate-charge case. Principal-only USDT drawdown was 0%. The publication shows an illustration, with the historical account and fee posting unverified. The separate December API variant still needs its actual quote refresh and fixing. [Manual replay](round155-bybit/round155-6162-bybit-manual-buy-low-simulation.json) · [December refresh evidence](round155-bybit/round154-6162-prior-quote-refresh-boundary.json)
 
 ## Pending strategies
 
@@ -34,17 +36,16 @@ Both project Delta Demo entry holds were enabled while this historical research 
 | 4756 | 有人爆仓时开反向单 | FMZ's public revision record has no template reference. Both previously captured June 2021 control streams produce reverse flags under every tested whole-second startup phase when honoring newest-only reads. A zero wallet would still enter the missing position and cancel helpers before the sizing guard. No complete native liquidation replay was established. |
 | 5141 | 简单的做市对冲功能 | The published balance gate matches Coin, balance and frozenBalance fields in two version-pinned Bitrade-family distributions. Both use a member session and the schema alone cannot identify the original deployment. Original wrappers, dated inventory and accepted hedge fills remain missing. |
 | 5661 | 震荡突破策略 | The request to and the final response comparison are the same sampled second. A strictly exclusive Kitchen response cannot reach price processing. An inclusive response can pass. Historical Kitchen behavior, original settings and fills remain unverified. |
-| 6162 | Dual asset Buy Low | BTC USDT options delivered at 59,993.72107377 on Dec 2 at 08:00 UTC, below the diagnostic 60,000 Buy Low recheck. The issuer documents options index average and Dual Asset spot market average separately. Accepted terms, selected Dual Asset fixing, charges and posted credit remain unverified. |
 | 6165 | Knock-in fixed coupon | QCP published a dated BTC fixed coupon convertible trade idea with a maturity protection level and conditional coupons. No accepted order, fixing, fees, or settlement was disclosed. The original OKX knock-in note remains unverified. |
 | 6166 | Autocallable fixed coupon | MEV Capital disclosed that it purchased a two-week ETH autocallable through Ribbon with Marex as hedge agent. The source describes the contract and conditional payoff mechanics, and gives no identified transaction, applied charges, benchmark fixing, or paid proceeds. It does not establish an original OKX autocall result. |
-| 6175 | Non-deliverable Bitcoin hashprice hedge | Bitfarms discloses a dated hedge of forecast BTC compensation and BTC-price options. HIVE expressly discloses no hedge of future mining or conversion of coin sales. Neptune reports mining operations with Luxor and separate treasury activity. None of these disclosures attributes an executed Luxor hashprice NDF to a paid settlement with charges. |
+| 6175 | Non-deliverable Bitcoin hashprice hedge | A hypothetical short from the pictured trade date through all 122 fixing days is modeled with the published daily mark procedure and 18% initial collateral. Gross cash difference matches the exhibit. Standalone NDF classification and separate fee terms remain unverified. |
 
 ## Priorities for continuing
 
 1. **CoinEx #831.** Locate BTC/BCH book and order-state evidence around 27 June 2018 03:30:05–03:32:05 UTC, plus the historical candle convention. The June public trade capture yields earlier buy conditions, while its only book snapshot arrives at 06:22:30 UTC. [Timing evidence](round152-coinex/round152-831-earlier-entry-boundary.json)
 2. **FMZ #4756.** Recover the original template binding and the six helper implementations before wiring liquidation data and fills into the host. The 2021 control contains events across all tested polling phases and reaches position and cancellation logic before the sizing guard. [Published revision and polling evidence](round152-liquidations/round152-4756-published-binding-and-tape-gates.json)
 3. **Commodity signals #1013, #2248, #3845, #4021.** Find the original FMZ provider and historical reference candle availability. Candidate CFD data reproduces two published open-position patterns under several assumed timing configurations. [Timing comparison](round151-energy/round151-energy-merge-availability-boundary.json) · [Receipt comparison](round152-energy/round152-energy-publisher-receipt-boundary.json)
-4. **Structured products #6162, #6165, #6166, #6175.** Gather matched accepted terms, fixing, paid credit and fees for the relevant product. The Bybit option delivery receipts use a separate index methodology. [Bybit public comparison](round152-bybit/round152-bybit-6162-6163-option-benchmark.json)
+4. **Structured products #6165, #6166, #6175.** Gather matched accepted terms, fixing, paid credit and fees for the relevant product. The Bybit option delivery receipts use a separate index methodology. [Luxor mark and cost boundary](round155-luxor/round155-6175-publisher-mark-boundary.json)
 5. **Other legacy inputs.** FMEX #10/#11 need conversion and reward records, #358/#359 need inverse market events and attributable mining credits, #642 needs a time-stamped CoinMarketCap single-asset response, #1201 needs hourly Argus output and first-available timestamps, #5141 needs deployment and paired fills, and #5661 needs original KuMEX settings and Kitchen responses. Start with the references in the audit. [FMEX conversion controls](round153-fmex/round153-fmex-march-average-controls.json) · [KuMEX timing condition](round153-kumex/round153-5661-exclusive-to-conditional.json) · [Argus source boundary](round153-argus/round153-1201-argus-research-source-boundary.json)
 
 A verified result requires the published strategy behavior, dated inputs, causal order sequence and fees, funding, exits or a verified no-order run where applicable. Preserve the original result rows during coverage edits and verify the pushed main ref. Keep credentials, private account responses and raw scratch files local.
