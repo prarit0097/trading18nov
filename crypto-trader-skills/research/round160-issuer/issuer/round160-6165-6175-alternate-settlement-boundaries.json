@@ -1,0 +1,133 @@
+{
+  "round": 160,
+  "coverage": [
+    [
+      6165,
+      "Pending · public fixed-coupon vault is a multi-asset product",
+      "Cega’s November 2022 issuer release gives a 27-day USDC rollover, a 50% downside barrier and a 15% performance fee on positive expiry profit. Its barrier depends on the worse-performing BTC or ETH underlying. This does not establish a BTC-only note with matching product mechanics, fixing, and cost."
+    ],
+    [
+      6175,
+      "Pending · exchange-listed hashprice settlement and partial costs verified",
+      "The filed Bitnomial HUP exchange fee holiday and published final settlements give part of a credible alternate test. The clearing report shows one November 2024 traded lot, but the monthly report and public market data leave its contract, date and entry price unidentified. Any applicable clearing and brokerage costs are still unverified."
+    ]
+  ],
+  "results": [],
+  "evidence": {
+    "6165": {
+      "earlier_boundary": "Round 157 issuer QCP broadcast offered an indicative BTC fixed-coupon convertible with distinct coupon and conversion barriers. It did not supply executable acceptance or attributable charges.",
+      "issuer_release": "https://cegafi.medium.com/launching-cega-starboard-783b22b9c225",
+      "release_date": "2022-11-25",
+      "deposit_cutoff_utc": "2022-12-01T11:00:00Z",
+      "product": "Cega Starboard Fixed Coupon Note",
+      "collateral": "USDC",
+      "underlyings": [
+        "BTC",
+        "ETH"
+      ],
+      "barrier_additional_observation": "Worst performing underlying during the 27-day observation period.",
+      "downside_barrier_drop_percent": 50,
+      "standard_term_days": 27,
+      "coupon_rate_status": "Estimated 10% APR in the launch disclosure. No same-vintage realized coupon follows from this estimate.",
+      "performance_fee_on_positive_expiry_profit_percent": 15,
+      "funds_rolled_automatically": true,
+      "oracle_provider_official_portfolio": "https://www.pyth.network/blog/pythiad-cega-is-here-to-go-even-faster",
+      "oracle_provider_examples": "Cruise Control BTC/ETH; Genesis and Gotta Go Fast BTC/ETH/SOL.",
+      "public_sdk": "https://github.com/cega-fi/cega-sdk-evm/tree/a683249bbb61663bc8676cba0bd1ec5d50d5fe17",
+      "verified_sample_contract": "https://arbiscan.io/token/0xd04da3d227cd574636c7a46ed20a9861f35d33e8",
+      "contract_continuity_status": "SDK and sample token provide the documented FCN contract family, with no demonstrated single-underlying BTC link to a dated order, fixing and unit payout.",
+      "minimum_unresolved": "Dated BTC-only strike, barrier, coupon, tenor and cost. Dated matching native fixing and a payout calculation or settlement record."
+    },
+    "6175": {
+      "earlier_boundary": "Round 159 official OTC contract-details fixture has an inconsistent daily gross pay-off and index entry, and supplies no proof of actual remittance, fee or NDF subtype.",
+      "issuer_launch": "https://luxor.tech/news/corporate-news/article/luxor-bitcoin-hashrate-futures-now-live-on-bitnomial-after-regulatory-approval",
+      "issuer_contract_details": "https://docs.luxor.tech/platform/derivatives/luxor-contract-and-market-details/luxors-bitcoin-hashrate-futures-on-bitnomial-exchange",
+      "settlement_methodology": "https://bitnomial.com/exchange/docs/market-operations/settlements/hashrate-pricing/",
+      "product": "Bitnomial USD cash-settled Luxor Bitcoin Hashrate futures (HUP). The listing uses the BTC Luxor hashprice index and a Bitnomial implied USD conversion, and clears as a futures contract.",
+      "exchange_fee_holiday": {
+        "cftc_certification": "https://www.cftc.gov/filings/orgrules/rules1104248078.pdf",
+        "document_date": "2024-11-04",
+        "effective_start_date": "2024-11-19",
+        "expiry_date": "2025-05-19",
+        "regular_exchange_fee_usd_per_contract_per_side": 10,
+        "exchange_fee_during_holiday_usd_per_contract_per_side": 0,
+        "pdf_sha256": "0943c4ec4030d6440f81aef3161674b21a14678d36e697b778a09b87a61ac895",
+        "separate_clearing_rule": "https://bitnomial.com/exchange/rulebook/chapter/8/rule/823/",
+        "fcms_and_clearing_status": "Applicable customer FCM or contemporaneous clearing charges for the unidentified November lot remain unverified."
+      },
+      "market_activity": {
+        "november_dco_primary": "https://www.miaxglobal.com/miax_futures_2024_futures_and_options.pdf#page=22",
+        "december_dco_primary": "https://www.miaxglobal.com/miax_futures_2024_futures_and_options.pdf#page=24",
+        "november_traded_lots": 1,
+        "december_traded_lots": 0,
+        "year_to_date_through_november_lots": 15,
+        "year_to_date_through_december_lots": 15,
+        "november_month_end_open_interest": 0
+      },
+      "clearing_migration": {
+        "cftc_filing": "https://bitnomial.com/exchange/regulatory/cftc/rule-filings/24-008.pdf#page=1",
+        "effective_date": "2025-01-30",
+        "exchange_notice": "https://bitnomial.com/news/2025-02-03/clearinghouse-launch/",
+        "maintenance_percent_before": 45,
+        "maintenance_percent_after": 15,
+        "scope": "The February 2025 notice provides a margin change, without establishing the unidentified November lot's margin or all-in access costs."
+      },
+      "market_data": {
+        "native_product_documentation": "https://bitnomial.com/exchange/docs/api/rest/products/",
+        "native_chart_documentation": "https://bitnomial.com/exchange/docs/api/rest/charts/",
+        "native_dated_example": "https://bitnomial.com/exchange/api/v1/prod/product/data/?base_symbol=HUP&day=2024-11-19",
+        "november_weekday_queries": 21,
+        "query_count_including_date_controls": 23,
+        "all_snapshot_responses_http": 200,
+        "rows_per_snapshot": 60,
+        "distinct_snapshot_bytes": 1,
+        "snapshot_body_sha256": "1b864d7ae41ac55617bcd634d075c9f76d7fa5448ec289cfd8655677909fc03f",
+        "snapshot_rule": "Every date and control returned the same full snapshot, with expired-product final settlements including observations later than the queried date. No observed dated positive volume. The clearing report establishes that chart/snapshot noncoverage cannot imply zero actual fills.",
+        "native_price_and_voi_query_count": 38,
+        "distinct_product_candidates": 19,
+        "chart_start_utc": "2024-11-01T00:00:00Z",
+        "chart_end_utc": "2025-11-30T23:59:59Z",
+        "all_chart_responses_http": 200,
+        "all_chart_rows": 0,
+        "all_chart_body_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "final_settles": [
+          {
+            "symbol": "HUPX24",
+            "product_id": 450,
+            "ticks": 216,
+            "tick_usd": 0.25,
+            "settlement_usd": 54,
+            "settlement_utc": "2024-11-26T20:35:00Z"
+          },
+          {
+            "symbol": "HUPZ24",
+            "product_id": 744,
+            "ticks": 231,
+            "tick_usd": 0.25,
+            "settlement_usd": 57.75,
+            "settlement_utc": "2024-12-24T20:35:00Z"
+          },
+          {
+            "symbol": "HUPF25",
+            "product_id": 745,
+            "ticks": 233,
+            "tick_usd": 0.25,
+            "settlement_usd": 58.25,
+            "settlement_utc": "2025-01-29T20:35:00Z"
+          }
+        ]
+      },
+      "native_receipts": {
+        "chart_collection": {
+          "relative_path": "../hup/chart-receipts.json",
+          "sha256": "6bd6b242dbf446e3309f696af2e8c06e0180954b1c747c48c24bc7b136f081f4"
+        },
+        "snapshot_collection": {
+          "relative_path": "../hup/snapshots-november-receipts.json",
+          "sha256": "b25589f444798010809380b1e61a516883fc20135fbf0c6e0b09b104297b9f60"
+        }
+      },
+      "minimum_unresolved": "Dated HUP contract and observed entry price for a public historical execution model, plus contemporaneous clearing and FCM schedule or trade-specific costs. Alternatively, a complete fee-bearing original bilateral NDF settlement."
+    }
+  }
+}

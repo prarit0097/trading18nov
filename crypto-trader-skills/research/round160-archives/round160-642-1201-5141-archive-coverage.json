@@ -1,0 +1,521 @@
+{
+  "round": 160,
+  "coverage": [
+    [
+      642,
+      "Pending \u00b7 contemporaneous npm Tether fixtures verified",
+      "Original May 2019 package distributions preserve three 100-row CoinMarketCap test fixtures with dated Tether price_usd fields. Mock tests use the flat ticker-list bodies. The values predate the authored conversion change, and source-route HTTP capture, arrival and paired execution remain unavailable."
+    ],
+    [
+      1201,
+      "Pending \u00b7 early FMZ publisher strategy and image references verified",
+      "Three digest-verified 2020\u201321 FMZ pages preserve an identical hourly strategy and two image references. The June 6, 2020 capture establishes the published reference and formulas by that date. No attached hourly series or score publication timestamps are present."
+    ],
+    [
+      5141,
+      "Pending \u00b7 early FMZ publisher wrapper imports and reader error dated",
+      "Three digest-verified 2020\u201321 primary FMZ captures contain an identical Python block with both wildcard imports and no linked attachment. A reader-reported missing api exception is present by January 16, 2021. Original installed wrappers, inventory history and accepted hedges remain unavailable."
+    ]
+  ],
+  "results": [],
+  "642": {
+    "original_case": "https://www.fmz.com/strategy/157269",
+    "original_endpoint": "https://api.coinmarketcap.com/v2/ticker/825/",
+    "required_field": "data.quotes.USD.price",
+    "original_conversion_change_month": "2019-06",
+    "npm_registry_checks": {
+      "package_origins_with_artifacts": 12,
+      "sampled_distributions": 34,
+      "sampled_members": 255,
+      "npm_shasums_verified": "Every downloaded tarball matched the published npm registry SHA-1. No package code executed.",
+      "samples_registry_metadata": [
+        {
+          "package": "coinmarketcap-api",
+          "metadata": "https://registry.npmjs.org/coinmarketcap-api",
+          "metadata_sha256": "3ea8052f20a00fedbc8b33b0016720e958621555708f02d2e9726ba92be62d82",
+          "all_2018_2020_versions": 16
+        },
+        {
+          "package": "coinmarketcap",
+          "metadata": "https://registry.npmjs.org/coinmarketcap",
+          "metadata_sha256": "bb9dea38c0e018226eb3c2df00285c9b5e62029e9cc4ecb161379531cd3e69fd",
+          "all_2018_2020_versions": 0
+        },
+        {
+          "package": "node-coinmarketcap-api",
+          "metadata": "https://registry.npmjs.org/node-coinmarketcap-api",
+          "metadata_sha256": "2c071f4aa0f4f3bbf6cd823c433429a2714b310f26bca50160e2a05b1373b7c1",
+          "all_2018_2020_versions": 0
+        },
+        {
+          "package": "@linuxmercedes/coinmarketcap",
+          "metadata": "https://registry.npmjs.org/%40linuxmercedes%2Fcoinmarketcap",
+          "metadata_sha256": "0c65e9677d2038e40cbfb6430acfe7746dd1a0b7c001de77362283d3048ad552",
+          "all_2018_2020_versions": 0
+        },
+        {
+          "package": "coinmarketcap-fetch",
+          "metadata": "https://registry.npmjs.org/coinmarketcap-fetch",
+          "metadata_sha256": "e3d4004884746d70c8f2364ca225226f89d0cb438bc9b5265966351380c81ff1",
+          "all_2018_2020_versions": 0
+        },
+        {
+          "package": "coinmarketcap-v2",
+          "metadata": "https://registry.npmjs.org/coinmarketcap-v2"
+        },
+        {
+          "package": "coinmarketcap-v2-api",
+          "metadata": "https://registry.npmjs.org/coinmarketcap-v2-api"
+        },
+        {
+          "package": "cmc-info",
+          "metadata": "https://registry.npmjs.org/cmc-info",
+          "metadata_sha256": "b7fd37c0ecc06c76ae0ea82ba828249959a50f8a794ab3c2d3b2108b3a5daf65",
+          "all_2018_2020_versions": 21
+        },
+        {
+          "package": "coinmarketcap-scraper",
+          "metadata": "https://registry.npmjs.org/coinmarketcap-scraper",
+          "metadata_sha256": "84c6f9165021017faf198bc11ef25114e8f93adc21e1f874b7c3cecfbf008071",
+          "all_2018_2020_versions": 6
+        },
+        {
+          "package": "coinmarketcap-vuex",
+          "metadata": "https://registry.npmjs.org/coinmarketcap-vuex",
+          "metadata_sha256": "ad305b5a20f9796a9274e6fe02b911bea637fdff3005bc54f6c880b5566f3eac",
+          "all_2018_2020_versions": 3
+        },
+        {
+          "package": "coinmarketcap-data",
+          "metadata": "https://registry.npmjs.org/coinmarketcap-data",
+          "metadata_sha256": "36bf16b8e1002f8c6d8987438b52605ef88a7c07f77a35c04c382f9ca68063bd",
+          "all_2018_2020_versions": 1
+        },
+        {
+          "package": "coinmarketcap-history",
+          "metadata": "https://registry.npmjs.org/coinmarketcap-history",
+          "metadata_sha256": "67fed32833693c2a8194f2f3531cb4f169e252f42c5fff57fe5791bd8d1a7564",
+          "all_2018_2020_versions": 1
+        },
+        {
+          "package": "node-coinmarketcap-extended-api",
+          "metadata": "https://registry.npmjs.org/node-coinmarketcap-extended-api",
+          "metadata_sha256": "b0d6deda72cc7fc8b64b5fcf2ec9b8e309da24130e8e1c706250d1e6b5d1b486",
+          "all_2018_2020_versions": 13
+        },
+        {
+          "package": "coinmarketcap-watcher",
+          "metadata": "https://registry.npmjs.org/coinmarketcap-watcher",
+          "metadata_sha256": "3f035b25f6d9fdc425df9267fb479859ad1183b9b7c0cf7604e91f9cab0c0b26",
+          "all_2018_2020_versions": 1
+        }
+      ],
+      "scan_artifact_sha256": {
+        "historical-npm-sdk-scan.json": "fbd193c04487ffbef49fb9a02f160c564aff37b4b00be814fa69fb8babae9f55",
+        "historical-npm-app-scan.json": "711b798e12c98f2f96ed8a932429de0673a6ea7c3bcb54d27e5116cf1d5a515e"
+      }
+    },
+    "fixture_release_evidence": {
+      "0.1.1": {
+        "release": {
+          "version": "0.1.1",
+          "uploaded_utc": "2019-05-28T13:55:11.085Z",
+          "archive": "https://registry.npmjs.org/coinmarketcap-vuex/-/coinmarketcap-vuex-0.1.1.tgz",
+          "archive_bytes": 40212,
+          "sha256": "f2b2b37e6754c1ed2435bcf56752fa69b378dd185c27a42e451ced441c078524",
+          "registry_sha1": "17776f2c24c67d8d05df857686f29c99a42bff0e",
+          "githead": null
+        },
+        "repository": "https://github.com/MonsieurDahlstrom/coinmarketcap-vuex.git",
+        "fixture_files": [
+          {
+            "member": "package/tests/unit/data/coinmarketcap-ticker-response-eur.json",
+            "sha256": "3747264db6598ffa870760a8951c22c66278a0d614c1ef506e41ac93c60995f3",
+            "rows": 100,
+            "root_type": "list",
+            "tether_matches": [
+              {
+                "id": "tether",
+                "name": "Tether",
+                "symbol": "USDT",
+                "price_usd": "1.0078116607",
+                "last_updated": "1558961892",
+                "last_updated_utc": "2019-05-27T12:58:12+00:00",
+                "keys": [
+                  "24h_volume_eur",
+                  "24h_volume_usd",
+                  "available_supply",
+                  "id",
+                  "last_updated",
+                  "market_cap_eur",
+                  "market_cap_usd",
+                  "max_supply",
+                  "name",
+                  "percent_change_1h",
+                  "percent_change_24h",
+                  "percent_change_7d",
+                  "price_btc",
+                  "price_eur",
+                  "price_usd",
+                  "rank",
+                  "symbol",
+                  "total_supply"
+                ]
+              }
+            ]
+          },
+          {
+            "member": "package/tests/unit/data/coinmarketcap-ticker-response-sek.json",
+            "sha256": "66a564ccdcf2ecc9280d6d4362d58ef2204c4d671fd4701e1219bfe6cca1fc48",
+            "rows": 100,
+            "root_type": "list",
+            "tether_matches": [
+              {
+                "id": "tether",
+                "name": "Tether",
+                "symbol": "USDT",
+                "price_usd": "1.0062060563",
+                "last_updated": "1558962070",
+                "last_updated_utc": "2019-05-27T13:01:10+00:00",
+                "keys": [
+                  "24h_volume_sek",
+                  "24h_volume_usd",
+                  "available_supply",
+                  "id",
+                  "last_updated",
+                  "market_cap_sek",
+                  "market_cap_usd",
+                  "max_supply",
+                  "name",
+                  "percent_change_1h",
+                  "percent_change_24h",
+                  "percent_change_7d",
+                  "price_btc",
+                  "price_sek",
+                  "price_usd",
+                  "rank",
+                  "symbol",
+                  "total_supply"
+                ]
+              }
+            ]
+          },
+          {
+            "member": "package/tests/unit/data/coinmarketcap-ticker-response-usd.json",
+            "sha256": "41e4fe4847c55aae4045e0fc0718b89454827ce0934149eae13ffb6e8c8d0e6c",
+            "rows": 100,
+            "root_type": "list",
+            "tether_matches": [
+              {
+                "id": "tether",
+                "name": "Tether",
+                "symbol": "USDT",
+                "price_usd": "1.0075829224",
+                "last_updated": "1558954449",
+                "last_updated_utc": "2019-05-27T10:54:09+00:00",
+                "keys": [
+                  "24h_volume_usd",
+                  "available_supply",
+                  "id",
+                  "last_updated",
+                  "market_cap_usd",
+                  "max_supply",
+                  "name",
+                  "percent_change_1h",
+                  "percent_change_24h",
+                  "percent_change_7d",
+                  "price_btc",
+                  "price_usd",
+                  "rank",
+                  "symbol",
+                  "total_supply"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "0.1.2": {
+        "release": {
+          "version": "0.1.2",
+          "uploaded_utc": "2019-08-27T09:02:38.439Z",
+          "archive": "https://registry.npmjs.org/coinmarketcap-vuex/-/coinmarketcap-vuex-0.1.2.tgz",
+          "archive_bytes": 41566,
+          "sha256": "2263e62b3da59bcec2b363f430d653496ac6ca71a21f58a50bae58bd2f2d1c8c",
+          "registry_sha1": "11b0866b4a49b8697fea48c38d7f31cf3ce8257e",
+          "githead": null
+        },
+        "repository": "https://github.com/MonsieurDahlstrom/coinmarketcap-vuex.git",
+        "fixture_files": [
+          {
+            "member": "package/tests/unit/data/coinmarketcap-ticker-response-eur.json",
+            "sha256": "3747264db6598ffa870760a8951c22c66278a0d614c1ef506e41ac93c60995f3",
+            "rows": 100,
+            "root_type": "list",
+            "tether_matches": [
+              {
+                "id": "tether",
+                "name": "Tether",
+                "symbol": "USDT",
+                "price_usd": "1.0078116607",
+                "last_updated": "1558961892",
+                "last_updated_utc": "2019-05-27T12:58:12+00:00",
+                "keys": [
+                  "24h_volume_eur",
+                  "24h_volume_usd",
+                  "available_supply",
+                  "id",
+                  "last_updated",
+                  "market_cap_eur",
+                  "market_cap_usd",
+                  "max_supply",
+                  "name",
+                  "percent_change_1h",
+                  "percent_change_24h",
+                  "percent_change_7d",
+                  "price_btc",
+                  "price_eur",
+                  "price_usd",
+                  "rank",
+                  "symbol",
+                  "total_supply"
+                ]
+              }
+            ]
+          },
+          {
+            "member": "package/tests/unit/data/coinmarketcap-ticker-response-sek.json",
+            "sha256": "66a564ccdcf2ecc9280d6d4362d58ef2204c4d671fd4701e1219bfe6cca1fc48",
+            "rows": 100,
+            "root_type": "list",
+            "tether_matches": [
+              {
+                "id": "tether",
+                "name": "Tether",
+                "symbol": "USDT",
+                "price_usd": "1.0062060563",
+                "last_updated": "1558962070",
+                "last_updated_utc": "2019-05-27T13:01:10+00:00",
+                "keys": [
+                  "24h_volume_sek",
+                  "24h_volume_usd",
+                  "available_supply",
+                  "id",
+                  "last_updated",
+                  "market_cap_sek",
+                  "market_cap_usd",
+                  "max_supply",
+                  "name",
+                  "percent_change_1h",
+                  "percent_change_24h",
+                  "percent_change_7d",
+                  "price_btc",
+                  "price_sek",
+                  "price_usd",
+                  "rank",
+                  "symbol",
+                  "total_supply"
+                ]
+              }
+            ]
+          },
+          {
+            "member": "package/tests/unit/data/coinmarketcap-ticker-response-usd.json",
+            "sha256": "41e4fe4847c55aae4045e0fc0718b89454827ce0934149eae13ffb6e8c8d0e6c",
+            "rows": 100,
+            "root_type": "list",
+            "tether_matches": [
+              {
+                "id": "tether",
+                "name": "Tether",
+                "symbol": "USDT",
+                "price_usd": "1.0075829224",
+                "last_updated": "1558954449",
+                "last_updated_utc": "2019-05-27T10:54:09+00:00",
+                "keys": [
+                  "24h_volume_usd",
+                  "available_supply",
+                  "id",
+                  "last_updated",
+                  "market_cap_usd",
+                  "max_supply",
+                  "name",
+                  "percent_change_1h",
+                  "percent_change_24h",
+                  "percent_change_7d",
+                  "price_btc",
+                  "price_usd",
+                  "rank",
+                  "symbol",
+                  "total_supply"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "fixture_scope": "The test source imports the stored fixture and supplies it through fetch-mock. Preserved file dates are record last_updated and package-upload clocks. No HTTP Date or native field layout establishes the authored v2 route. The three files are duplicated byte-for-byte across two package uploads.",
+    "fixture_extraction_sha256": "1357176ce505a4fd9e8222e66ee2052dc04ee61f79f91d3e6b19099dcfda2e80",
+    "dated_payload_fixture_origin": "https://registry.npmjs.org/coinmarketcap-vuex"
+  },
+  "1201": {
+    "verified_captures": [
+      {
+        "capture_at_utc": "2020-06-06T11:04:32+00:00",
+        "publisher_url": "https://www.fmz.com/strategy/201665",
+        "CDX_status": "200",
+        "archived_payload_base32_sha1": "HSW42SHG3HMIYIJL3EFND2SX7OSVV4IU",
+        "original_WARC_path": "crawl-data/CC-MAIN-2020-24/segments/1590348513230.90/warc/CC-MAIN-20200606093706-20200606123706-00238.warc.gz",
+        "compressed_range_offset_bytes": 721534293,
+        "compressed_range_length_bytes": 4606,
+        "archive_replay_url": "https://ds5q9oxwqwsfj.cloudfront.net/crawl-data/CC-MAIN-2020-24/segments/1590348513230.90/warc/CC-MAIN-20200606093706-20200606123706-00238.warc.gz",
+        "verified_compressed_sha256": "0c9dcd6f5efaa321585f16574a85e99b5a2331bd9e4b84e3dff0a6764665626c",
+        "verified_body_sha256": "4780da8546b05cc2cc7b95cdd49e2ea6426470454fe596d459fc3fddc6929912",
+        "body_size_bytes": 8261,
+        "source_block_sha256": "b8f48d7ad477e471f3e7de5f125c9c03c5e9ec716b8907a6a60247882e84b4a2",
+        "public_asset_references": [
+          "/upload/asset/18bc0cc19ceb00d6bc9.png",
+          "/upload/asset/2440e3472cba14cd778.png"
+        ],
+        "non_image_attachments": [],
+        "HTTP_Date_utc": "2020-06-06T11:04:32+00:00",
+        "historic_scores_inline": 0
+      },
+      {
+        "capture_at_utc": "2020-08-10T05:18:06+00:00",
+        "publisher_url": "https://www.fmz.com/strategy/201665",
+        "CDX_status": "200",
+        "archived_payload_base32_sha1": "SQXGYIVNUMTIOG7YIKQM6S2LJJEVJDEY",
+        "original_WARC_path": "crawl-data/CC-MAIN-2020-34/segments/1596439738609.73/warc/CC-MAIN-20200810042140-20200810072140-00238.warc.gz",
+        "compressed_range_offset_bytes": 666322528,
+        "compressed_range_length_bytes": 4632,
+        "archive_replay_url": "https://ds5q9oxwqwsfj.cloudfront.net/crawl-data/CC-MAIN-2020-34/segments/1596439738609.73/warc/CC-MAIN-20200810042140-20200810072140-00238.warc.gz",
+        "verified_compressed_sha256": "5101bdf390825e056b5238c4e32da41e47f8fdee5b21fc910a51a9b2648d45d0",
+        "verified_body_sha256": "b26197c5d73ce5001ecc534647df2e621daf5f3b29bbd3ee0a240dbe75e7bd58",
+        "body_size_bytes": 8263,
+        "source_block_sha256": "b8f48d7ad477e471f3e7de5f125c9c03c5e9ec716b8907a6a60247882e84b4a2",
+        "public_asset_references": [
+          "/upload/asset/18bc0cc19ceb00d6bc9.png",
+          "/upload/asset/2440e3472cba14cd778.png"
+        ],
+        "non_image_attachments": [],
+        "HTTP_Date_utc": "2020-08-10T05:18:06+00:00",
+        "historic_scores_inline": 0
+      },
+      {
+        "capture_at_utc": "2021-01-16T02:27:53+00:00",
+        "publisher_url": "https://www.fmz.com/strategy/201665",
+        "CDX_status": "200",
+        "archived_payload_base32_sha1": "FEV5WX3NO5F7TFGT2FL7D33OYVVYFTA6",
+        "original_WARC_path": "crawl-data/CC-MAIN-2021-04/segments/1610703499999.6/warc/CC-MAIN-20210116014637-20210116044637-00238.warc.gz",
+        "compressed_range_offset_bytes": 788714040,
+        "compressed_range_length_bytes": 4591,
+        "archive_replay_url": "https://ds5q9oxwqwsfj.cloudfront.net/crawl-data/CC-MAIN-2021-04/segments/1610703499999.6/warc/CC-MAIN-20210116014637-20210116044637-00238.warc.gz",
+        "verified_compressed_sha256": "cdebbd111aabbd257c3e71dcea84a81cb8b52e7204a309cb09ffd638d6a947b3",
+        "verified_body_sha256": "46fb703ab9f5a744265061989928a279fe6ff2a7885bc514384f56a573f75d73",
+        "body_size_bytes": 8236,
+        "source_block_sha256": "b8f48d7ad477e471f3e7de5f125c9c03c5e9ec716b8907a6a60247882e84b4a2",
+        "public_asset_references": [
+          "/upload/asset/18bc0cc19ceb00d6bc9.png",
+          "/upload/asset/2440e3472cba14cd778.png"
+        ],
+        "non_image_attachments": [],
+        "HTTP_Date_utc": "2021-01-16T02:27:53+00:00",
+        "historic_scores_inline": 0
+      }
+    ],
+    "unretrieved_capture_index_rows": [],
+    "manifest_sha256": "33c88eb2c55d6c4d81c3ab00880e66caded5e88034b11d5cc7ecd89977397b45",
+    "index_search_receipts_sha256": {
+      "cc-static-com-fmz-strategy-201665-2020-16-through-2020-34-3-data.json": "544b843a19352e52333a0c468cac3d8dfccdafba8141208d27bd275d85175410",
+      "cc-static-com-fmz-strategy-201665-2020-16-through-2021-04-6-ds5q9oxwqwsfj.json": "114eab67289868397389791a0d8320d57a154f26486dc5e1dbe26f6c194d279c"
+    },
+    "authored_feed": "https://www.quantinfo.com/API/Argus/history?symbol=%E6%AF%94%E7%89%B9%E5%B8%81",
+    "source_span_as_displayed": [
+      "2019-10-01 00:00:00",
+      "2020-04-21 23:59:00"
+    ],
+    "scope": "Image references and source literals are witnessed by archived HTML capture. This scope neither verifies image bytes at that clock nor supplies provider score values or first availability."
+  },
+  "5141": {
+    "verified_captures": [
+      {
+        "capture_at_utc": "2020-04-01T23:54:59+00:00",
+        "publisher_url": "https://www.fmz.com/strategy/178194",
+        "CDX_status": "200",
+        "archived_payload_base32_sha1": "NQ4O7LNRCOIWOJJGAUVZSUJB2L57RLPI",
+        "original_WARC_path": "crawl-data/CC-MAIN-2020-16/segments/1585370506477.26/warc/CC-MAIN-20200401223807-20200402013807-00118.warc.gz",
+        "compressed_range_offset_bytes": 856279320,
+        "compressed_range_length_bytes": 4310,
+        "archive_replay_url": "https://ds5q9oxwqwsfj.cloudfront.net/crawl-data/CC-MAIN-2020-16/segments/1585370506477.26/warc/CC-MAIN-20200401223807-20200402013807-00118.warc.gz",
+        "verified_compressed_sha256": "ff2f7a21135461d2ccd324145caab2d04a94c277cb8b65841c62909d023a92ed",
+        "verified_body_sha256": "fd14ae5c88b0a34520112954a1091cfb7eb4fd3cdb91600a38b05b0e2ac70adc",
+        "body_size_bytes": 8540,
+        "source_block_sha256": "eb436c0dc3d1aeeaec50bda167f330c8fef51ac2cac9df0881c0bc0aff79511f",
+        "public_asset_references": [],
+        "non_image_attachments": [],
+        "HTTP_Date_utc": "2020-04-01T23:54:59+00:00",
+        "reported_module_error_observed": false
+      },
+      {
+        "capture_at_utc": "2021-01-16T14:59:08+00:00",
+        "publisher_url": "https://www.fmz.com/strategy/178194",
+        "CDX_status": "200",
+        "archived_payload_base32_sha1": "RE5C7225MJSL7NMVY4WP2CBKO7NJFPAH",
+        "original_WARC_path": "crawl-data/CC-MAIN-2021-04/segments/1610703506697.14/warc/CC-MAIN-20210116135004-20210116165004-00358.warc.gz",
+        "compressed_range_offset_bytes": 785909049,
+        "compressed_range_length_bytes": 4679,
+        "archive_replay_url": "https://ds5q9oxwqwsfj.cloudfront.net/crawl-data/CC-MAIN-2021-04/segments/1610703506697.14/warc/CC-MAIN-20210116135004-20210116165004-00358.warc.gz",
+        "verified_compressed_sha256": "5f7079f55cc539953ce3c74af1ea6f60da68d602f9e2f44765e2d7b41ed6ac67",
+        "verified_body_sha256": "ea1acbcb80ece5e988590abd803dcef16a616631701cd08828a1f4768da246f9",
+        "body_size_bytes": 9472,
+        "source_block_sha256": "eb436c0dc3d1aeeaec50bda167f330c8fef51ac2cac9df0881c0bc0aff79511f",
+        "public_asset_references": [],
+        "non_image_attachments": [],
+        "HTTP_Date_utc": "2021-01-16T14:59:07+00:00",
+        "reported_module_error_observed": true
+      },
+      {
+        "capture_at_utc": "2021-10-24T16:15:26+00:00",
+        "publisher_url": "https://www.fmz.com/strategy/178194",
+        "CDX_status": "200",
+        "archived_payload_base32_sha1": "BE64JWM7EXUVGPL2FV3RD23COZTAECJU",
+        "original_WARC_path": "crawl-data/CC-MAIN-2021-43/segments/1634323586043.75/warc/CC-MAIN-20211024142824-20211024172824-00518.warc.gz",
+        "compressed_range_offset_bytes": 952497180,
+        "compressed_range_length_bytes": 4335,
+        "archive_replay_url": "https://ds5q9oxwqwsfj.cloudfront.net/crawl-data/CC-MAIN-2021-43/segments/1634323586043.75/warc/CC-MAIN-20211024142824-20211024172824-00518.warc.gz",
+        "verified_compressed_sha256": "1ce4439adea8becfa032d3f44d81e6d5cfa4b7897e36b46d871a8afe3c44e558",
+        "verified_body_sha256": "c93713bce4bd392fe4bc34a26a3c6ae9601d72ee788396b0a34c57781f6d4b21",
+        "body_size_bytes": 8354,
+        "source_block_sha256": "eb436c0dc3d1aeeaec50bda167f330c8fef51ac2cac9df0881c0bc0aff79511f",
+        "public_asset_references": [],
+        "non_image_attachments": [],
+        "HTTP_Date_utc": "2021-10-24T16:15:26+00:00",
+        "reported_module_error_observed": true
+      }
+    ],
+    "unretrieved_capture_index_rows": [
+      {
+        "capture_at_utc": "2020-01-26T21:00:13+00:00",
+        "publisher_url": "https://www.fmz.com/strategy/178194",
+        "CDX_status": "200",
+        "archived_payload_base32_sha1": "ZLQQJG3DNKPRPLP6LQC26ZQAMBOME44M",
+        "original_WARC_path": "crawl-data/CC-MAIN-2020-05/segments/1579251690379.95/warc/CC-MAIN-20200126195918-20200126225918-00118.warc.gz",
+        "compressed_range_offset_bytes": 871558883,
+        "compressed_range_length_bytes": 4310,
+        "body_retrieval_errors": {
+          "ds5q9oxwqwsfj.cloudfront.net": "HTTP Error 503: Service Unavailable",
+          "data.commoncrawl.org": "HTTP Error 503: Service Unavailable"
+        }
+      }
+    ],
+    "manifest_sha256": "25ad567b4f9472d77db31cd0f92ec086264443270763020f41808ad32da211bb",
+    "index_search_receipts_sha256": {
+      "cc-static-com-fmz-strategy-178194-2019-51-through-2022-05-8-ds5q9oxwqwsfj.json": "0972695bbf797135d9349745751b2571635c03b68a9f8738a2819c949aa1fb7b",
+      "cc-static-com-fmz-strategy-178194-2020-05-through-2022-05-3-data.json": "1856a87342262c5e2775f238475dbe995560642e8116638562c859215f56b4e0"
+    },
+    "scope": "The April 2020 snapshot preserves the same include and wallet call sites. The reported public startup exception is present in both 2021 bodies and absent in April 2020. This timing bounds the visible report and does not determine historical installed components or deployments."
+  },
+  "archive_authority": "https://commoncrawl.org/blog/announcing-the-common-crawl-index"
+}

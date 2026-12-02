@@ -1,0 +1,638 @@
+{
+  "round": 160,
+  "strategy_id": 4756,
+  "coverage": [
+    [
+      4756,
+      "Pending · source signal routing diverges across two dated captures",
+      "July and August 2021 Binance BTC and ETH liquidation archives produce different source decisions at every tested poll phase. Some simultaneous messages give opposite sides. USD-M and COIN-M are materially different signal inputs. The original template, balance-to-stream binding and closed ledger remain unresolved."
+    ]
+  ],
+  "results": [],
+  "upstream_strategy": "https://www.fmz.com/strategy/323894",
+  "polling_reference": "https://www.fmz.com/syntax-guide/fun/network/dial",
+  "archive_reference": "https://docs.tardis.dev/downloadable-csv-files",
+  "scope": "Compare latest message received at each 16-second poll on common observed intervals, with empty starting buffers and no prior carry. Each capture is rechecked by binary-search and independent streaming evaluation. Buy prints imply a short strategy signal and sell prints imply long. This tests transport input differences. No helpers, order admission, account data or fills are simulated.",
+  "raw_receipts": {
+    "2021-07-01:binance-futures:BTC": {
+      "url": "https://datasets.tardis.dev/v1/binance-futures/liquidations/2021/07/01/BTCUSDT.csv.gz",
+      "symbol": "BTCUSDT",
+      "rows": 2577,
+      "first_recv_us": 1625097646461028,
+      "last_recv_us": 1625183917893464,
+      "zero_value_fields": {
+        "price": 1
+      },
+      "sha256": "dc7122cdf42058d3e7abbae6f71772e772fa4af1eb3173d5357621a38a77578a"
+    },
+    "2021-07-01:binance-futures:ETH": {
+      "url": "https://datasets.tardis.dev/v1/binance-futures/liquidations/2021/07/01/ETHUSDT.csv.gz",
+      "symbol": "ETHUSDT",
+      "rows": 2029,
+      "first_recv_us": 1625097720345469,
+      "last_recv_us": 1625183850800165,
+      "zero_value_fields": {},
+      "sha256": "e8bc17be9e0cade93db716916b7ba419d8276b865f80fd9ae19bfcd2b780678a"
+    },
+    "2021-07-01:binance-delivery:BTC": {
+      "url": "https://datasets.tardis.dev/v1/binance-delivery/liquidations/2021/07/01/BTCUSD_PERP.csv.gz",
+      "symbol": "BTCUSD_PERP",
+      "rows": 467,
+      "first_recv_us": 1625097732096364,
+      "last_recv_us": 1625183847474181,
+      "zero_value_fields": {},
+      "sha256": "2a4c863988d2d00ed1ad9c9658c858bb02100e60d7b92635796fb7228a2063ad"
+    },
+    "2021-07-01:binance-delivery:ETH": {
+      "url": "https://datasets.tardis.dev/v1/binance-delivery/liquidations/2021/07/01/ETHUSD_PERP.csv.gz",
+      "symbol": "ETHUSD_PERP",
+      "rows": 414,
+      "first_recv_us": 1625097732930639,
+      "last_recv_us": 1625183846970195,
+      "zero_value_fields": {},
+      "sha256": "32d78712c6cf58676e4d399d738c6bfc7e5bf6c046e8175a3d68f81d64a4eb9c"
+    },
+    "2021-08-01:binance-futures:BTC": {
+      "url": "https://datasets.tardis.dev/v1/binance-futures/liquidations/2021/08/01/BTCUSDT.csv.gz",
+      "symbol": "BTCUSDT",
+      "rows": 2503,
+      "first_recv_us": 1627776081521262,
+      "last_recv_us": 1627862398848250,
+      "zero_value_fields": {},
+      "sha256": "5b8cf5f868b5046566d3e7ad957825bdbbd24ef7ef2c6d02e404612ce3931755"
+    },
+    "2021-08-01:binance-futures:ETH": {
+      "url": "https://datasets.tardis.dev/v1/binance-futures/liquidations/2021/08/01/ETHUSDT.csv.gz",
+      "symbol": "ETHUSDT",
+      "rows": 2306,
+      "first_recv_us": 1627776016920881,
+      "last_recv_us": 1627862397753984,
+      "zero_value_fields": {},
+      "sha256": "28dea95b7bdf82b798aa15a5a0fa268ac7fd353f5aad91e3331ba1ae345e9eb5"
+    },
+    "2021-08-01:binance-delivery:BTC": {
+      "url": "https://datasets.tardis.dev/v1/binance-delivery/liquidations/2021/08/01/BTCUSD_PERP.csv.gz",
+      "symbol": "BTCUSD_PERP",
+      "rows": 458,
+      "first_recv_us": 1627776093846840,
+      "last_recv_us": 1627862295366903,
+      "zero_value_fields": {},
+      "sha256": "5ca55da2756b8923a07964f37222167dab31cc4669c1741e509fbda0b24e438d"
+    },
+    "2021-08-01:binance-delivery:ETH": {
+      "url": "https://datasets.tardis.dev/v1/binance-delivery/liquidations/2021/08/01/ETHUSD_PERP.csv.gz",
+      "symbol": "ETHUSD_PERP",
+      "rows": 453,
+      "first_recv_us": 1627776119976321,
+      "last_recv_us": 1627862393262988,
+      "zero_value_fields": {},
+      "sha256": "21552388813ed5c2c95caa9b37b11769edf2616c1e6f233b26aaff9c5b50d52f"
+    }
+  },
+  "comparisons": {
+    "2021-07-01:BTC": {
+      "common_interval_receipt_micros": [
+        1625097732096364,
+        1625183847474181
+      ],
+      "phases": [
+        {
+          "seconds_offset": 0,
+          "polls": 5383,
+          "linear_only": 501,
+          "inverse_only": 12,
+          "both_opposite": 1,
+          "both_same": 232
+        },
+        {
+          "seconds_offset": 1,
+          "polls": 5383,
+          "linear_only": 500,
+          "inverse_only": 7,
+          "both_opposite": 1,
+          "both_same": 240
+        },
+        {
+          "seconds_offset": 2,
+          "polls": 5383,
+          "linear_only": 494,
+          "inverse_only": 8,
+          "both_opposite": 1,
+          "both_same": 238
+        },
+        {
+          "seconds_offset": 3,
+          "polls": 5382,
+          "linear_only": 501,
+          "inverse_only": 9,
+          "both_opposite": 1,
+          "both_same": 233
+        },
+        {
+          "seconds_offset": 4,
+          "polls": 5382,
+          "linear_only": 492,
+          "inverse_only": 9,
+          "both_opposite": 1,
+          "both_same": 238
+        },
+        {
+          "seconds_offset": 5,
+          "polls": 5382,
+          "linear_only": 496,
+          "inverse_only": 10,
+          "both_opposite": 1,
+          "both_same": 241
+        },
+        {
+          "seconds_offset": 6,
+          "polls": 5382,
+          "linear_only": 496,
+          "inverse_only": 13,
+          "both_opposite": 1,
+          "both_same": 237
+        },
+        {
+          "seconds_offset": 7,
+          "polls": 5382,
+          "linear_only": 500,
+          "inverse_only": 10,
+          "both_opposite": 2,
+          "both_same": 239
+        },
+        {
+          "seconds_offset": 8,
+          "polls": 5382,
+          "linear_only": 509,
+          "inverse_only": 8,
+          "both_opposite": 1,
+          "both_same": 241
+        },
+        {
+          "seconds_offset": 9,
+          "polls": 5382,
+          "linear_only": 514,
+          "inverse_only": 9,
+          "both_opposite": 1,
+          "both_same": 243
+        },
+        {
+          "seconds_offset": 10,
+          "polls": 5382,
+          "linear_only": 506,
+          "inverse_only": 12,
+          "both_opposite": 1,
+          "both_same": 243
+        },
+        {
+          "seconds_offset": 11,
+          "polls": 5382,
+          "linear_only": 503,
+          "inverse_only": 11,
+          "both_opposite": 1,
+          "both_same": 239
+        },
+        {
+          "seconds_offset": 12,
+          "polls": 5382,
+          "linear_only": 499,
+          "inverse_only": 11,
+          "both_opposite": 2,
+          "both_same": 236
+        },
+        {
+          "seconds_offset": 13,
+          "polls": 5382,
+          "linear_only": 511,
+          "inverse_only": 10,
+          "both_opposite": 2,
+          "both_same": 233
+        },
+        {
+          "seconds_offset": 14,
+          "polls": 5382,
+          "linear_only": 504,
+          "inverse_only": 11,
+          "both_opposite": 2,
+          "both_same": 234
+        },
+        {
+          "seconds_offset": 15,
+          "polls": 5382,
+          "linear_only": 504,
+          "inverse_only": 8,
+          "both_opposite": 2,
+          "both_same": 234
+        }
+      ]
+    },
+    "2021-07-01:ETH": {
+      "common_interval_receipt_micros": [
+        1625097732930639,
+        1625183846970195
+      ],
+      "phases": [
+        {
+          "seconds_offset": 0,
+          "polls": 5383,
+          "linear_only": 452,
+          "inverse_only": 29,
+          "both_opposite": 0,
+          "both_same": 231
+        },
+        {
+          "seconds_offset": 1,
+          "polls": 5383,
+          "linear_only": 452,
+          "inverse_only": 28,
+          "both_opposite": 0,
+          "both_same": 228
+        },
+        {
+          "seconds_offset": 2,
+          "polls": 5382,
+          "linear_only": 454,
+          "inverse_only": 30,
+          "both_opposite": 0,
+          "both_same": 221
+        },
+        {
+          "seconds_offset": 3,
+          "polls": 5382,
+          "linear_only": 454,
+          "inverse_only": 33,
+          "both_opposite": 0,
+          "both_same": 221
+        },
+        {
+          "seconds_offset": 4,
+          "polls": 5382,
+          "linear_only": 454,
+          "inverse_only": 30,
+          "both_opposite": 0,
+          "both_same": 220
+        },
+        {
+          "seconds_offset": 5,
+          "polls": 5382,
+          "linear_only": 455,
+          "inverse_only": 28,
+          "both_opposite": 0,
+          "both_same": 222
+        },
+        {
+          "seconds_offset": 6,
+          "polls": 5382,
+          "linear_only": 453,
+          "inverse_only": 24,
+          "both_opposite": 0,
+          "both_same": 225
+        },
+        {
+          "seconds_offset": 7,
+          "polls": 5382,
+          "linear_only": 457,
+          "inverse_only": 28,
+          "both_opposite": 0,
+          "both_same": 220
+        },
+        {
+          "seconds_offset": 8,
+          "polls": 5382,
+          "linear_only": 461,
+          "inverse_only": 24,
+          "both_opposite": 0,
+          "both_same": 216
+        },
+        {
+          "seconds_offset": 9,
+          "polls": 5382,
+          "linear_only": 460,
+          "inverse_only": 25,
+          "both_opposite": 0,
+          "both_same": 215
+        },
+        {
+          "seconds_offset": 10,
+          "polls": 5382,
+          "linear_only": 459,
+          "inverse_only": 23,
+          "both_opposite": 0,
+          "both_same": 219
+        },
+        {
+          "seconds_offset": 11,
+          "polls": 5382,
+          "linear_only": 459,
+          "inverse_only": 26,
+          "both_opposite": 0,
+          "both_same": 220
+        },
+        {
+          "seconds_offset": 12,
+          "polls": 5382,
+          "linear_only": 469,
+          "inverse_only": 27,
+          "both_opposite": 0,
+          "both_same": 218
+        },
+        {
+          "seconds_offset": 13,
+          "polls": 5382,
+          "linear_only": 458,
+          "inverse_only": 28,
+          "both_opposite": 0,
+          "both_same": 221
+        },
+        {
+          "seconds_offset": 14,
+          "polls": 5382,
+          "linear_only": 449,
+          "inverse_only": 27,
+          "both_opposite": 0,
+          "both_same": 227
+        },
+        {
+          "seconds_offset": 15,
+          "polls": 5382,
+          "linear_only": 444,
+          "inverse_only": 28,
+          "both_opposite": 0,
+          "both_same": 233
+        }
+      ]
+    },
+    "2021-08-01:BTC": {
+      "common_interval_receipt_micros": [
+        1627776093846840,
+        1627862295366903
+      ],
+      "phases": [
+        {
+          "seconds_offset": 0,
+          "polls": 5388,
+          "linear_only": 492,
+          "inverse_only": 8,
+          "both_opposite": 1,
+          "both_same": 221
+        },
+        {
+          "seconds_offset": 1,
+          "polls": 5388,
+          "linear_only": 494,
+          "inverse_only": 12,
+          "both_opposite": 1,
+          "both_same": 218
+        },
+        {
+          "seconds_offset": 2,
+          "polls": 5388,
+          "linear_only": 497,
+          "inverse_only": 10,
+          "both_opposite": 2,
+          "both_same": 217
+        },
+        {
+          "seconds_offset": 3,
+          "polls": 5388,
+          "linear_only": 494,
+          "inverse_only": 8,
+          "both_opposite": 1,
+          "both_same": 222
+        },
+        {
+          "seconds_offset": 4,
+          "polls": 5388,
+          "linear_only": 498,
+          "inverse_only": 8,
+          "both_opposite": 2,
+          "both_same": 223
+        },
+        {
+          "seconds_offset": 5,
+          "polls": 5388,
+          "linear_only": 497,
+          "inverse_only": 7,
+          "both_opposite": 2,
+          "both_same": 223
+        },
+        {
+          "seconds_offset": 6,
+          "polls": 5388,
+          "linear_only": 500,
+          "inverse_only": 11,
+          "both_opposite": 2,
+          "both_same": 222
+        },
+        {
+          "seconds_offset": 7,
+          "polls": 5388,
+          "linear_only": 488,
+          "inverse_only": 7,
+          "both_opposite": 2,
+          "both_same": 225
+        },
+        {
+          "seconds_offset": 8,
+          "polls": 5388,
+          "linear_only": 481,
+          "inverse_only": 7,
+          "both_opposite": 1,
+          "both_same": 221
+        },
+        {
+          "seconds_offset": 9,
+          "polls": 5388,
+          "linear_only": 487,
+          "inverse_only": 9,
+          "both_opposite": 2,
+          "both_same": 222
+        },
+        {
+          "seconds_offset": 10,
+          "polls": 5387,
+          "linear_only": 488,
+          "inverse_only": 9,
+          "both_opposite": 1,
+          "both_same": 225
+        },
+        {
+          "seconds_offset": 11,
+          "polls": 5387,
+          "linear_only": 494,
+          "inverse_only": 8,
+          "both_opposite": 2,
+          "both_same": 224
+        },
+        {
+          "seconds_offset": 12,
+          "polls": 5387,
+          "linear_only": 503,
+          "inverse_only": 7,
+          "both_opposite": 1,
+          "both_same": 222
+        },
+        {
+          "seconds_offset": 13,
+          "polls": 5387,
+          "linear_only": 497,
+          "inverse_only": 7,
+          "both_opposite": 1,
+          "both_same": 220
+        },
+        {
+          "seconds_offset": 14,
+          "polls": 5387,
+          "linear_only": 492,
+          "inverse_only": 11,
+          "both_opposite": 1,
+          "both_same": 221
+        },
+        {
+          "seconds_offset": 15,
+          "polls": 5387,
+          "linear_only": 491,
+          "inverse_only": 8,
+          "both_opposite": 1,
+          "both_same": 222
+        }
+      ]
+    },
+    "2021-08-01:ETH": {
+      "common_interval_receipt_micros": [
+        1627776119976321,
+        1627862393262988
+      ],
+      "phases": [
+        {
+          "seconds_offset": 0,
+          "polls": 5393,
+          "linear_only": 463,
+          "inverse_only": 26,
+          "both_opposite": 2,
+          "both_same": 237
+        },
+        {
+          "seconds_offset": 1,
+          "polls": 5393,
+          "linear_only": 462,
+          "inverse_only": 22,
+          "both_opposite": 2,
+          "both_same": 238
+        },
+        {
+          "seconds_offset": 2,
+          "polls": 5392,
+          "linear_only": 454,
+          "inverse_only": 24,
+          "both_opposite": 2,
+          "both_same": 238
+        },
+        {
+          "seconds_offset": 3,
+          "polls": 5392,
+          "linear_only": 452,
+          "inverse_only": 25,
+          "both_opposite": 1,
+          "both_same": 238
+        },
+        {
+          "seconds_offset": 4,
+          "polls": 5392,
+          "linear_only": 451,
+          "inverse_only": 23,
+          "both_opposite": 0,
+          "both_same": 241
+        },
+        {
+          "seconds_offset": 5,
+          "polls": 5392,
+          "linear_only": 448,
+          "inverse_only": 23,
+          "both_opposite": 0,
+          "both_same": 238
+        },
+        {
+          "seconds_offset": 6,
+          "polls": 5392,
+          "linear_only": 444,
+          "inverse_only": 23,
+          "both_opposite": 1,
+          "both_same": 240
+        },
+        {
+          "seconds_offset": 7,
+          "polls": 5392,
+          "linear_only": 442,
+          "inverse_only": 19,
+          "both_opposite": 1,
+          "both_same": 242
+        },
+        {
+          "seconds_offset": 8,
+          "polls": 5392,
+          "linear_only": 447,
+          "inverse_only": 19,
+          "both_opposite": 1,
+          "both_same": 245
+        },
+        {
+          "seconds_offset": 9,
+          "polls": 5392,
+          "linear_only": 440,
+          "inverse_only": 14,
+          "both_opposite": 1,
+          "both_same": 254
+        },
+        {
+          "seconds_offset": 10,
+          "polls": 5392,
+          "linear_only": 442,
+          "inverse_only": 15,
+          "both_opposite": 1,
+          "both_same": 255
+        },
+        {
+          "seconds_offset": 11,
+          "polls": 5392,
+          "linear_only": 444,
+          "inverse_only": 19,
+          "both_opposite": 2,
+          "both_same": 246
+        },
+        {
+          "seconds_offset": 12,
+          "polls": 5392,
+          "linear_only": 433,
+          "inverse_only": 17,
+          "both_opposite": 2,
+          "both_same": 245
+        },
+        {
+          "seconds_offset": 13,
+          "polls": 5392,
+          "linear_only": 438,
+          "inverse_only": 18,
+          "both_opposite": 2,
+          "both_same": 246
+        },
+        {
+          "seconds_offset": 14,
+          "polls": 5392,
+          "linear_only": 447,
+          "inverse_only": 21,
+          "both_opposite": 3,
+          "both_same": 242
+        },
+        {
+          "seconds_offset": 15,
+          "polls": 5392,
+          "linear_only": 457,
+          "inverse_only": 25,
+          "both_opposite": 3,
+          "both_same": 239
+        }
+      ]
+    }
+  }
+}
