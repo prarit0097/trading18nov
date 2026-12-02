@@ -1,0 +1,46 @@
+{
+  "round": 150,
+  "strategy_ids": [358, 359],
+  "coverage": [
+    [358, "Pending · original C++ FMEX harness and artifact scope verified", "The original September 28, 2020 demonstration logs the live raw ticker frame and exchange timestamp to console. Its published source subscribes only to BTCUSD_P ticker, and the upstream and early fork inventories contain no persisted frames, inverse executions, admissions, or mining credits."],
+    [359, "Pending · original C++ FMEX harness and artifact scope verified", "The source-linked Step 3 and separate FMEX client subscribe only to BTCUSD_P ticker. The published trees and release inventories supply no sequenced depth, timed cover, or rank reward record."]
+  ],
+  "results": [],
+  "publisher_article": "https://cppalliance.org/newsmedia/news/richards-september-update/",
+  "publisher_followups": [
+    {"url":"https://cppalliance.org/newsmedia/news/richards-october-update-2020/","scope":"Qt coroutine demonstration, no FMEX transcript."},
+    {"url":"https://224.cppalliance.prtest.cppalliance.org/richard/2020/12/22/RichardsDecemberUpdate.html","scope":"Coroutine websocket design, no FMEX transcript."}
+  ],
+  "first_demo": {
+    "commit": "b747dbc350508152c9a036a40179e94c62b38c32",
+    "commit_time_utc": "2020-09-28T09:45:38Z",
+    "commit_history_url": "https://api.github.com/repos/test-scenarios/boost_beast_websocket_echo/commits?path=pre-cxx20%2Ffmex_client&per_page=12",
+    "commit_history_sha256": "bf5654708f3337681bbbf569953b7ff4a538a186dac2690fb772478f47c0ad4e",
+    "source_url": "https://raw.githubusercontent.com/test-scenarios/boost_beast_websocket_echo/b747dbc350508152c9a036a40179e94c62b38c32/pre-cxx20/fmex_client/main.cpp",
+    "source_sha256": "7432a282045554766b063408286cc53c264d25ff9bb6c7a7825ac380b570cdd3",
+    "source_bytes": 10685,
+    "console_print_lines": [193, 211],
+    "ticker_subscription_and_type_gate_lines": [205, 209],
+    "scope": "Prints raw received frames and local now, server_ts and difference on console. The code contains no persisted historical capture, depth subscription, order creation, or reward attribution."
+  },
+  "followup_sources": [
+    {"url":"https://raw.githubusercontent.com/test-scenarios/boost_beast_websocket_echo/922afd61463a250e0d94f093193fc8d3ba38f288/pre-cxx20/blog-2020-09/fmex_connection.cpp","sha256":"4828ddf28729925d377870f9c355ac5368bb384b0f5e957940b8a6d7864a585e","scope":"Step 3 ticker decoder at lines 79–84 and sole ticker request at lines 143–155. The timeout example concerns transport or ping cancellation."},
+    {"url":"https://raw.githubusercontent.com/test-scenarios/boost_beast_websocket_echo/9eab1f8a2454c670b8830de704718ba6a2f567c0/pre-cxx20/fmex_client/fmex_connection.hpp","sha256":"7e4937a8e51d06276ee5d1859a840fb9467342fc250316b809a55e82e719509f","scope":"Separate client has only ticker.btcusd_p subscription and match at lines 44–50."}
+  ],
+  "tree_inventory": [
+    {"revision":"b747dbc350508152c9a036a40179e94c62b38c32","files":51,"tree_receipt_sha256":"758d032e2e10a86a71a6b210cf3fdc4981d3e8299fd6d7eb5b54fa6183aed8c6"},
+    {"revision":"fe7f3a661d9fce885e3a49d9f497f296c4e2ca67","files":66,"tree_receipt_sha256":"254b6ca1f27d4ce308b024e31c5521e21d214e6fa1719172acb6d26d5b51be81"},
+    {"revision":"d5b7f83bc8074f52f20821acbdafcf691ade6e7c","files":73,"tree_receipt_sha256":"7aa5ffabf683327077812841c4f920d3187adedb822e54744d215745c325937b"},
+    {"revision":"922afd61463a250e0d94f093193fc8d3ba38f288","files":73,"tree_receipt_sha256":"70de47790556910e0dff3d5d1a781679d9d5e39f35b75832dc04d070fad4f697"},
+    {"revision":"2b4fb911bfb6780dc98df41f060a0a9f0013ae65","files":49,"tree_receipt_sha256":"12f62d0cf161b12bfcf6523f548ce6fb50134cf901a9e01e6fd0abdff11e6095"},
+    {"revision":"9eab1f8a2454c670b8830de704718ba6a2f567c0","files":82,"tree_receipt_sha256":"027503cda302bf31105616f5d2db06c7140955bc0f7909785cbc9a6d4c3f1f70"}
+  ],
+  "tree_query_format": "https://api.github.com/repos/test-scenarios/boost_beast_websocket_echo/git/trees/{revision}?recursive=1",
+  "early_fork": {"url":"https://api.github.com/repos/DSC-CSTS/boost_beast_websocket_echo/git/trees/HEAD?recursive=1","revision":"1d17ebe265381b5967f0a8139ced631c402afedf","files":79,"tree_receipt_sha256":"03d4784835b7563278d031388308d162f9c3d374cfbac7cf2ead3a5f7fb9530f","finding":"Only source paths, no matching FMEX captures."},
+  "artifact_availability": [
+    {"url":"https://api.github.com/repos/test-scenarios/boost_beast_websocket_echo/releases?per_page=30","count":0,"sha256":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"},
+    {"url":"https://api.github.com/repos/test-scenarios/boost_beast_websocket_echo/actions/runs?per_page=10","count":0,"sha256":"a2790a384d7d281e7395679000c35d27768d89dbd7052f725b8f4688beb59915"},
+    {"url":"https://api.github.com/repos/test-scenarios/boost_beast_websocket_echo/actions/artifacts?per_page=10","count":0,"sha256":"244563f989470892c537c9a4622920af0d228ee4528f7d00c64a06d6cd95856c"}
+  ],
+  "boundary": "This establishes what the published harness could capture and what remained inspectable in its specific source and repository records. It leaves the prior September article ticker clips and original exchange lifecycle gaps unchanged."
+}
