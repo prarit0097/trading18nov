@@ -1,0 +1,528 @@
+{
+  "strategy_id": 4426,
+  "status": "pending",
+  "results": [],
+  "coverage": [
+    [
+      4426,
+      "Pending · historical lot rules corroborated, full fill lifecycle open",
+      "Archived Binance production responses and issuer trading pages before and after June 1, including May 31 and June 8, agree on price tick, limit and market minimum quantities, quantity step and limit quantity maxima for all 19 published assets, BTC and ETH. Same-day quote samples corroborate the BTC and ETH lattices. Complete strategy order chronology, fills and a booked close are unresolved."
+    ]
+  ],
+  "sources": {
+    "apr_26": {
+      "url": "https://web.archive.org/web/20200426234916id_/https://www.binance.com/fapi/v1/exchangeInfo",
+      "sha256": "21c032ec9c0d6d48e8dcdbc89cea99bfedf6f0aa1f46e2e324adcf20d796a42b",
+      "bytes": 1153,
+      "expanded_sha256": "38a34b088a35c6d22999c31fd07d50629ba4898b272862deac069b49d9df8852",
+      "expanded_bytes": 19760,
+      "server_time_utc": "2020-04-26T23:49:16.351000+00:00"
+    },
+    "may_26": {
+      "url": "https://web.archive.org/web/20200526224956id_/https://www.binance.com/en/futures/BTCUSDT",
+      "sha256": "93b98c13094eaf6a0195012fcbdd11ed922e7f1e4bfd1dabdbb618d0db76e771",
+      "bytes": 221302
+    },
+    "may_31": {
+      "url": "https://web.archive.org/web/20200531141147id_/https://www.binance.com/en/futures",
+      "sha256": "cf6c5f6b97b2d79d9c5c5af72a255f3b1286bbd8c713f93fb1eb9d032baea18f",
+      "bytes": 294512
+    },
+    "jun_08": {
+      "url": "https://web.archive.org/web/20200608065653id_/https://www.binance.com/id/futures/BTCUSDT",
+      "sha256": "b5bde1742f21d4027820065d89ec94b014153190374688aa4d307a01c2d7b90c",
+      "bytes": 229860
+    },
+    "jun_13": {
+      "url": "https://web.archive.org/web/20200613014217id_/https://www.binance.com/en/futures/BTCUSDT",
+      "sha256": "83c8be3e522d70a4dfbccb6c3117e9d2b4ae18c30b5ff09bdf64e8ececc668f1",
+      "bytes": 280078
+    },
+    "jul_19": {
+      "url": "https://web.archive.org/web/20200719064111id_/https://www.binance.com/fapi/v1/exchangeInfo",
+      "sha256": "034bb546f0acff858400bd3ffd3595ee55a333945d86e643a01220464e961ddd",
+      "bytes": 1374,
+      "expanded_sha256": "62fa291c37d6d271e2292a927b74e18714d4c9ac0f47621f58158a824fcb9306",
+      "expanded_bytes": 26925,
+      "server_time_utc": "2020-07-19T06:41:11.393000+00:00"
+    },
+    "jan_04": {
+      "url": "https://web.archive.org/web/20210104195101id_/https://fapi.binance.com/fapi/v1/exchangeInfo",
+      "sha256": "0c3613accfe9acf01cb6fb0523835ee52dea17f1a7df9de84e6a1fe39e27dfd2",
+      "bytes": 83838,
+      "server_time_utc": "2021-01-04T19:51:02.039000+00:00"
+    },
+    "may_10_api_docs": {
+      "url": "https://web.archive.org/web/20200510231243id_/https://binance-docs.github.io/apidocs/futures/en/",
+      "sha256": "e097e5aba2899a30b842988ccaa03a6e3d28c38a57fb22483914ef625859ae65",
+      "bytes": 280658
+    },
+    "jun_13_api_docs": {
+      "url": "https://web.archive.org/web/20200613014232id_/https://binance-docs.github.io/apidocs/futures/en/",
+      "sha256": "958d63cc7cc897aee142a8a40df19a904cb1a2709c72bb31b25270110b7d5832",
+      "bytes": 313166
+    },
+    "oct_31_fee_announcement": {
+      "url": "https://web.archive.org/web/20201031141142id_/https://www.binance.com/en/support/articles/360037673592",
+      "sha256": "6e037dc54f6125ceef3650ea205b81f5e4fdd5ee4430fd58f0d1f1877ea4c69d",
+      "bytes": 143480
+    }
+  },
+  "stable_across_apr_through_jul": {
+    "IOSTUSDT": {
+      "min_price": "0.000001",
+      "tick": "0.000001",
+      "limit_min_qty": "1",
+      "limit_qty_step": "1",
+      "limit_max_qty": "10000000",
+      "market_min_qty": "1",
+      "market_qty_step": "1"
+    },
+    "TRXUSDT": {
+      "min_price": "0.00001",
+      "tick": "0.00001",
+      "limit_min_qty": "1",
+      "limit_qty_step": "1",
+      "limit_max_qty": "10000000",
+      "market_min_qty": "1",
+      "market_qty_step": "1"
+    },
+    "XLMUSDT": {
+      "min_price": "0.00001",
+      "tick": "0.00001",
+      "limit_min_qty": "1",
+      "limit_qty_step": "1",
+      "limit_max_qty": "10000000",
+      "market_min_qty": "1",
+      "market_qty_step": "1"
+    },
+    "QTUMUSDT": {
+      "min_price": "0.001",
+      "tick": "0.001",
+      "limit_min_qty": "0.1",
+      "limit_qty_step": "0.1",
+      "limit_max_qty": "1000000",
+      "market_min_qty": "0.1",
+      "market_qty_step": "0.1"
+    },
+    "DASHUSDT": {
+      "min_price": "0.01",
+      "tick": "0.01",
+      "limit_min_qty": "0.001",
+      "limit_qty_step": "0.001",
+      "limit_max_qty": "10000",
+      "market_min_qty": "0.001",
+      "market_qty_step": "0.001"
+    },
+    "ADAUSDT": {
+      "min_price": "0.00001",
+      "tick": "0.00001",
+      "limit_min_qty": "1",
+      "limit_qty_step": "1",
+      "limit_max_qty": "10000000",
+      "market_min_qty": "1",
+      "market_qty_step": "1"
+    },
+    "BNBUSDT": {
+      "min_price": "0.001",
+      "tick": "0.001",
+      "limit_min_qty": "0.01",
+      "limit_qty_step": "0.01",
+      "limit_max_qty": "100000",
+      "market_min_qty": "0.01",
+      "market_qty_step": "0.01"
+    },
+    "XMRUSDT": {
+      "min_price": "0.01",
+      "tick": "0.01",
+      "limit_min_qty": "0.001",
+      "limit_qty_step": "0.001",
+      "limit_max_qty": "10000",
+      "market_min_qty": "0.001",
+      "market_qty_step": "0.001"
+    },
+    "ZECUSDT": {
+      "min_price": "0.01",
+      "tick": "0.01",
+      "limit_min_qty": "0.001",
+      "limit_qty_step": "0.001",
+      "limit_max_qty": "10000",
+      "market_min_qty": "0.001",
+      "market_qty_step": "0.001"
+    },
+    "ATOMUSDT": {
+      "min_price": "0.001",
+      "tick": "0.001",
+      "limit_min_qty": "0.01",
+      "limit_qty_step": "0.01",
+      "limit_max_qty": "100000",
+      "market_min_qty": "0.01",
+      "market_qty_step": "0.01"
+    },
+    "IOTAUSDT": {
+      "min_price": "0.0001",
+      "tick": "0.0001",
+      "limit_min_qty": "0.1",
+      "limit_qty_step": "0.1",
+      "limit_max_qty": "1000000",
+      "market_min_qty": "0.1",
+      "market_qty_step": "0.1"
+    },
+    "NEOUSDT": {
+      "min_price": "0.001",
+      "tick": "0.001",
+      "limit_min_qty": "0.01",
+      "limit_qty_step": "0.01",
+      "limit_max_qty": "100000",
+      "market_min_qty": "0.01",
+      "market_qty_step": "0.01"
+    },
+    "ONTUSDT": {
+      "min_price": "0.0001",
+      "tick": "0.0001",
+      "limit_min_qty": "0.1",
+      "limit_qty_step": "0.1",
+      "limit_max_qty": "1000000",
+      "market_min_qty": "0.1",
+      "market_qty_step": "0.1"
+    },
+    "XRPUSDT": {
+      "min_price": "0.0001",
+      "tick": "0.0001",
+      "limit_min_qty": "0.1",
+      "limit_qty_step": "0.1",
+      "limit_max_qty": "1000000",
+      "market_min_qty": "0.1",
+      "market_qty_step": "0.1"
+    },
+    "BATUSDT": {
+      "min_price": "0.0001",
+      "tick": "0.0001",
+      "limit_min_qty": "0.1",
+      "limit_qty_step": "0.1",
+      "limit_max_qty": "1000000",
+      "market_min_qty": "0.1",
+      "market_qty_step": "0.1"
+    },
+    "VETUSDT": {
+      "min_price": "0.000001",
+      "tick": "0.000001",
+      "limit_min_qty": "1",
+      "limit_qty_step": "1",
+      "limit_max_qty": "10000000",
+      "market_min_qty": "1",
+      "market_qty_step": "1"
+    },
+    "EOSUSDT": {
+      "min_price": "0.001",
+      "tick": "0.001",
+      "limit_min_qty": "0.1",
+      "limit_qty_step": "0.1",
+      "limit_max_qty": "1000000",
+      "market_min_qty": "0.1",
+      "market_qty_step": "0.1"
+    },
+    "ETCUSDT": {
+      "min_price": "0.001",
+      "tick": "0.001",
+      "limit_min_qty": "0.01",
+      "limit_qty_step": "0.01",
+      "limit_max_qty": "100000",
+      "market_min_qty": "0.01",
+      "market_qty_step": "0.01"
+    },
+    "LTCUSDT": {
+      "min_price": "0.01",
+      "tick": "0.01",
+      "limit_min_qty": "0.001",
+      "limit_qty_step": "0.001",
+      "limit_max_qty": "10000",
+      "market_min_qty": "0.001",
+      "market_qty_step": "0.001"
+    },
+    "BTCUSDT": {
+      "min_price": "0.01",
+      "tick": "0.01",
+      "limit_min_qty": "0.001",
+      "limit_qty_step": "0.001",
+      "limit_max_qty": "1000",
+      "market_min_qty": "0.001",
+      "market_qty_step": "0.001"
+    },
+    "ETHUSDT": {
+      "min_price": "0.01",
+      "tick": "0.01",
+      "limit_min_qty": "0.001",
+      "limit_qty_step": "0.001",
+      "limit_max_qty": "10000",
+      "market_min_qty": "0.001",
+      "market_qty_step": "0.001"
+    }
+  },
+  "june_1_bbo_corroboration": {
+    "BTCUSDT": {
+      "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2020/06/01/BTCUSDT.csv.gz",
+      "derived_sample_sha256": "7c918e8257d195f41858305bb4bd17816c317979f3a4afad3d4fffc4bfaafce7",
+      "five_second_samples": 17279,
+      "observed_price_range": [
+        "9422.44",
+        "10434.56"
+      ],
+      "minimum_spread": "0.01",
+      "one_tick_spreads": 14443,
+      "minimum_displayed_size": "0.001",
+      "one_step_size_observations_across_both_sides": 1246,
+      "off_grid_prices_or_sizes": 0
+    },
+    "ETHUSDT": {
+      "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2020/06/01/ETHUSDT.csv.gz",
+      "derived_sample_sha256": "42604199ab877deec05a8de6d74f99eb4ae53d56e4c23d9ebffdfeda81f5b3e3",
+      "five_second_samples": 17279,
+      "observed_price_range": [
+        "230.67",
+        "252.1"
+      ],
+      "minimum_spread": "0.01",
+      "one_tick_spreads": 10447,
+      "minimum_displayed_size": "0.001",
+      "one_step_size_observations_across_both_sides": 481,
+      "off_grid_prices_or_sizes": 0
+    }
+  },
+  "changing_fields": {
+    "BTCUSDT": {
+      "price_max_by_capture": {
+        "apr_26": "100000",
+        "may_26": "100000",
+        "may_31": "100000",
+        "jun_08": "100000",
+        "jun_13": "100000",
+        "jul_19": "100000",
+        "jan_04": "1000000"
+      },
+      "market_qty_max_by_capture": {
+        "apr_26": "3190.388",
+        "may_26": "2576.964",
+        "may_31": "2106.795",
+        "jun_08": "2240.662",
+        "jun_13": "2373.682",
+        "jul_19": "2550.221",
+        "jan_04": "1000"
+      },
+      "percent_price_by_capture": {
+        "apr_26": {
+          "multiplierDown": "0.7000",
+          "multiplierUp": "1.3000",
+          "multiplierDecimal": "4",
+          "filterType": "PERCENT_PRICE"
+        },
+        "may_26": {
+          "multiplierDown": "0.7000",
+          "multiplierUp": "1.3000",
+          "multiplierDecimal": "4",
+          "filterType": "PERCENT_PRICE"
+        },
+        "may_31": {
+          "multiplierDown": "0.7000",
+          "multiplierUp": "1.3000",
+          "multiplierDecimal": "4",
+          "filterType": "PERCENT_PRICE"
+        },
+        "jun_08": {
+          "multiplierDown": "0.7000",
+          "multiplierUp": "1.3000",
+          "multiplierDecimal": "4",
+          "filterType": "PERCENT_PRICE"
+        },
+        "jun_13": {
+          "multiplierDown": "0.7000",
+          "multiplierUp": "1.3000",
+          "multiplierDecimal": "4",
+          "filterType": "PERCENT_PRICE"
+        },
+        "jul_19": {
+          "multiplierDown": "0.8500",
+          "multiplierUp": "1.1500",
+          "multiplierDecimal": "4",
+          "filterType": "PERCENT_PRICE"
+        },
+        "jan_04": {
+          "multiplierDown": "0.8500",
+          "multiplierUp": "1.1500",
+          "multiplierDecimal": "4",
+          "filterType": "PERCENT_PRICE"
+        }
+      }
+    },
+    "ETHUSDT": {
+      "price_max_by_capture": {
+        "apr_26": "100000",
+        "may_26": "100000",
+        "may_31": "100000",
+        "jun_08": "100000",
+        "jun_13": "100000",
+        "jul_19": "100000",
+        "jan_04": "100000"
+      },
+      "market_qty_max_by_capture": {
+        "apr_26": "59165.977",
+        "may_26": "53547.170",
+        "may_31": "46912.407",
+        "jun_08": "36526.156",
+        "jun_13": "46674.024",
+        "jul_19": "53482.859",
+        "jan_04": "10000"
+      },
+      "percent_price_by_capture": {
+        "apr_26": {
+          "multiplierDown": "0.7000",
+          "multiplierUp": "1.3000",
+          "multiplierDecimal": "4",
+          "filterType": "PERCENT_PRICE"
+        },
+        "may_26": {
+          "multiplierDown": "0.7000",
+          "multiplierUp": "1.3000",
+          "multiplierDecimal": "4",
+          "filterType": "PERCENT_PRICE"
+        },
+        "may_31": {
+          "multiplierDown": "0.7000",
+          "multiplierUp": "1.3000",
+          "multiplierDecimal": "4",
+          "filterType": "PERCENT_PRICE"
+        },
+        "jun_08": {
+          "multiplierDown": "0.7000",
+          "multiplierUp": "1.3000",
+          "multiplierDecimal": "4",
+          "filterType": "PERCENT_PRICE"
+        },
+        "jun_13": {
+          "multiplierDown": "0.7000",
+          "multiplierUp": "1.3000",
+          "multiplierDecimal": "4",
+          "filterType": "PERCENT_PRICE"
+        },
+        "jul_19": {
+          "multiplierDown": "0.8500",
+          "multiplierUp": "1.1500",
+          "multiplierDecimal": "4",
+          "filterType": "PERCENT_PRICE"
+        },
+        "jan_04": {
+          "multiplierDown": "0.8500",
+          "multiplierUp": "1.1500",
+          "multiplierDecimal": "4",
+          "filterType": "PERCENT_PRICE"
+        }
+      }
+    },
+    "VETUSDT": {
+      "price_max_by_capture": {
+        "apr_26": "100000",
+        "may_26": "100000",
+        "may_31": "100000",
+        "jun_08": "100000",
+        "jun_13": "100000",
+        "jul_19": "100000",
+        "jan_04": "100000"
+      },
+      "market_qty_max_by_capture": {
+        "apr_26": "131559686",
+        "may_26": "193705704",
+        "may_31": "228578013",
+        "jun_08": "225927344",
+        "jun_13": "187292140",
+        "jul_19": "99258866",
+        "jan_04": "10000000"
+      },
+      "percent_price_by_capture": {
+        "apr_26": {
+          "multiplierDown": "0.7000",
+          "multiplierUp": "1.3000",
+          "multiplierDecimal": "4",
+          "filterType": "PERCENT_PRICE"
+        },
+        "may_26": {
+          "multiplierDown": "0.7000",
+          "multiplierUp": "1.3000",
+          "multiplierDecimal": "4",
+          "filterType": "PERCENT_PRICE"
+        },
+        "may_31": {
+          "multiplierDown": "0.7000",
+          "multiplierUp": "1.3000",
+          "multiplierDecimal": "4",
+          "filterType": "PERCENT_PRICE"
+        },
+        "jun_08": {
+          "multiplierDown": "0.7000",
+          "multiplierUp": "1.3000",
+          "multiplierDecimal": "4",
+          "filterType": "PERCENT_PRICE"
+        },
+        "jun_13": {
+          "multiplierDown": "0.7000",
+          "multiplierUp": "1.3000",
+          "multiplierDecimal": "4",
+          "filterType": "PERCENT_PRICE"
+        },
+        "jul_19": {
+          "multiplierDown": "0.8500",
+          "multiplierUp": "1.1500",
+          "multiplierDecimal": "4",
+          "filterType": "PERCENT_PRICE"
+        },
+        "jan_04": {
+          "multiplierDown": "0.8500",
+          "multiplierUp": "1.1500",
+          "multiplierDecimal": "4",
+          "filterType": "PERCENT_PRICE"
+        }
+      }
+    }
+  },
+  "replay_date_bound": "The May 31 and June 8 issuer page data bracket the replay date. April and July API bodies independently match the retained filters. June 1 BTC and ETH BBO values corroborate the lattice. The precise June 1 rolling market-order maxima remain unknown. The nearest captures match on percent-price multipliers. No June 1 issuer settings capture was recovered.",
+  "min_notional": {
+    "observed_captures_without_min_notional": [
+      "apr_26",
+      "may_26",
+      "may_31",
+      "jun_08",
+      "jun_13",
+      "jul_19",
+      "jan_04"
+    ],
+    "announced_first_all_contract_rule_utc": "2021-01-25T07:00:00Z",
+    "threshold_usd": "1",
+    "reduce_only_exempt": true,
+    "source": "https://www.binance.com/en-BH/support/announcement/detail/76719bbaeeb847bbac4daa2906fcdcc0"
+  },
+  "position_mode": {
+    "issuer_launch": "https://www.binance.com/en/support/announcement/detail/360041952611",
+    "new_account_default": "One-way",
+    "one_way_position_side_omission": "BOTH",
+    "reduce_only_omission": false,
+    "may_order_details": {
+      "positionSide": "Default BOTH for One-way Mode ; LONG or SHORT for Hedge Mode. It must be sent with Hedge Mode.",
+      "reduceOnly": "\"true\" or \"false\". Defalt \"false\".",
+      "newOrderRespType": "\"ACK\", \"RESULT\", default \"ACK\""
+    },
+    "jun_order_details": {
+      "positionSide": "Default BOTH for One-way Mode ; LONG or SHORT for Hedge Mode. It must be sent in Hedge Mode.",
+      "reduceOnly": "\"true\" or \"false\". Defalt \"false\". Cannot be sent in Hedge Mode; cannot be sent with closePosition = true",
+      "newOrderRespType": "\"ACK\", \"RESULT\", default \"ACK\"",
+      "closePosition": "true , false ；Close-All，used with STOP_MARKET or TAKE_PROFIT_MARKET ."
+    },
+    "fill_effect": "Unrestricted opposite-side fills net against the signed position. Exact quantity flattens it and an oversized fill can reverse it. Explicit reduce-only prevents increasing or opening exposure and can be rejected when it cannot reduce.",
+    "account_and_adapter": "The strategy sends FMZ direction and order calls. Actual account mode, emitted Binance parameters, and fill responses are unobserved."
+  },
+  "standard_fee": {
+    "effective_utc": "2019-12-20T08:00:00Z",
+    "maker_rate": "0.0002",
+    "taker_rate": "0.0004",
+    "option_to_pay_with_BNB_discount_percent": "10",
+    "source": "https://www.binance.com/en/support/announcement/detail/360037673592"
+  }
+}

@@ -1,0 +1,6 @@
+# Stateful BTC and ETH replay for #4426
+
+Use Binance USD-M BTCUSDT and ETHUSDT on June 1, 2020 from UTC rollover through the final supported quote. Continue the prior BTC and ETH configuration. Preserve the published 50 USDT target, 20 USDT adjustment and order cap, index update interval, and five-second sleep. Start flat with 1,000 USDT as in the earlier account fixture. Fix only the two dictionary field accesses already independently verified. Supply the FMZ host globals used by the published Python. Preserve the original attempt and cancel order.
+
+Use the last recorded quote available at signal time. Model a 40 ms route and 40 ms cancel response for admitted attempts. Require the native quote event to be at most 500 ms old at arrival. Use immediate full-size marketability at arrival and record subsequent evidence needs for resting fills during the cancel window. Apply the original 0.04 percent fee expectation and record the 0.05 percent sensitivity when a full result becomes possible. Use historical funding and date-specific contract rules when verified. The documented amount grid stays provisional until provenance is tied to the tested date. Require actual flat terminal inventory for a completed strategy cycle. A later forced mark or residual asset is a diagnostic.
+

@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "round": 130,
+  "ids": [
+    6165,
+    6166
+  ],
+  "title": "OKX Fixed Coupon assisted confirmations and VIP volume accounting",
+  "coverage": [
+    [
+      6165,
+      "Pending · assisted confirmation and quote-fee terms verified",
+      "OKX Financial’s March 2026 terms require the issuer’s final confirmation for assisted subscriptions. The linked White Glove terms allow quote fees or commissions when applicable. The search recovered no accepted BTC or ETH knock-in note, designated fixing, applicable charge or linked credits."
+    ],
+    [
+      6166,
+      "Pending · VIP volume pricing and contractual fixing distinguished",
+      "OKX’s May 28 notice uses subscription-hour closes for VIP tier volume. The Fixed Coupon terms define an averaged index observation for the note. The search recovered no accepted BTC or ETH autocallable note, designated fixing, applicable charge or linked credits."
+    ]
+  ],
+  "results": [],
+  "new_public_issuer_sources": [
+    {
+      "name": "OKX Financial Fixed Coupon Product Terms",
+      "url": "https://www.okx.com/en-sg/help/okx-financial-fixed-coupon-product-terms",
+      "published": "2026-03-31",
+      "updated": "2026-06-02",
+      "clauses": [
+        "1.1–1.3",
+        "3",
+        "4.1"
+      ],
+      "finding": "OKX Financial Pte. Ltd. is named as provider and the terms link the OKX Financial master and White Glove agreement. The order-specific terms give the underlying, subscription currency and amount, applicable barriers, coupon rate and observation and payment dates. The legal document family is identified by its named entity and links, even where its text repeats prior global examples. The reference observation is a designated pair's average index from 15:30 to 16:00 UTC+8 (07:30 to 08:00 UTC) on the observation date, with a master fallback. The order may specify a different observation time."
+    },
+    {
+      "name": "OKX Financial Structured Products Subscription Service User Agreement",
+      "url": "https://www.okx.com/en-sg/help/okx-financial-structured-products-subscription-service-user-agreement",
+      "published": "2026-03-31",
+      "updated": "2026-07-16",
+      "clauses": [
+        "3(2)",
+        "4.1",
+        "4.3(2)–(6)",
+        "4.4(2)",
+        "9.1"
+      ],
+      "finding": "For assisted subscriptions covered by this master, an interim term sheet is indicative. The customer's written assent creates an offer. Issuer transmission of the order confirmation establishes acceptance. Where there is oral instruction and subsequent written confirmation, the latter governs unless a discrepancy is reported within one business day. The confirmation specifies settlement date and the order specifies payment asset, with documented disruption exceptions. A default or termination-event close-out uses mark-to-market after unwinding costs."
+    },
+    {
+      "name": "OKX Financial White Glove OTC User Agreement",
+      "url": "https://www.okx.com/en-sg/help/okx-financial-white-glove-otc-user-agreement",
+      "published": "2026-02-12",
+      "updated": "2026-06-08",
+      "clauses": [
+        "4",
+        "4.1.4",
+        "4.2.1",
+        "4.2.3",
+        "4.5.5–4.5.8"
+      ],
+      "applicability": "Assisted request-for-quote route where this agreement applies and subject to the controlling note terms. Applicability to self-service subscriptions or another issuer entity remains unverified.",
+      "finding": "The assisted service may charge RFQ fees or commissions. The quotation has a validity window. The provider describes up to four decimals on the communicated quote and up to eight in the confirmed execution rate. Acknowledgement of an instruction and express issuer confirmation are distinct records. The final executed rate describes transaction pricing, distinct from an observation or expiry fixing under the note. These clauses provide no actual quote charge, schedule or rate."
+    },
+    {
+      "name": "Structured Products Trading Volume to Count Towards Options Volume for VIP Tier Eligibility",
+      "url": "https://www.okx.com/en-sg/help/structured-products-trading-volume-to-count-towards-options-volume-for-vip",
+      "published": "2026-05-28",
+      "effective": "2026-05-28",
+      "sections": [
+        "Products in scope",
+        "Volume calculation",
+        "Details"
+      ],
+      "finding": "The issuer counts Fixed Coupon Product and Dual Investment subscriptions in options VIP volume. For each subscription it converts subscription currency to USDT using the close of the transaction hour, then uses that same hour's USDT/USD close. These USD values accumulate over 30 days and combine with Simple Options and Advanced Options activity for the daily tier assessment. The announcement provides an accounting measure without note identities or cohort volumes. An OTC note's designated fixing and charges require their own issuer evidence."
+    }
+  ],
+  "previously_covered_context": [
+    {
+      "report": "round122-6165/nonpine-round122-okx-6165-funding-credit-boundary.json",
+      "preserved": "Australian wholesale terms specify fees, precision and the controlling version in the order confirmation. Funding ledger history requires note-level attribution."
+    },
+    {
+      "report": "round116-6166/nonpine-round116-okx-6166-ledger-attribution.json",
+      "preserved": "Australian OTC fees and settlement are confirmation-specific. Generic structured settlement types lack a guaranteed OTC note mapping."
+    },
+    {
+      "report": "round113-6166/nonpine-round113-okx-6166-acceptance-terms.json",
+      "preserved": "The bearish knock-out-only conversion branch differs in clarity between global illustrations and expiry text versus the Australian clause."
+    },
+    {
+      "report": "round97-6165/nonpine-round98-okx-knockin-6165-receipt-clock.json",
+      "preserved": "The previously checked October Singapore education comparison and credit-clock evidence remain contextual. Listed option and index tape carry no subscriber note identity."
+    }
+  ],
+  "search_scope": {
+    "markets": [
+      "BTC",
+      "ETH"
+    ],
+    "families": [
+      "OKX Fixed Coupon with knock-in",
+      "OKX Fixed Coupon with autocall"
+    ],
+    "routes": [
+      "Primary issuer help, agreement and announcement pages",
+      "English and Chinese searches for completed subscriptions, settled coupons, executed notes and trade receipts",
+      "Indexed SEC filings for matches naming OKX and the exact product"
+    ],
+    "observed_usable_accepted_notes": 0,
+    "observed_usable_associated_fixings": 0,
+    "observed_usable_associated_credits": 0,
+    "boundary": "Public rendered documents examined. Direct HTTPS retrieval from the Windows host timed out for all six attempted issuer URLs. The search stayed within public, unauthenticated documentation."
+  },
+  "required_next_evidence": [
+    "A dated, attributable final issuer order confirmation with exact product family, legal entity, terms version, pair, orientation, principal, coupon schedule, applicable barriers, observation sources and timestamps, settlement dates, rounding and applicable charges.",
+    "A matching contractual observation or barrier notice including any fallback, and dated settlement records linking principal and coupon credits or debits, deductions and currencies to that same order.",
+    "For a hypothetical historical offer study, contemporaneous final offer terms dated before the observation period with all effective costs and causally aligned designated issuer fixings."
+  ],
+  "reviewed_utc_date": "2026-12-02"
+}
