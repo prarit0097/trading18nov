@@ -1,0 +1,49 @@
+{
+  "strategy_id": 2954,
+  "coverage": [
+    [
+      2954,
+      "Pending · published FMZ browser worker dependency verified",
+      "A dated Pine backtest ran through a browser worker. The old worker path is gone. The current public browser worker is a loader and the editor refers to transpiled source. The retrieved assets cannot independently run the unchanged version-2 strategy or determine zero-short behavior."
+    ]
+  ],
+  "results": [],
+  "historical_primary_thread": "https://www.fmz.com/digest-topic/9670",
+  "historical_observation": "An FMZ forum comment in the 2022 Pine-only example gives a WASM stack originating in a browser worker. FMZ staff discusses the backtest duration. This establishes browser participation in that example, with no evidence that the worker had its own compiler or that the historical build matched #2954.",
+  "historical_worker_http": {
+    "status": 404,
+    "url": "https://www.fmz.com/scripts/worker_detours.393054f7.js",
+    "size": 153,
+    "sha256": "533a1ca5d6595793725bca7641d9461a0f00dd1732dded3e4281196f5dd21736"
+  },
+  "current_publisher": "https://www.fmz.com/strategy/430572",
+  "current_public_assets": [
+    {
+      "status": 200,
+      "url": "https://www.fmz.com/assets/editor-D99ctsdP.js",
+      "size": 63602,
+      "sha256": "2f3e67a88c02061809386e8d36a88acb60fd8ce953163a49bdc937d821fdc2eb"
+    },
+    {
+      "status": 200,
+      "url": "https://www.fmz.com/assets/script-args-DATzCAaM.js",
+      "size": 108698,
+      "sha256": "71a7b7d3baaea6bf0534030077a5d5f3a9bc34d85571649812ddcc4771121b83"
+    },
+    {
+      "status": 200,
+      "url": "https://www.fmz.com/assets/public/worker/backtest/worker.js",
+      "size": 435,
+      "sha256": "26f57ba617ed37bc582dc75cd6c5ef433b5a7d29e900ee2a78b05e05660c5589"
+    }
+  ],
+  "current_worker_observation": "The public editor references the worker and marks Pine as transpiled. The worker evaluates a loader supplied with its first message. The parameter module exposes a Pine input parser. The inspected assets contain neither the required self-contained Pine loader nor a documented anonymous method for obtaining the original version.",
+  "local_engine_guide": "https://www.fmz.com/user-guide/backtesting-system/local-backtesting-engine",
+  "original_unresolved": [
+    "Version-2 merge when the source uses the later request.security namespace without explicit lookahead.",
+    "Order planner treatment of the literal zero on the opposite stop when Short is false.",
+    "Original saved settings, initial order size, fills, fees and funding."
+  ],
+  "next_evidence": "Author or platform export containing original runtime/build metadata, saved strategy settings and the order ledger. For a current-engine-only comparison, an authorized simulated run may keep the exact source and produce the weekly values and both planner outcomes without using exchange credentials.",
+  "experiment": "Passive GET of public linked assets and local static checks. No compiler or private API accessed. No backtest or order run."
+}

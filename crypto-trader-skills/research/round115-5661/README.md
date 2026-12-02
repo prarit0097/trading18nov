@@ -1,0 +1,5 @@
+# FMZ #5661 and the contemporaneous KuMEX contract
+
+Both 2020 issuer captures define a positive integer limit quantity and show an inverse BTC position with a negative current quantity. The original strategy converts the position value to an integer and sends it unchanged for a short close. The published SDKs preserve that quantity. A separate millisecond candle API appears in both captures, while this strategy reads a Kitchen endpoint and requires equality with its seconds clock. The Kitchen return timestamp, original settings and complete historical lifecycle remain unavailable.
+
+Reproduce with Python 3.11 or later and Beautiful Soup. Download the June and September captures listed in capture-receipts.json to a scratch folder as timestamp.body files and copy the receipt into it. Run verify_5661_legacy_order_docs.py with that scratch folder, the pinned FMZ source, the published Round 112 SDK evidence and a scratch output path. The [Round 112 instructions](../round112-5661/README.md) link the exact FMZ source.

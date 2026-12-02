@@ -1,10 +1,10 @@
 # FMZ #4547 June 1 AXS and SUSHI replay
 
-These offline checks use the original 51-contract selector and the original FMZ order callbacks. The AXS sensitivity run varies scan delay, route delay, and the fee. The SUSHI replay continues the original AXS close callback into the SUSHI entry, tests the same-asset decision, and covers the SUSHI exit at the next rotation.
+Round 115 supersedes the SUSHI direction and P&L in the original Round 114 JSON. The Round 114 selector used an empty-position input to set the new symbol side. With the original held AXS short passed into the selector, the 01:30 rotation selects a SUSHI short. The subsequent 01:45 open-position check can take a different branch. See the [Round 115 correction](../round115-4547/README.md) for the verified state trace and remaining market evidence. The earlier JSON and its verifier remain available to reproduce the forced-long scenario recorded by the Round 114 audit. No qualified strategy score was added.
 
-Use the same Round75, Round112, and Round113 evidence layout recorded in the Round113 replay README. The Round113 verifier must be at `round113/ghost-next/verify_ghost4547_reversal.py` under the research data root. The repository checkout provides the original strategy verifier.
+The AXS sensitivity run varies scan delay, route delay, and the fee. Use the same Round 75, Round 112 and Round 113 evidence layout recorded in the [Round 113 replay instructions](../round113-4547/README.md). The Round 113 verifier must be at `round113/ghost-next/verify_ghost4547_reversal.py` under the research data root. The repository checkout provides the original strategy verifier.
 
-Run from the folder containing the Round114 scripts and capture manifests:
+Run these commands from the folder containing the Round 114 scripts and capture manifests.
 
 ```text
 python -B audit_ghost4547_sweep.py --repo <repository checkout> --research-root <research data root>
@@ -13,6 +13,4 @@ python -B collect_ghost4547_sushi.py entry-depth
 python -B verify_ghost4547_sushi.py --repo <repository checkout> --research-root <research data root> --issuer <SUSHI archive evidence folder>
 ```
 
-Skip the collector commands when the captured files are already present. They use only first-day public access and reuse files already present. The verifier validates the pinned capture manifests and raw file hashes. The issuer folder contains `issuer-sushi-receipts.json`, two dated exchange information bodies, and the `mark`, `funding` and `trades` ZIPs and checksum sidecars stored with the `-file.body` and `-checksum.body` suffixes.
-
-The modeled SUSHI leg uses a 15-second scan delay, 40 ms for routing plus no extra acknowledgement delay and a 4 bp fee. It checks marketability against contemporaneous displayed size on both clocks, original depth-dependent sizing, dated issuer filters, and independent signed price, mark and funding archives. The model stops after the strategy closes SUSHI and selects AXS. BTC/ETH qualification, actual order admission and fills, historical account results and the subsequent AXS order remain unverified.
+Skip the collector commands when the captured files are already present. The verifier checks the pinned manifests and raw file hashes. The issuer folder contains `issuer-sushi-receipts.json`, two dated exchange-information bodies and the mark, funding and trades archives and checksum sidecars with `-file.body` and `-checksum.body` suffixes.

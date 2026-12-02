@@ -1,0 +1,9 @@
+# FMZ #4547 holding-aware replay correction
+
+Round 114 ranked the correct basket winners but set their sides as if the portfolio were flat. The original selector inherits the current holding's direction when the old and new momentum references align. At 01:30 UTC on June 1, 2022, the simulated portfolio held a 21-AXS short. The selector therefore switched to a SUSHI short. At 01:45 the SUSHI short closed and the program opened a long. At 02:00 it closed the long before selecting the next AXS position. The four AXS order witnesses from Round 113 matched the corrected replay.
+
+The four modeled SUSHI market orders were for 269 units each. Prices were 1.814 at the short entry, 1.805 at the short exit, 1.805 at the long entry and 1.831 at the long exit. The modeled SUSHI net was +8.634362 USDT. Combined AXS and SUSHI net was −4.694738 USDT after modeled fees and zero funding. This early window ends before the next AXS entry. The complete day and BTC/ETH qualification remain pending.
+
+The model starts with 1,000 USDT, no BUSD, a 15-second scan delay, 40 ms of modeled routing, no extra acknowledgement delay and 4 bp taker fees. Displayed best quotes and sizes are checked on both clocks. Historical fills and the original account are outside the model. Drawdown uses signed completed-minute marks.
+
+Use the [Round 114 scratch layout](../round114-4547/README.md) to stage the input files. Copy the two prior verifier scripts unchanged to their locations under the research data root. Put sushi-reversal-depth-manifest.json and the two extra files listed there under round114/ghost-qualification. Fetch the files from their receipt URLs and preserve their recorded hashes. Run audit_4547_held_side.py with --repo, --research-root and --issuer, using the same USDT-M market archive folder as Round 114. The correction reads pinned files and uses no authenticated exchange calls.

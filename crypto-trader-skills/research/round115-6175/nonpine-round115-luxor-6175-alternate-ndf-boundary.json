@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "round": 115,
+  "id": 6175,
+  "title": "Luxor alternate BTC NDF execution and financing evidence",
+  "coverage": [[6175, "Pending · participant confirmation and paired financing found, dated NDF terms unresolved", "DPO separately reposted the first BTC NDF trade announcement. Luxor also documents a Texas public miner that bought an NDF alongside more than 250 BTC of upfront financing from a physically delivered forward. Neither example discloses the NDF dates, contracted rate and size, applicable fees or separately attributable settlement."]],
+  "results": [],
+  "original_case": {
+    "trade_date": "2024-08-09",
+    "side": "sell",
+    "hashrate_ph_per_second": 16,
+    "leg_gross_btc": "0.06362368",
+    "trade_specific_fee_btc": null,
+    "credited_net_btc": null,
+    "reference": {
+      "file": "luxor-fee-boundary6175.json",
+      "sha256": "b3cc551ee7b25c137dac09844f8e006a2bbf086ea4bb232c08a97b2056cd052b"
+    }
+  },
+  "checks": [
+    {
+      "id": "dpo-first-btc-ndf",
+      "participant": "Digital Power Optimization",
+      "announced_date": "2023-02-08",
+      "exact_trade_date": null,
+      "sources": [
+        "https://www.digitalpoweroptimization.com/news/dpo-weighs-in-on-ny-crypto-mining-regulations-in-forbes-7mxnt",
+        "https://luxor.tech/news/corporate-news/article/luxor-and-digital-power-optimization-execute-first-btc-denominated-hashprice-ndf"
+      ],
+      "finding": "The named participant publishes the same announcement as Luxor. It confirms the historical execution of a BTC-denominated hashprice NDF and describes a qualitative benefit from hedging difficulty.",
+      "unresolved": "Exact booking clock, fixed rate, notional hashrate, tenor, matching index period, fees, credited amount and realized net. The announcement date alone does not set the trade or observation dates."
+    },
+    {
+      "id": "texas-public-miner",
+      "participant": "Unnamed publicly listed miner",
+      "sources": [
+        "https://luxor.tech/case-studies/set-and-forget-financing-how-a-public-miner-used-luxors-derivatives-to-fund-a-new-site-without-dilution",
+        "https://hashrateindex.com/blog/using-hashrate-on-luxor-to-finance-asic-fleet-upgrades-and-expansions/"
+      ],
+      "finding": "Luxor says a Texas project received more than 250 BTC up front through sales of physically deliverable forwards. The miner bought paired NDFs to close its variable-hashprice repayment exposure. An October 1, 2024 general Luxor explanation describes the paired structure's DF–NDF price spread as reducing upfront proceeds.",
+      "unresolved": "Both leg confirmations and the booked repayment schedule are absent. The upfront amount is attributable to the DF financing proceeds. It cannot recover the NDF rate, quantity, observation dates, fees or daily settlements. The general explanation does not quantify this project's spread or any separate NDF charge."
+    },
+    {
+      "id": "ionic-primary-filing",
+      "participant": "Ionic Digital",
+      "agreement_date": "2026-07-29",
+      "sources": ["https://www.sec.gov/Archives/edgar/data/2007691/000200769126000024/iond-20260930.htm"],
+      "finding": "Ionic's filed quarterly report describes a new July 29 Luxor mining pool agreement and its July 30 hashrate redirection. Its fee is a discount from Luxor's spot Full Pay Per Share pool rate in exchange for performing mining work.",
+      "unresolved": "The named filing describes contemporary pool service compensation and provides no matching fixed-rate index NDF or settlement for the Texas case."
+    }
+  ],
+  "reproduction": "Open the matched DPO and Luxor announcements and compare the reported terms and omissions. Inspect the Solution section of the Texas case and the fixed Bitcoin repayment paragraph of the financing explainer. Confirm the Ionic relationship under Recognition of Cryptocurrency Mining Revenue and keep its pool fee scoped to the service. Compare the prior gross with the pinned local report. No market endpoints were refreshed.",
+  "scoring_gate": "A complete materially matching replay would need a dated NDF confirmation, scale, fixed rate, reference index currency and settlement convention, all observation dates, benchmark observations and attributable cost or explicit zero cost terms. An actual result additionally needs a dated settlement statement or other attributable evidence of the net cash or BTC paid."
+}

@@ -1,0 +1,54 @@
+{
+  "strategy_id": 5661,
+  "coverage": [
+    [
+      5661,
+      "Pending · 2020 KuMEX documents confirm signed position and positive limit size",
+      "June and September 2020 issuer captures show signed XBTUSDM position quantities and require positive integer limit size. The source forwards the negative short position unchanged through the public SDK family. The separate Kitchen timestamp gate, original configuration and complete fills remain unverified."
+    ]
+  ],
+  "results": [],
+  "issuer_captures": [
+    {
+      "capture_utc": "20200627203935",
+      "url": "https://web.archive.org/web/20200627203935id_/https://docs.kucoin.com/futures/",
+      "sha256": "84101bee61339bdb49389a099f08b77287017800636713f559a084b5417c915c",
+      "limit_requires_positive_integer": true,
+      "default_time_in_force": "GTC",
+      "signed_position_documentation_example": {
+        "symbol": "XBTUSDM",
+        "currentQty": -20
+      },
+      "closeOrder_default": false,
+      "reduceOnly_default": false,
+      "kline_route": "/api/v1/kline/query",
+      "kline_query_clock": "milliseconds",
+      "fills_route": "/api/v1/fills",
+      "funding_route": "/api/v1/funding-history"
+    },
+    {
+      "capture_utc": "20200923154633",
+      "url": "https://web.archive.org/web/20200923154633id_/https://docs.kucoin.com/futures/",
+      "sha256": "cd0dfe651e4845b87205b4233b6c7dc37304076312166d99c08f0317e4c93561",
+      "limit_requires_positive_integer": true,
+      "default_time_in_force": "GTC",
+      "signed_position_documentation_example": {
+        "symbol": "XBTUSDM",
+        "currentQty": -20
+      },
+      "closeOrder_default": false,
+      "reduceOnly_default": false,
+      "kline_route": "/api/v1/kline/query",
+      "kline_query_clock": "milliseconds",
+      "fills_route": "/api/v1/fills",
+      "funding_route": "/api/v1/funding-history"
+    }
+  ],
+  "source_document_sha256": "e307a45a73eb6d86b29c69c00161a9961068133405bb0dfacf40942184dc1559",
+  "source_code_sha256": "d08a1886a3f7ef568d1e8a1ad575cb9bfcf8079e0846139602102fb1b484cb06",
+  "prior_sdk_receipt_sha256": "78b9672b68c81d61c91d3177fa623eec70cb22e1534dce1a3e10f4bdf2681e65",
+  "source_short_branch": "A signed currentQty value is converted to int and passed unchanged to a limit buy with no closeOrder or reduceOnly argument.",
+  "inference": "A negative documented short position and positive-only limit contract directly conflict in the checked public path. The issuer documentation gives a position example. No rejection receipt or actual user position is asserted.",
+  "remaining": "The separate Kitchen history uses seconds and a response timestamp equality gate. The public futures kline API in the dated docs takes milliseconds. Its rule cannot establish the original historical Kitchen gate or a complete authored replay.",
+  "scope": "Public archived schema and offline analysis only. No authenticated requests or execution."
+}
