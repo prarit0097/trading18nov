@@ -1,0 +1,70 @@
+{
+  "id": 5092,
+  "round": 134,
+  "coverage": [
+    [
+      5092,
+      "Pending · exact OKX source replay depends on trade-list depth",
+      "The unchanged FMZ port captured 49,513 official three-level snapshots and 4,157 consecutive native prints, with full startup history. A 100-trade list completes 70 polls without an order. Of 1,500 chronological suffix and delay combinations, 650 generate a buy intent, first at 280–287 returned trades. The real hosted list length, tick conversion and full fills remain unverified."
+    ]
+  ],
+  "results": [],
+  "source": "https://www.fmz.com/strategy/124178",
+  "market": "OKX spot BTC/USDT, 2026-07-01 UTC, first 12 minutes, configurable port",
+  "basis": {
+    "published_source_sha256": "e9ecc4457e5e537a34d4f73c9b05f9a01f0a1edf5778898bc8ecbc1a1ce3d848",
+    "native_numeric_bundle_sha256": "423ee34ab945fdfc165ee3f539c5ae1891cf51bac6d94c48a0373f64b5732e5d",
+    "startup_history": "The issuer's full trade file covers the exchange day. Retained pre-roll includes 500 prints before midnight minus 250 ms, plus all following prints through the cutoff.",
+    "funded_fixture": {
+      "btc": "1",
+      "quote_usdt": "58628.05"
+    },
+    "conditional_no_order": "The official market's documented default list of 100 is a tested condition. The host documents exchange-dependent list size, without validating the actual size FMZ used here.",
+    "count_sensitivity": {
+      "tested_lengths": "1 through 500",
+      "trade_release_delays_ms": [
+        0,
+        100,
+        250
+      ],
+      "tested": 1500,
+      "source_reaches_order": 650,
+      "complete_no_order": 850,
+      "first_count_by_delay_ms": {
+        "0": 280,
+        "100": 287,
+        "250": 286
+      }
+    },
+    "source_clock": "The exact 10,000 ms balance wait and 280 ms poll interval consume real modeled time. 70 loops complete in the no-order case and the partial final loop checks rebalance before its wait extends past cutoff.",
+    "historical_limitations": "The 2016–2017 BTC/CNY account financing, trade delivery and actual fills remain unresolved. The July 2026 OKX adapter configuration is a separately scoped compatibility attempt. The public record supplies exchange trade times rather than historical FMZ receipt clocks."
+  },
+  "first_intent_liquidity": {
+    "time": "2026-07-01T00:00:30.579Z",
+    "buy_limit_usdt": "58646.8482",
+    "arrival_best_bid_usdt": "58659.9",
+    "arrival_best_ask_usdt": "58660",
+    "observed_top_states_next_600ms": 39,
+    "observed_matched_market_prints_next_600ms": 1,
+    "minimum_bid_usdt": "58659.9",
+    "minimum_ask_usdt": "58660",
+    "minimum_print_usdt": "58660.0",
+    "scope": "The observed inputs do not support an immediate fill or a venue order outcome. The authored source would begin status checks after 400 ms. The historical adapter's rounding, exact hosted list length and any order acknowledgement remain open."
+  },
+  "primary_sources": [
+    "https://www.okx.com/docs-v5/en/#order-book-trading-market-data-get-trades",
+    "https://www.okx.com/docs-v5/en/#public-data-rest-api-get-historical-market-data",
+    "https://www.fmz.com/syntax-guide/fun/market/exchange.gettrades",
+    "https://www.fmz.com/syntax-guide/fun/global/_n"
+  ],
+  "proof_file_hashes": {
+    "protocol.md": "aa529f810b3c1b82fe1245ca4c142ce0267f1dfb3f866fac5c1754a114d0538e",
+    "stage.py": "c6ce71d31dc9a243c9dfa856553e70efe6cf6e1fd60f05dfa92d49a2168a2537",
+    "normalize.py": "e45b538917ac54951945d5f676a6e8a938aac1350463210ffc8d560a7bd7cbab",
+    "replay.cjs": "534222e16d62f7a35357df0b5867a086def05589e0ddc2586bf4b15663658a3a",
+    "capture-receipts.json": "efcdfbb82829f74535e962ab2defeeae1b8be075517f9a2cba3ccff6f06d63c7",
+    "public-index.json": "2252925eb27289056370127348e95a17d58512c38fcceebdf97a2f2a0965d540",
+    "trade-validation.json": "7eceddbe1e633e7d94975fecfc39d9cd635a8d77d02436551bab6eb500b34c1e",
+    "market-first-intent.json": "b19bf78e04173d4430ed4e87ec475faa4fcce8e5a84ba633d94d82b861a43f61"
+  }
+}

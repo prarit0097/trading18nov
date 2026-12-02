@@ -1,0 +1,78 @@
+{
+  "coverage": [
+    [
+      642,
+      "Pending \u00b7 February legacy FX archive recovered",
+      "Recovered February 2020 native USDT/USD from a retained legacy full ticker. The original single-token parser and same-date OKX BTC spot and weekly trade/book inputs remain unavailable in the checked public archives. No scored replay."
+    ]
+  ],
+  "results": [],
+  "strategy": {
+    "source_url": "https://www.cnblogs.com/alinwo/p/10037351.html",
+    "source_sha256": "15796d64a8ac503d51cc215f13c64e8ac0201746b10817f1b7e3133625634f6f",
+    "required_endpoint": "https://api.coinmarketcap.com/v2/ticker/825/",
+    "required_json_path": "data.quotes.USD.price",
+    "no_order_gate": "0.015"
+  },
+  "cmc_february_witness": {
+    "archive_url": "https://web.archive.org/web/20200217141708id_/https://api.coinmarketcap.com/v2/ticker/",
+    "archive_capture_utc": "2020-02-17T14:17:08+00:00",
+    "payload_sha256": "ece69775bbe4fc9d0fbfff7723d1d7d3a620c6e125063daaa020413f9fc09d6f",
+    "payload_bytes": 8869,
+    "decoded_sha256": "ef72922c6d8dc1a1a4e21de6f9cbc5455818ba280e89b3f1881a19580231be57",
+    "decoded_bytes": 72891,
+    "json_path": "data.825.quotes.USD.price",
+    "usdt_usd": "0.9995858368",
+    "asset_last_updated_utc": "2020-02-17T14:15:23+00:00",
+    "metadata_timestamp_utc": "2020-02-17T14:01:22+00:00",
+    "source_parser_accepts_body_as_returned": false
+  },
+  "venue": {
+    "official_catalogue": "https://www.okx.com/historical-data",
+    "trade_module": "1",
+    "book_module": "6",
+    "contracts": [
+      "BTC-USDT",
+      "BTC-USD-200221"
+    ],
+    "date": "2020-02-17",
+    "queries": [
+      {
+        "url": "https://tr.okx.com/api/v5/public/market-data-history?module=1&instType=SPOT&dateAggrType=daily&begin=1581897600000&end=1581897600000&instIdList=BTC-USDT",
+        "http_status": 200,
+        "code": "0",
+        "message": "",
+        "response_sha256": "1fcd87d3b8e49ec04d0e5b46ee757fc5f7182182594ad9fb5799d7815d15847e",
+        "group_count": 1,
+        "filenames": []
+      },
+      {
+        "url": "https://tr.okx.com/api/v5/public/market-data-history?module=1&instType=FUTURES&dateAggrType=daily&begin=1581897600000&end=1581897600000&instFamilyList=BTC-USD",
+        "http_status": 200,
+        "code": "0",
+        "message": "",
+        "response_sha256": "449a78d69acdc58b75b6f5e1be34ab25bc89091735f9936bfc923869a7d97c1c",
+        "group_count": 1,
+        "filenames": []
+      },
+      {
+        "url": "https://tr.okx.com/api/v5/public/market-data-history?module=6&instType=SPOT&dateAggrType=daily&begin=1581897600000&end=1581897600000&instIdList=BTC-USDT",
+        "http_status": 200,
+        "code": "0",
+        "message": "",
+        "response_sha256": "2d1e0505e650ff9b3b7b4c25e760cfbefeaae8a476adf480bac563597dc5f923",
+        "group_count": 1,
+        "filenames": []
+      },
+      {
+        "url": "https://tr.okx.com/api/v5/public/market-data-history?module=6&instType=FUTURES&dateAggrType=daily&begin=1581897600000&end=1581897600000&instFamilyList=BTC-USD",
+        "http_status": 200,
+        "code": "0",
+        "message": "",
+        "response_sha256": "1fcd87d3b8e49ec04d0e5b46ee757fc5f7182182594ad9fb5799d7815d15847e",
+        "group_count": 1,
+        "filenames": []
+      }
+    ]
+  }
+}

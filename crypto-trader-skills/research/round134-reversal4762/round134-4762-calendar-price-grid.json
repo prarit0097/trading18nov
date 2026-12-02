@@ -1,0 +1,590 @@
+{
+  "strategy_id": 4762,
+  "round": 134,
+  "results": [],
+  "coverage": [
+    [
+      4762,
+      "Pending · fixed BTC inverse expiry controls leave the limit off tick",
+      "The later source accepts current-week, next-week and quarterly OKX BTC inverse configurations. The fixed first July 1 poll and four inherited arrival delays supply no observed full-size opening at which the published default profit limit is on the 0.1 USD tick. Historical connector price normalization and the accepted close and settlement remain unverified."
+    ]
+  ],
+  "protocol_sha256": "46303564fa079d3c2b04faec7b7d9ff6a9ddf7fcc1b76df033b1483fbfdc6766",
+  "pinned_source": {
+    "url": "https://www.fmz.com/strategy/3648",
+    "sha256": "fc2225faba6f0edda82124c2553d88f1fb0521e9c49f5232c5524b35f19938b3",
+    "code_sha256": "e4b9ab602f9b07f97b8d5d16b63a44a851563e33d9d22f0ff7e5ac9dd852728f",
+    "defaults": {
+      "Symbol": "this_week",
+      "MarginLevel": 10,
+      "OpAmount": 1,
+      "MaxSpace": 0.5,
+      "SlidePrice": 0.1,
+      "StopProfit": 0.2,
+      "StopLoss": 0.1,
+      "ReverseRate": 2,
+      "MaxLoss": 10,
+      "MinStock": 0.01,
+      "SaveLocal": false,
+      "Interval": 1,
+      "OpType": 0,
+      "OpMode": 0,
+      "ReverseMode": 0
+    }
+  },
+  "prior_report_sha256": "c725369d03dc3728d9cba0a52486169c205a3664a76e4320c8c06d3539082560",
+  "trade_sources": [
+    {
+      "url": "https://static.okx.com/cdn/okex/traderecords/trades/daily/20260701/BTC-USD-futureschain-trades-2026-07-01.zip?v=1001",
+      "bytes": 381252,
+      "sha256": "2f2fd01c10e3b666822783da2f06e0c5a5e20c3e912fb9a386d503199373fd29"
+    },
+    {
+      "url": "https://static.okx.com/cdn/okex/traderecords/trades/daily/20260702/BTC-USD-futureschain-trades-2026-07-02.zip?v=1001",
+      "bytes": 189437,
+      "sha256": "6a07fba6adc6ac1668ffb63b434248929c4b97061e21ca89b19924d9ea5df4b1"
+    }
+  ],
+  "cases": {
+    "this_week": {
+      "role": "this_week",
+      "symbol": "BTC-USD-260703",
+      "first_scheduled_poll_utc": "2026-07-01T00:00:01.000000+00:00",
+      "first_valid_poll_utc": "2026-07-01T00:00:01.000000+00:00",
+      "causal_invalid_ticker_retries": 0,
+      "source_open_limit_px": "58573.0000",
+      "source_open_qty": 1,
+      "quote_receipt": {
+        "url": "https://datasets.tardis.dev/v1/okex-futures/quotes/2026/07/01/BTC-USD-260703.csv.gz",
+        "bytes": 3204808,
+        "sha256": "050a3f14b4d6ba83c72ede9758c34d9f6b4bad3257974c1b86857d302759f5b0"
+      },
+      "quote_count": 261740,
+      "latest_trade_at_first_poll": {
+        "instrument_name": "BTC-USD-260703",
+        "trade_id": "18484",
+        "side": "sell",
+        "price": "58570.9",
+        "size": "0.2",
+        "created_time": "1782863993223",
+        "source": "0"
+      },
+      "arrival_cases": [
+        {
+          "delay_ms": 0,
+          "arrival_utc": "2026-07-01T00:00:01.000000+00:00",
+          "receiver_bbo": {
+            "exchange": "okex-futures",
+            "symbol": "BTC-USD-260703",
+            "timestamp": "1782864000801000",
+            "local_timestamp": "1782864000836804",
+            "ask_amount": "2.2",
+            "ask_price": "58572.9",
+            "bid_price": "58566",
+            "bid_amount": "2.2"
+          },
+          "crosses_order_limit": true,
+          "displayed_size_at_least_one": true,
+          "authored_profit_limit_from_observed_ask": "58690.0458",
+          "authored_stop_from_observed_ask": "58514.3271",
+          "profit_limit_on_tick": false,
+          "first_strict_buy_through_before_08_utc": {
+            "instrument_name": "BTC-USD-260703",
+            "trade_id": "19044",
+            "side": "buy",
+            "price": "58839.9",
+            "size": "2.2",
+            "created_time": "1782870068172",
+            "source": "0"
+          },
+          "first_strict_last_trade_below_stop_before_08_utc": {
+            "instrument_name": "BTC-USD-260703",
+            "trade_id": "18500",
+            "side": "sell",
+            "price": "58419.0",
+            "size": "2.2",
+            "created_time": "1782865292287",
+            "source": "0"
+          }
+        },
+        {
+          "delay_ms": 25,
+          "arrival_utc": "2026-07-01T00:00:01.025000+00:00",
+          "receiver_bbo": {
+            "exchange": "okex-futures",
+            "symbol": "BTC-USD-260703",
+            "timestamp": "1782864000801000",
+            "local_timestamp": "1782864000836804",
+            "ask_amount": "2.2",
+            "ask_price": "58572.9",
+            "bid_price": "58566",
+            "bid_amount": "2.2"
+          },
+          "crosses_order_limit": true,
+          "displayed_size_at_least_one": true,
+          "authored_profit_limit_from_observed_ask": "58690.0458",
+          "authored_stop_from_observed_ask": "58514.3271",
+          "profit_limit_on_tick": false,
+          "first_strict_buy_through_before_08_utc": {
+            "instrument_name": "BTC-USD-260703",
+            "trade_id": "19044",
+            "side": "buy",
+            "price": "58839.9",
+            "size": "2.2",
+            "created_time": "1782870068172",
+            "source": "0"
+          },
+          "first_strict_last_trade_below_stop_before_08_utc": {
+            "instrument_name": "BTC-USD-260703",
+            "trade_id": "18500",
+            "side": "sell",
+            "price": "58419.0",
+            "size": "2.2",
+            "created_time": "1782865292287",
+            "source": "0"
+          }
+        },
+        {
+          "delay_ms": 100,
+          "arrival_utc": "2026-07-01T00:00:01.100000+00:00",
+          "receiver_bbo": {
+            "exchange": "okex-futures",
+            "symbol": "BTC-USD-260703",
+            "timestamp": "1782864001001000",
+            "local_timestamp": "1782864001035613",
+            "ask_amount": "0.2",
+            "ask_price": "58573",
+            "bid_price": "58572.1",
+            "bid_amount": "2.2"
+          },
+          "crosses_order_limit": true,
+          "displayed_size_at_least_one": false,
+          "authored_profit_limit_from_observed_ask": "58690.1460",
+          "authored_stop_from_observed_ask": "58514.4270",
+          "profit_limit_on_tick": false,
+          "first_strict_buy_through_before_08_utc": {
+            "instrument_name": "BTC-USD-260703",
+            "trade_id": "19044",
+            "side": "buy",
+            "price": "58839.9",
+            "size": "2.2",
+            "created_time": "1782870068172",
+            "source": "0"
+          },
+          "first_strict_last_trade_below_stop_before_08_utc": {
+            "instrument_name": "BTC-USD-260703",
+            "trade_id": "18500",
+            "side": "sell",
+            "price": "58419.0",
+            "size": "2.2",
+            "created_time": "1782865292287",
+            "source": "0"
+          }
+        },
+        {
+          "delay_ms": 250,
+          "arrival_utc": "2026-07-01T00:00:01.250000+00:00",
+          "receiver_bbo": {
+            "exchange": "okex-futures",
+            "symbol": "BTC-USD-260703",
+            "timestamp": "1782864001101000",
+            "local_timestamp": "1782864001146777",
+            "ask_amount": "0.2",
+            "ask_price": "58573",
+            "bid_price": "58566",
+            "bid_amount": "2.2"
+          },
+          "crosses_order_limit": true,
+          "displayed_size_at_least_one": false,
+          "authored_profit_limit_from_observed_ask": "58690.1460",
+          "authored_stop_from_observed_ask": "58514.4270",
+          "profit_limit_on_tick": false,
+          "first_strict_buy_through_before_08_utc": {
+            "instrument_name": "BTC-USD-260703",
+            "trade_id": "19044",
+            "side": "buy",
+            "price": "58839.9",
+            "size": "2.2",
+            "created_time": "1782870068172",
+            "source": "0"
+          },
+          "first_strict_last_trade_below_stop_before_08_utc": {
+            "instrument_name": "BTC-USD-260703",
+            "trade_id": "18500",
+            "side": "sell",
+            "price": "58419.0",
+            "size": "2.2",
+            "created_time": "1782865292287",
+            "source": "0"
+          }
+        }
+      ]
+    },
+    "next_week": {
+      "role": "next_week",
+      "symbol": "BTC-USD-260710",
+      "first_scheduled_poll_utc": "2026-07-01T00:00:01.000000+00:00",
+      "first_valid_poll_utc": "2026-07-01T00:00:01.000000+00:00",
+      "causal_invalid_ticker_retries": 0,
+      "source_open_limit_px": "58604.3000",
+      "source_open_qty": 1,
+      "quote_receipt": {
+        "url": "https://datasets.tardis.dev/v1/okex-futures/quotes/2026/07/01/BTC-USD-260710.csv.gz",
+        "bytes": 1705720,
+        "sha256": "9121b8a256303cef166eb11a75394a4f82f9be130461e8c97c18219e5efc01af"
+      },
+      "quote_count": 138547,
+      "latest_trade_at_first_poll": {
+        "instrument_name": "BTC-USD-260710",
+        "trade_id": "4166",
+        "side": "buy",
+        "price": "58578.2",
+        "size": "0.2",
+        "created_time": "1782861893601",
+        "source": "0"
+      },
+      "arrival_cases": [
+        {
+          "delay_ms": 0,
+          "arrival_utc": "2026-07-01T00:00:01.000000+00:00",
+          "receiver_bbo": {
+            "exchange": "okex-futures",
+            "symbol": "BTC-USD-260710",
+            "timestamp": "1782864000601000",
+            "local_timestamp": "1782864000637347",
+            "ask_amount": "0.2",
+            "ask_price": "58604.2",
+            "bid_price": "58547.8",
+            "bid_amount": "0.2"
+          },
+          "crosses_order_limit": true,
+          "displayed_size_at_least_one": false,
+          "authored_profit_limit_from_observed_ask": "58721.4084",
+          "authored_stop_from_observed_ask": "58545.5958",
+          "profit_limit_on_tick": false,
+          "first_strict_buy_through_before_08_utc": {
+            "instrument_name": "BTC-USD-260710",
+            "trade_id": "4212",
+            "side": "buy",
+            "price": "58727.2",
+            "size": "0.2",
+            "created_time": "1782870048260",
+            "source": "0"
+          },
+          "first_strict_last_trade_below_stop_before_08_utc": {
+            "instrument_name": "BTC-USD-260710",
+            "trade_id": "4167",
+            "side": "sell",
+            "price": "58405.9",
+            "size": "0.2",
+            "created_time": "1782865312638",
+            "source": "0"
+          }
+        },
+        {
+          "delay_ms": 25,
+          "arrival_utc": "2026-07-01T00:00:01.025000+00:00",
+          "receiver_bbo": {
+            "exchange": "okex-futures",
+            "symbol": "BTC-USD-260710",
+            "timestamp": "1782864000601000",
+            "local_timestamp": "1782864000637347",
+            "ask_amount": "0.2",
+            "ask_price": "58604.2",
+            "bid_price": "58547.8",
+            "bid_amount": "0.2"
+          },
+          "crosses_order_limit": true,
+          "displayed_size_at_least_one": false,
+          "authored_profit_limit_from_observed_ask": "58721.4084",
+          "authored_stop_from_observed_ask": "58545.5958",
+          "profit_limit_on_tick": false,
+          "first_strict_buy_through_before_08_utc": {
+            "instrument_name": "BTC-USD-260710",
+            "trade_id": "4212",
+            "side": "buy",
+            "price": "58727.2",
+            "size": "0.2",
+            "created_time": "1782870048260",
+            "source": "0"
+          },
+          "first_strict_last_trade_below_stop_before_08_utc": {
+            "instrument_name": "BTC-USD-260710",
+            "trade_id": "4167",
+            "side": "sell",
+            "price": "58405.9",
+            "size": "0.2",
+            "created_time": "1782865312638",
+            "source": "0"
+          }
+        },
+        {
+          "delay_ms": 100,
+          "arrival_utc": "2026-07-01T00:00:01.100000+00:00",
+          "receiver_bbo": {
+            "exchange": "okex-futures",
+            "symbol": "BTC-USD-260710",
+            "timestamp": "1782864001001000",
+            "local_timestamp": "1782864001033014",
+            "ask_amount": "0.2",
+            "ask_price": "58610.1",
+            "bid_price": "58547.8",
+            "bid_amount": "0.2"
+          },
+          "crosses_order_limit": false,
+          "displayed_size_at_least_one": false,
+          "authored_profit_limit_from_observed_ask": "58727.3202",
+          "authored_stop_from_observed_ask": "58551.4899",
+          "profit_limit_on_tick": false,
+          "first_strict_buy_through_before_08_utc": {
+            "instrument_name": "BTC-USD-260710",
+            "trade_id": "4213",
+            "side": "buy",
+            "price": "58733.0",
+            "size": "0.2",
+            "created_time": "1782870048565",
+            "source": "0"
+          },
+          "first_strict_last_trade_below_stop_before_08_utc": {
+            "instrument_name": "BTC-USD-260710",
+            "trade_id": "4167",
+            "side": "sell",
+            "price": "58405.9",
+            "size": "0.2",
+            "created_time": "1782865312638",
+            "source": "0"
+          }
+        },
+        {
+          "delay_ms": 250,
+          "arrival_utc": "2026-07-01T00:00:01.250000+00:00",
+          "receiver_bbo": {
+            "exchange": "okex-futures",
+            "symbol": "BTC-USD-260710",
+            "timestamp": "1782864001201000",
+            "local_timestamp": "1782864001233729",
+            "ask_amount": "0.2",
+            "ask_price": "58617.4",
+            "bid_price": "58547.8",
+            "bid_amount": "0.2"
+          },
+          "crosses_order_limit": false,
+          "displayed_size_at_least_one": false,
+          "authored_profit_limit_from_observed_ask": "58734.6348",
+          "authored_stop_from_observed_ask": "58558.7826",
+          "profit_limit_on_tick": false,
+          "first_strict_buy_through_before_08_utc": {
+            "instrument_name": "BTC-USD-260710",
+            "trade_id": "4214",
+            "side": "buy",
+            "price": "58744.6",
+            "size": "0.2",
+            "created_time": "1782870051028",
+            "source": "0"
+          },
+          "first_strict_last_trade_below_stop_before_08_utc": {
+            "instrument_name": "BTC-USD-260710",
+            "trade_id": "4167",
+            "side": "sell",
+            "price": "58405.9",
+            "size": "0.2",
+            "created_time": "1782865312638",
+            "source": "0"
+          }
+        }
+      ]
+    },
+    "quarter": {
+      "role": "quarter",
+      "symbol": "BTC-USD-260925",
+      "first_scheduled_poll_utc": "2026-07-01T00:00:01.000000+00:00",
+      "first_valid_poll_utc": "2026-07-01T00:00:01.000000+00:00",
+      "causal_invalid_ticker_retries": 0,
+      "source_open_limit_px": "59009.3000",
+      "source_open_qty": 1,
+      "quote_receipt": {
+        "url": "https://datasets.tardis.dev/v1/okex-futures/quotes/2026/07/01/BTC-USD-260925.csv.gz",
+        "bytes": 4235132,
+        "sha256": "ffc93b72088a1bd83c5a8b9d86300afcb4cc1612bc24541d189f5c0bd7b4dab5"
+      },
+      "quote_count": 331941,
+      "latest_trade_at_first_poll": {
+        "instrument_name": "BTC-USD-260925",
+        "trade_id": "1186271",
+        "side": "sell",
+        "price": "58988.7",
+        "size": "0.2",
+        "created_time": "1782863993783",
+        "source": "0"
+      },
+      "arrival_cases": [
+        {
+          "delay_ms": 0,
+          "arrival_utc": "2026-07-01T00:00:01.000000+00:00",
+          "receiver_bbo": {
+            "exchange": "okex-futures",
+            "symbol": "BTC-USD-260925",
+            "timestamp": "1782864000701000",
+            "local_timestamp": "1782864000731881",
+            "ask_amount": "3.5",
+            "ask_price": "59009.2",
+            "bid_price": "58996.2",
+            "bid_amount": "2.5"
+          },
+          "crosses_order_limit": true,
+          "displayed_size_at_least_one": true,
+          "authored_profit_limit_from_observed_ask": "59127.2184",
+          "authored_stop_from_observed_ask": "58950.1908",
+          "profit_limit_on_tick": false,
+          "first_strict_buy_through_before_08_utc": {
+            "instrument_name": "BTC-USD-260925",
+            "trade_id": "1187393",
+            "side": "buy",
+            "price": "59192.8",
+            "size": "0.2",
+            "created_time": "1782869965321",
+            "source": "0"
+          },
+          "first_strict_last_trade_below_stop_before_08_utc": {
+            "instrument_name": "BTC-USD-260925",
+            "trade_id": "1186356",
+            "side": "sell",
+            "price": "58936.0",
+            "size": "0.6",
+            "created_time": "1782865151083",
+            "source": "0"
+          }
+        },
+        {
+          "delay_ms": 25,
+          "arrival_utc": "2026-07-01T00:00:01.025000+00:00",
+          "receiver_bbo": {
+            "exchange": "okex-futures",
+            "symbol": "BTC-USD-260925",
+            "timestamp": "1782864000701000",
+            "local_timestamp": "1782864000731881",
+            "ask_amount": "3.5",
+            "ask_price": "59009.2",
+            "bid_price": "58996.2",
+            "bid_amount": "2.5"
+          },
+          "crosses_order_limit": true,
+          "displayed_size_at_least_one": true,
+          "authored_profit_limit_from_observed_ask": "59127.2184",
+          "authored_stop_from_observed_ask": "58950.1908",
+          "profit_limit_on_tick": false,
+          "first_strict_buy_through_before_08_utc": {
+            "instrument_name": "BTC-USD-260925",
+            "trade_id": "1187393",
+            "side": "buy",
+            "price": "59192.8",
+            "size": "0.2",
+            "created_time": "1782869965321",
+            "source": "0"
+          },
+          "first_strict_last_trade_below_stop_before_08_utc": {
+            "instrument_name": "BTC-USD-260925",
+            "trade_id": "1186356",
+            "side": "sell",
+            "price": "58936.0",
+            "size": "0.6",
+            "created_time": "1782865151083",
+            "source": "0"
+          }
+        },
+        {
+          "delay_ms": 100,
+          "arrival_utc": "2026-07-01T00:00:01.100000+00:00",
+          "receiver_bbo": {
+            "exchange": "okex-futures",
+            "symbol": "BTC-USD-260925",
+            "timestamp": "1782864001001000",
+            "local_timestamp": "1782864001030990",
+            "ask_amount": "1",
+            "ask_price": "59013.6",
+            "bid_price": "59001.6",
+            "bid_amount": "2.5"
+          },
+          "crosses_order_limit": false,
+          "displayed_size_at_least_one": true,
+          "authored_profit_limit_from_observed_ask": "59131.6272",
+          "authored_stop_from_observed_ask": "58954.5864",
+          "profit_limit_on_tick": false,
+          "first_strict_buy_through_before_08_utc": {
+            "instrument_name": "BTC-USD-260925",
+            "trade_id": "1187393",
+            "side": "buy",
+            "price": "59192.8",
+            "size": "0.2",
+            "created_time": "1782869965321",
+            "source": "0"
+          },
+          "first_strict_last_trade_below_stop_before_08_utc": {
+            "instrument_name": "BTC-USD-260925",
+            "trade_id": "1186356",
+            "side": "sell",
+            "price": "58936.0",
+            "size": "0.6",
+            "created_time": "1782865151083",
+            "source": "0"
+          }
+        },
+        {
+          "delay_ms": 250,
+          "arrival_utc": "2026-07-01T00:00:01.250000+00:00",
+          "receiver_bbo": {
+            "exchange": "okex-futures",
+            "symbol": "BTC-USD-260925",
+            "timestamp": "1782864001101000",
+            "local_timestamp": "1782864001139018",
+            "ask_amount": "3.6",
+            "ask_price": "59010.6",
+            "bid_price": "59001.6",
+            "bid_amount": "2.5"
+          },
+          "crosses_order_limit": false,
+          "displayed_size_at_least_one": true,
+          "authored_profit_limit_from_observed_ask": "59128.6212",
+          "authored_stop_from_observed_ask": "58951.5894",
+          "profit_limit_on_tick": false,
+          "first_strict_buy_through_before_08_utc": {
+            "instrument_name": "BTC-USD-260925",
+            "trade_id": "1187393",
+            "side": "buy",
+            "price": "59192.8",
+            "size": "0.2",
+            "created_time": "1782869965321",
+            "source": "0"
+          },
+          "first_strict_last_trade_below_stop_before_08_utc": {
+            "instrument_name": "BTC-USD-260925",
+            "trade_id": "1186356",
+            "side": "sell",
+            "price": "58936.0",
+            "size": "0.6",
+            "created_time": "1782865151083",
+            "source": "0"
+          }
+        }
+      ]
+    }
+  },
+  "admission_boundary": {
+    "venue_tick_usd": "0.1",
+    "notional_usd_per_contract": "100",
+    "settlement_currency": "BTC",
+    "fmz_explicit_precision": "https://www.fmz.com/strategy/108887",
+    "fmz_okx_configuration": "https://www.fmz.com/syntax-guide/exchanges/cex/okx",
+    "fmz_truncation": "https://www.fmz.com/syntax-guide/fun/exchange/exchange.setprecision",
+    "dynamic_price_limit_spec": "https://www.okx.com/en-gb/help/iii-price-limit-rules",
+    "basis": "FMZ's OKEX example explicitly sets precision. Public documents did not supply the historical derivative connector's implied precision without SetPrecision. The OKX order price band parameter is a separate control."
+  },
+  "settlement_fee_boundary": {
+    "coin_margined_fee_basis": "100 USD face amount × filled quantity × applicable fee rate ÷ fill price",
+    "fee_source": "https://www.okx.com/en-us/help/how-to-calculate-the-contract-transaction-fee",
+    "daily_settlement": "08:00 UTC settles unrealized PnL and changes the account's position entry price. The source caches its pre-settlement holdPrice inside the active loop.",
+    "settlement_source": "https://www.okx.com/en-us/help/expiry-futures-daily-settlement-mechanism",
+    "no_position_ledger_inference": "A booked order ID, documented input conversion, public book retirement and matching trades would still be needed before accounting. No fills or charged fees credited."
+  },
+  "scope": "Independent 1 BTC funded fixture and fixed 1-contract intent. The grade uses displayed L1 capacity and original source arithmetic. Later signed prices are exchange-timestamp possibility checks only; the source-stop poll and an attributed resting order are not reconstructed. The first two seconds are excluded for the price-through diagnostic because an acknowledged initial order ordinarily reaches the cover call only after its wait and confirmation cycles. The diagnostic ends at the venue's next daily settlement. No forced close."
+}
