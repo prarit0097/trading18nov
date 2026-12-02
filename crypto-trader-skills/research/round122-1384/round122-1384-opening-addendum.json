@@ -1,0 +1,119 @@
+{
+  "strategy_id": 1384,
+  "primary_report_sha256": "21aad2249b0fda5d505fc201c0297e41e8a99d8f1720ecded887a9da734575b2",
+  "sell_control_flow": {
+    "nonthrowing_null_return": {
+      "code_returned": true,
+      "modeled_sell_request_count": 1,
+      "sample": [
+        {
+          "at": "2021-12-01T11:00:29.4475888Z",
+          "base_qty": 3
+        }
+      ]
+    },
+    "throwing_response": {
+      "code_returned": false,
+      "modeled_sell_request_count": 36,
+      "sample": [
+        {
+          "at": "2021-12-01T11:00:29.4475888Z",
+          "base_qty": 3
+        },
+        {
+          "at": "2021-12-01T11:00:29.4775888Z",
+          "base_qty": 3
+        },
+        {
+          "at": "2021-12-01T11:00:29.5075888Z",
+          "base_qty": 3
+        },
+        {
+          "at": "2021-12-01T11:00:29.5375888Z",
+          "base_qty": 3
+        }
+      ]
+    },
+    "model_horizon_utc": "2021-12-01T11:00:30.5000000Z",
+    "finding": "A nonthrowing return ends the strategy without fill confirmation. The catch also handles Sell exceptions. The gated 30 ms retry loop can submit repeatedly if the Sell call throws. These are supplied local exchange responses and no fills or exchange responses are attributed."
+  },
+  "alternative_opening_coverage": {
+    "market": "OPUSDT",
+    "first_day_utc": "2022-06-01",
+    "source": "https://www.binance.com/en/support/announcement/detail/e16f9c0d30834449bc5b25c39ca80846",
+    "scheduled_open": "2022-06-01T08:00:00Z",
+    "issuer_trade_zero": {
+      "event_utc": "2022-06-01T08:00:00+00:00",
+      "price": "1.44000000",
+      "quantity": "6.95000000"
+    },
+    "first_public_native_trade": {
+      "receive_utc": "2022-06-01T08:00:03.3683391Z",
+      "trade_id": 2191,
+      "price": "1.99300000"
+    },
+    "first_public_native_bbo": {
+      "receive_utc": "2022-06-01T08:00:03.3683017Z",
+      "data": {
+        "u": 5356,
+        "s": "OPUSDT",
+        "b": "1.97900000",
+        "B": "3845.61000000",
+        "a": "1.99300000",
+        "A": "2276.47000000"
+      }
+    },
+    "qualification": "Public venue tape confirms the opening, while the native provider misses the first 2,191 IDs and the opening book anchor. No OP playback was scored.",
+    "receipts": [
+      {
+        "name": "op-native-479",
+        "url": "https://api.tardis.dev/v1/data-feeds/binance?from=2022-06-01&offset=479&filters=%5B%7B%22channel%22%3A%22depth%22%2C%22symbols%22%3A%5B%22opusdt%22%5D%7D%2C%7B%22channel%22%3A%22trade%22%2C%22symbols%22%3A%5B%22opusdt%22%5D%7D%2C%7B%22channel%22%3A%22ticker%22%2C%22symbols%22%3A%5B%22opusdt%22%5D%7D%2C%7B%22channel%22%3A%22bookTicker%22%2C%22symbols%22%3A%5B%22opusdt%22%5D%7D%5D",
+        "status": 200,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "op-native-480",
+        "url": "https://api.tardis.dev/v1/data-feeds/binance?from=2022-06-01&offset=480&filters=%5B%7B%22channel%22%3A%22depth%22%2C%22symbols%22%3A%5B%22opusdt%22%5D%7D%2C%7B%22channel%22%3A%22trade%22%2C%22symbols%22%3A%5B%22opusdt%22%5D%7D%2C%7B%22channel%22%3A%22ticker%22%2C%22symbols%22%3A%5B%22opusdt%22%5D%7D%2C%7B%22channel%22%3A%22bookTicker%22%2C%22symbols%22%3A%5B%22opusdt%22%5D%7D%5D",
+        "status": 200,
+        "bytes": 6757448,
+        "sha256": "69170b065f517550411b6203fcb8dc190cec613ca711558a3e4c3e0e640ea976"
+      },
+      {
+        "name": "op-native-481",
+        "url": "https://api.tardis.dev/v1/data-feeds/binance?from=2022-06-01&offset=481&filters=%5B%7B%22channel%22%3A%22depth%22%2C%22symbols%22%3A%5B%22opusdt%22%5D%7D%2C%7B%22channel%22%3A%22trade%22%2C%22symbols%22%3A%5B%22opusdt%22%5D%7D%2C%7B%22channel%22%3A%22ticker%22%2C%22symbols%22%3A%5B%22opusdt%22%5D%7D%2C%7B%22channel%22%3A%22bookTicker%22%2C%22symbols%22%3A%5B%22opusdt%22%5D%7D%5D",
+        "status": 200,
+        "bytes": 4028218,
+        "sha256": "c6eb9bee28c0e85723819c5226645e9d97fb8c6b9d4ba4b7ea0ae2acaa1efcf0"
+      },
+      {
+        "name": "op-trades",
+        "url": "https://data.binance.vision/data/spot/daily/trades/OPUSDT/OPUSDT-trades-2022-06-01.zip",
+        "status": 200,
+        "bytes": 7025421,
+        "sha256": "6e76730c0579977c0ef6073826b592c0677991d3f823d76d328cdcb2ec8dc5f8"
+      },
+      {
+        "name": "op-trades-checksum",
+        "url": "https://data.binance.vision/data/spot/daily/trades/OPUSDT/OPUSDT-trades-2022-06-01.zip.CHECKSUM",
+        "status": 200,
+        "bytes": 94,
+        "sha256": "4f2081e53353882da5dfdf3f0124365ac12bec910894288e89dbd6502bea27a7"
+      },
+      {
+        "name": "op-historical-info",
+        "url": "https://web.archive.org/cdx/search/cdx?url=api.binance.com%2Fapi%2Fv3%2FexchangeInfo%3Fsymbol%3DOPUSDT&from=20220526&to=20220605&output=json&filter=statuscode%3A200&limit=20",
+        "status": 200,
+        "bytes": 3,
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      {
+        "name": "binance-spot-june1-info",
+        "url": "https://web.archive.org/cdx/search/cdx?url=api.binance.com%2Fapi%2Fv3%2FexchangeInfo&from=20220529&to=20220604&output=json&filter=statuscode%3A200&limit=20",
+        "status": 200,
+        "bytes": 3,
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      }
+    ]
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "round": 122,
+  "id": 6165,
+  "title": "OKX fixed coupon wholesale disclosure and funding-credit attribution",
+  "coverage": [
+    [
+      6165,
+      "Pending · issuer confirmation and funding-credit linkage required",
+      "OKX Australia identifies Fixed Coupon as a wholesale product outside its retail Product Disclosure Statement process. Its worked examples exclude fees and the controlling version is the one in the accepted confirmation. The funding-account bill documentation describes signed balance changes and timestamps without a guaranteed OTC note reference or dedicated fee field. No public accepted note and matching fixing or credits were recovered."
+    ]
+  ],
+  "results": [],
+  "prior_checks": [
+    {
+      "file": "round114-okx/nonpine-round114-okx-6165-observation-notice-boundary.json",
+      "scope": "Issuer observation definition, disruption fallback and receipt timings, with no order-level fixing."
+    },
+    {
+      "file": "round116-6166/nonpine-round116-okx-6166-ledger-attribution.json",
+      "scope": "Generic Trading Account structured-placement and settlement subtypes checked for an adjacent product. The present check concerns the Funding Account named in fixed-coupon terms."
+    }
+  ],
+  "issuer_evidence": [
+    {
+      "purpose": "Australian retail disclosure route",
+      "url": "https://www.okx.com/en-au/campaigns/wholesale-australia",
+      "locator": "Structured Products and what wholesale status means",
+      "finding": "The issuer classifies its fixed-coupon offering as wholesale and states that a retail Product Disclosure Statement is not provided. Its overview mentions weekly coupons and possible knock-out-driven early redemption across Fixed Coupon Products. That summary does not supply terms for a specific knock-in-only trade."
+    },
+    {
+      "purpose": "Applicable confirmation, charges and illustration limits",
+      "url": "https://www.okx.com/en-au/help/fixed-coupon-product-terms-au",
+      "published": "2026-08-13",
+      "locator": "Clauses 4.1.1(h)-(i), 4.2, 7.4, 8, 10.2, 11.2 and 13.1",
+      "finding": "The accepted confirmation contains applicable fees, source or observation differences, precision and rounding. The version identified in that confirmation governs the order. The two published conversion examples omit coupon amounts, fees, rounding and tax. A permitted early unwind or exceptional close-out can include reasonable unwind costs determined for that order."
+    },
+    {
+      "purpose": "Destination of global note cash flows",
+      "url": "https://www.okx.com/en-us/help/fixed-coupon-product-terms",
+      "locator": "Clauses 4.3(c) and 4.4",
+      "finding": "Coupons and expiry settlement are credited to the user's OKX funding account under the global terms. The coupon schedule and settlement amount or assets therefore need an attributable issuer record."
+    },
+    {
+      "purpose": "Funding Account history documentation",
+      "url": "https://www.okx.com/docs-v5/en/#funding-account-rest-api-asset-bills-history",
+      "locator": "Asset bills history response parameters and documented bill filters",
+      "fields": [
+        "billId",
+        "ccy",
+        "clientId",
+        "balChg",
+        "bal",
+        "type",
+        "notes",
+        "ts"
+      ],
+      "finding": "The owner-authenticated schema describes signed balance changes, currency, bill identity and creation time. ClientId is described for transfers or withdrawals and notes is free-form. The documented response does not promise a fixed-coupon order identifier or fee amount. The available filters name other products, including Dual Investment and Simple Earn Fixed, with no documented exact OTC Fixed Coupon mapping."
+    },
+    {
+      "purpose": "Dated statement access documentation",
+      "url": "https://www.okx.com/help/how-do-i-download-my-statements",
+      "published": "2026-05-21",
+      "updated": "2026-10-16",
+      "locator": "Funding history",
+      "finding": "OKX documents account sign-in to export historic statements and indicates that full funding history can go back to February 2021. It presents generic transfers, payments and account changes and does not specify an OTC Fixed Coupon field mapping."
+    },
+    {
+      "purpose": "Netting condition",
+      "url": "https://www.okx.com/help/structured-products-subscription-terms",
+      "published": "2026-04-21",
+      "locator": "Clause 4.1(2)",
+      "finding": "Global terms normally treat orders as independent transactions and permit cross-product netting only if OKX authorises it. When applicable, a net posting would still need a gross-versus-net breakdown attributable to the note."
+    }
+  ],
+  "minimum_evidence": [
+    "One dated, attributable accepted note or a fully specified historical issuer scenario with the exact applicable document version, contract type, principal, coupon, asset pair, barrier, strike, observation and settlement dates, pricing precision and all applicable charges.",
+    "Matched designated issuer observation and expiry fixing, including an issuer adjustment or alternative source if applicable.",
+    "For a realized result, attributable dated coupon and principal credits in the actual assets, fees or deductions, and an issuer reference joining the payment or exported bill rows to the accepted note. Generic account bill types, naked balances and listed hedge prints are insufficient."
+  ],
+  "method": "Checked issuer-authored public campaign, terms, statement and API documentation. No account access, market data refresh or instrument execution. The bounded documentary search did not recover any accepted note, fixing notice or matched dated funding credits.",
+  "reviewed_utc_date": "2026-12-02"
+}

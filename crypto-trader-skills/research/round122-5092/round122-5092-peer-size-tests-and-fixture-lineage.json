@@ -1,0 +1,112 @@
+{
+  "strategy_id": 5092,
+  "coverage": [
+    [
+      5092,
+      "Pending — dated size-two client tests bound their own requests",
+      "The February 2017 CCS tests explicitly cap BTC/CNY and BTC/USD responses at two rows per side when requesting size=2 with merge=1. A historical passing run and the original unmerged wire response remain unverified. Older 2014 CNY and 2015 USD issuer documents reuse the exact 12-row tutorial book that appears in the 2016 source evidence. No synchronized author-period order book, print clocks, financed account or matching fills were recovered."
+    ]
+  ],
+  "results": [],
+  "metrics": null,
+  "closed_replays": 0,
+  "peer_client": {
+    "version": "ccs 0.1.10",
+    "publisher_release_utc": "2017-02-22T11:46:32.986688Z",
+    "publisher_release_hash": "fe8b2536796ae32198fcb5c3f7b8726b2e1ed7c4c3f3d467c5dbf712fcc43c69",
+    "github_commit": "a6cb11d93e8124b3da7147e37bba5b8bf38cabf6",
+    "ci_status_count": 0,
+    "observed_assertion": "Each returned side must have no more than two rows.",
+    "query": "The wrapper includes size=2 and its default merge=1. The original Groovy request omits merge.",
+    "test_sources": [
+      {
+        "market": "btc_cny",
+        "source": "https://raw.githubusercontent.com/Honzin/ccs/a6cb11d93e8124b3da7147e37bba5b8bf38cabf6/tests/testApi/testPublic/testOkcoincn/testDepth.py",
+        "sha256": "c5ca72e3d88648d8b1ba407d1920374eafa2725a809eaf175c65e79afaee7639",
+        "git_blob_sha1": "d5ad3350584239f8372f7c65c11f29e7c6387315"
+      },
+      {
+        "market": "btc_usd",
+        "source": "https://raw.githubusercontent.com/Honzin/ccs/a6cb11d93e8124b3da7147e37bba5b8bf38cabf6/tests/testApi/testPublic/testOkcoincom/testDepth.py",
+        "sha256": "f23d68cf37b005202cde320b694e51ba468f14115dbc5c06ccc1e9e136868f2e",
+        "git_blob_sha1": "1b4fb83f8fe0b5fd3ef92bdc1c4b0e1eda03b191"
+      }
+    ]
+  },
+  "issuer_fixture_lineage": {
+    "source_captures": [
+      {
+        "capture": "20140717034633",
+        "displayed_market": "BTC/CNY",
+        "source": "https://web.archive.org/web/20140717034633id_/https://www.okcoin.com/about/publicApi.do",
+        "sha256": "a4867cd5d790db680c82f67ffb4503d2f6e912179a1761d0e6db0afd0dd408df"
+      },
+      {
+        "capture": "20150614051855",
+        "displayed_market": "BTC/USD",
+        "source": "https://web.archive.org/web/20150614051855id_/https://www.okcoin.com/about/publicApi.do",
+        "sha256": "6da7f97aa1af8c5111ce673ac4cb07fbf0b65652a8bcf310204748a0062f0184"
+      }
+    ],
+    "later_cny_capture_sha256": "60b130d8f77aafc07dedba607d2ab2a5a63736919dfa68cbcf7eb23e3d2d2779",
+    "book_tuple_counts": {
+      "asks": 5,
+      "bids": 7
+    },
+    "interpretation": "The exact example is reused across years and trading currencies. It has no event timestamp or explicit size=2 request."
+  },
+  "archive_checks": [
+    {
+      "label": "wayback-usd-size2-example",
+      "status": 200,
+      "url": "https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Fwww.okcoin.com%2Fapi%2Fv1%2Fdepth.do%3Fsymbol%3Dbtc_usd%26size%3D2&output=json&from=2015&to=2017&limit=18",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "capture_count": 0
+    },
+    {
+      "label": "wayback-usd-size2-merge1-example",
+      "status": 200,
+      "url": "https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Fwww.okcoin.com%2Fapi%2Fv1%2Fdepth.do%3Fsymbol%3Dbtc_usd%26size%3D2%26merge%3D1&output=json&from=2015&to=2017&limit=18",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "capture_count": 0
+    },
+    {
+      "label": "arquivo-cny-size2",
+      "status": 200,
+      "url": "https://arquivo.pt/textsearch?versionHistory=https%3A%2F%2Fwww.okcoin.cn%2Fapi%2Fv1%2Fdepth.do%3Fsymbol%3Dbtc_cny%26size%3D2&maxItems=20",
+      "sha256": "167c250d24c954a983205fb936f135b0b9b1012ffaeed7d97ddd74bb49a13568",
+      "capture_count": 0
+    },
+    {
+      "label": "arquivo-usd-size2-example",
+      "status": 200,
+      "url": "https://arquivo.pt/textsearch?versionHistory=https%3A%2F%2Fwww.okcoin.com%2Fapi%2Fv1%2Fdepth.do%3Fsymbol%3Dbtc_usd%26size%3D2&maxItems=20",
+      "sha256": "e967feb97b720bd100c4f6624953a24ec12e22a6ad84317ced904b6d4e95e517",
+      "capture_count": 0
+    },
+    {
+      "label": "commoncrawl-2017-04-usd-size2",
+      "status": 404,
+      "url": "https://index.commoncrawl.org/CC-MAIN-2017-04-index?url=https%3A%2F%2Fwww.okcoin.com%2Fapi%2Fv1%2Fdepth.do%3Fsymbol%3Dbtc_usd%26size%3D2&output=json&limit=12",
+      "sha256": "c5bde06b57834a36fd2a07b52c2f8aa8408320141b77612687962b9939eb3fa2",
+      "capture_count": null
+    }
+  ],
+  "alternate_market": {
+    "public_best_quote_archive": "https://bitcoinpricedata.com/downloads/",
+    "cny_coverage": [
+      "2014-12-23",
+      "2015-11-07"
+    ],
+    "resolution_limit": "Best bid/ask plus a depth imbalance statistic, no level-by-level third price.",
+    "dated_research_capture_without_published_tape": "https://proceedings.mlr.press/v55/amjad16.html"
+  },
+  "required": "A matching 2016 BTC/CNY REST response for size=2 with merge omitted, causal multi-level depth and original print IDs, original financing, and attributable native order fills and close.",
+  "reproduction": "Run python verify_okcoin_round122.py from retained round122/okcoin5092 scratch. Requires prior Round112 issuer body and BeautifulSoup. Checks source and receipt hashes offline, and never executes the live client tests.",
+  "input_sha256": {
+    "public-ccs-and-market-source-index.json": "92b626c6dd2b44afdac3886dd702e9721434c250820d0111a3a7a82a67e70ba4",
+    "dated-ccs-and-issuer-archive-receipts.json": "e0292aeea8efd9e681743919735f0bd24d4809e94da292238723ef30837114cc",
+    "peer-tests-and-original-issuer-doc-receipts.json": "86196f479077677e4e6707321d51bf8bf8addbf2e04995104ebe6c32148a39d9",
+    "exact-archival-depth-counterpart-index.json": "9128fa24b863e594892cf07c8473c2c999f8b4529d4cf524a561efc5b42cb82f"
+  }
+}

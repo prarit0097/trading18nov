@@ -1,0 +1,7 @@
+# Native book test for a shared ZigZag candidate
+
+The daily screen located three cohorts with a common stop path under all four week and availability variants. The November 1, 2023 start to January 19, 2024 stop is the shorter of the two 2023 starts with confirmed exchange quote archive sidecars. The October 2025 cohort has no known issuer best-quote coverage. November begins from a separate 50,000 USDT flat state using the last completed daily signal. Keep the original default directions and trade sizing. Use the confirmed Thursday weekly state in execution and retain the other modes only as sensitivity.
+
+Price the entry as a Pine stop that is already eligible when the next tick crosses or exceeds its level. Use the first observed contract trade after activation for eligibility. Price the exit as a reduction at the first trade at or below the active stop. Neither step assumes the exchange accepted a venue stop order with a pre-crossed level. The offline oracle uses the most recent noncrossed native two-sided quote as of 40 ms after the signed trigger, with transaction and publication clock both before the cutoff. Require the whole requested size at top-of-book and record if the quote is missing or too small. Consider signed taker fees and funding on the held side. Keep closed and marked drawdown separate.
+
+If the quotes do not support full execution, or a source-defined event would change exposure before the two candidate events, retain the result as diagnostic.

@@ -1,0 +1,312 @@
+{
+  "strategy_id": 1384,
+  "results": [],
+  "scope": "Alternate first-of-month Binance spot listing. The alternate quote and trade witness does not identify the DAR author's private execution.",
+  "issuer_listing": {
+    "url": "https://www.binance.com/en/support/announcement/detail/c3706e3164dd453d83db531b3e420efb",
+    "symbol": "SANTOSUSDT",
+    "announced_utc": "2021-12-01T11:00:00Z"
+  },
+  "pinned_fmz_source": {
+    "url": "https://www.fmz.com/strategy/324178",
+    "sha256": "b53c9680909c6640b0af00566160eec148e90d8a25b285b33d0b8ea506bbcf13",
+    "XX": 200
+  },
+  "venue_rules": {
+    "archive_snapshots": [
+      {
+        "capture": "20211121030201",
+        "url": "https://web.archive.org/web/20211121030201id_/https://api.binance.com/api/v3/exchangeInfo",
+        "sha256": "210683ab16830557ed21ebd884b730651b892bb375bb1051a9ad3f56e659daab",
+        "market_present": false
+      },
+      {
+        "capture": "20220102134838",
+        "url": "https://web.archive.org/web/20220102134838id_/https://api.binance.com/api/v3/exchangeInfo",
+        "sha256": "7af23d860c3e71bfa4e1494464189c6eafaee5426994fc7956b3d796142b8d5b",
+        "market_present": true,
+        "quote_order_qty_market_allowed": true,
+        "status": "TRADING",
+        "market_order_type_exists": true,
+        "filters": [
+          {
+            "filterType": "PRICE_FILTER",
+            "minPrice": "0.00100000",
+            "maxPrice": "1000.00000000",
+            "tickSize": "0.00100000"
+          },
+          {
+            "filterType": "LOT_SIZE",
+            "minQty": "0.01000000",
+            "maxQty": "92141578.00000000",
+            "stepSize": "0.01000000"
+          },
+          {
+            "filterType": "MIN_NOTIONAL",
+            "minNotional": "10.00000000",
+            "applyToMarket": true,
+            "avgPriceMins": 5
+          },
+          {
+            "filterType": "MARKET_LOT_SIZE",
+            "minQty": "0.00000000",
+            "maxQty": "19000.51479166",
+            "stepSize": "0.00000000"
+          }
+        ]
+      }
+    ],
+    "opening_symbol_exchange_info_confirmed": false,
+    "opening_cdx_results": [
+      {
+        "name": "santos-historical-info",
+        "url": "https://web.archive.org/cdx/search/cdx?url=api.binance.com%2Fapi%2Fv3%2FexchangeInfo%3Fsymbol%3DSANTOSUSDT&from=20211126&to=20211205&output=json&filter=statuscode%3A200&limit=20",
+        "status": 200,
+        "bytes": 3,
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      {
+        "name": "binance-spot-dec1-info",
+        "url": "https://web.archive.org/cdx/search/cdx?url=api.binance.com%2Fapi%2Fv3%2FexchangeInfo&from=20211129&to=20211204&output=json&filter=statuscode%3A200&limit=20",
+        "status": 200,
+        "bytes": 3,
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      }
+    ]
+  },
+  "native_capture": {
+    "channels_by_minute": {
+      "659": {},
+      "660": {
+        "blank": 1,
+        "trade": 23989,
+        "bookTicker": 19497,
+        "depthUpdate": 573,
+        "24hrTicker": 57
+      },
+      "661": {
+        "bookTicker": 13576,
+        "trade": 20288,
+        "depthUpdate": 600,
+        "24hrTicker": 60
+      },
+      "662": {
+        "bookTicker": 9262,
+        "trade": 11901,
+        "24hrTicker": 60,
+        "depthUpdate": 600
+      },
+      "663": {
+        "bookTicker": 6133,
+        "trade": 7356,
+        "24hrTicker": 60,
+        "depthUpdate": 599
+      }
+    },
+    "blank_markers_by_minute": [
+      660
+    ],
+    "full_initial_l2_snapshot": false,
+    "public_trade_join": {
+      "issuer_first_trade_id": 0,
+      "issuer_first_time_utc": "2021-12-01T11:00:00+00:00",
+      "issuer_first_px": "2.50000000",
+      "issuer_first_base": "4.00000000",
+      "issuer_rows_matched_native": 63534,
+      "last_matched_trade_id": 67301,
+      "opening_trade_ids_before_first_native_capture": 3768
+    },
+    "first_trade": {
+      "receipt_utc": "2021-12-01T11:00:02.6675521Z",
+      "id": 3768,
+      "event_ms": 1638356402662,
+      "price": "17.87600000",
+      "base": "0.64000000",
+      "buy_order_id": 5515,
+      "sell_order_id": 5625,
+      "buyer_maker": true
+    },
+    "first_book": {
+      "receipt_utc": "2021-12-01T11:00:02.6675888Z",
+      "id": 5878,
+      "ask": "18.38900000",
+      "ask_size": "447.82000000",
+      "bid": "17.87600000",
+      "bid_size": "63.84000000"
+    }
+  },
+  "source_execution_bound": {
+    "model": "No prior base inventory. Last from native received trade. All five buy requests arrive within one second of the first available quoted state. At each observed touch a hypothetical market buy pays at least the ask. No fills or fee assumptions are assigned.",
+    "receipt_interval_utc": [
+      "2021-12-01T11:00:02.6675888Z",
+      "2021-12-01T11:00:03.6675888Z"
+    ],
+    "observed_books": 971,
+    "minimum_observed_ask": {
+      "receipt_utc": "2021-12-01T11:00:03.0790261Z",
+      "id": 6544,
+      "ask": "17.67700000",
+      "ask_size": "43.05000000",
+      "bid": "17.61400000",
+      "bid_size": "321.34000000"
+    },
+    "submitted_quote_budgets_usdt": [
+      11,
+      5,
+      2,
+      1,
+      0
+    ],
+    "total_budget_usdt": 19,
+    "aggregate_spend_bound_without_fmz_truncation_usdt": "21.67710897292459163123741329",
+    "base_inventory_upper_bound": "1.074843016348927985517904622",
+    "upper_bound_even_without_fmz_truncation": "1.226288904956983177645381755",
+    "source_base_sell_request": 3,
+    "conclusion": "A fully executed source-sized sell is impossible under this bounded zero-inventory model. The conservative upper bound admits every quote amount and ignores fees and minimum order size."
+  },
+  "unchanged_source_simulation": {
+    "test_clock": "Initial GetTicker at first native BBO receipt. Use cash/request conversions above and assumed 40 ms order response. Sell scan begins after the authored 15 seconds and uses the authored 30 ms retry interval. Return is observed after the mock Sell call.",
+    "requests": [
+      {
+        "kind": "precision",
+        "price_places": 1,
+        "quantity_places": 0
+      },
+      {
+        "kind": "buy",
+        "simulated_request_utc": "2021-12-01T11:00:02.6675888Z",
+        "quote_budget_after_fmz_truncation": 11
+      },
+      {
+        "kind": "buy",
+        "simulated_request_utc": "2021-12-01T11:00:02.7075888Z",
+        "quote_budget_after_fmz_truncation": 5
+      },
+      {
+        "kind": "buy",
+        "simulated_request_utc": "2021-12-01T11:00:02.7475888Z",
+        "quote_budget_after_fmz_truncation": 2
+      },
+      {
+        "kind": "buy",
+        "simulated_request_utc": "2021-12-01T11:00:02.7875888Z",
+        "quote_budget_after_fmz_truncation": 1
+      },
+      {
+        "kind": "buy",
+        "simulated_request_utc": "2021-12-01T11:00:02.8275888Z",
+        "quote_budget_after_fmz_truncation": 0
+      },
+      {
+        "kind": "sell",
+        "simulated_request_utc": "2021-12-01T11:00:29.4475888Z",
+        "base_request_after_fmz_truncation": 3,
+        "gate_native_trade": {
+          "receipt_utc": "2021-12-01T11:00:29.4456926Z",
+          "id": 19113,
+          "event_ms": 1638356429436,
+          "price": "17.95400000",
+          "base": "0.62000000",
+          "buy_order_id": 29658,
+          "sell_order_id": 25921,
+          "buyer_maker": false
+        }
+      }
+    ],
+    "settled_orders_assigned": 0
+  },
+  "native_parent_witness": {
+    "buy_order_id": 5630,
+    "total_observed_base": "143.65000000",
+    "total_observed_quote": "2641.5781300000000000",
+    "fills": [
+      {
+        "receipt_utc": "2021-12-01T11:00:02.6680628Z",
+        "id": 3772,
+        "event_ms": 1638356402664,
+        "price": "18.38800000",
+        "base": "1.72000000",
+        "buy_order_id": 5630,
+        "sell_order_id": 5628,
+        "buyer_maker": false
+      },
+      {
+        "receipt_utc": "2021-12-01T11:00:02.6680729Z",
+        "id": 3773,
+        "event_ms": 1638356402664,
+        "price": "18.38900000",
+        "base": "141.93000000",
+        "buy_order_id": 5630,
+        "sell_order_id": 5571,
+        "buyer_maker": false
+      }
+    ],
+    "boundary": "Public trade rows share matching-engine aggressor order ID. Order type, account, original requested quantity and stage closure remain unobserved. This parent is an example of venue-side grouping."
+  },
+  "capture_receipts": [
+    {
+      "name": "santos-native-659",
+      "url": "https://api.tardis.dev/v1/data-feeds/binance?from=2021-12-01&offset=659&filters=%5B%7B%22channel%22%3A%22depth%22%2C%22symbols%22%3A%5B%22santosusdt%22%5D%7D%2C%7B%22channel%22%3A%22trade%22%2C%22symbols%22%3A%5B%22santosusdt%22%5D%7D%2C%7B%22channel%22%3A%22ticker%22%2C%22symbols%22%3A%5B%22santosusdt%22%5D%7D%2C%7B%22channel%22%3A%22bookTicker%22%2C%22symbols%22%3A%5B%22santosusdt%22%5D%7D%5D",
+      "status": 200,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "santos-native-660",
+      "url": "https://api.tardis.dev/v1/data-feeds/binance?from=2021-12-01&offset=660&filters=%5B%7B%22channel%22%3A%22depth%22%2C%22symbols%22%3A%5B%22santosusdt%22%5D%7D%2C%7B%22channel%22%3A%22trade%22%2C%22symbols%22%3A%5B%22santosusdt%22%5D%7D%2C%7B%22channel%22%3A%22ticker%22%2C%22symbols%22%3A%5B%22santosusdt%22%5D%7D%2C%7B%22channel%22%3A%22bookTicker%22%2C%22symbols%22%3A%5B%22santosusdt%22%5D%7D%5D",
+      "status": 200,
+      "bytes": 9964159,
+      "sha256": "f5e212d4ee48a7cdcc8aaa1011e0ea64f385bfb7b64053e3886d92919cf562ea"
+    },
+    {
+      "name": "santos-native-661",
+      "url": "https://api.tardis.dev/v1/data-feeds/binance?from=2021-12-01&offset=661&filters=%5B%7B%22channel%22%3A%22depth%22%2C%22symbols%22%3A%5B%22santosusdt%22%5D%7D%2C%7B%22channel%22%3A%22trade%22%2C%22symbols%22%3A%5B%22santosusdt%22%5D%7D%2C%7B%22channel%22%3A%22ticker%22%2C%22symbols%22%3A%5B%22santosusdt%22%5D%7D%2C%7B%22channel%22%3A%22bookTicker%22%2C%22symbols%22%3A%5B%22santosusdt%22%5D%7D%5D",
+      "status": 200,
+      "bytes": 8073764,
+      "sha256": "0df673bebde147188d3f287ce59380987620f6a2b390fedb45e360bd3cf65d79"
+    },
+    {
+      "name": "santos-native-662",
+      "url": "https://api.tardis.dev/v1/data-feeds/binance?from=2021-12-01&offset=662&filters=%5B%7B%22channel%22%3A%22depth%22%2C%22symbols%22%3A%5B%22santosusdt%22%5D%7D%2C%7B%22channel%22%3A%22trade%22%2C%22symbols%22%3A%5B%22santosusdt%22%5D%7D%2C%7B%22channel%22%3A%22ticker%22%2C%22symbols%22%3A%5B%22santosusdt%22%5D%7D%2C%7B%22channel%22%3A%22bookTicker%22%2C%22symbols%22%3A%5B%22santosusdt%22%5D%7D%5D",
+      "status": 200,
+      "bytes": 5229948,
+      "sha256": "b846ebe1201c44de531579b6616e0304fb67e3445806bca77ccec6ea3a1dd3a4"
+    },
+    {
+      "name": "santos-native-663",
+      "url": "https://api.tardis.dev/v1/data-feeds/binance?from=2021-12-01&offset=663&filters=%5B%7B%22channel%22%3A%22depth%22%2C%22symbols%22%3A%5B%22santosusdt%22%5D%7D%2C%7B%22channel%22%3A%22trade%22%2C%22symbols%22%3A%5B%22santosusdt%22%5D%7D%2C%7B%22channel%22%3A%22ticker%22%2C%22symbols%22%3A%5B%22santosusdt%22%5D%7D%2C%7B%22channel%22%3A%22bookTicker%22%2C%22symbols%22%3A%5B%22santosusdt%22%5D%7D%5D",
+      "status": 200,
+      "bytes": 3512822,
+      "sha256": "07f011ce5a8f0a2e3badf3924ee87152a4b83f5ef0d705182287f5df0c5ff551"
+    },
+    {
+      "name": "santos-trades",
+      "url": "https://data.binance.vision/data/spot/daily/trades/SANTOSUSDT/SANTOSUSDT-trades-2021-12-01.zip",
+      "status": 200,
+      "bytes": 8490414,
+      "sha256": "daca729d1cd55e4b0800b20637b3034e5b89f2b84d16b149fbecf835a5ca2aa5"
+    },
+    {
+      "name": "santos-trades-checksum",
+      "url": "https://data.binance.vision/data/spot/daily/trades/SANTOSUSDT/SANTOSUSDT-trades-2021-12-01.zip.CHECKSUM",
+      "status": 200,
+      "bytes": 98,
+      "sha256": "f7b1396a78b5ee412900c0d7c01929b9bfc0fb59a1274baf5c3acc5ede8b38db"
+    },
+    {
+      "name": "santos-historical-info",
+      "url": "https://web.archive.org/cdx/search/cdx?url=api.binance.com%2Fapi%2Fv3%2FexchangeInfo%3Fsymbol%3DSANTOSUSDT&from=20211126&to=20211205&output=json&filter=statuscode%3A200&limit=20",
+      "status": 200,
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "name": "binance-spot-dec1-info",
+      "url": "https://web.archive.org/cdx/search/cdx?url=api.binance.com%2Fapi%2Fv3%2FexchangeInfo&from=20211129&to=20211204&output=json&filter=statuscode%3A200&limit=20",
+      "status": 200,
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    }
+  ],
+  "qualification": "Issuer tape begins at the announced open. The public native recorder misses the first 3,768 trade IDs and contains no opening snapshot. The observed alternate scenario bounds an uncovered sell and cannot qualify a completed session or historical DAR fills."
+}
