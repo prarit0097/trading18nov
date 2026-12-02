@@ -2,6 +2,16 @@
 
 The initial Codex session paused on **2 December 2026 at 10:00 p.m. IST (16:30 UTC)**. The owner later authorized Round 160 as a separate research pass.
 
+## Campaign closeout
+
+The owner closed this backtesting campaign after Round 160. The 469 tested entries and 304 documented exclusions are final for this campaign. The remaining 12 entries are preserved as pending with their evidence and missing inputs. Both Delta Demo entry holds were verified at closeout.
+
+The verified workbook has 33,965 historical result rows in **Delta backtests**. A strategy can have multiple rows for different markets, windows or execution models. Workbook SHA-256 is `01e035a2dcba1a23ca2d25c987faa98eb0d708b68dc3ca419d332889f0cfe8be`.
+
+For a later BTC/ETH shortlist, start with **Test coverage** to check eligibility and scope, then use **Catalogue ID** to match rows in **Delta backtests**. The 510 legacy baseline, directional, relative-value, Jesse and TA-Lib result rows with a blank ID retain their original group and rule names. Review them by those fields and market and window before linking them to a catalogue entry.
+
+Keep market, quote currency, timing, sample size, costs and valuation basis attached to each result. The table includes after-cost P&L and drawdown alongside win rate. Use unseen periods to evaluate shortlisted configurations before using the results for strategy selection. The original report links below identify alternate feeds and model limitations.
+
 ## Checkpoint
 
 The original backlog had 785 entries. The workbook marks **469 tested, 304 excluded with a recorded reason, and 12 pending (1.53%)** within that exact list. The excluded entries include standalone utilities, examples, and duplicates. Tested entries include documented alternate historical scopes and verified no-trade cases. The workbook covers 6,184 catalogue entries, including 5,821 tested and 351 excluded or represented by existing reports. Rounds 157 and 158 added verified results for four strategies. Round 157 added three Exness and Binance BTCUSDT historical simulations. Round 158 verified one completed Ribbon ETH autocall on Ethereum mainnet. The original FMZ and OKX executions for these alternate scopes remain unresolved.
@@ -15,7 +25,7 @@ The original backlog had 785 entries. The workbook marks **469 tested, 304 exclu
 - [Round 156 audit and decision history](remaining-backtest-round156-coverage.json)
 - [Round 155 audit](remaining-backtest-round155-coverage.json)
 
-Both project Delta Demo entry holds were enabled during the research. The cutoff handoff includes the latest workbook and the source boundaries for the remaining items. Start further work from a verified GitHub main checkout and keep Delta Demo entries paused.
+Both project Delta Demo entry holds were enabled during the research. The handoff and audit link each pending entry to its source boundaries. Further research can start from the verified GitHub main checkpoint.
 
 ## Verified historical simulations
 
