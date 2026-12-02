@@ -1,0 +1,124 @@
+{
+  "cm-public-exchanges": {
+    "url": "https://community-api.coinmetrics.io/v4/catalog/exchanges",
+    "http": 403,
+    "bytes": 105,
+    "sha256": "39150b35b19dce1785a372d3dc63a7e94b1cb3ce31f18fdda8e5cbaecbb839df",
+    "content_type": "application/json",
+    "service_error": {
+      "type": "forbidden",
+      "message": "Requested resource is not available with supplied credentials."
+    }
+  },
+  "cm-public-markets-fmex": {
+    "url": "https://community-api.coinmetrics.io/v4/catalog/markets?exchange=fmex&page_size=3",
+    "http": 400,
+    "bytes": 89,
+    "sha256": "5cd84dbc6daf55deddcd9cea16e80d617fde751daa5a8c7fee98f55da919ea57",
+    "content_type": "application/json",
+    "service_error": {
+      "type": "unsupported_parameter",
+      "message": "Unsupported parameter 'page_size'."
+    }
+  },
+  "cm-public-markets-fcoin": {
+    "url": "https://community-api.coinmetrics.io/v4/catalog/markets?exchange=fcoin&page_size=3",
+    "http": 400,
+    "bytes": 89,
+    "sha256": "5cd84dbc6daf55deddcd9cea16e80d617fde751daa5a8c7fee98f55da919ea57",
+    "content_type": "application/json",
+    "service_error": {
+      "type": "unsupported_parameter",
+      "message": "Unsupported parameter 'page_size'."
+    }
+  },
+  "cm-public-markets-okex": {
+    "url": "https://community-api.coinmetrics.io/v4/catalog/markets?exchange=okex&page_size=3",
+    "http": 400,
+    "bytes": 89,
+    "sha256": "5cd84dbc6daf55deddcd9cea16e80d617fde751daa5a8c7fee98f55da919ea57",
+    "content_type": "application/json",
+    "service_error": {
+      "type": "unsupported_parameter",
+      "message": "Unsupported parameter 'page_size'."
+    }
+  },
+  "cm-public-markets-binance": {
+    "url": "https://community-api.coinmetrics.io/v4/catalog/markets?exchange=binance&page_size=3",
+    "http": 400,
+    "bytes": 89,
+    "sha256": "5cd84dbc6daf55deddcd9cea16e80d617fde751daa5a8c7fee98f55da919ea57",
+    "content_type": "application/json",
+    "service_error": {
+      "type": "unsupported_parameter",
+      "message": "Unsupported parameter 'page_size'."
+    }
+  },
+  "cdd-datasets": {
+    "url": "https://api.cryptodatadownload.com/static/catalog/CDD_Datasets.csv",
+    "http": 200,
+    "bytes": 22635,
+    "sha256": "d661a285d481c68e7e1b16065b2ba4dec23d2f07f2e227f4662281a2d32e2000",
+    "content_type": "text/csv",
+    "row_count": 93,
+    "columns": [
+      "Dataset",
+      "Key",
+      "Category",
+      "Description",
+      "Exchange / Source",
+      "Asset Coverage",
+      "History From",
+      "History To",
+      "Resolution",
+      "Update Cadence",
+      "Plan",
+      "API Endpoints"
+    ],
+    "relevant_rows": [],
+    "positive_examples": [
+      {
+        "Dataset": "Binance Fut Cm Daily OHLCV",
+        "Key": "binance.fut_cm.daily",
+        "Category": "fut_cm",
+        "Description": "Per-symbol daily OHLCV from Binance fut cm.",
+        "Exchange / Source": "binance",
+        "Asset Coverage": "146 symbols (AAVEUSD_PERP, ADAUSD_200925, ADAUSD_201225, ADAUSD_210326\u2026)",
+        "History From": "2020-01-01",
+        "History To": "LIVE",
+        "Resolution": "1day",
+        "Update Cadence": "daily",
+        "Plan": "API ($79.99/mo)",
+        "API Endpoints": "/v1/data/futures/binance/cm/?interval=1d"
+      },
+      {
+        "Dataset": "Binance Fut Cm Hourly OHLCV",
+        "Key": "binance.fut_cm.hourly",
+        "Category": "fut_cm",
+        "Description": "Per-symbol hourly OHLCV from Binance fut cm.",
+        "Exchange / Source": "binance",
+        "Asset Coverage": "146 symbols (AAVEUSD_PERP, ADAUSD_200925, ADAUSD_201225, ADAUSD_210326\u2026)",
+        "History From": "2020-01-01",
+        "History To": "LIVE",
+        "Resolution": "1h",
+        "Update Cadence": "hourly",
+        "Plan": "API ($79.99/mo)",
+        "API Endpoints": "/v1/data/futures/binance/cm/?interval=1h"
+      },
+      {
+        "Dataset": "Binance Fut Cm Minute OHLCV",
+        "Key": "binance.fut_cm.minute",
+        "Category": "fut_cm",
+        "Description": "Per-symbol minute OHLCV from Binance fut cm.",
+        "Exchange / Source": "binance",
+        "Asset Coverage": "146 symbols (AAVEUSD_PERP, ADAUSD_200925, ADAUSD_201225, ADAUSD_210326\u2026)",
+        "History From": "2020-01-01",
+        "History To": "LIVE",
+        "Resolution": "1min",
+        "Update Cadence": "minute",
+        "Plan": "API ($79.99/mo)",
+        "API Endpoints": "/v1/data/futures/binance/cm/?interval=1m"
+      }
+    ]
+  }
+}

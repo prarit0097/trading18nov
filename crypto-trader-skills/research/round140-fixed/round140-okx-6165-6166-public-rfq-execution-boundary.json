@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "round": 140,
+  "title": "OKX public executed RFQ scope versus accepted Fixed Coupon note lifecycle",
+  "coverage": [
+    [
+      6165,
+      "Pending \u00b7 public executed RFQ sample contains listed options",
+      "OKX published 100 recent RFQ block groups with 153 BTC or ETH option legs. The rows identify listed instruments and premiums. An accepted knock-in Fixed Coupon order, observation, fees and linked credits are still needed."
+    ],
+    [
+      6166,
+      "Pending \u00b7 public executed RFQ sample has no autocall note fields",
+      "The public RFQ sample includes 13 custom groups made of listed BTC or ETH option legs. The public fields do not identify an autocall order, its barrier, actual fees, observation or settlement payouts."
+    ]
+  ],
+  "results": [],
+  "primary_evidence": [
+    {
+      "url": "https://www.okx.com/docs-v5/log_en/",
+      "locator": "Public trades data, multi-leg and single-leg transactions",
+      "finding": "The public multileg RFQ endpoint reports trades at parent RFQ level. Subaccount allocations and account-level fees are described separately in the nonpublic account trade schema."
+    },
+    {
+      "url": "https://www.okx.com/en-gb/help/okx-otc-structured-products-faq",
+      "published": "2026-05-26",
+      "updated": "2026-08-26",
+      "finding": "The issuer describes the OTC Fixed Coupon product as a separate VIP app offering, including an issuer relationship-manager route. No accepted note exhibit, client debit or final note credit is in the guide."
+    },
+    {
+      "url": "https://www.okx.com/en-sg/help/how-to-check-download-order-history-position-history-and-trading-history",
+      "updated": "2026-08-05",
+      "finding": "The documented ordinary trading export lists order and fee fields for spot or futures workflow. It makes no order-level guarantee about Fixed Coupon note barriers, observations or funding credits, and gives no signed example."
+    },
+    {
+      "url": "https://www.okx.com/en-sg/help/how-do-i-download-my-statements",
+      "updated": "2026-10-16",
+      "finding": "The funding and statement workflows require signing in. The public examples describe general wallet balance changes and do not identify a fixed-coupon credit."
+    }
+  ],
+  "executed_public_rfqs": {
+    "tr-multi": {
+      "url": "https://tr.okx.com/api/v5/rfq/public-trades?limit=100",
+      "status": 200,
+      "bytes": 28049,
+      "sha256": "c96531751f10a10cfa5e4e183d1a8ee603da741c08dbc3fc078446039df2eaff",
+      "code": "0",
+      "message": "",
+      "rows": 100,
+      "legs": 153,
+      "row_keys": [
+        "blockTdId",
+        "cTime",
+        "groupId",
+        "inverse",
+        "legs",
+        "strategy"
+      ],
+      "leg_keys": [
+        "instId",
+        "px",
+        "side",
+        "sz",
+        "tradeId"
+      ],
+      "instrument_count": 98,
+      "instrument_sample": [
+        "BTC-USD-261201-57000-P",
+        "BTC-USD-261201-57500-P",
+        "BTC-USD-261201-58500-P",
+        "BTC-USD-261201-59000-P",
+        "BTC-USD-261201-59500-C",
+        "BTC-USD-261201-59500-P",
+        "BTC-USD-261201-60500-P",
+        "BTC-USD-261201-61000-C",
+        "BTC-USD-261201-61500-C",
+        "BTC-USD-261201-62000-C",
+        "BTC-USD-261201-62500-C",
+        "BTC-USD-261202-56000-P"
+      ],
+      "range_utc": [
+        "2026-11-30T03:41:57.008000+00:00",
+        "2026-12-02T13:03:26.303000+00:00"
+      ],
+      "note_fields": [],
+      "file": "tr-multi.json",
+      "underlying_leg_counts": {
+        "ETH": 36,
+        "BTC": 117
+      },
+      "classification_counts": {
+        "CALL": 27,
+        "CUSTOM": 13,
+        "CALL_SPREAD": 14,
+        "PUT_SPREAD": 17,
+        "PUT": 22,
+        "COLLAR": 2,
+        "CALL_DIAGONAL": 2,
+        "STRADDLE": 1,
+        "STRANGLE": 1,
+        "PUT_DIAGONAL": 1
+      }
+    },
+    "www-multi": {
+      "url": "https://www.okx.com/api/v5/rfq/public-trades?limit=100",
+      "error": "<urlopen error timed out>"
+    },
+    "tr-btc-option": {
+      "url": "https://tr.okx.com/api/v5/public/block-trades?instId=BTC-USD-261225-60000-C&limit=20",
+      "status": 200,
+      "bytes": 526,
+      "sha256": "c1840cfec2249574e74e8b5be7334d95f75e5ded6715708756542d6a2b877943",
+      "code": "0",
+      "message": "",
+      "rows": 2,
+      "legs": 0,
+      "row_keys": [
+        "fillVol",
+        "fwdPx",
+        "groupId",
+        "idxPx",
+        "instId",
+        "markPx",
+        "px",
+        "side",
+        "sz",
+        "tradeId",
+        "ts"
+      ],
+      "leg_keys": [],
+      "instrument_count": 1,
+      "instrument_sample": [
+        "BTC-USD-261225-60000-C"
+      ],
+      "range_utc": [
+        "2026-11-19T21:10:58.352000+00:00",
+        "2026-11-22T04:45:54.401000+00:00"
+      ],
+      "note_fields": [],
+      "file": "tr-btc-option.json"
+    }
+  },
+  "scope": "Passive anonymous public execution records and issuer guidance only. The 100-group query is a bounded recent sample, not an exhaustive history or proof of whether clients traded these notes. Option premiums are trade prices and cannot identify a note coupon. The 13 CUSTOM groups also contain only option-form instrument IDs. No account or private endpoints were used.",
+  "required_evidence": "Dated signed or otherwise attributable issuer acceptance specifying exact KI or KO product type, investment amount, rates, barriers, observation and payment clocks, effective charges and precision, together with the matched fixing and credited or paid principal and coupon.",
+  "reviewed_date_utc": "2026-12-02"
+}
