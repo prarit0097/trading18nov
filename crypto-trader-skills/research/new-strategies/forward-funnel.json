@@ -1,0 +1,1476 @@
+{
+  "asof_utc": "2026-12-02T20:46:15+00:00",
+  "coincident_decision_clocks": 14,
+  "exact_duplicate_clocks": {},
+  "inference": "Adjacent decisions share 24 bars and one market session. No independent rate or expected waiting time estimated.",
+  "sources": {
+    "basket-v1/basket-forward.sqlite": {
+      "decisions": 14,
+      "identity": {
+        "cash": "136.80",
+        "collector": "d734c0f0604b4d0a43620d9578a804e50f7e058d0f4ccd471290ae2271e3d2d5",
+        "daily_loss": "0",
+        "endpoint": "https://cdn-ind.testnet.deltaex.org/v2",
+        "planner": "d7ffaa8de5461ba3b8f18ee8c8b2b03bf183814512e5abd5b4adc6feb5cee98d",
+        "rule": "751f24b9de56feeac3db15b0d0ec7060811da80d97aa94703fe63224822ce9a9",
+        "version": 1
+      },
+      "placement_receipts": 0,
+      "receipt_sha256": "8d6086fba4925fad5c4209d79fd2faa4859ee533480a11b95cf0a9730b4d38b0"
+    },
+    "round3/passive-forward-v1.sqlite": {
+      "decisions": 4,
+      "identity": {
+        "hashes": {
+          "passive_quotes": "e52eb1e06213429f1b276b5c9c6c767c0499bdbef4029e24004f6d0dba2b3fdb",
+          "passive_replay": "4f5ee25676a14e67463ba8412d56ff32229cd9f76f8a3faca716692cf472dcb7"
+        },
+        "venue": "https://cdn-ind.testnet.deltaex.org/v2",
+        "version": "round3-passive-forward-v1"
+      },
+      "placement_receipts": 3,
+      "receipt_sha256": "ed4459797e9bdd514324d2b3cbb68c82ebc0a79dff4f83a5330f2ea27fc480fa"
+    },
+    "round3/passive-forward-v2.sqlite": {
+      "decisions": 14,
+      "identity": {
+        "book_freshness": "round3_v2_bounded_update_age",
+        "hashes": {
+          "passive_quotes": "e52eb1e06213429f1b276b5c9c6c767c0499bdbef4029e24004f6d0dba2b3fdb",
+          "passive_replay": "4f5ee25676a14e67463ba8412d56ff32229cd9f76f8a3faca716692cf472dcb7"
+        },
+        "venue": "https://cdn-ind.testnet.deltaex.org/v2",
+        "version": "round3-passive-forward-v2"
+      },
+      "placement_receipts": 14,
+      "receipt_sha256": "38b20d792694443b14cb63bba6cad92576e5916a883b48716d2ec8852ee03aaa"
+    }
+  },
+  "studies": {
+    "R3": {
+      "all": {
+        "any_both_stages": 1,
+        "any_rule_raw_four": 1,
+        "by_rule": {
+          "peer_dip_bid": {
+            "both_stages": 1,
+            "decision_fresh_and_resting_four": 1,
+            "placement_four": 1,
+            "price_risk_eligible_legs": 23,
+            "price_risk_funding_four": 1,
+            "raw_four": 1,
+            "raw_legs": 27,
+            "stale_eligible_decision_legs": 3
+          },
+          "volume_node_recoil": {
+            "both_stages": 1,
+            "decision_fresh_and_resting_four": 1,
+            "placement_four": 1,
+            "price_risk_eligible_legs": 25,
+            "price_risk_funding_four": 1,
+            "raw_four": 1,
+            "raw_legs": 28,
+            "stale_eligible_decision_legs": 3
+          },
+          "wick_supply_offer": {
+            "both_stages": 0,
+            "decision_fresh_and_resting_four": 0,
+            "placement_four": 0,
+            "price_risk_eligible_legs": 11,
+            "price_risk_funding_four": 0,
+            "raw_four": 0,
+            "raw_legs": 13,
+            "stale_eligible_decision_legs": 0
+          }
+        },
+        "complete_timely": 2,
+        "decision_clocks": 18,
+        "fully_evaluable_funding_clear": 2,
+        "funding_clear": 15,
+        "missing_history_by_symbol": {
+          "ETHUSD": 1,
+          "SOLUSD": 10,
+          "XRPUSD": 11
+        },
+        "on_time": 17,
+        "placement_observed": 17,
+        "raw_four_rule_clocks": 2
+      },
+      "clocks": [
+        {
+          "complete_timely": false,
+          "funding": true,
+          "missing_history_symbols": [],
+          "on_time": false,
+          "placement_observed": false,
+          "rules": {
+            "peer_dip_bid": {
+              "both_stages": null,
+              "decision_fresh_and_resting_four": false,
+              "placement_four": null,
+              "price_risk_eligible_legs": 0,
+              "price_risk_funding_four": false,
+              "raw_four": false,
+              "raw_legs": 0,
+              "stale_eligible_decision_legs": 0
+            },
+            "volume_node_recoil": {
+              "both_stages": null,
+              "decision_fresh_and_resting_four": false,
+              "placement_four": null,
+              "price_risk_eligible_legs": 0,
+              "price_risk_funding_four": false,
+              "raw_four": false,
+              "raw_legs": 0,
+              "stale_eligible_decision_legs": 0
+            },
+            "wick_supply_offer": {
+              "both_stages": null,
+              "decision_fresh_and_resting_four": false,
+              "placement_four": null,
+              "price_risk_eligible_legs": 0,
+              "price_risk_funding_four": false,
+              "raw_four": false,
+              "raw_legs": 0,
+              "stale_eligible_decision_legs": 0
+            }
+          },
+          "seconds_to_decision": 201.493,
+          "slot": "2026-12-02T19:20:00+00:00",
+          "source": "round3/passive-forward-v1.sqlite",
+          "successor": false
+        },
+        {
+          "complete_timely": false,
+          "funding": true,
+          "missing_history_symbols": [
+            "SOLUSD",
+            "XRPUSD"
+          ],
+          "on_time": true,
+          "placement_observed": true,
+          "rules": {
+            "peer_dip_bid": {
+              "both_stages": false,
+              "decision_fresh_and_resting_four": false,
+              "placement_four": false,
+              "price_risk_eligible_legs": 2,
+              "price_risk_funding_four": false,
+              "raw_four": false,
+              "raw_legs": 2,
+              "stale_eligible_decision_legs": 1
+            },
+            "volume_node_recoil": {
+              "both_stages": false,
+              "decision_fresh_and_resting_four": false,
+              "placement_four": false,
+              "price_risk_eligible_legs": 2,
+              "price_risk_funding_four": false,
+              "raw_four": false,
+              "raw_legs": 2,
+              "stale_eligible_decision_legs": 1
+            },
+            "wick_supply_offer": {
+              "both_stages": false,
+              "decision_fresh_and_resting_four": false,
+              "placement_four": false,
+              "price_risk_eligible_legs": 0,
+              "price_risk_funding_four": false,
+              "raw_four": false,
+              "raw_legs": 0,
+              "stale_eligible_decision_legs": 0
+            }
+          },
+          "seconds_to_decision": 7.01,
+          "slot": "2026-12-02T19:25:00+00:00",
+          "source": "round3/passive-forward-v1.sqlite",
+          "successor": false
+        },
+        {
+          "complete_timely": false,
+          "funding": true,
+          "missing_history_symbols": [
+            "XRPUSD"
+          ],
+          "on_time": true,
+          "placement_observed": true,
+          "rules": {
+            "peer_dip_bid": {
+              "both_stages": false,
+              "decision_fresh_and_resting_four": false,
+              "placement_four": false,
+              "price_risk_eligible_legs": 2,
+              "price_risk_funding_four": false,
+              "raw_four": false,
+              "raw_legs": 2,
+              "stale_eligible_decision_legs": 1
+            },
+            "volume_node_recoil": {
+              "both_stages": false,
+              "decision_fresh_and_resting_four": false,
+              "placement_four": false,
+              "price_risk_eligible_legs": 2,
+              "price_risk_funding_four": false,
+              "raw_four": false,
+              "raw_legs": 2,
+              "stale_eligible_decision_legs": 1
+            },
+            "wick_supply_offer": {
+              "both_stages": false,
+              "decision_fresh_and_resting_four": false,
+              "placement_four": false,
+              "price_risk_eligible_legs": 0,
+              "price_risk_funding_four": false,
+              "raw_four": false,
+              "raw_legs": 0,
+              "stale_eligible_decision_legs": 0
+            }
+          },
+          "seconds_to_decision": 7.122,
+          "slot": "2026-12-02T19:30:00+00:00",
+          "source": "round3/passive-forward-v1.sqlite",
+          "successor": false
+        },
+        {
+          "complete_timely": false,
+          "funding": true,
+          "missing_history_symbols": [
+            "SOLUSD"
+          ],
+          "on_time": true,
+          "placement_observed": true,
+          "rules": {
+            "peer_dip_bid": {
+              "both_stages": false,
+              "decision_fresh_and_resting_four": false,
+              "placement_four": false,
+              "price_risk_eligible_legs": 2,
+              "price_risk_funding_four": false,
+              "raw_four": false,
+              "raw_legs": 2,
+              "stale_eligible_decision_legs": 1
+            },
+            "volume_node_recoil": {
+              "both_stages": false,
+              "decision_fresh_and_resting_four": false,
+              "placement_four": false,
+              "price_risk_eligible_legs": 2,
+              "price_risk_funding_four": false,
+              "raw_four": false,
+              "raw_legs": 2,
+              "stale_eligible_decision_legs": 1
+            },
+            "wick_supply_offer": {
+              "both_stages": false,
+              "decision_fresh_and_resting_four": false,
+              "placement_four": false,
+              "price_risk_eligible_legs": 0,
+              "price_risk_funding_four": false,
+              "raw_four": false,
+              "raw_legs": 0,
+              "stale_eligible_decision_legs": 0
+            }
+          },
+          "seconds_to_decision": 5.533,
+          "slot": "2026-12-02T19:35:00+00:00",
+          "source": "round3/passive-forward-v1.sqlite",
+          "successor": false
+        },
+        {
+          "complete_timely": true,
+          "funding": true,
+          "missing_history_symbols": [],
+          "on_time": true,
+          "placement_observed": true,
+          "rules": {
+            "peer_dip_bid": {
+              "both_stages": true,
+              "decision_fresh_and_resting_four": true,
+              "placement_four": true,
+              "price_risk_eligible_legs": 4,
+              "price_risk_funding_four": true,
+              "raw_four": true,
+              "raw_legs": 4,
+              "stale_eligible_decision_legs": 0
+            },
+            "volume_node_recoil": {
+              "both_stages": true,
+              "decision_fresh_and_resting_four": true,
+              "placement_four": true,
+              "price_risk_eligible_legs": 4,
+              "price_risk_funding_four": true,
+              "raw_four": true,
+              "raw_legs": 4,
+              "stale_eligible_decision_legs": 0
+            },
+            "wick_supply_offer": {
+              "both_stages": false,
+              "decision_fresh_and_resting_four": false,
+              "placement_four": false,
+              "price_risk_eligible_legs": 0,
+              "price_risk_funding_four": false,
+              "raw_four": false,
+              "raw_legs": 0,
+              "stale_eligible_decision_legs": 0
+            }
+          },
+          "seconds_to_decision": 5.926,
+          "slot": "2026-12-02T19:40:00+00:00",
+          "source": "round3/passive-forward-v2.sqlite",
+          "successor": false
+        },
+        {
+          "complete_timely": false,
+          "funding": true,
+          "missing_history_symbols": [
+            "SOLUSD"
+          ],
+          "on_time": true,
+          "placement_observed": true,
+          "rules": {
+            "peer_dip_bid": {
+              "both_stages": false,
+              "decision_fresh_and_resting_four": false,
+              "placement_four": false,
+              "price_risk_eligible_legs": 2,
+              "price_risk_funding_four": false,
+              "raw_four": false,
+              "raw_legs": 2,
+              "stale_eligible_decision_legs": 0
+            },
+            "volume_node_recoil": {
+              "both_stages": false,
+              "decision_fresh_and_resting_four": false,
+              "placement_four": false,
+              "price_risk_eligible_legs": 1,
+              "price_risk_funding_four": false,
+              "raw_four": false,
+              "raw_legs": 1,
+              "stale_eligible_decision_legs": 0
+            },
+            "wick_supply_offer": {
+              "both_stages": false,
+              "decision_fresh_and_resting_four": false,
+              "placement_four": false,
+              "price_risk_eligible_legs": 0,
+              "price_risk_funding_four": false,
+              "raw_four": false,
+              "raw_legs": 0,
+              "stale_eligible_decision_legs": 0
+            }
+          },
+          "seconds_to_decision": 5.617,
+          "slot": "2026-12-02T19:45:00+00:00",
+          "source": "round3/passive-forward-v2.sqlite",
+          "successor": false
+        },
+        {
+          "complete_timely": false,
+          "funding": false,
+          "missing_history_symbols": [
+            "SOLUSD",
+            "XRPUSD"
+          ],
+          "on_time": true,
+          "placement_observed": true,
+          "rules": {
+            "peer_dip_bid": {
+              "both_stages": false,
+              "decision_fresh_and_resting_four": false,
+              "placement_four": false,
+              "price_risk_eligible_legs": 0,
+              "price_risk_funding_four": false,
+              "raw_four": false,
+              "raw_legs": 2,
+              "stale_eligible_decision_legs": 0
+            },
+            "volume_node_recoil": {
+              "both_stages": false,
+              "decision_fresh_and_resting_four": false,
+              "placement_four": false,
+              "price_risk_eligible_legs": 0,
+              "price_risk_funding_four": false,
+              "raw_four": false,
+              "raw_legs": 1,
+              "stale_eligible_decision_legs": 0
+            },
+            "wick_supply_offer": {
+              "both_stages": false,
+              "decision_fresh_and_resting_four": false,
+              "placement_four": false,
+              "price_risk_eligible_legs": 0,
+              "price_risk_funding_four": false,
+              "raw_four": false,
+              "raw_legs": 1,
+              "stale_eligible_decision_legs": 0
+            }
+          },
+          "seconds_to_decision": 4.586,
+          "slot": "2026-12-02T19:50:00+00:00",
+          "source": "round3/passive-forward-v2.sqlite",
+          "successor": false
+        },
+        {
+          "complete_timely": false,
+          "funding": false,
+          "missing_history_symbols": [
+            "ETHUSD",
+            "SOLUSD"
+          ],
+          "on_time": true,
+          "placement_observed": true,
+          "rules": {
+            "peer_dip_bid": {
+              "both_stages": false,
+              "decision_fresh_and_resting_four": false,
+              "placement_four": false,
+              "price_risk_eligible_legs": 0,
+              "price_risk_funding_four": false,
+              "raw_four": false,
+              "raw_legs": 0,
+              "stale_eligible_decision_legs": 0
+            },
+            "volume_node_recoil": {
+              "both_stages": false,
+              "decision_fresh_and_resting_four": false,
+              "placement_four": false,
+              "price_risk_eligible_legs": 0,
+              "price_risk_funding_four": false,
+              "raw_four": false,
+              "raw_legs": 0,
+              "stale_eligible_decision_legs": 0
+            },
+            "wick_supply_offer": {
+              "both_stages": false,
+              "decision_fresh_and_resting_four": false,
+              "placement_four": false,
+              "price_risk_eligible_legs": 0,
+              "price_risk_funding_four": false,
+              "raw_four": false,
+              "raw_legs": 0,
+              "stale_eligible_decision_legs": 0
+            }
+          },
+          "seconds_to_decision": 4.746,
+          "slot": "2026-12-02T19:55:00+00:00",
+          "source": "round3/passive-forward-v2.sqlite",
+          "successor": false
+        },
+        {
+          "complete_timely": false,
+          "funding": false,
+          "missing_history_symbols": [
+            "XRPUSD"
+          ],
+          "on_time": true,
+          "placement_observed": true,
+          "rules": {
+            "peer_dip_bid": {
+              "both_stages": false,
+              "decision_fresh_and_resting_four": false,
+              "placement_four": false,
+              "price_risk_eligible_legs": 0,
+              "price_risk_funding_four": false,
+              "raw_four": false,
+              "raw_legs": 2,
+              "stale_eligible_decision_legs": 0
+            },
+            "volume_node_recoil": {
+              "both_stages": false,
+              "decision_fresh_and_resting_four": false,
+              "placement_four": false,
+              "price_risk_eligible_legs": 0,
+              "price_risk_funding_four": false,
+              "raw_four": false,
+              "raw_legs": 2,
+              "stale_eligible_decision_legs": 0
+            },
+            "wick_supply_offer": {
+              "both_stages": false,
+              "decision_fresh_and_resting_four": false,
+              "placement_four": false,
+              "price_risk_eligible_legs": 0,
+              "price_risk_funding_four": false,
+              "raw_four": false,
+              "raw_legs": 1,
+              "stale_eligible_decision_legs": 0
+            }
+          },
+          "seconds_to_decision": 5.996,
+          "slot": "2026-12-02T20:00:00+00:00",
+          "source": "round3/passive-forward-v2.sqlite",
+          "successor": false
+        },
+        {
+          "complete_timely": false,
+          "funding": true,
+          "missing_history_symbols": [
+            "SOLUSD",
+            "XRPUSD"
+          ],
+          "on_time": true,
+          "placement_observed": true,
+          "rules": {
+            "peer_dip_bid": {
+              "both_stages": false,
+              "decision_fresh_and_resting_four": false,
+              "placement_four": false,
+              "price_risk_eligible_legs": 2,
+              "price_risk_funding_four": false,
+              "raw_four": false,
+              "raw_legs": 2,
+              "stale_eligible_decision_legs": 0
+            },
+            "volume_node_recoil": {
+              "both_stages": false,
+              "decision_fresh_and_resting_four": false,
+              "placement_four": false,
+              "price_risk_eligible_legs": 2,
+              "price_risk_funding_four": false,
+              "raw_four": false,
+              "raw_legs": 2,
+              "stale_eligible_decision_legs": 0
+            },
+            "wick_supply_offer": {
+              "both_stages": false,
+              "decision_fresh_and_resting_four": false,
+              "placement_four": false,
+              "price_risk_eligible_legs": 1,
+              "price_risk_funding_four": false,
+              "raw_four": false,
+              "raw_legs": 1,
+              "stale_eligible_decision_legs": 0
+            }
+          },
+          "seconds_to_decision": 4.071,
+          "slot": "2026-12-02T20:05:00+00:00",
+          "source": "round3/passive-forward-v2.sqlite",
+          "successor": false
+        },
+        {
+          "complete_timely": false,
+          "funding": true,
+          "missing_history_symbols": [
+            "XRPUSD"
+          ],
+          "on_time": true,
+          "placement_observed": true,
+          "rules": {
+            "peer_dip_bid": {
+              "both_stages": false,
+              "decision_fresh_and_resting_four": false,
+              "placement_four": false,
+              "price_risk_eligible_legs": 2,
+              "price_risk_funding_four": false,
+              "raw_four": false,
+              "raw_legs": 2,
+              "stale_eligible_decision_legs": 0
+            },
+            "volume_node_recoil": {
+              "both_stages": false,
+              "decision_fresh_and_resting_four": false,
+              "placement_four": false,
+              "price_risk_eligible_legs": 2,
+              "price_risk_funding_four": false,
+              "raw_four": false,
+              "raw_legs": 2,
+              "stale_eligible_decision_legs": 0
+            },
+            "wick_supply_offer": {
+              "both_stages": false,
+              "decision_fresh_and_resting_four": false,
+              "placement_four": false,
+              "price_risk_eligible_legs": 2,
+              "price_risk_funding_four": false,
+              "raw_four": false,
+              "raw_legs": 2,
+              "stale_eligible_decision_legs": 0
+            }
+          },
+          "seconds_to_decision": 3.821,
+          "slot": "2026-12-02T20:10:00+00:00",
+          "source": "round3/passive-forward-v2.sqlite",
+          "successor": false
+        },
+        {
+          "complete_timely": false,
+          "funding": true,
+          "missing_history_symbols": [
+            "SOLUSD",
+            "XRPUSD"
+          ],
+          "on_time": true,
+          "placement_observed": true,
+          "rules": {
+            "peer_dip_bid": {
+              "both_stages": false,
+              "decision_fresh_and_resting_four": false,
+              "placement_four": false,
+              "price_risk_eligible_legs": 2,
+              "price_risk_funding_four": false,
+              "raw_four": false,
+              "raw_legs": 2,
+              "stale_eligible_decision_legs": 0
+            },
+            "volume_node_recoil": {
+              "both_stages": false,
+              "decision_fresh_and_resting_four": false,
+              "placement_four": false,
+              "price_risk_eligible_legs": 2,
+              "price_risk_funding_four": false,
+              "raw_four": false,
+              "raw_legs": 2,
+              "stale_eligible_decision_legs": 0
+            },
+            "wick_supply_offer": {
+              "both_stages": false,
+              "decision_fresh_and_resting_four": false,
+              "placement_four": false,
+              "price_risk_eligible_legs": 2,
+              "price_risk_funding_four": false,
+              "raw_four": false,
+              "raw_legs": 2,
+              "stale_eligible_decision_legs": 0
+            }
+          },
+          "seconds_to_decision": 4.687,
+          "slot": "2026-12-02T20:15:00+00:00",
+          "source": "round3/passive-forward-v2.sqlite",
+          "successor": false
+        },
+        {
+          "complete_timely": true,
+          "funding": true,
+          "missing_history_symbols": [],
+          "on_time": true,
+          "placement_observed": true,
+          "rules": {
+            "peer_dip_bid": {
+              "both_stages": false,
+              "decision_fresh_and_resting_four": false,
+              "placement_four": false,
+              "price_risk_eligible_legs": 2,
+              "price_risk_funding_four": false,
+              "raw_four": false,
+              "raw_legs": 2,
+              "stale_eligible_decision_legs": 0
+            },
+            "volume_node_recoil": {
+              "both_stages": false,
+              "decision_fresh_and_resting_four": false,
+              "placement_four": false,
+              "price_risk_eligible_legs": 2,
+              "price_risk_funding_four": false,
+              "raw_four": false,
+              "raw_legs": 2,
+              "stale_eligible_decision_legs": 0
+            },
+            "wick_supply_offer": {
+              "both_stages": false,
+              "decision_fresh_and_resting_four": false,
+              "placement_four": false,
+              "price_risk_eligible_legs": 1,
+              "price_risk_funding_four": false,
+              "raw_four": false,
+              "raw_legs": 1,
+              "stale_eligible_decision_legs": 0
+            }
+          },
+          "seconds_to_decision": 6.075,
+          "slot": "2026-12-02T20:20:00+00:00",
+          "source": "round3/passive-forward-v2.sqlite",
+          "successor": false
+        },
+        {
+          "complete_timely": false,
+          "funding": true,
+          "missing_history_symbols": [
+            "XRPUSD"
+          ],
+          "on_time": true,
+          "placement_observed": true,
+          "rules": {
+            "peer_dip_bid": {
+              "both_stages": false,
+              "decision_fresh_and_resting_four": false,
+              "placement_four": false,
+              "price_risk_eligible_legs": 2,
+              "price_risk_funding_four": false,
+              "raw_four": false,
+              "raw_legs": 2,
+              "stale_eligible_decision_legs": 0
+            },
+            "volume_node_recoil": {
+              "both_stages": false,
+              "decision_fresh_and_resting_four": false,
+              "placement_four": false,
+              "price_risk_eligible_legs": 2,
+              "price_risk_funding_four": false,
+              "raw_four": false,
+              "raw_legs": 2,
+              "stale_eligible_decision_legs": 0
+            },
+            "wick_supply_offer": {
+              "both_stages": false,
+              "decision_fresh_and_resting_four": false,
+              "placement_four": false,
+              "price_risk_eligible_legs": 0,
+              "price_risk_funding_four": false,
+              "raw_four": false,
+              "raw_legs": 0,
+              "stale_eligible_decision_legs": 0
+            }
+          },
+          "seconds_to_decision": 3.819,
+          "slot": "2026-12-02T20:25:00+00:00",
+          "source": "round3/passive-forward-v2.sqlite",
+          "successor": false
+        },
+        {
+          "complete_timely": false,
+          "funding": true,
+          "missing_history_symbols": [
+            "SOLUSD",
+            "XRPUSD"
+          ],
+          "on_time": true,
+          "placement_observed": true,
+          "rules": {
+            "peer_dip_bid": {
+              "both_stages": false,
+              "decision_fresh_and_resting_four": false,
+              "placement_four": false,
+              "price_risk_eligible_legs": 1,
+              "price_risk_funding_four": false,
+              "raw_four": false,
+              "raw_legs": 1,
+              "stale_eligible_decision_legs": 0
+            },
+            "volume_node_recoil": {
+              "both_stages": false,
+              "decision_fresh_and_resting_four": false,
+              "placement_four": false,
+              "price_risk_eligible_legs": 2,
+              "price_risk_funding_four": false,
+              "raw_four": false,
+              "raw_legs": 2,
+              "stale_eligible_decision_legs": 0
+            },
+            "wick_supply_offer": {
+              "both_stages": false,
+              "decision_fresh_and_resting_four": false,
+              "placement_four": false,
+              "price_risk_eligible_legs": 0,
+              "price_risk_funding_four": false,
+              "raw_four": false,
+              "raw_legs": 0,
+              "stale_eligible_decision_legs": 0
+            }
+          },
+          "seconds_to_decision": 8.167,
+          "slot": "2026-12-02T20:30:00+00:00",
+          "source": "round3/passive-forward-v2.sqlite",
+          "successor": false
+        },
+        {
+          "complete_timely": false,
+          "funding": true,
+          "missing_history_symbols": [
+            "SOLUSD"
+          ],
+          "on_time": true,
+          "placement_observed": true,
+          "rules": {
+            "peer_dip_bid": {
+              "both_stages": false,
+              "decision_fresh_and_resting_four": false,
+              "placement_four": false,
+              "price_risk_eligible_legs": 0,
+              "price_risk_funding_four": false,
+              "raw_four": false,
+              "raw_legs": 0,
+              "stale_eligible_decision_legs": 0
+            },
+            "volume_node_recoil": {
+              "both_stages": false,
+              "decision_fresh_and_resting_four": false,
+              "placement_four": false,
+              "price_risk_eligible_legs": 0,
+              "price_risk_funding_four": false,
+              "raw_four": false,
+              "raw_legs": 0,
+              "stale_eligible_decision_legs": 0
+            },
+            "wick_supply_offer": {
+              "both_stages": false,
+              "decision_fresh_and_resting_four": false,
+              "placement_four": false,
+              "price_risk_eligible_legs": 2,
+              "price_risk_funding_four": false,
+              "raw_four": false,
+              "raw_legs": 2,
+              "stale_eligible_decision_legs": 0
+            }
+          },
+          "seconds_to_decision": 3.554,
+          "slot": "2026-12-02T20:35:00+00:00",
+          "source": "round3/passive-forward-v2.sqlite",
+          "successor": false
+        },
+        {
+          "complete_timely": false,
+          "funding": true,
+          "missing_history_symbols": [
+            "SOLUSD",
+            "XRPUSD"
+          ],
+          "on_time": true,
+          "placement_observed": true,
+          "rules": {
+            "peer_dip_bid": {
+              "both_stages": false,
+              "decision_fresh_and_resting_four": false,
+              "placement_four": false,
+              "price_risk_eligible_legs": 0,
+              "price_risk_funding_four": false,
+              "raw_four": false,
+              "raw_legs": 0,
+              "stale_eligible_decision_legs": 0
+            },
+            "volume_node_recoil": {
+              "both_stages": false,
+              "decision_fresh_and_resting_four": false,
+              "placement_four": false,
+              "price_risk_eligible_legs": 1,
+              "price_risk_funding_four": false,
+              "raw_four": false,
+              "raw_legs": 1,
+              "stale_eligible_decision_legs": 0
+            },
+            "wick_supply_offer": {
+              "both_stages": false,
+              "decision_fresh_and_resting_four": false,
+              "placement_four": false,
+              "price_risk_eligible_legs": 2,
+              "price_risk_funding_four": false,
+              "raw_four": false,
+              "raw_legs": 2,
+              "stale_eligible_decision_legs": 0
+            }
+          },
+          "seconds_to_decision": 5.301,
+          "slot": "2026-12-02T20:40:00+00:00",
+          "source": "round3/passive-forward-v2.sqlite",
+          "successor": true
+        },
+        {
+          "complete_timely": false,
+          "funding": true,
+          "missing_history_symbols": [
+            "XRPUSD"
+          ],
+          "on_time": true,
+          "placement_observed": true,
+          "rules": {
+            "peer_dip_bid": {
+              "both_stages": false,
+              "decision_fresh_and_resting_four": false,
+              "placement_four": false,
+              "price_risk_eligible_legs": 0,
+              "price_risk_funding_four": false,
+              "raw_four": false,
+              "raw_legs": 0,
+              "stale_eligible_decision_legs": 0
+            },
+            "volume_node_recoil": {
+              "both_stages": false,
+              "decision_fresh_and_resting_four": false,
+              "placement_four": false,
+              "price_risk_eligible_legs": 1,
+              "price_risk_funding_four": false,
+              "raw_four": false,
+              "raw_legs": 1,
+              "stale_eligible_decision_legs": 0
+            },
+            "wick_supply_offer": {
+              "both_stages": false,
+              "decision_fresh_and_resting_four": false,
+              "placement_four": false,
+              "price_risk_eligible_legs": 1,
+              "price_risk_funding_four": false,
+              "raw_four": false,
+              "raw_legs": 1,
+              "stale_eligible_decision_legs": 0
+            }
+          },
+          "seconds_to_decision": 4.305,
+          "slot": "2026-12-02T20:45:00+00:00",
+          "source": "round3/passive-forward-v2.sqlite",
+          "successor": true
+        }
+      ],
+      "original": {
+        "any_both_stages": 1,
+        "any_rule_raw_four": 1,
+        "by_rule": {
+          "peer_dip_bid": {
+            "both_stages": 1,
+            "decision_fresh_and_resting_four": 1,
+            "placement_four": 1,
+            "price_risk_eligible_legs": 23,
+            "price_risk_funding_four": 1,
+            "raw_four": 1,
+            "raw_legs": 27,
+            "stale_eligible_decision_legs": 3
+          },
+          "volume_node_recoil": {
+            "both_stages": 1,
+            "decision_fresh_and_resting_four": 1,
+            "placement_four": 1,
+            "price_risk_eligible_legs": 23,
+            "price_risk_funding_four": 1,
+            "raw_four": 1,
+            "raw_legs": 26,
+            "stale_eligible_decision_legs": 3
+          },
+          "wick_supply_offer": {
+            "both_stages": 0,
+            "decision_fresh_and_resting_four": 0,
+            "placement_four": 0,
+            "price_risk_eligible_legs": 8,
+            "price_risk_funding_four": 0,
+            "raw_four": 0,
+            "raw_legs": 10,
+            "stale_eligible_decision_legs": 0
+          }
+        },
+        "complete_timely": 2,
+        "decision_clocks": 16,
+        "fully_evaluable_funding_clear": 2,
+        "funding_clear": 13,
+        "missing_history_by_symbol": {
+          "ETHUSD": 1,
+          "SOLUSD": 9,
+          "XRPUSD": 9
+        },
+        "on_time": 15,
+        "placement_observed": 15,
+        "raw_four_rule_clocks": 2
+      },
+      "successor": {
+        "any_both_stages": 0,
+        "any_rule_raw_four": 0,
+        "by_rule": {
+          "peer_dip_bid": {
+            "both_stages": 0,
+            "decision_fresh_and_resting_four": 0,
+            "placement_four": 0,
+            "price_risk_eligible_legs": 0,
+            "price_risk_funding_four": 0,
+            "raw_four": 0,
+            "raw_legs": 0,
+            "stale_eligible_decision_legs": 0
+          },
+          "volume_node_recoil": {
+            "both_stages": 0,
+            "decision_fresh_and_resting_four": 0,
+            "placement_four": 0,
+            "price_risk_eligible_legs": 2,
+            "price_risk_funding_four": 0,
+            "raw_four": 0,
+            "raw_legs": 2,
+            "stale_eligible_decision_legs": 0
+          },
+          "wick_supply_offer": {
+            "both_stages": 0,
+            "decision_fresh_and_resting_four": 0,
+            "placement_four": 0,
+            "price_risk_eligible_legs": 3,
+            "price_risk_funding_four": 0,
+            "raw_four": 0,
+            "raw_legs": 3,
+            "stale_eligible_decision_legs": 0
+          }
+        },
+        "complete_timely": 0,
+        "decision_clocks": 2,
+        "fully_evaluable_funding_clear": 0,
+        "funding_clear": 2,
+        "missing_history_by_symbol": {
+          "SOLUSD": 1,
+          "XRPUSD": 2
+        },
+        "on_time": 2,
+        "placement_observed": 2,
+        "raw_four_rule_clocks": 0
+      }
+    },
+    "R5": {
+      "all": {
+        "any_rule_raw_four": 0,
+        "complete_history": 14,
+        "decision_clocks": 14,
+        "evaluable_funding_clear": 5,
+        "fresh_all_four": 0,
+        "funding_and_four_fresh": 0,
+        "funding_clear": 11,
+        "inactive_by_symbol": {
+          "SOLUSD": 3,
+          "XRPUSD": 7
+        },
+        "on_time": 14,
+        "raw_four_rule_clocks": 0,
+        "signal_evaluable": 6,
+        "stale_book_veto_of_actual_signal": 0
+      },
+      "clocks": [
+        {
+          "complete_history": true,
+          "fresh_book_count": 1,
+          "funding": true,
+          "future_clock_symbols": [],
+          "latest_zero_volume_symbols": [],
+          "on_time": true,
+          "over_one_pct_basis": [],
+          "rules": {
+            "common_discount": {
+              "raw_four": false,
+              "status": "no_four_leg_signal"
+            },
+            "relative_rotation": {
+              "raw_four": false,
+              "status": "no_four_leg_signal"
+            },
+            "trend_breadth": {
+              "raw_four": false,
+              "status": "no_four_leg_signal"
+            }
+          },
+          "seconds_to_decision": 7.614,
+          "signal_evaluable": true,
+          "slot": "2026-12-02T19:40:00+00:00",
+          "source": "basket-v1/basket-forward.sqlite",
+          "successor": false
+        },
+        {
+          "complete_history": true,
+          "fresh_book_count": 1,
+          "funding": true,
+          "future_clock_symbols": [],
+          "latest_zero_volume_symbols": [],
+          "on_time": true,
+          "over_one_pct_basis": [],
+          "rules": {
+            "common_discount": {
+              "raw_four": false,
+              "status": "no_four_leg_signal"
+            },
+            "relative_rotation": {
+              "raw_four": false,
+              "status": "no_four_leg_signal"
+            },
+            "trend_breadth": {
+              "raw_four": false,
+              "status": "no_four_leg_signal"
+            }
+          },
+          "seconds_to_decision": 6.494,
+          "signal_evaluable": true,
+          "slot": "2026-12-02T19:45:00+00:00",
+          "source": "basket-v1/basket-forward.sqlite",
+          "successor": false
+        },
+        {
+          "complete_history": true,
+          "fresh_book_count": 3,
+          "funding": false,
+          "future_clock_symbols": [],
+          "latest_zero_volume_symbols": [],
+          "on_time": true,
+          "over_one_pct_basis": [],
+          "rules": {
+            "common_discount": {
+              "raw_four": false,
+              "status": "no_four_leg_signal"
+            },
+            "relative_rotation": {
+              "raw_four": false,
+              "status": "no_four_leg_signal"
+            },
+            "trend_breadth": {
+              "raw_four": false,
+              "status": "no_four_leg_signal"
+            }
+          },
+          "seconds_to_decision": 4.953,
+          "signal_evaluable": true,
+          "slot": "2026-12-02T19:50:00+00:00",
+          "source": "basket-v1/basket-forward.sqlite",
+          "successor": false
+        },
+        {
+          "complete_history": true,
+          "fresh_book_count": 0,
+          "funding": false,
+          "future_clock_symbols": [],
+          "latest_zero_volume_symbols": [
+            "SOLUSD"
+          ],
+          "on_time": true,
+          "over_one_pct_basis": [],
+          "rules": {
+            "common_discount": {
+              "raw_four": false,
+              "status": "no_four_leg_signal"
+            },
+            "relative_rotation": {
+              "raw_four": false,
+              "status": "no_four_leg_signal"
+            },
+            "trend_breadth": {
+              "raw_four": false,
+              "status": "no_four_leg_signal"
+            }
+          },
+          "seconds_to_decision": 5.637,
+          "signal_evaluable": false,
+          "slot": "2026-12-02T19:55:00+00:00",
+          "source": "basket-v1/basket-forward.sqlite",
+          "successor": false
+        },
+        {
+          "complete_history": true,
+          "fresh_book_count": 2,
+          "funding": false,
+          "future_clock_symbols": [],
+          "latest_zero_volume_symbols": [
+            "XRPUSD"
+          ],
+          "on_time": true,
+          "over_one_pct_basis": [],
+          "rules": {
+            "common_discount": {
+              "raw_four": false,
+              "status": "no_four_leg_signal"
+            },
+            "relative_rotation": {
+              "raw_four": false,
+              "status": "no_four_leg_signal"
+            },
+            "trend_breadth": {
+              "raw_four": false,
+              "status": "no_four_leg_signal"
+            }
+          },
+          "seconds_to_decision": 7.235,
+          "signal_evaluable": false,
+          "slot": "2026-12-02T20:00:00+00:00",
+          "source": "basket-v1/basket-forward.sqlite",
+          "successor": false
+        },
+        {
+          "complete_history": true,
+          "fresh_book_count": 0,
+          "funding": true,
+          "future_clock_symbols": [],
+          "latest_zero_volume_symbols": [],
+          "on_time": true,
+          "over_one_pct_basis": [],
+          "rules": {
+            "common_discount": {
+              "raw_four": false,
+              "status": "no_four_leg_signal"
+            },
+            "relative_rotation": {
+              "raw_four": false,
+              "status": "no_four_leg_signal"
+            },
+            "trend_breadth": {
+              "raw_four": false,
+              "status": "no_four_leg_signal"
+            }
+          },
+          "seconds_to_decision": 5.01,
+          "signal_evaluable": true,
+          "slot": "2026-12-02T20:05:00+00:00",
+          "source": "basket-v1/basket-forward.sqlite",
+          "successor": false
+        },
+        {
+          "complete_history": true,
+          "fresh_book_count": 0,
+          "funding": true,
+          "future_clock_symbols": [],
+          "latest_zero_volume_symbols": [
+            "XRPUSD"
+          ],
+          "on_time": true,
+          "over_one_pct_basis": [],
+          "rules": {
+            "common_discount": {
+              "raw_four": false,
+              "status": "no_four_leg_signal"
+            },
+            "relative_rotation": {
+              "raw_four": false,
+              "status": "no_four_leg_signal"
+            },
+            "trend_breadth": {
+              "raw_four": false,
+              "status": "no_four_leg_signal"
+            }
+          },
+          "seconds_to_decision": 6.699,
+          "signal_evaluable": false,
+          "slot": "2026-12-02T20:10:00+00:00",
+          "source": "basket-v1/basket-forward.sqlite",
+          "successor": false
+        },
+        {
+          "complete_history": true,
+          "fresh_book_count": 3,
+          "funding": true,
+          "future_clock_symbols": [],
+          "latest_zero_volume_symbols": [
+            "SOLUSD",
+            "XRPUSD"
+          ],
+          "on_time": true,
+          "over_one_pct_basis": [],
+          "rules": {
+            "common_discount": {
+              "raw_four": false,
+              "status": "no_four_leg_signal"
+            },
+            "relative_rotation": {
+              "raw_four": false,
+              "status": "no_four_leg_signal"
+            },
+            "trend_breadth": {
+              "raw_four": false,
+              "status": "no_four_leg_signal"
+            }
+          },
+          "seconds_to_decision": 5.215,
+          "signal_evaluable": false,
+          "slot": "2026-12-02T20:15:00+00:00",
+          "source": "basket-v1/basket-forward.sqlite",
+          "successor": false
+        },
+        {
+          "complete_history": true,
+          "fresh_book_count": 1,
+          "funding": true,
+          "future_clock_symbols": [],
+          "latest_zero_volume_symbols": [
+            "XRPUSD"
+          ],
+          "on_time": true,
+          "over_one_pct_basis": [],
+          "rules": {
+            "common_discount": {
+              "raw_four": false,
+              "status": "no_four_leg_signal"
+            },
+            "relative_rotation": {
+              "raw_four": false,
+              "status": "no_four_leg_signal"
+            },
+            "trend_breadth": {
+              "raw_four": false,
+              "status": "no_four_leg_signal"
+            }
+          },
+          "seconds_to_decision": 7.4,
+          "signal_evaluable": false,
+          "slot": "2026-12-02T20:20:00+00:00",
+          "source": "basket-v1/basket-forward.sqlite",
+          "successor": false
+        },
+        {
+          "complete_history": true,
+          "fresh_book_count": 3,
+          "funding": true,
+          "future_clock_symbols": [],
+          "latest_zero_volume_symbols": [
+            "XRPUSD"
+          ],
+          "on_time": true,
+          "over_one_pct_basis": [],
+          "rules": {
+            "common_discount": {
+              "raw_four": false,
+              "status": "no_four_leg_signal"
+            },
+            "relative_rotation": {
+              "raw_four": false,
+              "status": "no_four_leg_signal"
+            },
+            "trend_breadth": {
+              "raw_four": false,
+              "status": "no_four_leg_signal"
+            }
+          },
+          "seconds_to_decision": 4.712,
+          "signal_evaluable": false,
+          "slot": "2026-12-02T20:25:00+00:00",
+          "source": "basket-v1/basket-forward.sqlite",
+          "successor": false
+        },
+        {
+          "complete_history": true,
+          "fresh_book_count": 1,
+          "funding": true,
+          "future_clock_symbols": [],
+          "latest_zero_volume_symbols": [
+            "XRPUSD"
+          ],
+          "on_time": true,
+          "over_one_pct_basis": [],
+          "rules": {
+            "common_discount": {
+              "raw_four": false,
+              "status": "no_four_leg_signal"
+            },
+            "relative_rotation": {
+              "raw_four": false,
+              "status": "no_four_leg_signal"
+            },
+            "trend_breadth": {
+              "raw_four": false,
+              "status": "no_four_leg_signal"
+            }
+          },
+          "seconds_to_decision": 8.172,
+          "signal_evaluable": false,
+          "slot": "2026-12-02T20:30:00+00:00",
+          "source": "basket-v1/basket-forward.sqlite",
+          "successor": false
+        },
+        {
+          "complete_history": true,
+          "fresh_book_count": 2,
+          "funding": true,
+          "future_clock_symbols": [],
+          "latest_zero_volume_symbols": [],
+          "on_time": true,
+          "over_one_pct_basis": [],
+          "rules": {
+            "common_discount": {
+              "raw_four": false,
+              "status": "no_four_leg_signal"
+            },
+            "relative_rotation": {
+              "raw_four": false,
+              "status": "no_four_leg_signal"
+            },
+            "trend_breadth": {
+              "raw_four": false,
+              "status": "no_four_leg_signal"
+            }
+          },
+          "seconds_to_decision": 4.834,
+          "signal_evaluable": true,
+          "slot": "2026-12-02T20:35:00+00:00",
+          "source": "basket-v1/basket-forward.sqlite",
+          "successor": false
+        },
+        {
+          "complete_history": true,
+          "fresh_book_count": 2,
+          "funding": true,
+          "future_clock_symbols": [],
+          "latest_zero_volume_symbols": [],
+          "on_time": true,
+          "over_one_pct_basis": [],
+          "rules": {
+            "common_discount": {
+              "raw_four": false,
+              "status": "no_four_leg_signal"
+            },
+            "relative_rotation": {
+              "raw_four": false,
+              "status": "no_four_leg_signal"
+            },
+            "trend_breadth": {
+              "raw_four": false,
+              "status": "no_four_leg_signal"
+            }
+          },
+          "seconds_to_decision": 5.904,
+          "signal_evaluable": true,
+          "slot": "2026-12-02T20:40:00+00:00",
+          "source": "basket-v1/basket-forward.sqlite",
+          "successor": true
+        },
+        {
+          "complete_history": true,
+          "fresh_book_count": 3,
+          "funding": true,
+          "future_clock_symbols": [],
+          "latest_zero_volume_symbols": [
+            "SOLUSD",
+            "XRPUSD"
+          ],
+          "on_time": true,
+          "over_one_pct_basis": [],
+          "rules": {
+            "common_discount": {
+              "raw_four": false,
+              "status": "no_four_leg_signal"
+            },
+            "relative_rotation": {
+              "raw_four": false,
+              "status": "no_four_leg_signal"
+            },
+            "trend_breadth": {
+              "raw_four": false,
+              "status": "no_four_leg_signal"
+            }
+          },
+          "seconds_to_decision": 5.97,
+          "signal_evaluable": false,
+          "slot": "2026-12-02T20:45:00+00:00",
+          "source": "basket-v1/basket-forward.sqlite",
+          "successor": true
+        }
+      ],
+      "original": {
+        "any_rule_raw_four": 0,
+        "complete_history": 12,
+        "decision_clocks": 12,
+        "evaluable_funding_clear": 4,
+        "fresh_all_four": 0,
+        "funding_and_four_fresh": 0,
+        "funding_clear": 9,
+        "inactive_by_symbol": {
+          "SOLUSD": 2,
+          "XRPUSD": 6
+        },
+        "on_time": 12,
+        "raw_four_rule_clocks": 0,
+        "signal_evaluable": 5,
+        "stale_book_veto_of_actual_signal": 0
+      },
+      "successor": {
+        "any_rule_raw_four": 0,
+        "complete_history": 2,
+        "decision_clocks": 2,
+        "evaluable_funding_clear": 1,
+        "fresh_all_four": 0,
+        "funding_and_four_fresh": 0,
+        "funding_clear": 2,
+        "inactive_by_symbol": {
+          "SOLUSD": 1,
+          "XRPUSD": 1
+        },
+        "on_time": 2,
+        "raw_four_rule_clocks": 0,
+        "signal_evaluable": 1,
+        "stale_book_veto_of_actual_signal": 0
+      }
+    }
+  },
+  "successor_first_slot": "2026-12-02T20:40:00+00:00",
+  "union_decision_clocks": 18
+}
