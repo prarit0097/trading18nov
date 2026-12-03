@@ -1,5 +1,9 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · Direct USD spot feeds verified across 300 original clocks
+
+The two public venues acknowledged both products and the recorder terminated normally at 20:57:03 UTC after 57,603 callbacks. All 300 scheduled clocks carried four locally fresh two-sided observations with causal exchange-event timestamps. Coinbase timestamps its matched trades, so these attestations do not prove the age of a separately updated book. Four clocks lacked a certified ten-second lookback. Across the remaining 296, the largest robust common same-direction Coinbase movement was 16.397 bp. The best size-proven common cross-venue gaps were +0.7443 bp for short Kraken/long Coinbase and −2.7893 bp in the other direction. Against the frozen 26.7 bp hurdle there were zero offers. The independent raw and portable replays reproduced coverage and screening. No subsequent ten-minute returns, Delta liquidity or account fills were measured. No collector remains active. [Direct quote results](direct_bbo_readout.md)
+
 ## December 4 · Market tests and actual IOC results added to the research workbook
 
 The twenty-first worksheet includes the exact two aggregate windows, five retrospective same-roster observations, archive coverage and pilot missingness, retarget, option expiry, oracle, grid, #5364, #2078 and #5068. It distinguishes actual Trade 1 IOC fees from a mechanical same-fill subtraction and from synthetic settlement checks. The original three consensus clocks were already on the twentieth worksheet. All twenty preceding worksheets and their relationships matched original ZIP bytes. The new sheet's 201 numeric fields and 15 evidence links were verified, and unavailable/nonapplicable outcomes remain blank. No claims about the still-running direct source capture. Workbook SHA-256 5ab71d81a79a847ab1ea3dc87adaac7b0b83eb5a1ccaba86cbd15f469ae54dec. [Research workbook](strategy-research.xlsx)

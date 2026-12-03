@@ -2,6 +2,8 @@
 
 **Maqsad:** `stratergies.xlsx` ke historical tests aur `trade1.xlsx` ke actual demo fills se teen naye trading rules banana, phir dekhna ki kya woh alag market periods mein fees, execution costs aur risk ke baad profit repeat kar sakte hain. Ab tak **0/3 strategies** ne yeh Delta demo par prove kiya hai. Market mein har private strategy ka pata lagana mumkin nahi hai. Isliye originality ka record hamare catalogue, dated rules aur implementation ke against hai.
 
+**4 December 2026 · Coinbase aur Kraken ka live public source check close hua.** 57,603 callbacks se saare 300 registered clocks par chaar BTC/ETH USD quote streams verify hue. 296 clocks par ten-second lookback available tha. Best joint signed move 16.397 bps thi aur best size-verified venue gap 0.7443 bps, 26.7 bps hurdle se kam. Zero setups qualify hue. Raw aur portable audits match hue, collector deadline par band hua, aur koi order nahi laga. [Direct quote study](crypto-trader-skills/research/new-strategies/direct_bbo_readout.md)
+
 **4 December 2026 · Research workbook ka 21va tab save aur verify hua.** Market tests and IOC outcomes mein latest public replay studies, actual historical IOC fee evidence aur offline fixture results hain. Nayi sheet ke 201 numeric values aur 15 source links verify hue. Purani 20 sheets aur unki relationships byte-for-byte match hui. Abhi jo direct public feed run ho raha hai uska terminal result is version mein pending hai. [Research workbook](crypto-trader-skills/research/new-strategies/strategy-research.xlsx)
 
 **4 December 2026 · Coinbase aur Kraken ka chhota public quote check register hua.** 20:52 se 20:56:59 UTC tak 300 original clocks par BTC/ETH USD quotes ko compare karna hai. Recent local receipt aur exchange quote ki proven age separately measure hongi. Iska scope market data readiness hai. [Registered source check](crypto-trader-skills/research/new-strategies/direct_bbo_protocol.md)
@@ -496,6 +498,10 @@ Demo drawdown is the largest drop from peak cumulative net P&L including the zer
 <summary>Delta demo strategy research · 3 December 2026 IST</summary>
 
 Original file · [campaign-checkpoint.md](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md)
+
+#### December 4 · Direct USD spot feeds verified across 300 original clocks
+
+The two public venues acknowledged both products and the recorder terminated normally at 20:57:03 UTC after 57,603 callbacks. All 300 scheduled clocks carried four locally fresh two-sided observations with causal exchange-event timestamps. Coinbase timestamps its matched trades, so these attestations do not prove the age of a separately updated book. Four clocks lacked a certified ten-second lookback. Across the remaining 296, the largest robust common same-direction Coinbase movement was 16.397 bp. The best size-proven common cross-venue gaps were +0.7443 bp for short Kraken/long Coinbase and −2.7893 bp in the other direction. Against the frozen 26.7 bp hurdle there were zero offers. The independent raw and portable replays reproduced coverage and screening. No subsequent ten-minute returns, Delta liquidity or account fills were measured. No collector remains active. [Direct quote results](crypto-trader-skills/research/new-strategies/direct_bbo_readout.md)
 
 #### December 4 · Market tests and actual IOC results added to the research workbook
 
@@ -2111,6 +2117,35 @@ Original file · [depth_replenishment_0345.md](crypto-trader-skills/research/new
 The strict wall-clock sensitivity admitted zero of four entry books. For all 16 selected receipts the exchange publication timestamp was **112.748–117.678 ms later** than the local receipt clock. Displayed size exceeded the required three contracts on both sides throughout the selected snapshots. An actual order execution would require additional evidence.
 
 The portable extract includes the original capture-start record and all 192 consecutive public tape records numbered 17,032 through 17,223. It spans both edges of the four sampling windows. Its original compressed stream prefix contained 726,426 bytes with SHA-256 `0705b2cc01cc7fe764a58d220a603862429b553a255b9282ea89f79a708c6955`. Running `python -B depth_replenishment_0345_check.py` checks wall and monotonic receipt order, reconstructs the selections, recalculates the features, and verifies strict-clock failure. The independent calculation and the registered scorer agreed on both outcomes. [Independent verifier](crypto-trader-skills/research/new-strategies/depth_replenishment_0345_check.py) · [Registered scorer](crypto-trader-skills/research/new-strategies/depth_replenishment.py)
+
+</details>
+
+<details>
+<summary>Fresh BTC and ETH dollar quotes were available on both exchanges</summary>
+
+Original file · [direct_bbo_readout.md](crypto-trader-skills/research/new-strategies/direct_bbo_readout.md)
+
+On December 3, 2026 we observed fresh BTC/USD and ETH/USD quotes from Coinbase and Kraken at **all 300 registered one-second decisions**, from 20:52:00 through 20:56:59 UTC. The strategy's ten-second direction was measurable at 296 decisions. Zero qualified. The largest conservative same-direction move shared by BTC and ETH on Coinbase was **16.40 basis points**, below the registered 26.7 basis point hurdle. The first four decisions lacked an earlier clock calibration for their ten-second comparison. [Registration](crypto-trader-skills/research/new-strategies/direct_bbo_protocol.md)
+
+| Price or size check | Decisions with both requested quantities | Best spread shared by both coins | Above 26.7 bp |
+|---|---:|---:|---:|
+| Buy Kraken ask and sell Coinbase bid | 50 / 300 | −2.7893 bp | 0 |
+| Buy Coinbase ask and sell Kraken bid | 53 / 300 | +0.7443 bp | 0 |
+
+These are quoted cross-venue spreads before fees and transfer costs, requiring 0.003 BTC and 0.03 ETH on both sides for every quote that could have been latest. A failed size check means the clock bounds could not guarantee the requested depth on both coins. Even setting aside the direction requirement, neither orientation showed enough joint quoted room. This five-minute sample provides no estimate of a ten-minute return, lifetime win probability or fill on Delta. [Decision results](crypto-trader-skills/research/new-strategies/direct_bbo_results.json.gz)
+
+| Public channel | Timestamped quote updates recorded | Decisions with event chronology / 300 |
+|---|---:|---:|
+| Coinbase BTC | 23,549 | 300 |
+| Coinbase ETH | 3,023 | 300 |
+| Kraken BTC | 17,114 | 300 |
+| Kraken ETH | 13,599 | 300 |
+
+Both venues acknowledged both products. Coinbase publishes best bid and ask with match events and can batch cascading matches. Its timestamp establishes the timing of a market match with a bundled quote; the time of the last order-book change remains unknown. Kraken explicitly confirmed its best-bid/offer-change trigger and supplied the ticker data timestamp. The results establish what this observer could see, subject to exchange time attribution, two clock providers, 500 ppm drift and millisecond callback resolution. They cannot establish which venue's matching engine first moved. [Coinbase feed semantics](https://docs.cdp.coinbase.com/exchange/websocket-feed/channels) · [Kraken feed semantics](https://docs.kraken.com/exchange/api-reference/spot-websocket-v2/ticker)
+
+The capture ended at its registered deadline, with five two-provider clock rounds, 57,603 recorder events and a 25,755,289-byte public callback log. The log records decoded JSON messages and the order in which the callback recorder processed them. Its SHA-256 is `e5b058a84592327966242eba2eb64e022ee5694b3f451bcf5ee63eea777740fe`. The compact inputs retain every quote that could be selected by the frozen time rule, adjacent excluded observations, the complete-stream counts and hashes, feed controls, and original clock replies. All 300 classifications matched a second implementation run against the full callback log. [Portable evidence](crypto-trader-skills/research/new-strategies/direct_bbo_inputs.json.gz) · [Verification](crypto-trader-skills/research/new-strategies/direct_bbo_checks.py)
+
+Run `python -B direct_bbo_checks.py` in this directory to reproduce the portable checks. Add `--raw` to independently rescore against the original callback log on the recording machine. `python -B direct_bbo_replay.py` compares the published decisions against a fresh replay. The historical archive attempt has separate coverage and provenance. [Historical source check](crypto-trader-skills/research/new-strategies/dual_venue_quote_readout.md)
 
 </details>
 
@@ -8969,7 +9004,7 @@ At t−60 native close check the same four instruments again, side-aware planned
 Neeche har tracked public research file ki entry hai. Ek hi strategy ke source rule, script, tests aur results ko filename se milaya ja sakta hai. Badi raw files, private account journals aur credentials local rehte hain.
 
 <details>
-<summary>Implementation and verification (520 files)</summary>
+<summary>Implementation and verification (522 files)</summary>
 
 - [absorption.py](crypto-trader-skills/research/new-strategies/absorption.py)
 - [abstention_books.py](crypto-trader-skills/research/new-strategies/abstention_books.py)
@@ -9087,6 +9122,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [depth_replenishment_capture.mjs](crypto-trader-skills/research/new-strategies/depth_replenishment_capture.mjs)
 - [depth_replenishment_checks.py](crypto-trader-skills/research/new-strategies/depth_replenishment_checks.py)
 - [direct_bbo_capture.py](crypto-trader-skills/research/new-strategies/direct_bbo_capture.py)
+- [direct_bbo_checks.py](crypto-trader-skills/research/new-strategies/direct_bbo_checks.py)
+- [direct_bbo_replay.py](crypto-trader-skills/research/new-strategies/direct_bbo_replay.py)
 - [direct_bbo_socket.mjs](crypto-trader-skills/research/new-strategies/direct_bbo_socket.mjs)
 - [dollar_anchor.py](crypto-trader-skills/research/new-strategies/dollar_anchor.py)
 - [dollar_anchor_checks.py](crypto-trader-skills/research/new-strategies/dollar_anchor_checks.py)
@@ -9495,7 +9532,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Registered schedules, public observations and results (588 files)</summary>
+<summary>Registered schedules, public observations and results (590 files)</summary>
 
 - [.gitattributes](crypto-trader-skills/research/new-strategies/.gitattributes)
 - [abstention_inputs.json.gz](crypto-trader-skills/research/new-strategies/abstention_inputs.json.gz)
@@ -9627,6 +9664,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [depth_replenishment_final_evidence.json](crypto-trader-skills/research/new-strategies/depth_replenishment_final_evidence.json)
 - [depth_replenishment_final_results.json](crypto-trader-skills/research/new-strategies/depth_replenishment_final_results.json)
 - [depth_replenishment_first.json](crypto-trader-skills/research/new-strategies/depth_replenishment_first.json)
+- [direct_bbo_inputs.json.gz](crypto-trader-skills/research/new-strategies/direct_bbo_inputs.json.gz)
+- [direct_bbo_results.json.gz](crypto-trader-skills/research/new-strategies/direct_bbo_results.json.gz)
 - [dollar_anchor_inputs.json.gz](crypto-trader-skills/research/new-strategies/dollar_anchor_inputs.json.gz)
 - [dollar_anchor_markets.json.gz](crypto-trader-skills/research/new-strategies/dollar_anchor_markets.json.gz)
 - [dollar_anchor_results.json.gz](crypto-trader-skills/research/new-strategies/dollar_anchor_results.json.gz)
@@ -10089,7 +10128,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Research notes (351 files)</summary>
+<summary>Research notes (352 files)</summary>
 
 - [abstention_protocol.md](crypto-trader-skills/research/new-strategies/abstention_protocol.md)
 - [account_edge_protocol.md](crypto-trader-skills/research/new-strategies/account_edge_protocol.md)
@@ -10169,6 +10208,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [depth_replenishment_0345.md](crypto-trader-skills/research/new-strategies/depth_replenishment_0345.md)
 - [depth_replenishment_protocol.md](crypto-trader-skills/research/new-strategies/depth_replenishment_protocol.md)
 - [direct_bbo_protocol.md](crypto-trader-skills/research/new-strategies/direct_bbo_protocol.md)
+- [direct_bbo_readout.md](crypto-trader-skills/research/new-strategies/direct_bbo_readout.md)
 - [dollar_anchor_protocol.md](crypto-trader-skills/research/new-strategies/dollar_anchor_protocol.md)
 - [dollar_anchor_readout.md](crypto-trader-skills/research/new-strategies/dollar_anchor_readout.md)
 - [dual_cross_protocol.md](crypto-trader-skills/research/new-strategies/dual_cross_protocol.md)
@@ -10456,8 +10496,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 
 Tracked research code, public results, workbook sources aur workbook audit ke staged Git versions ka combined fingerprint. Kisi tracked source ke content mein change par journal refresh hota hai.
 
-<!-- strategy-evidence-sha256: 56d91458f95a98ca700abf1ee32d65faee51fcda35aa401febcada6436490938 -->
-SHA-256 · `56d91458f95a98ca700abf1ee32d65faee51fcda35aa401febcada6436490938`
+<!-- strategy-evidence-sha256: 944fa132b9221b41cd5152f9204d4326400b5a8b4a236480c97074806b2c7296 -->
+SHA-256 · `944fa132b9221b41cd5152f9204d4326400b5a8b4a236480c97074806b2c7296`
 
 ### Workbook fingerprints
 
