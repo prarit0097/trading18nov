@@ -1,0 +1,12 @@
+# Did larger BTC taker prints predict the next ten-minute move?
+
+In 20 historical days, the two groups of BTC prints repeatedly disagreed in the same direction and the price confirmed the larger group at only **9 of 1,440** scheduled decision times. Following the larger prints produced one profitable basket among eight priceable four-coin baskets on Delta India production candles, with combined modeled net **−$7.62589**. One further production basket had an unknown exit. Only one testnet basket could be priced. It gained $0.11734 at base costs and lost $0.29649 at stressed costs. This is insufficient to place a demo order for this rule. [Frozen design](btc_print_protocol.md) · [Results and decisions](btc_print_results.json.gz)
+
+| Historical block | Signals, long / short | Demo model | Production model | Production net at 1.5× costs |
+|---|---:|---|---|---:|
+| November 11–20 | 4 / 1 | 1/1 profitable, +$0.11734; three insufficient entries and one inactive prior minute | 0/5 profitable, −$6.17967 | −$8.39951 |
+| November 22–December 1 | 2 / 2 | Four inactive prior minutes, zero entries | 1/3 profitable, −$1.44622 on the settled subset; fourth exit unknown | −$2.64887 on the three |
+
+The complete first production account lost $6.17967. Its matched all-long and reversed alternatives lost $7.00527 and $2.69967. On the three priced second-period clocks, all-long earned $0.11738 and reverse lost $3.36442. Combining the eight priced baskets does not recover the censored terminal account result. All nine four-coin mark-price endpoints were available on both venues. The candidate generated two positive testnet reference outcomes and one positive production reference outcome. Their combined modeled costs and returns are distinct from actual account P&L. [Portable price evidence](btc_print_markets.json.gz)
+
+The signal used Binance USD-M BTCUSDT aggregate trade price, quantity and buyer-maker flag. It compared aggressive dollar turnover in records of at least one BTC versus smaller records in two consecutive two-minute intervals. At least one full minute separated the final features from the proposed Delta entry. An independent program read **42,425,710** aggregate records from 20 checksum-verified ZIPs, reproduced all **28,800** UTC minute summaries and nine side assignments, and checked outcome arithmetic and missing-data handling. [Original archive conventions](https://github.com/binance/binance-public-data#usd-m-futures) · [Portable minute summaries](btc_print_flow.json.gz) · [Independent replay](btc_print_checks_results.json)
