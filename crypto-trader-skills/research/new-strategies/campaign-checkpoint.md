@@ -1,5 +1,9 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · First prospective quote-phase replication
+
+The original registration and UTC calibration were independently checked 83.79 seconds before the 19:25–19:26 UTC segment. All 60 scheduled seconds were priceable for the availability assessment. A flexible four-coin roster cleared the same quote and modeled risk gates in 7/24 seconds at phases 3 and 4, versus 0/36 at phases 0–2. Four of those opportunities were phase 3 and three phase 4. Each was DOGE/ETH/SOL/XRP. The fixed roster did not qualify. Phase was consistent with the earlier depth sample, but readiness was much less frequent. This is same-session quote validation, not a trading signal, fill, or forward return. The second frozen segment remains pending. [Per-second replication](sweep_depth_phase_result_1.json.gz) · [Replay](sweep_depth_phase_replay.py)
+
 ## December 4 · Native quote timing explains part of four-coin availability
 
 The [clock census](sweep_depth_operational_room.json.gz) replays 106 calibrated whole seconds around each original entry using the same 3-second freshness, displayed depth, tick, spread, marks, risk and margin checks. There were 49 and 48 seconds with four valid books and marks. Each sample had 40 seconds with at least one flexible four-coin roster feasible under modeled risk. All 80 relied on DOGE/ETH/SOL/XRP, none used the fixed BTC/ETH/SOL/XRP roster, and consecutive runs never exceeded two seconds. All admissions in the flexible quote-readiness diagnostic fell at seconds 3 or 4 modulo 5. The two planned entries and earlier signal calculations were outside this pattern. This finding does not imply a trading signal, price protection, or future feasibility.

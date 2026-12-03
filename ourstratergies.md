@@ -2,6 +2,8 @@
 
 **Maqsad:** `stratergies.xlsx` ke historical tests aur `trade1.xlsx` ke actual demo fills se teen naye trading rules banana, phir dekhna ki kya woh alag market periods mein fees, execution costs aur risk ke baad profit repeat kar sakte hain. Ab tak **0/3 strategies** ne yeh Delta demo par prove kiya hai. Market mein har private strategy ka pata lagana mumkin nahi hai. Isliye originality ka record hamare catalogue, dated rules aur implementation ke against hai.
 
+**4 December 2026 · Timing pattern ka pehla naya test.** 60 calibrated seconds mein phases 3 aur 4 ke 24 seconds mein se 7 par flexible roster quote aur modeled risk checks pass kar saka. Doosre phases ke 36 seconds mein 0 pass hue. Sab pass DOGE/ETH/SOL/XRP se mile, aur koi demo order nahi laga. [First replication](crypto-trader-skills/research/new-strategies/sweep_depth_phase_result_1.json.gz)
+
 **4 December 2026 · Four-coin quote timing audit.** Dono live windows ke aas-paas 106 seconds check kiye. Har window mein flexible chaar-coin roster 40 seconds modeled checks pass karta tha, sab DOGE/ETH/SOL/XRP se. Fixed roster ek baar bhi pass nahi hua. Saare 80 examples five-second cycle ke phase 3 ya 4 par the. Is timing pattern ko do alag live windows par verify karne ka rule pehle save kar diya. Koi trade signal ya fill is count mein nahi hai. [Clock census](crypto-trader-skills/research/new-strategies/sweep_depth_operational_room.json.gz) · [Replication rules](crypto-trader-skills/research/new-strategies/sweep_depth_phase_protocol.md)
 
 **4 December 2026 · Doosra live depth decision verify hua.** SOL short aur XRP long ka estimated after-stress room positive tha. ETH costs cover nahi kar saka, aur BTC aur DOGE ke fresh quote pairs missing the. Do eligible legs mile, isliye chaar-coin basket enter nahi hua. Original decision 8.119 seconds pehle seal hua. [Saved decision aur evidence](crypto-trader-skills/research/new-strategies/sweep_depletion_second_witness.json.gz)
@@ -408,6 +410,10 @@ Demo drawdown is the largest drop from peak cumulative net P&L including the zer
 <summary>Delta demo strategy research · 3 December 2026 IST</summary>
 
 Original file · [campaign-checkpoint.md](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md)
+
+#### December 4 · First prospective quote-phase replication
+
+The original registration and UTC calibration were independently checked 83.79 seconds before the 19:25–19:26 UTC segment. All 60 scheduled seconds were priceable for the availability assessment. A flexible four-coin roster cleared the same quote and modeled risk gates in 7/24 seconds at phases 3 and 4, versus 0/36 at phases 0–2. Four of those opportunities were phase 3 and three phase 4. Each was DOGE/ETH/SOL/XRP. The fixed roster did not qualify. Phase was consistent with the earlier depth sample, but readiness was much less frequent. This is same-session quote validation, not a trading signal, fill, or forward return. The second frozen segment remains pending. [Per-second replication](crypto-trader-skills/research/new-strategies/sweep_depth_phase_result_1.json.gz) · [Replay](crypto-trader-skills/research/new-strategies/sweep_depth_phase_replay.py)
 
 #### December 4 · Native quote timing explains part of four-coin availability
 
@@ -7600,7 +7606,7 @@ At t−60 native close check the same four instruments again, side-aware planned
 Neeche har tracked public research file ki entry hai. Ek hi strategy ke source rule, script, tests aur results ko filename se milaya ja sakta hai. Badi raw files, private account journals aur credentials local rehte hain.
 
 <details>
-<summary>Implementation and verification (457 files)</summary>
+<summary>Implementation and verification (458 files)</summary>
 
 - [absorption.py](crypto-trader-skills/research/new-strategies/absorption.py)
 - [abstention_books.py](crypto-trader-skills/research/new-strategies/abstention_books.py)
@@ -8028,6 +8034,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [sweep_depletion_replay.py](crypto-trader-skills/research/new-strategies/sweep_depletion_replay.py)
 - [sweep_depletion_socket.mjs](crypto-trader-skills/research/new-strategies/sweep_depletion_socket.mjs)
 - [sweep_depth_operational_room.py](crypto-trader-skills/research/new-strategies/sweep_depth_operational_room.py)
+- [sweep_depth_phase_replay.py](crypto-trader-skills/research/new-strategies/sweep_depth_phase_replay.py)
 - [time_calibration.mjs](crypto-trader-skills/research/new-strategies/time_calibration.mjs)
 - [time_calibration_verify.py](crypto-trader-skills/research/new-strategies/time_calibration_verify.py)
 - [treasury_demand.py](crypto-trader-skills/research/new-strategies/treasury_demand.py)
@@ -8063,7 +8070,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Registered schedules, public observations and results (512 files)</summary>
+<summary>Registered schedules, public observations and results (513 files)</summary>
 
 - [.gitattributes](crypto-trader-skills/research/new-strategies/.gitattributes)
 - [abstention_inputs.json.gz](crypto-trader-skills/research/new-strategies/abstention_inputs.json.gz)
@@ -8536,6 +8543,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [sweep_depletion_window_1796324910.json.gz](crypto-trader-skills/research/new-strategies/sweep_depletion_window_1796324910.json.gz)
 - [sweep_depth_operational_room.json.gz](crypto-trader-skills/research/new-strategies/sweep_depth_operational_room.json.gz)
 - [sweep_depth_phase_registration.json](crypto-trader-skills/research/new-strategies/sweep_depth_phase_registration.json)
+- [sweep_depth_phase_result_1.json.gz](crypto-trader-skills/research/new-strategies/sweep_depth_phase_result_1.json.gz)
 - [time_calibration_sample.json](crypto-trader-skills/research/new-strategies/time_calibration_sample.json)
 - [treasury_demand_auctions.json.gz](crypto-trader-skills/research/new-strategies/treasury_demand_auctions.json.gz)
 - [treasury_demand_delta.json.gz](crypto-trader-skills/research/new-strategies/treasury_demand_delta.json.gz)
@@ -8900,8 +8908,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 
 Tracked research code, public results, workbook sources aur workbook audit ke staged Git versions ka combined fingerprint. Kisi tracked source ke content mein change par journal refresh hota hai.
 
-<!-- strategy-evidence-sha256: 3dd054942c0f3dfe066ada7ed6b18677e39007ea64d64ffc78d7d6f71507ec95 -->
-SHA-256 · `3dd054942c0f3dfe066ada7ed6b18677e39007ea64d64ffc78d7d6f71507ec95`
+<!-- strategy-evidence-sha256: 947f5e44b93723db70ab39244549ba22419681e420877f418f51f66778a24ce2 -->
+SHA-256 · `947f5e44b93723db70ab39244549ba22419681e420877f418f51f66778a24ce2`
 
 ### Workbook fingerprints
 

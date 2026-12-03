@@ -13,12 +13,11 @@ from sweep_depletion import F, T, ROOT, FIVE, FIX, at, public_checks, read
 OUT = ROOT / "sweep_depth_operational_room.json.gz"
 
 
-def collect():
+def replay_segments(segments, stop):
     source = read(F / "source.json")
     listing = read(F / "products.json")["products"]
     raw = (F / "native.jsonl").read_bytes()
     # Limit replay to a fixed receipt cutoff and pin the exact bytes read up to it.
-    stop = (T[-1] + 35) * 1000
     rows = []
     fingerprint = sha256()
     crossed = False
@@ -34,14 +33,14 @@ def collect():
     assert crossed and [q["sequence"] for q in rows] == list(range(len(rows)))
     assert all(a["wall_ms"] <= b["wall_ms"] and a["mono_us"] <= b["mono_us"]
                for a, b in zip(rows, rows[1:]))
-    probe_data = {t: [read(F / f"probe-{t + dx}.json") for dx in (-70, -10, 0)] for t in T}
+
     result = {}
-    for t in T:
+    for key, start, end, probes in segments:
         counts = Counter()
         scores = []
-        for second in range(t - 75, t + 31):
+        for second in range(start, end):
             bounds = None
-            for obs in reversed(probe_data[t]):
+            for obs in reversed(probes):
                 try:
                     bounds = [float(v) for v in provider_bounds(obs, source["reference"], second, True)]
                 except AssertionError:
@@ -73,11 +72,17 @@ def collect():
             counts["fixed_risk_feasible"] += fixed
             scores.append(dict(second=second, books=books, marks=marks, admissible_directions=by_direction,
                                fixed=fixed, any_roster=any_roster, bounds=bounds))
-        assert counts["calibrated"] + counts["no_prior_calibration"] == 106
-        result[str(t)] = dict(counts=dict(counts), snapshots=scores)
+        assert counts["calibrated"] + counts["no_prior_calibration"] == end - start
+        result[str(key)] = dict(counts=dict(counts), snapshots=scores)
     return dict(protocol=source["protocol"], source_records=len(rows), source_last_wall_ms=rows[-1]["wall_ms"],
                 cutoff_ms=stop, source_prefix_sha256=fingerprint.hexdigest(), windows=result, orders=0,
                 limitation="Quote and modeled risk feasibility, before a strategy signal and without an entry fill")
+
+
+def collect():
+    segments = [(t, t - 75, t + 31, [read(F / f"probe-{t + dx}.json") for dx in (-70, -10, 0)])
+                for t in T]
+    return replay_segments(segments, (T[-1] + 35) * 1000)
 
 
 if __name__ == "__main__":
