@@ -2,6 +2,8 @@
 
 **Maqsad:** `stratergies.xlsx` ke historical tests aur `trade1.xlsx` ke actual demo fills se teen naye trading rules banana, phir dekhna ki kya woh alag market periods mein fees, execution costs aur risk ke baad profit repeat kar sakte hain. Ab tak **0/3 strategies** ne yeh Delta demo par prove kiya hai. Market mein har private strategy ka pata lagana mumkin nahi hai. Isliye originality ka record hamare catalogue, dated rules aur implementation ke against hai.
 
+**4 December 2026 · Entry-time exit choice test.** May–July training ke dono halves mein koi coin leader positive 5-minute ya 10-minute horizon qualify nahi kar saka. November ke 162 matched controls ka net 5-minute par −$132.60 aur 10-minute par −$135.16 tha. Purane 10-minute regression checks pass hue. [Horizon rule result](crypto-trader-skills/research/new-strategies/deadline_leader_readout.md)
+
 **4 December 2026 · 5-minute aur 10-minute exit comparison.** Same four-coin entry ke 4,354 clocks par dono exits priceable the. Future side aur exit pehle se maloom maan kar 206 cases sirf 5-minute exit par stressed costs cover kar sake. 10-minute par 1,112 clear hue aur dono deadlines mein best choose karne par 1,318. Yeh historical estimate hai, trade ya confirmed exit strategy nahi. [Matched exit evidence](crypto-trader-skills/research/new-strategies/deadline_flexibility_readout.md)
 
 **4 December 2026 · Dono live market-pattern clocks complete.** Dono mein 100 pre-entry candle inputs aur chaaron coin ke final mark pairs verify hue. Dono rules ne ordinary phase bataya aur koi offer nahi diya. Maine original response bytes aur clock receipts dobara audit kiye. [Completed study](crypto-trader-skills/research/new-strategies/market_runs_readout.md)
@@ -438,6 +440,10 @@ Demo drawdown is the largest drop from peak cumulative net P&L including the zer
 <summary>Delta demo strategy research · 3 December 2026 IST</summary>
 
 Original file · [campaign-checkpoint.md](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md)
+
+#### December 4 · Entry-time exit-horizon test rejected every leader
+
+The [matched leader-horizon experiment](crypto-trader-skills/research/new-strategies/deadline_leader_readout.md) tested a causal choice of five versus ten minutes on 4,320 later clocks. All four leaders failed the original two-half stressed training admission, so the candidate abstained. On the 162 November observations where both fixed controls completed, five minutes modeled −$132.60 after costs and ten minutes −$135.16. September and October had no control completions. Existing ten-minute regression checks and a separate five-minute endpoint fixture passed. The forward aggregate sweep recorder remains live. No demo orders. One unchanged tracked archive was compressed and its SHA-256 verified to preserve disk capacity.
 
 #### December 4 · Early-exit sizing held constant on matched clocks
 
@@ -1771,6 +1777,28 @@ This compares first and second exit opportunities on the same entry. It uses six
 For common-direction baskets, the hindsight ceiling increased from **25.54%** at the ten-minute exit to **30.27%** with either exit. The five-minute deadline alone had fewer winning opportunities than ten minutes. The 206 additional cases show room for an observable early-exit rule, with an upper bound that assumes the best exit is already known. The table does not imply that all 206 cases can be captured without losing later winners. No target or stop chronology, actual displayed quote or funding is embedded in the metric. The comparison disregards the 577 ten-minute-priceable clocks without enough early price data. A second rational calculation from the source OHLCV matched the common-direction counts in each period.
 
 [Dataset and per-period comparison](crypto-trader-skills/research/new-strategies/deadline_flexibility.json) · [Replay](crypto-trader-skills/research/new-strategies/deadline_flexibility.py) · [Ten-minute benchmark](crypto-trader-skills/research/new-strategies/basket_surplus_room_readout.md)
+
+</details>
+
+<details>
+<summary>Can a leader-specific exit horizon clear stressed costs?</summary>
+
+Original file · [deadline_leader_readout.md](crypto-trader-skills/research/new-strategies/deadline_leader_readout.md)
+
+The frozen rule attempted to select five or ten minutes from May–July based on protected, matched baskets from the original leader/breadth feature. For each leader, an allowable horizon needed both chronological halves of its training dates to average above zero after stressed costs. The least negative average is shown for each model. No leader passed the rule.
+
+| Market leader | Matched training dates | Mean net at 5m, stressed | Mean net at 10m, stressed | Chosen horizon |
+|---|---:|---:|---:|---|
+| BTC | 18 | −$1.23 | −$1.23 | Abstain |
+| ETH | 18 | −$1.31 | −$1.61 | Abstain |
+| SOL | 29 | −$10.48 | −$2.46 | Abstain |
+| XRP | 20 | −$1.29 | −$1.41 | Abstain |
+
+September and October admitted neither fixed-duration control after the planning or prior-volume checks, among 373 and 276 original leader clocks respectively. November had 495 raw signals, 172 completed five-minute models, 166 completed ten-minute models and 162 matched completions. At those matched clocks five minutes netted **−$132.60** and ten minutes **−$135.16** after modeled costs. The earlier exit lowered the total loss by $2.56 but also reduced the observed winning baskets from 46 to 30. Neither path was profitable.
+
+The original ten-minute bracket tests continued to pass. A completed native fixture showed that the five-minute exit remains computable when a later ten-minute price is absent. The five-minute duration remains inside the original 10-minute maximum and retains the risk planner, mark stops and targets, traded volume and modeled costs. Zero privately executed fills.
+
+[Protocol](crypto-trader-skills/research/new-strategies/deadline_leader_protocol.md) · [Complete results](crypto-trader-skills/research/new-strategies/deadline_leader_results.json.gz) · [Replay](crypto-trader-skills/research/new-strategies/deadline_leader.py)
 
 </details>
 
@@ -6306,6 +6334,19 @@ Compare all qualifying ten-minute held-out markouts with always long and all sig
 </details>
 
 <details>
+<summary>Entry-time exit-horizon selection on the existing native leader signal</summary>
+
+Original file · [deadline_leader_protocol.md](crypto-trader-skills/research/new-strategies/deadline_leader_protocol.md)
+
+Use the exact entry-time leader and breadth conditions from the frozen leader basket rule on the same chronological schedule. This new research asks whether selecting the length of exposure at entry can produce positive after-cost baskets. It does not retime a rejected input or select an exit with hindsight. Use the same three contracts on BTC, ETH, SOL, XRP and the observed common direction. Preserve the risk, quote availability, funding-hour and bracket rules. The previous ten-minute strategy selected zero after its separate forecast gate, so retain all causal leader/breadth events as this experiment's baseline.
+
+On May, June and July 1–15, simulate the original order protections with a fixed five-minute maximum on one path and ten minutes on the other. Use native entry and closing minute opens, positive traded endpoints of at least three contracts, original 5×/80% margin, $10 per leg/$30 aggregate and daily risk limits, adverse-first 1%/2% mark brackets and identical fees/slippage stress. Fit only on events where both proposed horizons independently settle under the original starting cash so the labels are matched. For each of the four possible leaders, average stressed net by trading date, then arithmetic mean each date with equal weight. Require at least 10 paired training dates, positive equal-date stressed net in both the first and second halves of those dates for an allowed horizon, and choose the allowed horizon with the higher full training mean. Ties select ten minutes. If no horizon is allowed, abstain for that leader.
+
+Freeze the training cohort and chosen horizon before September, October and November 1–15. Report all causally eligible signals, horizon, matching five-/ten-minute controls and selected exit outcomes. Record unknowns and per-block results. Never treat the separate historical decision comparison as proven order liquidity or an account P&L. No orders.
+
+</details>
+
+<details>
 <summary>Four-coin depth replenishment, prospective public test</summary>
 
 Original file · [depth_replenishment_protocol.md](crypto-trader-skills/research/new-strategies/depth_replenishment_protocol.md)
@@ -7985,7 +8026,7 @@ At t−60 native close check the same four instruments again, side-aware planned
 Neeche har tracked public research file ki entry hai. Ek hi strategy ke source rule, script, tests aur results ko filename se milaya ja sakta hai. Badi raw files, private account journals aur credentials local rehte hain.
 
 <details>
-<summary>Implementation and verification (472 files)</summary>
+<summary>Implementation and verification (473 files)</summary>
 
 - [absorption.py](crypto-trader-skills/research/new-strategies/absorption.py)
 - [abstention_books.py](crypto-trader-skills/research/new-strategies/abstention_books.py)
@@ -8085,6 +8126,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [day_analogue_checks.py](crypto-trader-skills/research/new-strategies/day_analogue_checks.py)
 - [deadline_bracket_audit.py](crypto-trader-skills/research/new-strategies/deadline_bracket_audit.py)
 - [deadline_flexibility.py](crypto-trader-skills/research/new-strategies/deadline_flexibility.py)
+- [deadline_leader.py](crypto-trader-skills/research/new-strategies/deadline_leader.py)
 - [deadline_sensitivity.py](crypto-trader-skills/research/new-strategies/deadline_sensitivity.py)
 - [depth_replenishment.py](crypto-trader-skills/research/new-strategies/depth_replenishment.py)
 - [depth_replenishment_0345_check.py](crypto-trader-skills/research/new-strategies/depth_replenishment_0345_check.py)
@@ -8463,7 +8505,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Registered schedules, public observations and results (537 files)</summary>
+<summary>Registered schedules, public observations and results (538 files)</summary>
 
 - [.gitattributes](crypto-trader-skills/research/new-strategies/.gitattributes)
 - [abstention_inputs.json.gz](crypto-trader-skills/research/new-strategies/abstention_inputs.json.gz)
@@ -8562,6 +8604,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [deadline-bracket-audit.json](crypto-trader-skills/research/new-strategies/deadline-bracket-audit.json)
 - [deadline-sensitivity.json](crypto-trader-skills/research/new-strategies/deadline-sensitivity.json)
 - [deadline_flexibility.json](crypto-trader-skills/research/new-strategies/deadline_flexibility.json)
+- [deadline_leader_results.json.gz](crypto-trader-skills/research/new-strategies/deadline_leader_results.json.gz)
 - [delta-basket-repeat.json.gz](crypto-trader-skills/research/new-strategies/delta-basket-repeat.json.gz)
 - [delta-r3-extension.json.gz](crypto-trader-skills/research/new-strategies/delta-r3-extension.json.gz)
 - [delta-round1.json.gz](crypto-trader-skills/research/new-strategies/delta-round1.json.gz)
@@ -9006,7 +9049,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Research notes (315 files)</summary>
+<summary>Research notes (317 files)</summary>
 
 - [abstention_protocol.md](crypto-trader-skills/research/new-strategies/abstention_protocol.md)
 - [account_edge_protocol.md](crypto-trader-skills/research/new-strategies/account_edge_protocol.md)
@@ -9074,6 +9117,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [day_analogue_protocol.md](crypto-trader-skills/research/new-strategies/day_analogue_protocol.md)
 - [day_analogue_readout.md](crypto-trader-skills/research/new-strategies/day_analogue_readout.md)
 - [deadline_flexibility_readout.md](crypto-trader-skills/research/new-strategies/deadline_flexibility_readout.md)
+- [deadline_leader_protocol.md](crypto-trader-skills/research/new-strategies/deadline_leader_protocol.md)
+- [deadline_leader_readout.md](crypto-trader-skills/research/new-strategies/deadline_leader_readout.md)
 - [depth_replenishment_0345.md](crypto-trader-skills/research/new-strategies/depth_replenishment_0345.md)
 - [depth_replenishment_protocol.md](crypto-trader-skills/research/new-strategies/depth_replenishment_protocol.md)
 - [dollar_anchor_protocol.md](crypto-trader-skills/research/new-strategies/dollar_anchor_protocol.md)
@@ -9337,8 +9382,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 
 Tracked research code, public results, workbook sources aur workbook audit ke staged Git versions ka combined fingerprint. Kisi tracked source ke content mein change par journal refresh hota hai.
 
-<!-- strategy-evidence-sha256: 48f6b342e3b8b23b27265d10b9d0284496b4d87733f5e6b7f4cb718355d253f7 -->
-SHA-256 · `48f6b342e3b8b23b27265d10b9d0284496b4d87733f5e6b7f4cb718355d253f7`
+<!-- strategy-evidence-sha256: f3fc0299b9eab080f45fee410c38021f2b36b3201149b90d226ac0add455fca7 -->
+SHA-256 · `f3fc0299b9eab080f45fee410c38021f2b36b3201149b90d226ac0add455fca7`
 
 ### Workbook fingerprints
 

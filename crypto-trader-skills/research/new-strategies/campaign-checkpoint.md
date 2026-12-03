@@ -1,5 +1,9 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · Entry-time exit-horizon test rejected every leader
+
+The [matched leader-horizon experiment](deadline_leader_readout.md) tested a causal choice of five versus ten minutes on 4,320 later clocks. All four leaders failed the original two-half stressed training admission, so the candidate abstained. On the 162 November observations where both fixed controls completed, five minutes modeled −$132.60 after costs and ten minutes −$135.16. September and October had no control completions. Existing ten-minute regression checks and a separate five-minute endpoint fixture passed. The forward aggregate sweep recorder remains live. No demo orders. One unchanged tracked archive was compressed and its SHA-256 verified to preserve disk capacity.
+
 ## December 4 · Early-exit sizing held constant on matched clocks
 
 The [deadline comparison](deadline_flexibility_readout.md) covered 4,354 priceable four-coin ten-minute entries with all five-minute endpoints also present. Under best common direction in hindsight, 1,112 ten-minute outcomes cleared stressed costs. Permitting hindsight choice of either the five-minute or ten-minute exit increased the total to 1,318, including 206 early-only wins. Five minutes alone gave 698. Independent checks reproduced all six period counts. This diagnostic describes the maximum room for an early-exit policy in the timed-endpoint model. It does not imply causal execution or after-cost profitability. Current forward collector is still live. Weekly quota had 62% remaining, with five-hour usage unavailable.

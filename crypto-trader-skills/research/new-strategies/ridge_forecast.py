@@ -73,7 +73,9 @@ def money(gross,turn):
     return dict(gross=float(gross),fee=float(f),drag=float(d),net=float(gross-f-d),stress=float(gross-1.5*(f+d)))
 
 
-def protect(t,mkt,meta,sd,cash,used):
+def protect(t,mkt,meta,sd,cash,used,*,hold_seconds=600):
+    if hold_seconds not in (300,600):
+        raise ValueError("Unsupported protected hold duration")
     hist={s:[mkt[s].get(t-300)] for s in SYMBOLS}
     if any(r[0] is None or r[0]["volume"]<=0 for r in hist.values()):return dict(status="inactive_prior")
     proposal=plan(hist,sd,t,meta,cash,used)
@@ -85,8 +87,8 @@ def protect(t,mkt,meta,sd,cash,used):
     for s in SYMBOLS:
         side=sd[s];qty=3*D(meta[s]["contract_value"]);p=px[s]
         sl,tp=levels(p,D(meta[s]["tick_size"]),side)
-        reason="deadline";end=t+600
-        for at in (t,t+300):
+        reason="deadline";end=t+hold_seconds
+        for at in range(t,t+hold_seconds,300):
             b=mkt["MARK:"+s].get(at)
             if b is None:return dict(status="unknown_exit")
             o,l,h=[D(str(b[k])) for k in ("open","low","high")]
