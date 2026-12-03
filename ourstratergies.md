@@ -2,6 +2,8 @@
 
 **Maqsad:** `stratergies.xlsx` ke historical tests aur `trade1.xlsx` ke actual demo fills se teen naye trading rules banana, phir dekhna ki kya woh alag market periods mein fees, execution costs aur risk ke baad profit repeat kar sakte hain. Ab tak **0/3 strategies** ne yeh Delta demo par prove kiya hai. Market mein har private strategy ka pata lagana mumkin nahi hai. Isliye originality ka record hamare catalogue, dated rules aur implementation ke against hai.
 
+**4 December 2026 · Pehla live depth endpoint complete.** Dono chaar-coin selections abstain hue. Sirf ETH aur XRP ke paas dono samay valid quotes the. Hypothetical ETH long −$0.43677 aur XRP short +$0.01350 after-cost the. Ye single-leg quote estimates hain. Koi demo fill nahi hui. 19:15 market-runs decision ke 100 original marks aur timing receipt bhi save hain. [Depth evidence](crypto-trader-skills/research/new-strategies/sweep_depletion_window_1796324910.json.gz) · [Market-pattern evidence](crypto-trader-skills/research/new-strategies/market_runs_forward_1796325300_witness.json.gz)
+
 **4 December 2026 · Pehla live consensus witness save hua.** 19:20 UTC decision original host clock ke hisaab se entry se 283.33 seconds pehle seal hua. 14 native source families ki 27 series check ki gayin. BTC aur ETH dono par eligible window mein kisi source ki nayi entry nahi mili. Isliye koi basket select nahi hua. [Original witness](crypto-trader-skills/research/new-strategies/census_forecast_1796325600_witness.json.gz) · [Original broker entries](crypto-trader-skills/research/new-strategies/census_forecast_1796325600_sources.json.gz)
 
 **4 December 2026 · Purani volatility se move size ka test.** Pehle period se fixed cutoff ne baad ke 286 clocks mein 25 select kiye. Delta demo par 21 priceable the aur 8 moves stressed costs cross kar sakte the, agar direction pehle se maloom hoti. Fixed follow, reverse aur always-long teeno after-cost negative rahe. 19:15 UTC live market-pattern check ki 100 inputs verify hui aur koi signal nahi bana. [Volatility test aur baselines](crypto-trader-skills/research/new-strategies/census_vol_room_readout.md)
@@ -402,6 +404,12 @@ Demo drawdown is the largest drop from peak cumulative net P&L including the zer
 <summary>Delta demo strategy research · 3 December 2026 IST</summary>
 
 Original file · [campaign-checkpoint.md](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md)
+
+#### December 4 · First native depth endpoint and first market-runs witness
+
+The [19:08:30 UTC depth window](crypto-trader-skills/research/new-strategies/sweep_depletion_window_1796324910.json.gz) finished at its original 19:18:30 deadline. Replaying the raw feed, the four timed slices, their clock bounds and the original seal reproduced both abstentions and all five individual diagnostics. Only ETH and XRP had quote pairs good enough to price at both endpoints. Three-contract hypothetical ETH long netted −$0.436766535 and XRP short +$0.013495710 after modeled costs. Stressed estimates were −$0.478899803 and +$0.011243565. No selected basket and no account P&L. The raw public capture remains local while the second registered window is still recording.
+
+The [19:15 market-runs sealed observation](crypto-trader-skills/research/new-strategies/market_runs_forward_1796325300_witness.json.gz) includes its original HTTP responses. The independent audit matched 100 mark bars and found no regime signal with 103.44 seconds of conservative lead time. No trade offer. Terminal public prices are collected after the required candle close.
 
 #### December 4 · First strategy-consensus witness verified from source entries
 
@@ -2720,6 +2728,28 @@ The P&L columns are directional diagnostics using all 53 signal timestamps and n
 A separate rational-arithmetic verification reconstructed each five-minute input and market return, counted sign paths with a prefix recursion, and rebuilt prior-day forecasts rather than using the stored coefficients. It matched all 3,240 clock-level classifications and gates including the August development set, and all per-event mark calculations for three directions. The before-entry forward witnesses remain separate.
 
 [Registration](crypto-trader-skills/research/new-strategies/market_runs_protocol.md) · [Historical results](crypto-trader-skills/research/new-strategies/market_runs_results.json.gz) · [Independent verifier](crypto-trader-skills/research/new-strategies/market_runs_history_audit.py)
+
+</details>
+
+<details>
+<summary>Does a persistent or alternating sequence of broad-market moves survive costs?</summary>
+
+Original file · [market_runs_readout.md](crypto-trader-skills/research/new-strategies/market_runs_readout.md)
+
+**The walk-forward cost gate admitted zero of 2,160 held-out clocks.** Fifty-three had a statistically unusual ordering of moves under the registered runs test. The most favorable forecast still fell $1.67 short of stressed costs in October and $1.37 short in November. No protected trade or strategy win rate was observed. [Registered dates, direction rules and costs](crypto-trader-skills/research/new-strategies/market_runs_protocol.md) · [Per-clock results and day-weighted estimates](crypto-trader-skills/research/new-strategies/market_runs_results.json.gz)
+
+The model conditioned on the number of up and down moves in 24 consecutive five-minute observations of four native testnet mark prices. It followed the last direction when there were unusually few runs and inverted it when there were unusually many. The training bank began with August 1–15. In October and November it expanded after each complete UTC date, with each date given equal weight. The five-minute embargo excluded the latest bar. No thresholds changed between months.
+
+| Held-out dates, 2026 | Regime | Unusual clocks | Net wins before applying the cost gate | Candidate gross USD | Candidate net USD | Candidate stressed net USD | Reverse net USD | Long net USD |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| October 1–15 | Alternating | 19 | 3/19 | −4.96 | −28.12 | −39.69 | −18.20 | −11.00 |
+| October 1–15 | Persistent | 11 | 0/11 | +3.14 | −9.95 | −16.49 | −16.22 | −12.96 |
+| November 1–15 | Alternating | 18 | 2/18 | +2.08 | −16.15 | −25.27 | −20.31 | −15.52 |
+| November 1–15 | Persistent | 5 | 0/5 | −0.14 | −5.17 | −7.69 | −4.89 | −5.74 |
+
+The table is a direction diagnostic that applies three-contract quantities to ten-minute **mark-open** changes on the same clocks. The two held-out periods together produced $0.11 gross, $39.44 commission, $20.06 execution allowance, **−$59.39 net** and −$89.14 under stressed costs. Five of 53 hypothetical baskets covered costs. Every clock failed the operational cost requirement, so this total does not represent the simulated account or an exchange fill. The simulated account stayed flat. The small sample and previously examined historical dates provide insufficient evidence of an after-cost edge.
+
+The independent audit reconstructed all 3,240 scheduled historical classifications and admissions, including training. It computed the exact distribution using a separate recursion and verified past-date-only forecasts. The portable historical result SHA-256 is `3fb21f1950a49b6678d97bb236760afbe94de7a6a2f9fe9adb81bd8b11c05811`. [Independent historical audit](crypto-trader-skills/research/new-strategies/market_runs_history_audit.py) · [Forward witness and endpoint audit](crypto-trader-skills/research/new-strategies/market_runs_forward_audit.py)
 
 </details>
 
@@ -7545,7 +7575,7 @@ At t−60 native close check the same four instruments again, side-aware planned
 Neeche har tracked public research file ki entry hai. Ek hi strategy ke source rule, script, tests aur results ko filename se milaya ja sakta hai. Badi raw files, private account journals aur credentials local rehte hain.
 
 <details>
-<summary>Implementation and verification (453 files)</summary>
+<summary>Implementation and verification (456 files)</summary>
 
 - [absorption.py](crypto-trader-skills/research/new-strategies/absorption.py)
 - [abstention_books.py](crypto-trader-skills/research/new-strategies/abstention_books.py)
@@ -7763,6 +7793,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [mark_frontier_forward_pause.py](crypto-trader-skills/research/new-strategies/mark_frontier_forward_pause.py)
 - [mark_lead.py](crypto-trader-skills/research/new-strategies/mark_lead.py)
 - [market_runs.py](crypto-trader-skills/research/new-strategies/market_runs.py)
+- [market_runs_forward.py](crypto-trader-skills/research/new-strategies/market_runs_forward.py)
+- [market_runs_forward_audit.py](crypto-trader-skills/research/new-strategies/market_runs_forward_audit.py)
 - [market_runs_history_audit.py](crypto-trader-skills/research/new-strategies/market_runs_history_audit.py)
 - [marklead_liquidity.py](crypto-trader-skills/research/new-strategies/marklead_liquidity.py)
 - [marklead_liquidity_checks.py](crypto-trader-skills/research/new-strategies/marklead_liquidity_checks.py)
@@ -7965,6 +7997,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [spot_futures_flow_checks.py](crypto-trader-skills/research/new-strategies/spot_futures_flow_checks.py)
 - [stream_feasibility.py](crypto-trader-skills/research/new-strategies/stream_feasibility.py)
 - [sweep_depletion.py](crypto-trader-skills/research/new-strategies/sweep_depletion.py)
+- [sweep_depletion_checkpoint.py](crypto-trader-skills/research/new-strategies/sweep_depletion_checkpoint.py)
 - [sweep_depletion_checks.py](crypto-trader-skills/research/new-strategies/sweep_depletion_checks.py)
 - [sweep_depletion_launch.py](crypto-trader-skills/research/new-strategies/sweep_depletion_launch.py)
 - [sweep_depletion_replay.py](crypto-trader-skills/research/new-strategies/sweep_depletion_replay.py)
@@ -8004,7 +8037,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Registered schedules, public observations and results (507 files)</summary>
+<summary>Registered schedules, public observations and results (509 files)</summary>
 
 - [.gitattributes](crypto-trader-skills/research/new-strategies/.gitattributes)
 - [abstention_inputs.json.gz](crypto-trader-skills/research/new-strategies/abstention_inputs.json.gz)
@@ -8256,6 +8289,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [mark_frontier_forward_1796312400_partial.json.gz](crypto-trader-skills/research/new-strategies/mark_frontier_forward_1796312400_partial.json.gz)
 - [mark_frontier_forward_1796312400_pause.json](crypto-trader-skills/research/new-strategies/mark_frontier_forward_1796312400_pause.json)
 - [mark_frontier_prior_costs.json.gz](crypto-trader-skills/research/new-strategies/mark_frontier_prior_costs.json.gz)
+- [market_runs_forward_1796325300_witness.json.gz](crypto-trader-skills/research/new-strategies/market_runs_forward_1796325300_witness.json.gz)
 - [market_runs_results.json.gz](crypto-trader-skills/research/new-strategies/market_runs_results.json.gz)
 - [marklead_liquidity_inputs.json.gz](crypto-trader-skills/research/new-strategies/marklead_liquidity_inputs.json.gz)
 - [marklead_liquidity_results.json](crypto-trader-skills/research/new-strategies/marklead_liquidity_results.json)
@@ -8472,6 +8506,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [stream_feasibility_results.json](crypto-trader-skills/research/new-strategies/stream_feasibility_results.json)
 - [sweep_depletion_early.json.gz](crypto-trader-skills/research/new-strategies/sweep_depletion_early.json.gz)
 - [sweep_depletion_first_witness.json.gz](crypto-trader-skills/research/new-strategies/sweep_depletion_first_witness.json.gz)
+- [sweep_depletion_window_1796324910.json.gz](crypto-trader-skills/research/new-strategies/sweep_depletion_window_1796324910.json.gz)
 - [time_calibration_sample.json](crypto-trader-skills/research/new-strategies/time_calibration_sample.json)
 - [treasury_demand_auctions.json.gz](crypto-trader-skills/research/new-strategies/treasury_demand_auctions.json.gz)
 - [treasury_demand_delta.json.gz](crypto-trader-skills/research/new-strategies/treasury_demand_delta.json.gz)
@@ -8517,7 +8552,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Research notes (301 files)</summary>
+<summary>Research notes (302 files)</summary>
 
 - [abstention_protocol.md](crypto-trader-skills/research/new-strategies/abstention_protocol.md)
 - [account_edge_protocol.md](crypto-trader-skills/research/new-strategies/account_edge_protocol.md)
@@ -8658,6 +8693,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [mark_frontier_readout.md](crypto-trader-skills/research/new-strategies/mark_frontier_readout.md)
 - [market_runs_history_readout.md](crypto-trader-skills/research/new-strategies/market_runs_history_readout.md)
 - [market_runs_protocol.md](crypto-trader-skills/research/new-strategies/market_runs_protocol.md)
+- [market_runs_readout.md](crypto-trader-skills/research/new-strategies/market_runs_readout.md)
 - [marklead_liquidity_readout.md](crypto-trader-skills/research/new-strategies/marklead_liquidity_readout.md)
 - [microrep_protocol.md](crypto-trader-skills/research/new-strategies/microrep_protocol.md)
 - [microrep_readout.md](crypto-trader-skills/research/new-strategies/microrep_readout.md)
@@ -8834,8 +8870,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 
 Tracked research code, public results, workbook sources aur workbook audit ke staged Git versions ka combined fingerprint. Kisi tracked source ke content mein change par journal refresh hota hai.
 
-<!-- strategy-evidence-sha256: aa795db7fe474c12a079a7a36c936cefb4c33727e2d1551002b089beede87536 -->
-SHA-256 · `aa795db7fe474c12a079a7a36c936cefb4c33727e2d1551002b089beede87536`
+<!-- strategy-evidence-sha256: 134d3a3c719d9ef83e0c2409bc0f7d0a69a04c2913e7768f8ebbf2f78f3b1e9c -->
+SHA-256 · `134d3a3c719d9ef83e0c2409bc0f7d0a69a04c2913e7768f8ebbf2f78f3b1e9c`
 
 ### Workbook fingerprints
 

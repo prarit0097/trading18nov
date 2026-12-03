@@ -1,5 +1,11 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · First native depth endpoint and first market-runs witness
+
+The [19:08:30 UTC depth window](sweep_depletion_window_1796324910.json.gz) finished at its original 19:18:30 deadline. Replaying the raw feed, the four timed slices, their clock bounds and the original seal reproduced both abstentions and all five individual diagnostics. Only ETH and XRP had quote pairs good enough to price at both endpoints. Three-contract hypothetical ETH long netted −$0.436766535 and XRP short +$0.013495710 after modeled costs. Stressed estimates were −$0.478899803 and +$0.011243565. No selected basket and no account P&L. The raw public capture remains local while the second registered window is still recording.
+
+The [19:15 market-runs sealed observation](market_runs_forward_1796325300_witness.json.gz) includes its original HTTP responses. The independent audit matched 100 mark bars and found no regime signal with 103.44 seconds of conservative lead time. No trade offer. Terminal public prices are collected after the required candle close.
+
 ## December 4 · First strategy-consensus witness verified from source entries
 
 The [19:20 UTC witness](census_forecast_1796325600_witness.json.gz) for December 3 was saved 283.33 seconds before its intervention clock according to the original host timestamp. Its [digest](census_forecast_1796325600_seal.json) matches the exact compressed bytes. The [portable broker inputs](census_forecast_1796325600_sources.json.gz) contain 14 native source families and 27 eligible source/market series, all present. Rebuilding the eligible completed-bar time range found no voting entry on either BTC or ETH. The verdict was therefore no consensus, with no candidate or comparative offer. Public endpoint bookkeeping remains scheduled. No account order was placed.
