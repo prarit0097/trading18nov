@@ -275,7 +275,14 @@ def score(handoff_raw,evidence,witness_raw,receipt):
         if why or why2:return out|dict(outcome_status="unknown",reasons={"entry":why,"exit":why2})
         for arm,side in (("candidate",w["direction"]),("reversed",-w["direction"]),("all_long",1)):
             out["arms"][arm]=endpoints(a,b,side)
-        return out|dict(outcome_status="scored",all_long_same_direction=w["direction"]==1)
+        priced=sum(arm["status"]=="modeled_quote_bounds" for arm in out["arms"].values())
+        if priced==0:
+            out["outcome_status"]="unknown"
+        elif priced<len(out["arms"]):
+            out["outcome_status"]="partial"
+        else:
+            out["outcome_status"]="scored"
+        return out|dict(all_long_same_direction=w["direction"]==1)
     except (ValueError,KeyError,TypeError,IndexError,InvalidOperation) as exc:
         return out|dict(outcome_status="unknown",reason=str(exc))
 

@@ -1,0 +1,20 @@
+# How long did a protected four-coin quote survive?
+
+At 30 original scheduled public testnet observations on December 3, 16 had an admissible simultaneous four-coin long basket. With the roster and original buy caps frozen, **6 of those 16 passed a single four-coin recheck one second later. Zero passed when the four legs were rechecked one at a time over four seconds.** The 16 selected the same roster of DOGE, ETH, SOL and XRP. No signal or order was generated.
+
+| Consecutive block in one session | Scheduled | Admissible at decision | Four checked together at +1s | Same four checked sequentially at +1s to +4s |
+|---|---:|---:|---:|---:|
+| First ten | 10 | 6 | 2 | 0 |
+| Middle ten | 10 | 6 | 3 | 0 |
+| Last ten | 10 | 4 | 1 | 0 |
+| All | 30 | 16 | 6 | 0 |
+
+Ten initial baskets failed both timing assumptions. On six clocks, checking all four together passed while serial rechecks failed. There were no serial-only passes. Across the 64 chosen coin checks in each arm, the simultaneous arm had 12 freshness or clock flags and 6 upward-cap flags; the serial arm had 19 and 18 respectively. Reasons can overlap. Fourteen of the 30 clocks lacked an initial roster and could not enter either comparison. The reported portfolio limits include three contracts per coin, at most 5x leverage, an 80% share of $136.80, $10 planned leg loss and $30 aggregate loss. Every passing follow-up revalidated portfolio risk on the permitted buy caps.
+
+The source has 11,310 native records from one already-examined session. The diagnostic used the original 30 decision clocks 21 seconds apart and tested the subsequent seconds under rules set before inspecting the timing comparison. Alphabetical serial order and the conservative no-upward-cap rule were fixed. Both arms used the same pre-decision two-provider clock probe, with drift expanded to each intended instant. Each leg required provable source chronology, both sides showing at least three contracts, an exchange update at most three seconds old, a spread no wider than 30 bp and the mark strictly inside the cap-based protective range. A rise requiring a higher calculated cap failed even if the earlier cap might still have been marketable. This convention is stronger than comparing the later best ask to the original limit alone.
+
+The 6/16 is a public quote-admission rate in the selected session. Simultaneous rechecking provides no guarantee of simultaneous dispatch, matching-engine fill, or timely protection; the serial offsets likewise measure a fixed timing scenario, not observed order latency. All three ten-clock blocks shared the same market date, and no ten-minute exit or profitability was tested. A future comparison on independently scheduled market dates would need the direction and original caps sealed before the rechecks, as well as measured transmission, protected exits and partial-basket outcomes before any profit inference.
+
+A separately frozen comparison checked the same four quotes together at **+4 seconds**, the serial scenario's final instant. Four of 16 passed. Three had failed at +1 second and one passed at both instants. Five passed only at +1 and seven passed at neither instant. Every serial scenario failed. The +4 synchronous tests recorded 10 freshness or clock flags and 30 cap-increase flags across 64 leg checks. Elapsed time alone did not account for the serial outcome. The per-symbol quote observation also changed between the two timing policies. This uses the same session and provides no extra confirmation date. [Follow-up registration](dispatch_clock_delay4_protocol.md) · [Paired result](dispatch_clock_delay4_results.json)
+
+Run `python -B dispatch_clock_check.py` for offline reproduction. It verifies the source stream and clock digests, recovers each admissible roster, and independently reconstructs 940 symbol/channel timing and public-price checks across the original and subsequent observations. [Original source study](paired_clock_readout.md) · [Frozen diagnostic](dispatch_clock_protocol.md) · [Per-clock comparison](dispatch_clock_results.json.gz)

@@ -23,5 +23,7 @@ Run the saved-path scorer from this directory with the study base, after the ori
 
 This command verifies the handoff, terminal hashes, just-in-time witness, product catalog and original Delta quote and mark path. It contacts no venue. The output separates missing data, rule vetoes, incomplete settlement and priced public estimates. A passing cost-stressed estimate can warrant another independent event. It counts as zero account fills and does not by itself qualify a strategy.
 
+The separate Kraken spot comparison reports `scored` when all its arms have quote bounds, `partial` when only some do, and `unknown` when none can be priced. A qualifying Coinbase-to-Kraken direction witness can coexist with unknown spot outcomes if the later quoted quantities are too small. The per-arm records retain that depth decision. Source publication-time corroboration remains a separate diagnostic from local quote receipt timing.
+
 [Event registration](auction_reopen_protocol.md) · [Detector handoff](auction_reopen_detector.py) · [Capture supervision](auction_reopen_capture.py) · [Raw public recorder](auction_reopen_socket.mjs) · [Offline checks](auction_reopen_capture_checks.py)
 

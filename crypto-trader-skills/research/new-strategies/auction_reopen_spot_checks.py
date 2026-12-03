@@ -78,6 +78,7 @@ class AuctionSpot(unittest.TestCase):
     def test_long_returns_short_reverse_and_final(self):
         h,_,ev,receipt,*_=fixture();w=S.decision(h,ev());self.assertEqual((w["status"],w["direction"]),("qualified",1))
         raw=S.canonical(w);score=S.score(h,ev(),raw,receipt(raw))
+        self.assertEqual(score["outcome_status"],"scored")
         self.assertEqual(score["arms"]["candidate"],score["arms"]["all_long"])
         self.assertEqual(D(score["arms"]["candidate"]["bounds"]["gross_usd"][0]),D(".099"))
         self.assertEqual(D(score["arms"]["reversed"]["bounds"]["gross_usd"][0]),D("-.165"))
@@ -90,10 +91,23 @@ class AuctionSpot(unittest.TestCase):
             if r["ms"]==x*1000-110 and r["msg"].get("channel")=="ticker":
                 for line in r["msg"]["data"]:line["bid_qty"]=".001"
         w=S.decision(h,ev());self.assertEqual(w["direction"],-1);raw=S.canonical(w)
-        scored=S.score(h,ev(),raw,receipt(raw))["arms"]
+        score=S.score(h,ev(),raw,receipt(raw))
+        self.assertEqual(score["outcome_status"],"partial")
+        scored=score["arms"]
         self.assertEqual(scored["candidate"]["status"],"modeled_quote_bounds")
         self.assertEqual(scored["reversed"]["status"],"unpriceable")
         self.assertEqual(scored["all_long"],scored["reversed"])
+    def test_no_priced_arms_despite_qualified_direction(self):
+        h,rr,ev,receipt,d,e,x=fixture()
+        for r in rr:
+            if r["ms"] in (e*1000-110,x*1000-110) and r["msg"].get("channel")=="ticker":
+                for line in r["msg"]["data"]:
+                    line.update(bid_qty=".001",ask_qty=".001")
+        witness=S.decision(h,ev());self.assertEqual(witness["status"],"qualified")
+        raw=S.canonical(witness);result=S.score(h,ev(),raw,receipt(raw))
+        self.assertEqual(result["outcome_status"],"unknown")
+        self.assertEqual({arm["status"] for arm in result["arms"].values()},{"unpriceable"})
+        self.assertTrue(all("bounds" not in arm for arm in result["arms"].values()))
     def test_exact_hurdle_and_small_auction(self):
         for field,value in (("open_price","100.267"),("open_size",".0299")):
             h,rr,ev,_,*_=fixture()
