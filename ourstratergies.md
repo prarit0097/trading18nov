@@ -2,6 +2,8 @@
 
 **Maqsad:** `stratergies.xlsx` ke historical tests aur `trade1.xlsx` ke actual demo fills se teen naye trading rules banana, phir dekhna ki kya woh alag market periods mein fees, execution costs aur risk ke baad profit repeat kar sakte hain. Ab tak **0/3 strategies** ne yeh Delta demo par prove kiya hai. Market mein har private strategy ka pata lagana mumkin nahi hai. Isliye originality ka record hamare catalogue, dated rules aur implementation ke against hai.
 
+**4 December 2026 · Delta demo ki read-only jaanch, 04:48 IST.** Connection ka environment `india_testnet` verify hua. Open margined positions zero aur open/pending orders zero the. Kisi order ko place, edit, cancel ya close nahi kiya. 05:46 IST ka #802 candle audit abhi pending hai. Weekly quota 16% remaining aur five-hour reading unavailable. [Checkpoint](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md)
+
 **4 December 2026 · Audit output drive verify hui.** E drive par archived tracked text files ki compression se 2.02 MB se 4.86 MB free space hui. 120 files ke hashes pehle aur baad mein match hue. Actual audit folder ki drive par temporary JSON aur gzip files ka first-write test pass hua. Test files clean ho gayi. Koi real slot result ya demo trade create nahi hua. Pehla audit 05:46 IST scheduled, weekly 16%, five-hour reading unavailable. [Checkpoint](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md)
 
 **4 December 2026 · #802 full offline rehearsal.** Synthetic four-coin signal ko original clock ke saath temporary storage mein generate, save aur independently verify kiya. 29 synthetic receipts, including 8 dated product responses, aur 24 modeled protective legs match hue. Purane 146 rosters, 876 volume decisions aur 956 priced legs bhi match hue. Koi market request ya demo order nahi hua, aur actual 05:46 IST audit ke liye saved outcome abhi nahi hai. Weekly 16%, five-hour reading unavailable, qualification 0/3. [Offline test](crypto-trader-skills/research/new-strategies/openlot_802_future_checks_test.py)
@@ -606,6 +608,10 @@ Demo drawdown is the largest drop from peak cumulative net P&L including the zer
 <summary>Delta demo strategy research · 3 December 2026 IST</summary>
 
 Original file · [campaign-checkpoint.md](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md)
+
+#### December 4 · Read-only Delta demo reconciliation before the next timed audit
+
+At 04:48:34 IST, the connected Delta environment reported `india_testnet`. The unfiltered open margined position read and the open/pending order read each returned zero rows and no continuation cursor. Only these aggregate counts are saved here. No order was placed, edited, cancelled or closed. Qualification is still 0/3. This leaves no observed account exposure to supervise at this checkpoint. Both #802 slots remain scheduled, with the first eligible at 05:46 IST. The weekly allowance was 16% remaining and the five-hour allowance was not reported.
 
 #### December 4 · Workspace-volume publication check
 
@@ -12684,8 +12690,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 
 Tracked research code, public results, workbook sources aur workbook audit ke staged Git versions ka combined fingerprint. Kisi tracked source ke content mein change par journal refresh hota hai.
 
-<!-- strategy-evidence-sha256: a0d3102dafad0bb3849278359d700e5e73adcb32ab02823dbac1aa9601ec7509 -->
-SHA-256 · `a0d3102dafad0bb3849278359d700e5e73adcb32ab02823dbac1aa9601ec7509`
+<!-- strategy-evidence-sha256: 5d8f7da25a7f7d3a8736746967fb64f3dd43ec437ab618cf9a036d966d4f15d2 -->
+SHA-256 · `5d8f7da25a7f7d3a8736746967fb64f3dd43ec437ab618cf9a036d966d4f15d2`
 
 ### Workbook fingerprints
 

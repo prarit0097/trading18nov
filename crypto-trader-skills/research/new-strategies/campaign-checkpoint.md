@@ -1,5 +1,9 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · Read-only Delta demo reconciliation before the next timed audit
+
+At 04:48:34 IST, the connected Delta environment reported `india_testnet`. The unfiltered open margined position read and the open/pending order read each returned zero rows and no continuation cursor. Only these aggregate counts are saved here. No order was placed, edited, cancelled or closed. Qualification is still 0/3. This leaves no observed account exposure to supervise at this checkpoint. Both #802 slots remain scheduled, with the first eligible at 05:46 IST. The weekly allowance was 16% remaining and the five-hour allowance was not reported.
+
 ## December 4 · Workspace-volume publication check
 
 The audit output must publish to the checkout on E even though the raw candle cache and larger temporary files belong on F. At this checkpoint E had 2,015,232 free bytes and the Git index alone used 868,933 bytes. NTFS compression of 120 existing tracked project text files preserved each SHA-256 and increased available space to 4,861,952 bytes before checkpoint writes. A disposable directory under the actual audit output location then verified both JSON and gzip atomic publication and first-writer preservation on E. The temporary directory and test receipts were removed after verification. No audit result or network request was created. Both #802 slots still read scheduled, first 05:46 IST. Weekly quota was 16% remaining and the five-hour window was unavailable.
