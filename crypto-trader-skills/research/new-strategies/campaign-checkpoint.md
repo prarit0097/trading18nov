@@ -1,5 +1,9 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · All three original-source consensus observations closed
+
+19:20, 19:35 and 20:05 UTC were attended and sealed 283.3, 279.0 and 283.5 seconds before the original entry. No two-anchor consensus at any clock. Even without the fee gate there were zero offers, modeled closes or actual fills. The raw HTTP verification reproduced a 54-clock historical holdout and all 3 forward records. From the 30 usable development events over 11 dates, the most favorable stressed per-coin forecast ranged from −25.25 to −22.19 bp. This frozen model leaves qualification at 0/3. [Consolidated consensus report](census_forecast_forward_readout.md)
+
 ## December 4 · Bitcoin difficulty adjustment holdout closed
 
 The alternative clock was the independent node's receipt of the first Bitcoin block after each difficulty adjustment. The 2023–24 fit used 53 funding-window-clear cases; the later calendar contained 50 events with 49 usable timestamps and one retained HTTP 429 gap. Zero measurable projected moves exceeded 26.7 basis points; the largest was 4.01. The direction-only BTC/ETH comparison won on 24/49 gross and 5/49 after base costs. The separate production diagnostic settled five four-coin baskets, all below zero after costs, with +$0.1434 gross and −$3.906039 net across those five. One exit remained unknown and one offer was rejected on margin. Seven measurable testnet dates had no four-coin roster. The lead rechecked 104 block events, 204 public spot responses, 210 native Delta pages and six arms, including original raw receipts. No orders. [Bitcoin retarget report](retarget_move_readout.md)

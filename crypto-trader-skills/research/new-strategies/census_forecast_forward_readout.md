@@ -6,9 +6,11 @@ Three observation times were registered before the December 3, 2026 evening test
 |---|---:|---:|---:|---:|---|---|
 | 19:20 | 0 | 0 | 0 | 283.3 seconds | No consensus | Closed observation, zero offers |
 | 19:35 | 0 | −1 | 1 | 279.0 seconds | No consensus | Closed observation, zero offers |
-| 20:05 | 0 | 0 | 0 | 283.5 seconds | No consensus | Pending |
+| 20:05 | 0 | 0 | 0 | 283.5 seconds | No consensus | Closed observation, zero offers |
 
 The three replays checked respectively 2,247, 2,250 and 2,256 five-minute source bars per anchor over their warm-up and observation periods. Every requested interval was present. At 19:35 only strategy #4530 voted, with an ETH short. A silent strategy contributes no vote. Public market observations do not establish an account fill or a realized P&L.
+
+After all three ten-minute windows elapsed, each decision matched its saved pre-entry record. Both venues had zero qualifying baskets, zero modeled closes, and no win-rate denominator. Removing the cost threshold alone also produced zero offers at these times because the anchors never agreed. No orders were placed. [19:20 terminal](census_forecast_1796325600_result.json.gz) · [19:35 terminal](census_forecast_1796326500_result.json.gz) · [20:05 terminal](census_forecast_1796328300_result.json.gz)
 
 ## How much movement the original strategies forecast
 
