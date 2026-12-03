@@ -2,6 +2,8 @@
 
 **Maqsad:** `stratergies.xlsx` ke historical tests aur `trade1.xlsx` ke actual demo fills se teen naye trading rules banana, phir dekhna ki kya woh alag market periods mein fees, execution costs aur risk ke baad profit repeat kar sakte hain. Ab tak **0/3 strategies** ne yeh Delta demo par prove kiya hai. Market mein har private strategy ka pata lagana mumkin nahi hai. Isliye originality ka record hamare catalogue, dated rules aur implementation ke against hai.
 
+**4 December 2026 · First aggregate live decision aur last consensus witness.** BTC aur ETH book updates original cost decision par 10.573 aur 5.245 seconds purane the, fresh calibration ke bawajood. XRP ki predicted direction consistent nahi thi. DOGE aur SOL costs cover nahi kar sake. Basket select nahi hua. 20:05 consensus check mein BTC aur ETH dono par zero eligible votes the, aur sabhi source receipts match hue. [Aggregate live witness](crypto-trader-skills/research/new-strategies/aggregate_sweep_forward_1796328033_witness.json.gz) · [Third consensus witness](crypto-trader-skills/research/new-strategies/census_forecast_1796328300_witness.json.gz)
+
 **4 December 2026 · Saare 80 flagged demo prices cross-check hue.** 79 SOL aur ek XRP market-minute tha. Demo archive ke sabhi 80 prices dobara mile. Unhi minutes par production ka trade-vs-mark gap 8.37 basis points se kam tha, jabki flagged demo set ka minimum 559.53 tha. Original public receipts save hain. [Matched evidence](crypto-trader-skills/research/new-strategies/demo_print_all_gaps_readout.md)
 
 **4 December 2026 · US claims event test complete.** 52 data releases se fit hua aur 93 later releases par test hua. Sirf ek forecast stressed costs clear karta tha. Usne BTC/ETH ki direction ulat predict ki. Production model ka net −$0.97 tha aur demo roster qualify nahi hua. Original public evidence aur verification repo mein save hain. [Claims result](crypto-trader-skills/research/new-strategies/claims_move_readout.md)
@@ -448,6 +450,12 @@ Demo drawdown is the largest drop from peak cumulative net P&L including the zer
 <summary>Delta demo strategy research · 3 December 2026 IST</summary>
 
 Original file · [campaign-checkpoint.md](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md)
+
+#### December 4 · First enrolled aggregate witness and third consensus seal verified
+
+The [20:00:33 UTC aggregate witness](crypto-trader-skills/research/new-strategies/aggregate_sweep_forward_1796328033_witness.json.gz) has an 8.143-second conservative pre-entry margin. A 9,609-packet prefix and independent 30 coin-channel checks reproduced the original three planning/entry snapshots, original ladder directions and zero selections. BTC and ETH exchange book ages at decision were 10.573 and 5.245 seconds, beyond the fixed 3-second gate despite verified publication order. XRP had no consistent direction. DOGE and SOL were viable to price, with −$0.03344 and −$0.64959 of stressed projected room. Both strict and aggregate rosters abstained. The registered terminal snapshot has not yet been reached.
+
+The [20:05 UTC strategy-consensus witness](crypto-trader-skills/research/new-strategies/census_forecast_1796328300_witness.json.gz) was recorded 283.51 seconds early on its host timestamp and the [seal](crypto-trader-skills/research/new-strategies/census_forecast_1796328300_seal.json) matches. Independent raw-response analysis matched all 2,256 archived five-minute bars per anchor and all 14 source families. No source voted in either BTC or ETH. All three prospective consensus decisions therefore abstained. The original third terminal review is scheduled for 20:16 UTC. No orders.
 
 #### December 4 · All flagged demo price gaps cross-checked
 
@@ -1574,9 +1582,9 @@ Three observation times were registered before the December 3, 2026 evening test
 |---|---:|---:|---:|---:|---|---|
 | 19:20 | 0 | 0 | 0 | 283.3 seconds | No consensus | Closed observation, zero offers |
 | 19:35 | 0 | −1 | 1 | 279.0 seconds | No consensus | Closed observation, zero offers |
-| 20:05 | — | — | — | — | Pending | Pending |
+| 20:05 | 0 | 0 | 0 | 283.5 seconds | No consensus | Pending |
 
-The 19:20 and 19:35 replays checked respectively 2,247 and 2,250 five-minute source bars per anchor over their warm-up and observation periods. Every requested interval was present. At 19:35 only strategy #4530 voted, with an ETH short. A silent strategy contributes no vote. Public market observations do not establish an account fill or a realized P&L.
+The three replays checked respectively 2,247, 2,250 and 2,256 five-minute source bars per anchor over their warm-up and observation periods. Every requested interval was present. At 19:35 only strategy #4530 voted, with an ETH short. A silent strategy contributes no vote. Public market observations do not establish an account fill or a realized P&L.
 
 #### How much movement the original strategies forecast
 
@@ -8158,7 +8166,7 @@ At t−60 native close check the same four instruments again, side-aware planned
 Neeche har tracked public research file ki entry hai. Ek hi strategy ke source rule, script, tests aur results ko filename se milaya ja sakta hai. Badi raw files, private account journals aur credentials local rehte hain.
 
 <details>
-<summary>Implementation and verification (479 files)</summary>
+<summary>Implementation and verification (480 files)</summary>
 
 - [absorption.py](crypto-trader-skills/research/new-strategies/absorption.py)
 - [abstention_books.py](crypto-trader-skills/research/new-strategies/abstention_books.py)
@@ -8174,6 +8182,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [aggregate_sweep.py](crypto-trader-skills/research/new-strategies/aggregate_sweep.py)
 - [aggregate_sweep_forward.py](crypto-trader-skills/research/new-strategies/aggregate_sweep_forward.py)
 - [aggregate_sweep_forward_audit.py](crypto-trader-skills/research/new-strategies/aggregate_sweep_forward_audit.py)
+- [aggregate_sweep_forward_checkpoint.py](crypto-trader-skills/research/new-strategies/aggregate_sweep_forward_checkpoint.py)
 - [aligned_books.py](crypto-trader-skills/research/new-strategies/aligned_books.py)
 - [aligned_books_capture.py](crypto-trader-skills/research/new-strategies/aligned_books_capture.py)
 - [aligned_books_checks.py](crypto-trader-skills/research/new-strategies/aligned_books_checks.py)
@@ -8643,7 +8652,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Registered schedules, public observations and results (546 files)</summary>
+<summary>Registered schedules, public observations and results (550 files)</summary>
 
 - [.gitattributes](crypto-trader-skills/research/new-strategies/.gitattributes)
 - [abstention_inputs.json.gz](crypto-trader-skills/research/new-strategies/abstention_inputs.json.gz)
@@ -8656,6 +8665,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [account_edge_history.json](crypto-trader-skills/research/new-strategies/account_edge_history.json)
 - [account_edge_registration.json](crypto-trader-skills/research/new-strategies/account_edge_registration.json)
 - [admission_window3_checkpoint.json](crypto-trader-skills/research/new-strategies/admission_window3_checkpoint.json)
+- [aggregate_sweep_forward_1796328033_witness.json.gz](crypto-trader-skills/research/new-strategies/aggregate_sweep_forward_1796328033_witness.json.gz)
 - [aggregate_sweep_results.json.gz](crypto-trader-skills/research/new-strategies/aggregate_sweep_results.json.gz)
 - [aligned_books_evidence.json.gz](crypto-trader-skills/research/new-strategies/aligned_books_evidence.json.gz)
 - [aligned_books_results.json](crypto-trader-skills/research/new-strategies/aligned_books_results.json)
@@ -8717,6 +8727,9 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [census_forecast_1796326500_seal.json](crypto-trader-skills/research/new-strategies/census_forecast_1796326500_seal.json)
 - [census_forecast_1796326500_sources.json.gz](crypto-trader-skills/research/new-strategies/census_forecast_1796326500_sources.json.gz)
 - [census_forecast_1796326500_witness.json.gz](crypto-trader-skills/research/new-strategies/census_forecast_1796326500_witness.json.gz)
+- [census_forecast_1796328300_seal.json](crypto-trader-skills/research/new-strategies/census_forecast_1796328300_seal.json)
+- [census_forecast_1796328300_sources.json.gz](crypto-trader-skills/research/new-strategies/census_forecast_1796328300_sources.json.gz)
+- [census_forecast_1796328300_witness.json.gz](crypto-trader-skills/research/new-strategies/census_forecast_1796328300_witness.json.gz)
 - [census_forecast_fit.json.gz](crypto-trader-skills/research/new-strategies/census_forecast_fit.json.gz)
 - [census_forecast_holdout.json.gz](crypto-trader-skills/research/new-strategies/census_forecast_holdout.json.gz)
 - [census_forecast_holdout_sources.json.gz](crypto-trader-skills/research/new-strategies/census_forecast_holdout_sources.json.gz)
@@ -9533,8 +9546,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 
 Tracked research code, public results, workbook sources aur workbook audit ke staged Git versions ka combined fingerprint. Kisi tracked source ke content mein change par journal refresh hota hai.
 
-<!-- strategy-evidence-sha256: e056a372cbca4f0d80dd4ceeeffa537b1b749d8a60f54d9e5cff69afa7b77636 -->
-SHA-256 · `e056a372cbca4f0d80dd4ceeeffa537b1b749d8a60f54d9e5cff69afa7b77636`
+<!-- strategy-evidence-sha256: 625dcac5b5098f5c39b94cbd082a672c41b077caa8e6ee66304b2ec991ae4484 -->
+SHA-256 · `625dcac5b5098f5c39b94cbd082a672c41b077caa8e6ee66304b2ec991ae4484`
 
 ### Workbook fingerprints
 

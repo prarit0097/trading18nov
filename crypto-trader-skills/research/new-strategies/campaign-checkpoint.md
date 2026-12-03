@@ -1,5 +1,11 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · First enrolled aggregate witness and third consensus seal verified
+
+The [20:00:33 UTC aggregate witness](aggregate_sweep_forward_1796328033_witness.json.gz) has an 8.143-second conservative pre-entry margin. A 9,609-packet prefix and independent 30 coin-channel checks reproduced the original three planning/entry snapshots, original ladder directions and zero selections. BTC and ETH exchange book ages at decision were 10.573 and 5.245 seconds, beyond the fixed 3-second gate despite verified publication order. XRP had no consistent direction. DOGE and SOL were viable to price, with −$0.03344 and −$0.64959 of stressed projected room. Both strict and aggregate rosters abstained. The registered terminal snapshot has not yet been reached.
+
+The [20:05 UTC strategy-consensus witness](census_forecast_1796328300_witness.json.gz) was recorded 283.51 seconds early on its host timestamp and the [seal](census_forecast_1796328300_seal.json) matches. Independent raw-response analysis matched all 2,256 archived five-minute bars per anchor and all 14 source families. No source voted in either BTC or ETH. All three prospective consensus decisions therefore abstained. The original third terminal review is scheduled for 20:16 UTC. No orders.
+
 ## December 4 · All flagged demo price gaps cross-checked
 
 The [full flagged-set comparison](demo_print_all_gaps_readout.md) matched 80 distinct demo anomalies to original SOL or XRP production minutes. All 80 original demo values were reconfirmed. Trade-to-mark differences of at least 559.53 bp in the selected demo minutes contrasted with a production maximum below 8.37 bp. Source SHA-256 and 40 public HTTP bodies were checked. The matched set does not establish fills or results at other minutes. The public aggregate recorder is still active.

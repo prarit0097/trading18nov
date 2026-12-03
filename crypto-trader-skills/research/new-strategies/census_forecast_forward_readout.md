@@ -6,9 +6,9 @@ Three observation times were registered before the December 3, 2026 evening test
 |---|---:|---:|---:|---:|---|---|
 | 19:20 | 0 | 0 | 0 | 283.3 seconds | No consensus | Closed observation, zero offers |
 | 19:35 | 0 | −1 | 1 | 279.0 seconds | No consensus | Closed observation, zero offers |
-| 20:05 | — | — | — | — | Pending | Pending |
+| 20:05 | 0 | 0 | 0 | 283.5 seconds | No consensus | Pending |
 
-The 19:20 and 19:35 replays checked respectively 2,247 and 2,250 five-minute source bars per anchor over their warm-up and observation periods. Every requested interval was present. At 19:35 only strategy #4530 voted, with an ETH short. A silent strategy contributes no vote. Public market observations do not establish an account fill or a realized P&L.
+The three replays checked respectively 2,247, 2,250 and 2,256 five-minute source bars per anchor over their warm-up and observation periods. Every requested interval was present. At 19:35 only strategy #4530 voted, with an ETH short. A silent strategy contributes no vote. Public market observations do not establish an account fill or a realized P&L.
 
 ## How much movement the original strategies forecast
 
