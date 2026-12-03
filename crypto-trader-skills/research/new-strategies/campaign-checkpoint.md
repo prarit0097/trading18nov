@@ -1,5 +1,9 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · Independent native forward audit prepared
+
+The [second forward verifier](aggregate_sweep_forward_audit.py) reconstructs wire packet selection from receipt bounds, original ladders and marks, calculates each signed volume projection independently, and re-enumerates both strict and aggregate rosters with independent cap-budget arithmetic. Its independent selectors reproduced the results of all four original/shifted comparison inputs. Forward outcomes and controls require the actual enrolled capture. This verifier sends no orders. Ten archived project files were compressed in place to free disk space, and their hashes and Git contents were verified unchanged.
+
 ## December 4 · Twenty paired clocks verified and original caps exercised
 
 The [second paired checkpoint](paired_clock_block20.json.gz) covers 20 fully calibrated matched samples. Fresh versus aging readiness at phases 3/4 was 8/8 versus 0/8; at other phases it was 4/12 versus 0/12. The fixed roster passed zero times. All 400 coin/channel/arm observations matched the independent audit. The final ten registered clocks are still necessary for the enrollment benchmark.
