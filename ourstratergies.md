@@ -2,6 +2,8 @@
 
 **Maqsad:** `stratergies.xlsx` ke historical tests aur `trade1.xlsx` ke actual demo fills se teen naye trading rules banana, phir dekhna ki kya woh alag market periods mein fees, execution costs aur risk ke baad profit repeat kar sakte hain. Ab tak **0/3 strategies** ne yeh Delta demo par prove kiya hai. Market mein har private strategy ka pata lagana mumkin nahi hai. Isliye originality ka record hamare catalogue, dated rules aur implementation ke against hai.
 
+**4 December 2026 · Options-expiry direction development check par fail hui.** 60 monthly expiries mein 13 simultaneous BTC/ETH gaps mile. Inke baad 10-minute median absolute move 26.93 bps tha. Fixing ki taraf position ka signed average gross +1.49 bps, base costs ke baad −16.31 bps aur stress mein −25.22 bps raha. Direction rule reject hua. 23 later dates ke returns download nahi kiye gaye, isliye us block ko future independent hypothesis ke liye preserve kiya. Raw public inputs aur independent replay match hue. [Expiry study](crypto-trader-skills/research/new-strategies/expiry_gap_readout.md)
+
 **4 December 2026 · Research workbook ka 20va tab publish hua.** Regimes and execution tests mein 40 verified research rows, 288 numeric fields aur 21 working source links hain. Lead audit ne purane 19 worksheet files byte-for-byte match kiye. Naya tab market-run, costs, clock, depth, volatility, consensus, breadth aur pehla aggregate terminal cover karta hai. Doosre aggregate test ka endpoint agle checkpoint mein aayega. [Research workbook](crypto-trader-skills/research/new-strategies/strategy-research.xlsx)
 
 **4 December 2026 · Teen live consensus observations close aur verify hue.** 19:20, 19:35 aur 20:05 UTC par original rule inputs entry se kam se kam 279 seconds pehle save hue. BTC/ETH consensus 0/3, isliye fee filter hata kar bhi zero offers aur zero modeled ya actual fills. Raw HTTP audit ne original strategy replay, three clock witnesses aur 54-clock historical holdout verify kiya. Best theoretical stressed forecast −25.25 se −22.19 bps per coin raha. Demo admission ke liye koi basis nahi bana. [Consensus report](crypto-trader-skills/research/new-strategies/census_forecast_forward_readout.md)
@@ -464,6 +466,10 @@ Demo drawdown is the largest drop from peak cumulative net P&L including the zer
 <summary>Delta demo strategy research · 3 December 2026 IST</summary>
 
 Original file · [campaign-checkpoint.md](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md)
+
+#### December 4 · Options-expiry direction failed the development cost test
+
+All 60 registered BTC/ETH month-end expiry dates in 2020–24 were observed. The 13 simultaneous gaps above 26.7 bp were followed by a median absolute ten-minute move of 26.93 bp, with seven large enough to cover stressed costs in hindsight. The frozen toward-fixing direction averaged +1.49 bp gross, −16.31 bp at base costs and −25.22 bp under stress. The two matched controls were also negative after cost. The registered precondition failed, so no later returns were opened across the 23 monthly expiries in 2025–26. The raw audit and clean reproduction agreed. No Delta orders and no new qualification. [Expiry study](crypto-trader-skills/research/new-strategies/expiry_gap_readout.md)
 
 #### December 4 · Research workbook updated with 40 verified rows
 
@@ -2185,6 +2191,29 @@ The added 967 one-second pairs had a slightly more favorable price distribution.
 For an always-long basket, the average sum of adverse per-leg midpoint moves from entry to deadline was $0.0453 on the added clocks and $0.0479 on the original ones. This measures endpoint price movement. Determining adverse selection on executed orders would require linked account fills. All observations came from one short session, and nearby start times share most of the same market movement.
 
 The JSON records all 16 patterns, the strict and expanded results on the same native tape, and the eight bid/ask observations for each reported five-minute pair. The assumed taker fee is 0.059% per side. Funding-hour crossings were excluded. The comparison uses displayed size and excludes additional order latency and market impact. [Detailed evidence](crypto-trader-skills/research/new-strategies/executable_heartbeat.json)
+
+</details>
+
+<details>
+<summary>Crypto month-end expiry offered movement, but the fixing did not predict a paying reversal</summary>
+
+Original file · [expiry_gap_readout.md](crypto-trader-skills/research/new-strategies/expiry_gap_readout.md)
+
+All 60 BTC and ETH month-end expiry dates from 2020 to 2024 had complete data. On 13 of them both spot prices were more than 26.7 basis points from their own Deribit fixing in the same direction. The next ten-minute BTC/ETH move had a median absolute size of **26.93 basis points**. Reversion toward the fixing captured just **1.49 basis points gross per offer on average**. Modelled fees and execution drag turned that into −16.31 basis points, or −25.22 under the registered stress.
+
+| Direction on the same 13 development offers | Mean gross | Mean after base costs | Mean after stressed costs | Wins, gross / base / stress |
+|---|---:|---:|---:|---:|
+| Toward the official fixing | +1.49 bp | −16.31 bp | −25.22 bp | 4 / 4 / 3 |
+| Away from the official fixing | −1.49 bp | −19.29 bp | −28.19 bp | 9 / 5 / 4 |
+| Always long | +3.88 bp | −13.92 bp | −22.83 bp | 6 / 4 / 3 |
+
+Seven of the thirteen observed moves could cover the stressed charge given perfect directional foresight. The mean absolute move was 37.35 basis points. The ten-minute horizon therefore contained measurable price movement. A gap above a known price fixing did not reliably predict which way prices would travel. Aggregate stressed returns were negative for all three orientations.
+
+The economic rule was registered before retrieving outcomes. Deribit's monthly options expire on the final Friday at 08:00 UTC. The final price is the thirty-minute average of its USD index from 07:30 to 08:00. At 08:05 the test compared this public price with the closed 08:04 Coinbase BTC-USD and ETH-USD candles. Return was measured from the 08:06 open to the 08:16 open. Each offer required two matching directions and each gap strictly greater than the stress charge. Spot prices use actual USD pairs. Historical archive entries cannot establish how quickly a particular client received the final published fixing or what inventory dealers had to unwind. [Deribit expiry calendar](https://support.deribit.com/hc/en-us/articles/25944688876957-Contract-Introduction-Policy) · [Deribit delivery calculation](https://support.deribit.com/hc/en-us/articles/29734325712413-Settlement) · [Coinbase candle fields](https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-candles)
+
+The development rule required a positive mean return after stressed costs. That prerequisite failed, so evaluation stopped before downloading Coinbase returns or querying Delta outcomes for the 23 monthly expiries from January 2025 through November 2026. Their downside, potential fills and returns remain unknown. The figures above concern a two-asset USD spot reference with modeled costs. No four-coin portfolio or account was traded.
+
+Replay with `python -B expiry_gap.py`; verify with `python -B expiry_gap_checks.py`. Raw verification with `--raw` checked 50 public Deribit pages and 120 Coinbase responses. A separate folder containing just the portable development inputs and scripts reproduced the exact results bytes. Results SHA-256 is `4e3f0d73634c5ef07520b351c9ce63bfaadf51172229222bb5fb2530295b8cf5`. [Frozen development requirements](crypto-trader-skills/research/new-strategies/expiry_gap_protocol.md) · [Independent verification](crypto-trader-skills/research/new-strategies/expiry_gap_checks.py)
 
 </details>
 
@@ -6771,6 +6800,19 @@ The account supervisor has passed synthetic end-to-end tests covering all four a
 </details>
 
 <details>
+<summary>Month-end crypto options fixing displacement</summary>
+
+Original file · [expiry_gap_protocol.md](crypto-trader-skills/research/new-strategies/expiry_gap_protocol.md)
+
+Freeze before retrieving delivery prices, spot path data or any historical holdout outcome. Use every last Friday 08:00 UTC BTC and ETH monthly expiry from January 2020 through December 2024 for development and January 2025 through November 2026 for the unopened chronological holdout. The fixing is Deribit's 07:30–08:00 UTC index time-weighted average price. Use its official USD delivery archive, and consolidated one-minute Coinbase BTC-USD / ETH-USD actual traded candles as an independently USD-denominated reference. No USDT proxy. Block source dates and partial rows explicitly.
+
+Five minutes after expiry the hypothesis is a partial reversal of the hedge displacement toward the official fixing. Use each spot close for the minute beginning 08:04 (closed by 08:05) and compute each fractional distance (delivery price divided by latest spot close, minus one). Require same nonzero sign on BTC and ETH, and the smaller absolute distance strictly above 0.267%, representing the original 1.5× modeled round trip charge. Assume both anchors forecast that sign and apply it to a four-of-five portfolio. A full reversal is an economic scenario, not an assumed realized profit. Enter at 08:06 for a full minute of decision time, exit at 08:16 or the existing protected stop/target. Development outcomes use equal-weight spot open-to-open 10-minute moves. Validate all 13 consecutive native minute timestamps from 08:04 through 08:16 and positive traded volume/within-bar OHLC. Corroborate official fixing dates and positive price for each anchor.
+
+**Development prerequisite.** Require at least 48 fully observed expiries, at least five qualifying offers, a median absolute subsequent ten-minute reference move above 26.7 bp on qualifying events, AND a strictly positive mean signed reference net return across these events after actual two-sided stressed cost, 0.001335 × (2 + realized unsigned-market return). Evaluate once, no tuning. If any requirement fails, seal the counts and returns and stop without retrieving holdout Coinbase prices or native outcomes. The scheduled later dates remain reserved. Upon passing only, open all subsequent expiries in the two calendar cohorts; use same-clock reverse and always-long controls and the public protected four-of-five model on both venues, separate sequential/standalone cash, three contracts, ten minutes, 5×/80% of $136.80, $10/$30 risk limits, 5.9 bp fees and 3 bp modeled slippage each side, stressed 1.5×. Flag unknown price/receipt/path. Publication lag, order-book fills and dealer hedge direction are unobserved. No account actions.
+
+</details>
+
+<details>
 <summary>Cross-sectional volatility-band convergence</summary>
 
 Original file · [family_transfer_protocol.md](crypto-trader-skills/research/new-strategies/family_transfer_protocol.md)
@@ -8349,7 +8391,7 @@ At t−60 native close check the same four instruments again, side-aware planned
 Neeche har tracked public research file ki entry hai. Ek hi strategy ke source rule, script, tests aur results ko filename se milaya ja sakta hai. Badi raw files, private account journals aur credentials local rehte hain.
 
 <details>
-<summary>Implementation and verification (491 files)</summary>
+<summary>Implementation and verification (493 files)</summary>
 
 - [absorption.py](crypto-trader-skills/research/new-strategies/absorption.py)
 - [abstention_books.py](crypto-trader-skills/research/new-strategies/abstention_books.py)
@@ -8483,6 +8525,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [executable_ceiling_checks.py](crypto-trader-skills/research/new-strategies/executable_ceiling_checks.py)
 - [executable_heartbeat.py](crypto-trader-skills/research/new-strategies/executable_heartbeat.py)
 - [executable_heartbeat_checks.py](crypto-trader-skills/research/new-strategies/executable_heartbeat_checks.py)
+- [expiry_gap.py](crypto-trader-skills/research/new-strategies/expiry_gap.py)
+- [expiry_gap_checks.py](crypto-trader-skills/research/new-strategies/expiry_gap_checks.py)
 - [external_fee_effect.py](crypto-trader-skills/research/new-strategies/external_fee_effect.py)
 - [family_transfer.py](crypto-trader-skills/research/new-strategies/family_transfer.py)
 - [family_transfer_books.py](crypto-trader-skills/research/new-strategies/family_transfer_books.py)
@@ -8846,7 +8890,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Registered schedules, public observations and results (563 files)</summary>
+<summary>Registered schedules, public observations and results (565 files)</summary>
 
 - [.gitattributes](crypto-trader-skills/research/new-strategies/.gitattributes)
 - [abstention_inputs.json.gz](crypto-trader-skills/research/new-strategies/abstention_inputs.json.gz)
@@ -8999,6 +9043,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [event_lending_signals.json](crypto-trader-skills/research/new-strategies/event_lending_signals.json)
 - [executable_ceiling.json](crypto-trader-skills/research/new-strategies/executable_ceiling.json)
 - [executable_heartbeat.json](crypto-trader-skills/research/new-strategies/executable_heartbeat.json)
+- [expiry_gap_development.json.gz](crypto-trader-skills/research/new-strategies/expiry_gap_development.json.gz)
+- [expiry_gap_results.json.gz](crypto-trader-skills/research/new-strategies/expiry_gap_results.json.gz)
 - [external_fee_effect_summary.json](crypto-trader-skills/research/new-strategies/external_fee_effect_summary.json)
 - [family_transfer_books.json](crypto-trader-skills/research/new-strategies/family_transfer_books.json)
 - [family_transfer_evidence.json.gz](crypto-trader-skills/research/new-strategies/family_transfer_evidence.json.gz)
@@ -9415,7 +9461,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Research notes (328 files)</summary>
+<summary>Research notes (330 files)</summary>
 
 - [abstention_protocol.md](crypto-trader-skills/research/new-strategies/abstention_protocol.md)
 - [account_edge_protocol.md](crypto-trader-skills/research/new-strategies/account_edge_protocol.md)
@@ -9505,6 +9551,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [event_lending_protocol.md](crypto-trader-skills/research/new-strategies/event_lending_protocol.md)
 - [executable_heartbeat.md](crypto-trader-skills/research/new-strategies/executable_heartbeat.md)
 - [execution-study.md](crypto-trader-skills/research/new-strategies/execution-study.md)
+- [expiry_gap_protocol.md](crypto-trader-skills/research/new-strategies/expiry_gap_protocol.md)
+- [expiry_gap_readout.md](crypto-trader-skills/research/new-strategies/expiry_gap_readout.md)
 - [external_fee_effect_readout.md](crypto-trader-skills/research/new-strategies/external_fee_effect_readout.md)
 - [family_transfer_exit_audit.md](crypto-trader-skills/research/new-strategies/family_transfer_exit_audit.md)
 - [family_transfer_protocol.md](crypto-trader-skills/research/new-strategies/family_transfer_protocol.md)
@@ -9759,8 +9807,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 
 Tracked research code, public results, workbook sources aur workbook audit ke staged Git versions ka combined fingerprint. Kisi tracked source ke content mein change par journal refresh hota hai.
 
-<!-- strategy-evidence-sha256: c9fde5978c67cd1bc6ee0966d94da2245a65833db12d22319b06a678a546fe42 -->
-SHA-256 · `c9fde5978c67cd1bc6ee0966d94da2245a65833db12d22319b06a678a546fe42`
+<!-- strategy-evidence-sha256: efa6e68554366515fc8176e1fe87fbfe702f86bf923b37099293693dff91e815 -->
+SHA-256 · `efa6e68554366515fc8176e1fe87fbfe702f86bf923b37099293693dff91e815`
 
 ### Workbook fingerprints
 

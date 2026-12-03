@@ -1,5 +1,9 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · Options-expiry direction failed the development cost test
+
+All 60 registered BTC/ETH month-end expiry dates in 2020–24 were observed. The 13 simultaneous gaps above 26.7 bp were followed by a median absolute ten-minute move of 26.93 bp, with seven large enough to cover stressed costs in hindsight. The frozen toward-fixing direction averaged +1.49 bp gross, −16.31 bp at base costs and −25.22 bp under stress. The two matched controls were also negative after cost. The registered precondition failed, so no later returns were opened across the 23 monthly expiries in 2025–26. The raw audit and clean reproduction agreed. No Delta orders and no new qualification. [Expiry study](expiry_gap_readout.md)
+
 ## December 4 · Research workbook updated with 40 verified rows
 
 The research workbook's twentieth worksheet, Regimes and execution tests, records the market-run, historical execution-cost, volatility, depth, phase, paired-clock, consensus, breadth and first aggregate terminal comparisons. All 19 earlier worksheet XML parts and 32 of 36 pre-existing package members are byte-identical with the public ancestor. The new worksheet contains 40 source rows, 288 verified numeric fields, and 21 links which open their local published evidence. It records all three consensus observations and both tracked market-run windows, with no admissions on either set. The second aggregate sweep endpoint is still pending and excluded from this workbook release. Workbook SHA-256: 49582cdafd21aaa38422d3ad5c19e1c3f07c1842e55bcb2202ab0b1cf920d3d9. [Research workbook](strategy-research.xlsx)
