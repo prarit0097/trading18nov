@@ -1,5 +1,11 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · Order-book snapshot replay and portable first decision
+
+The [portable first witness](sweep_depletion_first_witness.json.gz) preserves the original protocol bytes, two observed ladders, independent clock calibration and the sealed decision. The [separate ladder verifier](root_depth_first_audit.py) confirmed all four negative cost projections and the DOGE data gap, and verified that the seal preceded entry by at least 8.318 seconds. The scheduled ten-minute endpoint had not occurred at this checkpoint.
+
+The reused December 3 early book tape gave 8/12 computable initial depth projections and seven priceable crossed endpoints in the direction-only diagnostic. One of seven was positive at base costs, with −$1.77 combined modeled net. One SOL projection cleared the expected cost gate, but that leg's observed quote outcome was −$0.11 under stress. This early tape lacked calibrated UTC and native marks, so it provides model development evidence only. [Earlier observed snapshots](sweep_depletion_early.json.gz) · [Independent ladder and outcome checks](sweep_depletion_checks.py)
+
 ## December 4 · First live depth decision and original-entry cross-check
 
 The first frozen depth decision selected zero coins for the 19:08:30 UTC open on December 3. Replaying both book snapshots reproduced the original decision and its SHA-256 seal. The upper bound from the two clock providers places the seal at least 8.31 seconds before scheduled entry. BTC, ETH and SOL pointed long and XRP short, but projected stressed room was negative on all four (−$0.50, −$0.13, −$0.66 and −$0.009). DOGE lacked a valid book pair. The ten-minute public price measurement remains pending. No account order or P&L is attributed to this decision.

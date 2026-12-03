@@ -2,6 +2,8 @@
 
 **Maqsad:** `stratergies.xlsx` ke historical tests aur `trade1.xlsx` ke actual demo fills se teen naye trading rules banana, phir dekhna ki kya woh alag market periods mein fees, execution costs aur risk ke baad profit repeat kar sakte hain. Ab tak **0/3 strategies** ne yeh Delta demo par prove kiya hai. Market mein har private strategy ka pata lagana mumkin nahi hai. Isliye originality ka record hamare catalogue, dated rules aur implementation ke against hai.
 
+**4 December 2026 · Depth calculation aur price snapshots verify hue.** Pehle live decision ke original quotes aur save time shareable evidence mein hain. Purane teen depth clocks mein 12 mein se 8 projections nikle. 7 hypothetical ten-minute price checks complete hue aur unka combined modeled net −$1.77 tha. Sirf SOL ka ek projection cost gate par positive tha, lekin uska quote-based result stressed cost par −$0.11 tha. [Pehla live witness](crypto-trader-skills/research/new-strategies/sweep_depletion_first_witness.json.gz) · [Independent ladder verification](crypto-trader-skills/research/new-strategies/sweep_depletion_checks.py)
+
 **4 December 2026 · Pehla live book decision verify hua.** 19:08:30 UTC ke liye original decision entry se kam se kam 8.31 seconds pehle save hua. BTC, ETH, SOL aur XRP ka estimated room fees aur execution costs ke baad negative tha. DOGE ki required quotes missing thi. Koi order nahi laga aur ten-minute public endpoint abhi pending hai. Strategy-agreement audit ne original broker-entry inputs se 48 training events aur 54 holdout decisions bhi reproduce kiye. [Live depth checkpoint](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md#december-4--first-live-depth-decision-and-original-entry-cross-check)
 
 **4 December 2026 · Strategy-agreement holdout verify hua.** 11 development dates par 30 complete events se coefficients fit hue. Sabse favorable coin par bhi estimated return stressed cost se 22.19 basis points kam tha. Holdout ke 54 clocks mein 49 par consensus nahi bana aur 5 par cost gate fail hua. Cost gate hata kar diagnostic mein Delta demo prices par 5 mein se koi planning check pass nahi hua. Production reference par 2 modeled closes ka net −$1.19 tha aur ek exit unresolved tha. Koi account order nahi laga. [Fit, holdout aur verification](crypto-trader-skills/research/new-strategies/census_forecast_history_readout.md)
@@ -392,6 +394,12 @@ Demo drawdown is the largest drop from peak cumulative net P&L including the zer
 <summary>Delta demo strategy research · 3 December 2026 IST</summary>
 
 Original file · [campaign-checkpoint.md](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md)
+
+#### December 4 · Order-book snapshot replay and portable first decision
+
+The [portable first witness](crypto-trader-skills/research/new-strategies/sweep_depletion_first_witness.json.gz) preserves the original protocol bytes, two observed ladders, independent clock calibration and the sealed decision. The [separate ladder verifier](crypto-trader-skills/research/new-strategies/root_depth_first_audit.py) confirmed all four negative cost projections and the DOGE data gap, and verified that the seal preceded entry by at least 8.318 seconds. The scheduled ten-minute endpoint had not occurred at this checkpoint.
+
+The reused December 3 early book tape gave 8/12 computable initial depth projections and seven priceable crossed endpoints in the direction-only diagnostic. One of seven was positive at base costs, with −$1.77 combined modeled net. One SOL projection cleared the expected cost gate, but that leg's observed quote outcome was −$0.11 under stress. This early tape lacked calibrated UTC and native marks, so it provides model development evidence only. [Earlier observed snapshots](crypto-trader-skills/research/new-strategies/sweep_depletion_early.json.gz) · [Independent ladder and outcome checks](crypto-trader-skills/research/new-strategies/sweep_depletion_checks.py)
 
 #### December 4 · First live depth decision and original-entry cross-check
 
@@ -7461,7 +7469,7 @@ At t−60 native close check the same four instruments again, side-aware planned
 Neeche har tracked public research file ki entry hai. Ek hi strategy ke source rule, script, tests aur results ko filename se milaya ja sakta hai. Badi raw files, private account journals aur credentials local rehte hain.
 
 <details>
-<summary>Implementation and verification (445 files)</summary>
+<summary>Implementation and verification (451 files)</summary>
 
 - [absorption.py](crypto-trader-skills/research/new-strategies/absorption.py)
 - [abstention_books.py](crypto-trader-skills/research/new-strategies/abstention_books.py)
@@ -7831,6 +7839,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [reversal.py](crypto-trader-skills/research/new-strategies/reversal.py)
 - [ridge_forecast.py](crypto-trader-skills/research/new-strategies/ridge_forecast.py)
 - [ridge_forecast_checks.py](crypto-trader-skills/research/new-strategies/ridge_forecast_checks.py)
+- [root_depth_first_audit.py](crypto-trader-skills/research/new-strategies/root_depth_first_audit.py)
 - [roster_books.py](crypto-trader-skills/research/new-strategies/roster_books.py)
 - [roster_books_capture.py](crypto-trader-skills/research/new-strategies/roster_books_capture.py)
 - [roster_books_checks.py](crypto-trader-skills/research/new-strategies/roster_books_checks.py)
@@ -7877,6 +7886,11 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [spot_futures_flow.py](crypto-trader-skills/research/new-strategies/spot_futures_flow.py)
 - [spot_futures_flow_checks.py](crypto-trader-skills/research/new-strategies/spot_futures_flow_checks.py)
 - [stream_feasibility.py](crypto-trader-skills/research/new-strategies/stream_feasibility.py)
+- [sweep_depletion.py](crypto-trader-skills/research/new-strategies/sweep_depletion.py)
+- [sweep_depletion_checks.py](crypto-trader-skills/research/new-strategies/sweep_depletion_checks.py)
+- [sweep_depletion_launch.py](crypto-trader-skills/research/new-strategies/sweep_depletion_launch.py)
+- [sweep_depletion_replay.py](crypto-trader-skills/research/new-strategies/sweep_depletion_replay.py)
+- [sweep_depletion_socket.mjs](crypto-trader-skills/research/new-strategies/sweep_depletion_socket.mjs)
 - [time_calibration.mjs](crypto-trader-skills/research/new-strategies/time_calibration.mjs)
 - [time_calibration_verify.py](crypto-trader-skills/research/new-strategies/time_calibration_verify.py)
 - [treasury_demand.py](crypto-trader-skills/research/new-strategies/treasury_demand.py)
@@ -7912,7 +7926,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Registered schedules, public observations and results (500 files)</summary>
+<summary>Registered schedules, public observations and results (502 files)</summary>
 
 - [.gitattributes](crypto-trader-skills/research/new-strategies/.gitattributes)
 - [abstention_inputs.json.gz](crypto-trader-skills/research/new-strategies/abstention_inputs.json.gz)
@@ -8373,6 +8387,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [spot_futures_flow_signals_10.json.gz](crypto-trader-skills/research/new-strategies/spot_futures_flow_signals_10.json.gz)
 - [stream_feasibility_evidence.json.gz](crypto-trader-skills/research/new-strategies/stream_feasibility_evidence.json.gz)
 - [stream_feasibility_results.json](crypto-trader-skills/research/new-strategies/stream_feasibility_results.json)
+- [sweep_depletion_early.json.gz](crypto-trader-skills/research/new-strategies/sweep_depletion_early.json.gz)
+- [sweep_depletion_first_witness.json.gz](crypto-trader-skills/research/new-strategies/sweep_depletion_first_witness.json.gz)
 - [time_calibration_sample.json](crypto-trader-skills/research/new-strategies/time_calibration_sample.json)
 - [treasury_demand_auctions.json.gz](crypto-trader-skills/research/new-strategies/treasury_demand_auctions.json.gz)
 - [treasury_demand_delta.json.gz](crypto-trader-skills/research/new-strategies/treasury_demand_delta.json.gz)
@@ -8732,8 +8748,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 
 Tracked research code, public results, workbook sources aur workbook audit ke staged Git versions ka combined fingerprint. Kisi tracked source ke content mein change par journal refresh hota hai.
 
-<!-- strategy-evidence-sha256: 5c29d686ad356748529cbec0f0c3b2000f3c48af4b4adfa5c9caa0f21cbcf950 -->
-SHA-256 · `5c29d686ad356748529cbec0f0c3b2000f3c48af4b4adfa5c9caa0f21cbcf950`
+<!-- strategy-evidence-sha256: 934501d51de14c813c709b1615ad99d515851563b71692841a607a6650b185a0 -->
+SHA-256 · `934501d51de14c813c709b1615ad99d515851563b71692841a607a6650b185a0`
 
 ### Workbook fingerprints
 
