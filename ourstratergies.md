@@ -2,6 +2,8 @@
 
 **Maqsad:** `stratergies.xlsx` ke historical tests aur `trade1.xlsx` ke actual demo fills se teen naye trading rules banana, phir dekhna ki kya woh alag market periods mein fees, execution costs aur risk ke baad profit repeat kar sakte hain. Ab tak **0/3 strategies** ne yeh Delta demo par prove kiya hai. Market mein har private strategy ka pata lagana mumkin nahi hai. Isliye originality ka record hamare catalogue, dated rules aur implementation ke against hai.
 
+**4 December 2026 · Resume setup.** Ab goal Active hone ke baad signal reject, quote missing, ya pilot expire ho to us attempt ka reason save karke agla research task chalega. Pehla task 15-source test ki matched opportunities par gross return, fees aur execution cost ka alag hisaab verify karna hai. Phir alag candidate rules fix honge aur unseen periods par matched baselines ke saath test honge. Demo qualification ko verified fills aur fees se check karna hai. Setup ke waqt goal Paused tha, weekly quota 71% bacha tha aur five-hour reading available nahi thi. Kisi reported window mein 15% remaining par results save karke pause karna hai. Koi naya test ya order setup ke dauran start nahi hua. [Resume checklist aur research queue](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md#december-4-resume-checklist-and-research-queue)
+
 **3 December 2026, 17:40 UTC (23:10 IST) · Owner ne goal pause kiya.** Is session mein koi demo order nahi laga. Shutdown ke baad Delta India testnet par 0 open positions aur 0 open/pending orders the. Teen mein se ab tak **0 strategies** ne fees aur execution cost ke baad repeatable demo profit verify kiya hai. Trading workers aur 17:45 pilot band hain. Paused windows ko baad ke data se fill nahi karna hai.
 
 Original stratergies.xlsx ke 15 shortlisted strategy IDs ko teen contracts aur das minute ke same exit par do alag historical periods mein compare kiya. 870 opportunities mein Delta demo prices se 738 aur production prices se 870 measure hui. 30 strategy/period pairs mein 29 measurable the. Badhi hui trading costs ke baad sabhi 29 dono datasets par loss mein the. Research workbook ke **December session evidence** tab mein results save hain. Account ledger trade1.xlsx ki koi nayi fill nahi thi. [15 strategies aur har period ka P&L](crypto-trader-skills/research/new-strategies/openlot_census_readout.md) · [Research Excel](crypto-trader-skills/research/new-strategies/strategy-research.xlsx)
@@ -380,6 +382,16 @@ Demo drawdown is the largest drop from peak cumulative net P&L including the zer
 <summary>Delta demo strategy research · 3 December 2026 IST</summary>
 
 Original file · [campaign-checkpoint.md](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md)
+
+#### December 4 resume checklist and research queue
+
+**State at preparation.** Codex reported Paused. Weekly quota had 71% remaining and no five-hour reading was available. The operator must use a fresh quota reading on Resume. Progress is 0 of 3 qualified. The December 3 17:45 UTC pilot is expired, and its entry hold remains. Start any future demo attempt with a new prospective registration and fresh account and market checks. The research workbook's December session evidence and the December 3 checkpoint are the starting evidence. Use F:/Trade-research-scratch for large inputs and temporary results because the project drive is low on space.
+
+1. **Start from the verified handoff.** Confirm the chat shows Active and read both quota windows. Use independent worker lanes for source and execution verification, with the lead owning the workbook and publishing checkpoints. Keep work and observations within the existing Delta India testnet risk rules. Treat a failed admission or missing quote as a documented decision and advance the queue.
+2. **Measure where the edge disappears.** Reuse the same 870 opportunities and exact inputs from the [15-source test](crypto-trader-skills/research/new-strategies/openlot_census_readout.md). On the matched, priced subset, break down gross directional return, spread/execution allowance and fees by market and by period. Compare matched candidate, reverse and all-long baselines wherever the underlying data supports the comparison. Audit missing coverage separately. Use these historical periods for diagnosis only, since they have already been searched.
+3. **Build distinct candidates on the diagnosed failure modes.** In separate lanes, examine a liquidity gate tied to actual tradable depth, an execution-cost filter relative to expected move, and a market-regime filter fitted only on development periods. The lead should consolidate overlapping rules and version the remaining candidates. Freeze signal, candidate universe, sizing, 10-minute exit, cost model, expected sample and acceptance criteria before unseen periods. Check whether net expectancy and drawdown hold against matched controls over multiple periods. Use later Delta demo fills, with fees and funding reconciled, to determine qualification.
+4. **Keep work moving alongside scheduled observations.** December 4 rule 802 clocks at 00:05 and 08:20 UTC are already registered for an after-close public audit via openlot_802_future.py. Run only when each audit is due. These are candle reconstructions and count as zero account fills. Record capture gaps at expired clocks as missing. Keep completed research moving to the workbook and journal while live quote windows or fresh independent testing periods are pending.
+5. **Checkpoint and stop at the quota reserve.** Check live quota at resume, before delegation or a new long run, and at each decision checkpoint. At 15% or less remaining in either reported window, stop new work and demo entries, stop research workers, save verified evidence, publish the journal and checkpoint, and verify the Codex pause. If the app remains Paused after the owner clicks Resume, read back the persisted state and report the discrepancy so it can be diagnosed using the click time.
 
 #### December 3, 17:40 UTC · Owner pause and recovery point
 
@@ -8550,8 +8562,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 
 Tracked research code, public results, workbook sources aur workbook audit ke staged Git versions ka combined fingerprint. Kisi tracked source ke content mein change par journal refresh hota hai.
 
-<!-- strategy-evidence-sha256: 3b4d9bdeead72fc7bc5f0a9bea6dd9150acd03af8ccf364f2c1bac2b1d59d001 -->
-SHA-256 · `3b4d9bdeead72fc7bc5f0a9bea6dd9150acd03af8ccf364f2c1bac2b1d59d001`
+<!-- strategy-evidence-sha256: e54d20a8ca4e90649de0f1bf6214e0d7b9e06e907d902eb71119094e48ef4a4c -->
+SHA-256 · `e54d20a8ca4e90649de0f1bf6214e0d7b9e06e907d902eb71119094e48ef4a4c`
 
 ### Workbook fingerprints
 
