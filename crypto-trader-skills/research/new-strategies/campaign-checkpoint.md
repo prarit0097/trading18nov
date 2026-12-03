@@ -1,5 +1,9 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · Cross-venue archive confirmed two extreme demo SOL prints
+
+The [same-minute replay](demo_print_crosscheck_readout.md) used eight original public trade/mark responses across both Delta India environments. Demo history reproduced both prior SOL prints at nearly twice the demo mark. The two corresponding production traded opens were within 0.50 bp of production marks. These two price artifacts cannot prove a fill on either side. Retain both original archive records and the matched mark sensitivity. The live aggregate public recorder remains active; no order was sent. Weekly quota had 61% remaining, with five-hour usage unavailable.
+
 ## December 4 · Testnet exit-price sensitivity verified
 
 The [exit-price sensitivity](deadline_mark_sensitivity_readout.md) found 158 modeled exit occurrences with trade opens more than 5% away from same-minute native marks, including repeated occurrences across two horizon controls. Large valuation swings occurred in both directions. Revaluing all matched development exits at native marks left all eight leader/horizon stressed means negative. Omitting each individual date in turn also failed to turn any original mean positive. The frozen training and selection decision is unchanged. Forward public capture is live; no order was sent.

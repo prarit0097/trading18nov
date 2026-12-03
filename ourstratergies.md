@@ -2,6 +2,8 @@
 
 **Maqsad:** `stratergies.xlsx` ke historical tests aur `trade1.xlsx` ke actual demo fills se teen naye trading rules banana, phir dekhna ki kya woh alag market periods mein fees, execution costs aur risk ke baad profit repeat kar sakte hain. Ab tak **0/3 strategies** ne yeh Delta demo par prove kiya hai. Market mein har private strategy ka pata lagana mumkin nahi hai. Isliye originality ka record hamare catalogue, dated rules aur implementation ke against hai.
 
+**4 December 2026 · Demo aur production ka same-minute cross-check.** Dono SOL examples mein demo trade open apne mark se lagbhag double tha. Production par same minutes mein trade open mark ke 0.50 basis points ke andar tha. Original bytes save kiye. Yeh do demo archive discrepancies hain, koi confirmed fill nahi. [Same-minute evidence](crypto-trader-skills/research/new-strategies/demo_print_crosscheck_readout.md)
+
 **4 December 2026 · Demo price outliers verify hue.** SOL ke kuch historical trade opens mark se lagbhag double the. Ek short ka raw model −$232 ke kareeb tha aur mark valuation −$1.03. Ek long mein iska ulta effect tha. Sab exits ko mark par revalue karne aur ek-ek training date hata kar check karne ke baad bhi har leader/horizon ka mean negative raha. [Sensitivity aur exact examples](crypto-trader-skills/research/new-strategies/deadline_mark_sensitivity_readout.md)
 
 **4 December 2026 · Entry-time exit choice test.** May–July training ke dono halves mein koi coin leader positive 5-minute ya 10-minute horizon qualify nahi kar saka. November ke 162 matched controls ka net 5-minute par −$132.60 aur 10-minute par −$135.16 tha. Purane 10-minute regression checks pass hue. [Horizon rule result](crypto-trader-skills/research/new-strategies/deadline_leader_readout.md)
@@ -442,6 +444,10 @@ Demo drawdown is the largest drop from peak cumulative net P&L including the zer
 <summary>Delta demo strategy research · 3 December 2026 IST</summary>
 
 Original file · [campaign-checkpoint.md](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md)
+
+#### December 4 · Cross-venue archive confirmed two extreme demo SOL prints
+
+The [same-minute replay](crypto-trader-skills/research/new-strategies/demo_print_crosscheck_readout.md) used eight original public trade/mark responses across both Delta India environments. Demo history reproduced both prior SOL prints at nearly twice the demo mark. The two corresponding production traded opens were within 0.50 bp of production marks. These two price artifacts cannot prove a fill on either side. Retain both original archive records and the matched mark sensitivity. The live aggregate public recorder remains active; no order was sent. Weekly quota had 61% remaining, with five-hour usage unavailable.
 
 #### December 4 · Testnet exit-price sensitivity verified
 
@@ -1820,6 +1826,24 @@ At 12:15 UTC on July 12, 2026, one five-minute SOL short model used a $153.8839 
 The alternative retained every original entry, side, bracket trigger, target cap and endpoint time. It changed only the exit used for valuation and recomputed notional costs. All eight mean stressed outcomes (four leaders, two horizons) remained negative. For example, the SOL-led five-minute equal-date net moved from −$10.48 to −$3.87. Removing each single training date in turn from the original labels also left every mean negative. These checks show that the ruled-out candidate remains ruled out even after testing sensitivity to unusually large printed prices. They do not turn a mark level into an executable price or change any declared empirical result.
 
 [Per-leader results and extreme observations](crypto-trader-skills/research/new-strategies/deadline_mark_sensitivity.json.gz) · [Reproducible sensitivity](crypto-trader-skills/research/new-strategies/deadline_mark_sensitivity.py) · [Original frozen experiment](crypto-trader-skills/research/new-strategies/deadline_leader_readout.md)
+
+</details>
+
+<details>
+<summary>Do the two largest testnet SOL price gaps appear on production?</summary>
+
+Original file · [demo_print_crosscheck_readout.md](crypto-trader-skills/research/new-strategies/demo_print_crosscheck_readout.md)
+
+The matched horizon replay contained 158 large-gap modeled leg occurrences. They represent 80 distinct market/minute quotes, of which 79 were SOL and one was XRP. The two largest SOL valuation shifts were chosen for an exact same-minute venue check. Fresh public demo history reproduced the originally archived candles. The public production responses showed trade opens close to production marks.
+
+| UTC minute | Demo traded open | Demo mark open | Production traded open | Production mark open |
+|---|---:|---:|---:|---:|
+| June 8, 15:15 | $137.9933 | $69.00583 | $67.7730 | $67.77638 |
+| July 12, 12:15 | $153.8839 | $76.99695 | $77.0531 | $77.05162 |
+
+Trade-to-mark deviations were 9,997.34 and 9,985.71 basis points on demo, versus 0.50 and 0.19 basis points on production. Those two observations are therefore venue-specific discrepancies in public history. The recorded traded volumes (273 and 560 demo contracts) cannot prove an executable price for the particular protected entry or exit. Preserve those original model observations and account statistics. Use actual two-sided public books for prospective execution validation; retain archived mark valuations only for sensitivity analysis.
+
+[Original sensitivity](crypto-trader-skills/research/new-strategies/deadline_mark_sensitivity_readout.md) · [Exact public HTTP responses and checksums](crypto-trader-skills/research/new-strategies/demo_print_crosscheck.json.gz) · [Verifiable cross-venue replay](crypto-trader-skills/research/new-strategies/demo_print_crosscheck.py)
 
 </details>
 
@@ -8047,7 +8071,7 @@ At t−60 native close check the same four instruments again, side-aware planned
 Neeche har tracked public research file ki entry hai. Ek hi strategy ke source rule, script, tests aur results ko filename se milaya ja sakta hai. Badi raw files, private account journals aur credentials local rehte hain.
 
 <details>
-<summary>Implementation and verification (474 files)</summary>
+<summary>Implementation and verification (475 files)</summary>
 
 - [absorption.py](crypto-trader-skills/research/new-strategies/absorption.py)
 - [abstention_books.py](crypto-trader-skills/research/new-strategies/abstention_books.py)
@@ -8150,6 +8174,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [deadline_leader.py](crypto-trader-skills/research/new-strategies/deadline_leader.py)
 - [deadline_mark_sensitivity.py](crypto-trader-skills/research/new-strategies/deadline_mark_sensitivity.py)
 - [deadline_sensitivity.py](crypto-trader-skills/research/new-strategies/deadline_sensitivity.py)
+- [demo_print_crosscheck.py](crypto-trader-skills/research/new-strategies/demo_print_crosscheck.py)
 - [depth_replenishment.py](crypto-trader-skills/research/new-strategies/depth_replenishment.py)
 - [depth_replenishment_0345_check.py](crypto-trader-skills/research/new-strategies/depth_replenishment_0345_check.py)
 - [depth_replenishment_capture.mjs](crypto-trader-skills/research/new-strategies/depth_replenishment_capture.mjs)
@@ -8527,7 +8552,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Registered schedules, public observations and results (539 files)</summary>
+<summary>Registered schedules, public observations and results (540 files)</summary>
 
 - [.gitattributes](crypto-trader-skills/research/new-strategies/.gitattributes)
 - [abstention_inputs.json.gz](crypto-trader-skills/research/new-strategies/abstention_inputs.json.gz)
@@ -8633,6 +8658,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [delta-round1.json.gz](crypto-trader-skills/research/new-strategies/delta-round1.json.gz)
 - [delta-round2.json.gz](crypto-trader-skills/research/new-strategies/delta-round2.json.gz)
 - [delta-round3.json.gz](crypto-trader-skills/research/new-strategies/delta-round3.json.gz)
+- [demo_print_crosscheck.json.gz](crypto-trader-skills/research/new-strategies/demo_print_crosscheck.json.gz)
 - [depth_replenishment_0345_evidence.json.gz](crypto-trader-skills/research/new-strategies/depth_replenishment_0345_evidence.json.gz)
 - [depth_replenishment_final_evidence.json](crypto-trader-skills/research/new-strategies/depth_replenishment_final_evidence.json)
 - [depth_replenishment_final_results.json](crypto-trader-skills/research/new-strategies/depth_replenishment_final_results.json)
@@ -9072,7 +9098,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Research notes (318 files)</summary>
+<summary>Research notes (319 files)</summary>
 
 - [abstention_protocol.md](crypto-trader-skills/research/new-strategies/abstention_protocol.md)
 - [account_edge_protocol.md](crypto-trader-skills/research/new-strategies/account_edge_protocol.md)
@@ -9143,6 +9169,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [deadline_leader_protocol.md](crypto-trader-skills/research/new-strategies/deadline_leader_protocol.md)
 - [deadline_leader_readout.md](crypto-trader-skills/research/new-strategies/deadline_leader_readout.md)
 - [deadline_mark_sensitivity_readout.md](crypto-trader-skills/research/new-strategies/deadline_mark_sensitivity_readout.md)
+- [demo_print_crosscheck_readout.md](crypto-trader-skills/research/new-strategies/demo_print_crosscheck_readout.md)
 - [depth_replenishment_0345.md](crypto-trader-skills/research/new-strategies/depth_replenishment_0345.md)
 - [depth_replenishment_protocol.md](crypto-trader-skills/research/new-strategies/depth_replenishment_protocol.md)
 - [dollar_anchor_protocol.md](crypto-trader-skills/research/new-strategies/dollar_anchor_protocol.md)
@@ -9406,8 +9433,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 
 Tracked research code, public results, workbook sources aur workbook audit ke staged Git versions ka combined fingerprint. Kisi tracked source ke content mein change par journal refresh hota hai.
 
-<!-- strategy-evidence-sha256: ae1671f5b4236f7e8d480818d2d5fc8f8cfd384e2fffda0fe069df96cfd7f2eb -->
-SHA-256 · `ae1671f5b4236f7e8d480818d2d5fc8f8cfd384e2fffda0fe069df96cfd7f2eb`
+<!-- strategy-evidence-sha256: 46ee40b1c38632dcc18206076d6900d18b19bebafd13e249966f976598672a1b -->
+SHA-256 · `46ee40b1c38632dcc18206076d6900d18b19bebafd13e249966f976598672a1b`
 
 ### Workbook fingerprints
 
