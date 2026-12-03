@@ -1,4 +1,4 @@
-"""Save independently verified pre-entry public evidence while later clocks run."""
+"""Save independently verified public evidence while later clocks run."""
 from argparse import ArgumentParser
 from collections import Counter
 from hashlib import sha256
@@ -10,7 +10,7 @@ from aggregate_sweep_forward_audit import evidence_index, verify_window
 from aligned_pair_checks import provider_bounds
 
 
-def run(t):
+def run(t, terminal=False):
     source=read(F/"registration.json")
     assert source["protocol_sha256"]==digest(REG)
     assert source["benchmark_sha256"]==digest(BENCHMARK)
@@ -20,7 +20,8 @@ def run(t):
     proposal=read(witness)
     seal=read(F/f"seal-{t}.json")
     assert seal["sha256"]==digest(witness) and seal["valid"] and proposal["entry"]==t
-    frames={str(u):read(F/f"frame-{u}.json") for u in (t-70,t-10,t)}
+    clocks = (t-70,t-10,t,t+600) if terminal else (t-70,t-10,t)
+    frames={str(u):read(F/f"frame-{u}.json") for u in clocks}
     raw=(F/"native.jsonl").read_bytes()
     rows=[];pin=sha256()
     crossed=False
@@ -28,7 +29,7 @@ def run(t):
         if not line.endswith(b"\n"):
             break
         row=json.loads(line)
-        if row["wall_ms"]>(t+3)*1000:
+        if row["wall_ms"]>(clocks[-1]+3)*1000:
             crossed=True
             break
         assert row["sequence"]==len(rows)
@@ -50,8 +51,9 @@ def run(t):
     observation=dict(probes_and_frames=frames,proposal=proposal,seal=seal,comparison=diagnostics)
     counters=Counter()
     verify_window(t,observation,rows,evidence_index(rows),source["reference"],terms,counters)
-    return dict(slot=t,status="sealed_no_candidate",wire_prefix_sha256=pin.hexdigest(),wire_records=len(rows),
-                terminal_endpoint_pending_at_saved_checkpoint=True,reference=source["reference"],terms=terms,
+    status = "terminal_no_candidate" if terminal else "sealed_no_candidate"
+    return dict(slot=t,status=status,wire_prefix_sha256=pin.hexdigest(),wire_records=len(rows),
+                terminal_endpoint_pending_at_saved_checkpoint=not terminal,reference=source["reference"],terms=terms,
                 protocol_sha256=source["protocol_sha256"],benchmark_sha256=source["benchmark_sha256"],
                 verification=dict(counters),observation=observation,account_orders=0)
 
@@ -60,9 +62,11 @@ if __name__=="__main__":
     cli=ArgumentParser()
     cli.add_argument("slot",type=int,choices=SLOTS)
     cli.add_argument("--write",action="store_true")
+    cli.add_argument("--terminal",action="store_true")
     args=cli.parse_args()
-    data=run(args.slot)
-    out=ROOT/f"aggregate_sweep_forward_{args.slot}_witness.json.gz"
+    data=run(args.slot,terminal=args.terminal)
+    artifact = "terminal" if args.terminal else "witness"
+    out=ROOT/f"aggregate_sweep_forward_{args.slot}_{artifact}.json.gz"
     if args.write:
         with out.open("xb") as f:f.write(gzip.compress(blob(data),mtime=0))
     assert gzip.decompress(out.read_bytes())==blob(data)

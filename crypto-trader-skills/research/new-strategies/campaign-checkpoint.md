@@ -1,5 +1,9 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · First aggregate sweep exit clock independently verified
+
+The 20:00:33 UTC decision remained an abstention through its original 20:10:33 UTC endpoint. Both the strict per-leg rule and aggregate surplus rule returned `no_candidate`. The original pre-entry seal lead was 8.1433 seconds. The terminal checkpoint adds the fourth original snapshot and audits 17,098 consecutive public records and 40 coin/channel checks. The three-snapshot receipt still regenerates identically. There was no entry, fee, order or realized P&L. The second original entry clock remains 20:18:33 UTC. [Terminal witness](aggregate_sweep_forward_1796328033_terminal.json.gz)
+
 ## December 4 · Flexible-cohort receipt accounting fixtures passed
 
 The [read-only flexible settlement verifier](flexible_demo_settlement_readout.md) matches original order identity, exact three-contract caps, protected closes, product set, fills and wallet postings. Offline fixture cases verified DOGE's 100-unit multiplier, positive complete and recovered-partial accounting, and rejection of foreign exits, incorrect cost postings, beyond-cap execution and remaining inventory. The prepared verifier does not replace a live order lifecycle. The currently enrolled public observation continues and no account activity occurred.

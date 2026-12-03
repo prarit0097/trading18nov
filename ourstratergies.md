@@ -2,6 +2,8 @@
 
 **Maqsad:** `stratergies.xlsx` ke historical tests aur `trade1.xlsx` ke actual demo fills se teen naye trading rules banana, phir dekhna ki kya woh alag market periods mein fees, execution costs aur risk ke baad profit repeat kar sakte hain. Ab tak **0/3 strategies** ne yeh Delta demo par prove kiya hai. Market mein har private strategy ka pata lagana mumkin nahi hai. Isliye originality ka record hamare catalogue, dated rules aur implementation ke against hai.
 
+**4 December 2026 · First live aggregate sweep ka exit clock verify hua.** 20:00:33 UTC par strict aur aggregate rules dono ne entry skip ki. 20:10:33 UTC ka original exit snapshot bhi verify hua. Audit ne 17,098 public feed records aur 40 coin/channel checks match kiye. Koi demo order ya realized P&L record nahi hua. Doosra original decision 20:18:33 UTC ke liye registered hai. [Terminal witness](crypto-trader-skills/research/new-strategies/aggregate_sweep_forward_1796328033_terminal.json.gz)
+
 **4 December 2026 · Flexible basket settlement ka fixture pass.** DOGE contract multiplier, complete aur partial fills, commission/funding aur original close identity verify ki. Foreign fills, cap breach aur residual inventory reject hue. Yeh read-only verification hai. [Settlement checks](crypto-trader-skills/research/new-strategies/flexible_demo_settlement_readout.md)
 
 **4 December 2026 · Nearby clocks aur GDP surprise check.** Pehle aggregate clock ke aas-paas 61 seconds mein 38 causal clock proofs mile. Chaar snapshots mein hi chaar legs ka signal calculate hua aur best combined projection costs se $0.82 kam tha. GDP surprise ke 8 holdout releases mein zero offers admit hue. Cost gate ke bina production comparison 2/6 wins aur −$4.56 tha. [Nearby replay](crypto-trader-skills/research/new-strategies/aggregate_sweep_nearby_1796328033.json.gz) · [GDP surprise study](crypto-trader-skills/research/new-strategies/gdp_surprise_readout.md)
@@ -456,6 +458,10 @@ Demo drawdown is the largest drop from peak cumulative net P&L including the zer
 <summary>Delta demo strategy research · 3 December 2026 IST</summary>
 
 Original file · [campaign-checkpoint.md](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md)
+
+#### December 4 · First aggregate sweep exit clock independently verified
+
+The 20:00:33 UTC decision remained an abstention through its original 20:10:33 UTC endpoint. Both the strict per-leg rule and aggregate surplus rule returned `no_candidate`. The original pre-entry seal lead was 8.1433 seconds. The terminal checkpoint adds the fourth original snapshot and audits 17,098 consecutive public records and 40 coin/channel checks. The three-snapshot receipt still regenerates identically. There was no entry, fee, order or realized P&L. The second original entry clock remains 20:18:33 UTC. [Terminal witness](crypto-trader-skills/research/new-strategies/aggregate_sweep_forward_1796328033_terminal.json.gz)
 
 #### December 4 · Flexible-cohort receipt accounting fixtures passed
 
@@ -8761,7 +8767,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Registered schedules, public observations and results (556 files)</summary>
+<summary>Registered schedules, public observations and results (557 files)</summary>
 
 - [.gitattributes](crypto-trader-skills/research/new-strategies/.gitattributes)
 - [abstention_inputs.json.gz](crypto-trader-skills/research/new-strategies/abstention_inputs.json.gz)
@@ -8774,6 +8780,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [account_edge_history.json](crypto-trader-skills/research/new-strategies/account_edge_history.json)
 - [account_edge_registration.json](crypto-trader-skills/research/new-strategies/account_edge_registration.json)
 - [admission_window3_checkpoint.json](crypto-trader-skills/research/new-strategies/admission_window3_checkpoint.json)
+- [aggregate_sweep_forward_1796328033_terminal.json.gz](crypto-trader-skills/research/new-strategies/aggregate_sweep_forward_1796328033_terminal.json.gz)
 - [aggregate_sweep_forward_1796328033_witness.json.gz](crypto-trader-skills/research/new-strategies/aggregate_sweep_forward_1796328033_witness.json.gz)
 - [aggregate_sweep_nearby_1796328033.json.gz](crypto-trader-skills/research/new-strategies/aggregate_sweep_nearby_1796328033.json.gz)
 - [aggregate_sweep_results.json.gz](crypto-trader-skills/research/new-strategies/aggregate_sweep_results.json.gz)
@@ -9665,8 +9672,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 
 Tracked research code, public results, workbook sources aur workbook audit ke staged Git versions ka combined fingerprint. Kisi tracked source ke content mein change par journal refresh hota hai.
 
-<!-- strategy-evidence-sha256: 22b184ac670fd467e0dc51440a93219daad40a33814f7e9f0f2764726bc534e5 -->
-SHA-256 · `22b184ac670fd467e0dc51440a93219daad40a33814f7e9f0f2764726bc534e5`
+<!-- strategy-evidence-sha256: ae37f071a53f7540ea869ea01d6c21faff04ca041ffae185744007152e33bb56 -->
+SHA-256 · `ae37f071a53f7540ea869ea01d6c21faff04ca041ffae185744007152e33bb56`
 
 ### Workbook fingerprints
 
