@@ -2,6 +2,8 @@
 
 **Maqsad:** `stratergies.xlsx` ke historical tests aur `trade1.xlsx` ke actual demo fills se teen naye trading rules banana, phir dekhna ki kya woh alag market periods mein fees, execution costs aur risk ke baad profit repeat kar sakte hain. Ab tak **0/3 strategies** ne yeh Delta demo par prove kiya hai. Market mein har private strategy ka pata lagana mumkin nahi hai. Isliye originality ka record hamare catalogue, dated rules aur implementation ke against hai.
 
+**4 December 2026 · Oracle signal aur historical IOC cancellations verify hue.** 14 synchronized BTC/ETH oracle jumps mein zero ne Coinbase spot ke against 26.7 bps cost gate pass kiya. Historical Trade 1 ke 93 four-coin attempts mein 18 par first order cancel hone ke baad 41 aur legs fill hue. Unka actual fees aur funding ke baad net −$3.94 tha. Same-fill comparison mein partial baskets 31 se 13 aate hain aur saare 34 complete baskets bachte hain. Is result se win rate improve hone ki evidence nahi mili. Narrow execution guard par offline tests alag chal rahe hain. [Oracle audit](crypto-trader-skills/research/new-strategies/oracle_jump_readout.md) · [IOC audit](crypto-trader-skills/research/new-strategies/ioc_cancel_guard_readout.md)
+
 **4 December 2026 · Same-roster replay aur workbook strategy 2078 ka result save hua.** Do 61-second neighborhoods mein 41 locked rosters mile, aur sirf paanch same-roster exit tak priceable the. Paanchon DOGE, ETH, SOL aur XRP ke the aur ek hi evening ke overlapping seconds the. Ye retrospective numbers hain aur registered future test ka denominator nahi badalte. Strategy 2078 ne 7/8 predicted indicator crosses sahi pehchane, lekin 1,296 clocks mein zero ne 26.7 bps gate pass kiya. Fee aur execution cost ke baad unbuffered production ke chhe modeled baskets loss mein the. Koi demo order ya nayi qualification nahi. [Roster replay](crypto-trader-skills/research/new-strategies/multiday_roster_diagnostic.md) · [Strategy 2078](crypto-trader-skills/research/new-strategies/rolloff_readout.md)
 
 **4 December 2026 · Multi-date test ki run aur recovery instructions save hui.** Exact launch window, safe stop, aur late ya missed session ko offline seal karne ka tareeka original schedule ke saath verify hua. Session 1 ka recorder abhi start nahi hua. [Runbook](crypto-trader-skills/research/new-strategies/multiday_quotes_operation.md)
@@ -484,6 +486,12 @@ Demo drawdown is the largest drop from peak cumulative net P&L including the zer
 <summary>Delta demo strategy research · 3 December 2026 IST</summary>
 
 Original file · [campaign-checkpoint.md](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md)
+
+#### December 4 · Oracle timing veto and completed demo IOC cancellation audit
+
+Fourteen same-direction large BTC/ETH Chainlink answer updates in September development passed the synchronized confirmation screen. Four lagged on both cash products in the signed direction, but zero reached the registered 26.7 bp cost threshold at both Coinbase prices. The best weaker-coin gap was 16.89 bp. The lead independently reproduced 252 answer updates including warm-up, 126 development confirmation groups and all 28 admission quotes. October returns remain unopened for this mechanism. No exchange order or outcome request. [Oracle timing](crypto-trader-skills/research/new-strategies/oracle_jump_readout.md)
+
+Private source reconciliation verified all 418 fill and fee pairs from the historical Trade 1 workbook and ledger. In 18 of 93 original four-coin attempts, 41 later positions filled after a first confirmed zero-fill cancellation. Those 41 earned −$1.68150 gross, paid $2.25183594 commission, and netted −$3.93895791 after funding. Fixed subtraction reduces 31 historical partial baskets to 13 and keeps all 34 complete baskets. This does not improve observed win rate or establish a prospective return. Venue chronology was verified; a distinct prior local acknowledgment receipt was unavailable, so no millisecond reaction claim. The execution guard is proceeding as an independently tested change limited to normal four-coin, three-contract batches. [IOC audit](crypto-trader-skills/research/new-strategies/ioc_cancel_guard_readout.md)
 
 #### December 4 · Same signed roster replayed through ten-minute exit near both clocks
 
@@ -2918,6 +2926,34 @@ The twelfth tab **CPI news timing** records both publication years, all 22 event
 </details>
 
 <details>
+<summary>What happened after the first unfilled basket order?</summary>
+
+Original file · [ioc_cancel_guard_readout.md](crypto-trader-skills/research/new-strategies/ioc_cancel_guard_readout.md)
+
+**Once a three-contract entry IOC had completely cancelled, 41 later leg entries still filled across 18 of the 93 planned four-coin baskets.** Those 41 positions earned −$1.68150 before costs, incurred $2.25183594 in actual entry and exit commission and −$0.00562197 funding, and closed at **−$3.93895791**. Eight of the 41 positions won. All 18 baskets began with an unfilled order, so they had no earlier filled position that required closing.
+
+The historical executor accepted each exchange response and persisted it before moving to the next slot. Both the saved three-contract code and the current code break on an unknown response. A terminal, completely unfilled response can continue the loop. A causal change worth testing is to cancel the rest of the *unsent local intents* after the first confirmed, fully unfilled IOC in a basket that requires all four coins. Any position already open would continue under its existing protection and timer. [Batch execution implementation](crypto-trader-skills/crypto_skills/delta_execution.py)
+
+| Cohort of original attempts | Attempts | Actual active baskets | Actual winners | Actual net USD | Active with guard¹ | Winners with guard¹ | Net with guard¹ |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| All | 93 | 65 | 14 | −23.90120 | 47 | 10 | −19.96224 |
+| First 46 | 46 | 31 | 8 | −11.51094 | 21 | 5 | −9.86504 |
+| Last 47 | 47 | 34 | 6 | −12.39026 | 26 | 5 | −10.09720 |
+| Originally planned BTC/ETH/SOL/XRP | 80 | 56 | 12 | −22.66578 | 42 | 9 | −18.99399 |
+
+¹ A mechanical same-fill subtraction. The comparison keeps all other historical executions, exchange charges and funding exactly as recorded. It does not respread capital, invent replacement fills or simulate changing subsequent balances or decisions. All data fall on one India trading day.
+
+**What the guard changes.** Complete four-leg baskets stay at **34/93 attempts**. Partially filled baskets fall from 31 to 13. Active-basket win rates are 14/65 (21.5%) observed and 10/47 (21.3%) under this subtraction. Avoiding stranded sub-baskets reduced the historical dollar loss but supplies no directional advantage. A separate future reliability test could record how many intended four-coin baskets remain intact and how many unwanted positions are avoided. It should timestamp receipt of the cancellation on the same local clock as later dispatch. Current loss, margin and protection limits still apply.
+
+**What was actually observable.** Of 372 staged intents, 131 had no exchange submission and 241 had terminal IOC orders. There were 209 fills and 32 fully cancelled three-contract IOCs, all with the venue's insufficient-orderbook-size reason. The first cancellation occurred in 28 attempts, 23 at slot one and five at slot four. In 20 attempts, the venue created another order after its first recorded cancellation. Of the 45 later orders, 41 filled and four also cancelled. All 34 complete baskets retained their four original entry fills. In the remaining 13 partial baskets, this guard has no measured benefit.
+
+For those 45 subsequent orders, matched exchange timestamps put creation 1.271–5.766 seconds after the cancellation's final update (median 3.054 seconds). The saved records include a local dispatch start on 27/45 later orders but no independently timestamped local receipt for their preceding cancellation. Only 22 of those 27 local wall-clock readings were numerically later than the recorded exchange update. Comparing clocks across host and venue cannot establish exact acknowledgment latency. The exchange ordering, serial code path and actual fees are measurable. The effective result of changed live execution remains unobserved.
+
+The offline verifier joins the 93 original four-slot plans to the original Trades workbook, 418 actual fills and all corresponding fee postings. It independently reconstructs the removed set from exchange timestamps, then checks its net against original workbook values. The report publishes only aggregate counts and sums. No order, ledger, workbook or execution policy was changed. [Aggregate audit](crypto-trader-skills/research/new-strategies/ioc_cancel_guard.py) · [Earlier basket ranking study](crypto-trader-skills/research/new-strategies/ledger_polarity_readout.md) · [Original fee reconciliation](crypto-trader-skills/research/new-strategies/external_fee_effect_readout.md)
+
+</details>
+
+<details>
 <summary>What the demo history establishes about attached IOC orders</summary>
 
 Original file · [ioc_pilot_evidence.md](crypto-trader-skills/research/new-strategies/ioc_pilot_evidence.md)
@@ -3979,6 +4015,32 @@ At five minutes past the hour, both assets had to show rising implied volatility
 The first period supplied 240 of the 241 required hourly candles per asset. A second, narrower query confirmed that both series omitted Nov 20 at 20:00 UTC while supplying the two hourly neighbors on either side. This affected the decisions at 21:05 and 22:05 UTC. The second period supplied all 241 candles per asset. Deribit's index represents the options market's annualized 30-day volatility expectation. The ten-minute conversion is a modeling assumption. It does not identify actual dealer hedges or guarantee a directional return. [Independent gap responses](crypto-trader-skills/research/new-strategies/option_impulse_gap_check.json) · [Deribit index methodology](https://insights.deribit.com/exchange-updates/dvol-deribit-implied-volatility-index/)
 
 Run `python -B option_impulse.py` in this directory for an offline replay. The portable archive contains the four raw Deribit responses, the decision windows from the hash-verified Binance minute archive, the source-manifest entries for the Delta and Binance inputs, and the contract specifications. Both research periods had been used for other strategy families; this result is historical. [Portable evidence](crypto-trader-skills/research/new-strategies/option_impulse_evidence.json.gz) · [Replay](crypto-trader-skills/research/new-strategies/option_impulse.py)
+
+</details>
+
+<details>
+<summary>Did the oracle publish a price move before the USD spot market reflected it?</summary>
+
+Original file · [oracle_jump_readout.md](crypto-trader-skills/research/new-strategies/oracle_jump_readout.md)
+
+**Fourteen large, same-direction BTC and ETH oracle jumps were observed. None left enough visible price difference on Coinbase to qualify for the proposed ten-minute trade.** On the best clock the smaller of the two directional price gaps was 16.89 basis points, against a 26.7-basis-point stressed cost hurdle. No strategy exit or P&L was modeled.
+
+| September 1–2, 2026 UTC development census | Count |
+|---|---:|
+| BTC / ETH answer updates | 58 / 70 |
+| Distinct confirmation times | 126 |
+| Both most recent rounds had been confirmed within five minutes | 36 |
+| Both successive answers moved in the same direction by more than 26.7 bp | 14 |
+| Both USD spot closing prices still lagged in that direction | 4 |
+| Both price gaps exceeded the registered cost hurdle | 0 |
+
+For each proposal, the feature was the published oracle level divided by the latest eligible Coinbase-USD close minus one, oriented toward the price jump. Across the 14 dates and times the weaker coin's directional gap ranged from **−20.20 to +16.89 bp**, averaging **−3.53 bp**. The feature minute closed between one and 229 seconds after the later on-chain confirmation, with another full minute before modeled entry. The values describe a contemporaneous price difference; they cannot establish what prices did next.
+
+The updates came from the Ethereum mainnet BTC/USD and ETH/USD Chainlink proxy contracts. Historical reads at both ends verified phase 7 and the same eight-decimal aggregator per asset. Routescan and an independently queried Ethereum RPC agreed on event heights, canonical origin block hashes, transaction hashes, log positions and values. The study reconstructed the previous round and treated a release as knowable only after the twelfth subsequent block under the registered chain model. A particular client's latest possible receipt time is unavailable. Oracle participant signatures were not separately reverified. [Chainlink historical-round documentation](https://docs.chain.link/docs/historical-price-data) · [Chainlink BTC/USD](https://data.chain.link/feeds/ethereum/mainnet/btc-usd) · [Chainlink ETH/USD](https://data.chain.link/feeds/ethereum/mainnet/eth-usd)
+
+This separates two questions. There was ample evidence that the oracles reported coordinated moves. The independent USD spot tape showed insufficient residual price movement to justify the proposed entry. October 1–2 remains unopened for this mechanism, although other project studies have used those calendar dates. Native portfolio outcomes, order-book execution and fees paid remain unobserved. [Coinbase candle specification](https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-candles)
+
+The raw verifier checked 252 updates including the 48-hour prefix, 32 independent provider/coin block intervals, 478 canonical header extracts and 28 Coinbase admission candles. No exit candle request was needed. A separate clean working directory regenerated the result byte for byte. Run `python -B oracle_jump.py` and `python -B oracle_jump_checks.py`. With the original raw responses on F add `--raw` to the verifier. Results SHA-256 is `73b774eb7935f154597fd7878fdfae00825d9952a29c667d3aa5047772901400`. [Frozen protocol](crypto-trader-skills/research/new-strategies/oracle_jump_protocol.md) · [Portable admission receipts](crypto-trader-skills/research/new-strategies/oracle_jump_quotes.json.gz) · [Independent checks](crypto-trader-skills/research/new-strategies/oracle_jump_checks.py)
 
 </details>
 
@@ -7819,6 +7881,19 @@ The source is Deribit's public production volatility-index endpoint with one-hou
 </details>
 
 <details>
+<summary>Confirmed BTC and ETH oracle jumps still absent from the spot tape</summary>
+
+Original file · [oracle_jump_protocol.md](crypto-trader-skills/research/new-strategies/oracle_jump_protocol.md)
+
+Register before querying new event logs or the comparison prices. Prior work studied exchange mark residuals, expiry fixings, collateral sales and a BTC mining retarget. This protocol tests an independent event, a fresh pair of signed Chainlink USD benchmark updates submitted to Ethereum mainnet. A reported oracle jump can be a lagged copy of traded prices. The entry condition therefore requires confirming that a separate USD spot market still has a cost-sized gap in the same direction. A historical block timestamp cannot attest when a particular trader's node first observed a transmission.
+
+Development uses the two full days beginning September 1, 2026 UTC. Conditional later testing covers October 1–2 of the same year. Previous studies have used portions of these calendar dates. Holdout refers only to this frozen mechanism. For each development origin, discover canonical BTC/USD and ETH/USD proxy aggregator addresses and decimals at the beginning and end of the coverage (same phase required). Enumerate AnswerUpdated logs for both with independent provider corroboration. Include a 48-hour prefix to recover prior rounds; no prior observation means unknown. Use 12 successor blocks for each current transmission. Validate canonical block/hash and the timestamp of its twelfth successor. At a confirmation, require both feeds' latest confirmed releases within the last five minutes and the latest jump of **each** (latest answer divided by immediately preceding answer minus 1) strictly above 26.7bp in the same direction. Require consecutive round IDs per feed. The current confirmation must be from one of the feeds. Group simultaneous observations, choose the last event by transaction/log order in the same block. Freeze the first UTC five-minute boundary strictly after the later confirmation and enter one minute later. Reject a signal if another opposing proposal maps to that same entry. Reject any 10-minute interval that touches an eight-hourly UTC funding boundary. Fixed one-basket 10-minute cooldown after a qualifying projected entry.
+
+Read the independently quoted Coinbase BTC-USD and ETH-USD close for the exact minute opening entry−120s (closing at entry−60s). Keep a signal only if both reported oracle levels are still displaced from those closes by >26.7bp in the same direction as their jumps. Multiple proposals mapping to the same entry use only the most recently confirmed pair with no contrary direction. Enter toward the oracle reference in both coins. Freeze hypotheses and this non-lookahead admission before reading any exit prices. Verify all requested bars and avoid filling any missing quote. At each admitted entry compare the equal-weight BTC/ETH 10-minute open-to-open return, reverse and always-long using 5.9bp modeled fees and 3bp modeled drag per side and 1.5× stress; count gross/net/stressed wins. Run native protected four-name comparisons or unlock October only if development has at least 5 admitted offers across both dates and positive signed mean stressed performance. Otherwise publish the evidence gap precisely. No private reads or orders.
+
+</details>
+
+<details>
 <summary>Can prices recently paid by Delta takers forecast a tradable four-coin move?</summary>
 
 Original file · [paid_price_protocol.md](crypto-trader-skills/research/new-strategies/paid_price_protocol.md)
@@ -8766,7 +8841,7 @@ At t−60 native close check the same four instruments again, side-aware planned
 Neeche har tracked public research file ki entry hai. Ek hi strategy ke source rule, script, tests aur results ko filename se milaya ja sakta hai. Badi raw files, private account journals aur credentials local rehte hain.
 
 <details>
-<summary>Implementation and verification (511 files)</summary>
+<summary>Implementation and verification (514 files)</summary>
 
 - [absorption.py](crypto-trader-skills/research/new-strategies/absorption.py)
 - [abstention_books.py](crypto-trader-skills/research/new-strategies/abstention_books.py)
@@ -8954,6 +9029,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [inflation_latency.py](crypto-trader-skills/research/new-strategies/inflation_latency.py)
 - [inflation_latency_checks.py](crypto-trader-skills/research/new-strategies/inflation_latency_checks.py)
 - [inflation_vintage.py](crypto-trader-skills/research/new-strategies/inflation_vintage.py)
+- [ioc_cancel_guard.py](crypto-trader-skills/research/new-strategies/ioc_cancel_guard.py)
 - [ioc_live_checks.py](crypto-trader-skills/research/new-strategies/ioc_live_checks.py)
 - [ioc_live_study.py](crypto-trader-skills/research/new-strategies/ioc_live_study.py)
 - [ioc_margin.py](crypto-trader-skills/research/new-strategies/ioc_margin.py)
@@ -9060,6 +9136,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [option_flow.py](crypto-trader-skills/research/new-strategies/option_flow.py)
 - [option_flow_checks.py](crypto-trader-skills/research/new-strategies/option_flow_checks.py)
 - [option_impulse.py](crypto-trader-skills/research/new-strategies/option_impulse.py)
+- [oracle_jump.py](crypto-trader-skills/research/new-strategies/oracle_jump.py)
+- [oracle_jump_checks.py](crypto-trader-skills/research/new-strategies/oracle_jump_checks.py)
 - [paid_price.py](crypto-trader-skills/research/new-strategies/paid_price.py)
 - [paid_price_audit.py](crypto-trader-skills/research/new-strategies/paid_price_audit.py)
 - [paired_clock.py](crypto-trader-skills/research/new-strategies/paired_clock.py)
@@ -9283,7 +9361,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Registered schedules, public observations and results (582 files)</summary>
+<summary>Registered schedules, public observations and results (585 files)</summary>
 
 - [.gitattributes](crypto-trader-skills/research/new-strategies/.gitattributes)
 - [abstention_inputs.json.gz](crypto-trader-skills/research/new-strategies/abstention_inputs.json.gz)
@@ -9633,6 +9711,9 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [option_impulse_evidence.json.gz](crypto-trader-skills/research/new-strategies/option_impulse_evidence.json.gz)
 - [option_impulse_gap_check.json](crypto-trader-skills/research/new-strategies/option_impulse_gap_check.json)
 - [option_impulse_results.json](crypto-trader-skills/research/new-strategies/option_impulse_results.json)
+- [oracle_jump_chain.json.gz](crypto-trader-skills/research/new-strategies/oracle_jump_chain.json.gz)
+- [oracle_jump_quotes.json.gz](crypto-trader-skills/research/new-strategies/oracle_jump_quotes.json.gz)
+- [oracle_jump_results.json.gz](crypto-trader-skills/research/new-strategies/oracle_jump_results.json.gz)
 - [paid_price_1796318835_entry.json.gz](crypto-trader-skills/research/new-strategies/paid_price_1796318835_entry.json.gz)
 - [paid_price_1796318835_exit.json.gz](crypto-trader-skills/research/new-strategies/paid_price_1796318835_exit.json.gz)
 - [paid_price_1796319555_decision.json.gz](crypto-trader-skills/research/new-strategies/paid_price_1796319555_decision.json.gz)
@@ -9871,7 +9952,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Research notes (343 files)</summary>
+<summary>Research notes (346 files)</summary>
 
 - [abstention_protocol.md](crypto-trader-skills/research/new-strategies/abstention_protocol.md)
 - [account_edge_protocol.md](crypto-trader-skills/research/new-strategies/account_edge_protocol.md)
@@ -10001,6 +10082,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [inflation_latency_protocol.md](crypto-trader-skills/research/new-strategies/inflation_latency_protocol.md)
 - [inflation_latency_readout.md](crypto-trader-skills/research/new-strategies/inflation_latency_readout.md)
 - [inflation_vintage.md](crypto-trader-skills/research/new-strategies/inflation_vintage.md)
+- [ioc_cancel_guard_readout.md](crypto-trader-skills/research/new-strategies/ioc_cancel_guard_readout.md)
 - [ioc_pilot_evidence.md](crypto-trader-skills/research/new-strategies/ioc_pilot_evidence.md)
 - [jump_recovery_protocol.md](crypto-trader-skills/research/new-strategies/jump_recovery_protocol.md)
 - [jump_recovery_readout.md](crypto-trader-skills/research/new-strategies/jump_recovery_readout.md)
@@ -10071,6 +10153,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [option_flow_readout.md](crypto-trader-skills/research/new-strategies/option_flow_readout.md)
 - [option_impulse_protocol.md](crypto-trader-skills/research/new-strategies/option_impulse_protocol.md)
 - [option_impulse_readout.md](crypto-trader-skills/research/new-strategies/option_impulse_readout.md)
+- [oracle_jump_protocol.md](crypto-trader-skills/research/new-strategies/oracle_jump_protocol.md)
+- [oracle_jump_readout.md](crypto-trader-skills/research/new-strategies/oracle_jump_readout.md)
 - [paid_price_protocol.md](crypto-trader-skills/research/new-strategies/paid_price_protocol.md)
 - [paired_clock_protocol.md](crypto-trader-skills/research/new-strategies/paired_clock_protocol.md)
 - [paired_clock_readout.md](crypto-trader-skills/research/new-strategies/paired_clock_readout.md)
@@ -10230,8 +10314,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 
 Tracked research code, public results, workbook sources aur workbook audit ke staged Git versions ka combined fingerprint. Kisi tracked source ke content mein change par journal refresh hota hai.
 
-<!-- strategy-evidence-sha256: ba4c6f7749a95e988086e056602e9126f0010dc6b098b5a56badfa5895f13e18 -->
-SHA-256 · `ba4c6f7749a95e988086e056602e9126f0010dc6b098b5a56badfa5895f13e18`
+<!-- strategy-evidence-sha256: c37ebddd3eab95743bff407a568712a86b6b03df3a5a29db093da5f77f60009b -->
+SHA-256 · `c37ebddd3eab95743bff407a568712a86b6b03df3a5a29db093da5f77f60009b`
 
 ### Workbook fingerprints
 

@@ -1,5 +1,11 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · Oracle timing veto and completed demo IOC cancellation audit
+
+Fourteen same-direction large BTC/ETH Chainlink answer updates in September development passed the synchronized confirmation screen. Four lagged on both cash products in the signed direction, but zero reached the registered 26.7 bp cost threshold at both Coinbase prices. The best weaker-coin gap was 16.89 bp. The lead independently reproduced 252 answer updates including warm-up, 126 development confirmation groups and all 28 admission quotes. October returns remain unopened for this mechanism. No exchange order or outcome request. [Oracle timing](oracle_jump_readout.md)
+
+Private source reconciliation verified all 418 fill and fee pairs from the historical Trade 1 workbook and ledger. In 18 of 93 original four-coin attempts, 41 later positions filled after a first confirmed zero-fill cancellation. Those 41 earned −$1.68150 gross, paid $2.25183594 commission, and netted −$3.93895791 after funding. Fixed subtraction reduces 31 historical partial baskets to 13 and keeps all 34 complete baskets. This does not improve observed win rate or establish a prospective return. Venue chronology was verified; a distinct prior local acknowledgment receipt was unavailable, so no millisecond reaction claim. The execution guard is proceeding as an independently tested change limited to normal four-coin, three-contract batches. [IOC audit](ioc_cancel_guard_readout.md)
+
 ## December 4 · Same signed roster replayed through ten-minute exit near both clocks
 
 Across two 61-second retrospective neighborhoods, 41 seconds had a deterministic signed roster at decision. Twenty-five failed at locked entry, one at exit, ten had missing exit evidence, and five remained observable at the exact deadline. All five used DOGE, ETH, SOL and XRP and overlapped within a single evening. Neither original entry clock qualified. A second calculation rebuilt 150 coin/channel snapshots for the five completions, including both seating budgets and no-chase limits. These observations use older causal clock proof and zero synthetic pre-entry attestations as live evidence. They do not change the frozen schedule, count toward its readiness, or constitute trades. [Same-roster replay](multiday_roster_diagnostic.md)
