@@ -16,7 +16,50 @@ class OrderRecoveryTests(unittest.IsolatedAsyncioTestCase):
     async def test_abandoned_batch_saves_the_quote_that_exceeded_its_ioc_limit(self):
         await self._verify_four_distinct_products(3, above_limit=True)
 
-    async def _verify_four_distinct_products(self, contracts, *, above_limit=False):
+    async def test_four_coin_batch_stops_after_first_zero_fill_cancellation(self):
+        result, rows, sent, trades = await self._verify_four_distinct_products(3, cancel_at=1)
+        self.assertEqual([r['product_id'] for r in sent], [1])
+        self.assertEqual([r['state'] for r in rows], ['unfilled'] + ['batch_abandoned']*3)
+        self.assertEqual(trades, [])
+        self.assertIn('DOGEUSD', result['stop_detail'])
+        self.assertIn('order_size_not_available_in_orderbook', result['stop_detail'])
+        self.assertEqual({r['batch_stop_reason'] for r in rows[1:]}, {result['stop_detail']})
+        self.assertTrue(all('submission_started_at' not in r and 'order_response_received_at' not in r for r in rows[1:]))
+
+    async def test_four_coin_batch_keeps_protected_fill_when_next_ioc_cancels(self):
+        from datetime import datetime, timedelta
+        result, rows, sent, trades = await self._verify_four_distinct_products(3, cancel_at=2)
+        self.assertEqual([r['product_id'] for r in sent], [1,2])
+        self.assertEqual([r['state'] for r in rows], ['filled','unfilled','batch_abandoned','batch_abandoned'])
+        self.assertEqual((result['full_lots'], result['abandoned_lots']), (1,2))
+        self.assertFalse(result['protection_unconfirmed'])
+        self.assertIn('XRPUSD', result['stop_detail'])
+        self.assertTrue(rows[0]['protection_verified'])
+        self.assertEqual([(t['symbol'], t['contracts']) for t in trades], [('DOGEUSD',3)])
+        for row in rows[:2]:
+            received = datetime.fromisoformat(row['order_response_received_at'])
+            self.assertEqual(received.utcoffset(), timedelta(0))
+            self.assertLessEqual(datetime.fromisoformat(row['submission_started_at']), received)
+        self.assertLessEqual(rows[0]['order_response_received_at'], rows[1]['submission_started_at'])
+
+    async def test_partially_filled_cancelled_ioc_keeps_its_protection(self):
+        result, rows, sent, _ = await self._verify_four_distinct_products(3, partial_at=1)
+        self.assertEqual(len(sent), 4)
+        self.assertEqual([r['state'] for r in rows], ['filled']*4)
+        self.assertTrue(rows[0]['protection_verified'])
+        self.assertEqual(rows[0]['order']['unfilled_size'], 2)
+        self.assertEqual(result['full_lots'], 3)
+        self.assertIsNone(result['stop_detail'])
+
+    async def test_legacy_and_final_short_batches_keep_advancing_after_cancellation(self):
+        for contracts, count in ((10,4),(3,2)):
+            with self.subTest(contracts=contracts,count=count):
+                result, rows, sent, _ = await self._verify_four_distinct_products(contracts, count=count, cancel_at=1)
+                self.assertEqual(len(sent), count)
+                self.assertEqual([r['state'] for r in rows], ['unfilled']+['filled']*(count-1))
+                self.assertIsNone(result['stop_detail'])
+
+    async def _verify_four_distinct_products(self, contracts, *, above_limit=False, cancel_at=None, partial_at=None, count=4):
         from datetime import datetime, timedelta, timezone
         import time
         from unittest.mock import AsyncMock, patch
@@ -30,10 +73,10 @@ class OrderRecoveryTests(unittest.IsolatedAsyncioTestCase):
                       side='buy', contracts=contracts, leverage=1, quantity=str(contracts), limit='.16',
                       stop='.15', target='.18', planned_loss='.6', margin_reserve='1.61',
                       signal={'status':'waiting'}, lot_number=slot)
-                 for slot, pid in enumerate(symbols, 1)]
-        batch = dict(status='planned', requested_entries=4, entries=plans,
+                 for slot, pid in enumerate(symbols, 1) if slot <= count]
+        batch = dict(status='planned', requested_entries=count, entries=plans,
                      expires_at=time.time()+15, margin_budget='100', daily_risk_budget='20')
-        campaign = {'trading_day_ist':datetime.now(ist).date().isoformat(), 'completed':0}
+        campaign = {'trading_day_ist':datetime.now(ist).date().isoformat(), 'completed':0 if count==4 else 10000-count}
 
         async def call(name, args):
             if name == 'get_connection_status':
@@ -64,13 +107,19 @@ class OrderRecoveryTests(unittest.IsolatedAsyncioTestCase):
             requests.append(args)
             self.assertEqual(args['size'], contracts)
             self.assertEqual('bracket_stop_loss_price' in args, sizes[pid]==0)
-            sizes[pid] += args['size']
+            if pid == cancel_at:
+                return {'result':dict(id=len(requests),client_order_id=args['client_order_id'],
+                    product_id=pid,side='buy',size=args['size'],unfilled_size=args['size'],
+                    state='cancelled',cancellation_reason='order_size_not_available_in_orderbook')}
+            filled = 1 if pid == partial_at else args['size']
+            sizes[pid] += filled
             brackets[pid] = [dict(product_id=pid, state='pending', reduce_only=True,
                 bracket_order=True, side='sell', unfilled_size=sizes[pid],
                 stop_trigger_method='mark_price', stop_order_type=kind, stop_price=price)
                 for kind, price in [('stop_loss_order','.15'),('take_profit_order','.18')]]
             return {'result':dict(id=len(requests), client_order_id=args['client_order_id'],
-                product_id=pid, side='buy', size=args['size'], unfilled_size=0, state='closed',
+                product_id=pid, side='buy', size=args['size'], unfilled_size=args['size']-filled,
+                state='cancelled' if pid == partial_at else 'closed',
                 created_at=datetime.now(timezone.utc).isoformat(), average_fill_price='.1551')}
 
         async def pages(name, args):
@@ -84,6 +133,8 @@ class OrderRecoveryTests(unittest.IsolatedAsyncioTestCase):
                 result = await execute_batch(call, pages, journal, batch, {}, campaign,
                                              AsyncMock(return_value=True), lambda:False,
                                              contracts=contracts)
+            if cancel_at is not None or partial_at is not None:
+                return result, journal._read(), requests, list(journal.trades())
             if above_limit:
                 self.assertEqual(requests, [])
                 self.assertEqual(result['abandoned_lots'], 4)

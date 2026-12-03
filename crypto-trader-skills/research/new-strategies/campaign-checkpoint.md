@@ -1,5 +1,11 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · Four-coin entry cancellation guard and historical quote-source limitation
+
+The normal three-contract, four-distinct-coin executor now stops submitting still-staged intents when an acknowledged IOC is terminally cancelled with zero fills. It journals the affected coin, available exchange cancellation reason and local UTC acknowledgment. Any earlier protected position keeps its existing supervisor and timer. Legacy, final smaller cohorts, unknown responses and partial-fill handling retain their previous paths. Current tests passed 346 cases and 91 subtests. The expired frontier study still rejects the changed pinned executor, and both eight-test suites passed in a separate archive using that study's pinned sources. No account order or live enablement. [Current execution path](../../crypto_skills/delta_execution.py) · [Fixture coverage](../../tests/test_delta_execution.py)
+
+The historical cross-venue innovation study verified that the external archive registry lists four direct USD quote series. All four original file retrievals timed out. Both documented native fallback requests returned HTTP 429 from the same provider. None of 3,420 registered market instants was verified, and no outcome or holdout was opened. Direct future collection is the remaining source path; the historical study retains its frozen missing-data label. [Historical quote source feasibility](dual_venue_quote_readout.md)
+
 ## December 4 · Frequent workbook state and four-leg settlement identity gates verified
 
 Source #5068 remembered the last compression and expansion state inside the same price-to-average band. The four previously designated development days produced 11 matched BTC pairs and seven ETH pairs. BTC lost after costs on both venues. ETH had a favorable average direction on both venues but also lost after cost. The fixed production four-market diagnostic priced 35 standalone baskets, with four winners, +$3.4422 gross and −$24.3772 net. Native had no complete basket and two unresolved exits; both chronological account totals remain unknown. An independent run checked 132 pair arms and 420 protected legs. No deployment. [Remembered-state result](memory_state_readout.md)

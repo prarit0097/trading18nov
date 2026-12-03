@@ -2,6 +2,10 @@
 
 **Maqsad:** `stratergies.xlsx` ke historical tests aur `trade1.xlsx` ke actual demo fills se teen naye trading rules banana, phir dekhna ki kya woh alag market periods mein fees, execution costs aur risk ke baad profit repeat kar sakte hain. Ab tak **0/3 strategies** ne yeh Delta demo par prove kiya hai. Market mein har private strategy ka pata lagana mumkin nahi hai. Isliye originality ka record hamare catalogue, dated rules aur implementation ke against hai.
 
+**4 December 2026 · Four-coin IOC guard offline verify hua.** Normal 3-contract batch mein pehla confirmed zero-fill cancellation aaye toh baaki unsent legs stop hote hain. Pichhle fills ki protection aur 10-minute supervision continue hoti hai. Naye receipts response milne ka local UTC time save karte hain. 346 tests aur 91 subtests pass hue. Purane pinned research executor ke alag 16 tests original files par pass hue. Kisi order ko live start nahi kiya. [Execution change](crypto-trader-skills/crypto_skills/delta_execution.py)
+
+**4 December 2026 · Historical two-venue quote archive ka source check close hua.** Chaar USD series registry mein listed hain. Chaar file calls timeout hui aur dono fallback calls par same source ka HTTP 429 mila. Isliye original historical clocks ka coverage 0/3,420 raha aur outcomes nahi score hue. [Quote-source report](crypto-trader-skills/research/new-strategies/dual_venue_quote_readout.md)
+
 **4 December 2026 · Source 5068 ka development result aur settlement check save hua.** 35 priceable production baskets mein 4 net winners mile. Gross +$3.44 aur fees plus execution ke baad −$24.38 raha. Native exits incomplete rahe. Test ne 132 pair comparisons aur 420 protected legs independently verify kiye. Iske alawa future four-leg settlement ab ek hi order, fill ya wallet identity ko do products mein count nahi karta. Chaar legs ke mixed-direction offline fixture par fees aur funding reconcile hui aur duplicate receipt cases reject hue. Koi actual order ya nayi strategy qualification nahi. [Source 5068](crypto-trader-skills/research/new-strategies/memory_state_readout.md) · [Settlement tests](crypto-trader-skills/research/new-strategies/flexible_demo_settlement_checks.py)
 
 **4 December 2026 · Oracle signal aur historical IOC cancellations verify hue.** 14 synchronized BTC/ETH oracle jumps mein zero ne Coinbase spot ke against 26.7 bps cost gate pass kiya. Historical Trade 1 ke 93 four-coin attempts mein 18 par first order cancel hone ke baad 41 aur legs fill hue. Unka actual fees aur funding ke baad net −$3.94 tha. Same-fill comparison mein partial baskets 31 se 13 aate hain aur saare 34 complete baskets bachte hain. Is result se win rate improve hone ki evidence nahi mili. Narrow execution guard par offline tests alag chal rahe hain. [Oracle audit](crypto-trader-skills/research/new-strategies/oracle_jump_readout.md) · [IOC audit](crypto-trader-skills/research/new-strategies/ioc_cancel_guard_readout.md)
@@ -488,6 +492,12 @@ Demo drawdown is the largest drop from peak cumulative net P&L including the zer
 <summary>Delta demo strategy research · 3 December 2026 IST</summary>
 
 Original file · [campaign-checkpoint.md](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md)
+
+#### December 4 · Four-coin entry cancellation guard and historical quote-source limitation
+
+The normal three-contract, four-distinct-coin executor now stops submitting still-staged intents when an acknowledged IOC is terminally cancelled with zero fills. It journals the affected coin, available exchange cancellation reason and local UTC acknowledgment. Any earlier protected position keeps its existing supervisor and timer. Legacy, final smaller cohorts, unknown responses and partial-fill handling retain their previous paths. Current tests passed 346 cases and 91 subtests. The expired frontier study still rejects the changed pinned executor, and both eight-test suites passed in a separate archive using that study's pinned sources. No account order or live enablement. [Current execution path](crypto-trader-skills/crypto_skills/delta_execution.py) · [Fixture coverage](crypto-trader-skills/tests/test_delta_execution.py)
+
+The historical cross-venue innovation study verified that the external archive registry lists four direct USD quote series. All four original file retrievals timed out. Both documented native fallback requests returned HTTP 429 from the same provider. None of 3,420 registered market instants was verified, and no outcome or holdout was opened. Direct future collection is the remaining source path; the historical study retains its frozen missing-data label. [Historical quote source feasibility](crypto-trader-skills/research/new-strategies/dual_venue_quote_readout.md)
 
 #### December 4 · Frequent workbook state and four-leg settlement identity gates verified
 
@@ -2196,6 +2206,26 @@ Eight of 1,440 scheduled clocks cleared the external-reference and cost test. Se
 | Nov 22–Dec 1 |720|400|226|89|5|0|−$4.7499|
 
 Each block supplied 2,892 five-minute Coinbase candles per pair, including the USDT-USD conversion series. Earlier local mark-to-external ratios adjusted the two reference levels independently. A complete latest feature was embargoed for five minutes before each decision. Both sources had to put the target on the same side of the latest local trade. Such agreement on historical closes did not survive entry availability and costs here. No new demo order was sent. [Coinbase observations](crypto-trader-skills/research/new-strategies/dual_usd_spot.json.gz) · [Delta and Binance observations](crypto-trader-skills/research/new-strategies/dual_usd_inputs.json.gz) · [Coinbase candle fields](https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-candles)
+
+</details>
+
+<details>
+<summary>Can the two-venue price-innovation study be tested without a subscription?</summary>
+
+Original file · [dual_venue_quote_readout.md](crypto-trader-skills/research/new-strategies/dual_venue_quote_readout.md)
+
+**Not from the retrieved historical sample.** The vendor lists all four required direct-USD spot pairs with historical best bid/ask coverage. No usable quote reached this check. Four January 1 file GETs timed out, and both venue-specific native replay requests returned the same provider's HTTP 429, code 277, reporting its data-transfer limit. The two responses indicated waits of 2,335,660 and 2,335,661 seconds (about 27 days). The remaining eight February/March file requests were deferred. Zero of the 3,420 development instants were verified. Signal count, win rate and returns are unknown. [Availability evidence](crypto-trader-skills/research/new-strategies/dual_venue_quote_sources.json.gz)
+
+| Source | What it establishes | Remaining dependency |
+|---|---|---|
+| Tardis downloadable quote files | Registry coverage of BTC and ETH in USD at both venues, with arrival timestamps and reconstructed bid, ask and sizes | Obtain a complete synchronized four-file prefix on each registered day, after the provider permits access. No rows were returned in the attempted timeouts. |
+| Tardis native WebSocket minute replay | Subscriber can reconstruct state from original exchange messages with collector-local arrival times | Restore first-minute snapshots and ordered updates on both venues. The January test returned an explicit quota response, before the historical content could be inspected. |
+| Direct native public venue streams | A single collector can record local arrival and monotonic sequence, spread and depth at known future instants | Enroll future windows prospectively, save channel acknowledgements and interruption evidence, and distinguish trade-triggered quoted prices from true book changes. This cannot recover the registered 2024 observations. |
+| Trade or candle archives | Historical executed prices, volume and price bars | Cannot tell whether the other venue displayed three contracts of executable size at the decision instant, or which quote the observer had already received. |
+
+For 2024 the Kraken archive requires **XBT-USD** for Bitcoin. Its registry lists BTC-USD beginning July 10, 2026. Coinbase uses BTC-USD; both archives use ETH-USD. Both vendor metadata records identify a London collector region. That metadata is insufficient for an exact historical trader-latency claim. The vendor's normalized timestamp may fall back to local arrival when an exchange timestamp is unavailable. First-of-month public access is documented, but still subject to operational availability. [Kraken metadata](https://api.tardis.dev/v1/exchanges/kraken) · [Coinbase metadata](https://api.tardis.dev/v1/exchanges/coinbase) · [Download semantics](https://docs.tardis.dev/downloadable-csv-files) · [Clock and observation details](https://docs.tardis.dev/faq/data)
+
+The native error bodies in the evidence pack are transcribed from the bounded streamed GETs. Their hashes check preservation of that response text. Full raw exchange catalogues were retained on F. The file timeouts yielded no HTTP status, so they cannot establish that files do not exist. No outcome-based substitutions or held-out queries were made. Run `python -B dual_venue_quote_source.py --raw` to verify the provenance and missingness accounting with the cached catalogues, or omit `--raw` for portable checks. [Frozen study](crypto-trader-skills/research/new-strategies/dual_venue_quote_protocol.md) · [Verification](crypto-trader-skills/research/new-strategies/dual_venue_quote_source.py)
 
 </details>
 
@@ -7132,6 +7162,21 @@ Reference feeds: [Coinbase public product candles](https://docs.cdp.coinbase.com
 </details>
 
 <details>
+<summary>Two USD venues after a simultaneous cryptocurrency quote innovation</summary>
+
+Original file · [dual_venue_quote_protocol.md](crypto-trader-skills/research/new-strategies/dual_venue_quote_protocol.md)
+
+Register before inspecting any quote return. Coinbase is the fixed price leader, Kraken the potential lagging spot venue. Use USD BTC and ETH on both; no dollar-stablecoin conversion and no time-of-day tuning. This tests a single-venue executable-price innovation plus a contemporaneous cross-venue price gap. Last-Friday option expiry, mining, oracle and published macro events do not define these clocks. First examine the archived first-of-month samples January 1, February 1 and March 1, 2024. Each day has exactly 1,140 grid instants 00:01:00 through 00:19:59 UTC inclusive. Reserve April and May 1, 2024 for this mechanism only if all three development dates have complete source evidence, >=5 nonoverlapping cost-qualified events occur across >=2 dates, and the equal-weight mean signed subsequent 10-minute return after stressed trading costs is positive.
+
+Use only Tardis's public reconstructed native order-book best quotes (not candle or trade proxies). Demand an explicit collector local arrival timestamp with bid, ask and displayed sizes on all four streams. Use only rows with collector arrival *strictly earlier* than a decision; conservative one full second information embargo (at UTC grid t use records received strictly before t−1s, and at comparison t−10s use strictly before t−11s). Require strictly positive bid/ask and sizes, bid < ask, latest recorded change within 3s of its as-of cut for both leader observations and current target. Preserve timestamp-field fallback, lack of an observer clock guarantee and disruptions separately. A source read without all required rows, or a data endpoint that cannot deliver the original history, is unknown.
+
+Require both Coinbase USD midpoints to have moved >26.7 bp up over those ten seconds, or both >26.7 bp down. For long, require Coinbase bid versus Kraken ask to imply >26.7 bp positive gross room on each coin; for short require Kraken bid versus Coinbase ask to exceed 26.7 bp on both. This spread is a contemporaneous cross-venue comparison, not a promise of convergence. Require three native-project contracts' equivalent size at the target's displayed top on both products (0.003 BTC, 0.03 ETH). For an actually flagged t additionally require no-chase Kraken executable quotes at t+1s, using strictly prior received rows within 3 seconds and the same size/cost gap. Lock those BTC/ETH directions and quote-size requirements. Compare crossed top-of-book prices ten minutes later at that exact deadline plus original fees/slippage assumptions (5.9bp fee, additional modeled 3bp drag per side, with 1.5× stress). Skip overlapping slots for ten minutes only after admission. Variants, reverse/all-long controls and native portfolio qualification require an admitted observable path. No alternate venue, paid API, orders, unseen-date claim, interpolation or simulated local receipt.
+
+Source feasibility is an explicit prerequisite. First validate each published venue registry, correct historical symbol and interval, public HTTP file access (GET; HEAD alone is insufficient), archive coverage and recorded local timestamps by date. Prefer finite authenticated-free compressed prefixes; if daily-file delivery is unavailable for any pair, test the documented native HTTP minute-slice service for exact symbols/channels and an original first-minute boundary snapshot. Without sufficient evidence for both venues and assets, report which dependency failed and leave outcomes unopened. Later-date comparisons are mechanism-specific; the broader project has reused calendar histories.
+
+</details>
+
+<details>
 <summary>Prospective cross-coin liquidation exhaustion</summary>
 
 Original file · [event_clock-protocol.md](crypto-trader-skills/research/new-strategies/event_clock-protocol.md)
@@ -8901,7 +8946,7 @@ At t−60 native close check the same four instruments again, side-aware planned
 Neeche har tracked public research file ki entry hai. Ek hi strategy ke source rule, script, tests aur results ko filename se milaya ja sakta hai. Badi raw files, private account journals aur credentials local rehte hain.
 
 <details>
-<summary>Implementation and verification (517 files)</summary>
+<summary>Implementation and verification (518 files)</summary>
 
 - [absorption.py](crypto-trader-skills/research/new-strategies/absorption.py)
 - [abstention_books.py](crypto-trader-skills/research/new-strategies/abstention_books.py)
@@ -9025,6 +9070,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [dual_usd.py](crypto-trader-skills/research/new-strategies/dual_usd.py)
 - [dual_usd_capture.py](crypto-trader-skills/research/new-strategies/dual_usd_capture.py)
 - [dual_usd_checks.py](crypto-trader-skills/research/new-strategies/dual_usd_checks.py)
+- [dual_venue_quote_source.py](crypto-trader-skills/research/new-strategies/dual_venue_quote_source.py)
 - [event_clock.py](crypto-trader-skills/research/new-strategies/event_clock.py)
 - [event_clock_checks.py](crypto-trader-skills/research/new-strategies/event_clock_checks.py)
 - [event_clock_offset.py](crypto-trader-skills/research/new-strategies/event_clock_offset.py)
@@ -9424,7 +9470,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Registered schedules, public observations and results (587 files)</summary>
+<summary>Registered schedules, public observations and results (588 files)</summary>
 
 - [.gitattributes](crypto-trader-skills/research/new-strategies/.gitattributes)
 - [abstention_inputs.json.gz](crypto-trader-skills/research/new-strategies/abstention_inputs.json.gz)
@@ -9573,6 +9619,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [dual_usd_inputs.json.gz](crypto-trader-skills/research/new-strategies/dual_usd_inputs.json.gz)
 - [dual_usd_results.json](crypto-trader-skills/research/new-strategies/dual_usd_results.json)
 - [dual_usd_spot.json.gz](crypto-trader-skills/research/new-strategies/dual_usd_spot.json.gz)
+- [dual_venue_quote_sources.json.gz](crypto-trader-skills/research/new-strategies/dual_venue_quote_sources.json.gz)
 - [event_clock-final.json](crypto-trader-skills/research/new-strategies/event_clock-final.json)
 - [event_clock-first.json](crypto-trader-skills/research/new-strategies/event_clock-first.json)
 - [event_clock-offset.json](crypto-trader-skills/research/new-strategies/event_clock-offset.json)
@@ -10017,7 +10064,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Research notes (348 files)</summary>
+<summary>Research notes (350 files)</summary>
 
 - [abstention_protocol.md](crypto-trader-skills/research/new-strategies/abstention_protocol.md)
 - [account_edge_protocol.md](crypto-trader-skills/research/new-strategies/account_edge_protocol.md)
@@ -10103,6 +10150,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [dual_usd_checks_readout.md](crypto-trader-skills/research/new-strategies/dual_usd_checks_readout.md)
 - [dual_usd_protocol.md](crypto-trader-skills/research/new-strategies/dual_usd_protocol.md)
 - [dual_usd_readout.md](crypto-trader-skills/research/new-strategies/dual_usd_readout.md)
+- [dual_venue_quote_protocol.md](crypto-trader-skills/research/new-strategies/dual_venue_quote_protocol.md)
+- [dual_venue_quote_readout.md](crypto-trader-skills/research/new-strategies/dual_venue_quote_readout.md)
 - [event_clock-protocol.md](crypto-trader-skills/research/new-strategies/event_clock-protocol.md)
 - [event_clock-readout.md](crypto-trader-skills/research/new-strategies/event_clock-readout.md)
 - [event_lending_model_readout.md](crypto-trader-skills/research/new-strategies/event_lending_model_readout.md)
@@ -10381,8 +10430,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 
 Tracked research code, public results, workbook sources aur workbook audit ke staged Git versions ka combined fingerprint. Kisi tracked source ke content mein change par journal refresh hota hai.
 
-<!-- strategy-evidence-sha256: 440ebd2950cf571aa66ce735e562db6dd078544b548bb343d77ce0acaa19ff80 -->
-SHA-256 · `440ebd2950cf571aa66ce735e562db6dd078544b548bb343d77ce0acaa19ff80`
+<!-- strategy-evidence-sha256: ac62f2a41de9ff61845a600a21dcc4153f2097f7d001705425c5010afec9f3ae -->
+SHA-256 · `ac62f2a41de9ff61845a600a21dcc4153f2097f7d001705425c5010afec9f3ae`
 
 ### Workbook fingerprints
 

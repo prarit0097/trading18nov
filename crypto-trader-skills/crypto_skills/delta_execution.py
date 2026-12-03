@@ -221,7 +221,8 @@ async def execute_batch(call, pages, journal, proposal, signals, campaign, inven
     result = dict(status='batch_attempted', batch_id=batch_id, filled_lots=len(fills),
                 full_lots=sum(row['order']['unfilled_size'] == 0 for row in fills),
                 abandoned_lots=sum(row['state']=='batch_abandoned' for row in intents),
-                stop_detail=stop_detail,
+                stop_detail=stop_detail or next((row['batch_stop_reason'] for row in intents
+                    if row['state'] == 'unfilled' and 'batch_stop_reason' in row), None),
                 unresolved=any(row['state']=='submitted_unknown' for row in intents),
                 protection_unconfirmed=any(not row.get('protection_verified') for row in fills))
     if quote_check_failure is not None:
@@ -377,8 +378,20 @@ class OrderJournal:
                                   submission_started_at=datetime.now(timezone.utc).isoformat())
                     self._save(history)
                     result = await call('place_order', self._ioc(intent, attach_protection=not before))
-                    self._accept(intent, result['result'])
-                    self._save(history)
+                    intent['order_response_received_at'] = datetime.now(timezone.utc).isoformat()
+                    try:
+                        order = result['result']
+                        self._accept(intent, order)
+                        if (contracts == TRADE1_CONTRACTS and len(plans) == MIN_BATCH_COINS
+                                and intent['state'] == 'unfilled' and order['state'] == 'cancelled'):
+                            reason = f"Entry IOC for {intent['plan']['symbol']} cancelled with zero fills"
+                            if order.get('cancellation_reason'):
+                                reason += f" ({order['cancellation_reason']})"
+                            intent['batch_stop_reason'] = stop_reason() or reason
+                            self._abandon_staged(intents, intent['batch_stop_reason'])
+                            break
+                    finally:
+                        self._save(history)
                     if intent['state'] == 'submitted_unknown':
                         break
                     if intent['state'] == 'filled':
