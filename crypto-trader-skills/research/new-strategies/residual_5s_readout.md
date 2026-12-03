@@ -1,0 +1,7 @@
+# What five-second prices can verify about the March residual baskets
+
+Delta India testnet returned zero five-second BTCUSD and ETHUSD trade candles for each of the four pre-existing March attempts. At the first attempt the endpoint explicitly rejected five-second SOLUSD, XRPUSD and all four MARK-prefixed symbols. The other three attempts were probed only for the two supported identifiers. Fourteen original HTTP responses and their digests are preserved. Each successful query covered the entry through the final five-second deadline bucket. [Public source receipts](residual_5s_inputs.json.gz) · [Per-attempt audit](residual_5s_results.json)
+
+The two positive five-minute simulations both depended on SOL reaching its target. This source supplies no five-second confirmation of those targets or their sequence, and cannot resolve the other two March attempts' missing XRP executions. A successful empty response establishes what the endpoint returned for that query; the market may still have traded. The original +$8.50 is a combined estimate from two settled candle simulations on one date. It remains in the historical results with the two unresolved attempts and cannot count as demo P&L. [Original March analysis](residual_newdays_readout.md)
+
+Run `python -B residual_5s.py` in this directory to check the archived responses. The separate `--collect` operation creates a new cache and refuses to overwrite an existing capture.
