@@ -1,5 +1,21 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · Three verified checks added to the research workbook
+
+Tab **Loss exits and band returns** records the adverse R6 exit, the #5710 transfer and the August one-minute execution sensitivity. Readback verified 18 source rows, 204 fields, 142 numeric entries, 26 intentional blanks and eight evidence links. All 23 previous worksheet XMLs and relationships stayed byte-identical. Workbook SHA-256 22796b29a13b223e1c9333b80852d9feeeba82cec9f0dd3127422b4c180c629e. Verified strategies remain 0/3. The next distinct catalogue experiment freezes #4828's named inventory reversal with segment-local causal prefixes and separation of source passive-price benefit from post-confirmation movement. This registration has no test results yet. [Workbook](strategy-research.xlsx) · [Next registered replay](reversal_price_protocol.md)
+
+## December 4 · August pullback profit fell on a finer execution replay
+
+The two original admitted August clocks and sides were preserved. Production stressed net fell from +$5.64519 under the original five-minute model to +$2.34634 under exact one-minute trade opens, size-three volume and mark-based brackets. Always-long on the same production pair earned +$6.29336 stressed. Native SOL volume was zero at the first clock. The one priced candidate earned +$0.55770 stressed, below +$4.42060 for all-long at that clock. Combined native pair P&L is unknown. The original positive sample remains a public historical two-basket observation. It does not establish better direction or demo repeatability. [One-minute sensitivity](pullback_minute_readout.md)
+
+## December 4 · Catalogue #5710 first-excursion transfer lacked a repeatable edge
+
+Two retrospective periods reused 672 July/November signal clocks. The volume/RSI extreme outside the original Bollinger boundary qualified nine offers with enough projected room. Nine standalone production baskets closed, two won, base total −$4.90357 and stressed −$8.56135. Native July settled no basket. The only modeled native November close earned $5.28240, duplicated exactly by always-long. The confirmed near boundary was touched on one of 13 production anchor paths. Independent weighted-RSI and minute execution checks verified all 672 source clocks and 116 priced candidate/control legs. Same-date benchmarks and incomplete demo coverage preclude qualification. [Catalogue #5710 replay](band_excess_readout.md)
+
+## December 4 · Causal five-minute adverse exit compared on original R6 trades
+
+The comparison froze the adverse portfolio threshold before evaluating all 62 R6 offers. It used the t+4-minute completed mark, a one-minute delay and ordinary bracket priority. Production repriced five early exits and lost $44.26 versus the original $40.88 on 62 matched standalone opportunities. Demo priced two early exits, one with an unobservable original result; a third early price was unavailable. On the 14 matched demo closes, adjusted −$14.35 versus original −$12.42. Chronological production ended −$24.65 versus −$23.16. Both demo terminal results remained unknown. The rule does not meet the development economics gate. No account orders. [Causal exit results](adverse_timeout_readout.md)
+
 ## December 4 · Four verified research units in workbook tab 23
 
 **Early exits and range breaks** combines the actual sibling-close timing, the full-input ordered range-break replay, the #5392 floor-break result and the 595 paired-endpoint sensitivity. The final workbook readback covered 22 source rows, 165 numeric values, 29 deliberately blank fields and eight evidence links. All 22 preceding worksheet XMLs and their relationships matched the previous workbook byte for byte. SHA-256 f8f353505d510cd5b21893af64aeaff9642a9b00ab82a1a7c93560a2faab6afc. Verified strategies remain 0/3. Both #802 after-close audit clocks still returned scheduled. [Research workbook](strategy-research.xlsx)
