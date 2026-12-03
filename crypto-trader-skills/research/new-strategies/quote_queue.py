@@ -64,6 +64,30 @@ def seal(slot):
             out.write(gzip.compress(raw,mtime=0))
 
 
+def quote_snapshot(t, name, probes, run, rows, by_seq):
+    bounds = calibrated(probes[name],run["start"],t,True)["range_ms"]
+    snap = phase(t,rows,bounds)
+    for item in snap.get("symbols",{}).values():
+        quotes = [by_seq[key] for key in item["sequences"]]
+        for side in ("ask","bid"):
+            item[side+"_values"] = sorted({q[side] for q in quotes},key=Decimal)
+    return snap
+
+def direction(before, now, by_seq):
+    if not (before["usable"] and now["usable"]):
+        return None
+    signs = {}
+    for symbol in SYMBOLS:
+        sequences = before["symbols"][symbol]["sequences"] + now["symbols"][symbol]["sequences"]
+        delta = [Decimal(by_seq[i]["bid_contracts"])-Decimal(by_seq[i]["ask_contracts"]) for i in sequences]
+        if all(x>0 for x in delta):
+            signs[symbol] = 1
+        elif all(x<0 for x in delta):
+            signs[symbol] = -1
+        else:
+            return None
+    return signs
+
 def score(evidence,slot):
     rows = evidence["books_and_controls"]
     by_seq = {r["observation_seq"]:r for r in rows}
@@ -71,29 +95,8 @@ def score(evidence,slot):
     assert run["slot"] == slot and len(by_seq) == len(rows)
     probes = run["probes"] if slot in SLOTS else {k:v["before"] for k,v in run["phases"].items()}
 
-    def snapshot(t, name):
-        bounds = calibrated(probes[name],run["start"],t,True)["range_ms"]
-        snap = phase(t,rows,bounds)
-        for item in snap.get("symbols",{}).values():
-            quotes = [by_seq[key] for key in item["sequences"]]
-            for side in ("ask","bid"):
-                item[side+"_values"] = sorted({q[side] for q in quotes},key=Decimal)
-        return snap
-
-    def direction(before, now):
-        if not (before["usable"] and now["usable"]):
-            return None
-        signs = {}
-        for symbol in SYMBOLS:
-            sequences = before["symbols"][symbol]["sequences"] + now["symbols"][symbol]["sequences"]
-            delta = [Decimal(by_seq[i]["bid_contracts"])-Decimal(by_seq[i]["ask_contracts"]) for i in sequences]
-            if all(x>0 for x in delta):
-                signs[symbol] = 1
-            elif all(x<0 for x in delta):
-                signs[symbol] = -1
-            else:
-                return None
-        return signs
+    def snapshot(t,name):
+        return quote_snapshot(t,name,probes,run,rows,by_seq)
 
     checks = []
     result = dict(slot=slot, source_sha256=digest(SOURCES[slot].read_bytes()), record_count=evidence["total_rows"],
@@ -105,7 +108,7 @@ def score(evidence,slot):
         if not at["usable"]:
             continue
         prior = snapshot(t-2,"entry")
-        signs = direction(prior,at)
+        signs = direction(prior,at,by_seq)
         attempt = snapshot(t+1,"entry")
         exit_ = snapshot(t+601,"exit")
         assert (t+1)//3600 == (t+601)//3600

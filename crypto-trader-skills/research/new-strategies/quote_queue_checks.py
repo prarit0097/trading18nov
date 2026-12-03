@@ -14,6 +14,42 @@ BASE=Path(__file__).resolve().parent
 DEVELOPMENT=1796276100
 
 
+def compare_money(products,arm,sd,opens,exits):
+    quantities={s:3*D(str(products[s]['contract_value'])) for s in COINS}
+    prices={s:sorted({D(r["ask" if sd[s]==1 else "bid"]) for r in opens[s]}) for s in COINS}
+    permitted=True
+    for mix in product(*(prices[s] for s in COINS)):
+        margin=risk=D(0)
+        for s,price in zip(COINS,mix):
+            q=quantities[s]
+            tick=D(str(products[s]["tick_size"]))
+            direction=sd[s]
+            round_stop=ROUND_FLOOR if direction==1 else ROUND_CEILING
+            round_take=ROUND_CEILING if direction==1 else ROUND_FLOOR
+            stop=(price*(1-direction*D(".01"))/tick).to_integral_value(rounding=round_stop)*tick
+            take=(price*(1+direction*D(".02"))/tick).to_integral_value(rounding=round_take)*tick
+            notional=(price+max(stop,take))*q
+            fee=notional*max(D(".001"),D(str(products[s]["taker_commission_rate"]))*D("1.18")+D(".0001"))
+            leg=abs(stop-price)*q+fee+notional*D(".0003")+D(".5")
+            permitted &= leg<=10
+            margin+=price*q/5+fee
+            risk+=leg
+        permitted &= margin<=D("136.80")*D(".8") and risk<=30
+    if not permitted:
+        assert arm=={"status":"risk_veto"}
+        return
+    assert arm["status"]=="priced_public_endpoint"
+    for name,bps in (("net",D(".00089")),("stress_net",D(".001335"))):
+        lo=hi=D(0)
+        for s in COINS:
+            d=sd[s]
+            closes={D(r["bid" if d==1 else "ask"]) for r in exits[s]}
+            values=[quantities[s]*(d*(exit_-entry)-bps*(exit_+entry)) for exit_ in closes for entry in prices[s]]
+            lo+=min(values)
+            hi+=max(values)
+        assert [lo,hi]==list(map(D,arm[name]))
+
+
 def examine(slot):
     src=BASE/("aligned_pair_evidence.json.gz" if slot==DEVELOPMENT else f"quote_queue_{slot}.json.gz")
     raw=src.read_bytes()
@@ -28,7 +64,6 @@ def examine(slot):
     books={s:[r for r in source if r.get("symbol")==s and r["kind"]=="book"] for s in COINS}
     controls=[r for r in source if r["kind"]=="control"]
     products=data["products"]
-    quantities={s:3*D(str(products[s]["contract_value"])) for s in COINS}
 
     def inspect(t,name,cached):
         probe=probes[name]
@@ -62,40 +97,6 @@ def examine(slot):
         assert cached["usable"]==ok
         return ok,choices
 
-    def compare_money(arm,sd,opens,exits):
-        prices={s:sorted({D(r["ask" if sd[s]==1 else "bid"]) for r in opens[s]}) for s in COINS}
-        permitted=True
-        for mix in product(*(prices[s] for s in COINS)):
-            margin=risk=D(0)
-            for s,price in zip(COINS,mix):
-                q=quantities[s]
-                tick=D(str(products[s]["tick_size"]))
-                direction=sd[s]
-                round_stop=ROUND_FLOOR if direction==1 else ROUND_CEILING
-                round_take=ROUND_CEILING if direction==1 else ROUND_FLOOR
-                stop=(price*(1-direction*D(".01"))/tick).to_integral_value(rounding=round_stop)*tick
-                take=(price*(1+direction*D(".02"))/tick).to_integral_value(rounding=round_take)*tick
-                notional=(price+max(stop,take))*q
-                fee=notional*max(D(".001"),D(str(products[s]["taker_commission_rate"]))*D("1.18")+D(".0001"))
-                leg=abs(stop-price)*q+fee+notional*D(".0003")+D(".5")
-                permitted &= leg<=10
-                margin+=price*q/5+fee
-                risk+=leg
-            permitted &= margin<=D("136.80")*D(".8") and risk<=30
-        if not permitted:
-            assert arm=={"status":"risk_veto"}
-            return
-        assert arm["status"]=="priced_public_endpoint"
-        for name,bps in (("net",D(".00089")),("stress_net",D(".001335"))):
-            lo=hi=D(0)
-            for s in COINS:
-                d=sd[s]
-                closes={D(r["bid" if d==1 else "ask"]) for r in exits[s]}
-                values=[quantities[s]*(d*(exit_-entry)-bps*(exit_+entry)) for exit_ in closes for entry in prices[s]]
-                lo+=min(values)
-                hi+=max(values)
-            assert [lo,hi]==list(map(D,arm[name]))
-
     inspect(slot+30,"entry",saved["fixed_entry"])
     inspect(slot+630,"exit",saved["fixed_exit"])
     grid=saved["search"]
@@ -125,7 +126,7 @@ def examine(slot):
     if entry_ok and exit_ok:
         for sides in product((-1,1),repeat=4):
             key="".join("L" if d==1 else "S" for d in sides)
-            compare_money(out["all_16_retrospective"][key],dict(zip(COINS,sides)),opens,exits)
+            compare_money(products,out["all_16_retrospective"][key],dict(zip(COINS,sides)),opens,exits)
         assert out["always_long"]==out["all_16_retrospective"]["LLLL"]
         if signal:
             key="".join("L" if signal[s]==1 else "S" for s in COINS)
