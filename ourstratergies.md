@@ -2,6 +2,12 @@
 
 **Maqsad:** `stratergies.xlsx` ke historical tests aur `trade1.xlsx` ke actual demo fills se teen naye trading rules banana, phir dekhna ki kya woh alag market periods mein fees, execution costs aur risk ke baad profit repeat kar sakte hain. Ab tak **0/3 strategies** ne yeh Delta demo par prove kiya hai. Market mein har private strategy ka pata lagana mumkin nahi hai. Isliye originality ka record hamare catalogue, dated rules aur implementation ke against hai.
 
+**4 December 2026 · Research workbook ki 22vi sheet verify hui.** **Quotes and breakout evidence** mein direct quotes, original breakout fills, range move, cancellations, future auction ka setup aur shorter exit comparison save hua. Original 21 worksheets byte-identical verify hui. 21 source rows, 141 numeric values aur 14 links verify hue. Original **stratergies.xlsx** aur **trade1.xlsx** inputs ke roop mein read hue. #1961 ke preliminary replay mein data gap ke baad purani modeled position carry ho rahi thi. Wo result workbook mein nahi gaya aur corrected replay shuru hua. [Research workbook](crypto-trader-skills/research/new-strategies/strategy-research.xlsx)
+
+**4 December 2026 · Catalogue #802 ke future checks ready.** Original five-candle-market response digests, Wilder RSI roster, missing bars, tick-rounded brackets aur costs ke liye independent verifier add kiya. Historical archive mein 146 rosters aur 956 costed arm/leg occurrences match hue. Dono original December 4 clocks scheduled hain, earliest review 05:46 IST aur 14:01 IST. Baad mein original candles se model outcome reconstruct hoga. Actual fills aur live attendance ka evidence alag hai. [Original protocol](crypto-trader-skills/research/new-strategies/openlot_802_protocol.md) · [Independent verifier](crypto-trader-skills/research/new-strategies/openlot_802_future_checks.py)
+
+**4 December 2026 · Original BTC/ETH signals par shorter exit test.** Catalogue **stratergies.xlsx** ke open-lot census se 870 entries original input thi. Matched public minute archive mein 736 distinct signed clocks, 622 paired deadlines aur 493 complete demo/production paths mile. Demo model ka fixed 5-minute net −$115.52 (81 winners), fixed 10-minute net −$123.18 (116 winners) raha. Hindsight mein preceding nine minutes se best exit chunnay par bhi stressed demo −$71.89 aur production −$79.78 tha. Independent rational calculation ne 168 economic fields, timing, risk reserve aur denominators reproduce kiye. Ye public standalone price model hai. Koi naya order, account result, ya qualified strategy nahi. [Frozen replay aur outcomes](crypto-trader-skills/research/new-strategies/census_exit_room_readout.md)
+
 **4 December 2026 · Resume checklist aur auction verification save hui.** Catalogue workbook **stratergies.xlsx**, actual demo ledger **trade1.xlsx** aur dated **strategy-research.xlsx** ko use karke ab pehle un candidates ki jaanch hogi jinke fees, liquidity aur downside ko complete data se verify kiya ja sakta hai. Parallel lanes source integrity, candidate design aur independent comparison cover karengi. Holdout se pehle rule freeze hoga. Scheduled data ka wait ho to doosra runnable test chalega. Codex ne Active bataya, weekly quota 44% bacha tha, aur five-hour reading unavailable thi. Kisi reported window mein 15% par evidence save aur publish karke pause karna hai. Coinbase reopening scorer ki 19 offline tests, detector, Node check aur teen archived Delta mark paths verify hue. Live handoff aur naya P&L available nahi tha. Progress 0/3. [Resume checklist](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md#december-4-resume-checklist-and-research-queue) · [Auction operation](crypto-trader-skills/research/new-strategies/auction_reopen_capture_operation.md)
 
 **4 December 2026 · Teen naye results aur ek scheduled market event save hue.** Range re-entry mein 2,160 clocks se 22 candidates nikle, sab future entry se pehle required production margin se upar the, aur demo archives empty the. Unfunded price comparison mein 6/22 wins aur −$30.22 after-cost net mila. Trade 1 mein prior high ke upar timely bid wale 14 actual fills mein zero winners aur −$3.78 net tha, ek hi day ke ek portion mein. Strategy 4122 ke 2,613 cancellation calls mein zero real pending-stop removals mile. Coinbase reopening par alag 5 December test register hua; naya collector abhi launch nahi hua. [Range re-entry](crypto-trader-skills/research/new-strategies/range_reentry_readout.md) · [Actual breakouts](crypto-trader-skills/research/new-strategies/bid_breakout_readout.md) · [Cancelled stops](crypto-trader-skills/research/new-strategies/cancel_release_readout.md) · [Auction protocol](crypto-trader-skills/research/new-strategies/auction_reopen_protocol.md)
@@ -502,6 +508,18 @@ Demo drawdown is the largest drop from peak cumulative net P&L including the zer
 <summary>Delta demo strategy research · 3 December 2026 IST</summary>
 
 Original file · [campaign-checkpoint.md](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md)
+
+#### December 4 · Research workbook updated with verified quote and timeout results
+
+The **Quotes and breakout evidence** worksheet preserves all 21 previous worksheet XMLs and relationships byte for byte. It records the direct spot observations, original range and breakout findings, modeled cancellations, future auction setup with blank outcomes, and the complete paired timeout comparison. Readback verified 21 source rows, 191 fields, 141 numeric values and 14 local evidence links. SHA-256 37265b828af39c09a397c1eb403f4c0052e2a9936226cb391866ec435bb86493. The separate #1961 review found that a simulated broker's open lots survived a data-gap reset in the candidate extractor. Its preliminary result was withheld pending corrected replay. [Research workbook](crypto-trader-skills/research/new-strategies/strategy-research.xlsx)
+
+#### December 4 · Registered #802 follow-ups gained an independent verifier
+
+The original 00:05 and 08:20 UTC clocks are still scheduled. Their audits first become eligible at 00:16 and 08:31 UTC. The verifier checks original-response digests and missing minute grids, recalculates the independent Wilder RSI roster, bracket paths and charges, and prevents missing input from becoming a confirmed no-offer or a zero P&L. It matched 146 earlier rosters and 956 costed leg occurrences. Historical planner veto labels are retained as recorded and HTTP cache inspection times do not establish original publication. No account fill or contemporaneous attendance is inferred. [Original protocol](crypto-trader-skills/research/new-strategies/openlot_802_protocol.md) · [Offline verifier](crypto-trader-skills/research/new-strategies/openlot_802_future_checks.py)
+
+#### December 4 · Shorter timeout failed on matched BTC/ETH paths
+
+The original 870 source offers became 736 distinct signed market clocks. Both venues had 622 usable fixed deadlines and 493 complete eleven-price sequences. The five-minute demo model lost $115.52 with 81 winners, versus a $123.18 loss and 116 winners at ten minutes on the same paths. The best sampled earlier minute per venue in hindsight still lost after stressed costs on every period/market group. A separate rational replay verified all 168 economics fields and the timing and reserve coverage. Thirty-two full paths could clear stress earlier at the same minute on both venues when the ten-minute result failed on one or both. This supports a possible separate, prospectively frozen entry-and-exit test. The simple timeout change does not qualify. [Timeout comparison](crypto-trader-skills/research/new-strategies/census_exit_room_readout.md)
 
 #### December 4 · Resume approach and offline auction pipeline verified
 
@@ -1856,6 +1874,32 @@ Even with the direction given in advance, only **164/573 (28.6%)** of the matche
 Candidate validation should measure whether timestamp-observable inputs improve identification of moves large enough to pay costs, then compare direction on eligible clocks against fixed baselines. A directional hit rate alone would miss the main constraint in these data. A separate check used the original stored entry and exit prices and exact rational cross-multiplication to reproduce all four groups and denominators.
 
 [Source census](crypto-trader-skills/research/new-strategies/openlot_census_readout.md) · [Deduplicated results](crypto-trader-skills/research/new-strategies/census_clock_room.json) · [Reproducible calculation](crypto-trader-skills/research/new-strategies/census_clock_room.py)
+
+</details>
+
+<details>
+<summary>Would a five-minute exit improve the original BTC and ETH signals?</summary>
+
+Original file · [census_exit_room_readout.md](crypto-trader-skills/research/new-strategies/census_exit_room_readout.md)
+
+The shorter timeout reduced total modeled loss, but it also reduced the number of winners. On the same 493 complete paths, the five-minute demo model lost **$115.52 after costs**, compared with **$123.18** at ten minutes. It returned 81 winners instead of 116. Production lost $115.57 and $119.57, respectively. Higher costs kept all four results negative. These price histories were already used in this research and provide development evidence.
+
+| Price reference | Exit rule | Gross USD | Fees USD | Execution allowance USD | Net USD | Stressed net USD | Net winners |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Delta demo | Fixed 5 minutes | −3.01 | 74.58 | 37.92 | −115.52 | −171.77 | 81 / 493 |
+| Delta demo | Fixed 10 minutes | −10.69 | 74.57 | 37.92 | −123.18 | −179.43 | 116 / 493 |
+| Delta demo | Best earlier minute in hindsight | +96.92 | 74.60 | 37.93 | −15.62 | −71.89 | 172 / 493 |
+| Delta production | Fixed 5 minutes | −3.05 | 74.59 | 37.93 | −115.57 | −171.82 | 76 / 493 |
+| Delta production | Fixed 10 minutes | −7.07 | 74.58 | 37.92 | −119.57 | −175.82 | 117 / 493 |
+| Delta production | Best earlier minute in hindsight | +89.04 | 74.61 | 37.94 | −23.51 | −79.78 | 171 / 493 |
+
+The earlier-minute ceiling chooses each venue's best stressed result after seeing minutes one through nine, while keeping the original side and taking every complete opportunity. Even that choice lost on both venues. In 85 paths a single earlier minute would have paid stressed costs on both venues. In 32 of those paths the original ten-minute result was nonpositive on at least one venue. These 32 outcomes can motivate a separately frozen exit feature combined with entry selection. They offer no evidence that the winning minute was identifiable before expiry, or that the same position could have filled.
+
+The original 870 source opportunities produce 736 distinct period/market/clock/side combinations. Among those, 622 had the original matched deadline and 493 also had all intervening minute opens on both venues. Of the 129 deadline-only combinations, 111 were ETH and 18 BTC. Complete-path figures can therefore favor more active markets. The model preserves three contracts, original entry risk admission, 5.9 bp commission and 3 bp execution allowance each side, and the funding exclusion. It uses minute opens without actual bracket fills or wallet effects. Opportunities can overlap and absolute totals are standalone price outcomes. No account order or realized account P&L was generated.
+
+An independent review reconstructed entries from the original source ledger, recomputed both-side reserves with tick rounding, and reproduced all 168 economic output fields with rational arithmetic. It separately reproduced the complete-path and earlier-exit counts.
+
+[Before-run specification](crypto-trader-skills/research/new-strategies/census_exit_room_protocol.md) · [Results by UTC block and coin](crypto-trader-skills/research/new-strategies/census_exit_room_results.json) · [Replay](crypto-trader-skills/research/new-strategies/census_exit_room.py) · [Original census](crypto-trader-skills/research/new-strategies/openlot_census_readout.md)
 
 </details>
 
@@ -7202,6 +7246,19 @@ Test November 11–20 and November 22–December 1 UTC separately. The dates wer
 </details>
 
 <details>
+<summary>Can an earlier timeout rescue the original ten-minute entries?</summary>
+
+Original file · [census_exit_room_protocol.md](crypto-trader-skills/research/new-strategies/census_exit_room_protocol.md)
+
+Registered December 4, 2026 before this replay. The two existing 15-source census blocks are development data. Use the exact original eligible entries, keep each source's side, and never use the original Pine exit to choose a match. Count all original source opportunities and deduplicate by UTC period, symbol, entry clock and side. Keep opposite signs as distinct original hypotheses at a shared clock.
+
+Use the portable demo and production minute-open price and volume pack already published with the census. Require the original paired-side risk admission rule at entry, the original three contracts and at least three contracts of minute volume at entry and at each modeled exit. A complete comparison has all eleven observations, t and t+60 through t+600, on both markets. Report incomplete paths separately, including paths with both original deadline outcomes still available. Use exact UTC timestamps and the existing census funding exclusion. Retain the original 5.9 bp fees and 3 bp execution allowance on each traded notional per side. Stress both charges at 1.5×. Account P&L is undefined.
+
+Report fixed five- and ten-minute net by period and venue, including the stressed counts and net on the same complete paths. Compute an explicitly hindsight best earlier minute (minutes one through nine) separately per venue, and a stricter count when a single earlier minute clears stress on both. For the latter, calculate the paired number only when the ten-minute result is nonpositive on at least one venue. These are sampled minute-open diagnostics with no executed bracket, protection chronology, queue priority or alternate fills. Use these hindsight results only to decide whether a causal, prospectively frozen early-exit feature warrants further investigation. Only the fixed five-minute comparison is a prespecified alternative, and a new candidate needs independent fresh data, protection and matched controls.
+
+</details>
+
+<details>
 <summary>Do simultaneous strategy entries forecast enough ten-minute movement to pay execution costs?</summary>
 
 Original file · [census_forecast_protocol.md](crypto-trader-skills/research/new-strategies/census_forecast_protocol.md)
@@ -9243,7 +9300,7 @@ At t−60 native close check the same four instruments again, side-aware planned
 Neeche har tracked public research file ki entry hai. Ek hi strategy ke source rule, script, tests aur results ko filename se milaya ja sakta hai. Badi raw files, private account journals aur credentials local rehte hain.
 
 <details>
-<summary>Implementation and verification (537 files)</summary>
+<summary>Implementation and verification (540 files)</summary>
 
 - [absorption.py](crypto-trader-skills/research/new-strategies/absorption.py)
 - [abstention_books.py](crypto-trader-skills/research/new-strategies/abstention_books.py)
@@ -9329,6 +9386,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [catalogue_pair_check.py](crypto-trader-skills/research/new-strategies/catalogue_pair_check.py)
 - [catalogue_uncertainty.py](crypto-trader-skills/research/new-strategies/catalogue_uncertainty.py)
 - [census_clock_room.py](crypto-trader-skills/research/new-strategies/census_clock_room.py)
+- [census_exit_room.py](crypto-trader-skills/research/new-strategies/census_exit_room.py)
 - [census_forecast_checks.py](crypto-trader-skills/research/new-strategies/census_forecast_checks.py)
 - [census_forecast_eval.py](crypto-trader-skills/research/new-strategies/census_forecast_eval.py)
 - [census_forecast_fit.py](crypto-trader-skills/research/new-strategies/census_forecast_fit.py)
@@ -9538,6 +9596,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [offer_comparison_checks.py](crypto-trader-skills/research/new-strategies/offer_comparison_checks.py)
 - [openlot_802_capture.py](crypto-trader-skills/research/new-strategies/openlot_802_capture.py)
 - [openlot_802_future.py](crypto-trader-skills/research/new-strategies/openlot_802_future.py)
+- [openlot_802_future_checks.py](crypto-trader-skills/research/new-strategies/openlot_802_future_checks.py)
+- [openlot_802_future_checks_test.py](crypto-trader-skills/research/new-strategies/openlot_802_future_checks_test.py)
 - [openlot_802_transfer.py](crypto-trader-skills/research/new-strategies/openlot_802_transfer.py)
 - [openlot_analysis.py](crypto-trader-skills/research/new-strategies/openlot_analysis.py)
 - [openlot_census.py](crypto-trader-skills/research/new-strategies/openlot_census.py)
@@ -9786,7 +9846,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Registered schedules, public observations and results (595 files)</summary>
+<summary>Registered schedules, public observations and results (596 files)</summary>
 
 - [.gitattributes](crypto-trader-skills/research/new-strategies/.gitattributes)
 - [abstention_inputs.json.gz](crypto-trader-skills/research/new-strategies/abstention_inputs.json.gz)
@@ -9864,6 +9924,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [catalogue_uncertainty_results.json](crypto-trader-skills/research/new-strategies/catalogue_uncertainty_results.json)
 - [catalogue_uncertainty_workbook.json](crypto-trader-skills/research/new-strategies/catalogue_uncertainty_workbook.json)
 - [census_clock_room.json](crypto-trader-skills/research/new-strategies/census_clock_room.json)
+- [census_exit_room_results.json](crypto-trader-skills/research/new-strategies/census_exit_room_results.json)
 - [census_forecast_1796325600_result.json.gz](crypto-trader-skills/research/new-strategies/census_forecast_1796325600_result.json.gz)
 - [census_forecast_1796325600_seal.json](crypto-trader-skills/research/new-strategies/census_forecast_1796325600_seal.json)
 - [census_forecast_1796325600_sources.json.gz](crypto-trader-skills/research/new-strategies/census_forecast_1796325600_sources.json.gz)
@@ -10387,7 +10448,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Research notes (361 files)</summary>
+<summary>Research notes (363 files)</summary>
 
 - [abstention_protocol.md](crypto-trader-skills/research/new-strategies/abstention_protocol.md)
 - [account_edge_protocol.md](crypto-trader-skills/research/new-strategies/account_edge_protocol.md)
@@ -10444,6 +10505,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [catalog_blend_readout.md](crypto-trader-skills/research/new-strategies/catalog_blend_readout.md)
 - [catalogue_uncertainty_readout.md](crypto-trader-skills/research/new-strategies/catalogue_uncertainty_readout.md)
 - [census_clock_room_readout.md](crypto-trader-skills/research/new-strategies/census_clock_room_readout.md)
+- [census_exit_room_protocol.md](crypto-trader-skills/research/new-strategies/census_exit_room_protocol.md)
+- [census_exit_room_readout.md](crypto-trader-skills/research/new-strategies/census_exit_room_readout.md)
 - [census_forecast_forward_readout.md](crypto-trader-skills/research/new-strategies/census_forecast_forward_readout.md)
 - [census_forecast_history_readout.md](crypto-trader-skills/research/new-strategies/census_forecast_history_readout.md)
 - [census_forecast_protocol.md](crypto-trader-skills/research/new-strategies/census_forecast_protocol.md)
@@ -10764,8 +10827,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 
 Tracked research code, public results, workbook sources aur workbook audit ke staged Git versions ka combined fingerprint. Kisi tracked source ke content mein change par journal refresh hota hai.
 
-<!-- strategy-evidence-sha256: 95becbf3380ce178246af2ceb839b533aa59a31321616ed5cd6dfc517dbef121 -->
-SHA-256 · `95becbf3380ce178246af2ceb839b533aa59a31321616ed5cd6dfc517dbef121`
+<!-- strategy-evidence-sha256: 3da67b18ba8c7599322af29f49badbbb57d68c679c40c248174652f9dfc0a35b -->
+SHA-256 · `3da67b18ba8c7599322af29f49badbbb57d68c679c40c248174652f9dfc0a35b`
 
 ### Workbook fingerprints
 
@@ -10775,4 +10838,4 @@ In versions se results dobara match kiye ja sakte hain.
 |---|---|
 | [stratergies.xlsx](crypto-trader-skills/outputs/01a1df70-6789-76b0-9431-f0c905a7987a/stratergies.xlsx) | `01e035a2dcba1a23ca2d25c987faa98eb0d708b68dc3ca419d332889f0cfe8be` |
 | [trade1.xlsx](crypto-trader-skills/outputs/01a1df70-6789-76b0-9431-f0c905a7987a/trade1.xlsx) | `e929537728f08b5dfd7ada145cb994a7d42ed86cd642573d0cc6f4ac791c4bba` |
-| [strategy-research.xlsx](crypto-trader-skills/research/new-strategies/strategy-research.xlsx) | `5ab71d81a79a847ab1ea3dc87adaac7b0b83eb5a1ccaba86cbd15f469ae54dec` |
+| [strategy-research.xlsx](crypto-trader-skills/research/new-strategies/strategy-research.xlsx) | `37265b828af39c09a397c1eb403f4c0052e2a9936226cb391866ec435bb86493` |

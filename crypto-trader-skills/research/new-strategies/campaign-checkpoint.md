@@ -1,5 +1,17 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · Research workbook updated with verified quote and timeout results
+
+The **Quotes and breakout evidence** worksheet preserves all 21 previous worksheet XMLs and relationships byte for byte. It records the direct spot observations, original range and breakout findings, modeled cancellations, future auction setup with blank outcomes, and the complete paired timeout comparison. Readback verified 21 source rows, 191 fields, 141 numeric values and 14 local evidence links. SHA-256 37265b828af39c09a397c1eb403f4c0052e2a9936226cb391866ec435bb86493. The separate #1961 review found that a simulated broker's open lots survived a data-gap reset in the candidate extractor. Its preliminary result was withheld pending corrected replay. [Research workbook](strategy-research.xlsx)
+
+## December 4 · Registered #802 follow-ups gained an independent verifier
+
+The original 00:05 and 08:20 UTC clocks are still scheduled. Their audits first become eligible at 00:16 and 08:31 UTC. The verifier checks original-response digests and missing minute grids, recalculates the independent Wilder RSI roster, bracket paths and charges, and prevents missing input from becoming a confirmed no-offer or a zero P&L. It matched 146 earlier rosters and 956 costed leg occurrences. Historical planner veto labels are retained as recorded and HTTP cache inspection times do not establish original publication. No account fill or contemporaneous attendance is inferred. [Original protocol](openlot_802_protocol.md) · [Offline verifier](openlot_802_future_checks.py)
+
+## December 4 · Shorter timeout failed on matched BTC/ETH paths
+
+The original 870 source offers became 736 distinct signed market clocks. Both venues had 622 usable fixed deadlines and 493 complete eleven-price sequences. The five-minute demo model lost $115.52 with 81 winners, versus a $123.18 loss and 116 winners at ten minutes on the same paths. The best sampled earlier minute per venue in hindsight still lost after stressed costs on every period/market group. A separate rational replay verified all 168 economics fields and the timing and reserve coverage. Thirty-two full paths could clear stress earlier at the same minute on both venues when the ten-minute result failed on one or both. This supports a possible separate, prospectively frozen entry-and-exit test. The simple timeout change does not qualify. [Timeout comparison](census_exit_room_readout.md)
+
 ## December 4 · Resume approach and offline auction pipeline verified
 
 The current resume checklist starts with costed, falsifiable candidates and parallel review. Missing quotes, failed admission and expired live windows advance the research queue. The owner reserve remains 15% in either reported usage window. The weekly window returned 44% remaining and the five-hour window was unavailable at setup. Codex returned Active.
