@@ -2,6 +2,8 @@
 
 **Maqsad:** `stratergies.xlsx` ke historical tests aur `trade1.xlsx` ke actual demo fills se teen naye trading rules banana, phir dekhna ki kya woh alag market periods mein fees, execution costs aur risk ke baad profit repeat kar sakte hain. Ab tak **0/3 strategies** ne yeh Delta demo par prove kiya hai. Market mein har private strategy ka pata lagana mumkin nahi hai. Isliye originality ka record hamare catalogue, dated rules aur implementation ke against hai.
 
+**4 December 2026 · Native sweep ka aggregate test.** Do shifted clocks par chaar legs priceable projections de sake, lekin unka combined stressed room −$0.86 aur −$0.80 tha. Original aur aggregate dono rules ne chaar clocks mein zero trade admit kiye. Doosre market-runs check mein bhi signal nahi bana. Fresh-clock paired test ke 30 clocks abhi collect ho rahe hain. [Aggregate output](crypto-trader-skills/research/new-strategies/aggregate_sweep_results.json.gz) · [Clock test rules](crypto-trader-skills/research/new-strategies/paired_clock_protocol.md)
+
 **4 December 2026 · Leading-coin basket rule verify hua.** 4,320 historical clocks mein 1,144 forecasts bane. Har forecast ka combined room stressed costs ke baad negative tha. Aggregate gate aur har leg ke separate cost gate, dono mein zero trades admit hue. Original candles aur independent calculations se saare decisions match kiye. [Leader strategy replay](crypto-trader-skills/research/new-strategies/leader_basket_surplus_readout.md)
 
 **4 December 2026 · Four-coin basket cost attribution.** 4,931 priceable historical clocks mein se 1,292 hindsight baskets stressed costs cross kar sakte the. Inmein 961 ke kam se kam ek leg ka net flat ya negative tha. Agla frozen test dekhega ki kya entry se pehle ek leading coin aur baaki coins ki direction agreement se combined after-cost surplus predict kiya ja sakta hai. Har leg ka risk check lagu rahega. [Basket comparison](crypto-trader-skills/research/new-strategies/basket_surplus_room_readout.md) · [Candidate rules](crypto-trader-skills/research/new-strategies/leader_basket_surplus_protocol.md)
@@ -420,6 +422,12 @@ Demo drawdown is the largest drop from peak cumulative net P&L including the zer
 <summary>Delta demo strategy research · 3 December 2026 IST</summary>
 
 Original file · [campaign-checkpoint.md](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md)
+
+#### December 4 · Aggregate native sweep and original second market-runs decision
+
+The [aggregate sweep replay](crypto-trader-skills/research/new-strategies/aggregate_sweep_results.json.gz) allowed negative projected dollars on individual legs only when at least two legs were positive and the entire four-leg modeled surplus was positive. Original clocks had only three viable projected legs. At the two retrospective +3-second clocks, four viable legs were present but the combined projected stressed rooms were −$0.862634885 and −$0.799161050. Independent native ladder replay verified all viable-leg projections. Neither the original all-positive gate nor the alternative admitted any of the four clocks.
+
+The [second market-runs witness](crypto-trader-skills/research/new-strategies/market_runs_forward_1796326500_witness.json.gz) independently verified 100 mark candles and 103.77 seconds of conservative lead time. Ordinary ordering meant no offer. The [paired fresh-clock protocol](crypto-trader-skills/research/new-strategies/paired_clock_protocol.md) is live and its first matched instant showed a fresh-only four-coin readiness result outside the earlier phase 3/4 pattern. Wait for the planned 30 clocks before treating that single observation as a timing rule. No account orders. Weekly quota 64% remaining; five-hour reading unavailable.
 
 #### December 4 · Common-direction leader replay verified
 
@@ -5746,6 +5754,23 @@ At the four pre-existing sealed native Delta bid/ask archives used in the volati
 </details>
 
 <details>
+<summary>Aggregate native sweep, protected four-coin experiment</summary>
+
+Original file · [aggregate_sweep_protocol.md](crypto-trader-skills/research/new-strategies/aggregate_sweep_protocol.md)
+
+This candidate combines two completed diagnostics. Actual native depth changes generated two individually promising projections at one original clock. Separately, the hindsight audit found that 961 of 1,292 positive stressed four-coin baskets included at least one individually nonpositive leg. The trading hypothesis is that liquid leaders can forecast enough aggregate price movement to offset less favorable legs. Costs, price protections and account risk stay enforced at their original levels.
+
+Use the five native USD perpetual markets from the original signed-depletion study, with the same raw L2 and mark proofs, observable 60-second depth change and marginal three-contract price projection. For each symbol require an unambiguous direction on every causally plausible old-to-new snapshot pair, a finite projected exit price and known current stressed cost. The latest book must pass the existing spread, depth, stop/target, freshness and tick checks. Preserve the worst projected stressed dollars across plausible snapshots. A symbol can carry negative projected dollars within a basket. Rank four-coin rosters by sum of their four worst-case projections, tie-breaking lexicographically, after applying these three rules:
+
+- All four legs pass their individual $10 planned risk calculation including fees. Combined planned loss is at most $30, available-margin usage at most 80%, and leverage at most 5×. Use three contracts on every leg.
+- At least two legs have strictly positive projected stressed return, and the four-leg sum is strictly positive.
+- None of the four candidates can be selected using an uncertain timestamp or stale, missing, invalid or unprotected book. The original three-second freshness, publication-before-receipt and mark-to-market bracket rules apply at both decision and entry.
+
+Run the comparator with the original per-leg positive cost requirement, at exactly the same clocks, before computing outcomes. A relaxed all-leg cost rule alone cannot authorize account entry. First use the original eight observed snapshots from the two completed depth windows and the fixed +3-second comparisons, classifying these as retrospective diagnostics. Keep the original decision-time IOC caps fixed on entry. Any future timing experiment will be registered separately after clock calibration supports both selection and entry. At any admissible public signal, use the original immutable four-coin roster and score evidence at its exact ten-minute endpoint. Verify fresh account settings and controls independently before any later authorized paper-execution trial.
+
+</details>
+
+<details>
 <summary>Contemporaneous clock and top-of-book comparison</summary>
 
 Original file · [aligned_books_protocol.md](crypto-trader-skills/research/new-strategies/aligned_books_protocol.md)
@@ -6934,6 +6959,21 @@ At entry recheck all four against the frozen targets, prior caps, current native
 </details>
 
 <details>
+<summary>Same-packet comparison of a fresh clock bound with an aging bound</summary>
+
+Original file · [paired_clock_protocol.md](crypto-trader-skills/research/new-strategies/paired_clock_protocol.md)
+
+The earlier native L2 and mark study reported four-coin reachability at seconds 3 or 4 modulo five. A prospective replication using one prior calibration saw 7/24 flexible seconds versus 0/36 in the first minute, then zero feasible seconds in the second minute. Freeze this new timing comparison before collecting any new market packets. This is an operational public-book prerequisite test.
+
+Use three consecutive blocks of ten precommitted UTC instants on December 3, 2026. The first is 19:37:00 and successive instants are exactly 21 seconds apart up to and including 19:47:09 UTC. Each block has four seconds at phases 3/4 and six at phases 0/1/2. Each sample uses BOTH of these alternative causal calibrations on the SAME original five-coin public Delta India testnet ob_l2 and mark_price frames. For the aging arm begin one two-provider probe at 19:33:30 UTC. For the fresh arm begin a new Google and Microsoft NTP probe concurrently eight seconds before every sample. Never use a later probe to qualify an earlier packet and never substitute a sample. Apply the unchanged 500ppm clock drift plus 1ms allowance and the original provider-intersection, ordering and 3-second native exchange-update/mark age rules. A failed probe creates a missing arm, rather than a negative observation or a silently carried-forward calibration. Keep original local wall/monotonic receipts and wire responses. 21-second spacing limits probe frequency; record any provider rejection. No host clock writes.
+
+Preserve symbol depth of three, uncrossed tick-valid prices, ≤30bp spread, cap tightly inside mark-triggered bracket on every possible quote, three contracts, maximum 5×, 80% of $136.80 virtual margin, maximum $10 per leg/$30 combined planned loss. Enumerate both sides for each of five eligible contracts and determine whether any four-sign basket passes the simultaneous gates and caps, alongside fixed BTC/ETH/SOL/XRP. Each instant is scored once per arm regardless of how many symbol subsets or sign assignments pass. Account leverage and portfolio state are unknown. Maintain separate counts for live packet publication ordering against the earliest possible receipt, genuinely old exchange updates, mark failures and subsequent risk failure. Moves in a count across timing arms may also change which boundary books are plausible.
+
+Primary measurements are paired same-instant changes in feasible four-coin readiness, separately at phases 3/4 and 0/1/2. Report both, both-fail, fresh-only, old-only, and unavailable for each. Show per-block and pooled absolute counts/denominators, not independent probabilities. For an operational pattern to merit a later strategy-stage experiment, fresh bounds must permit at least one four-coin configuration at phases 3/4 in EACH of the three blocks and the pooled phase 3/4 rate must exceed other phases. If evidence does not meet this benchmark, report that outcome; do not retime a slot. Even passage would establish only same-session public readiness. No return, trade selection, private query or order. Bound collector to the minute following the final sample and stop at the owner's pause or quota reserve.
+
+</details>
+
+<details>
 <summary>Does the visible spread offer enough room for two passive fills?</summary>
 
 Original file · [passive_room_protocol.md](crypto-trader-skills/research/new-strategies/passive_room_protocol.md)
@@ -7797,7 +7837,7 @@ At t−60 native close check the same four instruments again, side-aware planned
 Neeche har tracked public research file ki entry hai. Ek hi strategy ke source rule, script, tests aur results ko filename se milaya ja sakta hai. Badi raw files, private account journals aur credentials local rehte hain.
 
 <details>
-<summary>Implementation and verification (463 files)</summary>
+<summary>Implementation and verification (464 files)</summary>
 
 - [absorption.py](crypto-trader-skills/research/new-strategies/absorption.py)
 - [abstention_books.py](crypto-trader-skills/research/new-strategies/abstention_books.py)
@@ -7810,6 +7850,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [account_edge_signal.py](crypto-trader-skills/research/new-strategies/account_edge_signal.py)
 - [account_edge_verify.py](crypto-trader-skills/research/new-strategies/account_edge_verify.py)
 - [account_preflight.py](crypto-trader-skills/research/new-strategies/account_preflight.py)
+- [aggregate_sweep.py](crypto-trader-skills/research/new-strategies/aggregate_sweep.py)
 - [aligned_books.py](crypto-trader-skills/research/new-strategies/aligned_books.py)
 - [aligned_books_capture.py](crypto-trader-skills/research/new-strategies/aligned_books_capture.py)
 - [aligned_books_checks.py](crypto-trader-skills/research/new-strategies/aligned_books_checks.py)
@@ -8266,7 +8307,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Registered schedules, public observations and results (526 files)</summary>
+<summary>Registered schedules, public observations and results (528 files)</summary>
 
 - [.gitattributes](crypto-trader-skills/research/new-strategies/.gitattributes)
 - [abstention_inputs.json.gz](crypto-trader-skills/research/new-strategies/abstention_inputs.json.gz)
@@ -8279,6 +8320,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [account_edge_history.json](crypto-trader-skills/research/new-strategies/account_edge_history.json)
 - [account_edge_registration.json](crypto-trader-skills/research/new-strategies/account_edge_registration.json)
 - [admission_window3_checkpoint.json](crypto-trader-skills/research/new-strategies/admission_window3_checkpoint.json)
+- [aggregate_sweep_results.json.gz](crypto-trader-skills/research/new-strategies/aggregate_sweep_results.json.gz)
 - [aligned_books_evidence.json.gz](crypto-trader-skills/research/new-strategies/aligned_books_evidence.json.gz)
 - [aligned_books_results.json](crypto-trader-skills/research/new-strategies/aligned_books_results.json)
 - [aligned_pair_evidence.json.gz](crypto-trader-skills/research/new-strategies/aligned_pair_evidence.json.gz)
@@ -8527,6 +8569,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [market_runs_forward_1796325300.json.gz](crypto-trader-skills/research/new-strategies/market_runs_forward_1796325300.json.gz)
 - [market_runs_forward_1796325300_http.json.gz](crypto-trader-skills/research/new-strategies/market_runs_forward_1796325300_http.json.gz)
 - [market_runs_forward_1796325300_witness.json.gz](crypto-trader-skills/research/new-strategies/market_runs_forward_1796325300_witness.json.gz)
+- [market_runs_forward_1796326500_witness.json.gz](crypto-trader-skills/research/new-strategies/market_runs_forward_1796326500_witness.json.gz)
 - [market_runs_results.json.gz](crypto-trader-skills/research/new-strategies/market_runs_results.json.gz)
 - [marklead_liquidity_inputs.json.gz](crypto-trader-skills/research/new-strategies/marklead_liquidity_inputs.json.gz)
 - [marklead_liquidity_results.json](crypto-trader-skills/research/new-strategies/marklead_liquidity_results.json)
@@ -8798,11 +8841,12 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Research notes (309 files)</summary>
+<summary>Research notes (311 files)</summary>
 
 - [abstention_protocol.md](crypto-trader-skills/research/new-strategies/abstention_protocol.md)
 - [account_edge_protocol.md](crypto-trader-skills/research/new-strategies/account_edge_protocol.md)
 - [account_edge_readout.md](crypto-trader-skills/research/new-strategies/account_edge_readout.md)
+- [aggregate_sweep_protocol.md](crypto-trader-skills/research/new-strategies/aggregate_sweep_protocol.md)
 - [aligned_books_protocol.md](crypto-trader-skills/research/new-strategies/aligned_books_protocol.md)
 - [aligned_books_readout.md](crypto-trader-skills/research/new-strategies/aligned_books_readout.md)
 - [aligned_pair_operational_note.md](crypto-trader-skills/research/new-strategies/aligned_pair_operational_note.md)
@@ -8975,6 +9019,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [option_impulse_protocol.md](crypto-trader-skills/research/new-strategies/option_impulse_protocol.md)
 - [option_impulse_readout.md](crypto-trader-skills/research/new-strategies/option_impulse_readout.md)
 - [paid_price_protocol.md](crypto-trader-skills/research/new-strategies/paid_price_protocol.md)
+- [paired_clock_protocol.md](crypto-trader-skills/research/new-strategies/paired_clock_protocol.md)
 - [passive-audit.md](crypto-trader-skills/research/new-strategies/passive-audit.md)
 - [passive-diagnosis.md](crypto-trader-skills/research/new-strategies/passive-diagnosis.md)
 - [passive_room_checks_readout.md](crypto-trader-skills/research/new-strategies/passive_room_checks_readout.md)
@@ -9123,8 +9168,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 
 Tracked research code, public results, workbook sources aur workbook audit ke staged Git versions ka combined fingerprint. Kisi tracked source ke content mein change par journal refresh hota hai.
 
-<!-- strategy-evidence-sha256: 4a053e4a6ba1e25e56d05716e0ab84402cfe485357579c5d50e32c28e60b1798 -->
-SHA-256 · `4a053e4a6ba1e25e56d05716e0ab84402cfe485357579c5d50e32c28e60b1798`
+<!-- strategy-evidence-sha256: 7cbc71dc0329ac3136b630be832e3b8c12d854893f7dd5e1a625626c4b66556d -->
+SHA-256 · `7cbc71dc0329ac3136b630be832e3b8c12d854893f7dd5e1a625626c4b66556d`
 
 ### Workbook fingerprints
 

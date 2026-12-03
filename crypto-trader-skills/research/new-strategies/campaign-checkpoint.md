@@ -1,5 +1,11 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · Aggregate native sweep and original second market-runs decision
+
+The [aggregate sweep replay](aggregate_sweep_results.json.gz) allowed negative projected dollars on individual legs only when at least two legs were positive and the entire four-leg modeled surplus was positive. Original clocks had only three viable projected legs. At the two retrospective +3-second clocks, four viable legs were present but the combined projected stressed rooms were −$0.862634885 and −$0.799161050. Independent native ladder replay verified all viable-leg projections. Neither the original all-positive gate nor the alternative admitted any of the four clocks.
+
+The [second market-runs witness](market_runs_forward_1796326500_witness.json.gz) independently verified 100 mark candles and 103.77 seconds of conservative lead time. Ordinary ordering meant no offer. The [paired fresh-clock protocol](paired_clock_protocol.md) is live and its first matched instant showed a fresh-only four-coin readiness result outside the earlier phase 3/4 pattern. Wait for the planned 30 clocks before treating that single observation as a timing rule. No account orders. Weekly quota 64% remaining; five-hour reading unavailable.
+
 ## December 4 · Common-direction leader replay verified
 
 The [frozen leader candidate](leader_basket_surplus_readout.md) produced 1,144 later forecasts in 4,320 scheduled clocks. Every projected basket fell below stressed costs even under the aggregate gate. Best projected shortfalls were $1.59, $1.67 and $1.19 in the three later blocks. The risk-gated bracket model therefore admitted zero. Independent rational arithmetic reconstructed the prior-date features, daily means and every decision. The new data rule supplies no qualification. The paired clock comparison and remaining original witnesses continue on their own schedule. No demo order was sent.
