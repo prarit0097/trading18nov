@@ -2,6 +2,8 @@
 
 **Maqsad:** `stratergies.xlsx` ke historical tests aur `trade1.xlsx` ke actual demo fills se teen naye trading rules banana, phir dekhna ki kya woh alag market periods mein fees, execution costs aur risk ke baad profit repeat kar sakte hain. Ab tak **0/3 strategies** ne yeh Delta demo par prove kiya hai. Market mein har private strategy ka pata lagana mumkin nahi hai. Isliye originality ka record hamare catalogue, dated rules aur implementation ke against hai.
 
+**4 December 2026 · Compound collateral-resale ka source audit complete.** Do public Ethereum providers ke 88 range receipts agree hue. September mein ek WETH sale mili, 9,346.57 USDC ki, jabki threshold $100,000 tha. Required Uniswap pool mein same-transaction swap bhi nahi mila. Zero candidates the, isliye return data aur October mechanism holdout khole bina result save kiya. Raw audit reproduce hua. [Collateral-resale study](crypto-trader-skills/research/new-strategies/collateral_resale_readout.md)
+
 **4 December 2026 · Four-coin historical coverage audit complete.** Nov 11–20 mein 720 clocks ke 181 dono Delta venues par exact traded endpoints mile, lekin prior spot aur full 10-minute protection path ke saath sirf 10 bache. Nov 22–Dec 1 mein ye counts 103 aur 1 the. In 11 usable clocks ke peeche sirf chaar UTC dates the. Sab aath archived blocks pehle research mein use hue the. Is audit mein outcomes ya returns nahi dekhe gaye. 2,478 raw replies aur 22 source partitions ka portable readback verify hua. [Coverage report](crypto-trader-skills/research/new-strategies/tape_calendar_readout.md)
 
 **4 December 2026 · Workbook strategy 4785 ka grid transfer pass nahi hua.** September aur November 2025 ke retrospective panels mein 383-383 eligible half-hours par 4-4 signals mile, sabki entry se pehle wali chronology verify hui. Production ke 16-16 measurable legs fees aur execution ke baad −$8.05 aur −$14.91 par rahe. Demo market data se koi four-coin plan close nahi hua, aur production margin bhi pass nahi hua. Ye periods rule selection se alag the aur project ke doosre research mein available the. [Grid transfer report](crypto-trader-skills/research/new-strategies/grid_release_readout.md)
@@ -472,6 +474,10 @@ Demo drawdown is the largest drop from peak cumulative net P&L including the zer
 <summary>Delta demo strategy research · 3 December 2026 IST</summary>
 
 Original file · [campaign-checkpoint.md](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md)
+
+#### December 4 · On-chain collateral-resale feasibility checked before market outcomes
+
+Two public Ethereum sources agreed on all 44 September block-range queries per provider for the registered Compound III WETH collateral-sale event. The one WETH sale in 88 source receipts was 4.138078 WETH for 9,346.567826 USDC, below the $100,000 development threshold. Its 17 transaction logs included no Uniswap-v3 swap and no matched swap in the required 0.05% WETH/USDC pool. Zero signals and zero market return minutes inspected. A twelve-block confirmation is a model timing input; real client publication delay was unavailable. Leave the October mechanism comparison unopened. The independent raw verification matched both sources and the published hash. [Collateral-resale feasibility](crypto-trader-skills/research/new-strategies/collateral_resale_readout.md)
 
 #### December 4 · Available four-coin historical paths audited before choosing a holdout
 
@@ -1756,6 +1762,21 @@ The 2025 production sequential drawdown was $14.264238. Demo data produced no ve
 #### Reproduction
 
 Run `python -B claims_move_delta.py` for the venue replay, then `python -B claims_move_checks.py` for independent checks from the portable inputs. With populated source caches on F, `python -B claims_move_checks.py --raw` also validates 145 original releases, 290 spot receipts and 660 native pages. Eight venue, year and selection groups were independently reconciled. The frozen protocol SHA-256 is `1df70a8e39db1c9c0580539b88d700e803f8ced2354e07f075f54dbb08f3eed7`. The results SHA-256 is `f1416900f1938cf2ffbc547b40ab805b164ddf2bff56f3b8014fa8c375fddd46`. [Frozen protocol](crypto-trader-skills/research/new-strategies/claims_move_protocol.md) · [Independent checks](crypto-trader-skills/research/new-strategies/claims_move_checks.py)
+
+</details>
+
+<details>
+<summary>Compound collateral purchases and confirmed sales into Uniswap</summary>
+
+Original file · [collateral_resale_readout.md](crypto-trader-skills/research/new-strategies/collateral_resale_readout.md)
+
+September 2026 contained **one** WETH reserve purchase from Compound III's Ethereum mainnet USDC market. It cost **9,346.567826 USDC** for approximately **4.138078 WETH**. The transaction emitted zero swaps from the registered Uniswap USDC/WETH pool and fell below the 100,000 USDC size requirement. The result was **zero qualifying signals**. There is no observed win rate, ten-minute return or fee impact for this rule. [Original Ethereum transaction](https://etherscan.io/tx/0x9a710e9b980957f1418a3578d6601b5e85e4ef0784c42e97cdbf7fe864bd9a4a)
+
+The two independent enumerations covered 44 contiguous block intervals each, including the one-hour pre-month coverage used to verify the original UTC boundaries. Routescan and an Ethereum RPC endpoint agreed on the event identity, topics, data and canonical block hash. We cross-checked the successful underlying receipt against a second RPC provider. Historical contract calls verified the reserve's base asset was USDC and the pool held USDC as token0, WETH as token1, with fee tier 500. A WETH transfer alone cannot demonstrate a signed sale on that pool. The receipt contained 17 logs and none carried the Uniswap v3 Swap signature. A sale on another venue or in a later transaction is outside the registered event. [Compound deployment](https://github.com/compound-finance/comet/blob/main/deployments/mainnet/usdc/roots.json) · [Compound event definition](https://github.com/compound-finance/comet/blob/main/contracts/CometMainInterface.sol) · [Uniswap signed pool event](https://github.com/Uniswap/v3-core/blob/main/contracts/interfaces/pool/IUniswapV3PoolEvents.sol)
+
+The transaction's Ethereum block was timestamped September 15 at 18:50:11 UTC. Its twelfth subsequent block was timestamped 18:52:35. The registered model would first read this information for a hypothetical 18:56:00 entry, a 205-second allowance after the confirmation timestamp. The latest plausible arrival at a particular client cannot be established from historical chain timestamps. There was no qualifying entry or spot-minute overlap because no market-price request was made. In particular, October remains unopened for this event mechanism. Other project studies have used those calendar dates. This evidence supports retiring this specific narrowly defined signal on frequency grounds in the tested month. It says nothing about the return on other liquidation events.
+
+Replay with `python -B collateral_resale.py`; run `python -B collateral_resale_checks.py --raw` against the original hashes on F. A clean directory without an existing result regenerated it byte for byte and passed the portable verification. Results SHA-256 is `611be0044651e388d4dd314aa6f336fa8f1839ec3c826385fdcfb9e52759ff60`. [Frozen protocol](crypto-trader-skills/research/new-strategies/collateral_resale_protocol.md) · [Complete event evidence](crypto-trader-skills/research/new-strategies/collateral_resale_chain.json.gz) · [Independent verification](crypto-trader-skills/research/new-strategies/collateral_resale_checks.py)
 
 </details>
 
@@ -6645,6 +6666,19 @@ Report signed forecast and realized reference moves, net directional accuracy ab
 </details>
 
 <details>
+<summary>Confirmed sales of Compound liquidation collateral into Uniswap</summary>
+
+Original file · [collateral_resale_protocol.md](crypto-trader-skills/research/new-strategies/collateral_resale_protocol.md)
+
+Freeze before querying sales or returns. The prior Aave study uses collateral transferred to a liquidator, Bybit uses exchange liquidation notices, funding-release compares settled cross-sectional funding, and corrected-basis measures adjusted trade versus mark. None of these mechanisms requires a protocol inventory sale plus a directionally confirmed DEX trade in the same successful transaction. This study requires a genuine WETH collateral purchase from mainnet Compound III USDC and an actual WETH-in / USDC-out swap in the canonical Uniswap v3 USDC/WETH 0.05% pool. It does not infer the buyer's other activities or ultimate wallet holdings.
+
+Development is all Ethereum block origins during September 2026 UTC. October 2026 origins are the independent later period. Use the already-verified exact UTC month boundary headers from event_lending_chain.json.gz and externally confirm range identity. Discard final-Friday UTC dates in both months to keep all entry and exit price windows separate from the reserved options-expiry data. Require independent index plus RPC event census or explicitly classify incomplete. Obtain the historical signed transaction receipt and verify qualifying Comet BuyCollateral ABI, reserve address, indexed WETH, transaction status and inclusion. Sum USDC paid and WETH bought if the same tx has several matching lines. Sum all signed USDC/WETH amounts of the registered pool in that tx. Require net pool WETH received >0 and pool USDC sent out >0; amounts of WETH sold must match acquired WETH to within one percent, including potential flash swap ordering. Accept purchases >=100,000 USDC and a DEX resale price > the protocol purchase price by 26.7 bp. Canonical contract calls token0, token1 and fee must verify the chosen pool plus base currency. Record native block+12 confirmation timestamp, use first five-minute boundary strictly after that confirmation plus one minute for entry, 10-minute exit. This confirmation is an on-chain time model, not client receipt. Ensure the 8h UTC funding boundary does not intersect the trade. Group simultaneous events; cooldown 10 minutes after earliest call. No replacements for excluded assets, pools, times or missingness.
+
+The directional hypothesis after such inventory disposal is continued selling, short BTC and ETH with equal reference weights, versus reversed/long on identical clocks. For each qualifying entry use public Coinbase BTC-USD and ETH-USD ten-minute open-to-open reference on 11 complete positive-volume native bars. Promote to October and the existing native protected portfolio replay only if September has at least five confirmed non-overlapping calls on at least two UTC dates, median absolute reference move >26.7 bp and strictly positive mean signed net after two-sided stressed cost (13.35 bp on entry and exit notionals). Otherwise keep October and native price outcomes unopened. The source event and certified side can be present while the entry criteria or economic assumptions fail. No parameter search, account calls or orders.
+
+</details>
+
+<details>
 <summary>Measuring improvement in after-cost win probability</summary>
 
 Original file · [comparison-design.md](crypto-trader-skills/research/new-strategies/comparison-design.md)
@@ -8487,7 +8521,7 @@ At t−60 native close check the same four instruments again, side-aware planned
 Neeche har tracked public research file ki entry hai. Ek hi strategy ke source rule, script, tests aur results ko filename se milaya ja sakta hai. Badi raw files, private account journals aur credentials local rehte hain.
 
 <details>
-<summary>Implementation and verification (498 files)</summary>
+<summary>Implementation and verification (500 files)</summary>
 
 - [absorption.py](crypto-trader-skills/research/new-strategies/absorption.py)
 - [abstention_books.py](crypto-trader-skills/research/new-strategies/abstention_books.py)
@@ -8570,6 +8604,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [claims_move_checks.py](crypto-trader-skills/research/new-strategies/claims_move_checks.py)
 - [claims_move_delta.py](crypto-trader-skills/research/new-strategies/claims_move_delta.py)
 - [claims_move_sources.py](crypto-trader-skills/research/new-strategies/claims_move_sources.py)
+- [collateral_resale.py](crypto-trader-skills/research/new-strategies/collateral_resale.py)
+- [collateral_resale_checks.py](crypto-trader-skills/research/new-strategies/collateral_resale_checks.py)
 - [collect.py](crypto-trader-skills/research/new-strategies/collect.py)
 - [compression.py](crypto-trader-skills/research/new-strategies/compression.py)
 - [corrected_basis.py](crypto-trader-skills/research/new-strategies/corrected_basis.py)
@@ -8991,7 +9027,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Registered schedules, public observations and results (570 files)</summary>
+<summary>Registered schedules, public observations and results (572 files)</summary>
 
 - [.gitattributes](crypto-trader-skills/research/new-strategies/.gitattributes)
 - [abstention_inputs.json.gz](crypto-trader-skills/research/new-strategies/abstention_inputs.json.gz)
@@ -9084,6 +9120,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [claims_move_results.json.gz](crypto-trader-skills/research/new-strategies/claims_move_results.json.gz)
 - [claims_move_signals.json.gz](crypto-trader-skills/research/new-strategies/claims_move_signals.json.gz)
 - [claims_move_spot.json.gz](crypto-trader-skills/research/new-strategies/claims_move_spot.json.gz)
+- [collateral_resale_chain.json.gz](crypto-trader-skills/research/new-strategies/collateral_resale_chain.json.gz)
+- [collateral_resale_results.json.gz](crypto-trader-skills/research/new-strategies/collateral_resale_results.json.gz)
 - [corrected_basis_1796318400_public.json.gz](crypto-trader-skills/research/new-strategies/corrected_basis_1796318400_public.json.gz)
 - [corrected_basis_1796318400_results.json.gz](crypto-trader-skills/research/new-strategies/corrected_basis_1796318400_results.json.gz)
 - [corrected_basis_1796319600_pause.json](crypto-trader-skills/research/new-strategies/corrected_basis_1796319600_pause.json)
@@ -9567,7 +9605,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Research notes (333 files)</summary>
+<summary>Research notes (335 files)</summary>
 
 - [abstention_protocol.md](crypto-trader-skills/research/new-strategies/abstention_protocol.md)
 - [account_edge_protocol.md](crypto-trader-skills/research/new-strategies/account_edge_protocol.md)
@@ -9624,6 +9662,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [census_vol_room_readout.md](crypto-trader-skills/research/new-strategies/census_vol_room_readout.md)
 - [claims_move_protocol.md](crypto-trader-skills/research/new-strategies/claims_move_protocol.md)
 - [claims_move_readout.md](crypto-trader-skills/research/new-strategies/claims_move_readout.md)
+- [collateral_resale_protocol.md](crypto-trader-skills/research/new-strategies/collateral_resale_protocol.md)
+- [collateral_resale_readout.md](crypto-trader-skills/research/new-strategies/collateral_resale_readout.md)
 - [comparison-design.md](crypto-trader-skills/research/new-strategies/comparison-design.md)
 - [corrected_basis_history_protocol.md](crypto-trader-skills/research/new-strategies/corrected_basis_history_protocol.md)
 - [corrected_basis_protocol.md](crypto-trader-skills/research/new-strategies/corrected_basis_protocol.md)
@@ -9916,8 +9956,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 
 Tracked research code, public results, workbook sources aur workbook audit ke staged Git versions ka combined fingerprint. Kisi tracked source ke content mein change par journal refresh hota hai.
 
-<!-- strategy-evidence-sha256: 8d52d3fea9769446976bacc51ca953740a94d2a2ee17dc906ddc3195f820d06e -->
-SHA-256 · `8d52d3fea9769446976bacc51ca953740a94d2a2ee17dc906ddc3195f820d06e`
+<!-- strategy-evidence-sha256: bc83de6e44459ce37699ba9e6477e06bb642957a6d4214438b95e13ac3ddfa71 -->
+SHA-256 · `bc83de6e44459ce37699ba9e6477e06bb642957a6d4214438b95e13ac3ddfa71`
 
 ### Workbook fingerprints
 

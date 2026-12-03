@@ -1,5 +1,9 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · On-chain collateral-resale feasibility checked before market outcomes
+
+Two public Ethereum sources agreed on all 44 September block-range queries per provider for the registered Compound III WETH collateral-sale event. The one WETH sale in 88 source receipts was 4.138078 WETH for 9,346.567826 USDC, below the $100,000 development threshold. Its 17 transaction logs included no Uniswap-v3 swap and no matched swap in the required 0.05% WETH/USDC pool. Zero signals and zero market return minutes inspected. A twelve-block confirmation is a model timing input; real client publication delay was unavailable. Leave the October mechanism comparison unopened. The independent raw verification matched both sources and the published hash. [Collateral-resale feasibility](collateral_resale_readout.md)
+
 ## December 4 · Available four-coin historical paths audited before choosing a holdout
 
 The audit verified 2,478 raw public responses, 22 daily archive partitions, and exact minute-level coverage in eight previously used blocks. November 11–20 had 181/720 both-venue traded endpoints, but only 10/720 paired full protection paths with four-coin prior cash spot. November 22–December 1 had 103/720 and 1/720 respectively. July had eight paired complete paths, without verified four-coin spot, and August had zero. The 11 November paths with prior spot occurred on four UTC dates. No return was measured in this inventory and no audited date is a fresh campaign holdout. Use November for development only and choose later dates up front for any newly frozen rule. [Replay coverage](tape_calendar_readout.md)
