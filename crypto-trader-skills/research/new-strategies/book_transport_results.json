@@ -1301,35 +1301,35 @@
   "replication": {
     "schedule_sha256": "d20a01f563ebcf6ea96aab206e631a0045421cd2eddd653b6569fb986d86da8b",
     "scheduled": 18,
-    "matched": 1,
+    "matched": 3,
     "statuses": {
-      "matched": 1,
+      "matched": 3,
       "native_incomplete": 1,
-      "no_rest_receipt_yet": 16
+      "no_rest_receipt_yet": 14
     },
     "paired": {
       "rest": {
         "all_four_eligible": 0,
         "per_symbol": {
           "BTCUSD": {
-            "eligible": 0,
-            "age_sample": 1,
-            "median_exchange_age_ms": 3887.845
+            "eligible": 1,
+            "age_sample": 3,
+            "median_exchange_age_ms": 3219.179
           },
           "ETHUSD": {
             "eligible": 0,
-            "age_sample": 1,
-            "median_exchange_age_ms": 3848.845
+            "age_sample": 3,
+            "median_exchange_age_ms": 6961.024
           },
           "SOLUSD": {
-            "eligible": 0,
-            "age_sample": 1,
+            "eligible": 1,
+            "age_sample": 3,
             "median_exchange_age_ms": 3281.845
           },
           "XRPUSD": {
             "eligible": 1,
-            "age_sample": 1,
-            "median_exchange_age_ms": 2200.845
+            "age_sample": 3,
+            "median_exchange_age_ms": 3516.179
           }
         }
       },
@@ -1368,6 +1368,14 @@
         {
           "file": "1796258700000.jsonl.gz",
           "sha256": "aebd0379ddae426e991e88d19b5b306d396f613336d2628b04021652a68307f7"
+        },
+        {
+          "file": "1796259000000.jsonl.gz",
+          "sha256": "f36b6a794ee55c8ecf61f92618bb90736e328c52400dba8c41a2a0dbef1696ea"
+        },
+        {
+          "file": "1796259300000.jsonl.gz",
+          "sha256": "f8c53bf955ed30abdb04a97d7b87369e67e90dbda79677ad7434582e3d76c680"
         }
       ]
     },
@@ -1448,8 +1456,10 @@
               "receipt_age_ms": 354.736
             },
             "ws": {
-              "eligible": null,
-              "reason": "right_censored"
+              "eligible": false,
+              "reason": "invalid_chronology",
+              "exchange_after_publication_us": 0,
+              "publication_after_local_receipt_us": 53714
             }
           },
           "ETHUSD": {
@@ -1459,8 +1469,10 @@
               "receipt_age_ms": 524.908
             },
             "ws": {
-              "eligible": null,
-              "reason": "right_censored"
+              "eligible": false,
+              "reason": "invalid_chronology",
+              "exchange_after_publication_us": 0,
+              "publication_after_local_receipt_us": 54674
             }
           },
           "SOLUSD": {
@@ -1470,8 +1482,10 @@
               "receipt_age_ms": 0.403
             },
             "ws": {
-              "eligible": null,
-              "reason": "right_censored"
+              "eligible": false,
+              "reason": "invalid_chronology",
+              "exchange_after_publication_us": 0,
+              "publication_after_local_receipt_us": 53714
             }
           },
           "XRPUSD": {
@@ -1481,20 +1495,130 @@
               "receipt_age_ms": 555.802
             },
             "ws": {
+              "eligible": false,
+              "reason": "invalid_chronology",
+              "exchange_after_publication_us": 0,
+              "publication_after_local_receipt_us": 54674
+            }
+          }
+        },
+        "status": "matched"
+      },
+      {
+        "slot_utc": "2026-12-03T00:55:00+00:00",
+        "rest_sha256": "b24f17ff935a5f0d7cd6794b7d8945684dcf6b0694aad9108be79c519354e09d",
+        "decision_us": 1796259304175024,
+        "original_divergence_signal": false,
+        "archive": "run-1796258621387-7892",
+        "symbols": {
+          "BTCUSD": {
+            "rest": {
+              "eligible": true,
+              "exchange_age_ms": 2902.024,
+              "receipt_age_ms": 48.188
+            },
+            "ws": {
+              "eligible": false,
+              "reason": "invalid_chronology",
+              "exchange_after_publication_us": 0,
+              "publication_after_local_receipt_us": 61730
+            }
+          },
+          "ETHUSD": {
+            "rest": {
+              "eligible": false,
+              "exchange_age_ms": 6961.024,
+              "receipt_age_ms": 0.491
+            },
+            "ws": {
+              "eligible": false,
+              "reason": "invalid_chronology",
+              "exchange_after_publication_us": 0,
+              "publication_after_local_receipt_us": 54757
+            }
+          },
+          "SOLUSD": {
+            "rest": {
+              "eligible": true,
+              "exchange_age_ms": 2798.024,
+              "receipt_age_ms": 0.358
+            },
+            "ws": {
+              "eligible": false,
+              "reason": "invalid_chronology",
+              "exchange_after_publication_us": 0,
+              "publication_after_local_receipt_us": 61730
+            }
+          },
+          "XRPUSD": {
+            "rest": {
+              "eligible": false,
+              "exchange_age_ms": 4512.024,
+              "receipt_age_ms": 0.406
+            },
+            "ws": {
+              "eligible": false,
+              "reason": "invalid_chronology",
+              "exchange_after_publication_us": 0,
+              "publication_after_local_receipt_us": 53757
+            }
+          }
+        },
+        "status": "matched"
+      },
+      {
+        "slot_utc": "2026-12-03T01:00:00+00:00",
+        "rest_sha256": "5e12458cc7158dce30a40c10ad31c7bae662cc22ec3e2d54f0ca8ecd990d7f71",
+        "decision_us": 1796259606214324,
+        "original_divergence_signal": false,
+        "archive": "run-1796258621387-7892",
+        "symbols": {
+          "BTCUSD": {
+            "rest": {
+              "eligible": false,
+              "exchange_age_ms": 5520.324,
+              "receipt_age_ms": 667.646
+            },
+            "ws": {
+              "eligible": null,
+              "reason": "right_censored"
+            }
+          },
+          "ETHUSD": {
+            "rest": {
+              "eligible": false,
+              "exchange_age_ms": 3948.324,
+              "receipt_age_ms": 1491.857
+            },
+            "ws": {
+              "eligible": null,
+              "reason": "right_censored"
+            }
+          },
+          "SOLUSD": {
+            "rest": {
+              "eligible": true,
+              "exchange_age_ms": 1992.324,
+              "receipt_age_ms": 1491.773
+            },
+            "ws": {
+              "eligible": null,
+              "reason": "right_censored"
+            }
+          },
+          "XRPUSD": {
+            "rest": {
+              "eligible": true,
+              "exchange_age_ms": 758.324,
+              "receipt_age_ms": 0.386
+            },
+            "ws": {
               "eligible": null,
               "reason": "right_censored"
             }
           }
         },
         "status": "native_incomplete"
-      },
-      {
-        "slot_utc": "2026-12-03T00:55:00+00:00",
-        "status": "no_rest_receipt_yet"
-      },
-      {
-        "slot_utc": "2026-12-03T01:00:00+00:00",
-        "status": "no_rest_receipt_yet"
       },
       {
         "slot_utc": "2026-12-03T01:05:00+00:00",
