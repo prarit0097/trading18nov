@@ -68,6 +68,16 @@ def compare_inputs(feed,clocks):
                 assert independent[s].get(key,[])==computed[s].get(key,[]),(t,s,key)
 
 
+def coverage(feed,slot):
+    current=points(feed.tape,feed.oracle,slot+25)
+    before=[feed.points(t) for t in range(slot-100,slot-44,5)]
+    return {s:dict(baseline_books=sum(bool(p[s].get("quotes")) for p in before),
+                   baseline_marks=sum(bool(p[s].get("marks")) for p in before),
+                   baseline_joint=sum(bool(states(p[s])) for p in before),
+                   current_book_reasons=current[s].get("book_reasons"),
+                   current_mark_valid=current[s].get("mark_usable")) for s in SYMBOLS}
+
+
 def independent(slot,t,feed):
     clock=lambda x:feed.points(x)
     signed={};rooms={};caps={};issues=[];book=[];change=[];closed=[]
@@ -139,14 +149,26 @@ def endpoints(entry,exit_,code,meta):
     return result
 
 
-def run(slot,recover,independent_full):
+def run(slot,recover,independent_full,recheck_raw=False):
     assert slot in SLOTS and filehash(SPEC)==PIN
     path=ROOT/f"corrected_basis_{slot}_public.json.gz"
     if recover and not path.exists():pack(path,capture_evidence(slot))
-    src=json.loads(gzip.decompress(path.read_bytes()));feed=context(src["rows"],src["run"],src["product_source"]["products"])
+    src=json.loads(gzip.decompress(path.read_bytes()))
+    if recheck_raw:
+        replay=capture_evidence(slot)
+        # A five-minute file may have been open when first captured and later sealed.
+        # The exact event/receipt prefix remains the same in both native states.
+        for key in ("registration","run","rows","product_source","native_last_seq","last_received_ms",
+                    "witness","saved","witness_file_sha256","saved_file_sha256"):
+            assert src[key]==replay[key],key
+    feed=context(src["rows"],src["run"],src["product_source"]["products"])
     clocks=set(range(slot-100,slot-44,5))|set(range(slot+10,slot+21))|{slot+25,slot+35,slot+635}
     if independent_full:compare_inputs(feed,sorted(clocks))
     d=assess(slot,feed);entry=assess(slot,feed,slot+35)
+    for t in sorted(clocks):
+        bounds=feed.oracle.clock(t)[1]
+        if bounds is not None:
+            assert F(src["last_received_ms"])+bounds[0]>t*1000,("uncaptured decision suffix",t)
     for state in (d,entry):
         issues,room=independent(slot,state["t"],feed);assert issues==set(state["reasons"]),(issues,state)
         assert (display(room) if room is not None else None)==state["room"]
@@ -166,7 +188,7 @@ def run(slot,recover,independent_full):
     exit_=feed.points(slot+635)
     arms=endpoints(feed.points(slot+35),exit_,d["code"],feed.tape.meta) if admitted else None
     out=dict(slot=slot,protocol=PIN,source_sha256=digest(path),decision=d,entry=entry,
-             exit_quote_coins=[s for s in SYMBOLS if exit_[s].get("quotes")],live_timely=bool(timely),
+             availability=coverage(feed,slot),exit_quote_coins=[s for s in SYMBOLS if exit_[s].get("quotes")],live_timely=bool(timely),
              live_complete=bool(complete),live_replayed=matches,offer=offer,admitted=admitted,arms=arms,orders=0,account_pnl=None)
     pack(ROOT/f"corrected_basis_{slot}_results.json.gz",out)
     print(slot,"witness",timely,complete,matches,"decision",d["reasons"],"entry",entry["reasons"],"admitted",admitted,"arms",arms)
@@ -208,4 +230,4 @@ def fixtures():
 
 if __name__=="__main__":
     if sys.argv[1]=="--fixtures":fixtures()
-    else:run(int(sys.argv[1]),"--seal" in sys.argv,"--full" in sys.argv)
+    else:run(int(sys.argv[1]),"--seal" in sys.argv,"--full" in sys.argv,"--raw" in sys.argv)

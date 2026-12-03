@@ -79,15 +79,16 @@ def verification(t,until):
         offsets=list(map(float,off)) if off else None
         if off and prefix[-1]["received_ms"]+off[0]<=u*1000:offsets=None
         assert (offsets is None)==(src["offset_ms"] is None)
-        if offsets:assert all(abs(a-b)<1e-6 for a,b in zip(offsets,src["offset_ms"]))
-        # The published original float range was independently bounded above.
+        # Independent wire decoding includes the full NTP transmit fraction. Verify
+        # actual packet selections under both ranges, rather than equating rounded offsets.
         snap=dict(books=phase(u,prefix,src["offset_ms"]),marks=marks_at(u,prefix,src["offset_ms"]))
-        assert src["snapshot"]==snap;frames[stage]=snap
+        alternate=dict(books=phase(u,prefix,offsets),marks=marks_at(u,prefix,offsets))
+        assert src["snapshot"]==snap==alternate;frames[stage]=snap
         if stage=="decision":
             prices=src["targets"]
             for s in FIVE:
                 for d in (-1,1):
-                    target=anchors(t,src["offset_ms"],s,d,prefix)
+                    target=anchors(t,offsets,s,d,prefix)
                     observed=prices[s][str(d)]
                     assert (Q(observed) if observed is not None else None)==target
             assert plan(snap,meta,prices)==src["plan"];selection=src["plan"]["selected"]
