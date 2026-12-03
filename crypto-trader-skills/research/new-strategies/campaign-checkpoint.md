@@ -1,5 +1,13 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · Corrected #1961 evidence published in the research workbook
+
+Two concurrent full replays used isolated temporary workspaces and reproduced the sealed artifact, SHA-256 836149f2eb4dfbd031388ea8a5b61a3fcc5eafe7e8808f24a18b55fe3cd85fed. An independent test ran 1,994 original broker prefixes at 997 usable clocks and matched all 14 lot pairs without missing or extra signals. The research workbook's **Quotes and breakout evidence** sheet adds the corrected #1961 comparisons, including the unknown demo November P&L. All 21 prior worksheet XMLs and relationships remained unchanged. The updated sheet has 16 evidence links and the workbook SHA-256 is 47c78c80989406166220b3501b054e273d05ceabb11af820d512ef501ea1e562. [Public workbook](strategy-research.xlsx)
+
+## December 4 · Corrected #1961 after verifying the broker gap reset
+
+The independent review found that unresolved simulated lots were carried across isolated source blocks by the initial event extractor. Confining candidates to their original contiguous source segment recovered four November pairs, three of which passed the frozen cost gate. The corrected public price model has five July and six November qualified proposals. Production priced four and six respectively; their base nets were +$0.01048 and −$0.52157, and stressed nets were −$1.73778 and −$2.90666. Demo had one July modeled close at −$0.38445, and November had one unresolved exit and no modeled close. Neither venue's complete mark paths at the 11 shared offer clocks returned to the recorded inventory basis. The result rejects this candidate under the original gate. No account orders. [Corrected replay](avg_basis_readout.md)
+
 ## December 4 · Research workbook updated with verified quote and timeout results
 
 The **Quotes and breakout evidence** worksheet preserves all 21 previous worksheet XMLs and relationships byte for byte. It records the direct spot observations, original range and breakout findings, modeled cancellations, future auction setup with blank outcomes, and the complete paired timeout comparison. Readback verified 21 source rows, 191 fields, 141 numeric values and 14 local evidence links. SHA-256 37265b828af39c09a397c1eb403f4c0052e2a9936226cb391866ec435bb86493. The separate #1961 review found that a simulated broker's open lots survived a data-gap reset in the candidate extractor. Its preliminary result was withheld pending corrected replay. [Research workbook](strategy-research.xlsx)
