@@ -220,3 +220,7 @@ At the first registered confirmation, the six-interval volatility filter selecte
 ### December 3, 06:35 UTC
 
 The 06:20 pre-entry signal selected four shorts. During the ten-minute hold all four published marks crossed their modeled stops. Timing gaps prevent verifying the first trigger or fill, and the required four-book exit was unavailable. The result has no account or modeled P&L. The native-candle historical comparison priced 127 production baskets, with 22 wins, +$0.10 gross and −$102.76 after costs. The revised workbook preserves the first 14 tabs and prior entries in tab 15. The 06:35 witness was saved at +12.00348s. The preceding XRP five-minute candle had one contract against three required, so the combined candidate had no admissible direction. Quote observation continues independently. Verified strategies remain 0/3. [Historical comparison](vol_native_history_readout.md) · [Stops](vol_queue_path_readout.md) · [Quote and cost results](vol_queue_readout.md) · [Witness](vol_queue_1796279700_witness.json)
+
+### December 3, 06:41 UTC
+
+BTC round-price rejection produced 47 signals in its August and November evaluation blocks. The production minute model settled 40 standalone baskets, with 10 net wins, +$6.64 gross and −$25.67 after costs. Demo candles priced only three, all losses. Independent reconstruction checked both price grids and all 72 portfolio paths. Exclude this rule from demo enrollment. [Source and results](round_price_readout.md)

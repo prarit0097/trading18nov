@@ -44,7 +44,9 @@
 | Kya original book signals ya best exit ne kaam kiya? | 18/18 positioning decisions mein zero divergence signals/fills. Teeno depth-replenishment windows mein zero signals. Do entry windows ke 540 observable exit seconds par hindsight mein bhi best four-coin direction costs cover nahi kar saki. | Missing time aur quote-size risk alag rakha. Is sample se account profitability conclude nahi hoti. |
 | Kya options volatility se kuch rare opportunities mili? | January–October ke 7,296 hourly checks mein 10 signals, paanch long/paanch short, teen dates. Delta testnet ki 24 daily aur 54 alternate queries khaali; positive control 60/60 candles. | Delta par in das signals ka win rate aur P&L unknown hai. Underlying Binance price ka comparison alag record hota hai. |
 
-**Latest handoff, 06:35 UTC.** 3 December ko goal active tha. **0/3** strategies ka after-cost profit Delta demo account par repeat karke verify hua. 06:20 par BTC, ETH, SOL aur XRP ke short signals entry se pehle record hue. Chaaron ke observed mark prices stop levels se aage gaye. Order books mein gap ki wajah se exit aur P&L unknown hain. Historical comparison mein 127 modeled baskets mein 22 profitable the, gross +$0.10 aur costs ke baad total −$102.76. Research workbook ki 15vi sheet update hui. 06:35 par XRP ke pichhle five-minute candle mein sirf 1 contract tha. Minimum 3 tha, isliye direction ya candidate trade qualify nahi hua. [Stop observations](crypto-trader-skills/research/new-strategies/vol_queue_path_readout.md) · [Historical comparison](crypto-trader-skills/research/new-strategies/vol_native_history_readout.md)
+**Latest handoff, 06:41 UTC.** BTC ki trade aur mark candles jab ek hi $1,000 level ko paar karke wapas aayi, tab chaaron coins par us direction ka ten-minute trade test kiya. July development aur August/November evaluation mila kar 2,160 clocks dekhi. Dono later blocks ke 47 signals par production candles se 40 baskets price hue. 10 wins, gross +$6.64, fees aur execution allowance ke baad −$25.67. Demo candles mein sirf 3/47 baskets price hue aur teeno loss the. USD 500 shifted comparison ke clocks alag the aur woh bhi har period mein net loss mein raha. Source archive aur 72 account/standalone paths ki independent check pass hui. Is rule ko demo order ke liye promote nahi kiya. Ab tak **0/3** verified. [Methods, results aur receipts](crypto-trader-skills/research/new-strategies/round_price_readout.md)
+
+**Earlier handoff, 06:35 UTC.** 3 December ko goal active tha. **0/3** strategies ka after-cost profit Delta demo account par repeat karke verify hua. 06:20 par BTC, ETH, SOL aur XRP ke short signals entry se pehle record hue. Chaaron ke observed mark prices stop levels se aage gaye. Order books mein gap ki wajah se exit aur P&L unknown hain. Historical comparison mein 127 modeled baskets mein 22 profitable the, gross +$0.10 aur costs ke baad total −$102.76. Research workbook ki 15vi sheet update hui. 06:35 par XRP ke pichhle five-minute candle mein sirf 1 contract tha. Minimum 3 tha, isliye direction ya candidate trade qualify nahi hua. [Stop observations](crypto-trader-skills/research/new-strategies/vol_queue_path_readout.md) · [Historical comparison](crypto-trader-skills/research/new-strategies/vol_native_history_readout.md)
 
 **Earlier handoff, 06:19 UTC.** 06:05 ke actual demo market quotes par ek purane volatility rule ki pehle se darj direction all-short thi. Nayi entry timing ke saath modeled net +$2.12 aaya. Dono rules ko is result ko dekhkar joda tha; isliye ise discovery rakha hai. Teen forward clocks pehle se lock hue. Verified profitable demo strategies **0/3**.
 
@@ -527,6 +529,10 @@ At the first registered confirmation, the six-interval volatility filter selecte
 ##### December 3, 06:35 UTC
 
 The 06:20 pre-entry signal selected four shorts. During the ten-minute hold all four published marks crossed their modeled stops. Timing gaps prevent verifying the first trigger or fill, and the required four-book exit was unavailable. The result has no account or modeled P&L. The native-candle historical comparison priced 127 production baskets, with 22 wins, +$0.10 gross and −$102.76 after costs. The revised workbook preserves the first 14 tabs and prior entries in tab 15. The 06:35 witness was saved at +12.00348s. The preceding XRP five-minute candle had one contract against three required, so the combined candidate had no admissible direction. Quote observation continues independently. Verified strategies remain 0/3. [Historical comparison](crypto-trader-skills/research/new-strategies/vol_native_history_readout.md) · [Stops](crypto-trader-skills/research/new-strategies/vol_queue_path_readout.md) · [Quote and cost results](crypto-trader-skills/research/new-strategies/vol_queue_readout.md) · [Witness](crypto-trader-skills/research/new-strategies/vol_queue_1796279700_witness.json)
+
+##### December 3, 06:41 UTC
+
+BTC round-price rejection produced 47 signals in its August and November evaluation blocks. The production minute model settled 40 standalone baskets, with 10 net wins, +$6.64 gross and −$25.67 after costs. Demo candles priced only three, all losses. Independent reconstruction checked both price grids and all 72 portfolio paths. Exclude this rule from demo enrollment. [Source and results](crypto-trader-skills/research/new-strategies/round_price_readout.md)
 
 </details>
 
@@ -3814,6 +3820,36 @@ For Windows Python environments without an IANA time-zone database, install the 
 </details>
 
 <details>
+<summary>Does rejection at a whole-thousand Bitcoin price predict a profitable four-coin trade?</summary>
+
+Original file · [round_price_readout.md](crypto-trader-skills/research/new-strategies/round_price_readout.md)
+
+The four-coin rule lost after costs in both evaluation periods. Across 40 priced production-candle baskets in August and November it won 10, made **+$6.64 gross** and lost **$25.67 net**. The corresponding public demo-candle model settled just 3 of 47 offered baskets across the two periods. All three lost. There were no actual account orders. Retire this rule from consideration for the next demo batch. [Registered method](crypto-trader-skills/research/new-strategies/round_price_protocol.md) · [Decisions, costs, controls and returns](crypto-trader-skills/research/new-strategies/round_price_results.json.gz)
+
+The rule looks for a BTC trade candle and a BTC mark candle that both crossed the same multiple of USD 1,000 and returned to their starting side. Five minutes after that candle closed, the model proposed three contracts each in BTC, ETH, SOL and XRP in the rejection direction. Each period had 720 possible decisions. Ten July decisions, 19 August decisions and two November decisions lacked sufficient input. The test used the original risk checks and protected ten-minute exits. A losing or missing price on one leg affects the basket.
+
+| Original grid on production candles | Signals | Settled standalone baskets | Net wins | Gross USD | Fees USD | Additional execution cost USD | Net USD | Net with 1.5× costs USD |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| July, development | 18 | 17 | 2 | +0.83 | 9.64 | 4.90 | −13.70 | −20.97 |
+| August, evaluation | 13 | 9 | 0 | −2.29 | 5.15 | 2.62 | −10.05 | −13.93 |
+| November–December, evaluation | 34 | 31 | 10 | +8.93 | 16.28 | 8.28 | −15.62 | −27.90 |
+
+The always-long and reversed policies lost $35.08 and $33.73 on November's same 31 production clocks, compared with $15.62 lost by the rule. In August both controls lost less than the rule. The predeclared half-thousand comparison identified 13, 10 and 26 different clocks across the three periods. No signal times overlapped the primary grid. Its priced standalone production baskets returned −$8.83, −$5.58 and −$22.52 respectively; shifting the grid provided no repeatable advantage in these observations.
+
+| Historical account path for the original grid | July | August | November–December |
+|---|---:|---:|---:|
+| Demo standalone net wins / settled | 0/3 | 0/0 | 0/3 |
+| Production chronological settled before period end or suspension | 17 | 2 | 4 |
+| Production chronological terminal net | −$13.70 | Unknown | Unknown |
+| Demo chronological terminal net | Unknown | Unknown | Unknown |
+
+The sequential model suspended entries after an opened basket's exit could not be priced. A zero settlement count leaves win rate undefined. Positive gross returns cover neither fees nor the separate execution allowance automatically. The standalone sample includes only fully priced baskets, and each resets cash. Each later chronological test fell below the minimum of 30 completed baskets. A day-bootstrap cannot reverse that decision. Market-day reuse, candle-level execution and limited testnet liquidity prevent interpreting the observed fractions as future win probabilities.
+
+The independent replay reproduced classifications for the two grids at all 2,160 decision times. It checked 72 portfolio paths (two grids, three periods, two venues, three direction policies, two account conventions) and control returns on common clocks. The raw option also matched the exported native five-minute and production one-minute observations to the archived exchange responses. Use `python -B round_price.py` and `python -B round_price_checks.py --raw` from this directory. [Replay](crypto-trader-skills/research/new-strategies/round_price.py) · [Independent checks](crypto-trader-skills/research/new-strategies/round_price_checks.py)
+
+</details>
+
+<details>
 <summary>Earlier-day price movement as a four-coin entry screen</summary>
 
 Original file · [seasonal_room_readout.md](crypto-trader-skills/research/new-strategies/seasonal_room_readout.md)
@@ -5581,6 +5617,21 @@ For each period report total verified events, synchronized coverage, signal and 
 </details>
 
 <details>
+<summary>Bitcoin round-price rejection with four perpetual contracts</summary>
+
+Original file · [round_price_protocol.md](crypto-trader-skills/research/new-strategies/round_price_protocol.md)
+
+Freeze this specification before scoring. The catalogue's two recurring 30-minute winners motivated testing price rejection. The 209 fills in trade1.xlsx show why the decision must cover costs on the whole four-coin basket. Test whether both BTC traded prices and BTC marks pierced the same whole-thousand USD price and returned to the starting side. This event differs from volatility bands around a moving average. A round number is the input. The reason for any orders around it is unobserved.
+
+Use all 720 scheduled decisions per archived block (July 11–20, August 11–20, November 22–December 1, 2026 UTC) and no fitted parameters. July is development, August and November are separate later evaluations previously examined for other rules. At t, use exclusively the native five-minute BTCUSD trade and MARK:BTCUSD bars opening t−600 and ending t−300, which leaves five minutes for receipt. Require complete coherent positive OHLC and at least three traded contracts. At each grid level, a low strictly below the level with both open and close strictly above votes long. A high strictly above with open and close strictly below votes short. Prices equal to a boundary do not cross it. Require exactly one common (level, direction) between the two candles; multiple common levels or mixed directions abstain. Set all four signs to the resulting direction. Compare the primary grid at USD 1,000 multiples with a predeclared, equally spaced grid shifted by USD 500. Do not select the more favorable grid afterward.
+
+Use the existing r6_session_transport model on each venue's own minute trade and mark bars, with original contract multipliers, signed combined margin checks (3 contracts per coin, 5× maximum, 80% of cash, USD 136.80 starting balance), daily loss cap USD 30 and planned loss cap USD 10 per leg. Keep 1% mark stop, 2% target, 10-minute deadline, original adverse-first and volume requirements, 5.9 bp fees plus 3 bp execution allowance per side; stress both costs at 1.5× on the same fills. Run independent standalone and chronological models for each block, venue, grid and side policy (original, reverse and always long). Retain unknown exits and sequential suspension. Compare controls on common settled clocks, and split the two grids' signals into exclusive versus shared timestamps. Label mark-only and settled returns separately. Qualifying the original rule for new demo testing needs 30 settled chronological baskets, 10 active dates, positive net and stressed returns in each later block, positive lower day-bootstrap mean and no unresolved exposure. No orders or changes to ongoing demo experiments.
+
+Independent checks must enumerate exact levels from integer grid intervals, validate source timestamps and results across all scheduled decisions, and compare the two account paths with the independent existing simulator. Save a source-linked summary of limitations and both successful and failed evidence. Results are historical and cannot establish actual liquidity or the existence of any stops belonging to other traders.
+
+</details>
+
+<details>
 <summary>Fee room at the same UTC minute on earlier days</summary>
 
 Original file · [seasonal_room_protocol.md](crypto-trader-skills/research/new-strategies/seasonal_room_protocol.md)
@@ -5748,7 +5799,7 @@ Select the first four eligible native books on the predeclared UTC grid +30 thro
 Neeche har tracked public research file ki entry hai. Ek hi strategy ke source rule, script, tests aur results ko filename se milaya ja sakta hai. Badi raw files, private account journals aur credentials local rehte hain.
 
 <details>
-<summary>Implementation and verification (333 files)</summary>
+<summary>Implementation and verification (335 files)</summary>
 
 - [absorption.py](crypto-trader-skills/research/new-strategies/absorption.py)
 - [abstention_books.py](crypto-trader-skills/research/new-strategies/abstention_books.py)
@@ -6052,6 +6103,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [round9_collect.py](crypto-trader-skills/research/new-strategies/round9_collect.py)
 - [round9_replay.py](crypto-trader-skills/research/new-strategies/round9_replay.py)
 - [round9_verify.py](crypto-trader-skills/research/new-strategies/round9_verify.py)
+- [round_price.py](crypto-trader-skills/research/new-strategies/round_price.py)
+- [round_price_checks.py](crypto-trader-skills/research/new-strategies/round_price_checks.py)
 - [seasonal_room.py](crypto-trader-skills/research/new-strategies/seasonal_room.py)
 - [seasonal_room_checks.py](crypto-trader-skills/research/new-strategies/seasonal_room_checks.py)
 - [seasonal_room_transfer.py](crypto-trader-skills/research/new-strategies/seasonal_room_transfer.py)
@@ -6087,7 +6140,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Registered schedules, public observations and results (326 files)</summary>
+<summary>Registered schedules, public observations and results (327 files)</summary>
 
 - [.gitattributes](crypto-trader-skills/research/new-strategies/.gitattributes)
 - [abstention_inputs.json.gz](crypto-trader-skills/research/new-strategies/abstention_inputs.json.gz)
@@ -6373,6 +6426,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [round9-bls.json](crypto-trader-skills/research/new-strategies/round9-bls.json)
 - [round9-delta.json.gz](crypto-trader-skills/research/new-strategies/round9-delta.json.gz)
 - [round9-results.json](crypto-trader-skills/research/new-strategies/round9-results.json)
+- [round_price_results.json.gz](crypto-trader-skills/research/new-strategies/round_price_results.json.gz)
 - [seasonal_room_07_demo.json.gz](crypto-trader-skills/research/new-strategies/seasonal_room_07_demo.json.gz)
 - [seasonal_room_07_features.json.gz](crypto-trader-skills/research/new-strategies/seasonal_room_07_features.json.gz)
 - [seasonal_room_07_production.json.gz](crypto-trader-skills/research/new-strategies/seasonal_room_07_production.json.gz)
@@ -6419,7 +6473,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Research notes (228 files)</summary>
+<summary>Research notes (230 files)</summary>
 
 - [abstention_protocol.md](crypto-trader-skills/research/new-strategies/abstention_protocol.md)
 - [account_edge_protocol.md](crypto-trader-skills/research/new-strategies/account_edge_protocol.md)
@@ -6624,6 +6678,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [round8-readout.md](crypto-trader-skills/research/new-strategies/round8-readout.md)
 - [round9-protocol.md](crypto-trader-skills/research/new-strategies/round9-protocol.md)
 - [round9-report.md](crypto-trader-skills/research/new-strategies/round9-report.md)
+- [round_price_protocol.md](crypto-trader-skills/research/new-strategies/round_price_protocol.md)
+- [round_price_readout.md](crypto-trader-skills/research/new-strategies/round_price_readout.md)
 - [seasonal_room_protocol.md](crypto-trader-skills/research/new-strategies/seasonal_room_protocol.md)
 - [seasonal_room_readout.md](crypto-trader-skills/research/new-strategies/seasonal_room_readout.md)
 - [seasonal_room_transfer_protocol.md](crypto-trader-skills/research/new-strategies/seasonal_room_transfer_protocol.md)
@@ -6663,8 +6719,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 
 Tracked research code, public results, workbook sources aur workbook audit ke staged Git versions ka combined fingerprint. Kisi tracked source ke content mein change par journal refresh hota hai.
 
-<!-- strategy-evidence-sha256: 69875997674c490dce53548d2541147d6dcf1184f45cbe6000ecb6efe0b62529 -->
-SHA-256 · `69875997674c490dce53548d2541147d6dcf1184f45cbe6000ecb6efe0b62529`
+<!-- strategy-evidence-sha256: 5f221157b1359da8ecc3cf3b7ae6ac4c162f93e77e0b330a8ffee0b3dd60e93a -->
+SHA-256 · `5f221157b1359da8ecc3cf3b7ae6ac4c162f93e77e0b330a8ffee0b3dd60e93a`
 
 ### Workbook fingerprints
 
