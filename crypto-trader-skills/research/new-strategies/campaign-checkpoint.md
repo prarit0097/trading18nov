@@ -1,5 +1,11 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · Nearby depth clocks and GDP surprise study
+
+The [61-clock retrospective census](aggregate_sweep_nearby_1796328033.json.gz) around the enrolled 20:00:33 aggregate decision used original receipt bytes and only a clock probe that preceded the sampled times. Of 61 clocks, 38 were causally calibrated. Twelve had at least four IOC-ready books at decision and twelve at entry, with overlap at ten. Only four clocks supported four signed projections. Their best combined expected room still fell $0.82388 short of stressed cost. No clock showed two positive projections or a strict or aggregate offer. This was a retrospective timing diagnostic, not a modification to either original test clock.
+
+[The GDP surprise study](gdp_surprise_readout.md) used 24 training releases and eight untouched model holdout releases. None of the eight cleared stressed costs. The protective production diagnostics that ignored the magnitude gate completed six baskets, two wins and −$4.56 net; demo had no fills. Independent raw audit reproduced 32 official releases, their known pre-release estimate, 64 original spot and 180 native market responses. Actual macro releases were from original BEA publications rather than revised observations. [Primary April 30, 2025 BEA release](https://bea.gov/news/2025/gross-domestic-product-1st-quarter-2025-advance-estimate)
+
 ## December 4 · Flexible-roster private preflight arithmetic verified
 
 The [new read-only preview](flexible_demo_preflight_readout.md) binds an immutable roster, signs, public caps and product metadata to an injected authenticated account snapshot. Fixtures covered DOGE/ETH/SOL/XRP and failure cases for a wrong environment or symbol, stale or adverse quote, invalid protection, unavailable margin and combined loss. The valid case creates no orders. The old pinned private operator remains separate and the current collector retains its public-only registration. This unit does not supply private fills or a strategy qualification. Weekly quota 60% remaining, five-hour reading unavailable.

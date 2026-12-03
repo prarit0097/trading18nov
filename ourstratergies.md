@@ -2,6 +2,8 @@
 
 **Maqsad:** `stratergies.xlsx` ke historical tests aur `trade1.xlsx` ke actual demo fills se teen naye trading rules banana, phir dekhna ki kya woh alag market periods mein fees, execution costs aur risk ke baad profit repeat kar sakte hain. Ab tak **0/3 strategies** ne yeh Delta demo par prove kiya hai. Market mein har private strategy ka pata lagana mumkin nahi hai. Isliye originality ka record hamare catalogue, dated rules aur implementation ke against hai.
 
+**4 December 2026 · Nearby clocks aur GDP surprise check.** Pehle aggregate clock ke aas-paas 61 seconds mein 38 causal clock proofs mile. Chaar snapshots mein hi chaar legs ka signal calculate hua aur best combined projection costs se $0.82 kam tha. GDP surprise ke 8 holdout releases mein zero offers admit hue. Cost gate ke bina production comparison 2/6 wins aur −$4.56 tha. [Nearby replay](crypto-trader-skills/research/new-strategies/aggregate_sweep_nearby_1796328033.json.gz) · [GDP surprise study](crypto-trader-skills/research/new-strategies/gdp_surprise_readout.md)
+
 **4 December 2026 · Flexible demo preflight ka fixture pass.** DOGE/ETH/SOL/XRP ke original roster, price caps aur risk ko simulated authenticated account numbers par verify kiya. Wrong environment, changed product, stale quotes, bracket aur margin/loss checks fail hue jahan expected tha. Is review se order place nahi hota. [Preflight verification](crypto-trader-skills/research/new-strategies/flexible_demo_preflight_readout.md)
 
 **4 December 2026 · First aggregate live decision aur last consensus witness.** BTC aur ETH book updates original cost decision par 10.573 aur 5.245 seconds purane the, fresh calibration ke bawajood. XRP ki predicted direction consistent nahi thi. DOGE aur SOL costs cover nahi kar sake. Basket select nahi hua. 20:05 consensus check mein BTC aur ETH dono par zero eligible votes the, aur sabhi source receipts match hue. [Aggregate live witness](crypto-trader-skills/research/new-strategies/aggregate_sweep_forward_1796328033_witness.json.gz) · [Third consensus witness](crypto-trader-skills/research/new-strategies/census_forecast_1796328300_witness.json.gz)
@@ -452,6 +454,12 @@ Demo drawdown is the largest drop from peak cumulative net P&L including the zer
 <summary>Delta demo strategy research · 3 December 2026 IST</summary>
 
 Original file · [campaign-checkpoint.md](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md)
+
+#### December 4 · Nearby depth clocks and GDP surprise study
+
+The [61-clock retrospective census](crypto-trader-skills/research/new-strategies/aggregate_sweep_nearby_1796328033.json.gz) around the enrolled 20:00:33 aggregate decision used original receipt bytes and only a clock probe that preceded the sampled times. Of 61 clocks, 38 were causally calibrated. Twelve had at least four IOC-ready books at decision and twelve at entry, with overlap at ten. Only four clocks supported four signed projections. Their best combined expected room still fell $0.82388 short of stressed cost. No clock showed two positive projections or a strict or aggregate offer. This was a retrospective timing diagnostic, not a modification to either original test clock.
+
+[The GDP surprise study](crypto-trader-skills/research/new-strategies/gdp_surprise_readout.md) used 24 training releases and eight untouched model holdout releases. None of the eight cleared stressed costs. The protective production diagnostics that ignored the magnitude gate completed six baskets, two wins and −$4.56 net; demo had no fills. Independent raw audit reproduced 32 official releases, their known pre-release estimate, 64 original spot and 180 native market responses. Actual macro releases were from original BEA publications rather than revised observations. [Primary April 30, 2025 BEA release](https://bea.gov/news/2025/gross-domestic-product-1st-quarter-2025-advance-estimate)
 
 #### December 4 · Flexible-roster private preflight arithmetic verified
 
@@ -2561,6 +2569,50 @@ Numbers are signed three-contract dollar amounts, rounded for display. Positive 
 #### 15:25 prospective tape
 
 At 15:25:35 through 15:35:35 UTC, the original mark strategy's LLSL direction had three contracts per coin. Net modeled at executable sides was −$1.59426 BTC, +$0.34521 ETH, −$3.07789 SOL and +$0.01626 XRP. The four-leg sum of −$4.31068 agrees with the independent endpoint replay. On BTC the signed gap **widened $2.41906**, including −$2.40286 from a rising mark. On short SOL the gap narrowed $0.16043: the mark contribution was +$2.82143 while the adverse rise in the tradable book contributed −$2.66100. Thus narrowing of the gap produced a loss on that leg. BTC's already-crossed protection and excessive spread had precluded execution at entry. This was an observed testnet quote path and produced no realized P&L. [Detailed prices and ranges](crypto-trader-skills/research/new-strategies/gap_attribution_1796311500.json.gz)
+
+</details>
+
+<details>
+<summary>US GDP surprises and ten-minute crypto returns</summary>
+
+Original file · [gdp_surprise_readout.md](crypto-trader-skills/research/new-strategies/gdp_surprise_readout.md)
+
+The frozen rule declined all eight later GDP releases. Even the largest surprise forecast a 22.75-basis-point crypto move, below the 26.7-basis-point stressed cost hurdle. Ignoring that hurdle generated a combined modeled production loss of $4.558710 across six baskets, including one profitable year and one losing year. The evidence supports keeping the rule out of the demo strategy.
+
+#### What was knowable at the release
+
+Use the latest previously dated Atlanta Fed GDPNow forecast and the BEA's **first** reported annualized real growth rate. Every eligible forecast was dated at least one calendar day before its release. GDPNow provides a public model forecast. The difference measures surprise relative to that model. Changes in GDP itself or deviations from market consensus answer other questions. Both inputs use the one-decimal headline precision before taking the difference. Attributing an order to one minute after the public embargo assumes timely access to the headline. No historical client receipt or market-depth record establishes it. [Atlanta Fed source and vintage methodology](https://www.atlantafed.org/research-and-data/data/gdpnow) · [BEA original release archive](https://www.bea.gov/news/archive)
+
+| First release date | Prior GDPNow | First BEA | Surprise, percentage points | Frozen forecast, basis points |
+|---|---:|---:|---:|---:|
+| Jan 30, 2025 | 2.3% | 2.3% | 0.0 | 0.00 |
+| Apr 30, 2025 | −2.7% | −0.3% | +2.4 | −22.75 |
+| Jul 30, 2025 | 2.9% | 3.0% | +0.1 | −0.95 |
+| Dec 23, 2025 | 3.5% | 4.3% | +0.8 | −7.58 |
+| Feb 20, 2026 | 3.0% | 1.4% | −1.6 | +15.17 |
+| Apr 30, 2026 | 1.2% | 2.0% | +0.8 | −7.58 |
+| Jul 30, 2026 | 1.5% | 1.5% | 0.0 | 0.00 |
+| Oct 29, 2026 | 3.3% | 3.4% | +0.1 | −0.95 |
+
+The slope was −0.00094797563639 ten-minute BTC/ETH fractional return per percentage point of surprise, trained on 24 quarterly releases dated 2019–2024. The training and later samples share no release. Eight later quarters were scored without refitting. The later dates are historical and can coincide with other studies. The Fed workbook's TrackRecord sheet listed September 30, 2026 as the release date for the quarter ending that day. The original BEA embargo gives October 29. The model uses that embargo and the separately archived October 28 forecast. [BEA October 29 release](https://www.bea.gov/news/2026/gdp-advance-estimate-3rd-quarter-2026)
+
+#### Direction-only diagnostic
+
+The benchmark is the equally weighted open-to-open BTC and ETH Binance spot return between one and eleven minutes after the embargo. Across six nonzero later forecasts four gross directions were correct. Only two exceeded base costs. The protected native model separately chose four of BTC, ETH, SOL, XRP and DOGE for three contracts each, including cash, margin, ten-minute holding period, costs and native stop/target evidence. [Frozen rules](crypto-trader-skills/research/new-strategies/gdp_surprise_protocol.md)
+
+| Four-coin production replay in USD | 2025 | Jan–Nov 2026 |
+|---|---:|---:|
+| Reported releases / nonzero forecasts / modeled settlements | 4 / 3 / 3 | 4 / 3 / 3 |
+| Wins after costs | 2 | 0 |
+| Gross P&L | +4.407600 | −4.491900 |
+| Fees / execution drag | 1.573033 / 0.799847 | 1.393148 / 0.708381 |
+| Net / stressed net | +2.034719 / +0.848279 | −6.593429 / −7.644193 |
+| Same-clock always-long / reversed net | −6.442382 / −6.442382 | −7.941029 / +3.252738 |
+| Sequential max drawdown | 1.120770 | 6.593429 |
+
+All six native production diagnostic outcomes settled in this model. No testnet basket settled. Five offers lacked enough eligible coins and one lacked entry evidence. The production comparison is too small and inconsistent to establish a winning probability. Lowering the gate after seeing the dates would require a fresh test.
+
+From this directory run `python -B gdp_surprise_delta.py` and `python -B gdp_surprise_checks.py`. With the original sources present on F, add `--raw` to the verifier. It checked 32 BEA releases, the final earlier-dated GDPNow for each quarter, 64 native Binance spot responses, 180 Delta pages, budgets, same-clock controls and the running cash accounts. The result SHA-256 is `bf82cba7ac37a19054555f07c703811bf5287f8f3c5ae3a2defacdccd50bc088`. [Verification](crypto-trader-skills/research/new-strategies/gdp_surprise_checks.py) · [Portable source evidence](crypto-trader-skills/research/new-strategies/gdp_surprise_vintages.json.gz)
 
 </details>
 
@@ -6787,6 +6839,17 @@ For each coin and clock use all native book and mark observations that might be 
 </details>
 
 <details>
+<summary>GDP first-release surprise against the published Atlanta Fed GDPNow estimate</summary>
+
+Original file · [gdp_surprise_protocol.md](crypto-trader-skills/research/new-strategies/gdp_surprise_protocol.md)
+
+Freeze before downloading source values or crypto returns. The signal is the real US quarterly annualized GDP growth in the first BEA announcement minus the final dated GDPNow estimate available on a strictly earlier calendar day for the identical quarter. Use percentage points. Round both values to the one decimal available in public release headlines. Check the advance GDP vintage in the Atlanta Fed TrackRecord file against the forecast archive, cross-check the first release date/time with official records. A delayed initial estimate is eligible on its actual first release day/time if verified. Missing source, time, original advance result or forecast is unknown. GDPNow is a public model estimate rather than a consensus of economists.
+
+Use all first estimates **released** 2019–2024 inclusive as training and 2025 through November 2026 inclusive as two subsequent annual test cohorts. Use the BTC/ETH equal-weight 10-minute spot return from the open one minute after release, entering after a one-minute information allowance. Train one zero-intercept least-squares slope on at least 16 complete quarters with nonzero estimator denominator. Enter only when absolute predicted return exceeds 26.7 bp. Freeze slope after 2024. Reprice all nonzero later forecast directions as a diagnostic, and use reverse and always-long same-clock comparisons. No search or rescheduling. Both native India venues use the original four-of-five three-contract ten-minute protected model, $136.80 initial cash, 80%/5×, $10 per leg / $30 daily, 5.9 bp fee and 3 bp drag each side and 1.5× stressed costs. Report gaps, sequential vs standalone and absence of fills. Earlier unrelated project windows may overlap held-out dates. This public historical experiment issues no orders.
+
+</details>
+
+<details>
 <summary>Fixed coverage-only calendar for later candidate tests</summary>
 
 Original file · [holdout_calendar_protocol.md](crypto-trader-skills/research/new-strategies/holdout_calendar_protocol.md)
@@ -8185,7 +8248,7 @@ At t−60 native close check the same four instruments again, side-aware planned
 Neeche har tracked public research file ki entry hai. Ek hi strategy ke source rule, script, tests aur results ko filename se milaya ja sakta hai. Badi raw files, private account journals aur credentials local rehte hain.
 
 <details>
-<summary>Implementation and verification (482 files)</summary>
+<summary>Implementation and verification (486 files)</summary>
 
 - [absorption.py](crypto-trader-skills/research/new-strategies/absorption.py)
 - [abstention_books.py](crypto-trader-skills/research/new-strategies/abstention_books.py)
@@ -8202,6 +8265,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [aggregate_sweep_forward.py](crypto-trader-skills/research/new-strategies/aggregate_sweep_forward.py)
 - [aggregate_sweep_forward_audit.py](crypto-trader-skills/research/new-strategies/aggregate_sweep_forward_audit.py)
 - [aggregate_sweep_forward_checkpoint.py](crypto-trader-skills/research/new-strategies/aggregate_sweep_forward_checkpoint.py)
+- [aggregate_sweep_nearby.py](crypto-trader-skills/research/new-strategies/aggregate_sweep_nearby.py)
 - [aligned_books.py](crypto-trader-skills/research/new-strategies/aligned_books.py)
 - [aligned_books_capture.py](crypto-trader-skills/research/new-strategies/aligned_books_capture.py)
 - [aligned_books_checks.py](crypto-trader-skills/research/new-strategies/aligned_books_checks.py)
@@ -8352,6 +8416,9 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [funding_release.py](crypto-trader-skills/research/new-strategies/funding_release.py)
 - [funding_release_checks.py](crypto-trader-skills/research/new-strategies/funding_release_checks.py)
 - [gap_attribution.py](crypto-trader-skills/research/new-strategies/gap_attribution.py)
+- [gdp_surprise_checks.py](crypto-trader-skills/research/new-strategies/gdp_surprise_checks.py)
+- [gdp_surprise_delta.py](crypto-trader-skills/research/new-strategies/gdp_surprise_delta.py)
+- [gdp_surprise_sources.py](crypto-trader-skills/research/new-strategies/gdp_surprise_sources.py)
 - [holdout_calendar.py](crypto-trader-skills/research/new-strategies/holdout_calendar.py)
 - [holdout_calendar_check.py](crypto-trader-skills/research/new-strategies/holdout_calendar_check.py)
 - [holdout_calendar_inventory.py](crypto-trader-skills/research/new-strategies/holdout_calendar_inventory.py)
@@ -8673,7 +8740,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Registered schedules, public observations and results (550 files)</summary>
+<summary>Registered schedules, public observations and results (556 files)</summary>
 
 - [.gitattributes](crypto-trader-skills/research/new-strategies/.gitattributes)
 - [abstention_inputs.json.gz](crypto-trader-skills/research/new-strategies/abstention_inputs.json.gz)
@@ -8687,6 +8754,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [account_edge_registration.json](crypto-trader-skills/research/new-strategies/account_edge_registration.json)
 - [admission_window3_checkpoint.json](crypto-trader-skills/research/new-strategies/admission_window3_checkpoint.json)
 - [aggregate_sweep_forward_1796328033_witness.json.gz](crypto-trader-skills/research/new-strategies/aggregate_sweep_forward_1796328033_witness.json.gz)
+- [aggregate_sweep_nearby_1796328033.json.gz](crypto-trader-skills/research/new-strategies/aggregate_sweep_nearby_1796328033.json.gz)
 - [aggregate_sweep_results.json.gz](crypto-trader-skills/research/new-strategies/aggregate_sweep_results.json.gz)
 - [aligned_books_evidence.json.gz](crypto-trader-skills/research/new-strategies/aligned_books_evidence.json.gz)
 - [aligned_books_results.json](crypto-trader-skills/research/new-strategies/aligned_books_results.json)
@@ -8870,6 +8938,11 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [gap_attribution_1796278800.json.gz](crypto-trader-skills/research/new-strategies/gap_attribution_1796278800.json.gz)
 - [gap_attribution_1796279700.json.gz](crypto-trader-skills/research/new-strategies/gap_attribution_1796279700.json.gz)
 - [gap_attribution_1796311500.json.gz](crypto-trader-skills/research/new-strategies/gap_attribution_1796311500.json.gz)
+- [gdp_surprise_native.json.gz](crypto-trader-skills/research/new-strategies/gdp_surprise_native.json.gz)
+- [gdp_surprise_results.json.gz](crypto-trader-skills/research/new-strategies/gdp_surprise_results.json.gz)
+- [gdp_surprise_signals.json.gz](crypto-trader-skills/research/new-strategies/gdp_surprise_signals.json.gz)
+- [gdp_surprise_spot.json.gz](crypto-trader-skills/research/new-strategies/gdp_surprise_spot.json.gz)
+- [gdp_surprise_vintages.json.gz](crypto-trader-skills/research/new-strategies/gdp_surprise_vintages.json.gz)
 - [holdout_calendar_coverage.json.gz](crypto-trader-skills/research/new-strategies/holdout_calendar_coverage.json.gz)
 - [holdout_calendar_inventory.json](crypto-trader-skills/research/new-strategies/holdout_calendar_inventory.json)
 - [holdout_calendar_results.json](crypto-trader-skills/research/new-strategies/holdout_calendar_results.json)
@@ -9229,7 +9302,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Research notes (323 files)</summary>
+<summary>Research notes (325 files)</summary>
 
 - [abstention_protocol.md](crypto-trader-skills/research/new-strategies/abstention_protocol.md)
 - [account_edge_protocol.md](crypto-trader-skills/research/new-strategies/account_edge_protocol.md)
@@ -9343,6 +9416,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [funding_release_readout.md](crypto-trader-skills/research/new-strategies/funding_release_readout.md)
 - [gap_attribution_protocol.md](crypto-trader-skills/research/new-strategies/gap_attribution_protocol.md)
 - [gap_attribution_readout.md](crypto-trader-skills/research/new-strategies/gap_attribution_readout.md)
+- [gdp_surprise_protocol.md](crypto-trader-skills/research/new-strategies/gdp_surprise_protocol.md)
+- [gdp_surprise_readout.md](crypto-trader-skills/research/new-strategies/gdp_surprise_readout.md)
 - [holdout_calendar_protocol.md](crypto-trader-skills/research/new-strategies/holdout_calendar_protocol.md)
 - [holdout_calendar_readout.md](crypto-trader-skills/research/new-strategies/holdout_calendar_readout.md)
 - [inflation_execution_protocol.md](crypto-trader-skills/research/new-strategies/inflation_execution_protocol.md)
@@ -9568,8 +9643,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 
 Tracked research code, public results, workbook sources aur workbook audit ke staged Git versions ka combined fingerprint. Kisi tracked source ke content mein change par journal refresh hota hai.
 
-<!-- strategy-evidence-sha256: 577c6fba390d29cb715bed57fdc5a5b6a81ea080cd3348624ac1e3b166e1da20 -->
-SHA-256 · `577c6fba390d29cb715bed57fdc5a5b6a81ea080cd3348624ac1e3b166e1da20`
+<!-- strategy-evidence-sha256: 4b0b5f9392aab571d6487517b5f0e9749b368ec43c506272600ecafbd6ca9f09 -->
+SHA-256 · `4b0b5f9392aab571d6487517b5f0e9749b368ec43c506272600ecafbd6ca9f09`
 
 ### Workbook fingerprints
 
