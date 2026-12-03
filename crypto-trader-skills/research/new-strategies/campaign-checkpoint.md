@@ -1,5 +1,9 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · Basket cost attribution and candidate frozen
+
+The [six-period basket decomposition](basket_surplus_room_readout.md) identified 4,931 fixed clocks with sufficient traded endpoint volumes for the four-contract markets at size three each. Among 1,292 positive stressed baskets with hindsight directions, 961 had at least one individually nonpositive leg. A common direction chosen with hindsight would have retained 1,251 opportunities. The [new frozen candidate](leader_basket_surplus_protocol.md) tests a leading market and broad directional participation before the decision, using prior dates only to estimate aggregate room. A separate matched control still requires all four forecast legs to cover costs. Leg-level execution and risk limits remain required. The paired-clock public experiment is live and separate from this candidate. No orders were sent. Weekly quota had 65% remaining and no five-hour reading was available.
+
 ## December 4 · Whole depth tape verified and timing counterfactual rejected
 
 The [completed depth study](sweep_depletion_readout.md) closed on its registered deadline. Raw-feed verification independently reproduced 20,510 recorded events, 22 historical and new leg offers, and 11 measurable signed endpoints. The new sample had four measurable endpoints, two wins and −$0.342165180 net modeled at original clocks. Neither candidate roster admitted a basket. The [shifted-clock counterfactual](sweep_depletion_shifted_results.json.gz) retained the same price and cost gates at each original clock plus three seconds. It doubled quote endpoint coverage from four to eight, but the two-window combined diagnostic declined to between −$1.62781677 and −$1.59779007 base net. Neither shifted basket projected four profitable legs. This ex-post comparison preserves the original schedule and account ledger.
