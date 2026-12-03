@@ -2,6 +2,8 @@
 
 **Maqsad:** `stratergies.xlsx` ke historical tests aur `trade1.xlsx` ke actual demo fills se teen naye trading rules banana, phir dekhna ki kya woh alag market periods mein fees, execution costs aur risk ke baad profit repeat kar sakte hain. Ab tak **0/3 strategies** ne yeh Delta demo par prove kiya hai. Market mein har private strategy ka pata lagana mumkin nahi hai. Isliye originality ka record hamare catalogue, dated rules aur implementation ke against hai.
 
+**4 December 2026 · Aggregate sweep ke dono actual windows close hue.** 20:00:33 aur 20:18:33 UTC decisions aur unke original ten-minute endpoints verify hue. Dono rules ne dono baar abstain kiya. 30,707 consecutive public records aur 80 coin/channel snapshots portable source se reproduce hue. Koi order ya realized P&L nahi tha. Data readiness ke next test mein 4, 5, 7 aur 8 December ko do UTC sessions fix kiye gaye hain. Same four coins ko original decision, entry aur 10-minute deadline par pass hona hoga. Schedule register hua hai, worker abhi launch nahi hua. [Full result](crypto-trader-skills/research/new-strategies/aggregate_sweep_forward_results.json.gz) · [Multi-date protocol](crypto-trader-skills/research/new-strategies/multiday_quotes_protocol.md)
+
 **4 December 2026 · Compound collateral-resale ka source audit complete.** Do public Ethereum providers ke 88 range receipts agree hue. September mein ek WETH sale mili, 9,346.57 USDC ki, jabki threshold $100,000 tha. Required Uniswap pool mein same-transaction swap bhi nahi mila. Zero candidates the, isliye return data aur October mechanism holdout khole bina result save kiya. Raw audit reproduce hua. [Collateral-resale study](crypto-trader-skills/research/new-strategies/collateral_resale_readout.md)
 
 **4 December 2026 · Four-coin historical coverage audit complete.** Nov 11–20 mein 720 clocks ke 181 dono Delta venues par exact traded endpoints mile, lekin prior spot aur full 10-minute protection path ke saath sirf 10 bache. Nov 22–Dec 1 mein ye counts 103 aur 1 the. In 11 usable clocks ke peeche sirf chaar UTC dates the. Sab aath archived blocks pehle research mein use hue the. Is audit mein outcomes ya returns nahi dekhe gaye. 2,478 raw replies aur 22 source partitions ka portable readback verify hua. [Coverage report](crypto-trader-skills/research/new-strategies/tape_calendar_readout.md)
@@ -474,6 +476,12 @@ Demo drawdown is the largest drop from peak cumulative net P&L including the zer
 <summary>Delta demo strategy research · 3 December 2026 IST</summary>
 
 Original file · [campaign-checkpoint.md](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md)
+
+#### December 4 · Aggregate sweep closed and multi-date quote test registered
+
+The 20:00:33 and 20:18:33 UTC forward windows both preserved their original decisions and ten-minute endpoints. The second endpoint was observed at 20:28:33 UTC. Both rules abstained at both entry clocks. There were zero live orders and no realized P&L. The socket ended at its planned deadline with 30,707 consecutive public records, and the launcher returned 0. The portable source and raw wire checks reproduced 80 coin/channel snapshots across the two windows, along with both original seals, product terms and the earlier benchmark pin. No capture worker remains. [Full results](crypto-trader-skills/research/new-strategies/aggregate_sweep_forward_results.json.gz) · [Public archived stream](crypto-trader-skills/research/new-strategies/aggregate_sweep_forward_wire.jsonl.gz) · [Independent replay](crypto-trader-skills/research/new-strategies/aggregate_sweep_forward_audit.py)
+
+To distinguish data readiness from directional edge, a multi-date public schedule is now frozen for December 4, 5, 7 and 8, 2026, at 07:35:33 and 18:35:33 UTC. The phase control is balanced across session hours and can never replace an original clock. A passing readiness outcome requires six of eight same-roster complete primary arms spanning at least three dates with at least two successes per session. This schedule is registered with no recorder launched yet. The first active research item is to prepare the read-only observer against the pinned schedule and verify its chronology and risk gates before the first clock. [Quote readiness protocol](crypto-trader-skills/research/new-strategies/multiday_quotes_protocol.md)
 
 #### December 4 · On-chain collateral-resale feasibility checked before market outcomes
 
@@ -5971,6 +5979,17 @@ None of the eight audited date blocks is a fresh campaign holdout. The November 
 
 **Verification.** The compact supplemental archive records timestamps and volumes as availability masks with the original public source digests. It reuses 2,478 raw public Delta replies and 22 hash-verified crosslead partitions. No contradictory three-contract classifications occurred among the supplemental sources. The source set also contains the 2025 archive's 480 named responses, including 240 empty testnet responses. The date calculation is independently implemented again using exact per-minute lookups on every registered clock and on both venues. The published result can be verified entirely from the project files with `python -B tape_calendar_coverage.py`. Where the original local public archives exist, `python -B tape_calendar_receipts.py` also re-verifies the masks. Both commands are offline. [Coverage verifier](crypto-trader-skills/research/new-strategies/tape_calendar_coverage.py) · [Raw source verifier](crypto-trader-skills/research/new-strategies/tape_calendar_receipts.py) · [Portable receipt masks](crypto-trader-skills/research/new-strategies/tape_calendar_receipts.json.gz)
 
+#### Low-overlap older windows and direct pilot
+
+A calendar-only comparison ranked 271 ten-day intervals from January through October 2025. It excluded the already replayed September 1–15 block and required at least 40 days between the two selected starts. The ranking minimized prior registered event dates, then source/date pairs, then preferred the latest tied dates. It counted CPI, Federal Reserve meeting and matched placebo dates, GDP, US claims, Bitcoin retargets and the last-Friday BTC/ETH expiry dates represented in the reviewed registrations. The October selection had no recorded dates among those six inputs. The June/July selection overlapped the July 3 claims release. Other charts, studies or the earlier strategy catalogue can have seen both periods.
+
+| Enrolled UTC period | BTCUSD 1m days actually requested | BTCUSD daily rows over ten days | One-minute rows on the three sampled dates | Response errors |
+|---|---|---:|---:|---:|
+| Jun 30–Jul 9, 2025 | Jun 30, Jul 5, Jul 9 | 0 | 0 | 0 |
+| Oct 6–15, 2025 | Oct 6, Oct 11, Oct 15 | 0 | 0 | 0 |
+
+All eight calls returned HTTP 200. Their saved SHA-256 digests exactly match the bytes of the successful empty Delta response. The first required market had no eligible minute timestamps in either three-day sample, so the frozen pilot ended without querying the seven other series. The other seven days' minute-level states in each ten-day period remain unobserved. Calendar selection (`tape_calendar_candidates.json`, source note reference) · Frozen pilot (`tape_calendar_pilot_protocol.md`, source note reference) · All eight timestamp-only receipts (`tape_calendar_pilot.json`, source note reference) · Offline pilot verification (`tape_calendar_pilot.py`, source note reference)
+
 </details>
 
 <details>
@@ -7430,6 +7449,33 @@ Register before starting the sole fresh private-scratch tape under `F:/Trade-res
 **Direction before entry.** At each decision take three snapshots at the decision clock minus 2, 1 and 0 seconds. Form each coin's median signed top-of-book imbalance, (bid size minus ask size) divided by the sum. Long the two highest scores and short the two lowest. A tie at the second/third boundary or any invalid quote vetoes that basket. Cross the displayed entry side 250 ms later after rechecking all four books. Test an endpoint fixed ten minutes after entry. At the endpoint exit on the opposite side. Charge 5.9 bp commission plus 3 bp additional drag on both sides, with spread already crossed. Repeat the same calculation at 1.5 times those costs. Size each leg at three contracts with the archived Delta product contract values. The fixed capital example uses $136.80, 5× leverage, 80% margin ceiling and the campaign's common $10-per-leg/$30 aggregate risk planner. Show initial reserve eligibility per interval on the same fixed starting account, separately from direction and endpoint economics. Funding is excluded by the preregistered clocks.
 
 **What can be measured.** Show signed signals, cost-inclusive endpoint net and loss/win classification only when the corresponding observations exist. A failed or missing direction leaves endpoint net unknown. Report separately whether all four books pass every one-second check between entry and exit and whether the stream shows a break. Endpoint-only price changes can be measured across a gap but do not establish a realizable protected trade. A fully observed price path remains a hypothetical fixed-horizon measurement with no simulated brackets, account trade, realized account P&L or ledger entry. Decide whether both disjoint windows paid their modeled costs only when both endpoints are evaluable. A single market-day tape cannot support repeatable profitability. Report missing, pending and terminal states explicitly. Never replace a vetoed clock or direction with an ex-post selection.
+
+</details>
+
+<details>
+<summary>Can a four-coin public demo basket stay observable for ten minutes across dates?</summary>
+
+Original file · [multiday_quotes_protocol.md](crypto-trader-skills/research/new-strategies/multiday_quotes_protocol.md)
+
+Registered December 3, 2026 UTC before any listed window. This study has no launched recorder or orders. Its decision is whether the **data collection path** merits a separately witnessed strategy trial. On December 3, fresh clock probes produced feasible four-of-five baskets at 10/12 seconds in phases 3/4 against 6/18 in phases 0/1/2. The same observed packets with old calibration produced 0/30. The fixed BTC/ETH/SOL/XRP basket gave 0/30 even with fresh calibration, and 52/150 book updates were truly older than three seconds. That one-session result tested existence at an instant. It never established that the same signed roster could be re-observed at entry and after ten minutes on multiple days. [Prior paired study](crypto-trader-skills/research/new-strategies/paired_clock_readout.md)
+
+#### Enrollment and exact endpoints
+
+Enroll December 4, 5, 7 and 8, 2026 at **07:35:33 and 18:35:33 UTC** each day. These hours include two sessions and one weekend day, with no scheduled eight-hour funding intersection. Eight primary entry clocks have second 3 modulo 5. Each has one control at second 1 modulo 5. Four controls occur 32 seconds before their paired primary and four occur 28 seconds after, counterbalanced across dates and hours. Each entry has a selection clock 10 seconds earlier and a deadline 600 seconds later. All 16 arms and 48 measurement instants are fixed. SHA-256 for the [exact UTC manifest](crypto-trader-skills/research/new-strategies/multiday_quotes_schedule.csv) is `701273e25767437e59d9cef16d5f1f04bcd97e92378c8a34aacceaf9038e998a`. A missed arm retains its denominator. There are no retries at later seconds or replacement dates.
+
+If separately operated, use one bounded, shared native testnet WSS stream per session, subscribed to ob_l2 and mark_price for BTCUSD, ETHUSD, SOLUSD, XRPUSD and DOGEUSD. Begin 90 seconds before the earlier selection and stop 15 seconds after the later ten-minute endpoint. The root coordinator can share a matching recorder already enrolled. Record original subscription acknowledgements, interruptions, source frames and local wall/monotonic receipt times. Begin a fresh Google/Microsoft NTP pair eight seconds before each selection, entry and deadline. Separately prove publication before receipt from the calibration available at the target, and exchange age no greater than three seconds for every possible latest frame. Reuse the original 500 ppm drift allowance and timestamp uncertainty logic. Do not merge calibration across dates or fill missing observations retrospectively. If a goal pause or quota stop interrupts a session, preserve its missing endpoint and partial evidence.
+
+#### What counts as success
+
+At selection, compute the original public protective plan on every four-symbol signed combination. Freeze the **lexicographically first** feasible tuple in alphabetical symbol order, with long sorting before short for each coin. Store the tuple, signed IOC limits, risk, leverage and selection evidence in a receipt written strictly before entry. This deterministic choice tests reachability and contains no opinion about where prices will go. At exact entry require the very same four coins, signs and original caps, with robust three-contract depth, tick-valid uncrossed quotes, spread ≤30 bp, mark strictly inside the cap-based bracket, and original worst-case costs and reserves. Preserve $136.80 virtual cash, 80% margin, maximum 5× leverage, $10 planned loss per leg and $30 combined/day. Arms use separate standalone cash references for this measurement; they never create concurrent portfolio exposure. Reapply the original risk checks against each admissible quote. Record the first failed stage and all contributing causes separately.
+
+For a successful endpoint the same four coins must have causal ≤3-second book and mark evidence and valid three-contract executable opposite-side depth and spread at the exact deadline. A buy leg closes against bids; a sell leg against asks. Deadline quotes measure the availability of **public exit liquidity**; no ten-minute strategy P&L is inferred, including where a stop could have triggered in between. The primary success indicator is one per pre-enrolled arm for which selection, timely witness, entry and same-roster exit all pass. Also show each step's numerator on all eight scheduled arms, and separate absent packets/calibration, truly stale, depth/spread, bracket, risk/margin and price moved outside IOC cap. Preserve the old fixed BTC/ETH/SOL/XRP roster as a descriptive diagnostic with the same deterministic sign choice. No roster switching at the deadline.
+
+#### Precommitted decision
+
+- Recommend a **future public strategy dry run** only if at least **6/8 primary** arms complete, successful arms cover **at least three different dates**, and each UTC session contributes at least two successes. Fewer than six measurable primary arms makes the readiness result indeterminate. With six or more measured arms, if the rule fails, keep this precise schedule unqualified. Report a measured market veto separately from missing evidence. A measured arm has complete causal inputs through the first decisive market/risk veto or the successful endpoint.
+- Prefer the specified five-second phase over the control only if at least six session pairs have measurable labels on both arms, and primary-only successes exceed control-only successes by **at least two pairs**. If both schedules pass often with no paired advantage, record that the feed was usable on the primary schedule and that phase preference was unproved.
+- Report paired outcomes by date/hour, including pre-enrolled missing arms, planned versus observed depth/costs and separate fixed-roster results. The 16 arms share streams, assets and sessions; they cannot be treated as 16 independent trials. No significance or strategy win-rate estimate is promised. A readiness pass neither authorizes account execution nor establishes alpha. Any later strategy evaluation needs its own pre-entry direction, economic rule, prospective fee-adjusted outcomes and, for actual demo dispatch, current private risk, leverage and margin verification. [Original public risk and timing rules](crypto-trader-skills/research/new-strategies/paired_clock_protocol.md)
 
 </details>
 
@@ -9027,7 +9073,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Registered schedules, public observations and results (572 files)</summary>
+<summary>Registered schedules, public observations and results (577 files)</summary>
 
 - [.gitattributes](crypto-trader-skills/research/new-strategies/.gitattributes)
 - [abstention_inputs.json.gz](crypto-trader-skills/research/new-strategies/abstention_inputs.json.gz)
@@ -9042,7 +9088,11 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [admission_window3_checkpoint.json](crypto-trader-skills/research/new-strategies/admission_window3_checkpoint.json)
 - [aggregate_sweep_forward_1796328033_terminal.json.gz](crypto-trader-skills/research/new-strategies/aggregate_sweep_forward_1796328033_terminal.json.gz)
 - [aggregate_sweep_forward_1796328033_witness.json.gz](crypto-trader-skills/research/new-strategies/aggregate_sweep_forward_1796328033_witness.json.gz)
+- [aggregate_sweep_forward_1796329113_terminal.json.gz](crypto-trader-skills/research/new-strategies/aggregate_sweep_forward_1796329113_terminal.json.gz)
 - [aggregate_sweep_forward_1796329113_witness.json.gz](crypto-trader-skills/research/new-strategies/aggregate_sweep_forward_1796329113_witness.json.gz)
+- [aggregate_sweep_forward_results.json.gz](crypto-trader-skills/research/new-strategies/aggregate_sweep_forward_results.json.gz)
+- [aggregate_sweep_forward_source.json.gz](crypto-trader-skills/research/new-strategies/aggregate_sweep_forward_source.json.gz)
+- [aggregate_sweep_forward_wire.jsonl.gz](crypto-trader-skills/research/new-strategies/aggregate_sweep_forward_wire.jsonl.gz)
 - [aggregate_sweep_nearby_1796328033.json.gz](crypto-trader-skills/research/new-strategies/aggregate_sweep_nearby_1796328033.json.gz)
 - [aggregate_sweep_nearby_1796329113.json.gz](crypto-trader-skills/research/new-strategies/aggregate_sweep_nearby_1796329113.json.gz)
 - [aggregate_sweep_results.json.gz](crypto-trader-skills/research/new-strategies/aggregate_sweep_results.json.gz)
@@ -9328,6 +9378,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [microrep_final.json](crypto-trader-skills/research/new-strategies/microrep_final.json)
 - [microrep_first.json](crypto-trader-skills/research/new-strategies/microrep_first.json)
 - [move-budget.json](crypto-trader-skills/research/new-strategies/move-budget.json)
+- [multiday_quotes_schedule.csv](crypto-trader-skills/research/new-strategies/multiday_quotes_schedule.csv)
 - [native_reactivation_august_demo_1.json.gz](crypto-trader-skills/research/new-strategies/native_reactivation_august_demo_1.json.gz)
 - [native_reactivation_august_demo_2.json.gz](crypto-trader-skills/research/new-strategies/native_reactivation_august_demo_2.json.gz)
 - [native_reactivation_august_production.json.gz](crypto-trader-skills/research/new-strategies/native_reactivation_august_production.json.gz)
@@ -9605,7 +9656,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Research notes (335 files)</summary>
+<summary>Research notes (336 files)</summary>
 
 - [abstention_protocol.md](crypto-trader-skills/research/new-strategies/abstention_protocol.md)
 - [account_edge_protocol.md](crypto-trader-skills/research/new-strategies/account_edge_protocol.md)
@@ -9775,6 +9826,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [marklead_liquidity_readout.md](crypto-trader-skills/research/new-strategies/marklead_liquidity_readout.md)
 - [microrep_protocol.md](crypto-trader-skills/research/new-strategies/microrep_protocol.md)
 - [microrep_readout.md](crypto-trader-skills/research/new-strategies/microrep_readout.md)
+- [multiday_quotes_protocol.md](crypto-trader-skills/research/new-strategies/multiday_quotes_protocol.md)
 - [native_reactivation_protocol.md](crypto-trader-skills/research/new-strategies/native_reactivation_protocol.md)
 - [native_reactivation_readout.md](crypto-trader-skills/research/new-strategies/native_reactivation_readout.md)
 - [next_regime_protocol.md](crypto-trader-skills/research/new-strategies/next_regime_protocol.md)
@@ -9956,8 +10008,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 
 Tracked research code, public results, workbook sources aur workbook audit ke staged Git versions ka combined fingerprint. Kisi tracked source ke content mein change par journal refresh hota hai.
 
-<!-- strategy-evidence-sha256: bc83de6e44459ce37699ba9e6477e06bb642957a6d4214438b95e13ac3ddfa71 -->
-SHA-256 · `bc83de6e44459ce37699ba9e6477e06bb642957a6d4214438b95e13ac3ddfa71`
+<!-- strategy-evidence-sha256: eff5e563590bca38a3fb72b07754db9dc64bd940abb13ab9656e79dc1bd2d167 -->
+SHA-256 · `eff5e563590bca38a3fb72b07754db9dc64bd940abb13ab9656e79dc1bd2d167`
 
 ### Workbook fingerprints
 
