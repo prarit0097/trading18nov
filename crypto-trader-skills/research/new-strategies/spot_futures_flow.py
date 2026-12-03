@@ -77,8 +77,8 @@ def signals(month):
     return offers, hashfile(path)
 
 
-def fetch_market(offers, path, score_hash):
-    cap.CACHE = LOCAL / "delta"
+def fetch_market(offers, path, score_hash, protocol=SPEC, cache=LOCAL):
+    cap.CACHE = cache / "delta"
     cap.CACHE.mkdir(exist_ok=True, parents=True)
     wanted = defaultdict(set)
     for t,_ in offers:
@@ -90,16 +90,16 @@ def fetch_market(offers, path, score_hash):
     jobs = [(v,s,res,ts) for v in cap.j.VENDORS for (s,res,_),ts in sorted(wanted.items())]
     with ThreadPoolExecutor(6) as pool:
         pages = [dict(source=r,rows=rows) for r,rows in pool.map(cap.job,jobs)]
-    save(path,dict(protocol=SPEC,signals=score_hash,products=hashfile(TERMS),pages=pages))
+    save(path,dict(protocol=protocol,signals=score_hash,products=hashfile(TERMS),pages=pages))
 
 
-def evaluate(month, offers, score_hash):
-    path = ROOT / f"spot_futures_flow_market_{month:02}.json.gz"
+def evaluate(month, offers, score_hash, *, prefix="spot_futures_flow", protocol=SPEC, cache=LOCAL):
+    path = ROOT / f"{prefix}_market_{month:02}.json.gz"
     if not path.exists():
-        fetch_market(offers,path,score_hash)
+        fetch_market(offers,path,score_hash,protocol,cache)
     market = read(path)
-    assert (market["protocol"], market["signals"], market["products"]) == (SPEC,score_hash,hashfile(TERMS))
-    result = dict(source=hashfile(path), offers=offers, venues={}, protocol=SPEC, orders=0)
+    assert (market["protocol"], market["signals"], market["products"]) == (protocol,score_hash,hashfile(TERMS))
+    result = dict(source=hashfile(path), offers=offers, venues={}, protocol=protocol, orders=0)
     for venue, terms in read(TERMS)["products"].items():
         products = {s:{**p, **{k:dict(symbol=p[k]) for k in ("underlying_asset","quoting_asset","settling_asset")}} for s,p in terms.items()}
         grouped = {"1m":{k:[] for s in cap.SYMS for k in (s,"MARK:"+s)}, "5m":{s:[] for s in cap.SYMS}}
@@ -109,7 +109,7 @@ def evaluate(month, offers, score_hash):
                 grouped[src["resolution"]][src["symbol"]].extend(page["rows"])
         result["venues"][venue] = replay(offers,{res:series(r) for res,r in grouped.items()},products)
         print(month,venue,result["venues"][venue]["standalone"]["five_candidate"],flush=True)
-    save(ROOT / f"spot_futures_flow_result_{month:02}.json.gz",result)
+    save(ROOT / f"{prefix}_result_{month:02}.json.gz",result)
 
 
 if __name__ == "__main__":

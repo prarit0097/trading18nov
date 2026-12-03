@@ -1,5 +1,11 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 3, 15:30 UTC · Two independent historical rules and a prospective price gap
+
+The [FOMC release study](fomc_post_readout.md) independently verified 23 releases across 2024–2026, 92 Binance archives and 660 Delta responses. In the historical production simulation the 12 measured baskets had two wins and lost $15.99 after costs. Reversal won eight but lost $0.26. The [volume absorption study](burst_absorption_readout.md) independently reproduced 19,872 clocks, 36 first daily opportunities and 1,130 Delta responses. Its 26 settled production baskets won eight times and lost $16.64 net. Neither study produced a verified demo close.
+
+At 15:25:25 UTC the native four-market convergence model witnessed its first positive directional proposal. At the delayed attempt the projected room was +$2.39724 under the stressed cost model. The actual BTC spread exceeded the existing private controller's 30 bp bound and the current mark already exceeded the would-be take-profit. Thus the positive projection failed the operational entry conditions. The original R6 direction at this clock was all-long and independently vetoed on stale books. At 15:30 R6 lacked complete inputs. No account order was sent. The [gap attribution test](gap_attribution_protocol.md) fixes 15:25 and 15:40 timestamps to distinguish movement of executable prices from mark changes; no partial dollar amount is a four-leg fill.
+
 ## December 3, 15:22 UTC · Directional R6 observation and cross-rate research
 
 Original 15:15 R6 directions were short BTC, long ETH, short SOL and long XRP. Actual admission was vetoed. The BTC/ETH product routes returned HTTP 502 and the BTC/SOL books were respectively 8.33 and 3.75 seconds old versus the three-second limit. At 15:20 there was no signed direction. There is no new account order or realized return. The commercially relevant [dual-cross study](dual_cross_readout.md) checked 2,160 clocks per venue. One testnet pair-gap combination exceeded the stressed cost hurdle and failed the prior DOGE trade check. Production met the hurdle zero times. The independent replay checked 60 Binance archives and 248 Delta responses.
