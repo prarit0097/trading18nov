@@ -212,3 +212,7 @@ Across 30 held-out seasonal evaluation days, only two of 36 residual ideas survi
 ### December 3, 06:19 UTC
 
 The independently frozen volatility source was all short at 06:05. An after-the-fact combination with the separately frozen quote queue would have returned +$2.12184 base or +$1.74336 stress; all-long at the same executable sides was −$3.97736. There was no original local pre-entry witness for this combination and no order. Three public confirmation slots are registered before their results (06:20, 06:35, 07:05 UTC). Witness the receipt at +12 seconds. Five-product rotation did not rescue later sample results (2/9 on production, zero native settlements), and the balanced read-order comparison yielded no eligible four-coin snapshot under either method. [Discovery and rules](vol_queue_protocol.md) · [Five-product results](jump_roster_readout.md) · [Read scheduling](r6_quote_schedule_readout.md)
+
+### December 3, 06:23 UTC
+
+At the first registered confirmation, the six-interval volatility filter selected four short directions before queue opening. The local witness read ended at slot +12.003 seconds; the native quote decision and delayed attempt were eligible at +32/+33 seconds. The timed exit is 06:30:33 UTC. A separate bounded public observer has registered 18 London R6 decision clocks for matching native marks and books, with no private order privileges. [Witness](vol_queue_1796278800_witness.json) · [London registration](r6_london_native_registration.json)

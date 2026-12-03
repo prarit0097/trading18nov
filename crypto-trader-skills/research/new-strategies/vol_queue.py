@@ -1,13 +1,15 @@
 """Join a separately witnessed volatility direction to the registered first-priced native basket."""
 import argparse
+from contextlib import closing
 import gzip
 import json
+import sqlite3
 from pathlib import Path
 
 import abstention_verified as records
 from aligned_pair import calibrated
 import quote_queue as queue
-from residual_forward import REG, filehash
+from residual_forward import REG, RUN, filehash
 import vol_forward
 from vol_queue_witness import LOCAL, ROOT, SHA, SLOTS, SPEC
 
@@ -38,6 +40,12 @@ def save_witness(slot):
         public=dict(observed,registered_at=registered["at"],role="confirmation")
     if public["payload"] is not None:
         assert queue.digest(public["payload"].encode())==public["sha256"]
+        if json.loads(public["payload"]).get("status")!="in_progress":
+            with closing(sqlite3.connect((RUN/"receipts.sqlite").as_uri()+"?mode=ro",uri=True)) as db:
+                db.execute("BEGIN")
+                assert db.execute("SELECT hash FROM registration").fetchall()==[(filehash(REG),)]
+                original=db.execute("SELECT payload FROM receipt WHERE slot=? AND phase='decision'",(slot,)).fetchone()
+                assert original==(public["payload"],)
     publish_json(ROOT/f"vol_queue_{slot}_witness.json",public)
 
 
@@ -73,7 +81,10 @@ def evaluate(slot,seal):
             bounds=calibrated(run["probes"]["entry"],run["start"],slot+30,True)["range_ms"]
             start=witness["started"][0]/1e9
             read=witness["observed"][0]/1e9
-            proven=(bounds is not None and slot+12<=start<slot+13 and finish<=read and start<=read and
+            stamp=witness["observed"]
+            anchor=run["start"]
+            same_clock=abs((stamp[0]-anchor[0])-(stamp[1]-anchor[1]))<=10_000_000
+            proven=(same_clock and bounds is not None and slot+12<=start<slot+13 and finish<=read and start<=read and
                     read+bounds[1]/1000<slot+30 and
                     abs((witness["observed"][0]-witness["started"][0])-
                         (witness["observed"][1]-witness["started"][1]))<=10_000_000)
