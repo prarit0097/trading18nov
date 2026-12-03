@@ -1,5 +1,25 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## Owner pause on December 3 at 15:41 UTC (21:11 IST)
+
+The goal is paused at the owner's request with **0 of 3** strategies showing repeatable after-cost profitability on Delta India testnet. Authenticated post-stop reads found zero margined positions and zero pending/open orders. The resumed session generated zero new account trades. The two older campaign entry holds and three study-specific entry holds were checked locally. All identified campaign workers, child recorders and waiting launchers stopped. Weekly quota had 83% remaining; the five-hour reading was unavailable.
+
+| Study | Last saved observation | Result at the pause |
+|---|---|---|
+| [15:25 native mark rule](mark_frontier_forward_readout.md) | 29,913 packets, all 621 seconds replayed and 20 timely decision receipts | LLSL after the ten-second delay returned −$4.31068 modeled net, −$4.68027 stressed. Simultaneous all-long comparison +$1.01132 net. All 48 directionally consistent positive seconds failed both the BTC spread and protection checks. |
+| [15:25 original NY direction](ny_direction_quote_1796311500.json) | Different rule, all long at +45/+645 seconds | +$0.72786 net and +$0.35829 stressed in the supplemental public model. The original four-coin order failed the old-book check. |
+| [15:33 flexible four-coin roster](roster_books_readout.md) | 44,301 raw messages through the stop | Fixed four −$1.82388 projected after stressed costs, four excluding BTC −$0.30015. Neither entered. Exit at 15:43 and second 15:45 window unobserved. |
+| [15:40 native mark rule](mark_frontier_forward_1796312400_pause.json) | 3,739 messages and all 20 decision receipts. First reported positive projection at 15:40:25 | Interrupted before the ten-minute exit. Projected +$4.11797 was unvalidated. Endpoint and account P&L unknown. |
+| [NY original attendance](r6_ny_tail_pause_results.json) | 7 attended out of 18 registered clocks | 3 rejected signed signals, 3 no signal, 1 missing evidence. Nine earlier and two later clocks unobserved. No replacement observations. |
+| [Scheduled residual study](residual_forward_owner_pause_1541_results.json) | 45 original clocks due, 179 finished phases | Three signals. Missing, late and unusable observations preserved. No account fill. |
+| [Quote controls](abstention_results.json), [volatility](vol_forward_results.json) and [repricing](repricing_forward_results.json) | 36/132, 33/129 and 36/132 due respectively | Repricing had 25 unavailable decisions, 8 without a signal, and 3 unusable entries. Volatility had 28 unknown and 5 selected. No account P&L. |
+
+The [mark-versus-book breakdown](gap_attribution_readout.md) and [cap screen](frontier_cap_screen_readout.md) explain why a positive estimate could fail execution. The [16:25 prototype](r6_ny_tail_pause.md) was saved unarmed and requires independent safety review. Eight injected broker checks had passed; real exchange qualification remains open.
+
+The existing 18-tab research workbook and the original strategy and fills workbooks are preserved. Public estimates do not enter the fills ledger. An additional local archive holds the 226 active-observer files and the original NY receipt bundle. Its ZIP integrity, individual source hashes and the residual SQLite database were checked. Raw and private records remain local under the dated owner-pause folder on F:.
+
+**Resume only on owner instruction.** Recheck quota and authenticated testnet exposure, read these receipts, and review any unfinished pilot safety checks before enabling entries. Preserve every expired or interrupted window as missing. Register a fresh future observation if another test is needed.
+
 ## December 3, 15:30 UTC · Two independent historical rules and a prospective price gap
 
 The [FOMC release study](fomc_post_readout.md) independently verified 23 releases across 2024–2026, 92 Binance archives and 660 Delta responses. In the historical production simulation the 12 measured baskets had two wins and lost $15.99 after costs. Reversal won eight but lost $0.26. The [volume absorption study](burst_absorption_readout.md) independently reproduced 19,872 clocks, 36 first daily opportunities and 1,130 Delta responses. Its 26 settled production baskets won eight times and lost $16.64 net. Neither study produced a verified demo close.
