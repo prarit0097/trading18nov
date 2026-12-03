@@ -1,5 +1,9 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · Workspace-volume publication check
+
+The audit output must publish to the checkout on E even though the raw candle cache and larger temporary files belong on F. At this checkpoint E had 2,015,232 free bytes and the Git index alone used 868,933 bytes. NTFS compression of 120 existing tracked project text files preserved each SHA-256 and increased available space to 4,861,952 bytes before checkpoint writes. A disposable directory under the actual audit output location then verified both JSON and gzip atomic publication and first-writer preservation on E. The temporary directory and test receipts were removed after verification. No audit result or network request was created. Both #802 slots still read scheduled, first 05:46 IST. Weekly quota was 16% remaining and the five-hour window was unavailable.
+
 ## December 4 · Offline full-path rehearsal before the first #802 audit
 
 The full #802 publisher and independent verifier ran together for a synthetic four-coin signal using the registered timeline, isolated temporary storage and substituted HTTP responses. All 29 synthetic public response receipts passed integrity checks, including eight dated product responses, and all 24 protective leg evaluations across the two venues and three directions independently matched. This tested generation, storage, reconstruction, volume checks, costs and the complete nonempty signal reporting path. It produced no request, real market observation, account action or retained slot artifact. Both actual audits remain scheduled, first 05:46 IST. The previous 146 historical rosters, 876 traded-volume decisions and 956 modeled legs still match. The weekly quota was 16% remaining; the five-hour reading was unavailable. Qualification 0/3. [Offline rehearsal](openlot_802_future_checks_test.py)
