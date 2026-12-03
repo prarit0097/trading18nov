@@ -2,6 +2,8 @@
 
 **Maqsad:** `stratergies.xlsx` ke historical tests aur `trade1.xlsx` ke actual demo fills se teen naye trading rules banana, phir dekhna ki kya woh alag market periods mein fees, execution costs aur risk ke baad profit repeat kar sakte hain. Ab tak **0/3 strategies** ne yeh Delta demo par prove kiya hai. Market mein har private strategy ka pata lagana mumkin nahi hai. Isliye originality ka record hamare catalogue, dated rules aur implementation ke against hai.
 
+**4 December 2026 · Doosra depth endpoint aur market-runs close verify hue.** Hypothetical ETH short +$0.09159 aur XRP long −$0.01048 after costs the. Dono original depth clocks ke chaar individual quote results ka total −$0.34217 tha. Chaar-coin basket aur account fill dono zero. Pehle market-runs observation ke chaaron terminal mark pairs mile, lekin original signal absent tha. [Second depth window](crypto-trader-skills/research/new-strategies/sweep_depletion_window_1796325630.json.gz) · [Market-runs terminal](crypto-trader-skills/research/new-strategies/market_runs_forward_1796325300.json.gz)
+
 **4 December 2026 · Timing replication ka doosra window.** Pehle window mein 7 flexible passes the. Doosre mein native stream chalti rahi, lekin purane calibration probe ki uncertainty ki wajah se quote publication aur receipt ka order kisi coin par verify nahi hua. Saare 60 seconds reject rahe. Agle test mein quote limits same rakhkar har segment se pehle fresh clock probe liya jayega. [Dono windows ka evidence](crypto-trader-skills/research/new-strategies/sweep_depth_phase_readout.md)
 
 **4 December 2026 · Timing pattern ka pehla naya test.** 60 calibrated seconds mein phases 3 aur 4 ke 24 seconds mein se 7 par flexible roster quote aur modeled risk checks pass kar saka. Doosre phases ke 36 seconds mein 0 pass hue. Sab pass DOGE/ETH/SOL/XRP se mile, aur koi demo order nahi laga. [First replication](crypto-trader-skills/research/new-strategies/sweep_depth_phase_result_1.json.gz)
@@ -412,6 +414,12 @@ Demo drawdown is the largest drop from peak cumulative net P&L including the zer
 <summary>Delta demo strategy research · 3 December 2026 IST</summary>
 
 Original file · [campaign-checkpoint.md](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md)
+
+#### December 4 · Second depth window and original market-runs terminal
+
+The [second depth endpoint](crypto-trader-skills/research/new-strategies/sweep_depletion_window_1796325630.json.gz) retained its 19:30:30 UTC deadline. Both registered rosters abstained. Two signed, three-contract quote diagnostics could be reconstructed at both endpoints. ETH short was +$0.091588575 and XRP long was −$0.010482930 after modeled costs. The earlier positive SOL projection could not be priced at the original entry. Across both original clocks, four measured single-leg diagnostics yielded two positive outcomes and −$0.342165180 combined net. No portfolio passed and no trade was sent.
+
+The [first market-runs observation](crypto-trader-skills/research/new-strategies/market_runs_forward_1796325300.json.gz) was independently checked through its terminal mark receipts. All four terminal mark pairs were available. Its original verdict had no regime signal and consequently no protected position or strategy P&L. The [exact HTTP responses](crypto-trader-skills/research/new-strategies/market_runs_forward_1796325300_http.json.gz) remain available for replay.
 
 #### December 4 · Second quote-phase window isolated clock uncertainty
 
@@ -8096,7 +8104,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Registered schedules, public observations and results (514 files)</summary>
+<summary>Registered schedules, public observations and results (517 files)</summary>
 
 - [.gitattributes](crypto-trader-skills/research/new-strategies/.gitattributes)
 - [abstention_inputs.json.gz](crypto-trader-skills/research/new-strategies/abstention_inputs.json.gz)
@@ -8348,6 +8356,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [mark_frontier_forward_1796312400_partial.json.gz](crypto-trader-skills/research/new-strategies/mark_frontier_forward_1796312400_partial.json.gz)
 - [mark_frontier_forward_1796312400_pause.json](crypto-trader-skills/research/new-strategies/mark_frontier_forward_1796312400_pause.json)
 - [mark_frontier_prior_costs.json.gz](crypto-trader-skills/research/new-strategies/mark_frontier_prior_costs.json.gz)
+- [market_runs_forward_1796325300.json.gz](crypto-trader-skills/research/new-strategies/market_runs_forward_1796325300.json.gz)
+- [market_runs_forward_1796325300_http.json.gz](crypto-trader-skills/research/new-strategies/market_runs_forward_1796325300_http.json.gz)
 - [market_runs_forward_1796325300_witness.json.gz](crypto-trader-skills/research/new-strategies/market_runs_forward_1796325300_witness.json.gz)
 - [market_runs_results.json.gz](crypto-trader-skills/research/new-strategies/market_runs_results.json.gz)
 - [marklead_liquidity_inputs.json.gz](crypto-trader-skills/research/new-strategies/marklead_liquidity_inputs.json.gz)
@@ -8567,6 +8577,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [sweep_depletion_first_witness.json.gz](crypto-trader-skills/research/new-strategies/sweep_depletion_first_witness.json.gz)
 - [sweep_depletion_second_witness.json.gz](crypto-trader-skills/research/new-strategies/sweep_depletion_second_witness.json.gz)
 - [sweep_depletion_window_1796324910.json.gz](crypto-trader-skills/research/new-strategies/sweep_depletion_window_1796324910.json.gz)
+- [sweep_depletion_window_1796325630.json.gz](crypto-trader-skills/research/new-strategies/sweep_depletion_window_1796325630.json.gz)
 - [sweep_depth_operational_room.json.gz](crypto-trader-skills/research/new-strategies/sweep_depth_operational_room.json.gz)
 - [sweep_depth_phase_registration.json](crypto-trader-skills/research/new-strategies/sweep_depth_phase_registration.json)
 - [sweep_depth_phase_result_1.json.gz](crypto-trader-skills/research/new-strategies/sweep_depth_phase_result_1.json.gz)
@@ -8936,8 +8947,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 
 Tracked research code, public results, workbook sources aur workbook audit ke staged Git versions ka combined fingerprint. Kisi tracked source ke content mein change par journal refresh hota hai.
 
-<!-- strategy-evidence-sha256: 1d1c0a8f96014821dd09341b737cb67d13acffb8435da8caedd7080c801752d6 -->
-SHA-256 · `1d1c0a8f96014821dd09341b737cb67d13acffb8435da8caedd7080c801752d6`
+<!-- strategy-evidence-sha256: ec66ac334c575a77a428e6a18a824512ab89dee3a7a628e9ce37e4623b6fc331 -->
+SHA-256 · `ec66ac334c575a77a428e6a18a824512ab89dee3a7a628e9ce37e4623b6fc331`
 
 ### Workbook fingerprints
 

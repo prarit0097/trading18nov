@@ -1,5 +1,11 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · Second depth window and original market-runs terminal
+
+The [second depth endpoint](sweep_depletion_window_1796325630.json.gz) retained its 19:30:30 UTC deadline. Both registered rosters abstained. Two signed, three-contract quote diagnostics could be reconstructed at both endpoints. ETH short was +$0.091588575 and XRP long was −$0.010482930 after modeled costs. The earlier positive SOL projection could not be priced at the original entry. Across both original clocks, four measured single-leg diagnostics yielded two positive outcomes and −$0.342165180 combined net. No portfolio passed and no trade was sent.
+
+The [first market-runs observation](market_runs_forward_1796325300.json.gz) was independently checked through its terminal mark receipts. All four terminal mark pairs were available. Its original verdict had no regime signal and consequently no protected position or strategy P&L. The [exact HTTP responses](market_runs_forward_1796325300_http.json.gz) remain available for replay.
+
 ## December 4 · Second quote-phase window isolated clock uncertainty
 
 The [two-window replication](sweep_depth_phase_readout.md) finished. The first gave 7/24 flexible passes in phases 3/4 and 0/36 in other phases. The second gave zero for both. It still received 600 book and 149 mark packets on the local clock, but the decaying lower bound on the common earlier probe could not prove publication before receipt for any of 300 market-second pairs on either channel. Some quotes were also too old. The next operational test has been assigned with fresh pre-segment calibration and the original 3-second, risk and margin requirements. The cutoff and outcome of the original prospective depth study are tracked separately. No orders were sent.
