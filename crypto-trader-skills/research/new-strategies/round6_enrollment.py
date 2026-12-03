@@ -15,6 +15,10 @@ WINDOWS = (
      "3c91294f97de3938f3389baa90cf2904cb289444e05fbc4f0ddd3b0884af7b2a"),
     (1796264100, SCRATCH / "round6-registered-20261203T0215Z",
      "417af157b8176a0a91267982c6e8f0f0362543f25d48a61281584971ed89cdc7"),
+    (1796284500, SCRATCH / "round6-session-london-20261203",
+     "9d07c40152aff8a96b2b6e7d1732fefe1f0f4b40de5cad91a075e6618dffdb04"),
+    (1796307900, SCRATCH / "round6-session-newyork-20261203",
+     "41abaf800216ac8dd547cfd1871d43091fcd82cc0c2f00648dccba15931a47f9"),
 )
 SOURCES={"round6_live.py","round6_rules.py","basket_forward.py","basket_replay.py",
          "round6_live-calibration.json","round6-protocol.md","round2_forward.py"}

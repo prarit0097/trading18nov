@@ -21,7 +21,7 @@ class ScheduleChecks(unittest.TestCase):
         self.manifest = (enrollment.live.ROOT / "resumed_forward_admission_schedule.json").read_bytes()
         self.path.write_bytes(self.manifest)
         self.first = json.loads(self.manifest)["first"]
-        _, _, fingerprint = enrollment.WINDOWS[-1]
+        fingerprint = next(digest for start, _, digest in enrollment.WINDOWS if start == self.first)
         registry = patch.object(enrollment, "WINDOWS", ((self.first, self.directory, fingerprint),))
         registry.start()
         self.addCleanup(registry.stop)
@@ -60,6 +60,20 @@ class ScheduleChecks(unittest.TestCase):
 
 
 class PublicOnlyChecks(unittest.TestCase):
+    def test_session_manifests_bind_each_of_their_clocks(self):
+        from positioning_session_observer import sessions
+        from hashlib import sha256
+        with TemporaryDirectory() as temporary:
+            for first, _, raw in sessions():
+                folder = Path(temporary)
+                (folder/"schedule.json").write_bytes(raw)
+                with patch.object(enrollment,"WINDOWS",((first,folder,sha256(raw).hexdigest()),)):
+                    for n in range(18):
+                        self.assertEqual(enrollment.registered_directory(first+300*n),folder)
+                    for n in (-1,18):
+                        with self.assertRaises(ValueError):
+                            enrollment.registered_directory(first+300*n)
+
     def test_public_only_window_has_no_eligible_clocks(self):
         manifest = json.loads((enrollment.live.ROOT / "resumed_forward_schedule.json").read_bytes())
         for slot in range(manifest["first"], manifest["last"] + 1, 300):
