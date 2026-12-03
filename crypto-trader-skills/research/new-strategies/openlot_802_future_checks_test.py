@@ -5,6 +5,7 @@ import json
 import shutil
 import tempfile
 from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 from unittest.mock import patch
 
 import openlot_802_future_checks as c
@@ -229,6 +230,56 @@ def test_trade_admission_labels():
             raise AssertionError("accepted a label contradicted by observed trade bars")
 
 
+def test_full_synthetic_signal(root):
+    root.mkdir()
+    slot = c.SLOTS[0]
+    asof = slot+660
+    archive = root/"urls"
+    registration = root/"openlot_802_protocol.md"
+    shutil.copyfile(c.ROOT/"openlot_802_protocol.md", registration)
+    terms = json.loads(gzip.decompress((c.ROOT/"openlot_802_market.json.gz").read_bytes()))["products"]
+    start = slot//86400*86400-172800
+    cut = slot-300
+
+    def payload(url):
+        parsed = urlsplit(url)
+        venue = "demo" if url.startswith(c.BASE["demo"]) else "production"
+        symbol = parsed.path.rsplit("/",1)[-1]
+        if "/products/" in parsed.path:
+            return terms[venue][symbol]
+        params = parse_qs(parsed.query)
+        symbol = params["symbol"][0].removeprefix("MARK:")
+        if params["resolution"] == ["5m"]:
+            prices = {u:100+i for i,u in enumerate(range(start,cut,300))}
+            prices[cut-300] = 10
+        else:
+            mid = float(c.D(terms[venue][symbol]["tick_size"])*10000)
+            prices = dict.fromkeys(range(slot-60,slot+601,60),mid)
+        return [dict(time=u,open=p,high=p,low=p,close=p,volume=3) for u,p in prices.items()]
+
+    def response(url):
+        return json.dumps(dict(success=True,result=payload(url))).encode()
+
+    def candles_offline(url):
+        raw = response(url)
+        (archive/(c.digest(url.encode())+".gz")).write_bytes(gzip.compress(raw,mtime=0))
+        return json.loads(raw)["result"],c.digest(raw)
+
+    original_product_receipt = writer.product_receipt
+    def products_offline(t,url):
+        opener = lambda request, timeout: BytesIO(response(request.full_url))
+        return original_product_receipt(t,url,archive,opener,lambda:asof)
+
+    with patch.multiple(writer, ROOT=root, CACHE=archive, REG=registration,
+                        get=candles_offline, product_receipt=products_offline), patch.object(writer.time,"time",return_value=asof):
+        published = writer.study(slot,asof)
+    assert published["status"] == "signal" and len(published["proposal"]["sides"]) == 4
+    report = c.verify(slot,asof,root,archive)
+    assert report["status"] == "verified_signal"
+    assert report["verified_raw_receipts"] == 29 and report["dated_product_responses"] == 8
+    assert report["verified_priced_legs"] == 24 and report["actual_fill"] is None
+
+
 def archive():
     data=json.loads(gzip.decompress((c.ROOT/"openlot_802_market.json.gz").read_bytes()))
     ref=json.loads(gzip.decompress((c.ROOT/"openlot_802_results.json.gz").read_bytes()))
@@ -270,7 +321,8 @@ if __name__=="__main__":
         test_incomplete_capture(Path(d)/"empty",True)
         test_incomplete_capture(Path(d)/"partial",False)
         test_interrupted_candle_cache(Path(d)/"interrupted")
+        test_full_synthetic_signal(Path(d)/"signal")
     test_execution_coverage()
     test_trade_admission_labels()
-    print("No network. Scheduled, absent, dated product receipt, retryable atomic publication and candle cache, fully observed flat, empty/partial immutable signal receipts, execution coverage and admission evidence, hash, ambiguous bracket, costs,",
+    print("No network. Full synthetic signal and 29 receipts verified. Scheduled, absent, dated product receipt, retryable atomic publication and candle cache, fully observed flat, empty/partial immutable signal receipts, execution coverage and admission evidence, hash, ambiguous bracket, costs,",
           "and missing exit fixtures pass. Original historical checks matched:",archive())

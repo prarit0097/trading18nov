@@ -2,6 +2,8 @@
 
 **Maqsad:** `stratergies.xlsx` ke historical tests aur `trade1.xlsx` ke actual demo fills se teen naye trading rules banana, phir dekhna ki kya woh alag market periods mein fees, execution costs aur risk ke baad profit repeat kar sakte hain. Ab tak **0/3 strategies** ne yeh Delta demo par prove kiya hai. Market mein har private strategy ka pata lagana mumkin nahi hai. Isliye originality ka record hamare catalogue, dated rules aur implementation ke against hai.
 
+**4 December 2026 · #802 full offline rehearsal.** Synthetic four-coin signal ko original clock ke saath temporary storage mein generate, save aur independently verify kiya. 29 synthetic receipts, including 8 dated product responses, aur 24 modeled protective legs match hue. Purane 146 rosters, 876 volume decisions aur 956 priced legs bhi match hue. Koi market request ya demo order nahi hua, aur actual 05:46 IST audit ke liye saved outcome abhi nahi hai. Weekly 16%, five-hour reading unavailable, qualification 0/3. [Offline test](crypto-trader-skills/research/new-strategies/openlot_802_future_checks_test.py)
+
 **4 December 2026 · #802 volume decision ki independent verification.** Verifier ab original public candles se planning activity aur entry par teen-contract requirement check karta hai. Planner ya initial margin veto pehle ho sakta hai, isliye missing entry bar ko har baar rejection ka cause nahi kaha jayega. 876 purane arm decisions ke volume checks, 146 rosters aur 956 priced legs match hue. Koi live data ya order request nahi hui. 05:46 IST audit scheduled, weekly quota 16% aur five-hour reading unavailable. [Verified gates](crypto-trader-skills/research/new-strategies/openlot_802_future_checks.py)
 
 **4 December 2026 · #802 execution coverage.** Read-only verifier ab har venue aur selected coin ke liye missing candle, observed zero ya 3 se kam traded contracts, aur missing protective mark minute alag dikhata hai. Original planner aur P&L arithmetic preserve hue. Agar koi candle already verified exit ke baad missing hai, purane outcome ko overwrite nahi kiya jata. New offline regression aur purane 146 rosters, 956 leg checks pass hue. 05:46 IST audit scheduled, koi order ya market request nahi hui. Weekly quota 16%, five-hour reading unavailable. [Execution evidence verifier](crypto-trader-skills/research/new-strategies/openlot_802_future_checks.py)
@@ -602,6 +604,10 @@ Demo drawdown is the largest drop from peak cumulative net P&L including the zer
 <summary>Delta demo strategy research · 3 December 2026 IST</summary>
 
 Original file · [campaign-checkpoint.md](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md)
+
+#### December 4 · Offline full-path rehearsal before the first #802 audit
+
+The full #802 publisher and independent verifier ran together for a synthetic four-coin signal using the registered timeline, isolated temporary storage and substituted HTTP responses. All 29 synthetic public response receipts passed integrity checks, including eight dated product responses, and all 24 protective leg evaluations across the two venues and three directions independently matched. This tested generation, storage, reconstruction, volume checks, costs and the complete nonempty signal reporting path. It produced no request, real market observation, account action or retained slot artifact. Both actual audits remain scheduled, first 05:46 IST. The previous 146 historical rosters, 876 traded-volume decisions and 956 modeled legs still match. The weekly quota was 16% remaining; the five-hour reading was unavailable. Qualification 0/3. [Offline rehearsal](crypto-trader-skills/research/new-strategies/openlot_802_future_checks_test.py)
 
 #### December 4 · Independent #802 admission-volume verification
 
@@ -12672,8 +12678,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 
 Tracked research code, public results, workbook sources aur workbook audit ke staged Git versions ka combined fingerprint. Kisi tracked source ke content mein change par journal refresh hota hai.
 
-<!-- strategy-evidence-sha256: f8b44a48e0e11e230f107c42a640638b812d4a7bcc554306d4549fd7d1866680 -->
-SHA-256 · `f8b44a48e0e11e230f107c42a640638b812d4a7bcc554306d4549fd7d1866680`
+<!-- strategy-evidence-sha256: 63f3de584f0dcd2fe56f105dab23a5e2e4aeb9a423c44d056575ed5a2a7b4f66 -->
+SHA-256 · `63f3de584f0dcd2fe56f105dab23a5e2e4aeb9a423c44d056575ed5a2a7b4f66`
 
 ### Workbook fingerprints
 

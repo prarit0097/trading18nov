@@ -1,5 +1,9 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · Offline full-path rehearsal before the first #802 audit
+
+The full #802 publisher and independent verifier ran together for a synthetic four-coin signal using the registered timeline, isolated temporary storage and substituted HTTP responses. All 29 synthetic public response receipts passed integrity checks, including eight dated product responses, and all 24 protective leg evaluations across the two venues and three directions independently matched. This tested generation, storage, reconstruction, volume checks, costs and the complete nonempty signal reporting path. It produced no request, real market observation, account action or retained slot artifact. Both actual audits remain scheduled, first 05:46 IST. The previous 146 historical rosters, 876 traded-volume decisions and 956 modeled legs still match. The weekly quota was 16% remaining; the five-hour reading was unavailable. Qualification 0/3. [Offline rehearsal](openlot_802_future_checks_test.py)
+
 ## December 4 · Independent #802 admission-volume verification
 
 The read-only #802 verifier now checks whether the recorded planning and opening volume labels follow from the original public trade candles. An absent or zero-volume planning minute must produce the early inactivity result. If planning activity is complete, an original planner or planning-reserve veto can still precede the entry decision. Any arm reaching the entry gate must show at least three traded contracts on each selected coin in the fixed opening minute, and an entry-volume veto needs a corresponding shortfall. The verifier continues to distinguish risk decisions reported by the original planner from independently reconstructible volume and settlement evidence.
