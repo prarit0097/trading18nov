@@ -1,5 +1,11 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · #802 execution receipt coverage
+
+The read-only #802 verifier now independently lists missing native or production trade candles, present traded volume below three contracts during the potential execution window, the planning minute's observed volume, and missing protective mark minutes. The original planner label conflated an absent planning row and an observed zero-volume row. The new per-venue and per-symbol fields distinguish those cases without changing the original candidate, costs, planner outcomes or saved receipts. The diagnostic covers the potential window, so a missing later candle does not override an earlier already verified settlement.
+
+The new offline regression confirmed absent, zero-volume and two-contract scenarios and kept marks independent of trade volume. Existing #802 checks passed and matched 146 prior RSI rosters and 956 modeled legs. Both public audits remain scheduled, with the first eligible at 05:46 IST. No new market requests or account actions. Qualification stays 0/3. Weekly quota was 16% remaining and the five-hour window was unavailable.
+
 ## December 4 · Public candle cache survives interrupted publication
 
 The #802 raw public response cache now validates result envelopes and closes the same-directory temporary gzip before making those bytes visible to readers. An interrupted write leaves the result retryable. If another writer publishes first, the current invocation returns the saved winning response and its SHA-256, never a different transient response. A previously truncated receipt is reported unavailable and preserved for investigation. The same atomic helper serves the dated product receipt and slot JSON, with no scheduled or modeling changes.

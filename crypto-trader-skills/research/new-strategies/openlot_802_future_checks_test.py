@@ -173,6 +173,37 @@ def test_interrupted_candle_cache(root):
         assert gzip.decompress(cached.read_bytes()) == winner and list(root.iterdir()) == [cached]
 
 
+def test_execution_coverage():
+    slot = c.SLOTS[0]
+    clocks = range(slot-60,slot+601,60)
+    price = {u:(c.D(100),)*4+(c.D(3),) for u in clocks}
+    mark = {u:(c.D(100),)*4+(None,) for u in range(slot,slot+600,60)}
+    zero = price[slot][:4]+(c.D(0),)
+    two = price[slot][:4]+(c.D(2),)
+    a = {**price,slot-60:zero,slot:two,slot+60:zero}
+    del a[slot+600]
+    b = price.copy()
+    del b[slot-60]
+    marks = mark.copy()
+    del marks[slot+120]
+    first, second = c.SYMBOLS[:2]
+    report = c.execution_coverage(slot, {
+        first:a, second:b, "MARK:"+first:marks, "MARK:"+second:mark
+    }, (first,second))
+    assert report[first] == {
+        "planning_volume":"0",
+        "missing_trade_minutes":[slot+600],
+        "trade_minutes_below_three":[[slot,"2"],[slot+60,"0"]],
+        "missing_protective_mark_minutes":[slot+120],
+    }
+    assert report[second] == {
+        "planning_volume":None,
+        "missing_trade_minutes":[slot-60],
+        "trade_minutes_below_three":[],
+        "missing_protective_mark_minutes":[],
+    }
+
+
 def archive():
     data=json.loads(gzip.decompress((c.ROOT/"openlot_802_market.json.gz").read_bytes()))
     ref=json.loads(gzip.decompress((c.ROOT/"openlot_802_results.json.gz").read_bytes()))
@@ -212,5 +243,6 @@ if __name__=="__main__":
         test_incomplete_capture(Path(d)/"empty",True)
         test_incomplete_capture(Path(d)/"partial",False)
         test_interrupted_candle_cache(Path(d)/"interrupted")
-    print("No network. Scheduled, absent, dated product receipt, retryable atomic publication and candle cache, fully observed flat, empty/partial immutable signal receipts, missing bar, hash, ambiguous bracket, costs,",
+    test_execution_coverage()
+    print("No network. Scheduled, absent, dated product receipt, retryable atomic publication and candle cache, fully observed flat, empty/partial immutable signal receipts, execution receipt coverage, hash, ambiguous bracket, costs,",
           "and missing exit fixtures pass. Original RSI rosters and costed leg occurrences matched:",archive())

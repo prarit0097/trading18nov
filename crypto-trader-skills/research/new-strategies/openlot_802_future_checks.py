@@ -43,6 +43,25 @@ def candles(src,start,end,step,mark=False):
     return refs
 
 
+def execution_coverage(slot, market, symbols):
+    """Separate absent response rows from observed undersized trade minutes."""
+    planning = slot - 60
+    trade_clocks = range(planning, slot+601, 60)
+    mark_clocks = range(slot, slot+600, 60)
+    output = {}
+    for symbol in symbols:
+        trade = market[symbol]
+        marks = market["MARK:"+symbol]
+        output[symbol] = dict(
+            planning_volume=str(trade[planning][4]) if planning in trade else None,
+            missing_trade_minutes=[clock for clock in trade_clocks if clock not in trade],
+            trade_minutes_below_three=[[clock,str(trade[clock][4])] for clock in trade_clocks
+                                       if clock != planning and clock in trade and trade[clock][4] < 3],
+            missing_protective_mark_minutes=[clock for clock in mark_clocks if clock not in marks],
+        )
+    return output
+
+
 def rsi_site(bars,start,cut):
     """Apply Wilder's recurrence on each contiguous set of accepted 15-minute bars."""
     segments=[[]]
@@ -184,6 +203,7 @@ def verify(slot,asof,root=ROOT,cache=CACHE):
     else:
         ensure(r["proposal"]==dict(t=slot,sides=sides) and set(r["standalone"])==set(BASE),"roster/direction differs")
         report["standalone_on_observed_inputs"]={}
+        report["execution_coverage"]={}
         for v in BASE:
             products={};market={}
             for s in sides:
@@ -194,6 +214,7 @@ def verify(slot,asof,root=ROOT,cache=CACHE):
                 for symbol in (s,"MARK:"+s):
                     market[symbol]=candles(original(candle_url(v,symbol,"1m",slot-60,slot+659)),slot-60,slot+659,60,
                                            mark=symbol.startswith("MARK:"))
+            report["execution_coverage"][v]=execution_coverage(slot,market,sides)
             arms=r["standalone"][v]
             ensure(set(arms)=={"candidate","all_long","reversed"},"incomplete controls")
             verified=report["standalone_on_observed_inputs"][v]={}

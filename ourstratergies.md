@@ -2,6 +2,8 @@
 
 **Maqsad:** `stratergies.xlsx` ke historical tests aur `trade1.xlsx` ke actual demo fills se teen naye trading rules banana, phir dekhna ki kya woh alag market periods mein fees, execution costs aur risk ke baad profit repeat kar sakte hain. Ab tak **0/3 strategies** ne yeh Delta demo par prove kiya hai. Market mein har private strategy ka pata lagana mumkin nahi hai. Isliye originality ka record hamare catalogue, dated rules aur implementation ke against hai.
 
+**4 December 2026 · #802 execution coverage.** Read-only verifier ab har venue aur selected coin ke liye missing candle, observed zero ya 3 se kam traded contracts, aur missing protective mark minute alag dikhata hai. Original planner aur P&L arithmetic preserve hue. Agar koi candle already verified exit ke baad missing hai, purane outcome ko overwrite nahi kiya jata. New offline regression aur purane 146 rosters, 956 leg checks pass hue. 05:46 IST audit scheduled, koi order ya market request nahi hui. Weekly quota 16%, five-hour reading unavailable. [Execution evidence verifier](crypto-trader-skills/research/new-strategies/openlot_802_future_checks.py)
+
 **4 December 2026 · #802 candle-response cache recovery.** Audit ka raw candle cache bhi ab complete gzip save hone ke baad hi final naam par visible hota hai. Simulated interruption par incomplete file nahi bani. Agar do attempts saath chalein, result aur hash dono usi pehle saved response se aate hain. Already truncated receipt unavailable dikhti hai aur original bytes preserve hote hain. Offline interruption, concurrent writer aur truncated-cache tests pass hue. Purane 146 selections aur 956 leg outcomes bhi match hue. Agla original audit 05:46 IST scheduled hai. Koi worker launch ya account order nahi hua. Weekly 16%, five-hour reading unavailable. [Verified cache recovery](crypto-trader-skills/research/new-strategies/openlot_802_future_checks_test.py)
 
 **4 December 2026 · Khaali #802 candles aur #4828 sell-price sensitivity.** Paanch successful lekin khaali candle replies pe purana #802 writer `no_signal` save kar deta tha. Ab ek bhi required candle missing ho to `incomplete_signal_inputs`, missing counts aur original receipts preserve hote hain, aur modeled result create nahi hota. Empty, single-gap aur purane 146 signals aur 956 leg results verify hue. Scheduled 05:46 IST audit abhi pending hai. **stratergies.xlsx** ke #4828 ki wahi 7 modeled native shorts ko 0, 3, 4.5 aur 30 bp lower hypothetical sell floors par check kiya. Chaaron opens 1/2/2/6 aur chaaron candle ranges 4/4/4/6 cases mein compatible thin. Har compatible basket ka stressed upper bound loss tha. Original winner ko XRP ki wajah se 55.06608 bp minimum common concession chahiye thi. 112 tick-floor comparisons independently verify hue. Koi account order ya strategy qualification nahi. [#802 regression](crypto-trader-skills/research/new-strategies/openlot_802_future_checks_test.py) · [Prior-close concession](crypto-trader-skills/research/new-strategies/printed_concession_readout.md)
@@ -598,6 +600,12 @@ Demo drawdown is the largest drop from peak cumulative net P&L including the zer
 <summary>Delta demo strategy research · 3 December 2026 IST</summary>
 
 Original file · [campaign-checkpoint.md](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md)
+
+#### December 4 · #802 execution receipt coverage
+
+The read-only #802 verifier now independently lists missing native or production trade candles, present traded volume below three contracts during the potential execution window, the planning minute's observed volume, and missing protective mark minutes. The original planner label conflated an absent planning row and an observed zero-volume row. The new per-venue and per-symbol fields distinguish those cases without changing the original candidate, costs, planner outcomes or saved receipts. The diagnostic covers the potential window, so a missing later candle does not override an earlier already verified settlement.
+
+The new offline regression confirmed absent, zero-volume and two-contract scenarios and kept marks independent of trade volume. Existing #802 checks passed and matched 146 prior RSI rosters and 956 modeled legs. Both public audits remain scheduled, with the first eligible at 05:46 IST. No new market requests or account actions. Qualification stays 0/3. Weekly quota was 16% remaining and the five-hour window was unavailable.
 
 #### December 4 · Public candle cache survives interrupted publication
 
@@ -12656,8 +12664,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 
 Tracked research code, public results, workbook sources aur workbook audit ke staged Git versions ka combined fingerprint. Kisi tracked source ke content mein change par journal refresh hota hai.
 
-<!-- strategy-evidence-sha256: 385336779e0557a517074d8d2753fe7cf447cf73f9158e05b809f2c931542c3e -->
-SHA-256 · `385336779e0557a517074d8d2753fe7cf447cf73f9158e05b809f2c931542c3e`
+<!-- strategy-evidence-sha256: a73de226590f9d231744ead8d99f7d140db679d72d898effce524701d5a3ee90 -->
+SHA-256 · `a73de226590f9d231744ead8d99f7d140db679d72d898effce524701d5a3ee90`
 
 ### Workbook fingerprints
 
