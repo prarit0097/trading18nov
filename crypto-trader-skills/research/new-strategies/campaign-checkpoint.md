@@ -1,5 +1,9 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · Direct Coinbase and Kraken source capture preregistered
+
+A single bounded public collector was registered before 20:51:45 UTC for both exchanges and both BTC/ETH USD pairs. It will check 300 exact whole-second clocks from 20:52:00 through 20:56:59 UTC using earlier completed two-provider time proofs and a one-second embargo. Coinbase ticker prices are attached to trades. Kraken ticker publication timestamps may be missing, so arrival freshness and proof of exchange quote age are separate. This five-minute source check has no ten-minute outcomes, exchange account calls or orders. It does not modify the original Delta schedule or reopen the historical archive cohort. [Original direct scope](direct_bbo_protocol.md)
+
 ## December 4 · Four-coin entry cancellation guard and historical quote-source limitation
 
 The normal three-contract, four-distinct-coin executor now stops submitting still-staged intents when an acknowledged IOC is terminally cancelled with zero fills. It journals the affected coin, available exchange cancellation reason and local UTC acknowledgment. Any earlier protected position keeps its existing supervisor and timer. Legacy, final smaller cohorts, unknown responses and partial-fill handling retain their previous paths. Current tests passed 346 cases and 91 subtests. The expired frontier study still rejects the changed pinned executor, and both eight-test suites passed in a separate archive using that study's pinned sources. No account order or live enablement. [Current execution path](../../crypto_skills/delta_execution.py) · [Fixture coverage](../../tests/test_delta_execution.py)
