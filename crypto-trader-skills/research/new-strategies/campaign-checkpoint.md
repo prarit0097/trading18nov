@@ -1,5 +1,11 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · First live depth decision and original-entry cross-check
+
+The first frozen depth decision selected zero coins for the 19:08:30 UTC open on December 3. Replaying both book snapshots reproduced the original decision and its SHA-256 seal. The upper bound from the two clock providers places the seal at least 8.31 seconds before scheduled entry. BTC, ETH and SOL pointed long and XRP short, but projected stressed room was negative on all four (−$0.50, −$0.13, −$0.66 and −$0.009). DOGE lacked a valid book pair. The ten-minute public price measurement remains pending. No account order or P&L is attributed to this decision.
+
+A second [consensus source verifier](census_forecast_checks.py) reconstructed the 48 training events and 54 holdout decisions from the broker-entry ledgers and portable price endpoints. It checked 36 modeled control-leg occurrences, including duplicate occurrences across standalone and sequential accounting. Even when omitting each development date in turn, every fitted absolute forecast stayed below 9 bp. Weekly quota had 69% remaining, with the five-hour reading unavailable.
+
 ## December 4 · Strategy consensus fit and holdout gate independently checked
 
 The [strategy-consensus historical audit](census_forecast_history_readout.md) independently recovered the fitted response across five markets from 30 complete events on 11 dates. Even the most favorable orientation leaves a forecast shortfall of 22.19 bp or more on every market. At the 54 fixed holdout clocks, 49 lacked consensus and all five remaining forecasts failed the stressed cost gate. No historical candidate admissions and no account orders. In the ungated diagnostic, demo planning was unavailable on five of five clocks. Production had two modeled closes at −$1.19 net and another unresolved exit. The original future observations remain pending.

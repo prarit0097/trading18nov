@@ -2,6 +2,8 @@
 
 **Maqsad:** `stratergies.xlsx` ke historical tests aur `trade1.xlsx` ke actual demo fills se teen naye trading rules banana, phir dekhna ki kya woh alag market periods mein fees, execution costs aur risk ke baad profit repeat kar sakte hain. Ab tak **0/3 strategies** ne yeh Delta demo par prove kiya hai. Market mein har private strategy ka pata lagana mumkin nahi hai. Isliye originality ka record hamare catalogue, dated rules aur implementation ke against hai.
 
+**4 December 2026 · Pehla live book decision verify hua.** 19:08:30 UTC ke liye original decision entry se kam se kam 8.31 seconds pehle save hua. BTC, ETH, SOL aur XRP ka estimated room fees aur execution costs ke baad negative tha. DOGE ki required quotes missing thi. Koi order nahi laga aur ten-minute public endpoint abhi pending hai. Strategy-agreement audit ne original broker-entry inputs se 48 training events aur 54 holdout decisions bhi reproduce kiye. [Live depth checkpoint](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md#december-4--first-live-depth-decision-and-original-entry-cross-check)
+
 **4 December 2026 · Strategy-agreement holdout verify hua.** 11 development dates par 30 complete events se coefficients fit hue. Sabse favorable coin par bhi estimated return stressed cost se 22.19 basis points kam tha. Holdout ke 54 clocks mein 49 par consensus nahi bana aur 5 par cost gate fail hua. Cost gate hata kar diagnostic mein Delta demo prices par 5 mein se koi planning check pass nahi hua. Production reference par 2 modeled closes ka net −$1.19 tha aur ek exit unresolved tha. Koi account order nahi laga. [Fit, holdout aur verification](crypto-trader-skills/research/new-strategies/census_forecast_history_readout.md)
 
 **4 December 2026 · Market-pattern replay verify hua.** 3,240 historical clocks independent code se match hue. October aur November ke test periods mein 53 directional signals mile aur ek bhi stressed costs cover karne wala forecast nahi mila. Signal ke baad mark prices ka modeled net −$38.06 aur −$21.33 tha. Actual demo fill zero hai. Forward checks ke do observers active hain. [Historical result aur baselines](crypto-trader-skills/research/new-strategies/market_runs_history_readout.md)
@@ -390,6 +392,12 @@ Demo drawdown is the largest drop from peak cumulative net P&L including the zer
 <summary>Delta demo strategy research · 3 December 2026 IST</summary>
 
 Original file · [campaign-checkpoint.md](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md)
+
+#### December 4 · First live depth decision and original-entry cross-check
+
+The first frozen depth decision selected zero coins for the 19:08:30 UTC open on December 3. Replaying both book snapshots reproduced the original decision and its SHA-256 seal. The upper bound from the two clock providers places the seal at least 8.31 seconds before scheduled entry. BTC, ETH and SOL pointed long and XRP short, but projected stressed room was negative on all four (−$0.50, −$0.13, −$0.66 and −$0.009). DOGE lacked a valid book pair. The ten-minute public price measurement remains pending. No account order or P&L is attributed to this decision.
+
+A second [consensus source verifier](crypto-trader-skills/research/new-strategies/census_forecast_checks.py) reconstructed the 48 training events and 54 holdout decisions from the broker-entry ledgers and portable price endpoints. It checked 36 modeled control-leg occurrences, including duplicate occurrences across standalone and sequential accounting. Even when omitting each development date in turn, every fitted absolute forecast stayed below 9 bp. Weekly quota had 69% remaining, with the five-hour reading unavailable.
 
 #### December 4 · Strategy consensus fit and holdout gate independently checked
 
@@ -7453,7 +7461,7 @@ At t−60 native close check the same four instruments again, side-aware planned
 Neeche har tracked public research file ki entry hai. Ek hi strategy ke source rule, script, tests aur results ko filename se milaya ja sakta hai. Badi raw files, private account journals aur credentials local rehte hain.
 
 <details>
-<summary>Implementation and verification (443 files)</summary>
+<summary>Implementation and verification (445 files)</summary>
 
 - [absorption.py](crypto-trader-skills/research/new-strategies/absorption.py)
 - [abstention_books.py](crypto-trader-skills/research/new-strategies/abstention_books.py)
@@ -7518,10 +7526,12 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [catalog_blend_verify.py](crypto-trader-skills/research/new-strategies/catalog_blend_verify.py)
 - [catalogue_pair_check.py](crypto-trader-skills/research/new-strategies/catalogue_pair_check.py)
 - [catalogue_uncertainty.py](crypto-trader-skills/research/new-strategies/catalogue_uncertainty.py)
+- [census_forecast_checks.py](crypto-trader-skills/research/new-strategies/census_forecast_checks.py)
 - [census_forecast_eval.py](crypto-trader-skills/research/new-strategies/census_forecast_eval.py)
 - [census_forecast_fit.py](crypto-trader-skills/research/new-strategies/census_forecast_fit.py)
 - [census_forecast_gate_audit.py](crypto-trader-skills/research/new-strategies/census_forecast_gate_audit.py)
 - [census_forecast_inputs.py](crypto-trader-skills/research/new-strategies/census_forecast_inputs.py)
+- [census_forecast_pack.py](crypto-trader-skills/research/new-strategies/census_forecast_pack.py)
 - [collect.py](crypto-trader-skills/research/new-strategies/collect.py)
 - [compression.py](crypto-trader-skills/research/new-strategies/compression.py)
 - [corrected_basis.py](crypto-trader-skills/research/new-strategies/corrected_basis.py)
@@ -7902,7 +7912,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Registered schedules, public observations and results (498 files)</summary>
+<summary>Registered schedules, public observations and results (500 files)</summary>
 
 - [.gitattributes](crypto-trader-skills/research/new-strategies/.gitattributes)
 - [abstention_inputs.json.gz](crypto-trader-skills/research/new-strategies/abstention_inputs.json.gz)
@@ -7967,6 +7977,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [catalogue_uncertainty_workbook.json](crypto-trader-skills/research/new-strategies/catalogue_uncertainty_workbook.json)
 - [census_forecast_fit.json.gz](crypto-trader-skills/research/new-strategies/census_forecast_fit.json.gz)
 - [census_forecast_holdout.json.gz](crypto-trader-skills/research/new-strategies/census_forecast_holdout.json.gz)
+- [census_forecast_holdout_sources.json.gz](crypto-trader-skills/research/new-strategies/census_forecast_holdout_sources.json.gz)
+- [census_forecast_training_endpoints.json.gz](crypto-trader-skills/research/new-strategies/census_forecast_training_endpoints.json.gz)
 - [corrected_basis_1796318400_public.json.gz](crypto-trader-skills/research/new-strategies/corrected_basis_1796318400_public.json.gz)
 - [corrected_basis_1796318400_results.json.gz](crypto-trader-skills/research/new-strategies/corrected_basis_1796318400_results.json.gz)
 - [corrected_basis_1796319600_pause.json](crypto-trader-skills/research/new-strategies/corrected_basis_1796319600_pause.json)
@@ -8720,8 +8732,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 
 Tracked research code, public results, workbook sources aur workbook audit ke staged Git versions ka combined fingerprint. Kisi tracked source ke content mein change par journal refresh hota hai.
 
-<!-- strategy-evidence-sha256: 401677615da12e066da5ff3d83f51a02270f7a24f4e13153a7391f5cea15762b -->
-SHA-256 · `401677615da12e066da5ff3d83f51a02270f7a24f4e13153a7391f5cea15762b`
+<!-- strategy-evidence-sha256: 5c29d686ad356748529cbec0f0c3b2000f3c48af4b4adfa5c9caa0f21cbcf950 -->
+SHA-256 · `5c29d686ad356748529cbec0f0c3b2000f3c48af4b4adfa5c9caa0f21cbcf950`
 
 ### Workbook fingerprints
 
