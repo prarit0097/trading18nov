@@ -1,5 +1,21 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · Peer and option flow results saved to workbook tab 26
+
+**Peer signals and option flows** records the three reviewed research units, including unavailable demo results and paired control outcomes. The new workbook has 26 source rows, 252 verified fields, 162 numeric fields, 34 intentionally blank values and ten working links. All earlier 25 worksheet XML parts and relationships match the previous workbook byte for byte. SHA-256 9c83377420bf8d0f5e61d7c4a3d54955053926b756274115dba8f0177e2a6555. Goal qualification remains 0/3. [Research workbook](strategy-research.xlsx)
+
+## December 4 · Direction evidence checked against quote-readiness clocks
+
+An independent join over 122 earlier overlapping readiness decisions found 76 with a usable prior causal sweep projection. Four had projections for all four legs and each failed at the locked entry. The five complete same-roster public paths had only two projected legs and zero positive per-leg room after stress. No clock supported both observed readiness and the inherited directional gate. Forty-six clocks lacked suitable pre-decision calibration. If a separate 60-second direction study is registered on the unchanged multiday socket, it will need an independent two-provider probe before its earlier price observation and a signed witness before entry. A later calibration cannot certify an earlier quote. This confirms a missing-input route for future registration, with neither a new enrollment nor a new account action. [Registered readiness schedule](multiday_quotes_protocol.md) · [Exact timestamp join](readiness_sweep_join.py)
+
+## December 4 · New peer-relative and #4994 transfers failed after modeled costs
+
+The peer-relative rule fit each of four coins against its three peers using only twelve earlier five-minute blocks. The direction, shock and full-unwind cost gates yielded one of 1,008 scheduled decisions. Its production model was −$1.36318 base and −$1.75002 stressed. No priced demo result. Without the positive room gate, 12 July and 35 November standalone production outcomes netted −$9.05 and −$28.45. The rule remains unqualified. [Peer-relative replay](peer_beta_readout.md)
+
+Catalogue #4994 entered after a brief price interruption and first EMA-stack re-alignment with frozen room to its prior trend extreme. Across 672 fixed decisions it proposed 17 baskets. Production independently closed five July and seven November portfolios for −$5.27 and −$4.84. Demo modeled one close each month, both losses. A November production exit was unpriced, leaving chronological final P&L unknown. A separate 672-clock and 168-leg audit verified the mechanism and economics. [Catalogue transfer](stack_reclaim_readout.md)
+
+The Deribit options flow day-grouped sensitivity preserved all six offers on five UTC dates. The sole positive stressed day on both venues was the same November 27 signal. Removing that day changes the two settled demo days' combined result from +$0.69 to −$0.13. Production across five dates was −$6.41 stressed. No independent positive-day repetition and no private activity. [Day sensitivity](option_flow_days_readout.md)
+
 ## December 4 · Corrected reversal and timing evidence added to workbook tab 25
 
 **Reversals and entry timing** records the independently reproduced #4828 protected outcomes, revaluation of the July ETH anchor prices, and #5710 buy-limit/timing diagnostic. Readback verified 26 source rows, 280 fields, 184 numeric entries, 28 blank fields and nine evidence links. Four short control rows in the timing sensitivity use the theoretical candle result and leave buy-limit fields blank. The prior 24 worksheet XMLs and relationships are byte-identical. Workbook SHA-256 7e1db89a7f8662121df021d28a3ce75af68ea69e9e880a4bc0dab3cc24d9d289. Verified strategies remain 0/3. The next predeclared #802 audit eligibility remains 05:46 IST. [Workbook](strategy-research.xlsx)

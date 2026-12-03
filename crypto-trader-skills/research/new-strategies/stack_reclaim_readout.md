@@ -1,0 +1,20 @@
+# Does the original #4994 trend resume after a price-only pullback?
+
+The original strategy entered at market whenever the close and three exponential averages were strictly ordered. We tested a narrower event: the averages retain their ordering while price temporarily falls back inside the stack, then price moves past the fastest average again. To cover stressed costs, the return distance to the preceding run's best closing price must be large enough before entry. The original source’s stressed, adverse-marked P&L was positive in both selection periods, using its original size and trailing exit. The four-coin, ten-minute execution model lost after costs in both new comparisons.
+
+| UTC panel in 2026 | Venue | Qualified / clocks | Priced standalone | Wins | Gross USD | Fees | Execution allowance | Net USD | Stressed net USD | Sequential terminal net | Sequential max drawdown |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| July 14–20 | Demo | 7 / 336 | 1 | 0 | +0.55260 | 0.57714 | 0.29346 | −0.31801 | −0.75331 | −0.31801 | 0.31801 |
+| July 14–20 | Production | 7 / 336 | 5 | 1 | −0.96390 | 2.85141 | 1.44987 | −5.26519 | −7.41583 | −5.26519 | 5.28031 |
+| Nov 25–Dec 1 | Demo | 10 / 336 | 1 | 0 | −0.57900 | 0.54585 | 0.27755 | −1.40241 | −1.81411 | −1.40241 | 1.40241 |
+| Nov 25–Dec 1 | Production | 10 / 336 | 7 | 1 | +0.75750 | 3.70769 | 1.88527 | −4.83546 | −7.63193 | Unknown | Unknown |
+
+On the July demo tape three offers had inactive planning minutes, three had insufficient entry volume. In November the counts were eight and one. July production had two inactive planning minutes. November production's chronological account closed one basket for −$1.16303, lost an observable exit on another and suspended its final seven decisions; standalone evaluation still priced seven clocks independently. Native chronological matched-reverse results were −$1.42321 and −$0.24441; July production's matched reverse was −$3.33739. The chronological always-long arm matched the candidate results on the three measurable venue/periods. This limited comparison does not support the deployment of this directional rule.
+
+July supplied 39 mechanical reclaims, including 32 without adequate return distance. There were 281 non-events and 16 unknown source clocks. November likewise supplied 39 reclaims, 29 failing the cost gate, plus 284 non-events and 13 unknown clocks. When both BTC and ETH triggered together they represented a single basket. On production the frozen prior run extreme was reached in only 1/9 July and 2/11 November contributing anchor observations. Demo observed the same three touches, with seven other paths incomplete. None of the observed targets was already crossed at the entry-minute open. An observed touch uses trade ranges and gives no evidence a particular order filled.
+
+The source used market entries. This fixed ten-minute adaptation drops the original size and trailing exit. Both blocks have been examined by other studies, so the result is retrospective. Fees were 5.9 basis points per side and execution allowance 3 basis points each side; stress charges multiply both by 1.5. Each venue and period gets a separate $136.80 modeled account, four fixed three-contract legs, bracket exits, checks on active entry/exit minutes, combined margin and risk limits. No account transactions. An independent calculation used closed-form exponential averages and a backwards source scan to reproduce 672 classifications, all registered rooms and every target touch. A separately implemented protected-pricing model reproduced 168 candidate/control legs.
+
+[Protocol](stack_reclaim_protocol.md) · [Replay](stack_reclaim_replay.py) · [Independent checks](stack_reclaim_checks.py) · [Results](stack_reclaim_results.json.gz)
+
+Run `python -B stack_reclaim_replay.py` and `python -B stack_reclaim_checks.py` from this directory. Compressed result SHA-256 is `d52b292d4bb56d72be624255485c2cad11f4d5b38a7b8dd068715d1d37ca03b2`. [Original FMZ strategy](https://www.fmz.com/strategy/430671)
