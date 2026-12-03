@@ -2,6 +2,8 @@
 
 **Maqsad:** `stratergies.xlsx` ke historical tests aur `trade1.xlsx` ke actual demo fills se teen naye trading rules banana, phir dekhna ki kya woh alag market periods mein fees, execution costs aur risk ke baad profit repeat kar sakte hain. Ab tak **0/3 strategies** ne yeh Delta demo par prove kiya hai. Market mein har private strategy ka pata lagana mumkin nahi hai. Isliye originality ka record hamare catalogue, dated rules aur implementation ke against hai.
 
+**4 December 2026 · Resume checklist aur auction verification save hui.** Catalogue workbook **stratergies.xlsx**, actual demo ledger **trade1.xlsx** aur dated **strategy-research.xlsx** ko use karke ab pehle un candidates ki jaanch hogi jinke fees, liquidity aur downside ko complete data se verify kiya ja sakta hai. Parallel lanes source integrity, candidate design aur independent comparison cover karengi. Holdout se pehle rule freeze hoga. Scheduled data ka wait ho to doosra runnable test chalega. Codex ne Active bataya, weekly quota 44% bacha tha, aur five-hour reading unavailable thi. Kisi reported window mein 15% par evidence save aur publish karke pause karna hai. Coinbase reopening scorer ki 19 offline tests, detector, Node check aur teen archived Delta mark paths verify hue. Live handoff aur naya P&L available nahi tha. Progress 0/3. [Resume checklist](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md#december-4-resume-checklist-and-research-queue) · [Auction operation](crypto-trader-skills/research/new-strategies/auction_reopen_capture_operation.md)
+
 **4 December 2026 · Teen naye results aur ek scheduled market event save hue.** Range re-entry mein 2,160 clocks se 22 candidates nikle, sab future entry se pehle required production margin se upar the, aur demo archives empty the. Unfunded price comparison mein 6/22 wins aur −$30.22 after-cost net mila. Trade 1 mein prior high ke upar timely bid wale 14 actual fills mein zero winners aur −$3.78 net tha, ek hi day ke ek portion mein. Strategy 4122 ke 2,613 cancellation calls mein zero real pending-stop removals mile. Coinbase reopening par alag 5 December test register hua; naya collector abhi launch nahi hua. [Range re-entry](crypto-trader-skills/research/new-strategies/range_reentry_readout.md) · [Actual breakouts](crypto-trader-skills/research/new-strategies/bid_breakout_readout.md) · [Cancelled stops](crypto-trader-skills/research/new-strategies/cancel_release_readout.md) · [Auction protocol](crypto-trader-skills/research/new-strategies/auction_reopen_protocol.md)
 
 **4 December 2026 · Coinbase aur Kraken ka live public source check close hua.** 57,603 callbacks se saare 300 registered clocks par chaar BTC/ETH USD quote streams verify hue. 296 clocks par ten-second lookback available tha. Best joint signed move 16.397 bps thi aur best size-verified venue gap 0.7443 bps, 26.7 bps hurdle se kam. Zero setups qualify hue. Raw aur portable audits match hue, collector deadline par band hua, aur koi order nahi laga. [Direct quote study](crypto-trader-skills/research/new-strategies/direct_bbo_readout.md)
@@ -501,6 +503,12 @@ Demo drawdown is the largest drop from peak cumulative net P&L including the zer
 
 Original file · [campaign-checkpoint.md](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md)
 
+#### December 4 · Resume approach and offline auction pipeline verified
+
+The current resume checklist starts with costed, falsifiable candidates and parallel review. Missing quotes, failed admission and expired live windows advance the research queue. The owner reserve remains 15% in either reported usage window. The weekly window returned 44% remaining and the five-hour window was unavailable at setup. Codex returned Active.
+
+The December 5 auction pipeline retains the original public handoff and signed spot witness, independently verifies four Delta execution paths under the frozen margin and risk, and scores opposing controls at the same ten-minute exit. Local verification passed 19 capture and scorer tests, the detector fixtures, Node self-test and three archived mark path checks. The saved-path scorer returned no verified handoff. No new capture, new return or account operation in this setup. Qualification remains 0 of 3. [Original event](crypto-trader-skills/research/new-strategies/auction_reopen_protocol.md) · [Operation and verification](crypto-trader-skills/research/new-strategies/auction_reopen_capture_operation.md)
+
 #### December 4 · Range re-entry, actual breakouts and abandoned-stop evidence
 
 BTC/ETH failed breaks agreed across mark and trade on 145 of 2,160 older clocks. The four-coin midpoint-room gate yielded seven September and fifteen November proposals. All exceeded the $109.44 production margin cap at 5× even before fees, and the demo archive has no entry data. The separately matched unfunded endpoints won six of 22 and lost $30.22 after base costs or $49.04 stressed. Independent rational coverage and arithmetic validated every submitted clock and 480 original pages. [Range re-entry result](crypto-trader-skills/research/new-strategies/range_reentry_readout.md)
@@ -779,13 +787,13 @@ Resume verified Active. Weekly allowance was 71% remaining and five-hour allowan
 
 #### December 4 resume checklist and research queue
 
-**State at preparation.** Codex reported Paused. Weekly quota had 71% remaining and no five-hour reading was available. The operator must use a fresh quota reading on Resume. Progress is 0 of 3 qualified. The December 3 17:45 UTC pilot is expired, and its entry hold remains. Start any future demo attempt with a new prospective registration and fresh account and market checks. The research workbook's December session evidence and the December 3 checkpoint are the starting evidence. Use F:/Trade-research-scratch for large inputs and temporary results because the project drive is low on space.
+**Latest setup check, 02:48 IST.** Codex returned Active, weekly usage had 44% remaining, and the five-hour reading was unavailable. Check usage again on continuation. Qualification is 0 of 3. The old December 3 pilot is expired. The original catalogue and Trade 1 ledger remain the historical inputs. Use F:/Trade-research-scratch for large temporary inputs and raw captures.
 
-1. **Start from the verified handoff.** Confirm the chat shows Active and read both quota windows. Use independent worker lanes for source and execution verification, with the lead owning the workbook and publishing checkpoints. Keep work and observations within the existing Delta India testnet risk rules. Treat a failed admission or missing quote as a documented decision and advance the queue.
-2. **Measure where the edge disappears.** Reuse the same 870 opportunities and exact inputs from the [15-source test](crypto-trader-skills/research/new-strategies/openlot_census_readout.md). On the matched, priced subset, break down gross directional return, spread/execution allowance and fees by market and by period. Compare matched candidate, reverse and all-long baselines wherever the underlying data supports the comparison. Audit missing coverage separately. Use these historical periods for diagnosis only, since they have already been searched.
-3. **Build distinct candidates on the diagnosed failure modes.** In separate lanes, examine a liquidity gate tied to actual tradable depth, an execution-cost filter relative to expected move, and a market-regime filter fitted only on development periods. The lead should consolidate overlapping rules and version the remaining candidates. Freeze signal, candidate universe, sizing, 10-minute exit, cost model, expected sample and acceptance criteria before unseen periods. Check whether net expectancy and drawdown hold against matched controls over multiple periods. Use later Delta demo fills, with fees and funding reconciled, to determine qualification.
-4. **Keep work moving alongside scheduled observations.** December 4 rule 802 clocks at 00:05 and 08:20 UTC are already registered for an after-close public audit via openlot_802_future.py. Run only when each audit is due. These are candle reconstructions and count as zero account fills. Record capture gaps at expired clocks as missing. Keep completed research moving to the workbook and journal while live quote windows or fresh independent testing periods are pending.
-5. **Checkpoint and stop at the quota reserve.** Check live quota at resume, before delegation or a new long run, and at each decision checkpoint. At 15% or less remaining in either reported window, stop new work and demo entries, stop research workers, save verified evidence, publish the journal and checkpoint, and verify the Codex pause. If the app remains Paused after the owner clicks Resume, read back the persisted state and report the discrepancy so it can be diagnosed using the click time.
+1. **Start with candidates that can be falsified quickly.** Use the verified research workbook and matching sources in the journal to select a concrete failure mechanism, such as fees consuming a gross edge, inadequate executable depth, or a signal confined to one regime. Prioritize the candidates with data already available for a complete, costed replay. Timebox sources whose missing inputs cannot improve the decision. Record their disposition and immediately move to the next independent candidate.
+2. **Test three distinct mechanisms in parallel where inputs allow.** The lead assigns independent lanes to source and execution integrity, candidate design, and baseline and validation. Use available slots for independent work and reuse dated source receipts. Check quota before starting a wave. Keep previously searched periods for development and hold out later untouched dates. Freeze each rule, fill model, costs, risk limits, sample criteria and expected downside before examining holdout results.
+3. **Rank net results by repeatability.** Evaluate after-fee expectancy, uncertainty and drawdown on unseen periods against matched candidate, reverse and all-long controls where the comparison is valid. Check fees, spread, funding and fills separately. Catalogue and code comparison support local originality. A result without complete execution evidence stays pending; a candidate that fails its frozen gate returns to research alongside independent candidates. Count a strategy toward 3 only after prospective Delta demo confirmation with reconciled fills, fees, funding and risk checks under a separate registration. Historical and public quote tests count as research.
+4. **Use waits for other runnable work.** The next registered quote readiness primary is December 4 at 07:35:33 UTC (13:05:33 IST). The separate December 5 Coinbase reopening test is also registered and verified offline. Respect each original clock and the higher-priority concurrent registration. Missed windows stay missing. While waiting, complete already-priced replays, audit sources or preregister the next independent candidate. A failed signal, an expired pilot or a temporarily missing input closes that attempt; advance the queue and save the result.
+5. **Checkpoint and pause at the quota reserve.** Check live usage at continuation, before substantial delegation, collectors and demo admissions, and at decision checkpoints. At 15% remaining or less in either reported window, give priority to protecting and reconciling existing positions, stop new work, collectors and entries, and stop research workers. Save the evidence, quota window, worker state and exact recovery step in the journal and campaign checkpoint, publish the shareable files, then pause and verify the returned goal status. Record when a window is unavailable and enforce the reserve against the readings available. If the app state changes unexpectedly, report the state returned by Codex and the latest usage readings separately.
 
 #### December 3, 17:40 UTC · Owner pause and recovery point
 
@@ -1296,6 +1304,38 @@ In the chronological account replay, March had seven complete closes before susp
 **What was priced.** The public India production API confirmed vanilla USD-quoted and USD-settled perpetuals. Contract multipliers and tick sizes matched the demo metadata for ETH (0.01 and 0.05), SOL (1 and 0.0001), XRP (1 and 0.0001), and DOGE (100 and 0.000001). Three contracts represented 0.03 ETH, 3 SOL, 3 XRP and 300 DOGE. Four contemporaneous product-definition responses at collection and 184 unauthenticated historical candle responses identify the inputs. All four products launched in 2024. The exchange's current definitions cannot independently establish that terms and fees were identical on every historical date. Candle volume is a whole-minute check: it does not show the depth available at the exact opening price. No hourly funding boundary occurred during a study holding interval. [Public market data and product receipts](crypto-trader-skills/research/new-strategies/alt_public_inputs.json.gz) · [Delta historical candles](https://docs.delta.exchange/#get-historical-ohlc-candles)
 
 An independent implementation reproduced the clock, direction, mark movement, admissible leverage and protected prices using the source receipts. It checked 708 candidate/control leg decisions across both accounting views, including missing exits, and reconciled fees, stressed results and drawdown. The 708 decisions repeat shared market paths; the largest independently priced candidate sample is 42 baskets. [Verification](crypto-trader-skills/research/new-strategies/alt_public_verify.py)
+
+</details>
+
+<details>
+<summary>December 5 auction capture and handoff</summary>
+
+Original file · [auction_reopen_capture_operation.md](crypto-trader-skills/research/new-strategies/auction_reopen_capture_operation.md)
+
+This collector reads public prices once for the predeclared Coinbase maintenance event. It does not send account requests or place orders. Building and exercising it used local synthetic feeds. No live observation or entry witness is implied by a passing fixture.
+
+Before an authorized future run, the coordinator checks available five-hour and weekly usage and the owner’s stop state. From this directory, `python -B auction_reopen_capture.py watch` waits locally for the original detector. `record` consumes an already published handoff once. With no argument the command only describes the interface. A second invocation cannot replace an existing capture. Keep the process on the detector’s Windows host because its monotonic timer is part of the evidence. A STOP file in the study base, detector or capture directory stops recording. Timing and data failures leave missing evidence; they do not trigger a retry.
+
+The base directory is `F:/Trade-research-scratch/auction-reopen-dec05`. The observer first runs the detector’s offline handoff verifier against the original poll bodies, clock receipts and any earlier grid polls. It derives T from the first valid receipt, D=T+118 s, E=T+120 s and X=T+720 s. The primary multiday study’s December 5 session reserves 18:28:21–18:45:48 UTC including its enrollment period. Overlap is recorded as `priority_reserved`, with no socket launch. This version does not adopt a second recorder’s data.
+
+#### Capture directory
+
+- `registration.json` identifies the verified detector file by hash and records its original clocks, wall/monotonic anchor and socket script digest. `wire.jsonl` uses continuous zero-based global sequence numbers. Every record includes `seq, ms, mono_us, e, kind, msg`. Venue messages additionally preserve the original UTF-8 message text in `raw`; each can be compared with its parsed `msg`. A local watermark appears roughly every 100 milliseconds. It establishes receiver progress only. The raw three-source envelopes preserve subscription acknowledgments, closures, errors, original venue timestamps, prices and sizes.
+- `probe-<UTC target>.json` preserves the original Google/Microsoft samples and begin/finish wall/monotonic stamps, or a specific missed-cut error. Separate earlier probes target D, E and every following minute through X (12 files if complete). The downstream scorer determines whether a given proof establishes true UTC and the required timing under 500 ppm drift.
+- `products.raw` is the unchanged, bounded public Delta product-list response. `products.json` binds its exact SHA-256, URL, local capture times and four product projections. An incomplete catalog or unsupported metadata leaves `products-error.json`. The Delta scorer independently validates the actual raw bytes and timing before using terms.
+- The supervisor invokes the separate spot scorer’s `write_witness(base)` once after D’s conservative upper time and before E’s lower time if possible. A successful return alone does not establish a valid witness. Read the scorer’s proof and post-write timing. A missing witness or rejection stays missing.
+- `socket-end.json` binds the exact callback bytes by SHA-256, total byte count, record count and termination reason. `end.json` binds that terminal receipt. A sealed stream can still lack a valid quote, subscription, clock, mark path or signal.
+- `python -B auction_reopen_capture_checks.py` exercises source subscriptions, lossless fixture envelopes, monotonic bounds and priority exclusion, original metadata hashes, partial catalogs and a full virtual-clock run through all 12 probe targets and the single before-entry witness opportunity. The virtual run and simulated Node sockets contact no venue.
+
+#### Offline verification after capture
+
+Run the saved-path scorer from this directory with the study base, after the original recorder ends.
+
+    python -B auction_reopen_delta.py --base 'F:/Trade-research-scratch/auction-reopen-dec05'
+
+This command verifies the handoff, terminal hashes, just-in-time witness, product catalog and original Delta quote and mark path. It contacts no venue. The output separates missing data, rule vetoes, incomplete settlement and priced public estimates. A passing cost-stressed estimate can warrant another independent event. It counts as zero account fills and does not by itself qualify a strategy.
+
+[Event registration](crypto-trader-skills/research/new-strategies/auction_reopen_protocol.md) · [Detector handoff](crypto-trader-skills/research/new-strategies/auction_reopen_detector.py) · [Capture supervision](crypto-trader-skills/research/new-strategies/auction_reopen_capture.py) · [Raw public recorder](crypto-trader-skills/research/new-strategies/auction_reopen_socket.mjs) · [Offline checks](crypto-trader-skills/research/new-strategies/auction_reopen_capture_checks.py)
 
 </details>
 
@@ -9203,7 +9243,7 @@ At t−60 native close check the same four instruments again, side-aware planned
 Neeche har tracked public research file ki entry hai. Ek hi strategy ke source rule, script, tests aur results ko filename se milaya ja sakta hai. Badi raw files, private account journals aur credentials local rehte hain.
 
 <details>
-<summary>Implementation and verification (528 files)</summary>
+<summary>Implementation and verification (537 files)</summary>
 
 - [absorption.py](crypto-trader-skills/research/new-strategies/absorption.py)
 - [abstention_books.py](crypto-trader-skills/research/new-strategies/abstention_books.py)
@@ -9234,7 +9274,16 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [alt_public.py](crypto-trader-skills/research/new-strategies/alt_public.py)
 - [alt_public_capture.py](crypto-trader-skills/research/new-strategies/alt_public_capture.py)
 - [alt_public_verify.py](crypto-trader-skills/research/new-strategies/alt_public_verify.py)
+- [auction_reopen_capture.py](crypto-trader-skills/research/new-strategies/auction_reopen_capture.py)
+- [auction_reopen_capture_checks.py](crypto-trader-skills/research/new-strategies/auction_reopen_capture_checks.py)
 - [auction_reopen_check.py](crypto-trader-skills/research/new-strategies/auction_reopen_check.py)
+- [auction_reopen_delta.py](crypto-trader-skills/research/new-strategies/auction_reopen_delta.py)
+- [auction_reopen_delta_checks.py](crypto-trader-skills/research/new-strategies/auction_reopen_delta_checks.py)
+- [auction_reopen_detector.py](crypto-trader-skills/research/new-strategies/auction_reopen_detector.py)
+- [auction_reopen_detector_checks.py](crypto-trader-skills/research/new-strategies/auction_reopen_detector_checks.py)
+- [auction_reopen_socket.mjs](crypto-trader-skills/research/new-strategies/auction_reopen_socket.mjs)
+- [auction_reopen_spot.py](crypto-trader-skills/research/new-strategies/auction_reopen_spot.py)
+- [auction_reopen_spot_checks.py](crypto-trader-skills/research/new-strategies/auction_reopen_spot_checks.py)
 - [basis_rules.py](crypto-trader-skills/research/new-strategies/basis_rules.py)
 - [basket_forward.py](crypto-trader-skills/research/new-strategies/basket_forward.py)
 - [basket_lock.py](crypto-trader-skills/research/new-strategies/basket_lock.py)
@@ -10338,7 +10387,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Research notes (360 files)</summary>
+<summary>Research notes (361 files)</summary>
 
 - [abstention_protocol.md](crypto-trader-skills/research/new-strategies/abstention_protocol.md)
 - [account_edge_protocol.md](crypto-trader-skills/research/new-strategies/account_edge_protocol.md)
@@ -10355,6 +10404,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [alt_anchor_readout.md](crypto-trader-skills/research/new-strategies/alt_anchor_readout.md)
 - [alt_public_protocol.md](crypto-trader-skills/research/new-strategies/alt_public_protocol.md)
 - [alt_public_readout.md](crypto-trader-skills/research/new-strategies/alt_public_readout.md)
+- [auction_reopen_capture_operation.md](crypto-trader-skills/research/new-strategies/auction_reopen_capture_operation.md)
 - [auction_reopen_protocol.md](crypto-trader-skills/research/new-strategies/auction_reopen_protocol.md)
 - [auction_reopen_readout.md](crypto-trader-skills/research/new-strategies/auction_reopen_readout.md)
 - [basket-protocol.md](crypto-trader-skills/research/new-strategies/basket-protocol.md)
@@ -10714,8 +10764,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 
 Tracked research code, public results, workbook sources aur workbook audit ke staged Git versions ka combined fingerprint. Kisi tracked source ke content mein change par journal refresh hota hai.
 
-<!-- strategy-evidence-sha256: d23ac57663685ec382bdf68c7497bb80b37f5439a0e206d989e40f77d242972a -->
-SHA-256 · `d23ac57663685ec382bdf68c7497bb80b37f5439a0e206d989e40f77d242972a`
+<!-- strategy-evidence-sha256: 95becbf3380ce178246af2ceb839b533aa59a31321616ed5cd6dfc517dbef121 -->
+SHA-256 · `95becbf3380ce178246af2ceb839b533aa59a31321616ed5cd6dfc517dbef121`
 
 ### Workbook fingerprints
 

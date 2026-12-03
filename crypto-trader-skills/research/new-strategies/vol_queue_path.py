@@ -108,7 +108,7 @@ def after_trigger(symbol,mark,book_rows,ctrl,local_bounds,deadline,side):
     return sorted({D(r[field]) for r in candidates})
 
 
-def one_leg(s,group,books,ctrl,run,begin,end,initial_prices,meta,side):
+def one_leg(s,group,books,ctrl,run,begin,end,initial_prices,meta,side,*,bounds_for_host=None):
     pre=provider_bounds(run["probes"]["entry"],run["start"],begin,True)
     end_bounds=provider_bounds(run["probes"]["exit"],run["start"],end,True)
     start_marks,problems=boundary(group,begin,pre);end_marks,following=boundary(group,end,end_bounds)
@@ -124,7 +124,7 @@ def one_leg(s,group,books,ctrl,run,begin,end,initial_prices,meta,side):
     gaps=[(b["received_ms"]-a["received_ms"]+1,(b["publish_us"]-a["publish_us"])/1000) for a,b in zip(group,group[1:])]
     if any(p<0 for _,p in gaps):problems.add("publication_regression")
     if not gaps or any(max(d,p)>3000 for d,p in gaps):problems.add("mark_gap_over_3s")
-    bounds=lower_at_host(run)
+    bounds=lower_at_host(run) if bounds_for_host is None else bounds_for_host
     uncertain_seq={r["observation_seq"] for r in group if r["publish_us"]>1000*(r["received_ms"]+bounds(r["received_ms"])[0])}
     if uncertain_seq:problems.add("publication_after_earliest_compatible_callback")
     entry_levels={p:levels(p,D(meta[s]["tick_size"]),side) for p in initial_prices}
