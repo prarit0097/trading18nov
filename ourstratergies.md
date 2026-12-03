@@ -2,6 +2,8 @@
 
 **Maqsad:** `stratergies.xlsx` ke historical tests aur `trade1.xlsx` ke actual demo fills se teen naye trading rules banana, phir dekhna ki kya woh alag market periods mein fees, execution costs aur risk ke baad profit repeat kar sakte hain. Ab tak **0/3 strategies** ne yeh Delta demo par prove kiya hai. Market mein har private strategy ka pata lagana mumkin nahi hai. Isliye originality ka record hamare catalogue, dated rules aur implementation ke against hai.
 
+**4 December 2026 · Workbook repeatability aur 2025 coverage ke checks complete.** 617 reference-window passes mein sirf 27 later window par repeat hue. Strategy 5364 ka July production model −$5.2353 tha. August ka ek +$2.2529 demo model same clock ke all-long model ke barabar tha, aur strict throughout-volume mein missing SOL minutes the. Pehle kam-overlap wale do 2025 periods mein eight successful Delta testnet replies aaye par sampled BTCUSD candles zero thin. Ye strategy qualify nahi hui aur nayi historical dates par four-coin result available nahi tha. [Workbook review](crypto-trader-skills/research/new-strategies/runner_tranche_readout.md) · [Coverage pilot](crypto-trader-skills/research/new-strategies/tape_calendar_readout.md)
+
 **4 December 2026 · Aggregate sweep ke dono actual windows close hue.** 20:00:33 aur 20:18:33 UTC decisions aur unke original ten-minute endpoints verify hue. Dono rules ne dono baar abstain kiya. 30,707 consecutive public records aur 80 coin/channel snapshots portable source se reproduce hue. Koi order ya realized P&L nahi tha. Data readiness ke next test mein 4, 5, 7 aur 8 December ko do UTC sessions fix kiye gaye hain. Same four coins ko original decision, entry aur 10-minute deadline par pass hona hoga. Schedule register hua hai, worker abhi launch nahi hua. [Full result](crypto-trader-skills/research/new-strategies/aggregate_sweep_forward_results.json.gz) · [Multi-date protocol](crypto-trader-skills/research/new-strategies/multiday_quotes_protocol.md)
 
 **4 December 2026 · Compound collateral-resale ka source audit complete.** Do public Ethereum providers ke 88 range receipts agree hue. September mein ek WETH sale mili, 9,346.57 USDC ki, jabki threshold $100,000 tha. Required Uniswap pool mein same-transaction swap bhi nahi mila. Zero candidates the, isliye return data aur October mechanism holdout khole bina result save kiya. Raw audit reproduce hua. [Collateral-resale study](crypto-trader-skills/research/new-strategies/collateral_resale_readout.md)
@@ -476,6 +478,12 @@ Demo drawdown is the largest drop from peak cumulative net P&L including the zer
 <summary>Delta demo strategy research · 3 December 2026 IST</summary>
 
 Original file · [campaign-checkpoint.md](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md)
+
+#### December 4 · Narrower workbook shortlist and 2025 coverage pilot completed
+
+The original workbook has 16,002 comparable configurations. Of 617 that pass the reference window by itself, only 27 (4.4%) also pass the later window. Direct adverse valuation leaves 19 configurations across 17 source IDs. The #5364 first partial take-profit transfer offered three July and one August signal. July had zero priced demo baskets and −$5.2353 on three production models. August had +$2.2529 demo and +$2.5570 production, both identical to always long; native SOL also lacked the three-contract threshold in minutes +3 and +6. Independent replay checked the original workbook and costs. No qualification. [Workbook and source event review](crypto-trader-skills/research/new-strategies/runner_tranche_readout.md)
+
+Two candidate 2025 windows had the least identified overlap among the six event calendars and earlier data blocks reviewed. June 30–July 9 and October 6–15 each returned HTTP 200 on one ten-day daily control and three sampled minute days, with zero BTCUSD timestamps across the eight replies. The pilots stopped before any other coins or return calculation. Other unqueried dates remain unknown, and this search is not proof of a global untouched universe. [Coverage pilot and scope](crypto-trader-skills/research/new-strategies/tape_calendar_readout.md)
 
 #### December 4 · Aggregate sweep closed and multi-date quote test registered
 
@@ -5690,6 +5698,40 @@ The independent replay reproduced classifications for the two grids at all 2,160
 </details>
 
 <details>
+<summary>Which workbook winners could afford a short-horizon test?</summary>
+
+Original file · [runner_tranche_readout.md](crypto-trader-skills/research/new-strategies/runner_tranche_readout.md)
+
+The fixed score required 30 closed lots and positive P&L after 1.5× fees and execution allowance. Of 16,002 configurations with both original windows, **617 passed when selected using the reference window alone; 27 of those 617 also passed the later window (4.4%)**. Looking in the opposite order, 143 passed the later window alone and 27 of those 143 passed the reference window (18.9%). Only the reference-to-later ordering follows historical time. These counts include related markets and rules; they measure repeatability of the original screen, not future trading odds. Adverse terminal marks reduced the 27 originals to 19 configurations across 17 distinct IDs. [Terminal mark reconstruction](crypto-trader-skills/research/new-strategies/openlot_readout.md)
+
+Three original mechanisms had directly observable order IDs, a stated timing rule, and an unambiguous earlier test of ten-minute entries. For the affordability comparison we used the original family entry times during November 28–December 1, 2026, with one fresh $136.80 model balance per clock. We required four eligible core coin plans, positive prior activity, three contracts in each entry minute and the opening risk reserve. The counts establish historical model capacity at those clocks. They do not establish fills or positive expected returns.
+
+| Original family and event | Original stressed P&L with adverse terminal marks, reference / later¹ | Native demo ten-minute entry stress net, November 12–18 / November 28–December 2 | Distinct clocks passing four-coin opening checks in four common days |
+|---|---:|---:|---:|
+| 1961, dual-RSI with a 1.5% averaging order | +20,721 / +11,761 | −$8.41 / −$1.32 | 3 / 14 |
+| 5364, Supertrend with a 2% partial profit and remaining lots | +204 / +31 | −$7.90 / −$5.44 | 4 / 17 |
+| 4122, Bollinger re-entry with cancellable stop orders | +176 / +79 | −$5.49 / −$4.64 | 0 / 8 |
+
+¹ These are pooled BTC/ETH results in the original strategy's own size after charging stressed costs and marking outstanding lots at the adverse end-of-segment extreme. Raw dollars are not comparable at a fixed risk. Sources 1961 and 5364 supplied historical affordable entry clocks under the four-coin model. The audit only tested a new event for 5364. [Original native transfer results](crypto-trader-skills/research/new-strategies/openlot_census_results.json.gz) · [Screen and historical capacity calculation](crypto-trader-skills/research/new-strategies/runner_tranche_checks.py)
+
+#### Does the remaining position continue after the first take-profit?
+
+For family 5364, a source signal required a genuine **modeled TP1 exit and an open remainder with the same original entry**. We reconstructed the original strategy on native 15-minute BTC and ETH bars. At each offered clock we reran the broker on a prefix ending five minutes before the planned entry. The separate price test applied three contracts each to BTC, ETH, SOL and XRP. The money below comes from public candle models.
+
+| Fixed transfer dates (UTC) | Signals / scheduled | Venue | Priced baskets / wins | Gross | Fees | Allowance | Net | 1.5× cost net | Reversed net | All-long net |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| July 14–20, 2026 | 3 / 504 | Demo | 0 / 0 | — | — | — | — | — | — | — |
+| July 14–20, 2026 | 3 / 504 | Production | 3 / 0 | −$2.66 | $1.70 | $0.87 | −$5.24 | −$6.52 | +$0.09 | −$3.32 |
+| August 14–20, 2026 | 1 / 504 | Demo | 1 / 1 | +$3.18 | $0.61 | $0.31 | +$2.25 | +$1.79 | −$4.05 | +$2.25 |
+| August 14–20, 2026 | 1 / 504 | Production | 1 / 1 | +$3.46 | $0.60 | $0.30 | +$2.56 | +$2.11 | −$5.90 | +$2.56 |
+
+In July, two native baskets lacked positive prior activity and one lacked sufficient entry-minute size. One August clock lacked a complete source bar; the other 502 unused August clocks had no first partial release. All reported standalone and running-account totals agree in these short blocks. The single August result was a long call confirmed by both native anchors at 15:05 UTC on August 19. It exactly matched staying long on that clock. The production model lost on all three earlier July opportunities. These samples provide no basis to advance this rule to demo execution.
+
+The August native model had all 11 mark observations per coin and sufficient reported trade size at the required entry and modeled exits. SOL reported fewer than three contracts in minutes +3 and +6. A stricter requirement for full trade size throughout would classify the native basket as unobservable. The independent calculation rebuilt source releases from the full lot ledger, reproduced all settled signed bracket prices and cash amounts, and checked each diagnostic endpoint using the original archived minute packs. This is a source-specific historical comparison. Other studies had already used the market dates. No untouched four-coin calendar block was confirmed in the local archive. No orders were submitted. [Frozen protocol](crypto-trader-skills/research/new-strategies/runner_tranche_protocol.md) · [Original event ledgers and results](crypto-trader-skills/research/new-strategies/runner_tranche_results.json.gz) · [Replay](crypto-trader-skills/research/new-strategies/runner_tranche.py) · [Independent verification](crypto-trader-skills/research/new-strategies/runner_tranche_checks.py)
+
+</details>
+
+<details>
 <summary>Earlier-day price movement as a four-coin entry screen</summary>
 
 Original file · [seasonal_room_readout.md](crypto-trader-skills/research/new-strategies/seasonal_room_readout.md)
@@ -5988,7 +6030,7 @@ A calendar-only comparison ranked 271 ten-day intervals from January through Oct
 | Jun 30–Jul 9, 2025 | Jun 30, Jul 5, Jul 9 | 0 | 0 | 0 |
 | Oct 6–15, 2025 | Oct 6, Oct 11, Oct 15 | 0 | 0 | 0 |
 
-All eight calls returned HTTP 200. Their saved SHA-256 digests exactly match the bytes of the successful empty Delta response. The first required market had no eligible minute timestamps in either three-day sample, so the frozen pilot ended without querying the seven other series. The other seven days' minute-level states in each ten-day period remain unobserved. Calendar selection (`tape_calendar_candidates.json`, source note reference) · Frozen pilot (`tape_calendar_pilot_protocol.md`, source note reference) · All eight timestamp-only receipts (`tape_calendar_pilot.json`, source note reference) · Offline pilot verification (`tape_calendar_pilot.py`, source note reference)
+All eight calls returned HTTP 200. Their saved SHA-256 digests exactly match the bytes of the successful empty Delta response. The first required market had no eligible minute timestamps in either three-day sample, so the frozen pilot ended without querying the seven other series. The other seven days' minute-level states in each ten-day period remain unobserved. [Calendar selection](crypto-trader-skills/research/new-strategies/tape_calendar_candidates.json) · [Frozen pilot](crypto-trader-skills/research/new-strategies/tape_calendar_pilot_protocol.md) · [All eight timestamp-only receipts](crypto-trader-skills/research/new-strategies/tape_calendar_pilot.json) · [Offline pilot verification](crypto-trader-skills/research/new-strategies/tape_calendar_pilot.py)
 
 </details>
 
@@ -8331,6 +8373,21 @@ Independent checks must enumerate exact levels from integer grid intervals, vali
 </details>
 
 <details>
+<summary>Do remaining Supertrend lots keep moving after the first profit release?</summary>
+
+Original file · [runner_tranche_protocol.md](crypto-trader-skills/research/new-strategies/runner_tranche_protocol.md)
+
+Registration, before classifying tranche exits or reading matched prices. Family 5364 entered on native 15-minute Supertrend flips and placed partial profit orders at 2%, 5% and 10% of its reference. Catalogue endpoint tests of new entries lost after stress in both comparison weeks. This variant does not enter on a fresh flip. It buys or sells in the same direction as a source position only after its first partial take-profit has actually executed in the unmodified source broker and a portion of the same original position demonstrably remains open. The hypothesis is continuation by the remaining position after an observed 2% move. No transfer of original lot size, buying power or multi-day P&L.
+
+An independent archive audit confirmed July and August 11–20, 2026 UTC native Delta one-minute trade and mark panes for four markets. Matching production data cover the registered :05, :20 and :35 grids; full joint liquid paths on native demo are rare. Use only the first three days of each block for native broker warm-up. Evaluate July 14–20 and August 14–20 at every registered grid time. These are historical transfer dates not used in the original catalogue selection, prior 5364 entry census or 4785 grid study. Different strategies and coverage research already used them. July is the first test. Freeze August at the same time and make no changes using the July result. This is not a genuinely future test.
+
+Use exactly the original pinned source, migrated if previously verified, with its original settings, on BTCUSD and ETHUSD independently. Build native 15-minute bars from complete sequential testnet one-minute observations. Use traded minutes for OHLC where present and disallow broker fills on entirely inactive bars. Reset across missing bar groups. At time t, inspect only the source candle closing at t−5 minutes. Require a native closed lot whose original exit identifier is exactly TP1, remaining exposure at that candle close from the same instrument, entry timestamp, entry ID and sign, no other same-position exit identifier in the candle, and no earlier TP1 on that position. Don't infer a 2% fill from price alone. Exclude ambiguous simultaneous opposing positions, conflicting anchor directions, missing sources and incomplete native broker output. For every provisional signal verify the original replay cut off immediately at the source close. This specifically confirms the remaining exposure before future candles exist. When a later-closed lot is used to screen for preliminary candidates, the prefix witness must show the remainder as an actual native open lot. Count excluded clocks. One qualifying anchor suffices.
+
+Assign the same continuation direction to BTCUSD, ETHUSD, SOLUSD and XRPUSD at three contracts each, with matched opposite and all-long. Run the unchanged four-leg margin and fee-inclusive risk planner, $136.80 cash, 80% margin, $10 per-leg planned loss, $30 per day, and 1% stop / 2% target, ten-minute maximum. Model public testnet and production separately at the exact clock. Preserve missing entry/exit and account suspension. Costs are 5.9 bp fees and 3 bp modeled execution allowance per side, stress 1.5×. Report individual three-contract, size-qualified ten-minute gross and after-cost moves for offered legs only; they do not establish actual funding, quotes or execution. No fifth asset, schedule extension, parameters adjusted after scoring, private account action or duplicate archive downloads.
+
+</details>
+
+<details>
 <summary>Fee room at the same UTC minute on earlier days</summary>
 
 Original file · [seasonal_room_protocol.md](crypto-trader-skills/research/new-strategies/seasonal_room_protocol.md)
@@ -8407,6 +8464,17 @@ Original file · [sweep_depth_phase_protocol.md](crypto-trader-skills/research/n
 The already inspected December 3 19:08 and 19:20 native depth windows showed all 80 flexible four-coin opportunities in UTC seconds congruent to 3 or 4 modulo 5. These observations establish the phase hypothesis. The fixed BTC/ETH/SOL/XRP roster gave zero opportunities. The broad IOC and risk checks from the registered depth study are used unchanged. This is a quote-readiness pattern, with no inference yet about positive market movement or fills.
 
 Use exactly two further segments on the same public stream on December 3, bounded by [19:25:00, 19:26:00) and [19:28:00, 19:29:00) UTC. The sole primary comparison is flexible risk-feasible seconds at phases 3/4 against phases 0/1/2. Record the fixed roster, quote sets and other failure gates as before. No backfilling seconds with invalid clock evidence. Capture one independent pair of UTC probes before the first segment and apply the existing 500 ppm drift allowance. If the original depth stream terminates or timing proof fails, report missing. Classify these two segments as prospective same-session verification only. No change to the original 19:30:30 depth endpoint and no account orders.
+
+</details>
+
+<details>
+<summary>Availability pilot for the two low-overlap older windows</summary>
+
+Original file · [tape_calendar_pilot_protocol.md](crypto-trader-skills/research/new-strategies/tape_calendar_pilot_protocol.md)
+
+Selection is frozen in tape_calendar_candidates.json before checking any market response. Run June 30–July 9 and October 6–15, 2025 inclusive UTC. Keep both windows whether available or missing. This is coverage only.
+
+For each interval use the unauthenticated India testnet candles API. Query BTCUSD daily traded-candle timestamps across all ten dates and one full UTC day of BTCUSD one-minute timestamps on day 1, day 6 and day 10. Use the exact inclusive second immediately before midnight as the request end. These six minute controls and two daily controls determine whether more calls are warranted. If all BTC replies for a window succeed with no timestamps, stop there. If a minute control has data, check the first such date's full one-minute BTC/ETH/SOL/XRP trade and mark coverage, reusing the BTC reply. If only the daily series positively identifies a date outside the three probes, make the same minute check on its earliest positive date first. Treat a response failure as unknown, and perform one bounded retry on recoverable HTTP/network errors. Never infer missing 1m rows on the seven unsampled days solely from a missing daily candle. Save original response digest, source URL, retrieval UTC, status, counts and timestamp offsets. Inspect no price returns or P&L. No account calls.
 
 </details>
 
@@ -8567,7 +8635,7 @@ At t−60 native close check the same four instruments again, side-aware planned
 Neeche har tracked public research file ki entry hai. Ek hi strategy ke source rule, script, tests aur results ko filename se milaya ja sakta hai. Badi raw files, private account journals aur credentials local rehte hain.
 
 <details>
-<summary>Implementation and verification (500 files)</summary>
+<summary>Implementation and verification (504 files)</summary>
 
 - [absorption.py](crypto-trader-skills/research/new-strategies/absorption.py)
 - [abstention_books.py](crypto-trader-skills/research/new-strategies/abstention_books.py)
@@ -9018,6 +9086,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [round9_verify.py](crypto-trader-skills/research/new-strategies/round9_verify.py)
 - [round_price.py](crypto-trader-skills/research/new-strategies/round_price.py)
 - [round_price_checks.py](crypto-trader-skills/research/new-strategies/round_price_checks.py)
+- [runner_tranche.py](crypto-trader-skills/research/new-strategies/runner_tranche.py)
+- [runner_tranche_checks.py](crypto-trader-skills/research/new-strategies/runner_tranche_checks.py)
 - [seasonal_room.py](crypto-trader-skills/research/new-strategies/seasonal_room.py)
 - [seasonal_room_checks.py](crypto-trader-skills/research/new-strategies/seasonal_room_checks.py)
 - [seasonal_room_transfer.py](crypto-trader-skills/research/new-strategies/seasonal_room_transfer.py)
@@ -9036,7 +9106,9 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [sweep_depletion_socket.mjs](crypto-trader-skills/research/new-strategies/sweep_depletion_socket.mjs)
 - [sweep_depth_operational_room.py](crypto-trader-skills/research/new-strategies/sweep_depth_operational_room.py)
 - [sweep_depth_phase_replay.py](crypto-trader-skills/research/new-strategies/sweep_depth_phase_replay.py)
+- [tape_calendar_candidates.py](crypto-trader-skills/research/new-strategies/tape_calendar_candidates.py)
 - [tape_calendar_coverage.py](crypto-trader-skills/research/new-strategies/tape_calendar_coverage.py)
+- [tape_calendar_pilot.py](crypto-trader-skills/research/new-strategies/tape_calendar_pilot.py)
 - [tape_calendar_receipts.py](crypto-trader-skills/research/new-strategies/tape_calendar_receipts.py)
 - [time_calibration.mjs](crypto-trader-skills/research/new-strategies/time_calibration.mjs)
 - [time_calibration_verify.py](crypto-trader-skills/research/new-strategies/time_calibration_verify.py)
@@ -9073,7 +9145,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Registered schedules, public observations and results (577 files)</summary>
+<summary>Registered schedules, public observations and results (580 files)</summary>
 
 - [.gitattributes](crypto-trader-skills/research/new-strategies/.gitattributes)
 - [abstention_inputs.json.gz](crypto-trader-skills/research/new-strategies/abstention_inputs.json.gz)
@@ -9568,6 +9640,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [round9-delta.json.gz](crypto-trader-skills/research/new-strategies/round9-delta.json.gz)
 - [round9-results.json](crypto-trader-skills/research/new-strategies/round9-results.json)
 - [round_price_results.json.gz](crypto-trader-skills/research/new-strategies/round_price_results.json.gz)
+- [runner_tranche_results.json.gz](crypto-trader-skills/research/new-strategies/runner_tranche_results.json.gz)
 - [seasonal_room_07_demo.json.gz](crypto-trader-skills/research/new-strategies/seasonal_room_07_demo.json.gz)
 - [seasonal_room_07_features.json.gz](crypto-trader-skills/research/new-strategies/seasonal_room_07_features.json.gz)
 - [seasonal_room_07_production.json.gz](crypto-trader-skills/research/new-strategies/seasonal_room_07_production.json.gz)
@@ -9609,7 +9682,9 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [sweep_depth_phase_registration.json](crypto-trader-skills/research/new-strategies/sweep_depth_phase_registration.json)
 - [sweep_depth_phase_result_1.json.gz](crypto-trader-skills/research/new-strategies/sweep_depth_phase_result_1.json.gz)
 - [sweep_depth_phase_result_2.json.gz](crypto-trader-skills/research/new-strategies/sweep_depth_phase_result_2.json.gz)
+- [tape_calendar_candidates.json](crypto-trader-skills/research/new-strategies/tape_calendar_candidates.json)
 - [tape_calendar_coverage.json](crypto-trader-skills/research/new-strategies/tape_calendar_coverage.json)
+- [tape_calendar_pilot.json](crypto-trader-skills/research/new-strategies/tape_calendar_pilot.json)
 - [tape_calendar_receipts.json.gz](crypto-trader-skills/research/new-strategies/tape_calendar_receipts.json.gz)
 - [time_calibration_sample.json](crypto-trader-skills/research/new-strategies/time_calibration_sample.json)
 - [treasury_demand_auctions.json.gz](crypto-trader-skills/research/new-strategies/treasury_demand_auctions.json.gz)
@@ -9656,7 +9731,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Research notes (336 files)</summary>
+<summary>Research notes (339 files)</summary>
 
 - [abstention_protocol.md](crypto-trader-skills/research/new-strategies/abstention_protocol.md)
 - [account_edge_protocol.md](crypto-trader-skills/research/new-strategies/account_edge_protocol.md)
@@ -9958,6 +10033,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [round9-report.md](crypto-trader-skills/research/new-strategies/round9-report.md)
 - [round_price_protocol.md](crypto-trader-skills/research/new-strategies/round_price_protocol.md)
 - [round_price_readout.md](crypto-trader-skills/research/new-strategies/round_price_readout.md)
+- [runner_tranche_protocol.md](crypto-trader-skills/research/new-strategies/runner_tranche_protocol.md)
+- [runner_tranche_readout.md](crypto-trader-skills/research/new-strategies/runner_tranche_readout.md)
 - [seasonal_room_protocol.md](crypto-trader-skills/research/new-strategies/seasonal_room_protocol.md)
 - [seasonal_room_readout.md](crypto-trader-skills/research/new-strategies/seasonal_room_readout.md)
 - [seasonal_room_transfer_protocol.md](crypto-trader-skills/research/new-strategies/seasonal_room_transfer_protocol.md)
@@ -9972,6 +10049,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [sweep_depletion_readout.md](crypto-trader-skills/research/new-strategies/sweep_depletion_readout.md)
 - [sweep_depth_phase_protocol.md](crypto-trader-skills/research/new-strategies/sweep_depth_phase_protocol.md)
 - [sweep_depth_phase_readout.md](crypto-trader-skills/research/new-strategies/sweep_depth_phase_readout.md)
+- [tape_calendar_pilot_protocol.md](crypto-trader-skills/research/new-strategies/tape_calendar_pilot_protocol.md)
 - [tape_calendar_readout.md](crypto-trader-skills/research/new-strategies/tape_calendar_readout.md)
 - [time_calibration_report.md](crypto-trader-skills/research/new-strategies/time_calibration_report.md)
 - [treasury_demand_protocol.md](crypto-trader-skills/research/new-strategies/treasury_demand_protocol.md)
@@ -10008,8 +10086,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 
 Tracked research code, public results, workbook sources aur workbook audit ke staged Git versions ka combined fingerprint. Kisi tracked source ke content mein change par journal refresh hota hai.
 
-<!-- strategy-evidence-sha256: eff5e563590bca38a3fb72b07754db9dc64bd940abb13ab9656e79dc1bd2d167 -->
-SHA-256 · `eff5e563590bca38a3fb72b07754db9dc64bd940abb13ab9656e79dc1bd2d167`
+<!-- strategy-evidence-sha256: 7ac74ab2df6316563fe2cf4cfbd3f506af1afee18c41043a9b24993654d0a0a5 -->
+SHA-256 · `7ac74ab2df6316563fe2cf4cfbd3f506af1afee18c41043a9b24993654d0a0a5`
 
 ### Workbook fingerprints
 

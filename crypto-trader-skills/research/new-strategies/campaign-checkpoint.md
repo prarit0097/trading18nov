@@ -1,5 +1,11 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · Narrower workbook shortlist and 2025 coverage pilot completed
+
+The original workbook has 16,002 comparable configurations. Of 617 that pass the reference window by itself, only 27 (4.4%) also pass the later window. Direct adverse valuation leaves 19 configurations across 17 source IDs. The #5364 first partial take-profit transfer offered three July and one August signal. July had zero priced demo baskets and −$5.2353 on three production models. August had +$2.2529 demo and +$2.5570 production, both identical to always long; native SOL also lacked the three-contract threshold in minutes +3 and +6. Independent replay checked the original workbook and costs. No qualification. [Workbook and source event review](runner_tranche_readout.md)
+
+Two candidate 2025 windows had the least identified overlap among the six event calendars and earlier data blocks reviewed. June 30–July 9 and October 6–15 each returned HTTP 200 on one ten-day daily control and three sampled minute days, with zero BTCUSD timestamps across the eight replies. The pilots stopped before any other coins or return calculation. Other unqueried dates remain unknown, and this search is not proof of a global untouched universe. [Coverage pilot and scope](tape_calendar_readout.md)
+
 ## December 4 · Aggregate sweep closed and multi-date quote test registered
 
 The 20:00:33 and 20:18:33 UTC forward windows both preserved their original decisions and ten-minute endpoints. The second endpoint was observed at 20:28:33 UTC. Both rules abstained at both entry clocks. There were zero live orders and no realized P&L. The socket ended at its planned deadline with 30,707 consecutive public records, and the launcher returned 0. The portable source and raw wire checks reproduced 80 coin/channel snapshots across the two windows, along with both original seals, product terms and the earlier benchmark pin. No capture worker remains. [Full results](aggregate_sweep_forward_results.json.gz) · [Public archived stream](aggregate_sweep_forward_wire.jsonl.gz) · [Independent replay](aggregate_sweep_forward_audit.py)
