@@ -1,5 +1,11 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · Three new candidate rules frozen before evaluation
+
+[Displayed-depth depletion](sweep_depletion_protocol.md) uses native book ladders to estimate whether removed displayed volume leaves enough executable price movement after costs. Its public stream started before the scheduled 19:08:30 and 19:20:30 UTC entries on December 3. [Exact conditional runs](market_runs_protocol.md) tests persistence or reversal from the ordering of the last 24 market returns, with December 3 19:15 and 19:35 UTC forward clocks. Independent enumeration checked the runs distribution for every sign balance across 4–24 bars, including exhaustive enumeration through 15 bars. On a balanced 24-bar path, the inclusive 2.5% thresholds are at most 7 or at least 19 runs. [Source consensus](census_forecast_protocol.md) tests whether the agreement of original strategy families predicts enough signed movement to clear stressed costs, with December 3 19:20, 19:35 and 20:05 UTC forward clocks.
+
+The registrations fix dates, source timing, costs and controls. They are evidence of a frozen experiment only. Verify before-entry seals before claiming a forward observation. A fresh authenticated read showed zero open positions and zero open or pending orders on Delta India testnet. Existing expired pilot holds remain. At registration the weekly reserve was 71% remaining and the five-hour reading was unavailable.
+
 ## December 4 · Goal active and cost breakdown verified
 
 Resume verified Active. Weekly allowance was 71% remaining and five-hour allowance was unavailable. Three independent research lanes were assigned, covering actionable depth, predicted move versus costs, and market regimes. The [cost breakdown](openlot_cost_readout.md) reconstructed 738 matched Delta testnet and production outcomes. On testnet 177 of 362 positive gross cases went flat or negative after modeled costs. Only 185 of 738 remained net positive. BTC's earlier sample had negative gross and needs a direction check as well as a cost gate. ETH accounted for 122 of the 132 missing testnet matches. The next experiments will keep the matched baselines and explicit missing-result counts. Current qualification is 0/3.
