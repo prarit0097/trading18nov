@@ -21,9 +21,15 @@ def listing(start, end):
     if dest.exists():
         doc = json.loads(dest.read_bytes())
     else:
-        for attempt in range(3):
+        for attempt in range(4):
             try:
                 r = requests.get(API,params=params,timeout=16)
+                if r.status_code == 429 and attempt < 3:
+                    retry = r.headers.get("Retry-After", "")
+                    wait = int(retry) if retry.isdigit() else 15 * (attempt + 1)
+                    print("Indexer rate limit; retry after", wait, "seconds", flush=True)
+                    time.sleep(max(1, wait))
+                    continue
                 r.raise_for_status()
                 doc = r.json()
                 assert (doc["status"], doc["message"]) in (("1","OK"),("0","No logs found"))
@@ -31,7 +37,7 @@ def listing(start, end):
                 dest.write_bytes(canonical(doc))
                 break
             except requests.RequestException:
-                if attempt == 2:
+                if attempt == 3:
                     raise
                 time.sleep(attempt+1)
     if len(doc["result"]) >= 1000:
@@ -77,17 +83,16 @@ def capture():
         first,last = chain.bound(times[0]-1200,final),chain.bound(times[-1]-300,final)
         lo,hi=first["at"]["n"],last["at"]["n"]-1
         pages=[];events=[];identities=set()
-        for start in range(lo,hi+1,16000):
-            for a,b,doc in listing(start,min(start+15999,hi)):
-                logs=doc["result"]
-                pages.append(dict(start=a,end=b,count=len(logs),sha256=digest(doc)))
-                for log in logs:
-                    key=(int(log["blockNumber"],16),int(log["logIndex"],16))
-                    assert a<=key[0]<=b and key not in identities
-                    identities.add(key)
-                    chosen=event(chain,log)
-                    if chosen is not None:
-                        events.append(chosen)
+        for a,b,doc in listing(lo,hi):
+            logs=doc["result"]
+            pages.append(dict(start=a,end=b,count=len(logs),sha256=digest(doc)))
+            for log in logs:
+                key=(int(log["blockNumber"],16),int(log["logIndex"],16))
+                assert a<=key[0]<=b and key not in identities
+                identities.add(key)
+                chosen=event(chain,log)
+                if chosen is not None:
+                    events.append(chosen)
         assert pages[0]["start"]==lo and pages[-1]["end"]==hi
         assert all(a["end"]+1==b["start"] for a,b in zip(pages,pages[1:]))
         out["blocks"][label]=dict(first=first,last=last,ranges=pages,all_logs=len(identities),

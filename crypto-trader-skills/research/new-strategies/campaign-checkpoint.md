@@ -1,5 +1,16 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## Paused by the owner on December 3 at 06:55 UTC
+
+All research workers and scheduled launchers stopped by 06:56:24 UTC. A subsequent authenticated read of Delta India testnet showed zero open positions and zero pending/open orders. No account order or new trading return belongs to this checkpoint. Current validated strategies **0 of 3**.
+
+- The fixed-grid Aave study independently matched 130 events across two sources, including the receipts and confirmation clocks for 23 eligible logs. Both Delta venues vetoed the only historical proposal. Across the two later evaluation periods there were zero qualifying signals. [Results and source receipts](lending_liquidation_readout.md)
+- All 36 original R6 observations failed the movement hurdle. Of 97 stale quotes, 92 were stale at receipt. The controller audit passed 61 tests. The owner pause takes precedence over all schedules in earlier notes. [Readiness audit](r6_handoff_readiness_readout.md)
+- At 06:35 the strategy abstained on XRP volume. Six of eleven supplementary clock rounds completed before a recording error. The later 07:05 original quote witness and replacement clock worker were stopped before their recording. The London native launcher stopped before any of its 18 slots. The fixed-grid residual snapshot finishes at 9/132 observations; eight produced no signal and one lacked a decision. Its 123 future times in the snapshot were scheduled, with the worker now stopped. [Timing](vol_clock_readout.md) · [London terminal record](r6_london_native_pause.json)
+- The 16-tab research workbook contains the completed cross-venue forecast and BTC round-price comparisons. Later chain, R6 and pause evidence are in the linked reports and original files. The account ledger records only actual fills. [Workbook](strategy-research.xlsx)
+- The separate September–October event-driven test has a frozen specification and an unexecuted, incomplete acquisition script. On explicit resume, bind its protocol digest and verify the month-start confirmation prefix before starting collection. Recheck quota and testnet state before any new forward registration. Previously missed slots remain unobserved. [New study](event_lending_protocol.md)
+
+
 The target is three independently constructed strategies with repeatable, after-cost performance on the Delta demo account. The first nine research rounds evaluated 21 rules or policies. Later tests below cover additional candidates and their controls. As of December 3 at 03:55 UTC, the campaign has qualified zero of three strategies. The latest completed 18-decision account window produced no fills. The most recent research workbook includes both the catalogue vote and the relative-market-response comparison. The project defines originality by its dated rule, source code and comparison with the studied catalogue. Unpublished strategies and all possible market rules cannot be enumerated. An observed win rate is sample evidence; any claim about future profitability needs new observations.
 
 ## What the experiments establish

@@ -7,7 +7,7 @@ The 06:05 UTC discovery pairs a previously recorded direction with an entry meth
 | [06:05:00](vol_queue_1796277900_results.json) | discovery | SSSS | 06:05:38 / 06:15:38 | +2.87880 | +0.50180 | +0.25515 | +2.12184 | +1.74336 |
 | [06:20:00](vol_queue_1796278800_results.json) | confirmation | SSSS | 06:20:33 / 06:30:33 | Unpriced | Unpriced | Unpriced | Unpriced | Unpriced |
 | [06:35:00](vol_queue_1796279700_results.json) | confirmation | unknown | 06:35:33 / 06:45:33 | Unpriced | Unpriced | Unpriced | Unpriced | Unpriced |
-| 07:05:00 | Confirmation | Pending | — | — | — | — | — | — |
+| 07:05:00 | Confirmation | Owner paused before capture; unobserved | — | — | — | — | — | — |
 
 Each price interval includes the relevant contract multipliers, three contracts per product, full quoted spread and estimated per-side expenses. For a missing or rejected basket the result remains unpriced. The base and stress columns retain observed-price uncertainty where applicable. Book data do not establish execution or an exchange-internal protective trigger.
 
