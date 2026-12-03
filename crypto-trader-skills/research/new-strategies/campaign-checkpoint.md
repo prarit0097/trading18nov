@@ -1,5 +1,11 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 3, 17:13 UTC · Resume and London benchmark-clock experiment
+
+The owner resumed the goal at 17:07 UTC. Weekly quota was 82% remaining, five-hour usage unavailable. Two authenticated India testnet reads found zero positions and zero pending/open orders. The elapsed 16:25 pilot was never enrolled. Both original calendar observers resumed their established on-disk journals; missed readings during the pause remain missing. Two new prospective public market tests are registered for 17:20 and 17:40 UTC. Their results remain pending at this checkpoint. Research qualification remains 0 of 3.
+
+The [London clock study](london_fix_readout.md) independently reproduced 92 dates, 184 decision times and 1,020 original Delta candle responses. On historical production prices 33 completed standalone baskets returned −$25.46 after costs. Neither evaluation month had a settled demo basket. No order arose from this test.
+
 ## Owner pause on December 3 at 15:41 UTC (21:11 IST)
 
 The goal is paused at the owner's request with **0 of 3** strategies showing repeatable after-cost profitability on Delta India testnet. Authenticated post-stop reads found zero margined positions and zero pending/open orders. The resumed session generated zero new account trades. The two older campaign entry holds and three study-specific entry holds were checked locally. All identified campaign workers, child recorders and waiting launchers stopped. Weekly quota had 83% remaining; the five-hour reading was unavailable.

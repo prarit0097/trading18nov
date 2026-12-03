@@ -2,6 +2,10 @@
 
 **Maqsad:** `stratergies.xlsx` ke historical tests aur `trade1.xlsx` ke actual demo fills se teen naye trading rules banana, phir dekhna ki kya woh alag market periods mein fees, execution costs aur risk ke baad profit repeat kar sakte hain. Ab tak **0/3 strategies** ne yeh Delta demo par prove kiya hai. Market mein har private strategy ka pata lagana mumkin nahi hai. Isliye originality ka record hamare catalogue, dated rules aur implementation ke against hai.
 
+**Resume · 3 December 2026, 17:07–17:13 UTC (22:37–22:43 IST).** Goal active hai. Authenticated Delta India testnet par 0 positions aur 0 pending/open orders verify hue. Pichhla 16:25 pilot bina order expire ho gaya. Dono purane public observers apne saved records se dobara chal rahe hain. Naye 17:20 aur 17:40 UTC tests ke rules pehle fix hue. Weekly quota resume par 82% bacha tha; five-hour reading available nahi thi.
+
+London ke 16:00 reference window ke baad BTC aur ETH ka move reverse hone ki strategy ko 92 dates par check kiya. 34 signals aaye. Production prices par 33 complete four-coin simulations mein 4 wins aur fees/drag ke baad −$25.46 tha. Delta testnet history ne zero complete baskets diye. Demo account par is rule ko trade karne layak evidence nahi mila. [Source, controls aur verification](crypto-trader-skills/research/new-strategies/london_fix_readout.md)
+
 **Owner pause · 3 December 2026, 15:41 UTC (21:11 IST).** Goal paused hai. Sabhi campaign collectors aur scheduled launchers band mile. Delta India testnet ke authenticated check mein 0 open positions aur 0 pending/open orders the. Is session se koi naya demo fill ya realized P&L nahi aaya. **3 mein se 0 strategies** ne ab tak demo par fees ke baad repeatable profit prove kiya hai. Isliye trade1.xlsx mein quote estimates ki entry nahi bani. Research workbook ke 18 tabs ka pichhla verified version saved hai.
 
 15:25 UTC ka four-coin mark signal BTC/ETH/XRP long aur SOL short tha. Delayed entry se 10 minute baad public bids/asks par **−$4.31 modeled net**, higher costs par **−$4.68**. Usi entry aur exit par all-long comparison +$1.01 base tha. BTC spread aur protective target dono ki wajah se koi exchange order nahi gaya. Alag original all-long test ka time alag tha (+45 seconds). Uska public estimate +$0.73 net, +$0.36 stressed tha; asli entry stale quotes par reject hui. 15:40 ki adhuri recording mein 3,739 messages aur 20 decisions bache hain. Exit aur final P&L unknown hain. [Mark test](crypto-trader-skills/research/new-strategies/mark_frontier_forward_readout.md) · [Spread aur protection](crypto-trader-skills/research/new-strategies/frontier_cap_screen_readout.md) · [Price movement ka breakdown](crypto-trader-skills/research/new-strategies/gap_attribution_readout.md)
@@ -354,6 +358,12 @@ Demo drawdown is the largest drop from peak cumulative net P&L including the zer
 <summary>Delta demo strategy research · 3 December 2026 IST</summary>
 
 Original file · [campaign-checkpoint.md](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md)
+
+#### December 3, 17:13 UTC · Resume and London benchmark-clock experiment
+
+The owner resumed the goal at 17:07 UTC. Weekly quota was 82% remaining, five-hour usage unavailable. Two authenticated India testnet reads found zero positions and zero pending/open orders. The elapsed 16:25 pilot was never enrolled. Both original calendar observers resumed their established on-disk journals; missed readings during the pause remain missing. Two new prospective public market tests are registered for 17:20 and 17:40 UTC. Their results remain pending at this checkpoint. Research qualification remains 0 of 3.
+
+The [London clock study](crypto-trader-skills/research/new-strategies/london_fix_readout.md) independently reproduced 92 dates, 184 decision times and 1,020 original Delta candle responses. On historical production prices 33 completed standalone baskets returned −$25.46 after costs. Neither evaluation month had a settled demo basket. No order arose from this test.
 
 #### Owner pause on December 3 at 15:41 UTC (21:11 IST)
 
@@ -2305,6 +2315,25 @@ The recorder keeps the original wire text and SHA-256, each original child objec
 Only finalized five-minute gzip chunks enter the offline comparison. It verifies compressed and expanded hashes, row counts, consecutive local sequence and correspondence between each liquidation and its original frame. A Bybit item must be fresh, unambiguous, within an acknowledged connection and accompanied by recent liveness evidence. At its local receipt clock, the comparison takes the most recently received Delta quote for each mapped coin with open bid/ask depth, continuous stream history and receipt, exchange and publication ages within three seconds. A cross-process same-millisecond receipt tie is indeterminate. The result distinguishes same-symbol matches, complete four-coin books and explicit causes of missing matches. It records observations only. [Recorder](crypto-trader-skills/research/new-strategies/liquidation_tape.mjs) · [Public tape comparison](crypto-trader-skills/research/new-strategies/liquidation_joint.py)
 
 Local evidence paths are `F:/Trade-research-scratch/triad-forward/bybit-liquidation/run-1796245063592-11632` and `F:/Trade-research-scratch/triad-forward/microtape/run-1796243599657-3008`. For a new checkpoint, run `python -B liquidation_joint.py BYBIT_RUN DELTA_RUN OUTPUT.json` against those directories. Run `node liquidation_tape_checks.mjs` and `python -B liquidation_joint_checks.py` for offline checks. [Decoder checks](crypto-trader-skills/research/new-strategies/liquidation_tape_checks.mjs) · [Freshness and continuity checks](crypto-trader-skills/research/new-strategies/liquidation_joint_checks.py)
+
+</details>
+
+<details>
+<summary>London closing displacement did not recover its costs</summary>
+
+Original file · [london_fix_readout.md](crypto-trader-skills/research/new-strategies/london_fix_readout.md)
+
+Across 92 dates BTC and ETH closed far enough from their respective final-hour averages, and in the same direction, on 34 dates. Selling joint strength or buying joint weakness at 16:05 London produced **4 winners in 33 independently priced historical production baskets**. Gross movement also worked against the rule on average in the equal-weight futures reference in each month. Delta testnet history provided zero complete baskets. No real or demo order was placed.
+
+| Month | Dates | Fix signals | USD-M reference net wins, mean net basis points | Earlier-clock reference net wins, mean net basis points | Historical Delta production, independent four-coin baskets | Stressed net USD |
+|---|---:|---:|---|---|---|---:|
+| May, development | 31 | 7 | 1/7, −22.84 | 2/10, −15.02 | 1/7 wins, −$6.67 net | −8.94 |
+| September, evaluation | 30 | 15 | 2/15, −25.76 | 3/12, −19.72 | 2/14 wins, −$11.12 net | −15.45 |
+| October, evaluation | 31 | 12 | 1/12, −19.15 | 3/14, −28.15 | 1/12 wins, −$7.67 net | −11.44 |
+
+Production calculations used three contracts per leg, choosing four eligible coins from five. Each standalone observation starts with the same $136.80 model balance. In a sequential account September priced nine baskets for −$6.40 before subsequent availability restrictions. Adding independent opportunity estimates across periods does not give one funded account balance. Same-clock reversed signs also lost in each standalone production block. The earlier-clock group has different signal dates; it tests timing specificity without providing a paired causal estimate. Both reference comparisons include fees and execution drag.
+
+Independent replay checked 18 source ZIP checksums and 1,020 raw Delta responses. It reconstructed every anchor feature and clock, including the UK autumn daylight-saving change, joined only earlier bars, independently repriced the original two futures endpoints, and reconciled all Delta roster, order direction, fees, cash and matched control calculations. Reference prices measure public futures bars; exact execution would need a contemporary tradable book and fills. September and October were historically reused elsewhere. **Retire this version.** [Frozen source and workbook rationale](crypto-trader-skills/research/new-strategies/london_fix_protocol.md) · [Independent checks](crypto-trader-skills/research/new-strategies/london_fix_checks.py)
 
 </details>
 
@@ -5774,6 +5803,21 @@ Record every qualifying decision, rejection reason, number of modeled closes and
 </details>
 
 <details>
+<summary>Does a shared BTC and ETH closing displacement fade after the London reference window?</summary>
+
+Original file · [london_fix_protocol.md](crypto-trader-skills/research/new-strategies/london_fix_protocol.md)
+
+The CME CF Bitcoin and Ether USD reference rates use a one-hour London observation ending at 16:00, split into twelve five-minute parts. This study borrows the clock only. Its Binance USDT spot closes supply a single-exchange proxy, independent of official index values, constituent venue medians or individual fund flows. A common end-of-window displacement might reverse when benchmark-related trading finishes. [Administrator methodology](https://docs.cfbenchmarks.com/CME%20CF%20Reference%20Rates%20Methodology.pdf) · [CME Ether explanation](https://www.cmegroup.com/education/courses/introduction-to-cryptocurrency-futures/ether/cme-cf-ether-reference-rate-real-time-index)
+
+Freeze before joining this rule to outcomes. Use every calendar day of May 2026 for development, September and October for evaluation in that chronological order. These months appeared elsewhere in the project; they test a newly fixed rule on historical data. Include weekends. On Europe/London local time, read the twelve completed five-minute BTCUSDT and ETHUSDT spot bars starting from 15:00 through 15:55. Require all 12 per anchor to have positive quote turnover. Per coin measure the final close divided by the arithmetic mean of these twelve closes minus one. If both displacements are at least +17.8 basis points, sell the basket. If both are at or below −17.8 basis points, buy it. Otherwise abstain. Wait until 16:05 to enter. Measure exit at 16:15. The five-minute delay is an embargo and keeps the ten-minute position away from hourly funding. Fix an identical shifted-clock placebo at 14:00–15:00 London with entry 15:05 and exit 15:15, on every date independently. Do not tune the clock, sign, months or threshold.
+
+The two workbooks motivated a time-limited reversal with an explicit move hurdle: 193 historical demo WAIT entries, 42 gross winners lost after charges, and zero repeat after-cost winners among the 13 comparable five-minute directional strategies. The original always-long and reversed directions at the same clocks are comparisons. For both clock groups independently measure equal-notional ten-minute reference returns on BTC/ETH/SOL/XRP USD-M bar opens, subtracting 5.9 bp fees and 3 bp additional execution drag per side, then stress at 1.5×. Report counts, net win rate, mean after-cost basis points and best/worst dates. No conversion from these basis points to demo account profit. [Workbook audit and input sheets](crypto-trader-skills/research/workbook-analysis-2026-12-03.md)
+
+For all 16:05 offers, run the existing five-coin roster/four-leg planner on original Delta testnet and production history with three contracts each, $136.80 reference capital, combined margin at most 80%, leverage at most 5×, $10 fee-inclusive risk per leg and $30 IST daily loss. Preserve 1% mark stop/2% target, actual eligible trade bars, ten-minute cap, missing exits and suspended simulated accounts. Compare same-clock opposite and always-long. Require at least five complete baskets on distinct dates per evaluation month on each venue, positive net at both cost settings with superiority over same-clock controls and evidence of an advantage over the shifted clock before any prospective qualification. A held-out historical pass would still need independently observed Delta demo fills. Keep all denominators and failure states.
+
+</details>
+
+<details>
 <summary>Simultaneous native mark publications and executable books</summary>
 
 Original file · [mark_book_window_protocol.md](crypto-trader-skills/research/new-strategies/mark_book_window_protocol.md)
@@ -6793,7 +6837,7 @@ At t−60 native close check the same four instruments again, side-aware planned
 Neeche har tracked public research file ki entry hai. Ek hi strategy ke source rule, script, tests aur results ko filename se milaya ja sakta hai. Badi raw files, private account journals aur credentials local rehte hain.
 
 <details>
-<summary>Implementation and verification (401 files)</summary>
+<summary>Implementation and verification (403 files)</summary>
 
 - [absorption.py](crypto-trader-skills/research/new-strategies/absorption.py)
 - [abstention_books.py](crypto-trader-skills/research/new-strategies/abstention_books.py)
@@ -6971,6 +7015,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [liquidation_tape.mjs](crypto-trader-skills/research/new-strategies/liquidation_tape.mjs)
 - [liquidation_tape_checks.mjs](crypto-trader-skills/research/new-strategies/liquidation_tape_checks.mjs)
 - [live_review.py](crypto-trader-skills/research/new-strategies/live_review.py)
+- [london_fix.py](crypto-trader-skills/research/new-strategies/london_fix.py)
+- [london_fix_checks.py](crypto-trader-skills/research/new-strategies/london_fix_checks.py)
 - [mark_book_window.py](crypto-trader-skills/research/new-strategies/mark_book_window.py)
 - [mark_book_window_checks.py](crypto-trader-skills/research/new-strategies/mark_book_window_checks.py)
 - [mark_convergence.py](crypto-trader-skills/research/new-strategies/mark_convergence.py)
@@ -7200,7 +7246,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Registered schedules, public observations and results (456 files)</summary>
+<summary>Registered schedules, public observations and results (468 files)</summary>
 
 - [.gitattributes](crypto-trader-skills/research/new-strategies/.gitattributes)
 - [abstention_inputs.json.gz](crypto-trader-skills/research/new-strategies/abstention_inputs.json.gz)
@@ -7399,6 +7445,18 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [lending_liquidation_rpc_ranges.json](crypto-trader-skills/research/new-strategies/lending_liquidation_rpc_ranges.json)
 - [liquidation-first.json](crypto-trader-skills/research/new-strategies/liquidation-first.json)
 - [liquidation_second.json](crypto-trader-skills/research/new-strategies/liquidation_second.json)
+- [london_fix_market_05.json.gz](crypto-trader-skills/research/new-strategies/london_fix_market_05.json.gz)
+- [london_fix_market_09.json.gz](crypto-trader-skills/research/new-strategies/london_fix_market_09.json.gz)
+- [london_fix_market_10.json.gz](crypto-trader-skills/research/new-strategies/london_fix_market_10.json.gz)
+- [london_fix_proxy_05.json.gz](crypto-trader-skills/research/new-strategies/london_fix_proxy_05.json.gz)
+- [london_fix_proxy_09.json.gz](crypto-trader-skills/research/new-strategies/london_fix_proxy_09.json.gz)
+- [london_fix_proxy_10.json.gz](crypto-trader-skills/research/new-strategies/london_fix_proxy_10.json.gz)
+- [london_fix_result_05.json.gz](crypto-trader-skills/research/new-strategies/london_fix_result_05.json.gz)
+- [london_fix_result_09.json.gz](crypto-trader-skills/research/new-strategies/london_fix_result_09.json.gz)
+- [london_fix_result_10.json.gz](crypto-trader-skills/research/new-strategies/london_fix_result_10.json.gz)
+- [london_fix_signals_05.json.gz](crypto-trader-skills/research/new-strategies/london_fix_signals_05.json.gz)
+- [london_fix_signals_09.json.gz](crypto-trader-skills/research/new-strategies/london_fix_signals_09.json.gz)
+- [london_fix_signals_10.json.gz](crypto-trader-skills/research/new-strategies/london_fix_signals_10.json.gz)
 - [mark_book_window_1796276100_marks.json.gz](crypto-trader-skills/research/new-strategies/mark_book_window_1796276100_marks.json.gz)
 - [mark_book_window_1796276100_results.json](crypto-trader-skills/research/new-strategies/mark_book_window_1796276100_results.json)
 - [mark_book_window_1796277900_marks.json.gz](crypto-trader-skills/research/new-strategies/mark_book_window_1796277900_marks.json.gz)
@@ -7662,7 +7720,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Research notes (273 files)</summary>
+<summary>Research notes (275 files)</summary>
 
 - [abstention_protocol.md](crypto-trader-skills/research/new-strategies/abstention_protocol.md)
 - [account_edge_protocol.md](crypto-trader-skills/research/new-strategies/account_edge_protocol.md)
@@ -7778,6 +7836,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [lending_liquidation_readout.md](crypto-trader-skills/research/new-strategies/lending_liquidation_readout.md)
 - [liquidation-observer.md](crypto-trader-skills/research/new-strategies/liquidation-observer.md)
 - [liquidation_second_protocol.md](crypto-trader-skills/research/new-strategies/liquidation_second_protocol.md)
+- [london_fix_protocol.md](crypto-trader-skills/research/new-strategies/london_fix_protocol.md)
+- [london_fix_readout.md](crypto-trader-skills/research/new-strategies/london_fix_readout.md)
 - [mark_book_window_protocol.md](crypto-trader-skills/research/new-strategies/mark_book_window_protocol.md)
 - [mark_book_window_readout.md](crypto-trader-skills/research/new-strategies/mark_book_window_readout.md)
 - [mark_convergence_protocol.md](crypto-trader-skills/research/new-strategies/mark_convergence_protocol.md)
@@ -7951,8 +8011,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 
 Tracked research code, public results, workbook sources aur workbook audit ke staged Git versions ka combined fingerprint. Kisi tracked source ke content mein change par journal refresh hota hai.
 
-<!-- strategy-evidence-sha256: 20fa01e6e913ecf191fdac8e271d327b0627a6fd93e60de0a80273a7bc68b143 -->
-SHA-256 · `20fa01e6e913ecf191fdac8e271d327b0627a6fd93e60de0a80273a7bc68b143`
+<!-- strategy-evidence-sha256: c382b14bcead9f8d6082e26ff52d22ac7811a1dea59e9ba1e1d40e437451db2d -->
+SHA-256 · `c382b14bcead9f8d6082e26ff52d22ac7811a1dea59e9ba1e1d40e437451db2d`
 
 ### Workbook fingerprints
 
