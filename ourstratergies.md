@@ -2,6 +2,8 @@
 
 **Maqsad:** `stratergies.xlsx` ke historical tests aur `trade1.xlsx` ke actual demo fills se teen naye trading rules banana, phir dekhna ki kya woh alag market periods mein fees, execution costs aur risk ke baad profit repeat kar sakte hain. Ab tak **0/3 strategies** ne yeh Delta demo par prove kiya hai. Market mein har private strategy ka pata lagana mumkin nahi hai. Isliye originality ka record hamare catalogue, dated rules aur implementation ke against hai.
 
+**4 December 2026 · Timing replication ka doosra window.** Pehle window mein 7 flexible passes the. Doosre mein native stream chalti rahi, lekin purane calibration probe ki uncertainty ki wajah se quote publication aur receipt ka order kisi coin par verify nahi hua. Saare 60 seconds reject rahe. Agle test mein quote limits same rakhkar har segment se pehle fresh clock probe liya jayega. [Dono windows ka evidence](crypto-trader-skills/research/new-strategies/sweep_depth_phase_readout.md)
+
 **4 December 2026 · Timing pattern ka pehla naya test.** 60 calibrated seconds mein phases 3 aur 4 ke 24 seconds mein se 7 par flexible roster quote aur modeled risk checks pass kar saka. Doosre phases ke 36 seconds mein 0 pass hue. Sab pass DOGE/ETH/SOL/XRP se mile, aur koi demo order nahi laga. [First replication](crypto-trader-skills/research/new-strategies/sweep_depth_phase_result_1.json.gz)
 
 **4 December 2026 · Four-coin quote timing audit.** Dono live windows ke aas-paas 106 seconds check kiye. Har window mein flexible chaar-coin roster 40 seconds modeled checks pass karta tha, sab DOGE/ETH/SOL/XRP se. Fixed roster ek baar bhi pass nahi hua. Saare 80 examples five-second cycle ke phase 3 ya 4 par the. Is timing pattern ko do alag live windows par verify karne ka rule pehle save kar diya. Koi trade signal ya fill is count mein nahi hai. [Clock census](crypto-trader-skills/research/new-strategies/sweep_depth_operational_room.json.gz) · [Replication rules](crypto-trader-skills/research/new-strategies/sweep_depth_phase_protocol.md)
@@ -410,6 +412,10 @@ Demo drawdown is the largest drop from peak cumulative net P&L including the zer
 <summary>Delta demo strategy research · 3 December 2026 IST</summary>
 
 Original file · [campaign-checkpoint.md](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md)
+
+#### December 4 · Second quote-phase window isolated clock uncertainty
+
+The [two-window replication](crypto-trader-skills/research/new-strategies/sweep_depth_phase_readout.md) finished. The first gave 7/24 flexible passes in phases 3/4 and 0/36 in other phases. The second gave zero for both. It still received 600 book and 149 mark packets on the local clock, but the decaying lower bound on the common earlier probe could not prove publication before receipt for any of 300 market-second pairs on either channel. Some quotes were also too old. The next operational test has been assigned with fresh pre-segment calibration and the original 3-second, risk and margin requirements. The cutoff and outcome of the original prospective depth study are tracked separately. No orders were sent.
 
 #### December 4 · First prospective quote-phase replication
 
@@ -5210,6 +5216,26 @@ Run `python -B stream_feasibility.py` from this directory to replay the saved ev
 </details>
 
 <details>
+<summary>Native quote timing replication</summary>
+
+Original file · [sweep_depth_phase_readout.md](crypto-trader-skills/research/new-strategies/sweep_depth_phase_readout.md)
+
+Two fixed one-minute windows were observed on the same native Delta demo order-book stream. Their registration and two-provider clock probe were saved before the first window. The original portfolio feasibility checks were applied to every second.
+
+| UTC window on December 3 | Flexible pass at phases 3 and 4 | Flexible pass at other phases | Fixed roster pass |
+|---|---:|---:|---:|
+| 19:25–19:26 | 7/24 | 0/36 | 0/60 |
+| 19:28–19:29 | 0/24 | 0/36 | 0/60 |
+
+The first window reproduced the timing pattern but had fewer usable quote clusters than the two development windows. The second window did not establish a comparison between phases. The original native stream did continue to deliver messages (600 book and 149 mark packets in the local one-minute capture). As the time since the preregistered common clock probe increased, its conservative lower bound no longer proved that publication preceded receipt. This occurred on all 300 market/second pairs for each channel. Separately, the native update was too old on 106 book pairs and nine mark pairs. The second window consequently failed quote usability throughout. Retain its zero admissions and the evidence gap.
+
+A follow-up should repeat the same checks with recent probes before each segment and compare with the original shared-bound calculation. This is infrastructure evidence. It establishes neither a trading edge nor an account return.
+
+[Preregistration](crypto-trader-skills/research/new-strategies/sweep_depth_phase_protocol.md) · [Combined results](crypto-trader-skills/research/new-strategies/sweep_depth_phase_result_2.json.gz)
+
+</details>
+
+<details>
 <summary>Can the Delta testnet book clock be calibrated?</summary>
 
 Original file · [time_calibration_report.md](crypto-trader-skills/research/new-strategies/time_calibration_report.md)
@@ -8070,7 +8096,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Registered schedules, public observations and results (513 files)</summary>
+<summary>Registered schedules, public observations and results (514 files)</summary>
 
 - [.gitattributes](crypto-trader-skills/research/new-strategies/.gitattributes)
 - [abstention_inputs.json.gz](crypto-trader-skills/research/new-strategies/abstention_inputs.json.gz)
@@ -8544,6 +8570,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [sweep_depth_operational_room.json.gz](crypto-trader-skills/research/new-strategies/sweep_depth_operational_room.json.gz)
 - [sweep_depth_phase_registration.json](crypto-trader-skills/research/new-strategies/sweep_depth_phase_registration.json)
 - [sweep_depth_phase_result_1.json.gz](crypto-trader-skills/research/new-strategies/sweep_depth_phase_result_1.json.gz)
+- [sweep_depth_phase_result_2.json.gz](crypto-trader-skills/research/new-strategies/sweep_depth_phase_result_2.json.gz)
 - [time_calibration_sample.json](crypto-trader-skills/research/new-strategies/time_calibration_sample.json)
 - [treasury_demand_auctions.json.gz](crypto-trader-skills/research/new-strategies/treasury_demand_auctions.json.gz)
 - [treasury_demand_delta.json.gz](crypto-trader-skills/research/new-strategies/treasury_demand_delta.json.gz)
@@ -8589,7 +8616,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Research notes (303 files)</summary>
+<summary>Research notes (304 files)</summary>
 
 - [abstention_protocol.md](crypto-trader-skills/research/new-strategies/abstention_protocol.md)
 - [account_edge_protocol.md](crypto-trader-skills/research/new-strategies/account_edge_protocol.md)
@@ -8873,6 +8900,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [stream_feasibility.md](crypto-trader-skills/research/new-strategies/stream_feasibility.md)
 - [sweep_depletion_protocol.md](crypto-trader-skills/research/new-strategies/sweep_depletion_protocol.md)
 - [sweep_depth_phase_protocol.md](crypto-trader-skills/research/new-strategies/sweep_depth_phase_protocol.md)
+- [sweep_depth_phase_readout.md](crypto-trader-skills/research/new-strategies/sweep_depth_phase_readout.md)
 - [time_calibration_report.md](crypto-trader-skills/research/new-strategies/time_calibration_report.md)
 - [treasury_demand_protocol.md](crypto-trader-skills/research/new-strategies/treasury_demand_protocol.md)
 - [treasury_demand_readout.md](crypto-trader-skills/research/new-strategies/treasury_demand_readout.md)
@@ -8908,8 +8936,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 
 Tracked research code, public results, workbook sources aur workbook audit ke staged Git versions ka combined fingerprint. Kisi tracked source ke content mein change par journal refresh hota hai.
 
-<!-- strategy-evidence-sha256: 947f5e44b93723db70ab39244549ba22419681e420877f418f51f66778a24ce2 -->
-SHA-256 · `947f5e44b93723db70ab39244549ba22419681e420877f418f51f66778a24ce2`
+<!-- strategy-evidence-sha256: 1d1c0a8f96014821dd09341b737cb67d13acffb8435da8caedd7080c801752d6 -->
+SHA-256 · `1d1c0a8f96014821dd09341b737cb67d13acffb8435da8caedd7080c801752d6`
 
 ### Workbook fingerprints
 

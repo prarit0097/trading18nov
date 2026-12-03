@@ -1,5 +1,9 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · Second quote-phase window isolated clock uncertainty
+
+The [two-window replication](sweep_depth_phase_readout.md) finished. The first gave 7/24 flexible passes in phases 3/4 and 0/36 in other phases. The second gave zero for both. It still received 600 book and 149 mark packets on the local clock, but the decaying lower bound on the common earlier probe could not prove publication before receipt for any of 300 market-second pairs on either channel. Some quotes were also too old. The next operational test has been assigned with fresh pre-segment calibration and the original 3-second, risk and margin requirements. The cutoff and outcome of the original prospective depth study are tracked separately. No orders were sent.
+
 ## December 4 · First prospective quote-phase replication
 
 The original registration and UTC calibration were independently checked 83.79 seconds before the 19:25–19:26 UTC segment. All 60 scheduled seconds were priceable for the availability assessment. A flexible four-coin roster cleared the same quote and modeled risk gates in 7/24 seconds at phases 3 and 4, versus 0/36 at phases 0–2. Four of those opportunities were phase 3 and three phase 4. Each was DOGE/ETH/SOL/XRP. The fixed roster did not qualify. Phase was consistent with the earlier depth sample, but readiness was much less frequent. This is same-session quote validation, not a trading signal, fill, or forward return. The second frozen segment remains pending. [Per-second replication](sweep_depth_phase_result_1.json.gz) · [Replay](sweep_depth_phase_replay.py)
