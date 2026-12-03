@@ -2,6 +2,8 @@
 
 **Maqsad:** `stratergies.xlsx` ke historical tests aur `trade1.xlsx` ke actual demo fills se teen naye trading rules banana, phir dekhna ki kya woh alag market periods mein fees, execution costs aur risk ke baad profit repeat kar sakte hain. Ab tak **0/3 strategies** ne yeh Delta demo par prove kiya hai. Market mein har private strategy ka pata lagana mumkin nahi hai. Isliye originality ka record hamare catalogue, dated rules aur implementation ke against hai.
 
+**4 December 2026 · 5-minute aur 10-minute exit comparison.** Same four-coin entry ke 4,354 clocks par dono exits priceable the. Future side aur exit pehle se maloom maan kar 206 cases sirf 5-minute exit par stressed costs cover kar sake. 10-minute par 1,112 clear hue aur dono deadlines mein best choose karne par 1,318. Yeh historical estimate hai, trade ya confirmed exit strategy nahi. [Matched exit evidence](crypto-trader-skills/research/new-strategies/deadline_flexibility_readout.md)
+
 **4 December 2026 · Dono live market-pattern clocks complete.** Dono mein 100 pre-entry candle inputs aur chaaron coin ke final mark pairs verify hue. Dono rules ne ordinary phase bataya aur koi offer nahi diya. Maine original response bytes aur clock receipts dobara audit kiye. [Completed study](crypto-trader-skills/research/new-strategies/market_runs_readout.md)
 
 **4 December 2026 · Demo aur order protection recheck.** Delta demo par zero open positions aur zero open/pending orders mile. Purane protected IOC workflow ke 16 fixture tests pass hue. Uski fixed BTC/ETH/SOL/XRP settings new flexible roster ke liye apply nahi hoti. Current public windows chal rahi hain. [Account trial readiness](crypto-trader-skills/research/new-strategies/aggregate_demo_readiness.md)
@@ -436,6 +438,10 @@ Demo drawdown is the largest drop from peak cumulative net P&L including the zer
 <summary>Delta demo strategy research · 3 December 2026 IST</summary>
 
 Original file · [campaign-checkpoint.md](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md)
+
+#### December 4 · Early-exit sizing held constant on matched clocks
+
+The [deadline comparison](crypto-trader-skills/research/new-strategies/deadline_flexibility_readout.md) covered 4,354 priceable four-coin ten-minute entries with all five-minute endpoints also present. Under best common direction in hindsight, 1,112 ten-minute outcomes cleared stressed costs. Permitting hindsight choice of either the five-minute or ten-minute exit increased the total to 1,318, including 206 early-only wins. Five minutes alone gave 698. Independent checks reproduced all six period counts. This diagnostic describes the maximum room for an early-exit policy in the timed-endpoint model. It does not imply causal execution or after-cost profitability. Current forward collector is still live. Weekly quota had 62% remaining, with five-hour usage unavailable.
 
 #### December 4 · Both registered market-runs endpoints verified
 
@@ -1745,6 +1751,26 @@ The cost filter admitted zero simulated baskets in 30 held-out calendar days. Of
 The training library contained 3,686 historical examples from 76 dates through August. Each prediction used one example per date. Eleven distinct dates determined direction and the next eleven tested whether trading in that direction had covered costs under stress. Only one November forecast had at least six wins among its eleven cost checks, and its mean stressed return was negative or zero. October had no six-win forecast. On the identical eligible clocks, following every predicted direction would have produced summed hypothetical net markouts of −$925.12 in October and −$907.89 in November. These ignore position admission, stops, targets and fill prices. They cannot be booked as a portfolio loss.
 
 A second calculation reconstructed all training dates, ranked individual examples globally, kept only the nearest example per date, repriced the eleven projected round trips and independently verified every test block's vote distribution, admissions, directional wins and candidate markout total. Both blocks failed the historical qualification. The next registered public and account tests operate on their own rules. [Scorer](crypto-trader-skills/research/new-strategies/day_analogue.py) · [Independent check](crypto-trader-skills/research/new-strategies/day_analogue_checks.py)
+
+</details>
+
+<details>
+<summary>Five-minute exit room on the same four-coin basket</summary>
+
+Original file · [deadline_flexibility_readout.md](crypto-trader-skills/research/new-strategies/deadline_flexibility_readout.md)
+
+This compares first and second exit opportunities on the same entry. It uses six previously analyzed native Delta demo periods, four markets with three contracts each, and identical stressed costs. Of 8,640 scheduled clocks, 4,931 had all four entry and ten-minute trade opens with minimum volume three. Of those, **4,354** also had all four five-minute endpoints. Only these matched cases enter the comparison.
+
+| Choice of direction | Positive at 5m | Positive at 10m | Positive at either exit | Additional 5m-only positive cases |
+|---|---:|---:|---:|---:|
+| Best independent direction for each leg, hindsight | 722 | 1,152 | 1,349 | 197 |
+| Best common direction for four legs, hindsight | 698 | 1,112 | 1,318 | 206 |
+| Always long | 349 | 547 | 683 | 136 |
+| Always short | 349 | 565 | 681 | 116 |
+
+For common-direction baskets, the hindsight ceiling increased from **25.54%** at the ten-minute exit to **30.27%** with either exit. The five-minute deadline alone had fewer winning opportunities than ten minutes. The 206 additional cases show room for an observable early-exit rule, with an upper bound that assumes the best exit is already known. The table does not imply that all 206 cases can be captured without losing later winners. No target or stop chronology, actual displayed quote or funding is embedded in the metric. The comparison disregards the 577 ten-minute-priceable clocks without enough early price data. A second rational calculation from the source OHLCV matched the common-direction counts in each period.
+
+[Dataset and per-period comparison](crypto-trader-skills/research/new-strategies/deadline_flexibility.json) · [Replay](crypto-trader-skills/research/new-strategies/deadline_flexibility.py) · [Ten-minute benchmark](crypto-trader-skills/research/new-strategies/basket_surplus_room_readout.md)
 
 </details>
 
@@ -7959,7 +7985,7 @@ At t−60 native close check the same four instruments again, side-aware planned
 Neeche har tracked public research file ki entry hai. Ek hi strategy ke source rule, script, tests aur results ko filename se milaya ja sakta hai. Badi raw files, private account journals aur credentials local rehte hain.
 
 <details>
-<summary>Implementation and verification (471 files)</summary>
+<summary>Implementation and verification (472 files)</summary>
 
 - [absorption.py](crypto-trader-skills/research/new-strategies/absorption.py)
 - [abstention_books.py](crypto-trader-skills/research/new-strategies/abstention_books.py)
@@ -8058,6 +8084,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [day_analogue.py](crypto-trader-skills/research/new-strategies/day_analogue.py)
 - [day_analogue_checks.py](crypto-trader-skills/research/new-strategies/day_analogue_checks.py)
 - [deadline_bracket_audit.py](crypto-trader-skills/research/new-strategies/deadline_bracket_audit.py)
+- [deadline_flexibility.py](crypto-trader-skills/research/new-strategies/deadline_flexibility.py)
 - [deadline_sensitivity.py](crypto-trader-skills/research/new-strategies/deadline_sensitivity.py)
 - [depth_replenishment.py](crypto-trader-skills/research/new-strategies/depth_replenishment.py)
 - [depth_replenishment_0345_check.py](crypto-trader-skills/research/new-strategies/depth_replenishment_0345_check.py)
@@ -8436,7 +8463,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Registered schedules, public observations and results (536 files)</summary>
+<summary>Registered schedules, public observations and results (537 files)</summary>
 
 - [.gitattributes](crypto-trader-skills/research/new-strategies/.gitattributes)
 - [abstention_inputs.json.gz](crypto-trader-skills/research/new-strategies/abstention_inputs.json.gz)
@@ -8534,6 +8561,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [day_analogue_results.json](crypto-trader-skills/research/new-strategies/day_analogue_results.json)
 - [deadline-bracket-audit.json](crypto-trader-skills/research/new-strategies/deadline-bracket-audit.json)
 - [deadline-sensitivity.json](crypto-trader-skills/research/new-strategies/deadline-sensitivity.json)
+- [deadline_flexibility.json](crypto-trader-skills/research/new-strategies/deadline_flexibility.json)
 - [delta-basket-repeat.json.gz](crypto-trader-skills/research/new-strategies/delta-basket-repeat.json.gz)
 - [delta-r3-extension.json.gz](crypto-trader-skills/research/new-strategies/delta-r3-extension.json.gz)
 - [delta-round1.json.gz](crypto-trader-skills/research/new-strategies/delta-round1.json.gz)
@@ -8978,7 +9006,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Research notes (314 files)</summary>
+<summary>Research notes (315 files)</summary>
 
 - [abstention_protocol.md](crypto-trader-skills/research/new-strategies/abstention_protocol.md)
 - [account_edge_protocol.md](crypto-trader-skills/research/new-strategies/account_edge_protocol.md)
@@ -9045,6 +9073,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [crossvenue-observations.md](crypto-trader-skills/research/new-strategies/crossvenue-observations.md)
 - [day_analogue_protocol.md](crypto-trader-skills/research/new-strategies/day_analogue_protocol.md)
 - [day_analogue_readout.md](crypto-trader-skills/research/new-strategies/day_analogue_readout.md)
+- [deadline_flexibility_readout.md](crypto-trader-skills/research/new-strategies/deadline_flexibility_readout.md)
 - [depth_replenishment_0345.md](crypto-trader-skills/research/new-strategies/depth_replenishment_0345.md)
 - [depth_replenishment_protocol.md](crypto-trader-skills/research/new-strategies/depth_replenishment_protocol.md)
 - [dollar_anchor_protocol.md](crypto-trader-skills/research/new-strategies/dollar_anchor_protocol.md)
@@ -9308,8 +9337,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 
 Tracked research code, public results, workbook sources aur workbook audit ke staged Git versions ka combined fingerprint. Kisi tracked source ke content mein change par journal refresh hota hai.
 
-<!-- strategy-evidence-sha256: 01d0e8ee282f75bf493824b4270dce62b625fe1e43502fdcfb997c518bbf4931 -->
-SHA-256 · `01d0e8ee282f75bf493824b4270dce62b625fe1e43502fdcfb997c518bbf4931`
+<!-- strategy-evidence-sha256: 48f6b342e3b8b23b27265d10b9d0284496b4d87733f5e6b7f4cb718355d253f7 -->
+SHA-256 · `48f6b342e3b8b23b27265d10b9d0284496b4d87733f5e6b7f4cb718355d253f7`
 
 ### Workbook fingerprints
 

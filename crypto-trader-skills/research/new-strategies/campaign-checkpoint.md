@@ -1,5 +1,9 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · Early-exit sizing held constant on matched clocks
+
+The [deadline comparison](deadline_flexibility_readout.md) covered 4,354 priceable four-coin ten-minute entries with all five-minute endpoints also present. Under best common direction in hindsight, 1,112 ten-minute outcomes cleared stressed costs. Permitting hindsight choice of either the five-minute or ten-minute exit increased the total to 1,318, including 206 early-only wins. Five minutes alone gave 698. Independent checks reproduced all six period counts. This diagnostic describes the maximum room for an early-exit policy in the timed-endpoint model. It does not imply causal execution or after-cost profitability. Current forward collector is still live. Weekly quota had 62% remaining, with five-hour usage unavailable.
+
 ## December 4 · Both registered market-runs endpoints verified
 
 The [completed market-runs study](market_runs_readout.md) retained both 19:15 and 19:35 UTC clocks. A separate raw-HTTP and rational-arithmetic verifier confirmed 100 pre-entry data rows per clock, marks at both price endpoints on all four markets, and conservative pre-entry margins of 103.440477 and 103.775488 seconds. Both observations were ordinary-runs phases with zero offers under the frozen rule. There is no modeled protected trade, account order or strategy win rate at these clocks. The observer exited normally. [Second endpoint](market_runs_forward_1796326500.json.gz) · [Raw public receipts](market_runs_forward_1796326500_http.json.gz)
