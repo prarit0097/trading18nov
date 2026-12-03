@@ -1,0 +1,18 @@
+# Did choosing a side improve the chance of a gain at the same times?
+
+Three frozen candidates were compared with an independently risk-checked always-long basket at exactly the same signal times. The **shock-recovery rule had between five and seven fewer winning offers than always-long across 45 production opportunities**, regardless of how the one unmeasurable exit is eventually classified. The other two candidates supplied too few distinct profitable outcomes to support a direction advantage. The comparison measures historical modeled win differences. It cannot estimate the probability of winning the next trade. [Per-period results, source fingerprints and cost stress](offer_comparison_results.json)
+
+| Candidate and venue | Signal offers | Known wins, candidate / long | Unknown outcomes, candidate / long | Possible candidate minus long win rate on these offers |
+|---|---:|---:|---:|---:|
+| Post-shock recovery, Delta demo candles | 45 | 0 / 1 | 7 / 7 | −17.8 to +13.3 percentage points |
+| Post-shock recovery, production candles | 45 | 3 / 9 | 1 / 1 | −15.6 to −11.1 points |
+| BTC print disagreement, demo | 9 | 1 / 1 | 0 / 0 | 0 points |
+| BTC print disagreement, production | 9 | 1 / 1 | 1 / 1 | −11.1 to +11.1 points |
+| EUR and tokenized-gold impulse, demo | 1 | 0 / 0 | 0 / 0 | 0 points |
+| EUR and tokenized-gold impulse, production | 1 | 0 / 1 | 0 / 0 | −100 points on one offer |
+
+For the recovery study's 44 observable production pairs, only the candidate won once, only long won seven times, both won twice and neither won 34 times. The candidate still lost approximately $2.01 **less** than long in aggregate on this subset. A higher win count and a smaller dollar loss are different objectives. At 1.5× combined modeled costs, the full production win-difference bounds above are the same for these three cases. Each study has its own signal times. No results are pooled across strategies, venues or alternative sides.
+
+An independent leg-level check sharpened the production recovery comparison. The one unmeasurable pair used the same XRP long, size, entry, bracket and missing deadline price in both policies. Under the shared execution model its unknown dollar value cancels from their difference. The three observable legs in that pair favored recovery by $1.671. Added to $2.00585 on the other 44 pairs, the modeled relative dollar result over all 45 offered clocks was **+$3.67685**, while recovery still had **five to six fewer winning offers** (−13.33 to −11.11 percentage points). The table gives the conservative bounds without assuming shared execution. The absolute returns of the missing pair remain unknown. No future win probability is identified. [Independent matched-leg audit](offer_comparison_checks_readout.md)
+
+**How the denominator works.** Both directions begin each offered clock with the same illustrative capital and their own price-dependent bracket, margin and fee reserve. A model veto has zero gain and zero cost. An accepted but missing exit is unknown. This explains why the BTC print rule can have one winning offer out of nine on demo even though its only priceable entry won. On every missing outcome the program evaluates both possible win signs and retains the range. Identical directions have exactly zero difference even if their common outcome is unknown. Unobserved absolute dollar returns remain unknown. The other control is chosen at the same signal times, so this comparison cannot grade a strategy's ability to choose entry times. Minute volume becomes available after the modeled opening price. The source periods were inspected earlier. [Method](offer_comparison.py) · [Registered paired comparison design](comparison-design.md)
