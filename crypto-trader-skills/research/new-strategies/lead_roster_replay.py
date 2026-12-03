@@ -34,7 +34,7 @@ def capture():
     else:PACK.write_bytes(gz)
     return info
 
-def summarize(pack):
+def summarize(pack,evidence_path=PACK):
     ref=pack['source']['reference'];products=pack['products']['products']
     reg=bytes.fromhex(pack['protocol']);assert sha(reg)==pack['source']['protocol'] and reg.replace(b'\r\n',b'\n')==(ROOT/'lead_roster_protocol.md').read_bytes().replace(b'\r\n',b'\n')
     records=list(map(restore,pack['records']));results={}
@@ -80,9 +80,10 @@ def summarize(pack):
                         path.update(state='public_endpoint' if z else 'unavailable_exit',public_endpoint=z,cap_reserve=ok['cap_budget'])
             paths[key]=path
         results[str(t)]=dict(witnessed=witnessed,decision=decision,entry_plan=public_entry,source_bounds_ms={str(u):offset[u] for u in offset},paths=paths,coin_endpoints=diag)
-    return dict(protocol=pack['source']['protocol'],evidence_sha256=sha(PACK.read_bytes()),windows=results,orders=0,private_pnl=None)
+    return dict(protocol=pack['source']['protocol'],evidence_sha256=sha(evidence_path.read_bytes()),windows=results,orders=0,private_pnl=None)
 if __name__=='__main__':
     info=capture() if '--seal' in sys.argv else json.loads(gzip.decompress(PACK.read_bytes()));result=summarize(info)
     if RESULT.exists():assert read(RESULT)==result
     else:save(RESULT,result)
     print(len(result['windows']),PACK.stat().st_size,sha(RESULT.read_bytes()))
+

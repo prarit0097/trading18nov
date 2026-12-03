@@ -30,14 +30,15 @@ def independent_feature(raw,t,bounds,ref):
 def observations(raw,by_symbol,s,at,bound,kind):
     if bound is None:return [],{'clock_unverified'}
     lo,hi=bound
-    active=[r for r in raw if r['received_ms']+lo<=at*1000 and r['kind']=='control']
+    latest_ms=int((at*1000-lo).__floor__())
+    active=[r for r in raw if r['kind']=='control' and r['received_ms']<=latest_ms]
     channel='ob_l1' if kind=='book' else 'mark_price'
     ack=[r for r in active if r['event']=='subscribed' and r['received_ms']+1+hi<at*1000 and any(a['name']==channel and set(a['symbols'])=={x if kind=='book' else 'MARK:'+x for x in FIVE} for a in r['channels'])]
     if not ack:return [],{'missing_subscription'}
     seq=ack[-1]['observation_seq'];controls=[c for c in active if c['observation_seq']>seq]
     if any(c['event'] in ('connection_open','connection_end','subscription_error') for c in controls):return [],{'connection_interrupted'}
     resets=[c['observation_seq'] for c in controls if c.get('symbol') in (s,'MARK:'+s,None) and ((kind=='book' and c['event'] in ('book_stale','book_gap')) or (c['event']=='invalid_market_message' and c.get('channel')==channel))]
-    floor=max([seq,*resets]);tape=[r for r in by_symbol if r['kind']==kind and r['observation_seq']>floor and r['received_ms']+lo<=at*1000]
+    floor=max([seq,*resets]);tape=[r for r in by_symbol if r['kind']==kind and r['observation_seq']>floor and r['received_ms']<=latest_ms]
     selected=options(tape,at,*bound)
     regress=any(a['publish_us']>b['publish_us'] or a['exchange_us']>b['exchange_us'] for a,b in zip(tape,tape[1:]))
     if kind=='mark':
@@ -63,11 +64,11 @@ def independently_ioc(d,qs,marks,tick,errs,prior=()):
         vals.add(cap)
     return flag,vals
 
-def verify():
-    z=json.loads(gzip.decompress(PACK.read_bytes()));o=json.loads(RESULT.read_bytes())
+def verify(infile=PACK,outfile=RESULT,clocks=T):
+    z=json.loads(gzip.decompress(infile.read_bytes()));o=json.loads(outfile.read_bytes())
     raw=list(map(restore,z['records']));by={s:[r for r in raw if r.get('symbol')==s] for s in FIVE};p=z['products']['products'];ref=z['source']['reference']
     assert z['source']['workbooks']=={'trade1.xlsx':'e929537728f08b5dfd7ada145cb994a7d42ed86cd642573d0cc6f4ac791c4bba','stratergies.xlsx':'01e035a2dcba1a23ca2d25c987faa98eb0d708b68dc3ca419d332889f0cfe8be'}
-    assert o['evidence_sha256']==sha256(PACK.read_bytes()).hexdigest() and list(by)==FIVE
+    assert o['evidence_sha256']==sha256(infile.read_bytes()).hexdigest() and list(by)==FIVE
     if '--raw' in sys.argv:
         product_blob=(F/'products.raw').read_bytes();assert sha256(product_blob).hexdigest()==z['products']['sha256']
         catalogue=json.loads(product_blob);assert len(catalogue['result'])==catalogue['meta']['total_count']==17 and catalogue['meta']['after'] is None
@@ -80,7 +81,7 @@ def verify():
         assert len(full)==z['total_rows'] and [r for r in full if r['kind'] in ('mark','control','book')]==raw
         assert list(range(1,len(full)+1))==[r['observation_seq'] for r in full]
     counts=Counter()
-    for t in T:
+    for t in clocks:
         w=z['windows'][str(t)];res=o['windows'][str(t)];cal={};book={};mark={};err={}
         for at in (t-10,t,t+600):
             probe=w['phases'][str(at)]['probe']
@@ -176,5 +177,7 @@ def fixtures():
     return 'positive substitution, conflicting flow and late-receipt cases passed'
 
 if __name__=='__main__':print(fixtures() if '--fixtures' in sys.argv else (verify(),fixtures()))
+
+
 
 
