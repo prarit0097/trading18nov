@@ -178,3 +178,11 @@ The follow-up used five-second native Delta candles for the same 11 directed rel
 ### December 3, 05:05 UTC
 
 At the first of 129 forward volatility observations, prior trade volume was insufficient and only XRPUSD supplied an eligible entry quote. This was also the fourth of 132 residual clocks, all without a signal. The ten-minute exit was still ahead, and no account order or P&L arose. The residual, unconditional and volatility snapshots all replayed offline. [Native observation](vol_forward_results.json) · [Quote coverage](abstention_results.json) · [Decisions](repricing_forward_results.json)
+
+### December 3, 05:16 UTC
+
+Four residual clocks and their exits have now elapsed without a signal or a fully priced basket. Across their eight quote sets even instantaneous delivery of the same snapshots would not yield a common three-second freshness window. An authenticated testnet read returned zero open/pending orders and zero margined positions. [Quote timing](book_clock_room.md) · [Future R6 demo admission](r6_operability_check.md)
+
+The chronological two-interval trend model lost $20.75 in July, and its August $4.29 gain reversed to a $0.34 loss under stress. The three-peer model's later 1,440 clocks supplied a single production settlement, net −$0.83953; the demo entry had zero SOL volume. A prior-only score reconstructed from 55 historical ledger versions found 3/11 selected versus 3/13 other baskets could cover fees under the best common hindsight direction. Goal remains zero of three verified profitable demo strategies. [Trend](trend_room_readout.md) · [Peer contrast](breadth_gap_checks_readout.md) · [Later transfer](breadth_transfer_readout.md) · [Original ledger](frontier_predict_readout.md)
+
+The frozen positioning rule produced signals on 4/14 London dates and 11/14 New York dates. Of 62 standalone historical proposals, only 14 had full modeled settlements, 4 winners and −$12.42 after costs, with 9 other unknown exits. Current admission still requires a timely registered receipt, four executable books and fresh private risk checks. [Daily observations and sources](r6_clock_history_readout.md)
