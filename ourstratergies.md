@@ -2,6 +2,8 @@
 
 **Maqsad:** `stratergies.xlsx` ke historical tests aur `trade1.xlsx` ke actual demo fills se teen naye trading rules banana, phir dekhna ki kya woh alag market periods mein fees, execution costs aur risk ke baad profit repeat kar sakte hain. Ab tak **0/3 strategies** ne yeh Delta demo par prove kiya hai. Market mein har private strategy ka pata lagana mumkin nahi hai. Isliye originality ka record hamare catalogue, dated rules aur implementation ke against hai.
 
+**4 December 2026 · Strategy-agreement holdout verify hua.** 11 development dates par 30 complete events se coefficients fit hue. Sabse favorable coin par bhi estimated return stressed cost se 22.19 basis points kam tha. Holdout ke 54 clocks mein 49 par consensus nahi bana aur 5 par cost gate fail hua. Cost gate hata kar diagnostic mein Delta demo prices par 5 mein se koi planning check pass nahi hua. Production reference par 2 modeled closes ka net −$1.19 tha aur ek exit unresolved tha. Koi account order nahi laga. [Fit, holdout aur verification](crypto-trader-skills/research/new-strategies/census_forecast_history_readout.md)
+
 **4 December 2026 · Market-pattern replay verify hua.** 3,240 historical clocks independent code se match hue. October aur November ke test periods mein 53 directional signals mile aur ek bhi stressed costs cover karne wala forecast nahi mila. Signal ke baad mark prices ka modeled net −$38.06 aur −$21.33 tha. Actual demo fill zero hai. Forward checks ke do observers active hain. [Historical result aur baselines](crypto-trader-skills/research/new-strategies/market_runs_history_readout.md)
 
 **4 December 2026 · Teen candidate rules freeze hue.** Pehla actual order-book depth mein change measure karta hai. Doosra market returns ke order se persistence ya reversal test karta hai. Teesra 14 native strategy sources ke signals aur costs ke baad expected move ko compare karta hai. Teeno ka data timing aur comparison rules test se pehle tay hue. Runs rule ke exact thresholds independent calculation se check kiye. Native public book stream shuru hui aur Delta demo account par zero open positions aur zero pending/open orders verify hue. Qualification abhi 0/3. [Candidate registrations aur observation clocks](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md#december-4--three-new-candidate-rules-frozen-before-evaluation)
@@ -388,6 +390,10 @@ Demo drawdown is the largest drop from peak cumulative net P&L including the zer
 <summary>Delta demo strategy research · 3 December 2026 IST</summary>
 
 Original file · [campaign-checkpoint.md](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md)
+
+#### December 4 · Strategy consensus fit and holdout gate independently checked
+
+The [strategy-consensus historical audit](crypto-trader-skills/research/new-strategies/census_forecast_history_readout.md) independently recovered the fitted response across five markets from 30 complete events on 11 dates. Even the most favorable orientation leaves a forecast shortfall of 22.19 bp or more on every market. At the 54 fixed holdout clocks, 49 lacked consensus and all five remaining forecasts failed the stressed cost gate. No historical candidate admissions and no account orders. In the ungated diagnostic, demo planning was unavailable on five of five clocks. Production had two modeled closes at −$1.19 net and another unresolved exit. The original future observations remain pending.
 
 #### December 4 · Market-runs historical gate independently reproduced
 
@@ -1299,6 +1305,28 @@ Across the broader workbook, **16,002** reference/later configuration pairs were
 For the next decision, count old dates as discovery and **zero future confirmations** for strategies chosen using both old windows. Freeze the proposed rule, controls, sizing, cost model and a complete later date block before exposing its outcomes. Compare all policies on that block at the same timestamps, retain unresolved outcomes, and keep a single combined return per portfolio and date. If many claims will be tested on the same new dates, specify the family and uncertainty method beforehand; counting each coin, pooled row or trade as an independent trial overstates precision. This approach discounts the whole selection process without inventing a numerical haircut on wins or returns.
 
 Run `python -B catalogue_uncertainty.py` for the two exact source-archive checks. Run `python -B catalogue_uncertainty.py --workbook` with openpyxl and the original workbook present to repeat the broader, hash-pinned screen. [Verification code](crypto-trader-skills/research/new-strategies/catalogue_uncertainty.py)
+
+</details>
+
+<details>
+<summary>Can agreement across original strategy entries clear ten-minute costs?</summary>
+
+Original file · [census_forecast_history_readout.md](crypto-trader-skills/research/new-strategies/census_forecast_history_readout.md)
+
+The fit used 30 of 48 development consensus events with prices on all five markets, across 11 UTC dates. The five absolute forecasts ranged from 1.45 to 4.51 basis points. The cost threshold is approximately 26.7 basis points for a ten-minute round trip under the registered stress model.
+
+The frozen rule cannot admit a basket under this fit. Let r be the absolute fitted move and c = 0.001335 the stressed cost rate applied to both sides' notionals. The largest possible net projection per unit of entry notional is r − c × (2 − r), because a short position's projected exit has the smaller notional. That bound is negative on every coin, from −25.25 to −22.19 basis points. Any sum of four such legs is also negative. We independently reconstructed every daily average, fitted median and ranked holdout forecast from the published inputs.
+
+| December 3 fixed 00:00–18:00 UTC holdout | Clocks |
+|---|---:|
+| Total | 54 |
+| No anchor consensus | 49 |
+| Consensus, forecast below stressed cost | 5 |
+| Candidate admissions | 0 |
+
+As a diagnostic, omitting the cost gate exposed five candidate-direction opportunities. The historical demo lacked usable planning-minute prices on all five. The production price reference had two modeled standalone closes, one winner, and **−$1.19** net combined. A third admitted exit was unresolved. The sequential production model therefore has unknown terminal P&L. These are public price simulations. The three preregistered future observations remain separate.
+
+[Registration](crypto-trader-skills/research/new-strategies/census_forecast_protocol.md) · [Development fit](crypto-trader-skills/research/new-strategies/census_forecast_fit.json.gz) · [Historical results](crypto-trader-skills/research/new-strategies/census_forecast_holdout.json.gz) · [Independent gate audit](crypto-trader-skills/research/new-strategies/census_forecast_gate_audit.py)
 
 </details>
 
@@ -7425,7 +7453,7 @@ At t−60 native close check the same four instruments again, side-aware planned
 Neeche har tracked public research file ki entry hai. Ek hi strategy ke source rule, script, tests aur results ko filename se milaya ja sakta hai. Badi raw files, private account journals aur credentials local rehte hain.
 
 <details>
-<summary>Implementation and verification (439 files)</summary>
+<summary>Implementation and verification (443 files)</summary>
 
 - [absorption.py](crypto-trader-skills/research/new-strategies/absorption.py)
 - [abstention_books.py](crypto-trader-skills/research/new-strategies/abstention_books.py)
@@ -7490,6 +7518,10 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [catalog_blend_verify.py](crypto-trader-skills/research/new-strategies/catalog_blend_verify.py)
 - [catalogue_pair_check.py](crypto-trader-skills/research/new-strategies/catalogue_pair_check.py)
 - [catalogue_uncertainty.py](crypto-trader-skills/research/new-strategies/catalogue_uncertainty.py)
+- [census_forecast_eval.py](crypto-trader-skills/research/new-strategies/census_forecast_eval.py)
+- [census_forecast_fit.py](crypto-trader-skills/research/new-strategies/census_forecast_fit.py)
+- [census_forecast_gate_audit.py](crypto-trader-skills/research/new-strategies/census_forecast_gate_audit.py)
+- [census_forecast_inputs.py](crypto-trader-skills/research/new-strategies/census_forecast_inputs.py)
 - [collect.py](crypto-trader-skills/research/new-strategies/collect.py)
 - [compression.py](crypto-trader-skills/research/new-strategies/compression.py)
 - [corrected_basis.py](crypto-trader-skills/research/new-strategies/corrected_basis.py)
@@ -7870,7 +7902,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Registered schedules, public observations and results (496 files)</summary>
+<summary>Registered schedules, public observations and results (498 files)</summary>
 
 - [.gitattributes](crypto-trader-skills/research/new-strategies/.gitattributes)
 - [abstention_inputs.json.gz](crypto-trader-skills/research/new-strategies/abstention_inputs.json.gz)
@@ -7933,6 +7965,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [catalog_blend_results.json.gz](crypto-trader-skills/research/new-strategies/catalog_blend_results.json.gz)
 - [catalogue_uncertainty_results.json](crypto-trader-skills/research/new-strategies/catalogue_uncertainty_results.json)
 - [catalogue_uncertainty_workbook.json](crypto-trader-skills/research/new-strategies/catalogue_uncertainty_workbook.json)
+- [census_forecast_fit.json.gz](crypto-trader-skills/research/new-strategies/census_forecast_fit.json.gz)
+- [census_forecast_holdout.json.gz](crypto-trader-skills/research/new-strategies/census_forecast_holdout.json.gz)
 - [corrected_basis_1796318400_public.json.gz](crypto-trader-skills/research/new-strategies/corrected_basis_1796318400_public.json.gz)
 - [corrected_basis_1796318400_results.json.gz](crypto-trader-skills/research/new-strategies/corrected_basis_1796318400_results.json.gz)
 - [corrected_basis_1796319600_pause.json](crypto-trader-skills/research/new-strategies/corrected_basis_1796319600_pause.json)
@@ -8372,7 +8406,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Research notes (297 files)</summary>
+<summary>Research notes (298 files)</summary>
 
 - [abstention_protocol.md](crypto-trader-skills/research/new-strategies/abstention_protocol.md)
 - [account_edge_protocol.md](crypto-trader-skills/research/new-strategies/account_edge_protocol.md)
@@ -8417,6 +8451,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [catalog_blend_protocol.md](crypto-trader-skills/research/new-strategies/catalog_blend_protocol.md)
 - [catalog_blend_readout.md](crypto-trader-skills/research/new-strategies/catalog_blend_readout.md)
 - [catalogue_uncertainty_readout.md](crypto-trader-skills/research/new-strategies/catalogue_uncertainty_readout.md)
+- [census_forecast_history_readout.md](crypto-trader-skills/research/new-strategies/census_forecast_history_readout.md)
 - [census_forecast_protocol.md](crypto-trader-skills/research/new-strategies/census_forecast_protocol.md)
 - [comparison-design.md](crypto-trader-skills/research/new-strategies/comparison-design.md)
 - [corrected_basis_history_protocol.md](crypto-trader-skills/research/new-strategies/corrected_basis_history_protocol.md)
@@ -8685,8 +8720,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 
 Tracked research code, public results, workbook sources aur workbook audit ke staged Git versions ka combined fingerprint. Kisi tracked source ke content mein change par journal refresh hota hai.
 
-<!-- strategy-evidence-sha256: d9674b206324e41834a97f49d94ec4b0603e7057bf8452543bd8d20bbda64120 -->
-SHA-256 · `d9674b206324e41834a97f49d94ec4b0603e7057bf8452543bd8d20bbda64120`
+<!-- strategy-evidence-sha256: 401677615da12e066da5ff3d83f51a02270f7a24f4e13153a7391f5cea15762b -->
+SHA-256 · `401677615da12e066da5ff3d83f51a02270f7a24f4e13153a7391f5cea15762b`
 
 ### Workbook fingerprints
 

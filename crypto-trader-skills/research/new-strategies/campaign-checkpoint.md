@@ -1,5 +1,9 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · Strategy consensus fit and holdout gate independently checked
+
+The [strategy-consensus historical audit](census_forecast_history_readout.md) independently recovered the fitted response across five markets from 30 complete events on 11 dates. Even the most favorable orientation leaves a forecast shortfall of 22.19 bp or more on every market. At the 54 fixed holdout clocks, 49 lacked consensus and all five remaining forecasts failed the stressed cost gate. No historical candidate admissions and no account orders. In the ungated diagnostic, demo planning was unavailable on five of five clocks. Production had two modeled closes at −$1.19 net and another unresolved exit. The original future observations remain pending.
+
 ## December 4 · Market-runs historical gate independently reproduced
 
 The [market-runs historical replay](market_runs_history_readout.md) was checked at all 3,240 clocks across development and evaluation. The 53 evaluation signals all failed the stressed cost gate. Before-cost market-mark movement was −$1.83 for October and +$1.94 for November; after model costs it was −$38.06 and −$21.33. The model admitted no protected historical trade and no order was sent. Two read-only forward observers have started and their original clocks are pending. The displayed-depth public collector is also running. Weekly usage has 70% remaining, with no reported five-hour reading.
