@@ -14,9 +14,7 @@ SOURCE = ROOT / "residual_newdays_results.json"
 TAPE = ROOT / "residual_minute_tape.json"
 
 
-def capture():
-    march = json.loads(SOURCE.read_bytes())["blocks"]["march"]
-    clocks = sorted(r["entry"] for r in march["baskets"] + march["unresolved"])
+def collect_clocks(clocks):
     tasks = [(s, t, t + 660, "1m") for t in clocks for s in (*SYMBOLS, *("MARK:" + s for s in SYMBOLS))]
     data = {str(t): {} for t in clocks}
     with ThreadPoolExecutor(max_workers=3) as pool:
@@ -29,6 +27,13 @@ def capture():
             ):
                 raise ValueError("Invalid one-minute candle")
             data[str(t)][key] = ordered
+    return data
+
+
+def capture():
+    march = json.loads(SOURCE.read_bytes())["blocks"]["march"]
+    clocks = sorted(r["entry"] for r in march["baskets"] + march["unresolved"])
+    data = collect_clocks(clocks)
     encoded = json.dumps(data, sort_keys=True, allow_nan=False, separators=(",", ":")).encode()
     if TAPE.exists() and json.loads(TAPE.read_bytes()) != data:
         raise ValueError("Source revised, keep original tape")
