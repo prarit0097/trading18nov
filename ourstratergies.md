@@ -2,6 +2,8 @@
 
 **Maqsad:** `stratergies.xlsx` ke historical tests aur `trade1.xlsx` ke actual demo fills se teen naye trading rules banana, phir dekhna ki kya woh alag market periods mein fees, execution costs aur risk ke baad profit repeat kar sakte hain. Ab tak **0/3 strategies** ne yeh Delta demo par prove kiya hai. Market mein har private strategy ka pata lagana mumkin nahi hai. Isliye originality ka record hamare catalogue, dated rules aur implementation ke against hai.
 
+**4 December 2026 · Workbook strategy 4785 ka grid transfer pass nahi hua.** September aur November 2025 ke retrospective panels mein 383-383 eligible half-hours par 4-4 signals mile, sabki entry se pehle wali chronology verify hui. Production ke 16-16 measurable legs fees aur execution ke baad −$8.05 aur −$14.91 par rahe. Demo market data se koi four-coin plan close nahi hua, aur production margin bhi pass nahi hua. Ye periods rule selection se alag the aur project ke doosre research mein available the. [Grid transfer report](crypto-trader-skills/research/new-strategies/grid_release_readout.md)
+
 **4 December 2026 · Second aggregate entry clock bhi independently verify hua.** 20:18:33 UTC par koi four-coin offer nahi bana. BTC, DOGE aur ETH ke native books decision par 3-second limit se purane the. SOL aur XRP ki direction consistent nahi thi. Dono windows ke 61-second diagnostic scans mein 38-38 clock-proven seconds the. First window mein 10 aur second mein 14 seconds par decision aur entry dono pe 4 IOC-ready markets mile, lekin zero candidate. 2,160 channel snapshots ka audit complete hai. Second original exit snapshot 20:28:33 UTC par due hai. [Second witness](crypto-trader-skills/research/new-strategies/aggregate_sweep_forward_1796329113_witness.json.gz)
 
 **4 December 2026 · Options-expiry direction development check par fail hui.** 60 monthly expiries mein 13 simultaneous BTC/ETH gaps mile. Inke baad 10-minute median absolute move 26.93 bps tha. Fixing ki taraf position ka signed average gross +1.49 bps, base costs ke baad −16.31 bps aur stress mein −25.22 bps raha. Direction rule reject hua. 23 later dates ke returns download nahi kiye gaye, isliye us block ko future independent hypothesis ke liye preserve kiya. Raw public inputs aur independent replay match hue. [Expiry study](crypto-trader-skills/research/new-strategies/expiry_gap_readout.md)
@@ -468,6 +470,10 @@ Demo drawdown is the largest drop from peak cumulative net P&L including the zer
 <summary>Delta demo strategy research · 3 December 2026 IST</summary>
 
 Original file · [campaign-checkpoint.md](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md)
+
+#### December 4 · Catalogue grid transfer failed in two separate panels
+
+Strategy 4785's original default ladder produced four distinct-price signals out of 383 eligible half-hours in each of two retrospective 2025 transfer panels. All eight signals reproduced when the source broker was truncated at each decision. After base costs, the 16 observable production-market legs in each block summed to −$8.05 and −$14.91, with 4/16 and 3/16 profitable. Combined risk and margin permitted zero four-coin baskets on either venue; testnet lacked the needed planning minutes. November's production baskets required $178.64–$187.43 margin versus $109.44 in the model. The lead reproduced the portable checks and pinned result SHA. The panels are separate from rule selection but accessible to other campaign research. No live orders. [Grid report](crypto-trader-skills/research/new-strategies/grid_release_readout.md)
 
 #### December 4 · Second aggregate sweep decision and both neighborhoods checked
 
@@ -2693,6 +2699,37 @@ The benchmark is the equally weighted open-to-open BTC and ETH Binance spot retu
 All six native production diagnostic outcomes settled in this model. No testnet basket settled. Five offers lacked enough eligible coins and one lacked entry evidence. The production comparison is too small and inconsistent to establish a winning probability. Lowering the gate after seeing the dates would require a fresh test.
 
 From this directory run `python -B gdp_surprise_delta.py` and `python -B gdp_surprise_checks.py`. With the original sources present on F, add `--raw` to the verifier. It checked 32 BEA releases, the final earlier-dated GDPNow for each quarter, 64 native Binance spot responses, 180 Delta pages, budgets, same-clock controls and the running cash accounts. The result SHA-256 is `bf82cba7ac37a19054555f07c703811bf5287f8f3c5ae3a2defacdccd50bc088`. [Verification](crypto-trader-skills/research/new-strategies/gdp_surprise_checks.py) · [Portable source evidence](crypto-trader-skills/research/new-strategies/gdp_surprise_vintages.json.gz)
+
+</details>
+
+<details>
+<summary>Do multi-level grid fills predict the next ten minutes?</summary>
+
+Original file · [grid_release_readout.md](crypto-trader-skills/research/new-strategies/grid_release_readout.md)
+
+The original workbook grid reached several distinct prices in one half-hour on eight occasions. The affected price levels were 27.6–131.6 basis points apart. Buying after a downward sweep or selling after an upward sweep lost after costs in both registered date ranges. None of the eight four-coin baskets passed the account model.
+
+The source was the default long-only ladder from catalogue strategy 4785. A buy cluster meant its model bought at two or more distinct levels. A sell cluster meant the model took profit at multiple levels. Two fills at the same price counted once. This tests the direction after the ladder was crossed. A grid fill reconstructed by a historical broker is a model event. [Original grid source](https://www.fmz.com/strategy/428789) · [Frozen experiment](crypto-trader-skills/research/new-strategies/grid_release_protocol.md)
+
+| Public production endpoint diagnostic | September 8–15, 2025 | November 8–15, 2025 |
+|---|---:|---:|
+| Signals / eligible half-hours | 4 / 383 | 4 / 383 |
+| Long / short signals | 3 / 1 | 2 / 2 |
+| Individually priceable coin legs | 16 / 16 | 16 / 16 |
+| Individual legs profitable after base costs | 4 / 16 | 3 / 16 |
+| Absolute movement large enough to clear stress in the best direction | 4 / 16 | 8 / 16 |
+| Directional gross | +$0.54 | −$8.51 |
+| Fees | $5.69 | $4.24 |
+| Execution allowance | $2.89 | $2.16 |
+| After both costs | −$8.05 | −$14.91 |
+| After 1.5× costs | −$12.34 | −$18.11 |
+| Opposite-direction net at the same clocks | −$9.13 | +$2.11 |
+
+Each signal was repriced on BTC, ETH, SOL and XRP at three contracts per coin. The directional comparison uses exact ten-minute candle openings with reported volume of at least three contracts. The 32 prices represent eight common market events. Summed leg outcomes are diagnostics; they do not represent funded portfolio returns. No testnet leg had price evidence at both endpoints.
+
+**Account feasibility.** September's four production-market signals each failed because SOL exceeded the individual margin budget even at 5×. November's four passed individual eligibility but required $178.64–$187.43 combined at 5×, against $109.44 available under the 80% research margin allowance. Both matched controls also had zero admitted baskets. Testnet had no usable planning prices for any of the eight. No orders were submitted; realized P&L and account win rate are unavailable.
+
+**Timing and verification.** Each anchor had 720 consecutive half-hour source bars in each block, including the seven-day warm-up. All eight signals survived an independent run of the original broker stopped at the source candle close, before the scheduled entry one minute later. A separate verifier recomputed the distinct-price thresholds, signed events, margin reasons and all endpoint costs. These 2025 dates are separate from the original strategy-selection and ten-minute census dates; other studies had access to the 2025 archive. The historical model uses product specifications available in the research archive. Contemporary historical contract-change records and actual intrabar fill priority were unavailable. [Market receipts, original modeled levels and outcomes](crypto-trader-skills/research/new-strategies/grid_release_results.json.gz) · [Broker replay](crypto-trader-skills/research/new-strategies/grid_release.py) · [Independent checks](crypto-trader-skills/research/new-strategies/grid_release_checks.py)
 
 </details>
 
@@ -6986,6 +7023,21 @@ Use all first estimates **released** 2019–2024 inclusive as training and 2025 
 </details>
 
 <details>
+<summary>Do multi-level grid executions identify temporary price exhaustion?</summary>
+
+Original file · [grid_release_protocol.md](crypto-trader-skills/research/new-strategies/grid_release_protocol.md)
+
+Freeze before inspecting original grid event counts or any matching forward paths. Earlier studies followed first source entries, directional consensus and volatility. Workbook family 4785 differs because its actual default source places a long-only ladder of distinct limit buys and separate profit-taking sells. Use its original checked Pine code, parameters, native 30-minute broker and full lot ledger. Test whether a move large enough to reach multiple ladder levels in one candle then reverses. Source fills here are broker simulations. They reveal which *modeled* levels were crossed, not actual orders or the behavior of other traders.
+
+Use the previously archived public Delta India production BTCUSD and ETHUSD minute candles in September 1–15 and November 1–15 **2025**. In each block use days 1–7 for warm-up only and days 8–15 for evaluation. These calendar blocks predate the catalogue selection windows, and unrelated studies used them. They are distinct, frozen market-date transfers for this rule, not a post-selection forward validation. No parameter fitting, trading or testnet account actions. Use the same production-derived source signal to compare public testnet and production target data separately.
+
+Aggregate only complete native half-hours from consecutive archived minutes. Continue on fully consecutive source bars, resetting native state across gaps, and use positive-trade candles for actual source fills. At the close of each original 30-minute source bar, collect distinct modeled buy-entry prices and sell-exit prices stamped in that bar from the broker ledger (including later closed and remaining open entries). Only verified long holdings qualify under default settings. For a cluster require at least two distinct prices and (maximum/minimum − 1) ≥ 0.00267 (the pre-existing stressed round-trip allowance). A qualifying entry cluster predicts a bounce, long. A qualifying exit cluster predicts a pullback, short. If either anchor has opposing clusters, or if active anchors disagree, abstain; one active anchor suffices. One-bar signal only. Do not count two identical execution prices as two levels. Use no intrabar source information. Verify that a replay truncated at each offered source candle reproduces its cluster. If it does not, exclude the clock and retain the failure.
+
+Enter precisely one minute after the thirty-minute source candle closes. Retain every scheduled 00:01 or 00:31 etc UTC clock with a full ten-minute terminal horizon inside its declared period; exclude starts with the source candle before the evaluation dates. No overlap or hour crossing. Apply the same side to BTCUSD, ETHUSD, SOLUSD and XRPUSD, three contracts each. Record exactly matched reverse and always-long alternatives, preserving the existing ten-minute mark-trigger 1%/2% brackets, research cash $136.80, 80% margin, $10 per-leg planned loss and $30 daily risk. Charge 5.9 bp fees and 3 bp execution allowance each side, and stress both by 1.5. Preserve missing pre-entry, entry or terminal prices and unknown chronological outcomes. Secondary gross directional endpoint by *individual priceable leg* with observed minute volume of at least three at both exact opens; it cannot establish any admitted basket. Publish counts and outcomes even for zero signals. No substitution of venue, levels, dates or timing after freeze.
+
+</details>
+
+<details>
 <summary>Fixed coverage-only calendar for later candidate tests</summary>
 
 Original file · [holdout_calendar_protocol.md](crypto-trader-skills/research/new-strategies/holdout_calendar_protocol.md)
@@ -8397,7 +8449,7 @@ At t−60 native close check the same four instruments again, side-aware planned
 Neeche har tracked public research file ki entry hai. Ek hi strategy ke source rule, script, tests aur results ko filename se milaya ja sakta hai. Badi raw files, private account journals aur credentials local rehte hain.
 
 <details>
-<summary>Implementation and verification (494 files)</summary>
+<summary>Implementation and verification (496 files)</summary>
 
 - [absorption.py](crypto-trader-skills/research/new-strategies/absorption.py)
 - [abstention_books.py](crypto-trader-skills/research/new-strategies/abstention_books.py)
@@ -8573,6 +8625,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [gdp_surprise_checks.py](crypto-trader-skills/research/new-strategies/gdp_surprise_checks.py)
 - [gdp_surprise_delta.py](crypto-trader-skills/research/new-strategies/gdp_surprise_delta.py)
 - [gdp_surprise_sources.py](crypto-trader-skills/research/new-strategies/gdp_surprise_sources.py)
+- [grid_release.py](crypto-trader-skills/research/new-strategies/grid_release.py)
+- [grid_release_checks.py](crypto-trader-skills/research/new-strategies/grid_release_checks.py)
 - [holdout_calendar.py](crypto-trader-skills/research/new-strategies/holdout_calendar.py)
 - [holdout_calendar_check.py](crypto-trader-skills/research/new-strategies/holdout_calendar_check.py)
 - [holdout_calendar_inventory.py](crypto-trader-skills/research/new-strategies/holdout_calendar_inventory.py)
@@ -8897,7 +8951,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Registered schedules, public observations and results (567 files)</summary>
+<summary>Registered schedules, public observations and results (568 files)</summary>
 
 - [.gitattributes](crypto-trader-skills/research/new-strategies/.gitattributes)
 - [abstention_inputs.json.gz](crypto-trader-skills/research/new-strategies/abstention_inputs.json.gz)
@@ -9106,6 +9160,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [gdp_surprise_signals.json.gz](crypto-trader-skills/research/new-strategies/gdp_surprise_signals.json.gz)
 - [gdp_surprise_spot.json.gz](crypto-trader-skills/research/new-strategies/gdp_surprise_spot.json.gz)
 - [gdp_surprise_vintages.json.gz](crypto-trader-skills/research/new-strategies/gdp_surprise_vintages.json.gz)
+- [grid_release_results.json.gz](crypto-trader-skills/research/new-strategies/grid_release_results.json.gz)
 - [holdout_calendar_coverage.json.gz](crypto-trader-skills/research/new-strategies/holdout_calendar_coverage.json.gz)
 - [holdout_calendar_inventory.json](crypto-trader-skills/research/new-strategies/holdout_calendar_inventory.json)
 - [holdout_calendar_results.json](crypto-trader-skills/research/new-strategies/holdout_calendar_results.json)
@@ -9470,7 +9525,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Research notes (330 files)</summary>
+<summary>Research notes (332 files)</summary>
 
 - [abstention_protocol.md](crypto-trader-skills/research/new-strategies/abstention_protocol.md)
 - [account_edge_protocol.md](crypto-trader-skills/research/new-strategies/account_edge_protocol.md)
@@ -9589,6 +9644,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [gap_attribution_readout.md](crypto-trader-skills/research/new-strategies/gap_attribution_readout.md)
 - [gdp_surprise_protocol.md](crypto-trader-skills/research/new-strategies/gdp_surprise_protocol.md)
 - [gdp_surprise_readout.md](crypto-trader-skills/research/new-strategies/gdp_surprise_readout.md)
+- [grid_release_protocol.md](crypto-trader-skills/research/new-strategies/grid_release_protocol.md)
+- [grid_release_readout.md](crypto-trader-skills/research/new-strategies/grid_release_readout.md)
 - [holdout_calendar_protocol.md](crypto-trader-skills/research/new-strategies/holdout_calendar_protocol.md)
 - [holdout_calendar_readout.md](crypto-trader-skills/research/new-strategies/holdout_calendar_readout.md)
 - [inflation_execution_protocol.md](crypto-trader-skills/research/new-strategies/inflation_execution_protocol.md)
@@ -9816,8 +9873,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 
 Tracked research code, public results, workbook sources aur workbook audit ke staged Git versions ka combined fingerprint. Kisi tracked source ke content mein change par journal refresh hota hai.
 
-<!-- strategy-evidence-sha256: c4c4165d696ec9f2c770d0f05218d0f19a8517bd4fb632331372c81b81343985 -->
-SHA-256 · `c4c4165d696ec9f2c770d0f05218d0f19a8517bd4fb632331372c81b81343985`
+<!-- strategy-evidence-sha256: cfe189f267cac01ccf603409413069b84709985cd0254a0b45da84a89055bd2f -->
+SHA-256 · `cfe189f267cac01ccf603409413069b84709985cd0254a0b45da84a89055bd2f`
 
 ### Workbook fingerprints
 
