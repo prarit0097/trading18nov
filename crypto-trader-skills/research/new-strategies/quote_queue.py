@@ -19,10 +19,10 @@ def digest(data):
     return sha256(data).hexdigest()
 
 
-def project_capture(slot):
+def project_capture(slot,protocol_sha=PROTOCOL_SHA):
     directory = SCRATCH / str(slot)
     cap = json.loads((directory/"capture.json").read_bytes())
-    assert cap["returncode"] == 0 and cap["protocol"] == PROTOCOL_SHA
+    assert cap["returncode"] == 0 and cap["protocol"] == protocol_sha
     assert cap["slot"] == slot and cap["registered"][0]/1e9 < slot-35
     run, = directory.glob("run-*")
     rec = json.loads((run/"status.json").read_bytes())
@@ -53,10 +53,10 @@ def project_capture(slot):
                 product_sha256=digest(PRODUCTS.read_bytes()))
 
 
-def seal(slot):
-    evidence = project_capture(slot)
+def seal(slot, path=None, protocol_sha=PROTOCOL_SHA):
+    evidence = project_capture(slot,protocol_sha)
     raw = json.dumps(evidence,sort_keys=True,allow_nan=False,separators=(",",":")).encode()
-    path = SOURCES[slot]
+    path = path or SOURCES[slot]
     if path.exists():
         assert gzip.decompress(path.read_bytes()) == raw
     else:
@@ -88,18 +88,18 @@ def direction(before, now, by_seq):
             return None
     return signs
 
-def score(evidence,slot):
+def score(evidence,slot,source_path=None):
     rows = evidence["books_and_controls"]
     by_seq = {r["observation_seq"]:r for r in rows}
     run = evidence["run"]
     assert run["slot"] == slot and len(by_seq) == len(rows)
-    probes = run["probes"] if slot in SLOTS else {k:v["before"] for k,v in run["phases"].items()}
+    probes = run["probes"] if "probes" in run else {k:v["before"] for k,v in run["phases"].items()}
 
     def snapshot(t,name):
         return quote_snapshot(t,name,probes,run,rows,by_seq)
 
     checks = []
-    result = dict(slot=slot, source_sha256=digest(SOURCES[slot].read_bytes()), record_count=evidence["total_rows"],
+    result = dict(slot=slot, source_sha256=digest((source_path or SOURCES[slot]).read_bytes()), record_count=evidence["total_rows"],
                   fixed_entry=snapshot(slot+30,"entry"),fixed_exit=snapshot(slot+630,"exit"),
                   search=checks,decision=None,directions=None,attempt=None,exit=None,outcomes=None)
     for t in range(slot+30,slot+41):

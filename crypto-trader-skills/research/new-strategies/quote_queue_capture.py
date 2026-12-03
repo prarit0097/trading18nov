@@ -14,12 +14,12 @@ SCRATCH = Path("F:/Trade-research-scratch/quote-queue")
 PROTOCOL = ROOT / "quote_queue_protocol.md"
 
 
-def capture(slot):
+def capture(slot, protocol=PROTOCOL):
     folder = SCRATCH / str(slot)
     folder.mkdir(parents=True, exist_ok=True)
     if time.time() >= slot-35:
         raise ValueError("Recording registration is late")
-    status = dict(slot=slot, protocol=filehash(PROTOCOL), registered=stamp(), probes={})
+    status = dict(slot=slot, protocol=filehash(protocol), registered=stamp(), probes={})
     with (folder/"registration.json").open("x", encoding="utf8") as out:
         json.dump(status, out)
     wait_until(slot-35)

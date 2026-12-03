@@ -44,7 +44,7 @@
 | Kya original book signals ya best exit ne kaam kiya? | 18/18 positioning decisions mein zero divergence signals/fills. Teeno depth-replenishment windows mein zero signals. Do entry windows ke 540 observable exit seconds par hindsight mein bhi best four-coin direction costs cover nahi kar saki. | Missing time aur quote-size risk alag rakha. Is sample se account profitability conclude nahi hoti. |
 | Kya options volatility se kuch rare opportunities mili? | January–October ke 7,296 hourly checks mein 10 signals, paanch long/paanch short, teen dates. Delta testnet ki 24 daily aur 54 alternate queries khaali; positive control 60/60 candles. | Delta par in das signals ka win rate aur P&L unknown hai. Underlying Binance price ka comparison alag record hota hai. |
 
-**Latest handoff, 06:09 UTC.** Final result **0/3**. Seasonal filter ne 30 din mein sirf do residual signals chune; demo pe dono ke liye entry nahi mili. Ridge forecast aur Treasury auction direction bhi qualify nahi hue. 06:05 UTC public check mein entry quotes mili par required direction nahi bani. Iski ten-minute exit tabhi measurable hogi jab recorder us waqt tak pahuche.
+**Latest handoff, 06:19 UTC.** 06:05 ke actual demo market quotes par ek purane volatility rule ki pehle se darj direction all-short thi. Nayi entry timing ke saath modeled net +$2.12 aaya. Dono rules ko is result ko dekhkar joda tha; isliye ise discovery rakha hai. Teen forward clocks pehle se lock hue. Verified profitable demo strategies **0/3**.
 
 ## Dated work log aur handoff
 
@@ -175,6 +175,12 @@ Workbook ki 14th sheet **Entry and exit comparisons** mein options, R6 aur dono 
 - **Actual book timing.** 05:35 development capture ke 16 aas-paas seconds mein do poore projected entry/exit pairs. Un dono ka best hindsight sign all-short tha. Sabse accha net +$1.10670 aur stress par +$0.72256. In overlapping seconds mein ek bhi causal strategy direction nahi bani. 06:04 ke teen read-only current-broker samples mein ek saath chaar fresh markets nahi mile. [Market opportunities](crypto-trader-skills/research/new-strategies/quote_opportunity_readout.md) · [Current broker path](crypto-trader-skills/research/new-strategies/r6_quote_latency_readout.md)
 - **Forward 06:05.** Original residual ne is slot mein signal nahi diya. Current total 7/132 decisions, 6 abstentions aur 1 unavailable. Alag shallow-book rule mein chaaron decision quotes +37s par mili aur +38s attempt par bhi fresh thin. +35s prior snapshot par ETH aur SOL ki quotes purani thin isliye direction unavailable thi. Is checkpoint par exit abhi future hai.
 - **Excel.** Research workbook ka naya 15th tab **Ledger and forecast tests** upar ke research comparisons aur source links rakhta hai; pehle 14 tabs ke XML, formulas aur pehle ke entries verify hue. [Research workbook](crypto-trader-skills/research/new-strategies/strategy-research.xlsx)
+
+### 3 December 2026, 06:19 UTC · A positive discovery and locked confirmation
+
+- **Naya sawal.** 06:05 ke original volatility source ne slot ke 3.66 seconds baad all-short direction di. Naye queue method ne +37s par decision, +38s par entry aur +638s par exit quotes capture ki. Pairing baad mein ki. Base modeled +$2.12184 aur stressed +$1.74336, same-clock all-long −$3.97736. Purana fixed-time REST result ab bhi unpriced hai. Koi account order, P&L ya independent confirmation nahi. [Discovery](crypto-trader-skills/research/new-strategies/vol_queue_1796277900_results.json) · [Market comparison](crypto-trader-skills/research/new-strategies/quote_queue_readout.md)
+- **Confirmation.** 06:20, 06:35 aur 07:05 UTC slots predeclare kiye. Har slot par +12s mein original raw receipt ko hash ke saath seal karna hai; +30s queue khulne se pehle recording aur timing verify karni hai. Unknown source, missing entry, rejected risk aur missing exit apni category mein rahenge. [Frozen rule](crypto-trader-skills/research/new-strategies/vol_queue_protocol.md)
+- **Execution economics.** Five-product pool mein DOGE add karne se September/October ke do extra production baskets bane aur dono haare; do later blocks par 2/9 wins aur −$7.29778. Actual demo mein koi eligible settlement nahi. MCP mein market reads ko aakhir mein lene se median book delay 0.686s se 0.053s hua, lekin dono methods mein 0/4 complete basket pass. [Roster](crypto-trader-skills/research/new-strategies/jump_roster_readout.md) · [Balanced timing check](crypto-trader-skills/research/new-strategies/r6_quote_schedule_readout.md)
 
 <!-- strategy-record:generated -->
 
@@ -501,6 +507,10 @@ A 336-clock spot jump experiment yielded three signals, none affordable or activ
 ##### December 3, 06:09 UTC
 
 Across 30 held-out seasonal evaluation days, only two of 36 residual ideas survived and neither could enter on testnet. Three ridge signals across 2,160 timestamps duplicated all-long; one testnet basket settled at a loss. The prior-auction demand direction lost at all four priceable production clocks and both priceable demo clocks. In a separate 05:35 development recording two overlapping market paths could cover base expenses for a hindsight short; neither supplied the causal four-coin signal. The unchanged private market reader saw zero complete four-coin freshness passes in three current snapshots. At the new 06:05 clock the public four-coin quote and attempted entry were both eligible, but the prior book needed for direction was incomplete. The prospective exit is pending. [Seasonal](crypto-trader-skills/research/new-strategies/seasonal_room_transfer_readout.md) · [Ridge](crypto-trader-skills/research/new-strategies/ridge_forecast_readout.md) · [Treasury](crypto-trader-skills/research/new-strategies/treasury_demand_readout.md) · [Book analysis](crypto-trader-skills/research/new-strategies/quote_opportunity_readout.md) · [Current market reads](crypto-trader-skills/research/new-strategies/r6_quote_latency_readout.md)
+
+##### December 3, 06:19 UTC
+
+The independently frozen volatility source was all short at 06:05. An after-the-fact combination with the separately frozen quote queue would have returned +$2.12184 base or +$1.74336 stress; all-long at the same executable sides was −$3.97736. There was no original local pre-entry witness for this combination and no order. Three public confirmation slots are registered before their results (06:20, 06:35, 07:05 UTC). Witness the receipt at +12 seconds. Five-product rotation did not rescue later sample results (2/9 on production, zero native settlements), and the balanced read-order comparison yielded no eligible four-coin snapshot under either method. [Discovery and rules](crypto-trader-skills/research/new-strategies/vol_queue_protocol.md) · [Five-product results](crypto-trader-skills/research/new-strategies/jump_roster_readout.md) · [Read scheduling](crypto-trader-skills/research/new-strategies/r6_quote_schedule_readout.md)
 
 </details>
 
@@ -1708,6 +1718,45 @@ Both `python jump_recovery.py` and `python jump_recovery_checks.py` replay the p
 </details>
 
 <details>
+<summary>DOGE made two development baskets affordable. Both lost after costs.</summary>
+
+Original file · [jump_roster_readout.md](crypto-trader-skills/research/new-strategies/jump_roster_readout.md)
+
+**Do not advance the roster rule.** Giving the unchanged four-coin spot signal a fifth possible futures contract allowed two additional fully priced production simulations on the already studied September/October opportunities. Both substituted DOGE for SOL and both lost after costs. Across the two later November-based blocks the dynamic production planner selected the same original BTC/ETH/SOL/XRP roster at every signal. Its nine simulations in the original signal directions won twice and lost **$7.29778** in total. No native demo basket reached a verified model exit on any of the twelve signals. [Registered design](crypto-trader-skills/research/new-strategies/jump_roster_protocol.md) · [Per-opportunity decisions and outcomes](crypto-trader-skills/research/new-strategies/jump_roster_results.json.gz)
+
+| UTC period | Original signals / scheduled clocks | Production candidate wins / settled | Gross USD | Fees | Execution allowance | Net | Stress net | Matched always-long net | Matched reverse net | Fixed original four settled |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| September 14–20 development | 2/168 | 0/1 | +0.50850 | 0.38548 | 0.19600 | −0.07298 | −0.36372 | −0.07298 | −2.31027 | 0 |
+| October 12–18 development | 1/168 | 0/1 | +0.22230 | 0.41543 | 0.21123 | −0.40436 | −0.71769 | −0.40436 | −0.84896 | 0 |
+| November 11–20 evaluation | 5/240 | 1/5 | +0.09000 | 2.87660 | 1.46268 | −4.24928 | −6.41892 | +0.12772 | −4.42928 | 5 |
+| November 22–December 1 evaluation | 4/240 | 1/4 | +0.12330 | 2.10265 | 1.06915 | −3.04850 | −4.63440 | −6.42410 | −3.29510 | 4 |
+
+The development production settlements both took BTC, ETH, XRP and DOGE long. The other September opportunity failed the margin budget with the products available at that clock. For the two later production periods the original four, dynamic five, reverse and always-long arms were all scored on their own planned directions and on the same available clocks. The dynamic roster changed none of the nine outcomes versus the original roster. Independent standalone candidate totals and running-account net totals agreed in each period. November production running drawdowns were $4.24928 and $3.57426 respectively. Across the four demo periods there was zero admitted exposure, so those modeled running accounts stayed flat and the standalone demo basket win rate is undefined. All six policy/roster combinations and their paired comparisons are preserved.
+
+##### Why the demo simulation could not settle a basket
+
+Of twelve native demo signals, the pre-entry planner had fewer than four eligible coins ten times. It found a four-coin plan twice. The September 14 plan substituted DOGE for SOL, but the selected XRP opening minute reported zero volume. The November 30 plan took BTC, ETH, SOL and DOGE, but DOGE's opening minute reported zero. No coin was substituted after these vetoes. The following coverage uses all twelve signal clocks per market. A missing published candle is not evidence of zero trading. Missing and incomplete columns can overlap.
+
+| Venue and coin | Eligible before selection / 12 | Incomplete set of 24 preceding five-minute bars | Missing preceding trade minute | Returned preceding minute with zero contracts | Included in selected roster |
+|---|---:|---:|---:|---:|---:|
+| Demo BTC | 12 | 0 | 0 | 0 | 2 |
+| Demo ETH | 10 | 1 | 2 | 0 | 2 |
+| Demo SOL | 5 | 1 | 7 | 0 | 1 |
+| Demo XRP | 6 | 3 | 5 | 0 | 1 |
+| Demo DOGE | 2 | 7 | 10 | 0 | 2 |
+| Production BTC | 12 | 0 | 0 | 0 | 11 |
+| Production ETH | 12 | 0 | 0 | 0 | 11 |
+| Production SOL | 12 | 0 | 0 | 0 | 9 |
+| Production XRP | 12 | 0 | 0 | 0 | 11 |
+| Production DOGE | 7 | 1 | 4 | 0 | 2 |
+
+Twelve clocks used four spot anchors and five possible execution products. BTC, ETH, SOL, XRP and DOGE represent, respectively, 0.003 BTC, 0.03 ETH, 3 SOL, 3 XRP and 300 DOGE per three contracts. All ten public product snapshots showed live, operational contracts on retrieval. Their historical specifications and listing states on every simulated date are not archived in these snapshots. The modeled planner uses preceding minute closes with a 3 bp half-spread for price planning, selects by trailing two-hour USD turnover, and checks signed risk on the padded price and at entry. Measured OHLCV and next-minute exits cannot verify simultaneous execution or an account fill.
+
+The study has 816 preassigned clocks, 12 unchanged jump-recovery signals, 88 newly checksummed spot archives across the two later periods, and 380 public Delta responses, including ten product snapshots. Every Delta receipt retains the URL, raw response checksum, retrieval time and returned-row coverage. The later blocks had only five and four signal clocks, so neither could satisfy the registered ten-priceable-baskets-per-block requirement even with perfect market coverage. [Source and clock registry](crypto-trader-skills/research/new-strategies/jump_roster_signals.json.gz) · [Public market data and receipts](crypto-trader-skills/research/new-strategies/jump_roster_delta.json.gz) · [Replay](crypto-trader-skills/research/new-strategies/jump_roster.py)
+
+</details>
+
+<details>
 <summary>Could better directions have rescued the priced response trades?</summary>
 
 Original file · [lag_direction_readout.md](crypto-trader-skills/research/new-strategies/lag_direction_readout.md)
@@ -1839,6 +1888,22 @@ The recorder keeps the original wire text and SHA-256, each original child objec
 Only finalized five-minute gzip chunks enter the offline comparison. It verifies compressed and expanded hashes, row counts, consecutive local sequence and correspondence between each liquidation and its original frame. A Bybit item must be fresh, unambiguous, within an acknowledged connection and accompanied by recent liveness evidence. At its local receipt clock, the comparison takes the most recently received Delta quote for each mapped coin with open bid/ask depth, continuous stream history and receipt, exchange and publication ages within three seconds. A cross-process same-millisecond receipt tie is indeterminate. The result distinguishes same-symbol matches, complete four-coin books and explicit causes of missing matches. It records observations only. [Recorder](crypto-trader-skills/research/new-strategies/liquidation_tape.mjs) · [Public tape comparison](crypto-trader-skills/research/new-strategies/liquidation_joint.py)
 
 Local evidence paths are `F:/Trade-research-scratch/triad-forward/bybit-liquidation/run-1796245063592-11632` and `F:/Trade-research-scratch/triad-forward/microtape/run-1796243599657-3008`. For a new checkpoint, run `python -B liquidation_joint.py BYBIT_RUN DELTA_RUN OUTPUT.json` against those directories. Run `node liquidation_tape_checks.mjs` and `python -B liquidation_joint_checks.py` for offline checks. [Decoder checks](crypto-trader-skills/research/new-strategies/liquidation_tape_checks.mjs) · [Freshness and continuity checks](crypto-trader-skills/research/new-strategies/liquidation_joint_checks.py)
+
+</details>
+
+<details>
+<summary>Native four-coin mark and book timing</summary>
+
+Original file · [mark_book_window_readout.md](crypto-trader-skills/research/new-strategies/mark_book_window_readout.md)
+
+#### Checked recordings
+
+For each cell the three counts are usable four-coin books / fresh four-coin mark publications / both simultaneously, out of 16 adjacent decision choices. The last cell requires every stage to pass. Fresh publication measures when Delta published its mark. The age of its underlying index observations is unknown. These counts use one native market feed and cannot establish margin, fill, or profitability. [Exact rules](crypto-trader-skills/research/new-strategies/mark_book_window_protocol.md) · [Implementation](crypto-trader-skills/research/new-strategies/mark_book_window.py)
+
+| Recording | Decision | One-second-delayed attempt | Ten-minute exit | All three stages |
+| --- | ---: | ---: | ---: | ---: |
+| [05:35 development](crypto-trader-skills/research/new-strategies/mark_book_window_1796276100_results.json) | 5 / 16 / 5 | 6 / 16 / 6 | 10 / 16 / 10 | 2 / 16 / 2 |
+| [06:05 forward](crypto-trader-skills/research/new-strategies/mark_book_window_1796277900_results.json) | 4 / 16 / 4 | 5 / 16 / 5 | 9 / 16 / 9 | 2 / 16 / 2 |
 
 </details>
 
@@ -2652,6 +2717,15 @@ For each recording this study checks 16 adjacent one-second choices with roughly
 
 At seconds +27 and +37, all-short was the highest modeled basket. Its base net reached $1.10670 and at most $0.06241. Both comparable all-long baskets lost, at $2.75729 and $1.71809. At the prespecified stressed expense the second all-short basket became negative. Eleven of the other 14 clocks failed at decision and three failed one second later at the attempted entry. The queue pattern supplied no prospectively measurable four-leg direction at any of the 16 seconds. This was a single development interval, with no private fills or verified account profit. [Frozen grid](crypto-trader-skills/research/new-strategies/quote_opportunity_protocol.md) · [All directions and vetoes](crypto-trader-skills/research/new-strategies/quote_opportunity_1796276100_results.json) · [Independent reconstruction](crypto-trader-skills/research/new-strategies/quote_opportunity_checks.py)
 
+#### Completed recordings
+
+Each row has 16 overlapping horizons. The two hindsight columns divide by the number with a fully priced, risk-admissible path. A zero denominator means no priceable observation.
+
+| Recording | Decision books eligible | Complete priced path | Any positive direction at base costs | Any positive direction at stress | Highest optimistic base net USD | Priced causal signals |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [05:35 development](crypto-trader-skills/research/new-strategies/quote_opportunity_1796276100_results.json) | 5/16 | 2/16 | 2/2 | 1/2 | +1.10670 | 0 |
+| [06:05 forward](crypto-trader-skills/research/new-strategies/quote_opportunity_1796277900_results.json) | 4/16 | 2/16 | 2/2 | 2/2 | +3.04002 | 0 |
+
 </details>
 
 <details>
@@ -2706,6 +2780,13 @@ In the December 3 05:35 UTC development recording the fixed four-coin quote fail
 On December 3 the two new decision slots were registered at 06:05 and 06:20 UTC before capture. Each uses at most eleven one-second checks at +30 to +40 seconds, allowing one attempt at the second after the first acceptable decision. Hence the direction signal and the attempt at a price can fail separately. The original risk limits and three-second freshness threshold apply to every possible book consistent with the pre-decision clock readings. The fixed-clock comparison, including the 05:35 original, remains intact. A displayed price can disappear before a marketable order reaches the exchange.
 
 The independent verifier rebuilt the timing interval from wire replies, selected all feasible snapshots, verified their depth and timestamps, recalculated direction and classified each endpoint. The public top-of-book feed reports best bid and ask. The exchange documents that unchanged quotes can have a five-second publication interval, which matters under the campaign's three-second threshold. [Delta feed specification](https://docs.delta.exchange/#ob_l1) · [Registered rule](crypto-trader-skills/research/new-strategies/quote_queue_protocol.md) · [Development result](crypto-trader-skills/research/new-strategies/quote_queue_1796276100_results.json) · [Independent verification](crypto-trader-skills/research/new-strategies/quote_queue_checks.py)
+
+#### Completed registered observations
+
+| UTC clock | First eligible decision (seconds after slot) | Causal direction BTC/ETH/SOL/XRP | Attempt priced | Deadline priced | Candidate net USD | All-long control net USD |
+| --- | ---: | --- | --- | --- | ---: | ---: |
+| [05:35 development](crypto-trader-skills/research/new-strategies/quote_queue_1796276100_results.json) | 32 | No signal | No | Yes | Unavailable | Unavailable |
+| [06:05 forward](crypto-trader-skills/research/new-strategies/quote_queue_1796277900_results.json) | 37 | No signal | Yes | Yes | Unavailable | -3.97736 |
 
 </details>
 
@@ -2925,6 +3006,33 @@ Three read-only snapshots on December 3 around 06:04 UTC used the original IOC m
 | 3 | 1.915 | None |
 
 The native three-second freshness condition failed for at least one last-book-update timestamp and one ticker mark timestamp in each snapshot. Four-book reads at a different time or via another transport can produce different results. The complete live private controller would also have to verify direction, funding time, account state, buying power and protection of existing legs. No existing limit was changed. [Sanitized public field measurements](crypto-trader-skills/research/new-strategies/r6_quote_latency_results.json) · [Read-only check](crypto-trader-skills/research/new-strategies/r6_quote_latency.py)
+
+</details>
+
+<details>
+<summary>Reading volatile fields last reduced waiting but yielded no four-coin snapshot</summary>
+
+Original file · [r6_quote_schedule_readout.md](crypto-trader-skills/research/new-strategies/r6_quote_schedule_readout.md)
+
+In eight authenticated India testnet snapshots on December 3, 2026, both schedules produced **zero fully fresh four-coin baskets out of four attempts each**. Reading product and leverage information first brought the book and mark reads closer to the decision time. In that schedule, half the books and more than half the marks already exceeded the three-second age limit when received.
+
+| Measurement | Existing IOC reader (A) | Stable reads first (B) |
+|---|---:|---:|
+| Four-coin passes | 0/4 | 0/4 |
+| Coin-level passes | 1/16 | 2/16 |
+| Books stale when received | 4/16 | 8/16 |
+| Books fresh at receipt but stale by decision | 1/16 | 0/16 |
+| Marks stale when received | 10/16 | 9/16 |
+| Marks fresh at receipt but stale by decision | 4/16 | 1/16 |
+| Median time from book receipt to decision | 0.686 s | 0.053 s |
+| Median time from ticker receipt to decision | 0.896 s | 0.238 s |
+| Median duration of a whole snapshot | 1.260 s | 1.594 s |
+
+The four adjacent pairs ran in AB, BA, BA, AB order from 06:08:31.914 through 06:09:32.836 UTC by the host clock. The difference in passing coins (B minus A) was +1, 0, 0 and 0. All 128 scheduled instrument reads completed, in addition to the initial authenticated-environment check. Both methods used actual exchange publication, host receipt and basket completion times. Neither produced a future-dated book or mark at receipt. Individual endpoints' staleness uses the unchanged host-clock policy and can include source update age, transport latency and host/exchange clock difference. A marginal coin pass at two distinct market times cannot isolate a scheduling effect.
+
+This sample supports fetching the most time-sensitive observations close to the decision when measuring delays. It supplies no evidence that reordering makes the full basket executable under the existing gates. Market eligibility alone does not test a direction, margin, position risk, account limits or fill. The experiment used read-only calls and its process exited after the eighth snapshot.
+
+Run `python -B r6_quote_schedule.py` and `python -B r6_quote_schedule_checks.py` to replay the preserved sample offline. The independent check rebuilt all quote timing classifications and the table from the public fields. The captured JSON has SHA-256 `667ab157bdbc09ebfa86f9352b6c987ce0b9924eda56585759aebeeb29bbb443`. [Registered comparison](crypto-trader-skills/research/new-strategies/r6_quote_schedule_protocol.md) · [Eight original snapshots](crypto-trader-skills/research/new-strategies/r6_quote_schedule_results.json)
 
 </details>
 
@@ -4642,6 +4750,19 @@ Record every qualifying decision, rejection reason, number of modeled closes and
 </details>
 
 <details>
+<summary>Simultaneous native mark publications and executable books</summary>
+
+Original file · [mark_book_window_protocol.md](crypto-trader-skills/research/new-strategies/mark_book_window_protocol.md)
+
+The existing IOC reader failed to collect four fresh markets in three convenience samples; a separate read-only crossover can compare request schedules. Its wall-clock snapshots and the recordings below are not market-time matched. Before reconstructing mark eligibility, freeze a feed comparison on the same three 680/690-second recordings and exactly the same 16 adjacent decisions per recording as quote_opportunity_protocol.md. Historical development book results were known; the 06:05 decision books were already seen when this extension was proposed, its exit and the entire 06:20 window were still future. This analysis is observational only.
+
+At each decision, delayed attempt and 600-second exit independently test both data types on one subscribed, continuous native Delta testnet feed. Reuse the independently verified calibrated four-coin book result. Use the original recorder's mark_price messages and a causal two-provider clock interval for each timestamp. Select every mark possibly last at the instant, including a definitely prior observation and all ambiguous replacements. Require positive finite marks, valid chronological ordering, publication before every possible receipt, publication and receipt age no greater than three seconds, and the exact MARK-prefixed four-symbol subscription acknowledgment. Include interruptions, invalid mark frames, unavailable prior clocks and invalid time estimates as failures. Delta reports a mark publication timestamp; the age of its underlying index inputs is unknown. The same recorder uses that timestamp in both normalized mark fields.
+
+Report the counts of four-book and mark-publication bundles at decision, attempt and exit, along with paths having all three. No candidate direction, margin eligibility, price cap or order changes follow from this timing diagnostic. Count nearby observations as overlapping, not independent attempts or actual orders. Use original compressed chunk hashes; publish only market data and source hashes.
+
+</details>
+
+<details>
 <summary>Four-coin depth-rank replication on Delta India testnet</summary>
 
 Original file · [microrep_protocol.md](crypto-trader-skills/research/new-strategies/microrep_protocol.md)
@@ -4947,6 +5068,19 @@ The live pilot has one shared cohort allowance across London and New York. The [
 1. Each UTC date is a distinct counterfactual experiment. Select the earliest **public signal** across both sessions solely by publisher timestamp. Consume that day's opportunity even when the minute model later labels prior activity, entry or exit inadequate. Report no-signal dates, selection timestamp, session and every status. As diagnostics, run the same first-public rule independently in London and New York. Those alternatives share dates and cannot be added together.
 2. In a second daily policy, skip a public signal only if the original **pre-entry** minute history, prior activity or pre-entry planner rejected it. At the first remaining signal, commit the day to that offer before consulting entry-minute volume, actual open, at-open risk or any exit. A failed or partially observable attempt still consumes the day. This is a research policy; the live controller has its own account evidence and rules.
 3. Keep the first observation under each policy over the complete 14-day period as a separate counterfactual for one allowance across all dates. Report priced, unknown admitted exit, other veto, no signal and net outcomes separately. For all 62 original offers and again for the selected subsets, calculate sharp binary bounds among the admitted fully entered modeled baskets: minimum = known winners / (settled + unknown exits), maximum counts every unknown exit as a winner. For zero admitted baskets leave the interval undefined. Include hypothetical average gain the unknowns must earn to offset a known net loss. A bound on the fraction of past winners is not a future probability. No account action, backfilled fill, candidate promotion or new live restriction.
+
+</details>
+
+<details>
+<summary>Two read schedules for four India testnet market snapshots</summary>
+
+Original file · [r6_quote_schedule_protocol.md](crypto-trader-skills/research/new-strategies/r6_quote_schedule_protocol.md)
+
+Freeze before sampling. Run once, in one authenticated India testnet MCP session. Register eight consecutive four-symbol snapshots as four crossover pairs in this order: AB, BA, BA, AB. Wait at least seven seconds after a snapshot finishes before starting the next. To avoid the existing registered observer, defer a start in the 20 seconds preceding or 75 seconds after any :05, :20 or :35 UTC slot. Log individual actual times. There is no retry for a missing or incomplete read. Public market observations and private-leverage-read success/eligibility flags only may enter the output. No wallet or order tools, writes, leverage changes, signal, risk-budget check or account eligibility claim.
+
+Each observation reads the same four symbols and call count per symbol. In A, run the unchanged IOCReceiptEvidence.market_snapshot implementation for all four symbols concurrently. In B, request all products together, then the existing leverage setting for every successfully identified product concurrently. Once that preparation finishes, request the four tickers and four depth-one books concurrently. Use the unchanged IOC normalizer with the returned data and actual book receipt times. No caching across samples. Stage preparation failure makes that symbol ineligible but retain partial public evidence. Allow only get_connection_status, get_product, get_product_leverage, get_ticker and get_orderbook, with exact symbols/product IDs.
+
+Evaluate both arms at the final snapshot timestamp with unchanged host-clock rules. Require book exchange time, actual book-receipt time and ticker exchange time each to be no more than three seconds old and not future, book publication not after receipt, uncrossed positive bid/ask and at least three contracts displayed on both sides. Also report the original IOC product/spread/leverage eligibility flags separately. Record receipt ages of the book and mark to distinguish observations already stale when delivered from fresh observations that aged while the remaining basket was collected. Record round durations, total symbol pass counts, four-symbol passes, and matched pair changes. Actual quotes at different times cannot show a counterfactual effect at a single instant. Never loosen original risk or execution requirements on the strength of this small timing comparison.
 
 </details>
 
@@ -5385,12 +5519,27 @@ For each joined selected and declined group report the best hindsight net among 
 
 </details>
 
+<details>
+<summary>Pre-entry volatility directions on the first eligible native four-coin book</summary>
+
+Original file · [vol_queue_protocol.md](crypto-trader-skills/research/new-strategies/vol_queue_protocol.md)
+
+At 06:05 UTC the original volatility measurement identified all-short in advance and the separately queued, modeled basket later favored that direction. The combination was noticed after seeing its price outcome. Label that clock discovery only. The older 05:35 source was incomplete. Preserve both original studies and never insert a result into the original fixed-time REST group.
+
+Freeze three confirmation decisions on December 3, 2026 at 06:20, 06:35 and 07:05 UTC. Use the unmodified vol_forward registration and its four last-ten-minute signs from original testnet candles. Record the actual immutable decision receipt from its original recorder before queue opening. At the fixed slot +12 seconds attempt one read; an incomplete, unfinished or unavailable receipt abstains. Bind the raw payload to its SHA and observer registration. Verify that the entire original observation and this local read completed strictly before slot +30 under the causal upper UTC clock offset; the feed's first later correction may not promote the observation. For the 06:05 discovery only, local read-before-entry was not witnessed; report receipt-finished time and do not assert a prospective order.
+
+Select the first four eligible native books on the predeclared UTC grid +30 through +40 irrespective of direction or future availability. At +1 second after that decision attempt once, cross executable spread and exit at exactly 600 seconds. Record the source veto and quote status separately. On a selected, witnessed direction require 3 contracts each, 5x and 80% of $136.80, $10/leg and $30 planned risk, existing quote checks and conditional 5.9+3 bp expenses per side, 1.5x stress. Compare same-clock all-long and mirror, preserving risk vetoes, missing prices and unknown trade endpoints. Use no mark substitution or alternative clock. Source-unknown, not-selected or candidate without all four signs abstains. Unobserved exits are not break-even. These three daytime tests share a market day; a profitable public endpoint cannot establish a private fill or the bracket path.
+
+06:20 uses the already-running native recorder. The other two slots use separate finite recordings of identical duration and transport on scratch. No private endpoint, no order, no change to the original R6 pilot or its clock or risk rules. Halt collectors at the owner's 15% quota reserve and retain incomplete data. Positive findings require other dates and exchange fills before any qualification.
+
+</details>
+
 ## Implementation aur evidence index
 
 Neeche har tracked public research file ki entry hai. Ek hi strategy ke source rule, script, tests aur results ko filename se milaya ja sakta hai. Badi raw files, private account journals aur credentials local rehte hain.
 
 <details>
-<summary>Implementation and verification (311 files)</summary>
+<summary>Implementation and verification (320 files)</summary>
 
 - [absorption.py](crypto-trader-skills/research/new-strategies/absorption.py)
 - [abstention_books.py](crypto-trader-skills/research/new-strategies/abstention_books.py)
@@ -5518,6 +5667,9 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [ioc_pilot_checks.py](crypto-trader-skills/research/new-strategies/ioc_pilot_checks.py)
 - [jump_recovery.py](crypto-trader-skills/research/new-strategies/jump_recovery.py)
 - [jump_recovery_checks.py](crypto-trader-skills/research/new-strategies/jump_recovery_checks.py)
+- [jump_roster.py](crypto-trader-skills/research/new-strategies/jump_roster.py)
+- [jump_roster_capture.py](crypto-trader-skills/research/new-strategies/jump_roster_capture.py)
+- [jump_roster_checks.py](crypto-trader-skills/research/new-strategies/jump_roster_checks.py)
 - [lag_direction.py](crypto-trader-skills/research/new-strategies/lag_direction.py)
 - [lag_response.py](crypto-trader-skills/research/new-strategies/lag_response.py)
 - [lag_response_check.py](crypto-trader-skills/research/new-strategies/lag_response_check.py)
@@ -5534,6 +5686,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [liquidation_tape.mjs](crypto-trader-skills/research/new-strategies/liquidation_tape.mjs)
 - [liquidation_tape_checks.mjs](crypto-trader-skills/research/new-strategies/liquidation_tape_checks.mjs)
 - [live_review.py](crypto-trader-skills/research/new-strategies/live_review.py)
+- [mark_book_window.py](crypto-trader-skills/research/new-strategies/mark_book_window.py)
+- [mark_book_window_checks.py](crypto-trader-skills/research/new-strategies/mark_book_window_checks.py)
 - [mark_lead.py](crypto-trader-skills/research/new-strategies/mark_lead.py)
 - [marklead_liquidity.py](crypto-trader-skills/research/new-strategies/marklead_liquidity.py)
 - [marklead_liquidity_checks.py](crypto-trader-skills/research/new-strategies/marklead_liquidity_checks.py)
@@ -5621,6 +5775,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [r6_first_offer.py](crypto-trader-skills/research/new-strategies/r6_first_offer.py)
 - [r6_first_offer_checks.py](crypto-trader-skills/research/new-strategies/r6_first_offer_checks.py)
 - [r6_quote_latency.py](crypto-trader-skills/research/new-strategies/r6_quote_latency.py)
+- [r6_quote_schedule.py](crypto-trader-skills/research/new-strategies/r6_quote_schedule.py)
+- [r6_quote_schedule_checks.py](crypto-trader-skills/research/new-strategies/r6_quote_schedule_checks.py)
 - [r6_session_transport.py](crypto-trader-skills/research/new-strategies/r6_session_transport.py)
 - [r6_session_transport_checks.py](crypto-trader-skills/research/new-strategies/r6_session_transport_checks.py)
 - [r8_checks.py](crypto-trader-skills/research/new-strategies/r8_checks.py)
@@ -5702,12 +5858,14 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [vol_budget_check.py](crypto-trader-skills/research/new-strategies/vol_budget_check.py)
 - [vol_forward.py](crypto-trader-skills/research/new-strategies/vol_forward.py)
 - [vol_forward_checks.py](crypto-trader-skills/research/new-strategies/vol_forward_checks.py)
+- [vol_queue.py](crypto-trader-skills/research/new-strategies/vol_queue.py)
+- [vol_queue_witness.py](crypto-trader-skills/research/new-strategies/vol_queue_witness.py)
 - [win_uncertainty.py](crypto-trader-skills/research/new-strategies/win_uncertainty.py)
 
 </details>
 
 <details>
-<summary>Registered schedules, public observations and results (294 files)</summary>
+<summary>Registered schedules, public observations and results (309 files)</summary>
 
 - [.gitattributes](crypto-trader-skills/research/new-strategies/.gitattributes)
 - [abstention_inputs.json.gz](crypto-trader-skills/research/new-strategies/abstention_inputs.json.gz)
@@ -5829,6 +5987,11 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [jump_recovery_delta.json.gz](crypto-trader-skills/research/new-strategies/jump_recovery_delta.json.gz)
 - [jump_recovery_inputs.json.gz](crypto-trader-skills/research/new-strategies/jump_recovery_inputs.json.gz)
 - [jump_recovery_results.json.gz](crypto-trader-skills/research/new-strategies/jump_recovery_results.json.gz)
+- [jump_roster_delta.json.gz](crypto-trader-skills/research/new-strategies/jump_roster_delta.json.gz)
+- [jump_roster_results.json.gz](crypto-trader-skills/research/new-strategies/jump_roster_results.json.gz)
+- [jump_roster_signals.json.gz](crypto-trader-skills/research/new-strategies/jump_roster_signals.json.gz)
+- [jump_roster_spot_nov11_20.json.gz](crypto-trader-skills/research/new-strategies/jump_roster_spot_nov11_20.json.gz)
+- [jump_roster_spot_nov22_dec01.json.gz](crypto-trader-skills/research/new-strategies/jump_roster_spot_nov22_dec01.json.gz)
 - [lag_direction_results.json](crypto-trader-skills/research/new-strategies/lag_direction_results.json)
 - [lag_response_inputs.json.gz](crypto-trader-skills/research/new-strategies/lag_response_inputs.json.gz)
 - [lag_response_results.json](crypto-trader-skills/research/new-strategies/lag_response_results.json)
@@ -5839,6 +6002,10 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [ledger_polarity_transfer_results.json.gz](crypto-trader-skills/research/new-strategies/ledger_polarity_transfer_results.json.gz)
 - [liquidation-first.json](crypto-trader-skills/research/new-strategies/liquidation-first.json)
 - [liquidation_second.json](crypto-trader-skills/research/new-strategies/liquidation_second.json)
+- [mark_book_window_1796276100_marks.json.gz](crypto-trader-skills/research/new-strategies/mark_book_window_1796276100_marks.json.gz)
+- [mark_book_window_1796276100_results.json](crypto-trader-skills/research/new-strategies/mark_book_window_1796276100_results.json)
+- [mark_book_window_1796277900_marks.json.gz](crypto-trader-skills/research/new-strategies/mark_book_window_1796277900_marks.json.gz)
+- [mark_book_window_1796277900_results.json](crypto-trader-skills/research/new-strategies/mark_book_window_1796277900_results.json)
 - [marklead_liquidity_inputs.json.gz](crypto-trader-skills/research/new-strategies/marklead_liquidity_inputs.json.gz)
 - [marklead_liquidity_results.json](crypto-trader-skills/research/new-strategies/marklead_liquidity_results.json)
 - [microrep_final.json](crypto-trader-skills/research/new-strategies/microrep_final.json)
@@ -5890,10 +6057,13 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [positioning_session_newyork.json](crypto-trader-skills/research/new-strategies/positioning_session_newyork.json)
 - [positioning_vol_results.json.gz](crypto-trader-skills/research/new-strategies/positioning_vol_results.json.gz)
 - [quote_opportunity_1796276100_results.json](crypto-trader-skills/research/new-strategies/quote_opportunity_1796276100_results.json)
+- [quote_opportunity_1796277900_results.json](crypto-trader-skills/research/new-strategies/quote_opportunity_1796277900_results.json)
 - [quote_path_independent_results.json](crypto-trader-skills/research/new-strategies/quote_path_independent_results.json)
 - [quote_path_inputs.json.gz](crypto-trader-skills/research/new-strategies/quote_path_inputs.json.gz)
 - [quote_path_results.json](crypto-trader-skills/research/new-strategies/quote_path_results.json)
 - [quote_queue_1796276100_results.json](crypto-trader-skills/research/new-strategies/quote_queue_1796276100_results.json)
+- [quote_queue_1796277900.json.gz](crypto-trader-skills/research/new-strategies/quote_queue_1796277900.json.gz)
+- [quote_queue_1796277900_results.json](crypto-trader-skills/research/new-strategies/quote_queue_1796277900_results.json)
 - [r6_clock_history_inputs.json.gz](crypto-trader-skills/research/new-strategies/r6_clock_history_inputs.json.gz)
 - [r6_clock_history_results.json](crypto-trader-skills/research/new-strategies/r6_clock_history_results.json)
 - [r6_cost_hurdle_results.json](crypto-trader-skills/research/new-strategies/r6_cost_hurdle_results.json)
@@ -5903,6 +6073,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [r6_exit_trace_results.json](crypto-trader-skills/research/new-strategies/r6_exit_trace_results.json)
 - [r6_first_offer_results.json](crypto-trader-skills/research/new-strategies/r6_first_offer_results.json)
 - [r6_quote_latency_results.json](crypto-trader-skills/research/new-strategies/r6_quote_latency_results.json)
+- [r6_quote_schedule_results.json](crypto-trader-skills/research/new-strategies/r6_quote_schedule_results.json)
 - [r6_session_transport_inputs.json.gz](crypto-trader-skills/research/new-strategies/r6_session_transport_inputs.json.gz)
 - [r6_session_transport_results.json.gz](crypto-trader-skills/research/new-strategies/r6_session_transport_results.json.gz)
 - [renewal_pattern_inputs.json.gz](crypto-trader-skills/research/new-strategies/renewal_pattern_inputs.json.gz)
@@ -6002,12 +6173,14 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [vol_forward_inputs.json.gz](crypto-trader-skills/research/new-strategies/vol_forward_inputs.json.gz)
 - [vol_forward_registration.json](crypto-trader-skills/research/new-strategies/vol_forward_registration.json)
 - [vol_forward_results.json](crypto-trader-skills/research/new-strategies/vol_forward_results.json)
+- [vol_queue_1796277900_results.json](crypto-trader-skills/research/new-strategies/vol_queue_1796277900_results.json)
+- [vol_queue_1796277900_witness.json](crypto-trader-skills/research/new-strategies/vol_queue_1796277900_witness.json)
 - [win-uncertainty.json](crypto-trader-skills/research/new-strategies/win-uncertainty.json)
 
 </details>
 
 <details>
-<summary>Research notes (213 files)</summary>
+<summary>Research notes (219 files)</summary>
 
 - [abstention_protocol.md](crypto-trader-skills/research/new-strategies/abstention_protocol.md)
 - [account_edge_protocol.md](crypto-trader-skills/research/new-strategies/account_edge_protocol.md)
@@ -6091,6 +6264,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [jump_recovery_protocol.md](crypto-trader-skills/research/new-strategies/jump_recovery_protocol.md)
 - [jump_recovery_readout.md](crypto-trader-skills/research/new-strategies/jump_recovery_readout.md)
 - [jump_roster_protocol.md](crypto-trader-skills/research/new-strategies/jump_roster_protocol.md)
+- [jump_roster_readout.md](crypto-trader-skills/research/new-strategies/jump_roster_readout.md)
 - [lag_direction_readout.md](crypto-trader-skills/research/new-strategies/lag_direction_readout.md)
 - [lag_response_protocol.md](crypto-trader-skills/research/new-strategies/lag_response_protocol.md)
 - [lag_response_readout.md](crypto-trader-skills/research/new-strategies/lag_response_readout.md)
@@ -6101,6 +6275,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [ledger_polarity_transfer_protocol.md](crypto-trader-skills/research/new-strategies/ledger_polarity_transfer_protocol.md)
 - [liquidation-observer.md](crypto-trader-skills/research/new-strategies/liquidation-observer.md)
 - [liquidation_second_protocol.md](crypto-trader-skills/research/new-strategies/liquidation_second_protocol.md)
+- [mark_book_window_protocol.md](crypto-trader-skills/research/new-strategies/mark_book_window_protocol.md)
+- [mark_book_window_readout.md](crypto-trader-skills/research/new-strategies/mark_book_window_readout.md)
 - [marklead_liquidity_readout.md](crypto-trader-skills/research/new-strategies/marklead_liquidity_readout.md)
 - [microrep_protocol.md](crypto-trader-skills/research/new-strategies/microrep_protocol.md)
 - [microrep_readout.md](crypto-trader-skills/research/new-strategies/microrep_readout.md)
@@ -6161,6 +6337,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [r6_first_offer_readout.md](crypto-trader-skills/research/new-strategies/r6_first_offer_readout.md)
 - [r6_operability_check.md](crypto-trader-skills/research/new-strategies/r6_operability_check.md)
 - [r6_quote_latency_readout.md](crypto-trader-skills/research/new-strategies/r6_quote_latency_readout.md)
+- [r6_quote_schedule_protocol.md](crypto-trader-skills/research/new-strategies/r6_quote_schedule_protocol.md)
+- [r6_quote_schedule_readout.md](crypto-trader-skills/research/new-strategies/r6_quote_schedule_readout.md)
 - [r6_session_transport_protocol.md](crypto-trader-skills/research/new-strategies/r6_session_transport_protocol.md)
 - [r6_session_transport_readout.md](crypto-trader-skills/research/new-strategies/r6_session_transport_readout.md)
 - [r8-protocol.md](crypto-trader-skills/research/new-strategies/r8-protocol.md)
@@ -6222,6 +6400,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [vol_budget_readout.md](crypto-trader-skills/research/new-strategies/vol_budget_readout.md)
 - [vol_forward_protocol.md](crypto-trader-skills/research/new-strategies/vol_forward_protocol.md)
 - [vol_forward_readout.md](crypto-trader-skills/research/new-strategies/vol_forward_readout.md)
+- [vol_queue_protocol.md](crypto-trader-skills/research/new-strategies/vol_queue_protocol.md)
 
 </details>
 
@@ -6236,8 +6415,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 
 Tracked research code, public results, workbook sources aur workbook audit ke staged Git versions ka combined fingerprint. Kisi tracked source ke content mein change par journal refresh hota hai.
 
-<!-- strategy-evidence-sha256: 82983c6dd1fafe8308b9e29c01716ebf0579670dd02b07cebb5d93960db66643 -->
-SHA-256 · `82983c6dd1fafe8308b9e29c01716ebf0579670dd02b07cebb5d93960db66643`
+<!-- strategy-evidence-sha256: 4e5a036d01d4589926e0682681e2746e113ee87230be5ca2bedda671afc2ef0f -->
+SHA-256 · `4e5a036d01d4589926e0682681e2746e113ee87230be5ca2bedda671afc2ef0f`
 
 ### Workbook fingerprints
 
