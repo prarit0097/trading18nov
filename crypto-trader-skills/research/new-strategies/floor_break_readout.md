@@ -1,0 +1,20 @@
+# First confirmed breakdown of a #5392 breakout floor
+
+The original 15-minute source looks for a long breakout above its current 20-close average using the previous close and fixes its stop reference at the minimum of seven lows. This adaptation follows the first later close below that floor while the original upper target remains unconfirmed by closes. We froze the rule before classifying events and replayed public Delta market data. Production's matched short positions beat always-long at the same clocks in both periods. Their joint modeled price movement was $3.36 gross, below the $11.48 base fees and execution allowance.
+
+| UTC period in 2026 | Public market | Signals / scheduled | Basket closes | Base wins | Gross USD | Fees USD | Execution allowance USD | Base net USD | Stressed net USD | Matched long net USD |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| July 14–20 | Demo | 6 / 504 | 0 | — | — | — | — | — | — | — |
+| July 14–20 | Production | 6 / 504 | 6 | 1 | 1.9758 | 3.40075 | 1.72919 | −3.15414 | −5.71911 | −7.10574 |
+| Nov 25–Dec 1 | Demo | 10 / 504 | 1 | 0 | −0.3195 | 0.54420 | 0.27671 | −1.14041* | −1.55086* | Unknown terminal |
+| Nov 25–Dec 1 | Production | 10 / 504 | 8 | 1 | 1.3833 | 4.20872 | 2.14003 | −4.96545 | −8.13983 | −7.73205 |
+
+*November demo values cover the single completed basket. One subsequent needed exit was missing, suspending the last two decisions. Terminal P&L and drawdown are unknown. July demo rejected four clocks for inactive planning minutes, two for portfolio planning. November production rejected one inactive planning minute and one inadequate entry volume. The two production periods have separate starting cash and closed-basket drawdowns $3.48412 and $5.32784. Base costs include 5.9 bp fee and 3 bp execution allowance per side, increased jointly by 50% for the stress test. Candle volume of three contracts or more only establishes printed quantity for that minute. All P&L is simulated.
+
+Among 504 scheduled clocks per block, July had eight missing anchor observations, 483 without a secondary breakdown, seven with insufficient remaining downside distance to the downside projection and six qualified. November had three missing, 487 without a breakdown, four with insufficient distance and ten qualified. One November signal had both BTC and ETH anchor confirmation. On production, 3/6 July and 8/11 November qualified anchor observations fell from exact entry to deadline; only 1/6 and 0/11 respectively exceeded stressed endpoint costs. This checks the anchor's own projected direction and size. A basket also carries SOL and XRP exposure and protective exits. Since the candidate always shorts, reverse and always-long are identical controls. Chronological baselines in July without the distance filter suspended on the first unpriced production exit. No returns were imputed.
+
+The direct source formula uses its fixed seven-bar minimum despite a user input labelled 25. The initial entry/stop is a structural reference only. Historical price support cannot establish which market participants held a position or actually sold at their stop. Other studies used these same dates. The registered performance criterion failed. No account actions occurred.
+
+Read [protocol](floor_break_protocol.md), [replay](floor_break_replay.py) and [result pack](floor_break_results.json.gz). Independent [verification](floor_break_checks.py) reclassified all 1,008 clocks from underlying minute archives with a separate search for subsequent terminal events, confirmed the event set and qualification, and repriced 128 standalone candidate and control legs. SHA-256 hashes of each public market archive and the original source bytes appear in the result.
+
+The replay checks its original-source fingerprint against the repository catalogue. Run `python -B floor_break_replay.py` and `python -B floor_break_checks.py` from this folder. The full replay uses a separate temporary working directory for each invocation. The compressed result fingerprint is `1df6b19f6343cbd2ef3f79d646855ea316b250b610805e06eaca535c89510ab8`. [Original FMZ strategy](https://www.fmz.com/strategy/471714)

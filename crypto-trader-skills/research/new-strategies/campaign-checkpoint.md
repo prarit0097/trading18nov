@@ -1,5 +1,23 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · Four verified research units in workbook tab 23
+
+**Early exits and range breaks** combines the actual sibling-close timing, the full-input ordered range-break replay, the #5392 floor-break result and the 595 paired-endpoint sensitivity. The final workbook readback covered 22 source rows, 165 numeric values, 29 deliberately blank fields and eight evidence links. All 22 preceding worksheet XMLs and their relationships matched the previous workbook byte for byte. SHA-256 f8f353505d510cd5b21893af64aeaff9642a9b00ab82a1a7c93560a2faab6afc. Verified strategies remain 0/3. Both #802 after-close audit clocks still returned scheduled. [Research workbook](strategy-research.xlsx)
+
+## December 4 · Trade 1 sibling exit timing independently verified
+
+The private local source matched the original shared Trades sheet and all 209 ten-minute closures. None occurred before its own deadline. In all 60 multi-leg baskets, just 58 of 204 legs had an earlier exchange closure from a different leg before the target leg's deadline. The median positive time was 1.581389 seconds and the longest was 5.027572 seconds. No leg left ten seconds of lead time. Exchange fill time is only an upper bound on actionable time; local fill-notification and settlement could arrive later. A realized sibling exit cannot train a minute-one-to-nine rule on this ledger. The published evidence is aggregate only. [Original timing audit](sibling_timeout_readout.md)
+
+## December 4 · Incomplete interim paths checked at identical deadlines
+
+The original complete-path comparison stayed fixed at 493 arms. In 102 previously incomplete paths, original entry, five-minute and ten-minute prices with adequate volume existed at both venues. Adding these as a sensitivity produced 595 matched endpoints. Demo five-minute and ten-minute results were −$124.21 and −$130.72 net, production −$125.79 and −$128.69. All stressed totals remained negative. Across the original 622 matched deadlines, 42 could clear stress at one observed earlier same minute on both venues when the ten-minute combined criterion failed. This is a hindsight count. Remaining unpriced points were never filled or assigned zero. [Matched endpoint sensitivity](census_exit_missing_readout.md)
+
+## December 4 · Two protected candle rules tested from original data
+
+The ordered-two-edge rule used 160 original production responses rather than the clipped execution-only packs. An independent rational replay checked 227,517 rows and all 1,008 fixed decisions. The single gated November production closure earned $0.62752 after base costs and $0.24318 under stress, exactly matching all-long. Its corresponding demo SOL planning minute had zero volume. No gated July proposal and no demo outcome on either period. Four production November closes before applying the room gate jointly lost $2.33744 after costs. [Two-edge replay](opposite_edge_readout.md)
+
+The #5392 secondary setup modeled the first close beneath an earlier fixed breakout floor. Six July and ten November signals passed the original four-leg cost/risk study. Production closed 14 baskets with two winners, $3.36 gross, −$8.12 net and −$13.86 stressed. Demo July settled none, and the sole November modeled close lost $1.14. Another exit was unresolved so November chronological P&L and drawdown are unknown. An independent replay verified 1,008 clocks and 128 protected arm-leg results. Both rules remain unqualified. No account activity. [Catalogue #5392 test](floor_break_readout.md)
+
 ## December 4 · Corrected #1961 evidence published in the research workbook
 
 Two concurrent full replays used isolated temporary workspaces and reproduced the sealed artifact, SHA-256 836149f2eb4dfbd031388ea8a5b61a3fcc5eafe7e8808f24a18b55fe3cd85fed. An independent test ran 1,994 original broker prefixes at 997 usable clocks and matched all 14 lot pairs without missing or extra signals. The research workbook's **Quotes and breakout evidence** sheet adds the corrected #1961 comparisons, including the unknown demo November P&L. All 21 prior worksheet XMLs and relationships remained unchanged. The updated sheet has 16 evidence links and the workbook SHA-256 is 47c78c80989406166220b3501b054e273d05ceabb11af820d512ef501ea1e562. [Public workbook](strategy-research.xlsx)
