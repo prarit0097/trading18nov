@@ -2,6 +2,8 @@
 
 **Maqsad:** `stratergies.xlsx` ke historical tests aur `trade1.xlsx` ke actual demo fills se teen naye trading rules banana, phir dekhna ki kya woh alag market periods mein fees, execution costs aur risk ke baad profit repeat kar sakte hain. Ab tak **0/3 strategies** ne yeh Delta demo par prove kiya hai. Market mein har private strategy ka pata lagana mumkin nahi hai. Isliye originality ka record hamare catalogue, dated rules aur implementation ke against hai.
 
+**4 December 2026 · Source 5068 ka development result aur settlement check save hua.** 35 priceable production baskets mein 4 net winners mile. Gross +$3.44 aur fees plus execution ke baad −$24.38 raha. Native exits incomplete rahe. Test ne 132 pair comparisons aur 420 protected legs independently verify kiye. Iske alawa future four-leg settlement ab ek hi order, fill ya wallet identity ko do products mein count nahi karta. Chaar legs ke mixed-direction offline fixture par fees aur funding reconcile hui aur duplicate receipt cases reject hue. Koi actual order ya nayi strategy qualification nahi. [Source 5068](crypto-trader-skills/research/new-strategies/memory_state_readout.md) · [Settlement tests](crypto-trader-skills/research/new-strategies/flexible_demo_settlement_checks.py)
+
 **4 December 2026 · Oracle signal aur historical IOC cancellations verify hue.** 14 synchronized BTC/ETH oracle jumps mein zero ne Coinbase spot ke against 26.7 bps cost gate pass kiya. Historical Trade 1 ke 93 four-coin attempts mein 18 par first order cancel hone ke baad 41 aur legs fill hue. Unka actual fees aur funding ke baad net −$3.94 tha. Same-fill comparison mein partial baskets 31 se 13 aate hain aur saare 34 complete baskets bachte hain. Is result se win rate improve hone ki evidence nahi mili. Narrow execution guard par offline tests alag chal rahe hain. [Oracle audit](crypto-trader-skills/research/new-strategies/oracle_jump_readout.md) · [IOC audit](crypto-trader-skills/research/new-strategies/ioc_cancel_guard_readout.md)
 
 **4 December 2026 · Same-roster replay aur workbook strategy 2078 ka result save hua.** Do 61-second neighborhoods mein 41 locked rosters mile, aur sirf paanch same-roster exit tak priceable the. Paanchon DOGE, ETH, SOL aur XRP ke the aur ek hi evening ke overlapping seconds the. Ye retrospective numbers hain aur registered future test ka denominator nahi badalte. Strategy 2078 ne 7/8 predicted indicator crosses sahi pehchane, lekin 1,296 clocks mein zero ne 26.7 bps gate pass kiya. Fee aur execution cost ke baad unbuffered production ke chhe modeled baskets loss mein the. Koi demo order ya nayi qualification nahi. [Roster replay](crypto-trader-skills/research/new-strategies/multiday_roster_diagnostic.md) · [Strategy 2078](crypto-trader-skills/research/new-strategies/rolloff_readout.md)
@@ -486,6 +488,12 @@ Demo drawdown is the largest drop from peak cumulative net P&L including the zer
 <summary>Delta demo strategy research · 3 December 2026 IST</summary>
 
 Original file · [campaign-checkpoint.md](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md)
+
+#### December 4 · Frequent workbook state and four-leg settlement identity gates verified
+
+Source #5068 remembered the last compression and expansion state inside the same price-to-average band. The four previously designated development days produced 11 matched BTC pairs and seven ETH pairs. BTC lost after costs on both venues. ETH had a favorable average direction on both venues but also lost after cost. The fixed production four-market diagnostic priced 35 standalone baskets, with four winners, +$3.4422 gross and −$24.3772 net. Native had no complete basket and two unresolved exits; both chronological account totals remain unknown. An independent run checked 132 pair arms and 420 protected legs. No deployment. [Remembered-state result](crypto-trader-skills/research/new-strategies/memory_state_readout.md)
+
+Four original-market demo settlement receipts must have unique order, fill and wallet identities across the entire roster. The prior per-product checks accepted a reused receipt identity if the other fields matched on each product. The no-network four-leg mixed-direction test now reconciles all four legs with separate identities, and independently rejects each class of reuse. Five settlement tests and three preflight tests passed. No account changed. [Settlement guard](crypto-trader-skills/research/new-strategies/flexible_demo_settlement.py) · [Four-leg verification](crypto-trader-skills/research/new-strategies/flexible_demo_settlement_checks.py)
 
 #### December 4 · Oracle timing veto and completed demo IOC cancellation audit
 
@@ -3459,6 +3467,41 @@ The apparent mark-trigger gain depends on one May 8 BTC long. It entered at a tr
 **Pricing rules.** Both models use the first traded price of the minute starting at the original clock, require positive reported volume, retain the original unrounded 1% stop and 2% target, and impose the ten-minute deadline. The trade model respects the trade bar's opening gap and gives the stop precedence on ambiguous intrabar touches. The mark model waits for the trigger minute to end before pricing exit at the next active trade-minute open, with no skipping over inactive minutes. Favorable target improvement is capped. A missing or inactive deadline produces an unknown outcome. This targeted replay preserves the original clocks and compares each trigger independently. It does not re-run portfolio admission after hypothetical fills.
 
 Run `python -B marklead_liquidity.py` to reconcile the portable inputs and results and `python -B marklead_liquidity_checks.py` for the independent minute-engine comparison. The independent check matched all 402 candidate/control outcomes and all 173 priceable net calculations, including fee, execution allowance, chronological minute and reported-volume classification. [Independent price and quantity checks](crypto-trader-skills/research/new-strategies/marklead_liquidity_checks.py)
+
+</details>
+
+<details>
+<summary>Does the path into today&#x27;s price range predict the next ten minutes?</summary>
+
+Original file · [memory_state_readout.md](crypto-trader-skills/research/new-strategies/memory_state_readout.md)
+
+The remembered market state in workbook family 5068 was frequent enough to test. At similar BTC distances from its average, a prior compression predicted **lower** returns on average than a prior expansion on both public venues. On ETH the direction was favorable, but the gross advantage was too small to cover expenses. The production model priced 35 standalone four-coin baskets with **4 net winners and −$24.38 total after costs**. This four-day development study leaves the strategy outside demo admission.
+
+The original 60-minute rule goes long within 3 bp of its 14-hour average and short outside 54 bp, whichever side of the average price occupies. Between those levels it retains the previous state. The frozen comparison matched interior observations from opposite remembered states on present distance and side of the average. Each clock was used once per coin. November 28–December 1, 2026 had already been designated for development. No additional date was selected after the result. [Original source](https://www.fmz.com/strategy/426774) · [Registered economic test](crypto-trader-skills/research/new-strategies/memory_state_protocol.md)
+
+| Hourly source observations | BTC | ETH |
+|---|---:|---:|
+| Total hourly observations | 96 | 96 |
+| Current observation inside the band | 43 | 38 |
+| Interior, remembered long / short | 12 / 31 | 9 / 29 |
+| Distinct matched pairs | 11 | 7 |
+| Matched pairs on the same UTC date | 3 | 0 |
+| Matched pairs with both clocks flagged by other source families | 2 | 1 |
+
+The last comparison excludes 5068, the three previously tested families and one foreign-feed strategy. It uses only the original **timing**, with no direction data from the ten remaining native families. Both clocks had to have an observable entry from one of those ten within the preceding hour. The timing restriction leaves too few pairs to claim generalization. Matching within four days does not remove all common market or calendar effects. [Source enrollment and complete matching](crypto-trader-skills/research/new-strategies/memory_state_source.json.gz)
+
+| Pair outcomes, three contracts per individual leg | Complete pairs | Mean long-state minus short-state ten-minute price return | Pair net wins | Gross USD | Fees USD | Execution allowance USD | Net USD | Stress net USD | Opposite net USD |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Demo BTC | 11 / 11 | −3.87 bp | 0 | −0.75 | 4.64 | 2.36 | −7.75 | −11.26 | −6.25 |
+| Production BTC | 11 / 11 | −1.12 bp | 0 | −0.21 | 4.64 | 2.36 | −7.21 | −10.71 | −6.80 |
+| Demo ETH | 4 / 7 | +24.43 bp | 1 | +0.50 | 0.47 | 0.24 | −0.21 | −0.57 | −1.21 |
+| Production ETH | 7 / 7 | +10.13 bp | 1 | +0.36 | 0.82 | 0.42 | −0.88 | −1.50 | −1.60 |
+
+Each complete pair represents two separate market clocks and pays a round trip on each. The three unpriceable ETH demo pairs have unknown results. In the independent-family timing subset the two BTC pairs returned −$0.69 on each venue, and the single ETH pair returned −$0.07 demo and −$0.13 production. Neither side of any pair can be selected for live entry using this retrospective matching.
+
+**Four-coin account feasibility.** A separate policy offered all 43 causal BTC interior states at the fixed clock, including those later left unmatched. All four markets took the same remembered direction. On production, 35 standalone baskets closed, four planning minutes lacked activity, two entry minutes had insufficient size and two admitted exits remain unresolved. Resolved totals were gross +$3.44, fees $18.44, execution allowance $9.38 and net −$24.38 (stressed −$38.29). Matched reverse net was −$31.26 and always-long net was −$30.21 on the same 35 clocks. The sequential account had booked −$9.19 across 13 closes before an unresolved exit, leaving terminal net and drawdown unknown. Demo recorded 38 inactive planning minutes, three insufficient entries and two unresolved standalone exits, with zero complete four-coin closes. No account orders were placed.
+
+Independent verification rebuilt the hourly memory and pairing from the sealed price inputs, checked the timing against the ten other strategies, reconciled 132 endpoint comparisons across candidate and control directions, and repriced 420 protected leg occurrences across the three four-coin policies. Those controls reuse the same market observations. [Per-pair and policy outcomes](crypto-trader-skills/research/new-strategies/memory_state_results.json.gz) · [Market and source reconstruction](crypto-trader-skills/research/new-strategies/memory_state.py) · [Price comparison](crypto-trader-skills/research/new-strategies/memory_state_price.py) · [Verification](crypto-trader-skills/research/new-strategies/memory_state_checks.py)
 
 </details>
 
@@ -7658,6 +7701,23 @@ Genuine forward checks on December 3 at **19:15 and 19:35 UTC** will use that co
 </details>
 
 <details>
+<summary>Does strategy memory contain information beyond today&#x27;s price deviation?</summary>
+
+Original file · [memory_state_protocol.md](crypto-trader-skills/research/new-strategies/memory_state_protocol.md)
+
+Bounded development test, frozen before measuring state prevalence or any matched outcome. Catalogue 5068 retained positive adverse-terminal 1.5× cost results in both original windows. Its source uses the **absolute** percentage distance from the 14-hour simple moving average. Below 3 basis points it switches long, above 54 basis points it switches short, and in between it keeps its previous position. Its direction is path-dependent and independent of whether price is above or below the moving average. New-entry tests of 5068 lost under stress in both source-census periods. This experiment examines the *interior state* when neither boundary is active, instead of infrequent changes in position. Compare two otherwise similar distances where the remembered position is different. No grid fills, profit-taking, directional votes or inversion of a prior result.
+
+Use **November 28–December 1, 2026 UTC only**, within the already declared November 28–December 2 census and consensus-development panel. This is development evidence. Do not open any other market return pane to score this mechanism. Use BTCUSD and ETHUSD individually. Rebuild the original 60-minute state from native testnet five-minute candles using the same seven-day source warm-up as the census. Use the final active close of each complete hour; reset to unknown after a gap or a completely inactive source hour. Initial remembered state is unknown until a registered boundary has actually been visited. Observe at every :05, 96 clocks per asset, with the immediately preceding completed hour ending five minutes before the modeled entry. Inside the band (including equality), the native remembered side is eligible; direct boundary sets, unseeded or invalid prices are accounted separately. Do not count repeated five-minute observations from one source hour.
+
+Before looking up forward prices, match long-memory clocks to short-memory clocks separately per symbol and per sign of the **current** deviation from the average. Sort all pairs by smallest absolute discrepancy in absolute deviation (basis points), then earliest maximum timestamp, then long and short timestamps. Greedily consume each clock once, requiring a discrepancy ≤5.9 bp (the published one-side fee). Preserve unmatched clocks. Report same UTC date counts; do not assert randomization or calendar independence. Proceed to price the development comparison only if every asset has at least three disjoint source-only pairs. If either asset cannot be matched, stop at prevalence and record the missing evidence without changing the dates or matching rule.
+
+Leave family 5068 entirely out of the event-time control. The ten other native surviving families after omitting 5068, 2078, 4785 and 5364 provide an independent clock-origin subset; their **directions are never read**. Exclude foreign-feed 5233. On each matched eligible source clock, tag whether any of those other families has a real native broker-entry bar on that asset closing in (t−65m, t−5m]. Report this subset separately, keeping a match only when both clocks have non-5068 timing evidence. The subset is a timing comparison, not a family vote or universal source independence.
+
+For matched pairs price exactly three Delta contracts of that individual asset from minute open t to minute open t+600, requiring three reported contracts and positive prices at both endpoints on the same venue. Fees 5.9 bp and execution allowance 3 bp on each side; stress ×1.5. Preserve unknown pair outcomes. Compare candidate vs always long, always short and reversed on identical pair endpoints. One pair's primary directional spread is the **long-memory** underlying return minus the **short-memory** underlying return, with each market leg also costed in its native contract units. This is a signal diagnostic. As a separate account feasibility check, eligible BTC-memory clocks only drive the fixed BTC/ETH/SOL/XRP basket at three contracts per coin, with the same ten-minute brackets, starting $136.80, 80% margin, $10 per-leg/$30 daily risk and both control arms; do not use matched-pair membership (which can involve later dates) to trade. Keep per-venue risk and missing outcomes. If the prevalence gate fails, no account model is run. No account access, orders, subsequent holdout, or optimizer.
+
+</details>
+
+<details>
 <summary>Four-coin depth-rank replication on Delta India testnet</summary>
 
 Original file · [microrep_protocol.md](crypto-trader-skills/research/new-strategies/microrep_protocol.md)
@@ -8841,7 +8901,7 @@ At t−60 native close check the same four instruments again, side-aware planned
 Neeche har tracked public research file ki entry hai. Ek hi strategy ke source rule, script, tests aur results ko filename se milaya ja sakta hai. Badi raw files, private account journals aur credentials local rehte hain.
 
 <details>
-<summary>Implementation and verification (514 files)</summary>
+<summary>Implementation and verification (517 files)</summary>
 
 - [absorption.py](crypto-trader-skills/research/new-strategies/absorption.py)
 - [abstention_books.py](crypto-trader-skills/research/new-strategies/abstention_books.py)
@@ -9095,6 +9155,9 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [market_runs_history_audit.py](crypto-trader-skills/research/new-strategies/market_runs_history_audit.py)
 - [marklead_liquidity.py](crypto-trader-skills/research/new-strategies/marklead_liquidity.py)
 - [marklead_liquidity_checks.py](crypto-trader-skills/research/new-strategies/marklead_liquidity_checks.py)
+- [memory_state.py](crypto-trader-skills/research/new-strategies/memory_state.py)
+- [memory_state_checks.py](crypto-trader-skills/research/new-strategies/memory_state_checks.py)
+- [memory_state_price.py](crypto-trader-skills/research/new-strategies/memory_state_price.py)
 - [microrep_checks.py](crypto-trader-skills/research/new-strategies/microrep_checks.py)
 - [microrep_replay.py](crypto-trader-skills/research/new-strategies/microrep_replay.py)
 - [move_budget.py](crypto-trader-skills/research/new-strategies/move_budget.py)
@@ -9361,7 +9424,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Registered schedules, public observations and results (585 files)</summary>
+<summary>Registered schedules, public observations and results (587 files)</summary>
 
 - [.gitattributes](crypto-trader-skills/research/new-strategies/.gitattributes)
 - [abstention_inputs.json.gz](crypto-trader-skills/research/new-strategies/abstention_inputs.json.gz)
@@ -9663,6 +9726,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [market_runs_results.json.gz](crypto-trader-skills/research/new-strategies/market_runs_results.json.gz)
 - [marklead_liquidity_inputs.json.gz](crypto-trader-skills/research/new-strategies/marklead_liquidity_inputs.json.gz)
 - [marklead_liquidity_results.json](crypto-trader-skills/research/new-strategies/marklead_liquidity_results.json)
+- [memory_state_results.json.gz](crypto-trader-skills/research/new-strategies/memory_state_results.json.gz)
+- [memory_state_source.json.gz](crypto-trader-skills/research/new-strategies/memory_state_source.json.gz)
 - [microrep_final.json](crypto-trader-skills/research/new-strategies/microrep_final.json)
 - [microrep_first.json](crypto-trader-skills/research/new-strategies/microrep_first.json)
 - [move-budget.json](crypto-trader-skills/research/new-strategies/move-budget.json)
@@ -9952,7 +10017,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Research notes (346 files)</summary>
+<summary>Research notes (348 files)</summary>
 
 - [abstention_protocol.md](crypto-trader-skills/research/new-strategies/abstention_protocol.md)
 - [account_edge_protocol.md](crypto-trader-skills/research/new-strategies/account_edge_protocol.md)
@@ -10121,6 +10186,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [market_runs_protocol.md](crypto-trader-skills/research/new-strategies/market_runs_protocol.md)
 - [market_runs_readout.md](crypto-trader-skills/research/new-strategies/market_runs_readout.md)
 - [marklead_liquidity_readout.md](crypto-trader-skills/research/new-strategies/marklead_liquidity_readout.md)
+- [memory_state_protocol.md](crypto-trader-skills/research/new-strategies/memory_state_protocol.md)
+- [memory_state_readout.md](crypto-trader-skills/research/new-strategies/memory_state_readout.md)
 - [microrep_protocol.md](crypto-trader-skills/research/new-strategies/microrep_protocol.md)
 - [microrep_readout.md](crypto-trader-skills/research/new-strategies/microrep_readout.md)
 - [multiday_quotes_operation.md](crypto-trader-skills/research/new-strategies/multiday_quotes_operation.md)
@@ -10314,8 +10381,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 
 Tracked research code, public results, workbook sources aur workbook audit ke staged Git versions ka combined fingerprint. Kisi tracked source ke content mein change par journal refresh hota hai.
 
-<!-- strategy-evidence-sha256: c37ebddd3eab95743bff407a568712a86b6b03df3a5a29db093da5f77f60009b -->
-SHA-256 · `c37ebddd3eab95743bff407a568712a86b6b03df3a5a29db093da5f77f60009b`
+<!-- strategy-evidence-sha256: 440ebd2950cf571aa66ce735e562db6dd078544b548bb343d77ce0acaa19ff80 -->
+SHA-256 · `440ebd2950cf571aa66ce735e562db6dd078544b548bb343d77ce0acaa19ff80`
 
 ### Workbook fingerprints
 

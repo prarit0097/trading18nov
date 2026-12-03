@@ -1,5 +1,11 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · Frequent workbook state and four-leg settlement identity gates verified
+
+Source #5068 remembered the last compression and expansion state inside the same price-to-average band. The four previously designated development days produced 11 matched BTC pairs and seven ETH pairs. BTC lost after costs on both venues. ETH had a favorable average direction on both venues but also lost after cost. The fixed production four-market diagnostic priced 35 standalone baskets, with four winners, +$3.4422 gross and −$24.3772 net. Native had no complete basket and two unresolved exits; both chronological account totals remain unknown. An independent run checked 132 pair arms and 420 protected legs. No deployment. [Remembered-state result](memory_state_readout.md)
+
+Four original-market demo settlement receipts must have unique order, fill and wallet identities across the entire roster. The prior per-product checks accepted a reused receipt identity if the other fields matched on each product. The no-network four-leg mixed-direction test now reconciles all four legs with separate identities, and independently rejects each class of reuse. Five settlement tests and three preflight tests passed. No account changed. [Settlement guard](flexible_demo_settlement.py) · [Four-leg verification](flexible_demo_settlement_checks.py)
+
 ## December 4 · Oracle timing veto and completed demo IOC cancellation audit
 
 Fourteen same-direction large BTC/ETH Chainlink answer updates in September development passed the synchronized confirmation screen. Four lagged on both cash products in the signed direction, but zero reached the registered 26.7 bp cost threshold at both Coinbase prices. The best weaker-coin gap was 16.89 bp. The lead independently reproduced 252 answer updates including warm-up, 126 development confirmation groups and all 28 admission quotes. October returns remain unopened for this mechanism. No exchange order or outcome request. [Oracle timing](oracle_jump_readout.md)

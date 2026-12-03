@@ -104,6 +104,11 @@ def reconcile(cohort, expected_sha256, observation):
             "Invalid registered four-product set")
     require(all(r["product_id"] in products for r in history+fills) and
             all(r.get("product_id") in products for r in cash),"Foreign order, fill or wallet posting")
+    for identities in ([r["id"] for r in history], [r["id"] for r in fills],
+                       [r.get("uuid") or r.get("id") for r in cash]):
+        require(all(i is not None and str(i).strip() for i in identities)
+                and len(set(map(str, identities))) == len(identities),
+                "Repeated exchange receipt or missing identity")
     legs={s:balanced_leg(s,cohort["legs"][s],cohort,observation,usd["asset_id"],usd["user_id"]) for s in roster}
     closed=[r for r in legs.values() if r["net_usd"] is not None]
     full=sum(r["status"]=="settled" for r in closed)
