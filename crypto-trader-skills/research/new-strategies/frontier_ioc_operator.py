@@ -3,11 +3,14 @@ import argparse
 import asyncio
 from decimal import Decimal as D
 from hashlib import sha256
+from pathlib import Path
+from importlib.metadata import version
+import sys
 import json
 import time
 
 from account_preflight import authenticated
-from frontier_ioc_evidence import ROOT,SLOT,REG_SHA,STUDY,insist
+from frontier_ioc_evidence import ROOT,SLOT,REG_SHA,STUDY,registration,insist
 import frontier_ioc_guard as guard
 from ioc_live_study import RegisteredIOC
 from ioc_pilot_broker import IOCReceiptEvidence
@@ -17,13 +20,34 @@ from pilot_settlement import VERIFIED,evidence,leg_report,read_receipts
 import pilot_supervisor as common
 
 
-def previous_studies():
-    for journal,settlement in ((common.JOURNAL,common.DIRECTORY/"settlement.json"),
-                               (common.IOC_JOURNAL,common.IOC_DIRECTORY/"study-status.json")):
+def orphan_guard(journal,receipts,account):
+    if common.previous(journal) is None and receipts.exists():
+        attempts,children=read_receipts(receipts,account)
+        insist(not attempts and not children,"Orphan venue receipts require reconciliation")
+
+
+def previous_studies(account):
+    legacy=common.PRIVATE/"mark-frontier-ioc-v1"
+    others=[(common.JOURNAL,common.DIRECTORY/"settlement.json"),(common.IOC_JOURNAL,common.IOC_DIRECTORY/"study-status.json")]
+    if legacy!=guard.PRIVATE:others.append((legacy/"lifecycle.sqlite",legacy/"settlement.json"))
+    for journal,settlement in others:
+        orphan_guard(journal,journal.parent/"receipts.sqlite",account)
         old=common.previous(journal)
         if old:
-            insist(old["phase"]=="complete" and settlement.is_file() and
-                   json.loads(settlement.read_bytes()).get("status")=="verified","Other experiment requires audited recovery")
+            insist(old["account"]==account and old["phase"]=="complete" and settlement.is_file(),
+                   "Other experiment requires audited recovery")
+            report=json.loads(settlement.read_bytes());legs=report.get("legs",{})
+            insist(report.get("status")=="verified" and set(legs)==set(SYMBOLS) and
+                   all(leg["status"] in VERIFIED for leg in legs.values()) and
+                   report.get("family",report.get("study"))==old["candidate"],
+                   "Previous settlement scope or leg status differs")
+            settled=[leg for leg in legs.values() if leg["status"]=="settled"]
+            expected=sum((D(str(leg["net_usd"])) for leg in settled),D(0))
+            insist(len(settled)==report["verified_roundtrips"] and
+                   ((bool(settled) and expected==D(str(report["net_usd"]))) or (not settled and report["net_usd"] is None)),
+                   "Prior verified round trips or net ledger differs")
+            attempts,_=read_receipts(journal.parent/"receipts.sqlite",account)
+            insist(set(attempts)<={c["id"] for c in old["commands"]},"Orphan attempt in prior completed study")
 
 
 class FrontierPilot(RegisteredIOC):
@@ -100,6 +124,13 @@ async def settle(call,batch,receipts):
     insist(batch["phase"]=="complete" and guard.cohort(batch["account"])==(batch["binding"],batch["id"]) and
            (batch["candidate"],batch["version"])==(STUDY,REG_SHA),"Unverified settlement identity")
     attempts,children=read_receipts(receipts,batch["account"])
+    insist(set(batch["terms"])==set(batch["quotes"])==set(batch["signal_sides"])==set(SYMBOLS) and
+           len({v["product_id"] for v in batch["terms"].values()})==4 and
+           all(batch["terms"][s]["size"]==batch["quotes"][s]["contracts"]==3 and
+               batch["quotes"][s]["scheduled_slot"]==SLOT and
+               batch["terms"][s]["side"]==batch["quotes"][s]["side"] and
+               signed(batch["terms"][s]["side"])==batch["signal_sides"][s] for s in SYMBOLS),
+           "Unverified settlement sizing, schedule or sides")
     counts={};intents=set()
     for cmd in batch["commands"]:
         s,k=cmd["symbol"],cmd["kind"];n=counts.get((s,k),0)
@@ -107,8 +138,10 @@ async def settle(call,batch,receipts):
                cmd["account"]==batch["account"] and cmd["product_id"]==batch["terms"][s]["product_id"] and
                cmd["id"]==order_id(batch["id"],k,s,n),"Unowned settlement command")
         counts[s,k]=n+1;intents.add(cmd["id"])
-    insist(set(attempts)<=intents,"Foreign attempt in study journal")
+    insist(set(attempts)<=intents and all(counts.get((s,"entry"),0)<=1 for s in SYMBOLS),"Foreign or duplicate attempt in study journal")
     private=await evidence(call,batch)
+    from pilot_delta_broker import wallet_identity
+    insist(wallet_identity(private[0])==batch["account"],"Settlement wallet identity changed")
     legs={s:leg_report(s,batch,attempts,children,private,ioc=True) for s in SYMBOLS}
     insist(all(r["status"] in VERIFIED for r in legs.values()),"Unresolved fills or wallet postings")
     settled=[r for r in legs.values() if r["status"]=="settled"]
@@ -118,11 +151,13 @@ async def settle(call,batch,receipts):
 
 def execute(connection,mode,*,clock=time.time,source=guard.original_view,permission=guard.quota_and_holds):
     insist(mode in ("preview","arm","recover"),"Unknown operator mode")
+    if mode!="recover":registration()
     if mode!="recover":insist(SLOT+35<clock()<SLOT+60,"Outside the fresh private window")
     account=connection.request(common.identity);bind,batch=guard.cohort(account)
     root=guard.PRIVATE;root.mkdir(parents=True,exist_ok=True)
     journal=root/"lifecycle.sqlite";receipts=root/"receipts.sqlite"
     with exclusive(common.ACCOUNT_MUTEX):
+        orphan_guard(journal,receipts,account)
         state=common.previous(journal)
         if state:
             insist(state["binding"]==bind and state["id"]==batch and state["account"]==account and
@@ -132,7 +167,7 @@ def execute(connection,mode,*,clock=time.time,source=guard.original_view,permiss
             if mode=="preview":return {"status":"existing_study","phase":state["phase"]}
         else:
             if mode=="recover":return {"status":"no_existing_study"}
-            previous_studies()
+            previous_studies(account)
             if mode=="arm":insist(permission(clock()),"Study stopped or quota reserve")
             current=source(clock());digest=current["digest"];code=current["code"]
         if not state or state["phase"]!="complete":
@@ -163,6 +198,9 @@ async def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument("mode",choices=["preview","arm","recover"],default="preview",nargs="?")
     args=ap.parse_args()
+    insist(__debug__ and version("delta-exchange-mcp")=="0.7.2" and
+           (Path(sys.executable).parent/"delta-exchange-mcp.exe").is_file(),
+           "Requires the pinned local testnet driver and ordinary Python assertions")
     async def run(call):
         return await asyncio.to_thread(execute,common.Connected(call,asyncio.get_running_loop()),args.mode)
     try:result=await authenticated(run)

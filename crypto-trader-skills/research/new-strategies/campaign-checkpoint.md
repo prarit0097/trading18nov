@@ -1,5 +1,11 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 3, 17:18 UTC · Three live studies and a separate entry-feasibility comparison
+
+The [corrected-basis historical test](corrected_basis_readout.md) has zero admissions across 720 hourly readings in three 10-day periods. The two [prospective tests](corrected_basis_protocol.md) and a separate [five-coin external flow rule](lead_roster_protocol.md) share one live native testnet socket. The [signed capacity comparison](roster_sign_capacity_protocol.md) commits all 80 roster/side configurations per clock in advance and seals entry eligibility before inspecting the exit. Its hypotheses share the same market event.
+
+The [17:45 registered IOC pilot](frontier_ioc_readiness.md) passed the lead's independent rerun of eight broker-lifecycle and eight safety cases. Registration checks passed; the public-only recorder is running and its on-disk registration was verified. The current public product snapshot showed a 5 bp taker fee on each of the five markets. Private admission and realized returns remain unobserved at this checkpoint.
+
 ## December 3, 17:13 UTC · Resume and London benchmark-clock experiment
 
 The owner resumed the goal at 17:07 UTC. Weekly quota was 82% remaining, five-hour usage unavailable. Two authenticated India testnet reads found zero positions and zero pending/open orders. The elapsed 16:25 pilot was never enrolled. Both original calendar observers resumed their established on-disk journals; missed readings during the pause remain missing. Two new prospective public market tests are registered for 17:20 and 17:40 UTC. Their results remain pending at this checkpoint. Research qualification remains 0 of 3.

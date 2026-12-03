@@ -2,6 +2,8 @@
 from concurrent.futures import ThreadPoolExecutor
 from fractions import Fraction as F
 from pathlib import Path
+from hashlib import sha256
+import gzip
 import argparse
 import json
 import os
@@ -12,7 +14,7 @@ from mark_convergence_capture import load_prefix
 from mark_frontier_forward import persist
 from mark_frontier_checks import Oracle
 from quote_queue_capture import capture,SCRATCH
-from frontier_ioc_evidence import ROOT,SLOT,REG_SHA,registration,file_hash,prefix_sha,lineage,evidence,choose,insist,split
+from frontier_ioc_evidence import PROTOCOL,ROOT,SLOT,REG_SHA,registration,file_hash,prefix_sha,lineage,evidence,choose,insist,split
 
 FOLDER=SCRATCH/str(SLOT)
 
@@ -26,7 +28,22 @@ def initial_observation():
     manifests=list(FOLDER.glob("run-*/status.json"))
     insist(len(manifests)==1,"No unique native stream")
     rec=json.loads(manifests[0].read_bytes());lineage(SLOT,run,rec)
-    return run,rec,load_prefix(FOLDER)
+    if not rec["terminal"]:
+        return run,rec,load_prefix(FOLDER)
+    root=manifests[0].parent
+    chunks=rec["chunks"]
+    insist(chunks and [v["file"] for v in chunks]==[p.name for p in sorted(root.glob("*.jsonl.gz"))],
+           "Missing or reordered sealed chunks")
+    rows=[]
+    for chunk in chunks:
+        data=(root/chunk["file"]).read_bytes()
+        insist(sha256(data).hexdigest()==chunk["sha256"],"Changed compressed recording")
+        raw=gzip.decompress(data)
+        part=raw.splitlines()
+        insist(sha256(raw).hexdigest()==chunk["uncompressed_sha256"] and len(part)==chunk["rows"],
+               "Changed decompressed recording")
+        rows.extend(json.loads(line) for line in part)
+    return run,rec,rows
 
 
 def witnessed(t,phase,candidate=None):
@@ -46,6 +63,11 @@ def witnessed(t,phase,candidate=None):
 
 
 def verify_one(t,phase,rows,run,limit,candidate=None):
+    if phase=="decision":
+        insist(SLOT+25<=t<=SLOT+44 and candidate is None and limit==t+10,"Unexpected decision clock")
+    else:
+        insist(phase=="attempt" and candidate is not None and SLOT+25<=candidate<=SLOT+44 and
+               t==candidate+10 and limit==SLOT+60,"Unexpected attempt clock")
     path=checkpoint_name(phase,t)
     receipt=json.loads(path.read_bytes())
     stampdoc=json.loads(checkpoint_name(phase+"-saved",t).read_bytes())
@@ -113,7 +135,7 @@ def main():
     if cmd=="inspect":print(inspect());return
     insist(time.time()<SLOT-35,"Retired or late observation")
     with ThreadPoolExecutor(2) as pool:
-        collect=pool.submit(capture,SLOT,ROOT/"frontier_ioc_protocol.md")
+        collect=pool.submit(capture,SLOT,PROTOCOL)
         witness=pool.submit(observe)
         collect.result();witness.result()
 

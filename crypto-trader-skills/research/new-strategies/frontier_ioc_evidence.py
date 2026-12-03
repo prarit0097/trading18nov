@@ -13,11 +13,7 @@ from mark_frontier_checks import Oracle, match
 from mark_frontier_forward import split
 from pilot_lifecycle import SYMBOLS
 
-ROOT=Path(__file__).resolve().parent
-REG=ROOT/"frontier_ioc_registration.json"
-REG_SHA="1a85f832618da39a6b02b35de828f440021c442ee31987cc09dbb4fd41ed1349"
-STUDY="delta-demo-mark-frontier-ioc-v1"
-SLOT=1796315100
+from frontier_ioc_active import ROOT,REG,REG_SHA,STUDY,SLOT,PROTOCOL,LEGACY,LEGACY_SHA
 FEE_STRESS=D(".001335")
 
 
@@ -30,11 +26,17 @@ def file_hash(path):
 
 
 def registration():
-    insist(file_hash(REG)==REG_SHA,"Changed study registration")
+    insist(__debug__,"Optimized Python disables native evidence assertions")
+    insist(file_hash(LEGACY)==LEGACY_SHA and file_hash(REG)==REG_SHA,"Changed study registration")
     r=json.loads(REG.read_bytes())
     insist(r["slot"]==SLOT and r["study"]==STUDY and r["environment"]=="india_testnet" and
            r["registered_at"]<SLOT-35 and r["contracts"]==3 and r["submit_deadline"]==SLOT+60,
            "Wrong registration")
+    insist(r["pins"][PROTOCOL.name]==file_hash(PROTOCOL),"Protocol pin missing")
+    if REG!=LEGACY:
+        insist(r["replaces"]==LEGACY_SHA and r["slot"]!=1796315100 and r["study"]!="delta-demo-mark-frontier-ioc-v1" and
+               r["cutoff_utc"]==r["slot"]-35 and r["first_offset"]==25 and r["last_offset"]==44 and r["repeat_seconds"]==10,
+               "Registration replacement or deadlines differ")
     for name,expected in r["pins"].items():insist(file_hash(ROOT/name)==expected,"Changed pinned input "+name)
     return r
 
@@ -49,7 +51,7 @@ def prefix_sha(rows):
 
 def lineage(slot,run,rec):
     r=registration()
-    insist(slot==SLOT and run["slot"]==SLOT and run["protocol"]==r["pins"]["frontier_ioc_protocol.md"] and
+    insist(slot==SLOT and run["slot"]==SLOT and run["protocol"]==r["pins"][PROTOCOL.name] and
            run["registered"][0]<(SLOT-35)*10**9,"Unregistered collector or public-only window")
     insist(rec["source"]=="wss://socket-ind-pub.testnet.deltaex.org" and
            rec["program_sha256"]==r["pins"]["passive_microtape.mjs"] and set(rec["symbols"])==set(SYMBOLS) and
@@ -94,7 +96,7 @@ def native_terms(first,second,signs,meta):
         lo,hi=sorted((stop,target))
         for snap in snapshots:
             if any(not lo<D(str(m["price"]))<hi for m in snap["marks"]):reasons.add("mark_outside_protection")
-        if any(direction*(cap-D(q["ask"] if direction>0 else q["bid"]))<0 for q in second[s]["books"]):
+        if any(direction*(cap-D(q["ask"] if direction>0 else q["bid"]))<0 for snap in snapshots for q in snap["books"]):
             reasons.add("cannot_cross_all_feasible_quotes_at_cap")
         # At the frozen IOC cap, worst modeled cost can exceed the displayed-entry model.
         estimates=[]

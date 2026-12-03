@@ -12,7 +12,7 @@ import frontier_ioc_operator as op
 from frontier_ioc_evidence import SLOT,REG_SHA,lineage,native_terms,registration
 from ioc_live_checks import Venue
 from ioc_pilot import price_cap
-from pilot_lifecycle import SYMBOLS
+from pilot_lifecycle import SYMBOLS,VALUES
 
 
 class Market(Venue):
@@ -36,7 +36,7 @@ class Checks(unittest.TestCase):
         private=self.root/"frontier";r6=self.root/"r6";passive=self.root/"passive";flag=self.root/"hold";flag.touch()
         closer.enter_context(patch.object(g,"PRIVATE",private))
         closer.enter_context(patch.object(g,"HOLDS",(flag,)))
-        closer.enter_context(patch.multiple(op.common,DIRECTORY=passive,JOURNAL=passive/"lifecycle.sqlite",IOC_DIRECTORY=r6,
+        closer.enter_context(patch.multiple(op.common,PRIVATE=self.root,DIRECTORY=passive,JOURNAL=passive/"lifecycle.sqlite",IOC_DIRECTORY=r6,
                                            IOC_JOURNAL=r6/"lifecycle.sqlite",ACCOUNT_MUTEX=self.root/"account-share",HOLDS=(flag,)))
         self.fx.run=lambda action:action(self.fx.call)
         original=op.common.supervise;self.steps=0
@@ -61,7 +61,9 @@ class Checks(unittest.TestCase):
             nm[s]=dict(marks=[dict(price=str(p*(1+side*self.fx.adjustment)))])
         digest="a"*64 if not self.revise or not self.fx.calls_made else "b"*64
         return dict(code=self.fx.code,digest=digest,fresh_epoch=int(now),phase_time=SLOT+35,host_deadline=min(SLOT+60,now+2),
-                    caps=current,current=current,markets=nm)
+                    caps=current,current=current,markets=nm,bracket_marks={s:[nm[s]["marks"][0]["price"]] for s in SYMBOLS},
+                    marketable_at={s:[(str(self.fx.prices[i]),str(D(self.fx.prices[i])+D(self.fx.ticks[i])))] for i,s in enumerate(SYMBOLS)},
+                    product_specs={s:dict(id=i+1,tick_size=self.fx.ticks[i],contract_value=str(VALUES[s])) for i,s in enumerate(SYMBOLS)})
 
     def go(self,mode):
         return op.execute(self.fx,mode,clock=lambda:self.fx.now,source=self.source,permission=self.allow)

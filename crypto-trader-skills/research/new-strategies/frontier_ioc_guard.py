@@ -13,7 +13,7 @@ from ioc_pilot import price_cap
 from pilot_lifecycle import SYMBOLS,signed
 import pilot_supervisor as common
 
-PRIVATE=Path("F:/Trade-research-scratch/triad-forward/mark-frontier-ioc-v1")
+PRIVATE=common.PRIVATE / STUDY.removeprefix("delta-demo-")
 
 
 def cohort(account):
@@ -56,12 +56,16 @@ def original_view(now):
     if (rows[-1]["received_ms"]+clockbound[0])<=current*1000:current-=1
     insist(proof["attempt"]<=current and 0<=now-current<=3,"Fresh native confirmation unavailable")
     row,native,_,meta=evidence(rows,run,current)
-    tick_row,original,_,_=evidence(rows,run,proof["first"])
+    _,attempted,_,_=evidence(rows,run,proof["attempt"])
+    _,original,_,_=evidence(rows,run,proof["first"])
     insist(row["code"]==v["recheck"]["code"] and row["room"] is not None and D(row["room"])>0,"Current native signal or costs changed")
     caps,why,room=native_terms(original,native,row["code"],meta)
     insist(not why and room>0,"Fresh native cap, bracket, spread or cost veto")
     immutable=sha256((proof["decision_sha"]+proof["attempt_sha"]+REG_SHA).encode()).hexdigest()
     return dict(digest=immutable,slot=SLOT,code=row["code"],caps=v["terms"],current=caps,markets=native,
+                product_specs={s:{k:meta[s][k] for k in ("id","tick_size","contract_value")} for s in SYMBOLS},
+                marketable_at={s:[(q["bid"],q["ask"]) for snap in (original,attempted,native) for q in snap[s]["books"]] for s in SYMBOLS},
+                bracket_marks={s:[m["price"] for snap in (original,attempted,native) for m in snap[s]["marks"]] for s in SYMBOLS},
                 fresh_epoch=current,phase_time=proof["attempt"],
                 host_deadline=float(min(SLOT+60,current+3)-clockbound[1]/1000))
 
@@ -84,11 +88,19 @@ def bounded_quotes(signal,view,now,fixed=None,pending=None):
             locked=D(fixed[s]["limit"])
             insist(direction*(locked-limit)<=0,"Fixed order would chase beyond a fresh price cap")
             limit=locked
+        pairs=signal["marketable_at"][s]
+        insist(pairs and all(D(str(ask))<=limit if direction>0 else D(str(bid))>=limit for bid,ask in pairs),
+               "Final cap cannot execute across feasible native quotes")
         quote=dict(symbol=s,side=side,limit=str(limit),contracts=3,scheduled_slot=SLOT,asof=int(view["asof"]))
         term=RegisteredIOC.terms(quote,m,now)
         low,high=sorted((D(term["stop"]),D(term["target"])))
-        source=signal["markets"][s]
-        insist(all(low<D(str(mark["price"]))<high for mark in source["marks"]),"Native mark crosses private bracket")
+        spec=signal["product_specs"][s]
+        insist(type(spec["id"]) is int and spec["id"]==m["product_id"] and
+               D(str(spec["tick_size"]))==D(str(m["tick"])) and
+               D(str(spec["contract_value"]))==D(str(m["contract_value"])),"Native/private product mismatch")
+        marks=signal["bracket_marks"][s]
+        insist(marks and all(low<D(str(mark))<high for mark in marks),"Native mark crosses private bracket")
+        insist(min(D(str(m["bid_size"])),D(str(m["ask_size"])))>=3,"Thin two-sided private book")
         # Tighter limit cannot turn the cost estimate into a loss. Independently
         # evaluate the full bound at the actual latest private bid/ask and mark.
         bid,ask,mark=map(D,(m["bid"],m["ask"],m["mark"]))
