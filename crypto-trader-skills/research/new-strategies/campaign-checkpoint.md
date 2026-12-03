@@ -1,5 +1,9 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · Market-runs historical gate independently reproduced
+
+The [market-runs historical replay](market_runs_history_readout.md) was checked at all 3,240 clocks across development and evaluation. The 53 evaluation signals all failed the stressed cost gate. Before-cost market-mark movement was −$1.83 for October and +$1.94 for November; after model costs it was −$38.06 and −$21.33. The model admitted no protected historical trade and no order was sent. Two read-only forward observers have started and their original clocks are pending. The displayed-depth public collector is also running. Weekly usage has 70% remaining, with no reported five-hour reading.
+
 ## December 4 · Three new candidate rules frozen before evaluation
 
 [Displayed-depth depletion](sweep_depletion_protocol.md) uses native book ladders to estimate whether removed displayed volume leaves enough executable price movement after costs. Its public stream started before the scheduled 19:08:30 and 19:20:30 UTC entries on December 3. [Exact conditional runs](market_runs_protocol.md) tests persistence or reversal from the ordering of the last 24 market returns, with December 3 19:15 and 19:35 UTC forward clocks. Independent enumeration checked the runs distribution for every sign balance across 4–24 bars, including exhaustive enumeration through 15 bars. On a balanced 24-bar path, the inclusive 2.5% thresholds are at most 7 or at least 19 runs. [Source consensus](census_forecast_protocol.md) tests whether the agreement of original strategy families predicts enough signed movement to clear stressed costs, with December 3 19:20, 19:35 and 20:05 UTC forward clocks.
