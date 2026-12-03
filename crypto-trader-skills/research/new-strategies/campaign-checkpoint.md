@@ -1,5 +1,11 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · Native quote timing explains part of four-coin availability
+
+The [clock census](sweep_depth_operational_room.json.gz) replays 106 calibrated whole seconds around each original entry using the same 3-second freshness, displayed depth, tick, spread, marks, risk and margin checks. There were 49 and 48 seconds with four valid books and marks. Each sample had 40 seconds with at least one flexible four-coin roster feasible under modeled risk. All 80 relied on DOGE/ETH/SOL/XRP, none used the fixed BTC/ETH/SOL/XRP roster, and consecutive runs never exceeded two seconds. All admissions in the flexible quote-readiness diagnostic fell at seconds 3 or 4 modulo 5. The two planned entries and earlier signal calculations were outside this pattern. This finding does not imply a trading signal, price protection, or future feasibility.
+
+The [native timing replication](sweep_depth_phase_protocol.md) froze two future same-session windows, 19:25–19:26 and 19:28–19:29 UTC December 3, with [original timing registration](sweep_depth_phase_registration.json). It tests the phase hypothesis without changing original study decisions. The second actual depth endpoint is still due at 19:30:30. No orders were sent.
+
 ## December 4 · Second depth decision found two positive legs
 
 The original [19:20:30 UTC depth decision](sweep_depletion_second_witness.json.gz) was sealed at least 8.119 seconds before entry. An independent ladder replay verified SOL short at +$1.145023977 and XRP long at +$0.013638759 projected after stressed fees and execution allowance. ETH pointed short and failed costs at −$0.136559378. BTC and DOGE lacked sufficiently fresh book pairs. Two qualifying legs were below the four-coin requirement, so both registered rosters abstained. The 19:30:30 public endpoint remains pending. No private position was opened. Weekly quota had 67% remaining, with the five-hour reading unavailable.
