@@ -43,7 +43,7 @@ def extract(folder):
         stop = json.loads(terminal.read_bytes())
         if not inflater.eof or stop["records"] != len(lines) or not lines or json.loads(lines[-1])["message"].get("reason") != stop["terminal"]:
             raise ValueError("Terminal receipt does not reconcile")
-    return dict(compressed_sha256=sha256(raw).hexdigest(), sealed=terminal.exists(), records=len(lines),
+    return dict(compressed_sha256=sha256(raw).hexdigest(), compressed_bytes=len(raw), sealed=terminal.exists(), records=len(lines),
                 last_receipt_ms=previous[0] if previous else None, decisions=choices)
 
 
@@ -134,11 +134,17 @@ def results(evidence):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("folder", type=Path)
-    p.add_argument("--export", type=Path)
+    output = p.add_mutually_exclusive_group()
+    output.add_argument("--export", type=Path)
+    output.add_argument("--checkpoint", type=Path)
     args = p.parse_args()
     data = json.loads(json.dumps(extract(args.folder)))
     if args.export:
         if not data["sealed"]:
             raise SystemExit("Only a finalized tape may replace the published evidence")
         args.export.write_text(json.dumps(data, separators=(",",":"))+"\n", encoding="utf8")
+    if args.checkpoint:
+        with args.checkpoint.open("x", encoding="utf8") as stream:
+            json.dump(dict(evidence=data, result=results(data)), stream, separators=(",",":"))
+            stream.write("\n")
     print(json.dumps(results(data), indent=2))
