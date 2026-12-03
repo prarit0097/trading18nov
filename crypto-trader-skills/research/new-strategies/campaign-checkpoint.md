@@ -1,5 +1,9 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · Research workbook updated with 40 verified rows
+
+The research workbook's twentieth worksheet, Regimes and execution tests, records the market-run, historical execution-cost, volatility, depth, phase, paired-clock, consensus, breadth and first aggregate terminal comparisons. All 19 earlier worksheet XML parts and 32 of 36 pre-existing package members are byte-identical with the public ancestor. The new worksheet contains 40 source rows, 288 verified numeric fields, and 21 links which open their local published evidence. It records all three consensus observations and both tracked market-run windows, with no admissions on either set. The second aggregate sweep endpoint is still pending and excluded from this workbook release. Workbook SHA-256: 49582cdafd21aaa38422d3ad5c19e1c3f07c1842e55bcb2202ab0b1cf920d3d9. [Research workbook](strategy-research.xlsx)
+
 ## December 4 · All three original-source consensus observations closed
 
 19:20, 19:35 and 20:05 UTC were attended and sealed 283.3, 279.0 and 283.5 seconds before the original entry. No two-anchor consensus at any clock. Even without the fee gate there were zero offers, modeled closes or actual fills. The raw HTTP verification reproduced a 54-clock historical holdout and all 3 forward records. From the 30 usable development events over 11 dates, the most favorable stressed per-coin forecast ranged from −25.25 to −22.19 bp. This frozen model leaves qualification at 0/3. [Consolidated consensus report](census_forecast_forward_readout.md)

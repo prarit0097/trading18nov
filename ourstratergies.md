@@ -2,6 +2,8 @@
 
 **Maqsad:** `stratergies.xlsx` ke historical tests aur `trade1.xlsx` ke actual demo fills se teen naye trading rules banana, phir dekhna ki kya woh alag market periods mein fees, execution costs aur risk ke baad profit repeat kar sakte hain. Ab tak **0/3 strategies** ne yeh Delta demo par prove kiya hai. Market mein har private strategy ka pata lagana mumkin nahi hai. Isliye originality ka record hamare catalogue, dated rules aur implementation ke against hai.
 
+**4 December 2026 · Research workbook ka 20va tab publish hua.** Regimes and execution tests mein 40 verified research rows, 288 numeric fields aur 21 working source links hain. Lead audit ne purane 19 worksheet files byte-for-byte match kiye. Naya tab market-run, costs, clock, depth, volatility, consensus, breadth aur pehla aggregate terminal cover karta hai. Doosre aggregate test ka endpoint agle checkpoint mein aayega. [Research workbook](crypto-trader-skills/research/new-strategies/strategy-research.xlsx)
+
 **4 December 2026 · Teen live consensus observations close aur verify hue.** 19:20, 19:35 aur 20:05 UTC par original rule inputs entry se kam se kam 279 seconds pehle save hue. BTC/ETH consensus 0/3, isliye fee filter hata kar bhi zero offers aur zero modeled ya actual fills. Raw HTTP audit ne original strategy replay, three clock witnesses aur 54-clock historical holdout verify kiya. Best theoretical stressed forecast −25.25 se −22.19 bps per coin raha. Demo admission ke liye koi basis nahi bana. [Consensus report](crypto-trader-skills/research/new-strategies/census_forecast_forward_readout.md)
 
 **4 December 2026 · Bitcoin difficulty adjustment holdout complete.** Bitcoin block-header proof aur independent node-receipt clock se 49/50 later events score hue. Sabse bada forecast 4.01 bps tha aur stressed cost gate 26.7 bps tha. Base costs ke baad directional comparison mein 5/49 positive rahe. Four-coin production diagnostic ke paanch settled baskets mein $0.1434 gross aur −$3.906039 net aaya. Ek modeled exit unknown raha aur ek margin par reject hua. Delta testnet ke saat measurable clocks mein chaar eligible coins ka roster nahi bana. Raw audit ne 104 events, 204 spot responses, 210 Delta pages aur all six arms reproduce kiye. Strategy rejected for demo. [Retarget report](crypto-trader-skills/research/new-strategies/retarget_move_readout.md)
@@ -462,6 +464,10 @@ Demo drawdown is the largest drop from peak cumulative net P&L including the zer
 <summary>Delta demo strategy research · 3 December 2026 IST</summary>
 
 Original file · [campaign-checkpoint.md](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md)
+
+#### December 4 · Research workbook updated with 40 verified rows
+
+The research workbook's twentieth worksheet, Regimes and execution tests, records the market-run, historical execution-cost, volatility, depth, phase, paired-clock, consensus, breadth and first aggregate terminal comparisons. All 19 earlier worksheet XML parts and 32 of 36 pre-existing package members are byte-identical with the public ancestor. The new worksheet contains 40 source rows, 288 verified numeric fields, and 21 links which open their local published evidence. It records all three consensus observations and both tracked market-run windows, with no admissions on either set. The second aggregate sweep endpoint is still pending and excluded from this workbook release. Workbook SHA-256: 49582cdafd21aaa38422d3ad5c19e1c3f07c1842e55bcb2202ab0b1cf920d3d9. [Research workbook](crypto-trader-skills/research/new-strategies/strategy-research.xlsx)
 
 #### December 4 · All three original-source consensus observations closed
 
@@ -9753,8 +9759,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 
 Tracked research code, public results, workbook sources aur workbook audit ke staged Git versions ka combined fingerprint. Kisi tracked source ke content mein change par journal refresh hota hai.
 
-<!-- strategy-evidence-sha256: c620d9f8684890a0c75e13aec606da31e1fb7657fbf3e75503341118e3c46d50 -->
-SHA-256 · `c620d9f8684890a0c75e13aec606da31e1fb7657fbf3e75503341118e3c46d50`
+<!-- strategy-evidence-sha256: c9fde5978c67cd1bc6ee0966d94da2245a65833db12d22319b06a678a546fe42 -->
+SHA-256 · `c9fde5978c67cd1bc6ee0966d94da2245a65833db12d22319b06a678a546fe42`
 
 ### Workbook fingerprints
 
