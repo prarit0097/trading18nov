@@ -1,5 +1,9 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · Both registered market-runs endpoints verified
+
+The [completed market-runs study](market_runs_readout.md) retained both 19:15 and 19:35 UTC clocks. A separate raw-HTTP and rational-arithmetic verifier confirmed 100 pre-entry data rows per clock, marks at both price endpoints on all four markets, and conservative pre-entry margins of 103.440477 and 103.775488 seconds. Both observations were ordinary-runs phases with zero offers under the frozen rule. There is no modeled protected trade, account order or strategy win rate at these clocks. The observer exited normally. [Second endpoint](market_runs_forward_1796326500.json.gz) · [Raw public receipts](market_runs_forward_1796326500_http.json.gz)
+
 ## December 4 · Current demo account and fixture coverage verified
 
 A fresh authenticated Delta India testnet check reported zero open positions and zero open or pending orders. All 16 existing protected IOC fixtures passed again. The [applicability check](aggregate_demo_readiness.md) confirmed that the fixed-roster operator and its exact registration cannot consume a new flexible-roster receipt. A later approved real demo trial would require its own immutable portfolio and authenticated lifecycle proof. The current public collector is receiving original feed frames ahead of both scheduled decisions.
