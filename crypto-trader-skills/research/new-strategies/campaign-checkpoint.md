@@ -1,5 +1,9 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · First strategy-consensus witness verified from source entries
+
+The [19:20 UTC witness](census_forecast_1796325600_witness.json.gz) for December 3 was saved 283.33 seconds before its intervention clock according to the original host timestamp. Its [digest](census_forecast_1796325600_seal.json) matches the exact compressed bytes. The [portable broker inputs](census_forecast_1796325600_sources.json.gz) contain 14 native source families and 27 eligible source/market series, all present. Rebuilding the eligible completed-bar time range found no voting entry on either BTC or ETH. The verdict was therefore no consensus, with no candidate or comparative offer. Public endpoint bookkeeping remains scheduled. No account order was placed.
+
 ## December 4 · Earlier-window volatility and first live market-runs witness
 
 The [lagged-volatility diagnostic](census_vol_room_readout.md) fixed each market's 75th-percentile cutoff on the first window, then selected 25/286 later clocks. Demo had 21 priceable selections. Eight could clear stressed costs given the best hindsight direction, versus 41/207 below the cutoff. The three fixed directional arms lost after standard modeled costs on both venues. This used already examined historical data and does not establish a strategy qualification.

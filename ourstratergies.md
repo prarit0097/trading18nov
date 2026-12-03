@@ -2,6 +2,8 @@
 
 **Maqsad:** `stratergies.xlsx` ke historical tests aur `trade1.xlsx` ke actual demo fills se teen naye trading rules banana, phir dekhna ki kya woh alag market periods mein fees, execution costs aur risk ke baad profit repeat kar sakte hain. Ab tak **0/3 strategies** ne yeh Delta demo par prove kiya hai. Market mein har private strategy ka pata lagana mumkin nahi hai. Isliye originality ka record hamare catalogue, dated rules aur implementation ke against hai.
 
+**4 December 2026 · Pehla live consensus witness save hua.** 19:20 UTC decision original host clock ke hisaab se entry se 283.33 seconds pehle seal hua. 14 native source families ki 27 series check ki gayin. BTC aur ETH dono par eligible window mein kisi source ki nayi entry nahi mili. Isliye koi basket select nahi hua. [Original witness](crypto-trader-skills/research/new-strategies/census_forecast_1796325600_witness.json.gz) · [Original broker entries](crypto-trader-skills/research/new-strategies/census_forecast_1796325600_sources.json.gz)
+
 **4 December 2026 · Purani volatility se move size ka test.** Pehle period se fixed cutoff ne baad ke 286 clocks mein 25 select kiye. Delta demo par 21 priceable the aur 8 moves stressed costs cross kar sakte the, agar direction pehle se maloom hoti. Fixed follow, reverse aur always-long teeno after-cost negative rahe. 19:15 UTC live market-pattern check ki 100 inputs verify hui aur koi signal nahi bana. [Volatility test aur baselines](crypto-trader-skills/research/new-strategies/census_vol_room_readout.md)
 
 **4 December 2026 · Cost-room table correction.** November 28–December 2 mein same-direction qualifying clocks BTC 17 aur ETH 16 the. Combined 138 matches unchanged. Machine output mein even-sized groups ka median ab dono middle prices se calculate hota hai.
@@ -400,6 +402,10 @@ Demo drawdown is the largest drop from peak cumulative net P&L including the zer
 <summary>Delta demo strategy research · 3 December 2026 IST</summary>
 
 Original file · [campaign-checkpoint.md](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md)
+
+#### December 4 · First strategy-consensus witness verified from source entries
+
+The [19:20 UTC witness](crypto-trader-skills/research/new-strategies/census_forecast_1796325600_witness.json.gz) for December 3 was saved 283.33 seconds before its intervention clock according to the original host timestamp. Its [digest](crypto-trader-skills/research/new-strategies/census_forecast_1796325600_seal.json) matches the exact compressed bytes. The [portable broker inputs](crypto-trader-skills/research/new-strategies/census_forecast_1796325600_sources.json.gz) contain 14 native source families and 27 eligible source/market series, all present. Rebuilding the eligible completed-bar time range found no voting entry on either BTC or ETH. The verdict was therefore no consensus, with no candidate or comparative offer. Public endpoint bookkeeping remains scheduled. No account order was placed.
 
 #### December 4 · Earlier-window volatility and first live market-runs witness
 
@@ -7998,7 +8004,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Registered schedules, public observations and results (504 files)</summary>
+<summary>Registered schedules, public observations and results (507 files)</summary>
 
 - [.gitattributes](crypto-trader-skills/research/new-strategies/.gitattributes)
 - [abstention_inputs.json.gz](crypto-trader-skills/research/new-strategies/abstention_inputs.json.gz)
@@ -8062,6 +8068,9 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [catalogue_uncertainty_results.json](crypto-trader-skills/research/new-strategies/catalogue_uncertainty_results.json)
 - [catalogue_uncertainty_workbook.json](crypto-trader-skills/research/new-strategies/catalogue_uncertainty_workbook.json)
 - [census_clock_room.json](crypto-trader-skills/research/new-strategies/census_clock_room.json)
+- [census_forecast_1796325600_seal.json](crypto-trader-skills/research/new-strategies/census_forecast_1796325600_seal.json)
+- [census_forecast_1796325600_sources.json.gz](crypto-trader-skills/research/new-strategies/census_forecast_1796325600_sources.json.gz)
+- [census_forecast_1796325600_witness.json.gz](crypto-trader-skills/research/new-strategies/census_forecast_1796325600_witness.json.gz)
 - [census_forecast_fit.json.gz](crypto-trader-skills/research/new-strategies/census_forecast_fit.json.gz)
 - [census_forecast_holdout.json.gz](crypto-trader-skills/research/new-strategies/census_forecast_holdout.json.gz)
 - [census_forecast_holdout_sources.json.gz](crypto-trader-skills/research/new-strategies/census_forecast_holdout_sources.json.gz)
@@ -8825,8 +8834,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 
 Tracked research code, public results, workbook sources aur workbook audit ke staged Git versions ka combined fingerprint. Kisi tracked source ke content mein change par journal refresh hota hai.
 
-<!-- strategy-evidence-sha256: bc86484965a847085d04fc8297cf07017b481ea844959980ac2c0dc5796865f5 -->
-SHA-256 · `bc86484965a847085d04fc8297cf07017b481ea844959980ac2c0dc5796865f5`
+<!-- strategy-evidence-sha256: aa795db7fe474c12a079a7a36c936cefb4c33727e2d1551002b089beede87536 -->
+SHA-256 · `aa795db7fe474c12a079a7a36c936cefb4c33727e2d1551002b089beede87536`
 
 ### Workbook fingerprints
 
