@@ -64,8 +64,12 @@ def snapshot(cutoff):
         for phase in ("entry","exit"):
             path=original.FOLDER/f"{t}-{phase}.json"
             event[phase]=None
-            if path.is_file() and path.stat().st_mtime<=cutoff:
-                event[phase]=wrapper(path.read_bytes(),path.stat().st_mtime)
+            if path.is_file():
+                written=path.stat().st_mtime
+                if written<=cutoff:
+                    raw=path.read_bytes()
+                    if json.loads(raw).get("at",written)<=cutoff:
+                        event[phase]=wrapper(raw,written)
         rows.append(event)
     return dict(schema=1,cutoff=cutoff,abstention_spec=residual.filehash(original.SPEC),
                 residual_spec=residual.filehash(residual.REG),rows=rows)
@@ -104,7 +108,7 @@ def bound_phase(t,kind,ref,cutoff):
         require(p==dict(due=due,status="missed",valid=[]) and ref["written"]>due+3,"Invalid missed phase")
         return dict(state="missed",due=due,sha256=ref["sha256"]),None
     at=p["at"];packets=p["packets"];errors=p["errors"]
-    require(set(p)=={"due","at","packets","errors","valid"} and due<=at<=cutoff and at<=ref["written"]+0.001,
+    require(set(p)=={"due","at","packets","errors","valid"} and due<=at<=cutoff,
             "Invalid phase shape or observation time")
     require(set(packets).isdisjoint(errors) and set(packets)|set(errors)==NAMES,"Unexpected or incomplete response map")
     valid=[]

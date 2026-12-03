@@ -104,6 +104,14 @@ class ObserverChecks(unittest.TestCase):
         self.assertIsNone(out["account_net"])
         self.assertEqual(out["orders"],0)
 
+    def test_filesystem_time_does_not_override_transport_receipt_time(self):
+        raw=phase(T+630,lag=.27)
+        ref=canonical.wrapper(canonical.encoded(raw),raw["at"]-.0034)
+        state,_=canonical.bound_phase(T,"exit",ref,T+700)
+        self.assertEqual(state["state"],"usable")
+        with self.assertRaises(ValueError):
+            canonical.bound_phase(T,"exit",ref,raw["at"]-.001)
+
     def test_canonical_rejects_reused_phase(self):
         a=phase(T+30)
         with self.assertRaises(ValueError):

@@ -1,0 +1,5 @@
+# Could a stationary spread pay for two passive fills?
+
+At the unmodified best bid and ask, **none of the 508 eligible seconds on December 2, or 811 eligible seconds under the relative-clock method on December 3**, offered a stationary four-coin spread wide enough to cover the assumed two passive executions. At the best observed second the cost-adjusted width was −$0.23234 and −$0.00094 respectively. The December 3 strict-clock check had zero four-coin books. [Timing definitions](passive_room_protocol.md) · [Results](passive_room_results.json)
+
+Improving each side by one tick left room for a four-coin two-sided quote at zero December 2 seconds and just three December 3 seconds. The best of the three remained −$0.23866 after modeled maker fees and execution allowances. The positive *gross* width reached only $0.0612. Overlapping seconds are repeated views of the same two short recordings. Even a positive width would require fills on both sides at those prices and would leave interim inventory risk. No such fill or new account order was observed here. [Source evidence](passive_room_inputs.json.gz) · [Calculation](passive_room.py)
