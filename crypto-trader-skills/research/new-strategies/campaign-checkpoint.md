@@ -1,5 +1,9 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · Original schedule operating and recovery instructions saved
+
+The shareable runbook records the original first launch window (07:28:21–07:33:19 UTC), bounded recorder interval (07:33:21–07:45:48 UTC), exact-once enrollment, safe cooperative stop, and offline sealing after a crash or a missed session. The runbook was checked against the observer and the pinned schedule. No process has started for that session. [Run and recovery instructions](multiday_quotes_operation.md)
+
 ## December 4 · Multi-date quote observer ready for the original schedule
 
 The bounded read-only observer reuses the native public stream, exact three-second exchange staleness rule, original signed IOC caps and five-times budget. It retains one immutable pre-entry roster, takes the exact three original observations per arm, checks opposite-side depth at the same roster's ten-minute exit, and keeps evidence absence distinct from a measured veto. Partial captures preserve their original wire hash and complete-line prefix; a missed/expired window stays missing and cannot be replaced. A fresh usage check is due before running each session. The original first primary is December 4 at 07:35:33 UTC (13:05:33 IST). Its earlier phase control is 07:35:01 UTC and the capture starts 07:33:21 UTC. No session has started.

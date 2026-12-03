@@ -2,6 +2,8 @@
 
 **Maqsad:** `stratergies.xlsx` ke historical tests aur `trade1.xlsx` ke actual demo fills se teen naye trading rules banana, phir dekhna ki kya woh alag market periods mein fees, execution costs aur risk ke baad profit repeat kar sakte hain. Ab tak **0/3 strategies** ne yeh Delta demo par prove kiya hai. Market mein har private strategy ka pata lagana mumkin nahi hai. Isliye originality ka record hamare catalogue, dated rules aur implementation ke against hai.
 
+**4 December 2026 · Multi-date test ki run aur recovery instructions save hui.** Exact launch window, safe stop, aur late ya missed session ko offline seal karne ka tareeka original schedule ke saath verify hua. Session 1 ka recorder abhi start nahi hua. [Runbook](crypto-trader-skills/research/new-strategies/multiday_quotes_operation.md)
+
 **4 December 2026 · Multi-date test ka observer aur verifier tayyar.** Agle scheduled test mein signed roster aur IOC caps pre-entry freeze honge. Wahi four coins original entry aur 10-minute deadline par verify honge. Missing ya late clock ke liye replacement nahi hoga. Observer ke 7 checks aur readiness assessor ke 256 primary combinations pass hue. Git aur Windows line endings se original registration restore hoti hai. Pehla primary 4 December, 13:05:33 IST par hai. Koi naya session ya demo order start nahi hua. [Observer](crypto-trader-skills/research/new-strategies/multiday_quotes_observer.py) · [Readiness assessment](crypto-trader-skills/research/new-strategies/multiday_quotes_assessment.py)
 
 **4 December 2026 · Workbook repeatability aur 2025 coverage ke checks complete.** 617 reference-window passes mein sirf 27 later window par repeat hue. Strategy 5364 ka July production model −$5.2353 tha. August ka ek +$2.2529 demo model same clock ke all-long model ke barabar tha, aur strict throughout-volume mein missing SOL minutes the. Pehle kam-overlap wale do 2025 periods mein eight successful Delta testnet replies aaye par sampled BTCUSD candles zero thin. Ye strategy qualify nahi hui aur nayi historical dates par four-coin result available nahi tha. [Workbook review](crypto-trader-skills/research/new-strategies/runner_tranche_readout.md) · [Coverage pilot](crypto-trader-skills/research/new-strategies/tape_calendar_readout.md)
@@ -480,6 +482,10 @@ Demo drawdown is the largest drop from peak cumulative net P&L including the zer
 <summary>Delta demo strategy research · 3 December 2026 IST</summary>
 
 Original file · [campaign-checkpoint.md](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md)
+
+#### December 4 · Original schedule operating and recovery instructions saved
+
+The shareable runbook records the original first launch window (07:28:21–07:33:19 UTC), bounded recorder interval (07:33:21–07:45:48 UTC), exact-once enrollment, safe cooperative stop, and offline sealing after a crash or a missed session. The runbook was checked against the observer and the pinned schedule. No process has started for that session. [Run and recovery instructions](crypto-trader-skills/research/new-strategies/multiday_quotes_operation.md)
 
 #### December 4 · Multi-date quote observer ready for the original schedule
 
@@ -3425,6 +3431,38 @@ Neither registered decision produced a four-coin direction. The test required th
 | 01:11:01 | 01:10:59 | The BTC book's exchange update was 3,318.360 ms old, beyond the 3,000 ms allowance. The receipt was 77 ms old and the publication was 37.356 ms old. |
 
 The public recorder reached its planned duration and sealed 125,658 rows across 11 chunks. An independent pass verified the compressed and expanded hashes and the full sequence, then recovered the most recent book for each coin at both veto times. Because neither basket had an admissible direction, the two planned ten-minute holding periods supplied zero measurable returns. [Replay](crypto-trader-skills/research/new-strategies/microrep_replay.py) · [Independent reconciliation](crypto-trader-skills/research/new-strategies/public_window2_verify.py)
+
+</details>
+
+<details>
+<summary>Operating one registered public quote session</summary>
+
+Original file · [multiday_quotes_operation.md](crypto-trader-skills/research/new-strategies/multiday_quotes_operation.md)
+
+The observer reads the public Delta India testnet product catalogue, its five-symbol order-book/mark socket, and two public clock providers. The default `show` example below only displays UTC enrollment times and the scratch location. Nothing is scheduled automatically. It cannot access an exchange account or send an order.
+
+From this directory, use the run mode appropriate to the session.
+
+```powershell
+python -B multiday_quotes_observer.py show --session 1
+python -B multiday_quotes_observer_checks.py
+```
+
+Session 1's intended socket window is **December 4, 2026 07:33:21–07:45:48 UTC**. Its phase-1 entry is 07:35:01 and phase-3 entry is 07:35:33. For an authorized future capture the coordinator checks live usage immediately beforehand, checks that no recorder is already enrolled for that session, and starts the following foreground command between 07:28:21 and 07:33:19 UTC, allowing time for the public product check. The same implementation works for any one of the eight pinned sessions. Use `show` for that session's own exact bounds. If an appropriate recorder already exists, avoid starting a second one; this implementation seals captures it owns and does not adopt arbitrary external files.
+
+```powershell
+python -B multiday_quotes_observer.py capture --session 1
+python -B multiday_quotes_observer.py seal --session 1
+python -B multiday_quotes_observer.py replay --session 1
+```
+
+The coordinator enforces the current campaign quota and owner pause. To stop an active observer, create the `STOP` file **inside its own session directory**; the child checks it every 250 milliseconds, and the parent waits for that child. Local process IDs are recorded in `processes.local.json`. The data directory for session 1 is `F:\Trade-research-scratch\multiday-quotes-dec2026\session-01`. For exact-once enrollment its `once.lock` survives process restarts. Do not remove it to recapture a session. A later session has its own independent lock and schedule.
+
+A probe more than one second late, an incomplete subscription, an unsafe clock, a missing pre-entry witness or a missing post-clock wire watermark leaves that evidence missing. Stale exchange publications and budget violations retain their own measured vetoes where the available evidence proves failure. No missed clock moves to a later time. After an orderly stop, sealing preserves completed observations plus every unavailable arm or stage. After a crash or if enrollment was missed altogether, allow the registered deadline plus five seconds to pass, then run `seal`. It never starts a socket. A crash-truncated final wire line is excluded from replay, with full-file digest, retained-prefix digest and omitted byte count recorded. A normal terminal receipt requires an exact byte/record count. Reusing a portable filename with different content raises an error.
+
+Each sealed folder contains `wire.jsonl.gz` (original complete wire bytes), `inputs.json.gz` (protocol and manifest pins, original catalogue, clock evidence, saved frame boundaries and pre-entry witnesses), and `summary.json`. The two compressed files can be copied into the corresponding session folder under the documented F scratch root and replayed together in an independent checkout. The compact summary identifies flexible and fixed rosters, each arm's first decisive stage, exact locked IOC caps, displayed prices and depth, modeled fees/drag where available, and matched-appearance success. Public terminal prices establish observable exit liquidity only, regardless of whether stops may have been crossed earlier. Account P&L is unavailable.
+
+Offline checks cover synthetic success, no feasible roster, old/missing quotes, a late witness, an attempted move beyond the frozen cap, opposite-side exit depth, interrupted wire tails, immutable output, CRLF/LF checkouts, and a replay of all 30 already observed December 3 selection clocks. None of these verification inputs count toward the eight newly registered primary arms. [Frozen schedule](crypto-trader-skills/research/new-strategies/multiday_quotes_schedule.csv) · [Decision criteria](crypto-trader-skills/research/new-strategies/multiday_quotes_protocol.md)
 
 </details>
 
@@ -9743,7 +9781,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Research notes (339 files)</summary>
+<summary>Research notes (340 files)</summary>
 
 - [abstention_protocol.md](crypto-trader-skills/research/new-strategies/abstention_protocol.md)
 - [account_edge_protocol.md](crypto-trader-skills/research/new-strategies/account_edge_protocol.md)
@@ -9913,6 +9951,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [marklead_liquidity_readout.md](crypto-trader-skills/research/new-strategies/marklead_liquidity_readout.md)
 - [microrep_protocol.md](crypto-trader-skills/research/new-strategies/microrep_protocol.md)
 - [microrep_readout.md](crypto-trader-skills/research/new-strategies/microrep_readout.md)
+- [multiday_quotes_operation.md](crypto-trader-skills/research/new-strategies/multiday_quotes_operation.md)
 - [multiday_quotes_protocol.md](crypto-trader-skills/research/new-strategies/multiday_quotes_protocol.md)
 - [native_reactivation_protocol.md](crypto-trader-skills/research/new-strategies/native_reactivation_protocol.md)
 - [native_reactivation_readout.md](crypto-trader-skills/research/new-strategies/native_reactivation_readout.md)
@@ -10098,8 +10137,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 
 Tracked research code, public results, workbook sources aur workbook audit ke staged Git versions ka combined fingerprint. Kisi tracked source ke content mein change par journal refresh hota hai.
 
-<!-- strategy-evidence-sha256: 7b97f690a511c15dc8e93ce697c1f0b3c3542212c5fa5d59182446744d4c4f54 -->
-SHA-256 · `7b97f690a511c15dc8e93ce697c1f0b3c3542212c5fa5d59182446744d4c4f54`
+<!-- strategy-evidence-sha256: 69c3cc6519f4a58929c0818d15e8e99a8cf0122261e16f92ca9279bba1c42b23 -->
+SHA-256 · `69c3cc6519f4a58929c0818d15e8e99a8cf0122261e16f92ca9279bba1c42b23`
 
 ### Workbook fingerprints
 
