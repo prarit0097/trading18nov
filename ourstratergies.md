@@ -2,6 +2,8 @@
 
 **Maqsad:** `stratergies.xlsx` ke historical tests aur `trade1.xlsx` ke actual demo fills se teen naye trading rules banana, phir dekhna ki kya woh alag market periods mein fees, execution costs aur risk ke baad profit repeat kar sakte hain. Ab tak **0/3 strategies** ne yeh Delta demo par prove kiya hai. Market mein har private strategy ka pata lagana mumkin nahi hai. Isliye originality ka record hamare catalogue, dated rules aur implementation ke against hai.
 
+**4 December 2026 · Demo price outliers verify hue.** SOL ke kuch historical trade opens mark se lagbhag double the. Ek short ka raw model −$232 ke kareeb tha aur mark valuation −$1.03. Ek long mein iska ulta effect tha. Sab exits ko mark par revalue karne aur ek-ek training date hata kar check karne ke baad bhi har leader/horizon ka mean negative raha. [Sensitivity aur exact examples](crypto-trader-skills/research/new-strategies/deadline_mark_sensitivity_readout.md)
+
 **4 December 2026 · Entry-time exit choice test.** May–July training ke dono halves mein koi coin leader positive 5-minute ya 10-minute horizon qualify nahi kar saka. November ke 162 matched controls ka net 5-minute par −$132.60 aur 10-minute par −$135.16 tha. Purane 10-minute regression checks pass hue. [Horizon rule result](crypto-trader-skills/research/new-strategies/deadline_leader_readout.md)
 
 **4 December 2026 · 5-minute aur 10-minute exit comparison.** Same four-coin entry ke 4,354 clocks par dono exits priceable the. Future side aur exit pehle se maloom maan kar 206 cases sirf 5-minute exit par stressed costs cover kar sake. 10-minute par 1,112 clear hue aur dono deadlines mein best choose karne par 1,318. Yeh historical estimate hai, trade ya confirmed exit strategy nahi. [Matched exit evidence](crypto-trader-skills/research/new-strategies/deadline_flexibility_readout.md)
@@ -440,6 +442,10 @@ Demo drawdown is the largest drop from peak cumulative net P&L including the zer
 <summary>Delta demo strategy research · 3 December 2026 IST</summary>
 
 Original file · [campaign-checkpoint.md](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md)
+
+#### December 4 · Testnet exit-price sensitivity verified
+
+The [exit-price sensitivity](crypto-trader-skills/research/new-strategies/deadline_mark_sensitivity_readout.md) found 158 modeled exit occurrences with trade opens more than 5% away from same-minute native marks, including repeated occurrences across two horizon controls. Large valuation swings occurred in both directions. Revaluing all matched development exits at native marks left all eight leader/horizon stressed means negative. Omitting each individual date in turn also failed to turn any original mean positive. The frozen training and selection decision is unchanged. Forward public capture is live; no order was sent.
 
 #### December 4 · Entry-time exit-horizon test rejected every leader
 
@@ -1799,6 +1805,21 @@ September and October admitted neither fixed-duration control after the planning
 The original ten-minute bracket tests continued to pass. A completed native fixture showed that the five-minute exit remains computable when a later ten-minute price is absent. The five-minute duration remains inside the original 10-minute maximum and retains the risk planner, mark stops and targets, traded volume and modeled costs. Zero privately executed fills.
 
 [Protocol](crypto-trader-skills/research/new-strategies/deadline_leader_protocol.md) · [Complete results](crypto-trader-skills/research/new-strategies/deadline_leader_results.json.gz) · [Replay](crypto-trader-skills/research/new-strategies/deadline_leader.py)
+
+</details>
+
+<details>
+<summary>Do unusual Delta demo prints explain the exit-horizon ruling?</summary>
+
+Original file · [deadline_mark_sensitivity_readout.md](crypto-trader-skills/research/new-strategies/deadline_mark_sensitivity_readout.md)
+
+Replay of the matched development labels found 158 occurrences where an exit trade open differed from its same-minute native mark by more than 5%. This count includes duplicate exposures where both horizon controls used the same exit. The largest effect came from testnet SOL trade opens at approximately twice the corresponding mark.
+
+At 12:15 UTC on July 12, 2026, one five-minute SOL short model used a $153.8839 trade open while the native mark opened at $76.99695. The three-contract stressed exit result was −$231.99583 from the traded-open proxy and −$1.02704 if the mark was used for valuation. An opposite-signed long on June 8 generated a +$190.16358 stressed estimate when its modeled stop exit used a $137.9933 trade open, while the same-minute mark was $69.00583. Valuing at the mark yielded −$16.52255. Both raw events are preserved. Volume and a timestamp cannot prove an order would have filled at either reference.
+
+The alternative retained every original entry, side, bracket trigger, target cap and endpoint time. It changed only the exit used for valuation and recomputed notional costs. All eight mean stressed outcomes (four leaders, two horizons) remained negative. For example, the SOL-led five-minute equal-date net moved from −$10.48 to −$3.87. Removing each single training date in turn from the original labels also left every mean negative. These checks show that the ruled-out candidate remains ruled out even after testing sensitivity to unusually large printed prices. They do not turn a mark level into an executable price or change any declared empirical result.
+
+[Per-leader results and extreme observations](crypto-trader-skills/research/new-strategies/deadline_mark_sensitivity.json.gz) · [Reproducible sensitivity](crypto-trader-skills/research/new-strategies/deadline_mark_sensitivity.py) · [Original frozen experiment](crypto-trader-skills/research/new-strategies/deadline_leader_readout.md)
 
 </details>
 
@@ -8026,7 +8047,7 @@ At t−60 native close check the same four instruments again, side-aware planned
 Neeche har tracked public research file ki entry hai. Ek hi strategy ke source rule, script, tests aur results ko filename se milaya ja sakta hai. Badi raw files, private account journals aur credentials local rehte hain.
 
 <details>
-<summary>Implementation and verification (473 files)</summary>
+<summary>Implementation and verification (474 files)</summary>
 
 - [absorption.py](crypto-trader-skills/research/new-strategies/absorption.py)
 - [abstention_books.py](crypto-trader-skills/research/new-strategies/abstention_books.py)
@@ -8127,6 +8148,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [deadline_bracket_audit.py](crypto-trader-skills/research/new-strategies/deadline_bracket_audit.py)
 - [deadline_flexibility.py](crypto-trader-skills/research/new-strategies/deadline_flexibility.py)
 - [deadline_leader.py](crypto-trader-skills/research/new-strategies/deadline_leader.py)
+- [deadline_mark_sensitivity.py](crypto-trader-skills/research/new-strategies/deadline_mark_sensitivity.py)
 - [deadline_sensitivity.py](crypto-trader-skills/research/new-strategies/deadline_sensitivity.py)
 - [depth_replenishment.py](crypto-trader-skills/research/new-strategies/depth_replenishment.py)
 - [depth_replenishment_0345_check.py](crypto-trader-skills/research/new-strategies/depth_replenishment_0345_check.py)
@@ -8505,7 +8527,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Registered schedules, public observations and results (538 files)</summary>
+<summary>Registered schedules, public observations and results (539 files)</summary>
 
 - [.gitattributes](crypto-trader-skills/research/new-strategies/.gitattributes)
 - [abstention_inputs.json.gz](crypto-trader-skills/research/new-strategies/abstention_inputs.json.gz)
@@ -8605,6 +8627,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [deadline-sensitivity.json](crypto-trader-skills/research/new-strategies/deadline-sensitivity.json)
 - [deadline_flexibility.json](crypto-trader-skills/research/new-strategies/deadline_flexibility.json)
 - [deadline_leader_results.json.gz](crypto-trader-skills/research/new-strategies/deadline_leader_results.json.gz)
+- [deadline_mark_sensitivity.json.gz](crypto-trader-skills/research/new-strategies/deadline_mark_sensitivity.json.gz)
 - [delta-basket-repeat.json.gz](crypto-trader-skills/research/new-strategies/delta-basket-repeat.json.gz)
 - [delta-r3-extension.json.gz](crypto-trader-skills/research/new-strategies/delta-r3-extension.json.gz)
 - [delta-round1.json.gz](crypto-trader-skills/research/new-strategies/delta-round1.json.gz)
@@ -9049,7 +9072,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Research notes (317 files)</summary>
+<summary>Research notes (318 files)</summary>
 
 - [abstention_protocol.md](crypto-trader-skills/research/new-strategies/abstention_protocol.md)
 - [account_edge_protocol.md](crypto-trader-skills/research/new-strategies/account_edge_protocol.md)
@@ -9119,6 +9142,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [deadline_flexibility_readout.md](crypto-trader-skills/research/new-strategies/deadline_flexibility_readout.md)
 - [deadline_leader_protocol.md](crypto-trader-skills/research/new-strategies/deadline_leader_protocol.md)
 - [deadline_leader_readout.md](crypto-trader-skills/research/new-strategies/deadline_leader_readout.md)
+- [deadline_mark_sensitivity_readout.md](crypto-trader-skills/research/new-strategies/deadline_mark_sensitivity_readout.md)
 - [depth_replenishment_0345.md](crypto-trader-skills/research/new-strategies/depth_replenishment_0345.md)
 - [depth_replenishment_protocol.md](crypto-trader-skills/research/new-strategies/depth_replenishment_protocol.md)
 - [dollar_anchor_protocol.md](crypto-trader-skills/research/new-strategies/dollar_anchor_protocol.md)
@@ -9382,8 +9406,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 
 Tracked research code, public results, workbook sources aur workbook audit ke staged Git versions ka combined fingerprint. Kisi tracked source ke content mein change par journal refresh hota hai.
 
-<!-- strategy-evidence-sha256: f3fc0299b9eab080f45fee410c38021f2b36b3201149b90d226ac0add455fca7 -->
-SHA-256 · `f3fc0299b9eab080f45fee410c38021f2b36b3201149b90d226ac0add455fca7`
+<!-- strategy-evidence-sha256: ae1671f5b4236f7e8d480818d2d5fc8f8cfd384e2fffda0fe069df96cfd7f2eb -->
+SHA-256 · `ae1671f5b4236f7e8d480818d2d5fc8f8cfd384e2fffda0fe069df96cfd7f2eb`
 
 ### Workbook fingerprints
 

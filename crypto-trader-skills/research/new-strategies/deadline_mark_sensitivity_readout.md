@@ -1,0 +1,9 @@
+# Do unusual Delta demo prints explain the exit-horizon ruling?
+
+Replay of the matched development labels found 158 occurrences where an exit trade open differed from its same-minute native mark by more than 5%. This count includes duplicate exposures where both horizon controls used the same exit. The largest effect came from testnet SOL trade opens at approximately twice the corresponding mark.
+
+At 12:15 UTC on July 12, 2026, one five-minute SOL short model used a $153.8839 trade open while the native mark opened at $76.99695. The three-contract stressed exit result was −$231.99583 from the traded-open proxy and −$1.02704 if the mark was used for valuation. An opposite-signed long on June 8 generated a +$190.16358 stressed estimate when its modeled stop exit used a $137.9933 trade open, while the same-minute mark was $69.00583. Valuing at the mark yielded −$16.52255. Both raw events are preserved. Volume and a timestamp cannot prove an order would have filled at either reference.
+
+The alternative retained every original entry, side, bracket trigger, target cap and endpoint time. It changed only the exit used for valuation and recomputed notional costs. All eight mean stressed outcomes (four leaders, two horizons) remained negative. For example, the SOL-led five-minute equal-date net moved from −$10.48 to −$3.87. Removing each single training date in turn from the original labels also left every mean negative. These checks show that the ruled-out candidate remains ruled out even after testing sensitivity to unusually large printed prices. They do not turn a mark level into an executable price or change any declared empirical result.
+
+[Per-leader results and extreme observations](deadline_mark_sensitivity.json.gz) · [Reproducible sensitivity](deadline_mark_sensitivity.py) · [Original frozen experiment](deadline_leader_readout.md)

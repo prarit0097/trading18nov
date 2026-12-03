@@ -1,5 +1,9 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · Testnet exit-price sensitivity verified
+
+The [exit-price sensitivity](deadline_mark_sensitivity_readout.md) found 158 modeled exit occurrences with trade opens more than 5% away from same-minute native marks, including repeated occurrences across two horizon controls. Large valuation swings occurred in both directions. Revaluing all matched development exits at native marks left all eight leader/horizon stressed means negative. Omitting each individual date in turn also failed to turn any original mean positive. The frozen training and selection decision is unchanged. Forward public capture is live; no order was sent.
+
 ## December 4 · Entry-time exit-horizon test rejected every leader
 
 The [matched leader-horizon experiment](deadline_leader_readout.md) tested a causal choice of five versus ten minutes on 4,320 later clocks. All four leaders failed the original two-half stressed training admission, so the candidate abstained. On the 162 November observations where both fixed controls completed, five minutes modeled −$132.60 after costs and ten minutes −$135.16. September and October had no control completions. Existing ten-minute regression checks and a separate five-minute endpoint fixture passed. The forward aggregate sweep recorder remains live. No demo orders. One unchanged tracked archive was compressed and its SHA-256 verified to preserve disk capacity.
