@@ -172,12 +172,19 @@ def seal(session):
     archive_file(folder/'wire.jsonl.gz',gzip.compress(native,mtime=0))
     archive_file(folder/'inputs.json.gz',gzip.compress(blob(pack),mtime=0))
     return replay_files(session)
-def replay_files(session):
-    folder=path(session);inputs=folder/'inputs.json.gz';raw=gzip.decompress((folder/'wire.jsonl.gz').read_bytes());pack=json.loads(gzip.decompress(inputs.read_bytes()))
+def read_sealed_bundle(session):
+    folder=path(session)
+    inputs=(folder/'inputs.json.gz').read_bytes();wire=(folder/'wire.jsonl.gz').read_bytes()
+    raw=gzip.decompress(wire);pack=json.loads(gzip.decompress(inputs))
     if pack['native_sha256']!=sha(raw) or pack['session']!=session:raise ValueError('Portable capture hash mismatch')
     if not pack['truncated_tail_bytes'] and pack['original_wire_sha256']!=sha(raw):raise ValueError('Original wire hash mismatch')
     if pack['terminal'] and (pack['truncated_tail_bytes'] or pack['terminal']['bytes']!=len(raw)):raise ValueError('Invalid terminal wire size')
-    out=replay(pack,[json.loads(row) for row in raw.splitlines()]);out['inputs_sha256']=sha(inputs.read_bytes());out['wire_sha256']=sha((folder/'wire.jsonl.gz').read_bytes())
+    hashes=dict(inputs_sha256=sha(inputs),wire_sha256=sha(wire))
+    return pack,[json.loads(row) for row in raw.splitlines()],hashes
+
+def replay_files(session):
+    pack,rows,hashes=read_sealed_bundle(session)
+    out=replay(pack,rows)|hashes;folder=path(session)
     archive_file(folder/'summary.json',blob(out));return out
 if __name__=='__main__':
     cli=argparse.ArgumentParser();cli.add_argument('action',choices=('show','capture','seal','replay'));cli.add_argument('--session',type=int,choices=range(1,9),required=True);a=cli.parse_args()

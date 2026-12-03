@@ -10,10 +10,12 @@ from roster_books import blob,sha
 def result(status,stage,reason,**details):
     return dict(status=status,stage=stage,reason=reason,measured=status!='missing',success=status=='success',**details)
 
-def prepared(rows,instant,probe,anchor):
+def prepared(rows,instant,probe,anchor,*,probe_cut=None):
     if not probe:return None,'missing_probe'
+    scheduled=instant if probe_cut is None else probe_cut
+    if instant-scheduled not in range(5):return None,'probe_reuse_outside_four_seconds'
     begin=probe['begin'][0]/1e9
-    if not instant-8.01<=begin<=instant-7:return None,'missed_probe_start'
+    if not scheduled-8.01<=begin<=scheduled-7:return None,'missed_probe_start'
     try:bounds=list(map(float,provider_bounds(probe,anchor,instant,True)))
     except (ValueError,KeyError,TypeError,AssertionError,ZeroDivisionError):return None,'unverified_clock'
     lo,hi=bounds;cut=instant*1000
