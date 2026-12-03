@@ -119,6 +119,34 @@ def same(actual,expected):
     return actual==expected
 
 
+def original_response(slot, asof, cache, url, item):
+    ensure(slot + 660 <= item["received"] <= asof, "invalid result inspection time")
+    key = digest(url.encode())
+    if item.get("storage") == "slot_product_http":
+        ensure(url in {base + "products/" + s for base in BASE.values() for s in SYMBOLS},
+               "unexpected dated product source")
+        path = cache / f"future-{slot}-products" / (key + ".json")
+        if not path.exists():
+            raise FileNotFoundError("dated product response unavailable: " + url)
+        record = json.loads(path.read_bytes())
+        ensure(record["url"] == url and all(record[k] == item[k] for k in ("requested", "received", "hash")),
+               "dated product receipt differs")
+        ensure(slot + 660 <= record["requested"] <= record["received"], "invalid product receipt order")
+        raw = record["body"].encode("utf-8")
+    else:
+        ensure(item.get("storage") is None, "unrecognized source storage")
+        path = cache / (key + ".gz")
+        if not path.exists():
+            raise FileNotFoundError("original cached response unavailable: " + url)
+        raw = gzip.decompress(path.read_bytes())
+    ensure(digest(raw) == item["hash"], "original response SHA differs")
+    body = json.loads(raw)
+    ensure(body.get("success") is True, "failed official response")
+    value = body["result"]
+    ensure(len(value) == item["count"], "response count differs")
+    return value
+
+
 def verify(slot,asof,root=ROOT,cache=CACHE):
     ensure(slot in SLOTS,"not a registered clock")
     ensure(digest((root/"openlot_802_protocol.md").read_bytes().replace(b"\r\n",b"\n"))==PIN,"wrong registration")
@@ -134,14 +162,7 @@ def verify(slot,asof,root=ROOT,cache=CACHE):
     checked=set()
     def original(url):
         ensure(url in receipts,"missing declared source URL")
-        item=receipts[url];p=cache/(digest(url.encode())+".gz")
-        ensure(item["received"]>=slot+660,"pre-deadline result inspection")
-        if not p.exists():
-            raise FileNotFoundError("original cached response unavailable: "+url)
-        raw=gzip.decompress(p.read_bytes())
-        ensure(digest(raw)==item["hash"],"original response SHA differs")
-        body=json.loads(raw);ensure(body.get("success") is True,"failed official response")
-        value=body["result"];ensure(len(value)==item["count"],"response count differs")
+        value=original_response(slot,asof,cache,url,receipts[url])
         checked.add(url);return value
     start=(slot//86400)*86400-172800;cut=slot-300
     sources={};missing={}
@@ -201,7 +222,8 @@ def verify(slot,asof,root=ROOT,cache=CACHE):
         report["status"]="incomplete_signal_inputs"
     report["verified_raw_receipts"]=len(checked)
     report["admission_scope"]="planner-veto labels read from source; settled paths and costs checked independently"
-    report["product_context"]="cache-inspection times do not establish original publication or historical terms"
+    report["dated_product_responses"]=sum(receipts[url].get("storage")=="slot_product_http" for url in checked)
+    report["product_context"]="after-close HTTP times establish receipt only; older cache inspections and later product terms cannot establish at-entry terms"
     return report
 
 

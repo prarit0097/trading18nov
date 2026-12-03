@@ -1,14 +1,50 @@
 """Offline regression cases, using temporary data and existing dated #802 evidence."""
 import gzip
+from io import BytesIO
 import json
 import shutil
 import tempfile
 from pathlib import Path
 
 import openlot_802_future_checks as c
+from openlot_802_future import product_receipt
+
+
+def dated_product(root):
+    slot = c.SLOTS[0]
+    now = slot + 670
+    url = c.BASE["demo"] + "products/BTCUSD"
+    raw = b'{"success":true,"result":{"symbol":"BTCUSD","tick_size":"0.1"}}'
+    calls = []
+
+    def open_fixture(request, timeout):
+        calls.append((request.full_url, timeout))
+        return BytesIO(raw)
+
+    try:
+        product_receipt(slot, url, root, open_fixture, lambda: slot + 659)
+    except ValueError as error:
+        assert "before the after-close audit" in str(error)
+    else:
+        raise AssertionError("accepted an early metadata request")
+    assert not calls
+    cached = root / (c.digest(url.encode()) + ".gz")
+    cached.write_bytes(gzip.compress(b'{"success":true,"result":{"tick_size":"1"}}'))
+    value, item = product_receipt(slot, url, root, open_fixture, lambda: now)
+    assert calls == [(url, 12)] and value["tick_size"] == "0.1"
+    assert c.original_response(slot, now, root, url, item) == value
+    assert product_receipt(slot, url, root, open_fixture, lambda: now + 30) == (value, item)
+    assert len(calls) == 1 and item["received"] == now
+    try:
+        c.original_response(slot, now + 1, root, url, dict(item, received=now + 1))
+    except ValueError as error:
+        assert "dated product receipt differs" in str(error)
+    else:
+        raise AssertionError("accepted a falsified receipt timestamp")
 
 
 def test(root):
+    dated_product(root)
     cache=root/"urls";cache.mkdir();t=c.SLOTS[0]
     shutil.copyfile(c.ROOT/"openlot_802_protocol.md",root/"openlot_802_protocol.md")
     assert c.verify(t,t,root,cache)["status"]=="scheduled"
@@ -75,5 +111,5 @@ def archive():
 if __name__=="__main__":
     alt=Path("F:/Trade-research-scratch")
     with tempfile.TemporaryDirectory(dir=alt if alt.is_dir() else None) as d:test(Path(d))
-    print("No network. Scheduled, absent, fully observed flat, missing bar, hash, ambiguous bracket, costs,",
+    print("No network. Scheduled, absent, dated product receipt, fully observed flat, missing bar, hash, ambiguous bracket, costs,",
           "and missing exit fixtures pass. Original RSI rosters and costed leg occurrences matched:",archive())

@@ -4,6 +4,22 @@
 
 **Retests and trade coverage** contains the four-stream null, #2931 candle outcomes and separate buy-limit check, the prior-activity and deadline bottlenecks, and the observed Trade 1 post-win result. The new sheet has 22 source rows, 226 verified fields, 157 numeric fields, 27 intentionally blank fields and nine evidence links. All 26 earlier worksheet XMLs and relationships are byte-identical. Workbook SHA-256 c65d877f95ca010dbe59f31e82f1a4776aeaa0898ea2e1a841d882e1be340a9d. Qualified strategies remain 0/3 and no account action was taken. [Workbook](strategy-research.xlsx)
 
+## December 4 · Three further verified research results in workbook tab 28
+
+**Recovery and second signals** includes paired-ratio recovery, the catalogue #4530 second signal and the exact R6 deleveraging minute sensitivity. Readback verified 22 rows, 224 source fields, 134 numeric values, 42 intentionally blank values and nine evidence links. All earlier 27 worksheet XMLs and relationships remained byte-identical. SHA-256 9eb412be09fcd407140527e4f3d348bec3b3a5d32ead1c57c22c15a6b4451714. Goal qualification remains 0/3. [Workbook](strategy-research.xlsx)
+
+## December 4 · Pair recoveries and a repeated market entry failed costs
+
+The ETH/BTC and SOL/XRP rule required opposing partially reversed log ratios in both trade and mark streams. Of 1,008 fixed clocks, three gave complete directions; all failed the full-unwind stress gate. On the three ungated price windows no demo basket was admitted, and production lost $3.58 net. A separate log-ratio reconstruction verified every clock and 72 protective leg occurrences. [Paired-ratio replay](pair_recovery_readout.md)
+
+Catalogue #4530 used the second same-direction original market signal before the source exit, with price/oscillator divergence and original stressed-cost room. Of 672 decisions there were one July and four November offers. All five priced on production and one won. July and November net were −$1.39 and −$3.12; total stressed was −$6.55. Native demo had no sized fills. An independent replay matched 672 classifications and 312 protected leg comparisons. [Catalogue transfer](divergent_add_readout.md)
+
+The same-clock R6 deleveraging sensitivity checked all three original priced settlements against one-minute source and size. On July 17 the candidate net stressed was +$0.23662 on demo and −$0.05606 on production. On July 20 demo ETH recorded one contract while three were needed; production measured +$0.28480. On August 19 both price models lost while all-long was positive. None of the jointly priced dates had repeatable positive results across the two venues. All timing excludes the hourly funding clock; original sells lack verified executable limits. No account activity or promotion. [Minute execution sensitivity](deleveraging_1m_readout.md)
+
+## December 4 · #802 future product terms now have a dated receipt
+
+Both original registered slots remain scheduled. Product requests for the future after-close audit, if a candle signal exists, now use their own slot-specific public HTTP receipt. The earlier shared cache can still supply the already registered candle endpoints. A later audit stamps the actual request and receipt and binds the raw bytes. Reuse of a slot receipt retains its original times. Offline tests verified that stale shared product data cannot stand in for a fresh receipt, an early request is refused and a changed date is rejected. Historical product terms at the hypothetical entry remain unproven. The original enrollment, rule and scores were not edited. No public or private request was sent in this verification. [After-close runner](openlot_802_future.py) · [Independent checks](openlot_802_future_checks.py)
+
 ## December 4 · Prior win and prior activity distinguished from trading edge
 
 The original verified Trade 1 ledger had 65 same-IST-day baskets and 64 chronological transitions. An earlier win preceded 5 wins in 14 and −$3.87 actual net, compared with 9 in 50 and −$18.73 after a prior non-win. The after-win gross was already −$0.027. On the fixed BTC/ETH/SOL/XRP mix the apparent win-rate lift reversed. The local checker reconciled 209 legs, 418 fills and matching cash postings before the recorded next decision. Observer notification timing is unknown. No basis for post-win strategy promotion. [Original ledger audit](ledger_win_follow_readout.md)

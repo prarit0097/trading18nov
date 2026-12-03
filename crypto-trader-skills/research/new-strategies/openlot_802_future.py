@@ -1,8 +1,11 @@
 """Bounded after-close public bar audit of the two already registered December 4 clocks."""
 from collections import defaultdict
 from hashlib import sha256
+import os
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 from urllib.parse import urlencode
+from urllib.request import Request, urlopen
 import argparse,json,time
 
 from openlot_802_capture import ROOT,BASE,CACHE,NAMES,REG,utc,get
@@ -10,6 +13,46 @@ from openlot_802_transfer import signed_rsi,trial,CASH,D
 
 SLOTS=(utc("2026-12-04")+300,utc("2026-12-04")+8*3600+1200)
 PIN="fe8ca2950675b742e74622c041b628482cb5a985706067e3b6854ef537345b79"
+
+def product_receipt(slot, url, cache=CACHE, opener=urlopen, clock=time.time):
+    """Keep a timed public receipt per slot, separate from older static product caches."""
+    if slot not in SLOTS or url not in {base + "products/" + s for base in BASE.values() for s in NAMES}:
+        raise ValueError("Unregistered product source")
+    if clock() < slot + 660:
+        raise ValueError("Product receipt requested before the after-close audit")
+    folder = cache / f"future-{slot}-products"
+    folder.mkdir(parents=True, exist_ok=True)
+    path = folder / (sha256(url.encode()).hexdigest() + ".json")
+    if not path.exists():
+        requested = clock()
+        with opener(Request(url, headers={"User-Agent": "market-history-research/1"}), timeout=12) as response:
+            raw = response.read()
+        received = clock()
+        body = json.loads(raw)
+        if not body.get("success") or not isinstance(body.get("result"), dict):
+            raise ValueError("Official product receipt unavailable")
+        envelope = dict(url=url, requested=requested, received=received,
+                        hash=sha256(raw).hexdigest(), body=raw.decode("utf-8"))
+        with NamedTemporaryFile(mode="w", encoding="utf-8", dir=folder, delete=False) as temp:
+            temporary = Path(temp.name)
+            json.dump(envelope, temp, allow_nan=False)
+        try:
+            os.link(temporary, path)
+        except FileExistsError:
+            pass
+        finally:
+            temporary.unlink()
+    record = json.loads(path.read_bytes())
+    encoded = record["body"].encode("utf-8")
+    body = json.loads(encoded)
+    if (record["url"] != url or sha256(encoded).hexdigest() != record["hash"]
+            or not slot + 660 <= record["requested"] <= record["received"] <= clock()
+            or body.get("success") is not True or not isinstance(body.get("result"), dict)):
+        raise ValueError("Invalid dated product receipt")
+    value = body["result"]
+    receipt = {key: record[key] for key in ("url", "requested", "received", "hash")}
+    return value, dict(receipt, count=len(value), storage="slot_product_http")
+
 
 def study(t,now):
     assert sha256(REG.read_bytes().replace(b"\r\n",b"\n")).hexdigest()==PIN
@@ -21,6 +64,10 @@ def study(t,now):
     receipts=[];series=defaultdict(dict);meta=defaultdict(dict)
     def fetch(v,route,**params):
         url=BASE[v]+route+("?"+urlencode(params) if params else "")
+        if route.startswith("products/"):
+            product, receipt=product_receipt(t,url)
+            receipts.append(receipt)
+            return product
         raw,h=get(url);receipts.append(dict(url=url,hash=h,received=time.time(),count=None if raw is None else len(raw)))
         if raw is None:raise ValueError("Official data receipt unavailable")
         return raw
