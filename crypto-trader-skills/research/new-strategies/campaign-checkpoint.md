@@ -1,5 +1,9 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · Current demo account and fixture coverage verified
+
+A fresh authenticated Delta India testnet check reported zero open positions and zero open or pending orders. All 16 existing protected IOC fixtures passed again. The [applicability check](aggregate_demo_readiness.md) confirmed that the fixed-roster operator and its exact registration cannot consume a new flexible-roster receipt. A later approved real demo trial would require its own immutable portfolio and authenticated lifecycle proof. The current public collector is receiving original feed frames ahead of both scheduled decisions.
+
 ## December 4 · Paired clock benchmark passed and public successor enrolled
 
 All 30 original [paired clocks](paired_clock_readout.md) completed. Fresh calibration gave 10/12 flexible quote-ready observations at phases 3/4 and 6/18 at the other phases. Aging calibration gave zero across both groups. Fixed BTC/ETH/SOL/XRP gave zero. The independent raw-feed audit matched all 600 coin/channel/arm observations and both sides of the risk checks. Fresh clocks restored proof of publication order across 300/300 observations, while 52 of the 150 book observations still had genuinely old updates. The benchmark passed for this session.

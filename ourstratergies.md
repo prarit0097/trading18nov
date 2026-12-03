@@ -2,6 +2,8 @@
 
 **Maqsad:** `stratergies.xlsx` ke historical tests aur `trade1.xlsx` ke actual demo fills se teen naye trading rules banana, phir dekhna ki kya woh alag market periods mein fees, execution costs aur risk ke baad profit repeat kar sakte hain. Ab tak **0/3 strategies** ne yeh Delta demo par prove kiya hai. Market mein har private strategy ka pata lagana mumkin nahi hai. Isliye originality ka record hamare catalogue, dated rules aur implementation ke against hai.
 
+**4 December 2026 · Demo aur order protection recheck.** Delta demo par zero open positions aur zero open/pending orders mile. Purane protected IOC workflow ke 16 fixture tests pass hue. Uski fixed BTC/ETH/SOL/XRP settings new flexible roster ke liye apply nahi hoti. Current public windows chal rahi hain. [Account trial readiness](crypto-trader-skills/research/new-strategies/aggregate_demo_readiness.md)
+
 **4 December 2026 · Poora paired benchmark pass.** Fresh bounds par flexible roster 16/30 matched instants par pass hua, jisme phases 3/4 par 10/12 aur baaki phases par 6/18 the. Aging 0/30 rahi. 150 fresh books mein 52 ka original exchange update phir bhi stale tha. Agla public collector isi result ke baad enroll hua. 19:35 strategy-consensus terminal par koi offer nahi tha. [Paired audit](crypto-trader-skills/research/new-strategies/paired_clock_readout.md) · [Do naye clocks](crypto-trader-skills/research/new-strategies/aggregate_sweep_forward_protocol.md)
 
 **4 December 2026 · Forward checker ready.** Saved native packets, clock bounds, signed depth projections aur cap-budget se aggregate aur strict rosters dobara calculate honge. Purane chaar comparison clocks par independent selection match hui. Disk space ke liye das archived files compress ki gayin aur hashes match rahe. [Independent verifier](crypto-trader-skills/research/new-strategies/aggregate_sweep_forward_audit.py)
@@ -432,6 +434,10 @@ Demo drawdown is the largest drop from peak cumulative net P&L including the zer
 <summary>Delta demo strategy research · 3 December 2026 IST</summary>
 
 Original file · [campaign-checkpoint.md](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md)
+
+#### December 4 · Current demo account and fixture coverage verified
+
+A fresh authenticated Delta India testnet check reported zero open positions and zero open or pending orders. All 16 existing protected IOC fixtures passed again. The [applicability check](crypto-trader-skills/research/new-strategies/aggregate_demo_readiness.md) confirmed that the fixed-roster operator and its exact registration cannot consume a new flexible-roster receipt. A later approved real demo trial would require its own immutable portfolio and authenticated lifecycle proof. The current public collector is receiving original feed frames ahead of both scheduled decisions.
 
 #### December 4 · Paired clock benchmark passed and public successor enrolled
 
@@ -935,6 +941,21 @@ Across all 91 original signals the fee-adjusted mark endpoint was positive 32 ti
 An independent verifier recomputes all 1,440 signal or veto results and every matched endpoint from a portable extract of reported prices and volume. It checks repricing, chronology, minimum size, leg fees, execution costs and aggregate outcomes across 616 leg calculations including both controls and repeated account/standalone observations. Run `python -B account_edge_verify.py` beside the historical results and the extract. [Independent verifier](crypto-trader-skills/research/new-strategies/account_edge_verify.py) · [Portable public-market input](crypto-trader-skills/research/new-strategies/account_edge_evidence.json.gz)
 
 At the blind December 3, 03:35 UTC clock, the decision was sealed 38.44 seconds before entry. Across three contracts per coin, the estimated gross move was **$0.03825 against $0.79408 of costs**. BTC, ETH, SOL and XRP respectively had 30, 24, 14 and five active minutes in the reference calculation. The rule declined entry, and the separately recorded entry book also failed the four-coin freshness/depth requirement. This adds one prospective decision and zero trades. [Registration](crypto-trader-skills/research/new-strategies/account_edge_registration.json) · [Forward decision](crypto-trader-skills/research/new-strategies/account_edge_forward_results.json) · [Original public receipts](crypto-trader-skills/research/new-strategies/account_edge_forward_evidence.json.gz)
+
+</details>
+
+<details>
+<summary>Readiness for an authenticated aggregate-sweep demo trial</summary>
+
+Original file · [aggregate_demo_readiness.md](crypto-trader-skills/research/new-strategies/aggregate_demo_readiness.md)
+
+December 3, 2026 check. Delta India testnet returned zero open positions and zero open or pending orders. The authenticated read did not change settings or order state. The public aggregate recorder was active and collecting native packets before both original decision clocks.
+
+The older mark-frontier IOC operator passed all 16 pinned safety and lifecycle fixtures again. The tests cover original-clock bounds, three-contract IOC limits, loss and margin caps, partial-fill recovery, 10-minute reduction and settlement. This proves those behaviors for the old, isolated study on its fixture venue. Its native rule, registration, quota record, product roster and receipt namespace are hard-bound to the expired 17:45 UTC study. [Original fixture scope](crypto-trader-skills/research/new-strategies/frontier_ioc_readiness.md)
+
+A separate authenticated aggregate-sweep trial depends on its own read-only evidence and qualification. The [aggregate rule](crypto-trader-skills/research/new-strategies/aggregate_sweep_protocol.md) can select a four-coin subset that includes DOGE. The current older [lifecycle](crypto-trader-skills/research/new-strategies/pilot_lifecycle.py) and [IOC operator](crypto-trader-skills/research/new-strategies/frontier_ioc_operator.py) use a fixed BTC/ETH/SOL/XRP set, including in ownership, pending-leg checks, product matching and settlement. The expired operator cannot be used to turn a flexible current public receipt into an order. Any later approved trial must bind the exact roster, signs, immutable prices, product IDs and account receipts together. The existing guarantees on account holds, timing, cap, margin and risk must pass for the newly registered study, including a partial-fill fixture for its exact roster.
+
+The [current public study](crypto-trader-skills/research/new-strategies/aggregate_sweep_forward_protocol.md) has no route to account changes. Its own sealed decisions, pre-entry price limits and ten-minute endpoints are still pending. A genuine strategy qualification needs independently reproduced after-cost performance and reconciled Delta testnet fills, commissions, funding and balances.
 
 </details>
 
@@ -8938,11 +8959,12 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Research notes (313 files)</summary>
+<summary>Research notes (314 files)</summary>
 
 - [abstention_protocol.md](crypto-trader-skills/research/new-strategies/abstention_protocol.md)
 - [account_edge_protocol.md](crypto-trader-skills/research/new-strategies/account_edge_protocol.md)
 - [account_edge_readout.md](crypto-trader-skills/research/new-strategies/account_edge_readout.md)
+- [aggregate_demo_readiness.md](crypto-trader-skills/research/new-strategies/aggregate_demo_readiness.md)
 - [aggregate_sweep_forward_protocol.md](crypto-trader-skills/research/new-strategies/aggregate_sweep_forward_protocol.md)
 - [aggregate_sweep_protocol.md](crypto-trader-skills/research/new-strategies/aggregate_sweep_protocol.md)
 - [aligned_books_protocol.md](crypto-trader-skills/research/new-strategies/aligned_books_protocol.md)
@@ -9267,8 +9289,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 
 Tracked research code, public results, workbook sources aur workbook audit ke staged Git versions ka combined fingerprint. Kisi tracked source ke content mein change par journal refresh hota hai.
 
-<!-- strategy-evidence-sha256: 159568cfbb33f826271d682a5e1235d511fe6ff8c3620d650aeef26fb0643811 -->
-SHA-256 · `159568cfbb33f826271d682a5e1235d511fe6ff8c3620d650aeef26fb0643811`
+<!-- strategy-evidence-sha256: 09205415a37b7bba6c297b31746184718b0189853e7f8aba194f892c490cbc9c -->
+SHA-256 · `09205415a37b7bba6c297b31746184718b0189853e7f8aba194f892c490cbc9c`
 
 ### Workbook fingerprints
 
