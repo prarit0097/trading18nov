@@ -7,7 +7,7 @@
 
 ## Active strategy backtest goal
 
-Read the weekly Codex quota before starting or resuming a research round and during sustained work. Use the reported 10,080-minute window and subtract its consumed percentage from 100. When 15% or less of that weekly window remains, stop starting research, finish the minimal safe checkpoint, and pause this goal. Save reproducible results, verification and the remaining strategy IDs. Resume after the quota replenishes and the owner asks to continue. The owner's rolling five-hour reserve still applies when reported.
+Read the weekly Codex quota before starting or resuming a research round and during sustained work. Use the reported 10,080-minute window and subtract its consumed percentage from 100. Continue authorized research while weekly quota remains, subject to service limits and the owner's separate rolling five-hour reserve when reported. Publish reproducible results and remaining work at each verified checkpoint so an exhausted quota does not lose a round.
 
 The lead agent keeps the pending queue and assigns work to every available sub-agent slot when independent work is ready. Check live quota before each substantial wave. Give each agent a distinct evidence dependency, separate scratch files and a concrete result to return. Reassign a free slot as soon as useful work is ready.
 
