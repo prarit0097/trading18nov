@@ -200,3 +200,7 @@ At fixed prices the R6 production cohort could cover 1.4739 bp per side on avera
 ### December 3, 05:46 UTC
 
 The prospective ten-minute test captured 29,107 public records. Three of four symbol books passed at both endpoints. ETH exceeded the three-second freshness limit at entry (4.030264 seconds) and exit (3.898156 seconds). An independent reconstruction confirmed the result across all timing variants. The original signal lacked its BTC mark input. No four-leg entry, exit P&L or private fill was established. Six of 132 original residual decisions have elapsed (five abstentions, one unavailable). The goal stands at **0/3** strategies qualified. [Results](aligned_pair_results.json) · [Independent checks](aligned_pair_checks.py) · [Next eligible session](positioning_session_handoff.md)
+
+### December 3, 05:57 UTC
+
+A 336-clock spot jump experiment yielded three signals, none affordable or active on all four markets. Reversing the weakest planned leg lost more than actual longs in seven comparable ledger baskets and more in the 52 priced baskets on the next ten market dates. The calibrated public development clock briefly had all four fresh quotes but lost entry eligibility one second later. Two independent-of-design public captures were registered for 06:05 and 06:20 UTC. Read-only testnet account check found zero positions and orders. No new campaign fills. [Jump reversal](jump_recovery_readout.md) · [Ledger polarity](ledger_polarity_readout.md) · [Queued execution](quote_queue_readout.md)
