@@ -9,13 +9,15 @@
 - **[Detailed research record](#detailed-research-record)** mein original workbook analysis, campaign ki chronology aur individual research notes isi file mein padh sakte hain. Har expandable entry se original source bhi khulta hai. Purani entries us samay ki state dikhati hain. Latest verified update ko upar padhein.
 - **[Implementation aur evidence index](#implementation-aur-evidence-index)** se strategy code, data, tests, schedules aur result files khulte hain. Raw prices ko P&L samajhne se pehle unka source aur execution method dekhein.
 
+**Is waqt sabse zaroori finding.** Original demo ledger mein 65 baskets ke 209 trades ka fees aur funding ke baad kul nateeja **−$23.90** tha. Darj entry aur exit prices ko fixed rakhkar, har coin ke liye baad mein behtar long/short chunne par bhi **30/65 baskets** apni fees cover nahi kar paate. Yeh ek din ki diagnostic calculation hai. Isliye ab naye rules ko do sawalon par test karte hain: kya woh sahi direction chunte hain, aur kya us waqt price mein itna move hai ki chaaron legs ki costs cover ho sakein? [Original fills](crypto-trader-skills/research/new-strategies/fill_reference_checks_readout.md) · [Direction aur costs ka audit](crypto-trader-skills/research/new-strategies/payoff_frontier_readout.md)
+
 ## Excel aur source data
 
 | Source | Kahan dekhein | Research mein kaise use hua |
 |---|---|---|
 | [stratergies.xlsx](crypto-trader-skills/outputs/01a1df70-6789-76b0-9431-f0c905a7987a/stratergies.xlsx) | **All strategies**, **Delta backtests**, **Test coverage**, **Test results**, **Popularity**, **Start here** | 6,184 catalogue entries aur 33,965 replay rows. 5,821 entries tested, 334 excluded, 17 existing reports aur 12 pending. Original 785-entry group mein 469 tested aur 304 excluded hue. Market, timeframe, size, costs, unsettled exposure aur sample size match karke shortlist banayi. |
 | [trade1.xlsx](crypto-trader-skills/outputs/01a1df70-6789-76b0-9431-f0c905a7987a/trade1.xlsx) | **Trades** per-order fills aur P&L; **Reviews** ten-trade reviews; **Exit research** matched 15/30-minute estimates; **Overview** totals | 19 November 2026 IST ko 65 baskets mein 209 verified three-contract long trades. 49 wins, 160 losses, gross −$2.064, fees $21.80788456, funding −$0.02931362, net **−$23.90119818**. Isi data se fees, direction, holding time aur entry-price hypotheses nikli. |
-| [strategy-research.xlsx](crypto-trader-skills/research/new-strategies/strategy-research.xlsx) | **Strategy summary**, **Window results**, **Coverage**, **Rounds 6 to 9**, **Binance proxy**, **Liquidation event clock**, **UTC and residual tests**, **December 3 research**, **Venue and signal checks**, **Costs and strategy selection**, **Signals and payoff limits** | Naye experiments ke results aur unke denominators. Realized fills, modeled baskets, reference-price observations aur missing exits ka hisaab alag hai. |
+| [strategy-research.xlsx](crypto-trader-skills/research/new-strategies/strategy-research.xlsx) | **Strategy summary**, **Window results**, **Coverage**, **Rounds 6 to 9**, **Binance proxy**, **Liquidation event clock**, **UTC and residual tests**, **December 3 research**, **Venue and signal checks**, **Costs and strategy selection**, **Signals and payoff limits**, **CPI news timing** | Naye experiments ke results aur unke denominators. Realized fills, modeled baskets, reference-price observations aur missing exits ka hisaab alag hai. |
 
 [Workbook verification](crypto-trader-skills/research/workbook-analysis-2026-12-03.md) mein Excel snapshots ke hashes, comparable rows aur sample exclusions hain. [Catalogue handoff](crypto-trader-skills/research/strategy-backtest-handoff.md) mein purane campaign ki closing state hai. Purani `backtests/stratergies.xlsx` copy ko nayi canonical workbook ke saath double-count mat karein.
 
@@ -42,7 +44,7 @@
 | Kya original book signals ya best exit ne kaam kiya? | 18/18 positioning decisions mein zero divergence signals/fills. Teeno depth-replenishment windows mein zero signals. Do entry windows ke 540 observable exit seconds par hindsight mein bhi best four-coin direction costs cover nahi kar saki. | Missing time aur quote-size risk alag rakha. Is sample se account profitability conclude nahi hoti. |
 | Kya options volatility se kuch rare opportunities mili? | January–October ke 7,296 hourly checks mein 10 signals, paanch long/paanch short, teen dates. Delta testnet ki 24 daily aur 54 alternate queries khaali; positive control 60/60 candles. | Delta par in das signals ka win rate aur P&L unknown hai. Underlying Binance price ka comparison alag record hota hai. |
 
-**Latest handoff · 04:55 UTC.** Pehle 3/132 registered residual decisions aur unke ten-minute exits observe ho gaye. Koi complete four-coin quote pair ya trade nahi mila. 129 future clocks ka native volatility comparison 05:05 UTC se shuru hoga. London aur New York positioning windows ka single-cohort rule active hai.
+**Latest handoff · 05:04 UTC.** CPI ke 11 signals mein original cash se koi demo basket price nahi hua. 2026 ki 3 settled production simulations ka net −$1.95 hai. CPI ke second-level timing results ke liye historical quotes missing hain.  Pehle 3/132 registered residual decisions aur unke ten-minute exits observe ho gaye. Koi complete four-coin quote pair ya trade nahi mila. 129 future clocks ka native volatility comparison 05:05 UTC se shuru hoga. London aur New York positioning windows ka single-cohort rule active hai.
 
 ## Dated work log aur handoff
 
@@ -105,6 +107,15 @@ The demo ledger's 65 original baskets are the fixed sample for a buyer-support f
 - Existing positioning signal ko volatility filter ke saath jodkar sabhi 266 original clocks par dobara test kiya. 262 signals pass ho gaye. July production net −$18.92 se −$19.30 ho gaya, August −$1.08 raha. Demo par dono blocks mein wahi 13 aur 7 settlements aur unresolved exits rahe. Filter se actual demo admission rule badalne ka evidence nahi mila. [Same signals, independently funded portfolios](crypto-trader-skills/research/new-strategies/positioning_vol_readout.md)
 - Naye Excel tab **Signals and payoff limits** ke 34 rows, 216 numeric entries aur 7 source links verify hue; purane das tabs ki XML byte-for-byte match hui. 2025 cash comparison mein original 298 production vetoes 5× par combined margin ki wajah se the. Zyada simulated margin par milne wale additional outcomes ko separately compare kiya. [Research workbook](crypto-trader-skills/research/new-strategies/strategy-research.xlsx) · [Margin audit](crypto-trader-skills/research/new-strategies/calendar_cash_checks_results.json)
 - Next news rule headline aur core CPI ke first published month-on-month changes se direction nikaalta hai. One-minute aur five-minute delays, ek hafte pehle ka same-time control, dono venues aur missing-data handling price outcomes se pehle freeze kiye. Original bulletin ki release time aur real-time delivery alag cheezein hain. [Test design](crypto-trader-skills/research/new-strategies/inflation_execution_protocol.md)
+
+### 3 December 2026, 05:02 UTC · Official CPI release ka signal
+
+- BLS ke 22 releases se pehli baar published headline aur core monthly CPI nikale. Pichhle mahine ki original reading se dono badhein to chaaron coins short, dono ghatein to long. Is rule ne 6 long aur 5 short diye. Baaki 9 baar tie/disagreement tha aur 2 baar pichhla ya current data adhura tha. [Dates, inputs aur rule](crypto-trader-skills/research/new-strategies/inflation_vintage.md)
+- Original $136.80 model mein release ke ek minute baad 2025 ke saaton production proposals portfolio planning mein ruke. 2026 mein production ke 4 mein se 3 baskets price hue: 0 winners, gross +$0.5214, fees $1.63953, estimated execution cost $0.83366, net **−$1.95179**. Inhi teen release dates ke seven-day controls ka net −$3.95824 tha. Event dates par relative improvement ke bawajood teenon trades loss mein the. Testnet par original cash ke saath koi basket settle nahi hua, isliye demo win rate unknown hai. [Timing, venue, larger-cash sensitivity aur verification](crypto-trader-skills/research/new-strategies/inflation_execution_readout.md)
+- 704 cached market responses, 7,598 candles, 16 comparisons aur 336 modeled leg reconstructions independently verify hue. Yeh simulation tha. Is rule ko demo order ki permission nahi mili. [Calculation](crypto-trader-skills/research/new-strategies/inflation_execution.py) · [Independent checks](crypto-trader-skills/research/new-strategies/inflation_execution_checks.py)
+- **Kya news 5 seconds mein milne se nateeja badalta?** Wahi 11 events aur fixed 5, 30, 60 second delays check kiye. BTC/ETH ki sabhi 44 historical requests khaali thin. Dono venues ne SOL/XRP aur chaaron mark symbols ka five-second interval reject kiya. Ek doosri fixed date par BTC/ETH ki 531 candles mili. Isliye historical events par tez entry ka gross ya net faayda unknown hai. 84 asli API responses aur timing/cost checks verify hue. [Evidence aur limits](crypto-trader-skills/research/new-strategies/inflation_latency_readout.md)
+
+- **Excel aur reproducibility.** Research workbook ke naye **CPI news timing** tab mein 45 evidence rows hain. Sabhi 11 purane sheets ke XML byte-for-byte match hue. Is tab ki seema minute-level test hai; five-second availability ka result upar linked hai. Dono official vintage JSON files ki line endings fix ki gayin taaki Windows checkout par bhi unke source hashes reproduce ho sakein.
 
 <!-- strategy-record:generated -->
 
@@ -391,6 +402,12 @@ The original one-day ledger's hindsight ceiling at the same fill prices was 35 w
 The euro and tokenized-gold consensus produced one strict signal in 135 decisions; it lost $3.08 in the production model and failed the testnet prior-activity check. When the missing identical XRP leg cancels from the shock-recovery control, the modeled candidate had five to six fewer wins across 45 offers, although its relative dollar result was $3.68 better. All 266 previously frozen R6 signals were separately tested with the volatility screen: 262 were retained, with no improvement supporting a change to the account experiment. [Dollar references](crypto-trader-skills/research/new-strategies/dollar_anchor_readout.md) · [Paired controls](crypto-trader-skills/research/new-strategies/offer_comparison_checks_readout.md) · [R6 overlay](crypto-trader-skills/research/new-strategies/positioning_vol_readout.md)
 
 All three elapsed unconditional quote pairs were incomplete or late. A read-only authenticated demo check found zero margined positions and zero pending/open orders. The next volatility comparison starts at 05:05 UTC; the first time-eligible R6 London and New York clocks are 08:05 and 14:25 UTC. Only the private controller can submit an enrolled demo order. The paper account has zero new verified trades for these candidates. [Execution handoff](crypto-trader-skills/research/new-strategies/positioning_session_handoff.md) · [Native forward comparison](crypto-trader-skills/research/new-strategies/vol_forward_readout.md) · [CPI content registration](crypto-trader-skills/research/new-strategies/inflation_execution_protocol.md)
+
+##### December 3, 05:02 UTC
+
+The first-published headline and core CPI changes yielded 11 signals from 22 releases. For the original cash and one-minute delay the 2026 production replay priced three baskets, with zero winners, gross +$0.52140 and net −$1.95179. The corresponding date-matched placebos lost $3.95824. The original cash model priced no testnet basket in either year. The audit reconstructed 704 source responses, 7,598 candles, all 16 period/venue/arm paths and 336 trade legs. No demo order was sent. [Initial data](crypto-trader-skills/research/new-strategies/inflation_vintage.md) · [Payouts and controls](crypto-trader-skills/research/new-strategies/inflation_execution_readout.md)
+
+The follow-up used five-second native Delta candles for the same 11 directed releases. The 44 BTC/ETH event-window responses were empty, SOL/XRP and marks were unsupported, and four BTC/ETH positive-control responses yielded 531 candles. No event was measurable at the three registered delays. [Archived responses, controls and audit](crypto-trader-skills/research/new-strategies/inflation_latency_readout.md)
 
 </details>
 
@@ -1308,6 +1325,88 @@ The new-strategies inventory recorded **68 pre-existing market packs and registr
 ##### Verification
 
 The original public response bytes are sealed in 480 compressed files on the research drive. The portable evidence contains no price levels. An independent replay regenerated all day/coin masks from the raw replies and recalculated every per-day and portfolio count using explicit sets of minutes. To verify the portable results run `python -B holdout_calendar_check.py`; on the capture host add `--raw` to verify original replies. The two registered blocks and the zero-testnet finding can now be referenced before registering any new price-outcome test. [Frozen protocol](crypto-trader-skills/research/new-strategies/holdout_calendar_protocol.md) · [Independent checker](crypto-trader-skills/research/new-strategies/holdout_calendar_check.py)
+
+</details>
+
+<details>
+<summary>Could the direction in the CPI release pay for a four-coin trade?</summary>
+
+Original file · [inflation_execution_readout.md](crypto-trader-skills/research/new-strategies/inflation_execution_readout.md)
+
+Of 22 official releases, 11 supplied a direction from first-published headline and core monthly CPI changes. Six called for buying and five for selling. Nine produced a tie or disagreement and two lacked the adjacent monthly data. We modeled three contracts per coin in BTC, ETH, SOL and XRP with a ten-minute maximum hold. The primary rule entered one minute after the announced embargo. Actual trader receipt times are unknown. [Frozen protocol](crypto-trader-skills/research/new-strategies/inflation_execution_protocol.md) · [Official release dates, initial prints and hashes](crypto-trader-skills/research/new-strategies/inflation_vintage_events.json) · [Extraction checks](crypto-trader-skills/research/new-strategies/inflation_vintage.md)
+
+| Publication period and market | Starting cash | Directional releases | Primary baskets settled | Winners after costs | Gross P&L | Modeled net P&L |
+|---|---:|---:|---:|---:|---:|---:|
+| 2025 Delta testnet | $136.80 | 7 | 0 | — | — | — |
+| 2025 Delta production public candles | $136.80 | 7 | 0 | — | — | — |
+| 2026 through Dec 2 Delta testnet | $136.80 | 4 | 0 | — | — | — |
+| 2026 through Dec 2 Delta production public candles | $136.80 | 4 | 3 | 0 | +$0.5214 | −$1.9518 |
+
+In 2025, all seven testnet signals lacked prior recorded activity and the production account model vetoed all seven during planning. In 2026, two testnet baskets lacked sufficient entry volume, one lacked prior activity and one failed planning. For production, $1.63953 modeled commission and $0.83366 execution allowance absorbed the gross gain. The 1.5× cost case lost $3.18838. With zero settled demo baskets, the demo win rate is unknown. [Minute candles and venue-specific terms](crypto-trader-skills/research/new-strategies/inflation_execution_market.json.gz) · [Complete paths and controls](crypto-trader-skills/research/new-strategies/inflation_execution_results.json.gz)
+
+At the same local time seven days earlier, the matched production control lost $3.95824 over the same three measurable 2026 release pairs. The real release date did better in all three pairs, yet each release trade still lost after costs. A five-minute entry delay produced one winner in three and a total loss of $0.63045. In a separate $1,000 starting-cash sensitivity, the 2025 production sample had two winners in seven and lost $7.19356. In 2026 it had zero in four and lost $10.19641, while the single settled demo replay lost $8.82930. These are hypothetical balances and candle-based outcomes.
+
+The reproducibility checks independently rebuilt the 22 clocks, 704 Delta responses, 7,598 source candle rows, 16 year/arm/venue combinations and 336 per-leg reconstructions. They compared cached response bytes with their SHA-256 values and checked Eastern daylight-saving transitions. Four separate test cases passed. Reproduce with `python inflation_vintage.py`, `python inflation_execution.py`, `python inflation_execution_checks.py --check-cache` (requires the local raw-response cache), and `python -m unittest inflation_execution_checks`. [Independent verifier](crypto-trader-skills/research/new-strategies/inflation_execution_checks.py)
+
+**Decision.** Keep this rule in research. The verified sample offers no positive after-cost production result for the primary trade and supplies no original-cash demo execution evidence. Studying earlier news execution requires observed prices at the proposed second and a separate measurement of when a trader received the release. [BLS CPI archive](https://www.bls.gov/bls/news-release/cpi.htm)
+
+</details>
+
+<details>
+<summary>Would getting the CPI news sooner have helped?</summary>
+
+Original file · [inflation_latency_readout.md](crypto-trader-skills/research/new-strategies/inflation_latency_readout.md)
+
+**The native Delta five-second archive cannot answer this for the 11 signed CPI releases.** We tested entries five, thirty and sixty seconds after the original US CPI embargo, with a separate ten-minute exit for each. No event had a priceable four-coin basket at any delay on either Delta India venue. Net P&L and the difference between delays are unknown. The loss previously measured at one minute used one-minute candles. The five-second archive did not return the observations needed to reproduce even that delay on the same finer basis.
+
+| Venue and BLS dates | Directed releases | Complete baskets at +5s | At +30s | At +60s | Same releases priced at all three |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Testnet, 2025 | 7 | 0 | 0 | 0 | 0 |
+| Production, 2025 | 7 | 0 | 0 | 0 | 0 |
+| Testnet, 2026 through Dec 2 | 4 | 0 | 0 | 0 | 0 |
+| Production, 2026 through Dec 2 | 4 | 0 | 0 | 0 | 0 |
+
+**Why coverage was zero.** The BTCUSD and ETHUSD trade queries were accepted. All 44 event-window responses (11 releases × 2 symbols × 2 venues) contained zero candles. Both venues explicitly restricted five-second data to the traded BTCUSD and ETHUSD identifiers. SOLUSD, XRPUSD and all four MARK: identifiers returned HTTP 400. We verified these restrictions at the first signed event of each year and at the prespecified control. The other release dates carry the confirmed restriction as a separate status. None of the symbols supplied a usable entry/exit pair, even considered alone. The source cannot establish feed-to-order speed or fill probability, and the release embargo is not a timestamp for local news receipt.
+
+**Positive control.** From 14:05 through 14:16 UTC on November 23, 2026, the identical native endpoint and request length returned 133 BTC and 132 ETH bars on testnet; 132 and 31 respectively traded at least three contracts per bar. Production returned all 133 five-second bars for each symbol, all with volume of at least three contracts. This verifies endpoint availability for those two products at a recent control window. It does not supply missing event prices or establish a historical retention rule.
+
+The [frozen protocol](crypto-trader-skills/research/new-strategies/inflation_latency_protocol.md) defines source, delays, ten-minute endpoints, whole-basket rules, conditional model costs and matched comparisons. The [84 raw response receipts](crypto-trader-skills/research/new-strategies/inflation_latency_market.json.gz) include public URLs, exact response bodies/HTTP codes and hashes for both venues. The [results](crypto-trader-skills/research/new-strategies/inflation_latency_results.json) preserve direct rejections, carried restrictions, successful empty history and controls per clock. The market pack’s SHA-256 is `6fc34f8c35118b038a0aa0d5297c2317d1f84df643bd950dfebd02d930213488`. Run `python -B inflation_latency.py` to replay it offline and `python -B -m unittest inflation_latency_checks -v` for the independent receipt and denominator audit plus synthetic threshold, delay and cost cases. No orders were sent.
+
+</details>
+
+<details>
+<summary>U.S. CPI release-vintage direction study</summary>
+
+Original file · [inflation_vintage.md](crypto-trader-skills/research/new-strategies/inflation_vintage.md)
+
+The rule produced 11 directional observations across the 22 CPI-U releases published from January 1, 2025 through December 2, 2026. November 2024 supplied the prior initial reading for the first comparison. These are announced release times and directions, with no assumption about when a trader received the report or executed a trade.
+
+| Release year | Published releases | All long | All short | Observed abstentions | Unknown |
+|---|---:|---:|---:|---:|---:|
+| 2025 | 11 | 4 | 3 | 3 | 1 |
+| 2026 through Dec 2 | 11 | 2 | 2 | 6 | 1 |
+
+Both monthly seasonally adjusted changes must strictly increase from their respective immediately preceding data month's published initial reading for a short, or both strictly decrease for a long. A tie or mixed direction yields an abstention. The comparator is the previous initial print. Economist consensus, year-over-year rates, later revisions and asset prices play no part in constructing this registry.
+
+#### Publication and timing
+
+Each official archive entry supplies its reference month, exact report date and 8:30 a.m. Eastern embargo. The builder converts that publisher clock to UTC with the America/New_York time zone and checks its weekday and date against the release URL. The sample splits by publication year. The distinction matters because December readings arrive in January. [BLS CPI release archive](https://www.bls.gov/bls/news-release/cpi.htm)
+
+Both values agree between the latest monthly column in Table A and the last seasonally adjusted monthly column of Table 1 for 22 archived releases, including the November 2024 seed. For March 2025, the archived PDF release text and its Table 1 independently give a headline decline of 0.1% and a core increase of 0.1%. These are two extracts within the same contemporary government publication. A hash identifies the normalized captured source cells, and cannot establish exactly when BLS served a particular byte sequence on release day. [March 2025 CPI, PDF pp. 1 and 8](https://www.bls.gov/news.release/archives/cpi_04102025.pdf)
+
+The government funding lapse left October 2025 without a publication. The December 18 release for November 2025 has two missing monthly cells. Its two-month comparisons cannot supply the missing one-month rates. The January 13 release for December 2025 provides valid current changes but lacks the adjacent November comparator. Both actual releases are marked unknown. October 2025 has no synthetic release time. [November 2025 release](https://www.bls.gov/news.release/archives/cpi_12182025.htm) · [December 2025 release](https://www.bls.gov/news.release/archives/cpi_01132026.htm)
+
+#### Reproduction
+
+Run `python inflation_vintage.py` next to the [source records](crypto-trader-skills/research/new-strategies/inflation_vintage_sources.json) and [published event registry](crypto-trader-skills/research/new-strategies/inflation_vintage_events.json). The checker rebuilds the 22 dates, values, adjacent comparisons, directions and normalized individual source-record hashes in memory. Each event links directly to the archived BLS release. A positive side means long and a negative side means short. A numeric zero records a known abstention. A null records unavailable evidence.
+
+There are only 11 directional release events across both years. Four asset observations on the same event share the announcement and cannot be counted as four independent news events.
+
+#### Independent workbook check, December 3, 2026
+
+The source and workbook reviewer independently checked the UTC conversions using Windows Eastern Time and reconstructed all classifiable signs with decimal arithmetic. The execution checker reconciled 22 releases, 704 market source pages, 7,598 candles, 16 timing/venue paths and 336 contract-leg reconstructions. The one-minute 2026 production model priced three of four signals, won zero and netted −$1.95178896. Starting with $1,000 in the separate sensitivity priced all seven 2025 production opportunities, with two wins and −$7.193560503 net. These are historical candle simulations. [Execution assumptions](crypto-trader-skills/research/new-strategies/inflation_execution_protocol.md) · [Execution results](crypto-trader-skills/research/new-strategies/inflation_execution_results.json.gz)
+
+The twelfth tab **CPI news timing** records both publication years, all 22 event decisions, prices and controls expressed as modeled basket outcomes, plus unavailable results. The workbook was reopened in both formula and cached-value modes. All 11 preceding worksheet XML parts matched their originals byte for byte, and the same check preserved all previous worksheet values and styles. The added tab matched 447 source fields in 45 rows, including 239 numeric fields, 56 intentional blanks and 26 verified source hyperlinks. The saved workbook SHA-256 is `291ee346d4f837c556389061ebd37824ef10b8f2224be30064e263208b51cb25`. [Research workbook](crypto-trader-skills/research/new-strategies/strategy-research.xlsx)
 
 </details>
 
@@ -3448,6 +3547,21 @@ Sources: [BLS archived CPI releases](https://www.bls.gov/bls/news-release/cpi.ht
 </details>
 
 <details>
+<summary>CPI timing at the native five-second market resolution</summary>
+
+Original file · [inflation_latency_protocol.md](crypto-trader-skills/research/new-strategies/inflation_latency_protocol.md)
+
+Freeze before retrieving any fine-price response for this diagnostic. Use exactly the 11 released BLS CPI directions in inflation_vintage_events.json (seven 2025 and four 2026), with each event's recorded embargo second and sign. These are the original signed announcements from the one-minute news-content study; its negative primary results and earlier exchange resolution restrictions are already known. The question is whether prices available soon after release give a different ten-minute result.
+
+For primary comparisons enter at release +5, +30 or +60 seconds, exit exactly ten minutes after each respective entry. All three delays remain in all denominators. Use Delta India testnet and production public /v2/history/candles with resolution=5s, separately for BTCUSD, ETHUSD, SOLUSD, XRPUSD and their MARK: series. Query the same symbol universe on each venue once on a prespecified control at November 23, 2026 14:05 UTC (a previously established testnet BTC/ETH active time). An HTTP 400 explicitly naming a resolution/symbol restriction can be carried as an unsupported category across events for that exact venue and instrument. Re-probe a restricted identifier at the first event in each year. If the server accepts it, query it at all 11. Empty successful replies count as empty history rather than unsupported. Record other request errors. Include the full clock until the final exit. Do not replace missing seconds with one-minute bars or external prices.
+
+Use each official five-second traded candle’s opening price only if its own full five-second interval reports at least three contracts. Check unique, aligned timestamps, OHLC integrity, nonnegative integer volume, venue product identity/contract multiplier/tick and response SHA-256. Trades are fixed at three contracts, or 0.003 BTC, 0.03 ETH, 3 SOL and 3 XRP per leg. Record differences between historical opens and the saved venue tick convention; these invalidate any claim of historical tick alignment but do not erase genuine traded observations. Matched mark estimates use index-mark opening prices only if both exist; never substitute them for a traded endpoint. Compare the original sign, opposite and always-long on identical available endpoints. Compute net as signed traded price differences minus turnover × (0.00059 fee + 0.00030 modeled execution drag); stress charges 1.5× both. Complete-basket results require observations for all four on the same clock/venue. Additionally report per-symbol endpoint evidence and matched all-three-delay event counts, including per-symbol matched diagnostics if available. Keep aggregation within venue and year. No substitutes for unavailable symbols and no best-delay selection.
+
+This is a fixed-endpoint price diagnostic independent of the account planner, brackets and unknown news reception latency. It tests neither historical execution nor simultaneous fills. Zero coverage implies undefined win rates and economic comparisons. Do not model time-zero entry. A known recent control verifies that an empty historical return is distinguishable from an unusable endpoint. These outcomes cannot enable new orders or alter any trading policy.
+
+</details>
+
+<details>
 <summary>Pooled cross-coin lag response</summary>
 
 Original file · [lag_response_protocol.md](crypto-trader-skills/research/new-strategies/lag_response_protocol.md)
@@ -4019,7 +4133,7 @@ For each joined selected and declined group report the best hindsight net among 
 Neeche har tracked public research file ki entry hai. Ek hi strategy ke source rule, script, tests aur results ko filename se milaya ja sakta hai. Badi raw files, private account journals aur credentials local rehte hain.
 
 <details>
-<summary>Implementation and verification (249 files)</summary>
+<summary>Implementation and verification (254 files)</summary>
 
 - [absorption.py](crypto-trader-skills/research/new-strategies/absorption.py)
 - [abstention_books.py](crypto-trader-skills/research/new-strategies/abstention_books.py)
@@ -4118,6 +4232,11 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [holdout_calendar.py](crypto-trader-skills/research/new-strategies/holdout_calendar.py)
 - [holdout_calendar_check.py](crypto-trader-skills/research/new-strategies/holdout_calendar_check.py)
 - [holdout_calendar_inventory.py](crypto-trader-skills/research/new-strategies/holdout_calendar_inventory.py)
+- [inflation_execution.py](crypto-trader-skills/research/new-strategies/inflation_execution.py)
+- [inflation_execution_checks.py](crypto-trader-skills/research/new-strategies/inflation_execution_checks.py)
+- [inflation_latency.py](crypto-trader-skills/research/new-strategies/inflation_latency.py)
+- [inflation_latency_checks.py](crypto-trader-skills/research/new-strategies/inflation_latency_checks.py)
+- [inflation_vintage.py](crypto-trader-skills/research/new-strategies/inflation_vintage.py)
 - [ioc_live_checks.py](crypto-trader-skills/research/new-strategies/ioc_live_checks.py)
 - [ioc_live_study.py](crypto-trader-skills/research/new-strategies/ioc_live_study.py)
 - [ioc_margin.py](crypto-trader-skills/research/new-strategies/ioc_margin.py)
@@ -4274,8 +4393,9 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Registered schedules, public observations and results (228 files)</summary>
+<summary>Registered schedules, public observations and results (235 files)</summary>
 
+- [.gitattributes](crypto-trader-skills/research/new-strategies/.gitattributes)
 - [abstention_inputs.json.gz](crypto-trader-skills/research/new-strategies/abstention_inputs.json.gz)
 - [abstention_registration.json](crypto-trader-skills/research/new-strategies/abstention_registration.json)
 - [abstention_results.json](crypto-trader-skills/research/new-strategies/abstention_results.json)
@@ -4376,6 +4496,12 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [holdout_calendar_coverage.json.gz](crypto-trader-skills/research/new-strategies/holdout_calendar_coverage.json.gz)
 - [holdout_calendar_inventory.json](crypto-trader-skills/research/new-strategies/holdout_calendar_inventory.json)
 - [holdout_calendar_results.json](crypto-trader-skills/research/new-strategies/holdout_calendar_results.json)
+- [inflation_execution_market.json.gz](crypto-trader-skills/research/new-strategies/inflation_execution_market.json.gz)
+- [inflation_execution_results.json.gz](crypto-trader-skills/research/new-strategies/inflation_execution_results.json.gz)
+- [inflation_latency_market.json.gz](crypto-trader-skills/research/new-strategies/inflation_latency_market.json.gz)
+- [inflation_latency_results.json](crypto-trader-skills/research/new-strategies/inflation_latency_results.json)
+- [inflation_vintage_events.json](crypto-trader-skills/research/new-strategies/inflation_vintage_events.json)
+- [inflation_vintage_sources.json](crypto-trader-skills/research/new-strategies/inflation_vintage_sources.json)
 - [lag_direction_results.json](crypto-trader-skills/research/new-strategies/lag_direction_results.json)
 - [lag_response_inputs.json.gz](crypto-trader-skills/research/new-strategies/lag_response_inputs.json.gz)
 - [lag_response_results.json](crypto-trader-skills/research/new-strategies/lag_response_results.json)
@@ -4508,7 +4634,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Research notes (154 files)</summary>
+<summary>Research notes (158 files)</summary>
 
 - [abstention_protocol.md](crypto-trader-skills/research/new-strategies/abstention_protocol.md)
 - [account_edge_protocol.md](crypto-trader-skills/research/new-strategies/account_edge_protocol.md)
@@ -4572,6 +4698,10 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [holdout_calendar_protocol.md](crypto-trader-skills/research/new-strategies/holdout_calendar_protocol.md)
 - [holdout_calendar_readout.md](crypto-trader-skills/research/new-strategies/holdout_calendar_readout.md)
 - [inflation_execution_protocol.md](crypto-trader-skills/research/new-strategies/inflation_execution_protocol.md)
+- [inflation_execution_readout.md](crypto-trader-skills/research/new-strategies/inflation_execution_readout.md)
+- [inflation_latency_protocol.md](crypto-trader-skills/research/new-strategies/inflation_latency_protocol.md)
+- [inflation_latency_readout.md](crypto-trader-skills/research/new-strategies/inflation_latency_readout.md)
+- [inflation_vintage.md](crypto-trader-skills/research/new-strategies/inflation_vintage.md)
 - [ioc_pilot_evidence.md](crypto-trader-skills/research/new-strategies/ioc_pilot_evidence.md)
 - [lag_direction_readout.md](crypto-trader-skills/research/new-strategies/lag_direction_readout.md)
 - [lag_response_protocol.md](crypto-trader-skills/research/new-strategies/lag_response_protocol.md)
@@ -4678,8 +4808,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 
 Tracked research code, public results, workbook sources aur workbook audit ke staged Git versions ka combined fingerprint. Kisi tracked source ke content mein change par journal refresh hota hai.
 
-<!-- strategy-evidence-sha256: ce981d4f9ca408fcf90ba05959dab4263ba901275adc17a20f8c86f6dc16002c -->
-SHA-256 · `ce981d4f9ca408fcf90ba05959dab4263ba901275adc17a20f8c86f6dc16002c`
+<!-- strategy-evidence-sha256: 89f3b76ceba964866373ba3deb4d2ddb6ddffa00a53b2e6b78fe770599a74ac5 -->
+SHA-256 · `89f3b76ceba964866373ba3deb4d2ddb6ddffa00a53b2e6b78fe770599a74ac5`
 
 ### Workbook fingerprints
 
@@ -4689,4 +4819,4 @@ In versions se results dobara match kiye ja sakte hain.
 |---|---|
 | [stratergies.xlsx](crypto-trader-skills/outputs/01a1df70-6789-76b0-9431-f0c905a7987a/stratergies.xlsx) | `01e035a2dcba1a23ca2d25c987faa98eb0d708b68dc3ca419d332889f0cfe8be` |
 | [trade1.xlsx](crypto-trader-skills/outputs/01a1df70-6789-76b0-9431-f0c905a7987a/trade1.xlsx) | `e929537728f08b5dfd7ada145cb994a7d42ed86cd642573d0cc6f4ac791c4bba` |
-| [strategy-research.xlsx](crypto-trader-skills/research/new-strategies/strategy-research.xlsx) | `4c9fb2a7f022168733fc8eef27cb82e49d510000a00ef511f7dc7c8a28495b50` |
+| [strategy-research.xlsx](crypto-trader-skills/research/new-strategies/strategy-research.xlsx) | `291ee346d4f837c556389061ebd37824ef10b8f2224be30064e263208b51cb25` |
