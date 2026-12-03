@@ -2,6 +2,8 @@
 
 **Maqsad:** `stratergies.xlsx` ke historical tests aur `trade1.xlsx` ke actual demo fills se teen naye trading rules banana, phir dekhna ki kya woh alag market periods mein fees, execution costs aur risk ke baad profit repeat kar sakte hain. Ab tak **0/3 strategies** ne yeh Delta demo par prove kiya hai. Market mein har private strategy ka pata lagana mumkin nahi hai. Isliye originality ka record hamare catalogue, dated rules aur implementation ke against hai.
 
+**4 December 2026 · Research workbook ka 21va tab save aur verify hua.** Market tests and IOC outcomes mein latest public replay studies, actual historical IOC fee evidence aur offline fixture results hain. Nayi sheet ke 201 numeric values aur 15 source links verify hue. Purani 20 sheets aur unki relationships byte-for-byte match hui. Abhi jo direct public feed run ho raha hai uska terminal result is version mein pending hai. [Research workbook](crypto-trader-skills/research/new-strategies/strategy-research.xlsx)
+
 **4 December 2026 · Coinbase aur Kraken ka chhota public quote check register hua.** 20:52 se 20:56:59 UTC tak 300 original clocks par BTC/ETH USD quotes ko compare karna hai. Recent local receipt aur exchange quote ki proven age separately measure hongi. Iska scope market data readiness hai. [Registered source check](crypto-trader-skills/research/new-strategies/direct_bbo_protocol.md)
 
 **4 December 2026 · Four-coin IOC guard offline verify hua.** Normal 3-contract batch mein pehla confirmed zero-fill cancellation aaye toh baaki unsent legs stop hote hain. Pichhle fills ki protection aur 10-minute supervision continue hoti hai. Naye receipts response milne ka local UTC time save karte hain. 346 tests aur 91 subtests pass hue. Purane pinned research executor ke alag 16 tests original files par pass hue. Kisi order ko live start nahi kiya. [Execution change](crypto-trader-skills/crypto_skills/delta_execution.py)
@@ -494,6 +496,10 @@ Demo drawdown is the largest drop from peak cumulative net P&L including the zer
 <summary>Delta demo strategy research · 3 December 2026 IST</summary>
 
 Original file · [campaign-checkpoint.md](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md)
+
+#### December 4 · Market tests and actual IOC results added to the research workbook
+
+The twenty-first worksheet includes the exact two aggregate windows, five retrospective same-roster observations, archive coverage and pilot missingness, retarget, option expiry, oracle, grid, #5364, #2078 and #5068. It distinguishes actual Trade 1 IOC fees from a mechanical same-fill subtraction and from synthetic settlement checks. The original three consensus clocks were already on the twentieth worksheet. All twenty preceding worksheets and their relationships matched original ZIP bytes. The new sheet's 201 numeric fields and 15 evidence links were verified, and unavailable/nonapplicable outcomes remain blank. No claims about the still-running direct source capture. Workbook SHA-256 5ab71d81a79a847ab1ea3dc87adaac7b0b83eb5a1ccaba86cbd15f469ae54dec. [Research workbook](crypto-trader-skills/research/new-strategies/strategy-research.xlsx)
 
 #### December 4 · Direct Coinbase and Kraken source capture preregistered
 
@@ -10450,8 +10456,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 
 Tracked research code, public results, workbook sources aur workbook audit ke staged Git versions ka combined fingerprint. Kisi tracked source ke content mein change par journal refresh hota hai.
 
-<!-- strategy-evidence-sha256: cee0c6b2cdc38eab42847b7bb4333b6b9cb47505a1d518b027ebe7db985790f7 -->
-SHA-256 · `cee0c6b2cdc38eab42847b7bb4333b6b9cb47505a1d518b027ebe7db985790f7`
+<!-- strategy-evidence-sha256: 56d91458f95a98ca700abf1ee32d65faee51fcda35aa401febcada6436490938 -->
+SHA-256 · `56d91458f95a98ca700abf1ee32d65faee51fcda35aa401febcada6436490938`
 
 ### Workbook fingerprints
 
@@ -10461,4 +10467,4 @@ In versions se results dobara match kiye ja sakte hain.
 |---|---|
 | [stratergies.xlsx](crypto-trader-skills/outputs/01a1df70-6789-76b0-9431-f0c905a7987a/stratergies.xlsx) | `01e035a2dcba1a23ca2d25c987faa98eb0d708b68dc3ca419d332889f0cfe8be` |
 | [trade1.xlsx](crypto-trader-skills/outputs/01a1df70-6789-76b0-9431-f0c905a7987a/trade1.xlsx) | `e929537728f08b5dfd7ada145cb994a7d42ed86cd642573d0cc6f4ac791c4bba` |
-| [strategy-research.xlsx](crypto-trader-skills/research/new-strategies/strategy-research.xlsx) | `49582cdafd21aaa38422d3ad5c19e1c3f07c1842e55bcb2202ab0b1cf920d3d9` |
+| [strategy-research.xlsx](crypto-trader-skills/research/new-strategies/strategy-research.xlsx) | `5ab71d81a79a847ab1ea3dc87adaac7b0b83eb5a1ccaba86cbd15f469ae54dec` |

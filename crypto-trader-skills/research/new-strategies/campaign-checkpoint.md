@@ -1,5 +1,9 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · Market tests and actual IOC results added to the research workbook
+
+The twenty-first worksheet includes the exact two aggregate windows, five retrospective same-roster observations, archive coverage and pilot missingness, retarget, option expiry, oracle, grid, #5364, #2078 and #5068. It distinguishes actual Trade 1 IOC fees from a mechanical same-fill subtraction and from synthetic settlement checks. The original three consensus clocks were already on the twentieth worksheet. All twenty preceding worksheets and their relationships matched original ZIP bytes. The new sheet's 201 numeric fields and 15 evidence links were verified, and unavailable/nonapplicable outcomes remain blank. No claims about the still-running direct source capture. Workbook SHA-256 5ab71d81a79a847ab1ea3dc87adaac7b0b83eb5a1ccaba86cbd15f469ae54dec. [Research workbook](strategy-research.xlsx)
+
 ## December 4 · Direct Coinbase and Kraken source capture preregistered
 
 A single bounded public collector was registered before 20:51:45 UTC for both exchanges and both BTC/ETH USD pairs. It will check 300 exact whole-second clocks from 20:52:00 through 20:56:59 UTC using earlier completed two-provider time proofs and a one-second embargo. Coinbase ticker prices are attached to trades. Kraken ticker publication timestamps may be missing, so arrival freshness and proof of exchange quote age are separate. This five-minute source check has no ten-minute outcomes, exchange account calls or orders. It does not modify the original Delta schedule or reopen the historical archive cohort. [Original direct scope](direct_bbo_protocol.md)
