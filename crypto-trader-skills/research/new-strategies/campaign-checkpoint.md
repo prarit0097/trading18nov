@@ -1,5 +1,11 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## Resume on December 3 at 15:08 UTC
+
+The goal is active and the authenticated India testnet account had zero open positions and zero pending/open orders at resume. Weekly quota had 92% remaining. The five-hour reading was unavailable. Original residual and public book observers resumed against their existing journals. The separate original R6 New York tail resumed before the 15:10 prefetch. Nine missed original clocks remain without receipts; the original 15:10 observation did not produce four signed directions. Zero verified new strategies.
+
+The [full-prefix timing audit](mark_frontier_readout.md) independently checked 118,504 original morning packets, every one of the 2,484 morning seconds and 531 covered seconds in the interrupted market recording. Twenty-one boundary checks passed. No stressed-positive opportunity or account fill resulted. The [spot and futures flow study](spot_futures_flow_readout.md) had complete inputs on 2,208 clocks across three months. None passed all registered conditions. Its separately reported looser diagnostic also lost after costs on average in each month. No profitability qualification or account return arose from either study.
+
 ## Owner pause on 3 December at 13:54 UTC (19:24 IST)
 
 All owned research and execution observers were stopped. The authenticated Delta India testnet position and pending/open order lists were both empty after shutdown. No account fills or realized P&L arose in the resumed session. The target remains **0 of 3 strategies qualified**. The reported weekly quota had 93% remaining. The five-hour window was unavailable.
