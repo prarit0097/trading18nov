@@ -6,8 +6,8 @@ The 15-source census recorded 870 opportunities. Deduplication by market and min
 |---|---|---:|---:|---:|---:|---:|
 | November 12–18 | BTC | 154 | 42 | 44 | 39 | 2 |
 | November 12–18 | ETH | 191 | 73 | 75 | 66 | 45 |
-| November 28–December 2 | BTC | 112 | 26 | 22 | 18 | 7 |
-| November 28–December 2 | ETH | 116 | 23 | 18 | 15 | 51 |
+| November 28–December 2 | BTC | 112 | 26 | 22 | 17 | 7 |
+| November 28–December 2 | ETH | 116 | 23 | 18 | 16 | 51 |
 | Total | | 573 | 164 | 159 | 138 | 105 |
 
 Even with the direction given in advance, only **164/573 (28.6%)** of the matched demo endpoints could clear the original 1.5× costs (5.9 bp fees and 3 bp execution allowance per side before stress). Only **138/573 (24.1%)** also cleared the hurdle on production with the same profitable direction. Production coverage of the dates that were missing on demo is retained in the machine-readable result. This conditional sample is not a count of independent trades. The model uses exact open-to-open ten-minute endpoints and excludes intrawindow bracket fills, funding and order queue effects.

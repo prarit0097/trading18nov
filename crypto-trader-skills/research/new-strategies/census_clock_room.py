@@ -3,6 +3,7 @@ from collections import Counter, defaultdict
 from decimal import Decimal as D
 from hashlib import sha256
 from pathlib import Path
+from statistics import median
 import gzip
 import json
 
@@ -23,7 +24,7 @@ def stats(rows):
         "n": len(rows),
         "nominal_positive_oracle": sum(move > cost for move, cost in rows),
         "stressed_positive_oracle": sum(move > cost * STRESS for move, cost in rows),
-        "median_abs_move_bp": str(moves[(len(moves) - 1) // 2].quantize(D(".01"))) if moves else None,
+        "median_abs_move_bp": str(median(moves).quantize(D(".01"))) if moves else None,
     }
 
 

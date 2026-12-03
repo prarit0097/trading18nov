@@ -2,6 +2,8 @@
 
 **Maqsad:** `stratergies.xlsx` ke historical tests aur `trade1.xlsx` ke actual demo fills se teen naye trading rules banana, phir dekhna ki kya woh alag market periods mein fees, execution costs aur risk ke baad profit repeat kar sakte hain. Ab tak **0/3 strategies** ne yeh Delta demo par prove kiya hai. Market mein har private strategy ka pata lagana mumkin nahi hai. Isliye originality ka record hamare catalogue, dated rules aur implementation ke against hai.
 
+**4 December 2026 · Cost-room table correction.** November 28–December 2 mein same-direction qualifying clocks BTC 17 aur ETH 16 the. Combined 138 matches unchanged. Machine output mein even-sized groups ka median ab dono middle prices se calculate hota hai.
+
 **4 December 2026 · Same-time market moves ka cost check.** Multiple strategies ke duplicate BTC/ETH clocks hatane par 678 unique clocks the. Dono venues par 573 priceable the. Future direction pehle se maloom maan kar bhi sirf 164 Delta demo moves stressed costs cover kar pate. Dono venues par same profitable direction se threshold cross karne wale 138 the. Isliye agle tests mein direction ke saath move ka size bhi entry se pehle estimate karna zaroori hai. [Deduplicated evidence](crypto-trader-skills/research/new-strategies/census_clock_room_readout.md)
 
 **4 December 2026 · Depth calculation aur price snapshots verify hue.** Pehle live decision ke original quotes aur save time shareable evidence mein hain. Purane teen depth clocks mein 12 mein se 8 projections nikle. 7 hypothetical ten-minute price checks complete hue aur unka combined modeled net −$1.77 tha. Sirf SOL ka ek projection cost gate par positive tha, lekin uska quote-based result stressed cost par −$0.11 tha. [Pehla live witness](crypto-trader-skills/research/new-strategies/sweep_depletion_first_witness.json.gz) · [Independent ladder verification](crypto-trader-skills/research/new-strategies/sweep_depletion_checks.py)
@@ -1341,8 +1343,8 @@ The 15-source census recorded 870 opportunities. Deduplication by market and min
 |---|---|---:|---:|---:|---:|---:|
 | November 12–18 | BTC | 154 | 42 | 44 | 39 | 2 |
 | November 12–18 | ETH | 191 | 73 | 75 | 66 | 45 |
-| November 28–December 2 | BTC | 112 | 26 | 22 | 18 | 7 |
-| November 28–December 2 | ETH | 116 | 23 | 18 | 15 | 51 |
+| November 28–December 2 | BTC | 112 | 26 | 22 | 17 | 7 |
+| November 28–December 2 | ETH | 116 | 23 | 18 | 16 | 51 |
 | Total | | 573 | 164 | 159 | 138 | 105 |
 
 Even with the direction given in advance, only **164/573 (28.6%)** of the matched demo endpoints could clear the original 1.5× costs (5.9 bp fees and 3 bp execution allowance per side before stress). Only **138/573 (24.1%)** also cleared the hurdle on production with the same profitable direction. Production coverage of the dates that were missing on demo is retained in the machine-readable result. This conditional sample is not a count of independent trades. The model uses exact open-to-open ten-minute endpoints and excludes intrawindow bracket fills, funding and order queue effects.
@@ -8780,8 +8782,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 
 Tracked research code, public results, workbook sources aur workbook audit ke staged Git versions ka combined fingerprint. Kisi tracked source ke content mein change par journal refresh hota hai.
 
-<!-- strategy-evidence-sha256: 76e581dc5cf771c5fc04241526986dcfe1aede4087b3c83eaa2e8038a84ee094 -->
-SHA-256 · `76e581dc5cf771c5fc04241526986dcfe1aede4087b3c83eaa2e8038a84ee094`
+<!-- strategy-evidence-sha256: 3306926b1fb5e7215611f70179619a30ca3ca90387d9b0be9266064d35132f45 -->
+SHA-256 · `3306926b1fb5e7215611f70179619a30ca3ca90387d9b0be9266064d35132f45`
 
 ### Workbook fingerprints
 
