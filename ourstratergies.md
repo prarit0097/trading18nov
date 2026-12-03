@@ -2,6 +2,8 @@
 
 **Maqsad:** `stratergies.xlsx` ke historical tests aur `trade1.xlsx` ke actual demo fills se teen naye trading rules banana, phir dekhna ki kya woh alag market periods mein fees, execution costs aur risk ke baad profit repeat kar sakte hain. Ab tak **0/3 strategies** ne yeh Delta demo par prove kiya hai. Market mein har private strategy ka pata lagana mumkin nahi hai. Isliye originality ka record hamare catalogue, dated rules aur implementation ke against hai.
 
+**4 December 2026 · Leading-coin basket rule verify hua.** 4,320 historical clocks mein 1,144 forecasts bane. Har forecast ka combined room stressed costs ke baad negative tha. Aggregate gate aur har leg ke separate cost gate, dono mein zero trades admit hue. Original candles aur independent calculations se saare decisions match kiye. [Leader strategy replay](crypto-trader-skills/research/new-strategies/leader_basket_surplus_readout.md)
+
 **4 December 2026 · Four-coin basket cost attribution.** 4,931 priceable historical clocks mein se 1,292 hindsight baskets stressed costs cross kar sakte the. Inmein 961 ke kam se kam ek leg ka net flat ya negative tha. Agla frozen test dekhega ki kya entry se pehle ek leading coin aur baaki coins ki direction agreement se combined after-cost surplus predict kiya ja sakta hai. Har leg ka risk check lagu rahega. [Basket comparison](crypto-trader-skills/research/new-strategies/basket_surplus_room_readout.md) · [Candidate rules](crypto-trader-skills/research/new-strategies/leader_basket_surplus_protocol.md)
 
 **4 December 2026 · Full depth tape aur three-second comparison.** Dono original windows ka raw replay verify hua. Entry teen seconds later maan kar usable individual quote pairs 4 se 8 hue, lekin combined after-cost model −$1.63 se −$1.60 raha, original −$0.34 ke muqable. Kisi setup mein chaar eligible legs nahi mile. 19:35 consensus witness mein sirf ETH par ek source vote tha, BTC par zero. Koi order nahi laga. [Depth report](crypto-trader-skills/research/new-strategies/sweep_depletion_readout.md) · [Shifted timing result](crypto-trader-skills/research/new-strategies/sweep_depletion_shifted_results.json.gz) · [Consensus live status](crypto-trader-skills/research/new-strategies/census_forecast_forward_readout.md)
@@ -418,6 +420,10 @@ Demo drawdown is the largest drop from peak cumulative net P&L including the zer
 <summary>Delta demo strategy research · 3 December 2026 IST</summary>
 
 Original file · [campaign-checkpoint.md](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md)
+
+#### December 4 · Common-direction leader replay verified
+
+The [frozen leader candidate](crypto-trader-skills/research/new-strategies/leader_basket_surplus_readout.md) produced 1,144 later forecasts in 4,320 scheduled clocks. Every projected basket fell below stressed costs even under the aggregate gate. Best projected shortfalls were $1.59, $1.67 and $1.19 in the three later blocks. The risk-gated bracket model therefore admitted zero. Independent rational arithmetic reconstructed the prior-date features, daily means and every decision. The new data rule supplies no qualification. The paired clock comparison and remaining original witnesses continue on their own schedule. No demo order was sent.
 
 #### December 4 · Basket cost attribution and candidate frozen
 
@@ -2597,6 +2603,25 @@ The second window’s ten Binance source replies were saved. The owner paused at
 The tests used the two original user workbooks. Direct verification found 209 confirmed legs, 65 batches, 49 winning legs and −$23.90119818 net in trade1.xlsx. The wider screen from stratergies.xlsx reproduced 16,002 matched configuration pairs. The narrower 384-source comparison reused the same 42 calendar dates. This motivated one precommitted fixed-roster comparator and an individual cost gate on every leg. [Ledger study](crypto-trader-skills/research/new-strategies/payoff_frontier_readout.md) · [Catalogue study](crypto-trader-skills/research/new-strategies/catalogue_uncertainty_readout.md) · [Registration and rules](crypto-trader-skills/research/new-strategies/lead_roster_protocol.md)
 
 Run `python -B lead_roster_pause.py` for the portable verification. It independently checked five symbols at all three first-window clocks, ten public spot/futures inputs, signed signal logic, risk and quote conditions, and both priced directional endpoints. The 95,552-event source prefix retains native book, mark and control records alongside raw Binance replies, pre-entry witnesses and clock probes. The compressed input SHA-256 is `3a52a3930ee8966af1018f9d700c5a670bb6324373a2c65006410a377b50dedb`. The result SHA-256 is `133c1e6635356d8b0864a1480d0784be55a16b0fdfdeee32103f888de9ea40c1`. [Public source pack](crypto-trader-skills/research/new-strategies/lead_roster_pause_market.json.gz) · [Independent verifier](crypto-trader-skills/research/new-strategies/lead_roster_checks.py)
+
+</details>
+
+<details>
+<summary>Did a strong leader predict enough common-direction move?</summary>
+
+Original file · [leader_basket_surplus_readout.md](crypto-trader-skills/research/new-strategies/leader_basket_surplus_readout.md)
+
+The original four-market rule required one leading coin to exceed its own stressed cost in an embargoed observation and at least three of four coins to have moved the same way. Only the development period estimated prospective price movement. Observations came from 31 distinct development dates for BTC-led moves, 40 for ETH-led, 45 for SOL-led and 34 for XRP-led. All 1,144 eligible holdout forecasts had negative projected basket room.
+
+| Holdout | Scheduled | Valid leader forecasts | Best stressed forecast surplus | Admitted |
+|---|---:|---:|---:|---:|
+| September 1–15 | 1,440 | 373 | −$1.59 | 0 |
+| October 1–15 | 1,440 | 276 | −$1.67 | 0 |
+| November 1–15 | 1,440 | 495 | −$1.19 | 0 |
+
+The aggregate cost gate and the more restrictive every-leg control both admitted zero, so neither tested strategy produced protected fills or a defined win rate. As a directional diagnostic, the hypothetical marked outcomes on all 1,144 forecasts were +$110.87 gross and −$1,110.94 after modeled costs. The October moves favored the candidate versus reverse and always-long, but the candidate still lost $288.06 after modeled costs there. These mark-open totals assume three contracts on all four coins and ignore executable quote quality, realized fees and funding. Separate rational arithmetic reproduced the day-level training means and all 4,320 later decisions.
+
+[Original frozen rules](crypto-trader-skills/research/new-strategies/leader_basket_surplus_protocol.md) · [Per-clock results](crypto-trader-skills/research/new-strategies/leader_basket_surplus_results.json.gz) · [Independent audit](crypto-trader-skills/research/new-strategies/leader_basket_surplus_audit.py)
 
 </details>
 
@@ -7772,7 +7797,7 @@ At t−60 native close check the same four instruments again, side-aware planned
 Neeche har tracked public research file ki entry hai. Ek hi strategy ke source rule, script, tests aur results ko filename se milaya ja sakta hai. Badi raw files, private account journals aur credentials local rehte hain.
 
 <details>
-<summary>Implementation and verification (461 files)</summary>
+<summary>Implementation and verification (463 files)</summary>
 
 - [absorption.py](crypto-trader-skills/research/new-strategies/absorption.py)
 - [abstention_books.py](crypto-trader-skills/research/new-strategies/abstention_books.py)
@@ -7958,6 +7983,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [lead_roster_readout.py](crypto-trader-skills/research/new-strategies/lead_roster_readout.py)
 - [lead_roster_replay.py](crypto-trader-skills/research/new-strategies/lead_roster_replay.py)
 - [lead_roster_socket.py](crypto-trader-skills/research/new-strategies/lead_roster_socket.py)
+- [leader_basket_surplus.py](crypto-trader-skills/research/new-strategies/leader_basket_surplus.py)
+- [leader_basket_surplus_audit.py](crypto-trader-skills/research/new-strategies/leader_basket_surplus_audit.py)
 - [ledger_hypothesis.py](crypto-trader-skills/research/new-strategies/ledger_hypothesis.py)
 - [ledger_hypothesis_checks.py](crypto-trader-skills/research/new-strategies/ledger_hypothesis_checks.py)
 - [ledger_polarity.py](crypto-trader-skills/research/new-strategies/ledger_polarity.py)
@@ -8239,7 +8266,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Registered schedules, public observations and results (525 files)</summary>
+<summary>Registered schedules, public observations and results (526 files)</summary>
 
 - [.gitattributes](crypto-trader-skills/research/new-strategies/.gitattributes)
 - [abstention_inputs.json.gz](crypto-trader-skills/research/new-strategies/abstention_inputs.json.gz)
@@ -8446,6 +8473,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [lead_asymmetry_summary.json](crypto-trader-skills/research/new-strategies/lead_asymmetry_summary.json)
 - [lead_roster_pause_market.json.gz](crypto-trader-skills/research/new-strategies/lead_roster_pause_market.json.gz)
 - [lead_roster_pause_results.json](crypto-trader-skills/research/new-strategies/lead_roster_pause_results.json)
+- [leader_basket_surplus_results.json.gz](crypto-trader-skills/research/new-strategies/leader_basket_surplus_results.json.gz)
 - [ledger_hypothesis_market.json.gz](crypto-trader-skills/research/new-strategies/ledger_hypothesis_market.json.gz)
 - [ledger_hypothesis_registration.json](crypto-trader-skills/research/new-strategies/ledger_hypothesis_registration.json)
 - [ledger_hypothesis_results.json](crypto-trader-skills/research/new-strategies/ledger_hypothesis_results.json)
@@ -8770,7 +8798,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Research notes (308 files)</summary>
+<summary>Research notes (309 files)</summary>
 
 - [abstention_protocol.md](crypto-trader-skills/research/new-strategies/abstention_protocol.md)
 - [account_edge_protocol.md](crypto-trader-skills/research/new-strategies/account_edge_protocol.md)
@@ -8892,6 +8920,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [lead_roster_protocol.md](crypto-trader-skills/research/new-strategies/lead_roster_protocol.md)
 - [lead_roster_readout.md](crypto-trader-skills/research/new-strategies/lead_roster_readout.md)
 - [leader_basket_surplus_protocol.md](crypto-trader-skills/research/new-strategies/leader_basket_surplus_protocol.md)
+- [leader_basket_surplus_readout.md](crypto-trader-skills/research/new-strategies/leader_basket_surplus_readout.md)
 - [ledger_hypothesis_protocol.md](crypto-trader-skills/research/new-strategies/ledger_hypothesis_protocol.md)
 - [ledger_hypothesis_readout.md](crypto-trader-skills/research/new-strategies/ledger_hypothesis_readout.md)
 - [ledger_polarity_protocol.md](crypto-trader-skills/research/new-strategies/ledger_polarity_protocol.md)
@@ -9094,8 +9123,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 
 Tracked research code, public results, workbook sources aur workbook audit ke staged Git versions ka combined fingerprint. Kisi tracked source ke content mein change par journal refresh hota hai.
 
-<!-- strategy-evidence-sha256: 1b00d5153827040defb8100cab2cd813f761868e41f04ce890e00e78a752619d -->
-SHA-256 · `1b00d5153827040defb8100cab2cd813f761868e41f04ce890e00e78a752619d`
+<!-- strategy-evidence-sha256: 4a053e4a6ba1e25e56d05716e0ab84402cfe485357579c5d50e32c28e60b1798 -->
+SHA-256 · `4a053e4a6ba1e25e56d05716e0ab84402cfe485357579c5d50e32c28e60b1798`
 
 ### Workbook fingerprints
 

@@ -1,5 +1,9 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · Common-direction leader replay verified
+
+The [frozen leader candidate](leader_basket_surplus_readout.md) produced 1,144 later forecasts in 4,320 scheduled clocks. Every projected basket fell below stressed costs even under the aggregate gate. Best projected shortfalls were $1.59, $1.67 and $1.19 in the three later blocks. The risk-gated bracket model therefore admitted zero. Independent rational arithmetic reconstructed the prior-date features, daily means and every decision. The new data rule supplies no qualification. The paired clock comparison and remaining original witnesses continue on their own schedule. No demo order was sent.
+
 ## December 4 · Basket cost attribution and candidate frozen
 
 The [six-period basket decomposition](basket_surplus_room_readout.md) identified 4,931 fixed clocks with sufficient traded endpoint volumes for the four-contract markets at size three each. Among 1,292 positive stressed baskets with hindsight directions, 961 had at least one individually nonpositive leg. A common direction chosen with hindsight would have retained 1,251 opportunities. The [new frozen candidate](leader_basket_surplus_protocol.md) tests a leading market and broad directional participation before the decision, using prior dates only to estimate aggregate room. A separate matched control still requires all four forecast legs to cover costs. Leg-level execution and risk limits remain required. The paired-clock public experiment is live and separate from this candidate. No orders were sent. Weekly quota had 65% remaining and no five-hour reading was available.
