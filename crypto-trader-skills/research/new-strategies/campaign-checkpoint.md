@@ -1,5 +1,15 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · Range re-entry, actual breakouts and abandoned-stop evidence
+
+BTC/ETH failed breaks agreed across mark and trade on 145 of 2,160 older clocks. The four-coin midpoint-room gate yielded seven September and fifteen November proposals. All exceeded the $109.44 production margin cap at 5× even before fees, and the demo archive has no entry data. The separately matched unfunded endpoints won six of 22 and lost $30.22 after base costs or $49.04 stressed. Independent rational coverage and arithmetic validated every submitted clock and 480 original pages. [Range re-entry result](range_reentry_readout.md)
+
+The Trade 1 signal-side retrospective found 14 filled legs with a timely best bid above the recorded 20-bar high. None won, and their actual ledger net was −$3.77724884. All occurred within one chronological half on the original day. No attempt retained four individually valid quotes prior to its first dispatch, so no basket-level counterfactual follows. This evidence is pre-entry at the leg level and does not establish a reversal. [Actual breakout audit](bid_breakout_readout.md)
+
+The #4122 source issued 2,613 cancellation calls without a single native pending stop removal. All 29 stop submissions were already marketable at their own source close. The exact broker event therefore offers no source signal over 671 observable decision clocks, with one source input missing. No forward price query or order. [Cancelled-stop analysis](cancel_release_readout.md)
+
+The official December 5 Coinbase reopening notice provides one separately registered future event with indicative opening bids and independent Kraken side prices. The two prior auction-date notices contained no usable paired pre-entry price reconstruction. The protected Delta path must cover the same original hold. Nothing is launched. [Reopening auction protocol](auction_reopen_protocol.md)
+
 ## December 4 · Direct USD spot feeds verified across 300 original clocks
 
 The two public venues acknowledged both products and the recorder terminated normally at 20:57:03 UTC after 57,603 callbacks. All 300 scheduled clocks carried four locally fresh two-sided observations with causal exchange-event timestamps. Coinbase timestamps its matched trades, so these attestations do not prove the age of a separately updated book. Four clocks lacked a certified ten-second lookback. Across the remaining 296, the largest robust common same-direction Coinbase movement was 16.397 bp. The best size-proven common cross-venue gaps were +0.7443 bp for short Kraken/long Coinbase and −2.7893 bp in the other direction. Against the frozen 26.7 bp hurdle there were zero offers. The independent raw and portable replays reproduced coverage and screening. No subsequent ten-minute returns, Delta liquidity or account fills were measured. No collector remains active. [Direct quote results](direct_bbo_readout.md)
