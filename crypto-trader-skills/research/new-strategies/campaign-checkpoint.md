@@ -1,5 +1,11 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · Public candle cache survives interrupted publication
+
+The #802 raw public response cache now validates result envelopes and closes the same-directory temporary gzip before making those bytes visible to readers. An interrupted write leaves the result retryable. If another writer publishes first, the current invocation returns the saved winning response and its SHA-256, never a different transient response. A previously truncated receipt is reported unavailable and preserved for investigation. The same atomic helper serves the dated product receipt and slot JSON, with no scheduled or modeling changes.
+
+Offline fixtures reproduced the previous write defect, verified a clean retry and simulated a different concurrent response. The checks also verified an existing truncated cache stays unmodified and unavailable. The rest of the #802 fixtures and independent historical replay matched 146 earlier rosters and 956 priced legs. No new market call, account action or study result. Both slots remain scheduled. The independent collateral check verified no campaign collector in the local process inventory. The 34-tab workbook remains the latest published results. Qualification 0/3. At this preparation check weekly quota was 16% remaining; the five-hour reading was not reported.
+
 ## December 4 · Incomplete #802 candles and prior-close price concession
 
 The original #802 publisher labeled five completely empty successful 5-minute replies `no_signal`, even though the independent audit could only classify the input as incomplete. The fix explicitly stores `incomplete_signal_inputs` and each affected product's missing count and first/last missing timestamp, retains all five original receipts and skips modeling. Empty and single-gap fixtures verified the corrected label. The original complete no-cross case and immutable earlier receipts remain reproducible. The verifier independently matched 146 historical selections and 956 modeled legs. Both scheduled outputs are absent and the first eligible audit stays 05:46 IST. No market request, worker launch or order.

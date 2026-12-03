@@ -1,14 +1,11 @@
 """Bounded after-close public bar audit of the two already registered December 4 clocks."""
 from collections import defaultdict
 from hashlib import sha256
-import os
-from pathlib import Path
-from tempfile import NamedTemporaryFile
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 import argparse,json,time
 
-from openlot_802_capture import ROOT,BASE,CACHE,NAMES,REG,utc,get
+from openlot_802_capture import ROOT,BASE,CACHE,NAMES,REG,utc,get,publish_bytes_once
 from openlot_802_transfer import signed_rsi,trial,CASH,D
 
 SLOTS=(utc("2026-12-04")+300,utc("2026-12-04")+8*3600+1200)
@@ -17,20 +14,7 @@ PIN="fe8ca2950675b742e74622c041b628482cb5a985706067e3b6854ef537345b79"
 def publish_once(path, payload):
     """Expose a complete receipt, retaining a concurrently published winner."""
     data = json.dumps(payload, sort_keys=True, allow_nan=False).encode("utf-8")
-    temporary = None
-    try:
-        with NamedTemporaryFile(dir=path.parent, delete=False) as temp:
-            temporary = Path(temp.name)
-            temp.write(data)
-            temp.flush()
-            os.fsync(temp.fileno())
-        try:
-            os.link(temporary, path)
-        except FileExistsError:
-            pass
-    finally:
-        if temporary is not None:
-            temporary.unlink(missing_ok=True)
+    publish_bytes_once(path, data)
 
 
 def product_receipt(slot, url, cache=CACHE, opener=urlopen, clock=time.time):

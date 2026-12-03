@@ -3,9 +3,10 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime,timezone
 from hashlib import sha256
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 from urllib.parse import urlencode
 from urllib.request import urlopen,Request
-import gzip,json,time
+import gzip,json,os,time
 
 ROOT=Path(__file__).resolve().parent
 CACHE=Path("F:/Trade-research-scratch/openlot-802")
@@ -14,6 +15,32 @@ BASE={"demo":"https://cdn-ind.testnet.deltaex.org/v2/","production":"https://api
 PERIODS={"nov04_10":("2026-11-04","2026-11-11"),"nov21_27":("2026-11-21","2026-11-28")}
 REG=ROOT/"openlot_802_protocol.md"
 def utc(s):return int(datetime.fromisoformat(s).replace(tzinfo=timezone.utc).timestamp())
+def publish_bytes_once(path, data):
+    """Publish one complete receipt, or keep a concurrent writer's first receipt."""
+    temporary = None
+    try:
+        with NamedTemporaryFile(dir=path.parent, delete=False) as temp:
+            temporary = Path(temp.name)
+            temp.write(data)
+            temp.flush()
+            os.fsync(temp.fileno())
+        try:
+            os.link(temporary, path)
+        except FileExistsError:
+            return False
+        return True
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+
+
+def recorded_result(raw):
+    data = json.loads(raw)
+    if not isinstance(data, dict) or not data.get("success") or "result" not in data:
+        raise ValueError("public response failed")
+    return data["result"], sha256(raw).hexdigest()
+
+
 def get(url):
     cache=CACHE/(sha256(url.encode()).hexdigest()+".gz")
     for attempt in range(4):
@@ -21,12 +48,13 @@ def get(url):
             if cache.exists():raw=gzip.decompress(cache.read_bytes())
             else:
                 with urlopen(Request(url,headers={"User-Agent":"market-history-research/1"}),timeout=12) as resp:raw=resp.read()
-            data=json.loads(raw)
-            if not data.get("success"):raise ValueError("public response failed")
-            if not cache.exists():cache.write_bytes(gzip.compress(raw,mtime=0))
-            return data["result"],sha256(raw).hexdigest()
-        except (OSError,KeyError,ValueError) as err:
-            if attempt==3:return None,type(err).__name__
+                result = recorded_result(raw)
+                if publish_bytes_once(cache, gzip.compress(raw,mtime=0)):
+                    return result
+                raw = gzip.decompress(cache.read_bytes())
+            return recorded_result(raw)
+        except (OSError,EOFError,KeyError,ValueError) as err:
+            if cache.exists() or attempt==3:return None,type(err).__name__
             time.sleep(.5*(attempt+1))
 def jobs():
     for v,base in BASE.items():

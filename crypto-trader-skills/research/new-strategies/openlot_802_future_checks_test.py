@@ -9,6 +9,7 @@ from unittest.mock import patch
 
 import openlot_802_future_checks as c
 import openlot_802_future as writer
+import openlot_802_capture as capture
 from openlot_802_future import product_receipt
 
 
@@ -95,7 +96,7 @@ def test_retryable_publication(root):
 
     result = root / f"openlot_802_future_{t}.json"
     with patch.multiple(writer, ROOT=root, CACHE=archive, REG=registration, get=offline_get), patch.object(writer.time, "time", return_value=t+660):
-        with patch.object(writer.os, "fsync", side_effect=OSError("simulated full filesystem")):
+        with patch.object(capture.os, "fsync", side_effect=OSError("simulated full filesystem")):
             try:
                 writer.study(t, t+660)
             except OSError:
@@ -141,6 +142,37 @@ def test_incomplete_capture(root, empty):
             assert writer.study(t,t+670)==result
 
 
+def test_interrupted_candle_cache(root):
+    root.mkdir()
+    url = c.candle_url("production", c.SYMBOLS[0], "5m", 1, 2)
+    cached = root / (c.digest(url.encode())+".gz")
+    raw = b'{"success":true,"result":[1]}'
+    request = lambda *args, **kwargs: BytesIO(raw)
+    with patch.multiple(capture, CACHE=root, urlopen=request), patch.object(capture.time, "sleep"):
+        with patch.object(capture.os, "fsync", side_effect=OSError("interrupted cache write")):
+            assert capture.get(url) == (None, "OSError")
+        assert not cached.exists() and not list(root.iterdir())
+        assert capture.get(url) == ([1], c.digest(raw))
+        assert gzip.decompress(cached.read_bytes()) == raw
+        # An existing incomplete receipt remains evidence of failure, not new market data.
+        truncated = cached.read_bytes()[:8]
+        cached.write_bytes(truncated)
+        with patch.object(capture, "urlopen", side_effect=AssertionError("unexpected replacement")):
+            assert capture.get(url) == (None, "EOFError")
+        assert cached.read_bytes() == truncated
+
+        cached.unlink()
+        winner = b'{"success":true,"result":[2]}'
+        def publish_peer(temporary, target):
+            assert gzip.decompress(temporary.read_bytes()) == raw
+            assert target == cached
+            target.write_bytes(gzip.compress(winner,mtime=0))
+            raise FileExistsError
+        with patch.object(capture.os, "link", side_effect=publish_peer):
+            assert capture.get(url) == ([2], c.digest(winner))
+        assert gzip.decompress(cached.read_bytes()) == winner and list(root.iterdir()) == [cached]
+
+
 def archive():
     data=json.loads(gzip.decompress((c.ROOT/"openlot_802_market.json.gz").read_bytes()))
     ref=json.loads(gzip.decompress((c.ROOT/"openlot_802_results.json.gz").read_bytes()))
@@ -179,5 +211,6 @@ if __name__=="__main__":
         test_retryable_publication(Path(d) / "atomic")
         test_incomplete_capture(Path(d)/"empty",True)
         test_incomplete_capture(Path(d)/"partial",False)
-    print("No network. Scheduled, absent, dated product receipt, retryable atomic publication, fully observed flat, empty/partial immutable signal receipts, missing bar, hash, ambiguous bracket, costs,",
+        test_interrupted_candle_cache(Path(d)/"interrupted")
+    print("No network. Scheduled, absent, dated product receipt, retryable atomic publication and candle cache, fully observed flat, empty/partial immutable signal receipts, missing bar, hash, ambiguous bracket, costs,",
           "and missing exit fixtures pass. Original RSI rosters and costed leg occurrences matched:",archive())

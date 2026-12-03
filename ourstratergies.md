@@ -2,6 +2,8 @@
 
 **Maqsad:** `stratergies.xlsx` ke historical tests aur `trade1.xlsx` ke actual demo fills se teen naye trading rules banana, phir dekhna ki kya woh alag market periods mein fees, execution costs aur risk ke baad profit repeat kar sakte hain. Ab tak **0/3 strategies** ne yeh Delta demo par prove kiya hai. Market mein har private strategy ka pata lagana mumkin nahi hai. Isliye originality ka record hamare catalogue, dated rules aur implementation ke against hai.
 
+**4 December 2026 · #802 candle-response cache recovery.** Audit ka raw candle cache bhi ab complete gzip save hone ke baad hi final naam par visible hota hai. Simulated interruption par incomplete file nahi bani. Agar do attempts saath chalein, result aur hash dono usi pehle saved response se aate hain. Already truncated receipt unavailable dikhti hai aur original bytes preserve hote hain. Offline interruption, concurrent writer aur truncated-cache tests pass hue. Purane 146 selections aur 956 leg outcomes bhi match hue. Agla original audit 05:46 IST scheduled hai. Koi worker launch ya account order nahi hua. Weekly 16%, five-hour reading unavailable. [Verified cache recovery](crypto-trader-skills/research/new-strategies/openlot_802_future_checks_test.py)
+
 **4 December 2026 · Khaali #802 candles aur #4828 sell-price sensitivity.** Paanch successful lekin khaali candle replies pe purana #802 writer `no_signal` save kar deta tha. Ab ek bhi required candle missing ho to `incomplete_signal_inputs`, missing counts aur original receipts preserve hote hain, aur modeled result create nahi hota. Empty, single-gap aur purane 146 signals aur 956 leg results verify hue. Scheduled 05:46 IST audit abhi pending hai. **stratergies.xlsx** ke #4828 ki wahi 7 modeled native shorts ko 0, 3, 4.5 aur 30 bp lower hypothetical sell floors par check kiya. Chaaron opens 1/2/2/6 aur chaaron candle ranges 4/4/4/6 cases mein compatible thin. Har compatible basket ka stressed upper bound loss tha. Original winner ko XRP ki wajah se 55.06608 bp minimum common concession chahiye thi. 112 tick-floor comparisons independently verify hue. Koi account order ya strategy qualification nahi. [#802 regression](crypto-trader-skills/research/new-strategies/openlot_802_future_checks_test.py) · [Prior-close concession](crypto-trader-skills/research/new-strategies/printed_concession_readout.md)
 
 **4 December 2026 · #4828 same-clock venue comparison.** Saat priced native setups ke production counterparts bhi price hue. Dono venues par wahi ek timing profitable tha. Saare matched setups ka net stressed demo −$10.31 aur production −$10.26. Earlier two-minute confirmation rule mein 73 se 12 observed declines aur 61 incomplete, koi retained signal nahi. Winner ke liye production move required costs se $1.72 kam tha, native XRP ka earlier bar three-contract requirement prove nahi kar saka. Market event shared hai. Koi future return ya actual fill verify nahi hua. [Same-clock and pre-entry comparison](crypto-trader-skills/research/new-strategies/prior_echo_readout.md)
@@ -596,6 +598,12 @@ Demo drawdown is the largest drop from peak cumulative net P&L including the zer
 <summary>Delta demo strategy research · 3 December 2026 IST</summary>
 
 Original file · [campaign-checkpoint.md](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md)
+
+#### December 4 · Public candle cache survives interrupted publication
+
+The #802 raw public response cache now validates result envelopes and closes the same-directory temporary gzip before making those bytes visible to readers. An interrupted write leaves the result retryable. If another writer publishes first, the current invocation returns the saved winning response and its SHA-256, never a different transient response. A previously truncated receipt is reported unavailable and preserved for investigation. The same atomic helper serves the dated product receipt and slot JSON, with no scheduled or modeling changes.
+
+Offline fixtures reproduced the previous write defect, verified a clean retry and simulated a different concurrent response. The checks also verified an existing truncated cache stays unmodified and unavailable. The rest of the #802 fixtures and independent historical replay matched 146 earlier rosters and 956 priced legs. No new market call, account action or study result. Both slots remain scheduled. The independent collateral check verified no campaign collector in the local process inventory. The 34-tab workbook remains the latest published results. Qualification 0/3. At this preparation check weekly quota was 16% remaining; the five-hour reading was not reported.
 
 #### December 4 · Incomplete #802 candles and prior-close price concession
 
@@ -12648,8 +12656,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 
 Tracked research code, public results, workbook sources aur workbook audit ke staged Git versions ka combined fingerprint. Kisi tracked source ke content mein change par journal refresh hota hai.
 
-<!-- strategy-evidence-sha256: eedd3c32f32ee0b8b977706158d99b59e43436b30c279427e100ff92fbd9ee45 -->
-SHA-256 · `eedd3c32f32ee0b8b977706158d99b59e43436b30c279427e100ff92fbd9ee45`
+<!-- strategy-evidence-sha256: 385336779e0557a517074d8d2753fe7cf447cf73f9158e05b809f2c931542c3e -->
+SHA-256 · `385336779e0557a517074d8d2753fe7cf447cf73f9158e05b809f2c931542c3e`
 
 ### Workbook fingerprints
 
