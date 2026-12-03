@@ -2,6 +2,8 @@
 
 **Maqsad:** `stratergies.xlsx` ke historical tests aur `trade1.xlsx` ke actual demo fills se teen naye trading rules banana, phir dekhna ki kya woh alag market periods mein fees, execution costs aur risk ke baad profit repeat kar sakte hain. Ab tak **0/3 strategies** ne yeh Delta demo par prove kiya hai. Market mein har private strategy ka pata lagana mumkin nahi hai. Isliye originality ka record hamare catalogue, dated rules aur implementation ke against hai.
 
+**4 December 2026 · Four-coin historical coverage audit complete.** Nov 11–20 mein 720 clocks ke 181 dono Delta venues par exact traded endpoints mile, lekin prior spot aur full 10-minute protection path ke saath sirf 10 bache. Nov 22–Dec 1 mein ye counts 103 aur 1 the. In 11 usable clocks ke peeche sirf chaar UTC dates the. Sab aath archived blocks pehle research mein use hue the. Is audit mein outcomes ya returns nahi dekhe gaye. 2,478 raw replies aur 22 source partitions ka portable readback verify hua. [Coverage report](crypto-trader-skills/research/new-strategies/tape_calendar_readout.md)
+
 **4 December 2026 · Workbook strategy 4785 ka grid transfer pass nahi hua.** September aur November 2025 ke retrospective panels mein 383-383 eligible half-hours par 4-4 signals mile, sabki entry se pehle wali chronology verify hui. Production ke 16-16 measurable legs fees aur execution ke baad −$8.05 aur −$14.91 par rahe. Demo market data se koi four-coin plan close nahi hua, aur production margin bhi pass nahi hua. Ye periods rule selection se alag the aur project ke doosre research mein available the. [Grid transfer report](crypto-trader-skills/research/new-strategies/grid_release_readout.md)
 
 **4 December 2026 · Second aggregate entry clock bhi independently verify hua.** 20:18:33 UTC par koi four-coin offer nahi bana. BTC, DOGE aur ETH ke native books decision par 3-second limit se purane the. SOL aur XRP ki direction consistent nahi thi. Dono windows ke 61-second diagnostic scans mein 38-38 clock-proven seconds the. First window mein 10 aur second mein 14 seconds par decision aur entry dono pe 4 IOC-ready markets mile, lekin zero candidate. 2,160 channel snapshots ka audit complete hai. Second original exit snapshot 20:28:33 UTC par due hai. [Second witness](crypto-trader-skills/research/new-strategies/aggregate_sweep_forward_1796329113_witness.json.gz)
@@ -470,6 +472,10 @@ Demo drawdown is the largest drop from peak cumulative net P&L including the zer
 <summary>Delta demo strategy research · 3 December 2026 IST</summary>
 
 Original file · [campaign-checkpoint.md](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md)
+
+#### December 4 · Available four-coin historical paths audited before choosing a holdout
+
+The audit verified 2,478 raw public responses, 22 daily archive partitions, and exact minute-level coverage in eight previously used blocks. November 11–20 had 181/720 both-venue traded endpoints, but only 10/720 paired full protection paths with four-coin prior cash spot. November 22–December 1 had 103/720 and 1/720 respectively. July had eight paired complete paths, without verified four-coin spot, and August had zero. The 11 November paths with prior spot occurred on four UTC dates. No return was measured in this inventory and no audited date is a fresh campaign holdout. Use November for development only and choose later dates up front for any newly frozen rule. [Replay coverage](crypto-trader-skills/research/new-strategies/tape_calendar_readout.md)
 
 #### December 4 · Catalogue grid transfer failed in two separate panels
 
@@ -5915,6 +5921,38 @@ A follow-up should repeat the same checks with recent probes before each segment
 </details>
 
 <details>
+<summary>Which archived dates can support a four-coin ten-minute test?</summary>
+
+Original file · [tape_calendar_readout.md](crypto-trader-skills/research/new-strategies/tape_calendar_readout.md)
+
+None of the eight audited date blocks is a fresh campaign holdout. The November 2026 blocks have the best **verified intersection** of external cash-spot and native/prod Delta observations in this inventory. They support development and reproducibility checks. Eleven common spot-conditioned, protected candle windows survive across the two November periods. They cluster on four UTC dates. No account fills or returns were inspected.
+
+| Inclusive UTC dates | Scheduled | Delta demo exact pairs | Production exact pairs | Exact pairs in both | Complete path in both + planner | Same path + prior spot |
+|---|---:|---:|---:|---:|---:|---:|
+| Sep 1–15, 2025 | 1,080 | 0 | 1,069 | 0 | 0 | 0 |
+| Nov 1–15, 2025 | 1,080 | 0 | 1,072 | 0 | 0 | 0 |
+| Jul 11–20, 2026 | 720 | 60 | 617 | 60 | 8 | 0 |
+| Aug 11–20, 2026 | 720 | 52 | 584 | 48 | 0 | 0 |
+| Sep 14–20, 2026 | 504 | 1 | 2 | 1 | 0 | 0 |
+| Oct 12–18, 2026 | 504 | 0 | 1 | 0 | 0 | 0 |
+| Nov 11–20, 2026 | 720 | 182 | 668 | 181 | 10 | 10 |
+| Nov 22–Dec 1, 2026 | 720 | 103 | 648 | 103 | 1 | 1 |
+
+**Exact pairs.** At UTC minutes 05, 20 and 35 each hour, all four BTCUSD, ETHUSD, SOLUSD and XRPUSD traded perpetuals must have valid observed one-minute OHLC with at least three contracts in *each* of the minutes starting at the registered clock and exactly ten minutes later. The strict path also needs a traded minute of at least three per coin before entry for sizing, plus all trade minutes at that volume and all native mark minutes from entry through deadline inclusive. An entire calendar day is never represented by a single mark pair. In July and August, for example, demo marks were paired on 720/720 scheduled clocks in each period, but traded endpoints covered 60 and 52. Candle volume does not establish executable depth at the opening price, fill priority, trading costs, outcomes of intra-minute touches or actual simultaneous margin feasibility.
+
+**Spot.** For the last column, all four symbols on one genuine cash market must have a positive-volume five-minute bar that starts at t−10 and closes at t−5. Binance USDT and Coinbase USD each independently cover the same 11 strict November clocks. They were never spliced. The frozen September/October 2026 Binance spot packs supply all 504 registered prior bars per period, but the matched Delta captures only cover sparsely selected event dates/times. Unavailable in this audit means no qualifying observation in the enumerated packs, not zero exchange volume. The Binance USDT perpetual feed in crosslead is excluded from the spot column. No four-coin cash-spot series for July, August or the two older periods was positively identified in the selected packs. [Calendar-level counts and exact minute lists](crypto-trader-skills/research/new-strategies/tape_calendar_coverage.json)
+
+**Concrete replay clocks.** Both-venue paths with qualifying external spot exist on Nov 14, 2026 at 15:20, 16:05, 16:35 and 17:35 UTC, Nov 15 at 09:20, Nov 17 at 11:20, 12:35, 14:35, 15:20 and 16:35, and Nov 24 at 15:20. Choosing these ex post to screen a trading rule would select on future path availability. Apply a new rule to *all* its precommitted clocks and show separately how often each eligible outcome was knowable. July 17 and 20 together add eight paths for a research rule that does not require cash spot.
+
+**Independence.** The 2025 dates were sealed for coverage and subsequently used by calendar impulse and the grid study. July and August were registered for seasonal and native reactivation work. September and October 2026 were used by jump recovery. The November periods were used by crosslead, cash-spot comparison and multiple subsequent studies. The implementation searches a limited, explicit set of archived inputs. It cannot establish that every archive on every machine has been searched. A separate offline scan took 2025-01-01 through 2026-12-02 and tested the two canonical full UTC day Delta URL shapes (last minute start or last second) against URL-hash keyed cached files. It identified 30 eight-series native request dates, all in the already-used July, August and later November blocks. The 2025 named caches and November crosslead partition files were included separately. Partial-day URL shapes have missing coverage outside the specific packs named in the manifest. [Earlier holdout](crypto-trader-skills/research/new-strategies/holdout_calendar_readout.md) · [Seasonal dates](crypto-trader-skills/research/new-strategies/seasonal_room_transfer_protocol.md) · [Original jump dates](crypto-trader-skills/research/new-strategies/jump_roster_protocol.md) · [November spot study](crypto-trader-skills/research/new-strategies/dual_usd_protocol.md) · [Grid study](crypto-trader-skills/research/new-strategies/grid_release_protocol.md)
+
+**Next evaluation.** A clean chronological test for a newly frozen rule requires later periods that were not used to choose the rule. One possible precommitment as of December 3 UTC is December 4–10 and December 11–17, 2026. Choose dates and sampling times before capture, preserve all scheduled clocks and keep dates fixed if liquidity is sparse. A rule using historical OHLC can start its coverage development with the November archives immediately. A rule requiring an executable price or margin-qualified four-of-five roster also needs synchronized, sized quotes, contemporaneous metadata and signed allowance checks. This evidence supplies neither authorization nor proof of that admission.
+
+**Verification.** The compact supplemental archive records timestamps and volumes as availability masks with the original public source digests. It reuses 2,478 raw public Delta replies and 22 hash-verified crosslead partitions. No contradictory three-contract classifications occurred among the supplemental sources. The source set also contains the 2025 archive's 480 named responses, including 240 empty testnet responses. The date calculation is independently implemented again using exact per-minute lookups on every registered clock and on both venues. The published result can be verified entirely from the project files with `python -B tape_calendar_coverage.py`. Where the original local public archives exist, `python -B tape_calendar_receipts.py` also re-verifies the masks. Both commands are offline. [Coverage verifier](crypto-trader-skills/research/new-strategies/tape_calendar_coverage.py) · [Raw source verifier](crypto-trader-skills/research/new-strategies/tape_calendar_receipts.py) · [Portable receipt masks](crypto-trader-skills/research/new-strategies/tape_calendar_receipts.json.gz)
+
+</details>
+
+<details>
 <summary>Can the Delta testnet book clock be calibrated?</summary>
 
 Original file · [time_calibration_report.md](crypto-trader-skills/research/new-strategies/time_calibration_report.md)
@@ -8449,7 +8487,7 @@ At t−60 native close check the same four instruments again, side-aware planned
 Neeche har tracked public research file ki entry hai. Ek hi strategy ke source rule, script, tests aur results ko filename se milaya ja sakta hai. Badi raw files, private account journals aur credentials local rehte hain.
 
 <details>
-<summary>Implementation and verification (496 files)</summary>
+<summary>Implementation and verification (498 files)</summary>
 
 - [absorption.py](crypto-trader-skills/research/new-strategies/absorption.py)
 - [abstention_books.py](crypto-trader-skills/research/new-strategies/abstention_books.py)
@@ -8916,6 +8954,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [sweep_depletion_socket.mjs](crypto-trader-skills/research/new-strategies/sweep_depletion_socket.mjs)
 - [sweep_depth_operational_room.py](crypto-trader-skills/research/new-strategies/sweep_depth_operational_room.py)
 - [sweep_depth_phase_replay.py](crypto-trader-skills/research/new-strategies/sweep_depth_phase_replay.py)
+- [tape_calendar_coverage.py](crypto-trader-skills/research/new-strategies/tape_calendar_coverage.py)
+- [tape_calendar_receipts.py](crypto-trader-skills/research/new-strategies/tape_calendar_receipts.py)
 - [time_calibration.mjs](crypto-trader-skills/research/new-strategies/time_calibration.mjs)
 - [time_calibration_verify.py](crypto-trader-skills/research/new-strategies/time_calibration_verify.py)
 - [treasury_demand.py](crypto-trader-skills/research/new-strategies/treasury_demand.py)
@@ -8951,7 +8991,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Registered schedules, public observations and results (568 files)</summary>
+<summary>Registered schedules, public observations and results (570 files)</summary>
 
 - [.gitattributes](crypto-trader-skills/research/new-strategies/.gitattributes)
 - [abstention_inputs.json.gz](crypto-trader-skills/research/new-strategies/abstention_inputs.json.gz)
@@ -9480,6 +9520,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [sweep_depth_phase_registration.json](crypto-trader-skills/research/new-strategies/sweep_depth_phase_registration.json)
 - [sweep_depth_phase_result_1.json.gz](crypto-trader-skills/research/new-strategies/sweep_depth_phase_result_1.json.gz)
 - [sweep_depth_phase_result_2.json.gz](crypto-trader-skills/research/new-strategies/sweep_depth_phase_result_2.json.gz)
+- [tape_calendar_coverage.json](crypto-trader-skills/research/new-strategies/tape_calendar_coverage.json)
+- [tape_calendar_receipts.json.gz](crypto-trader-skills/research/new-strategies/tape_calendar_receipts.json.gz)
 - [time_calibration_sample.json](crypto-trader-skills/research/new-strategies/time_calibration_sample.json)
 - [treasury_demand_auctions.json.gz](crypto-trader-skills/research/new-strategies/treasury_demand_auctions.json.gz)
 - [treasury_demand_delta.json.gz](crypto-trader-skills/research/new-strategies/treasury_demand_delta.json.gz)
@@ -9525,7 +9567,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Research notes (332 files)</summary>
+<summary>Research notes (333 files)</summary>
 
 - [abstention_protocol.md](crypto-trader-skills/research/new-strategies/abstention_protocol.md)
 - [account_edge_protocol.md](crypto-trader-skills/research/new-strategies/account_edge_protocol.md)
@@ -9838,6 +9880,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [sweep_depletion_readout.md](crypto-trader-skills/research/new-strategies/sweep_depletion_readout.md)
 - [sweep_depth_phase_protocol.md](crypto-trader-skills/research/new-strategies/sweep_depth_phase_protocol.md)
 - [sweep_depth_phase_readout.md](crypto-trader-skills/research/new-strategies/sweep_depth_phase_readout.md)
+- [tape_calendar_readout.md](crypto-trader-skills/research/new-strategies/tape_calendar_readout.md)
 - [time_calibration_report.md](crypto-trader-skills/research/new-strategies/time_calibration_report.md)
 - [treasury_demand_protocol.md](crypto-trader-skills/research/new-strategies/treasury_demand_protocol.md)
 - [treasury_demand_readout.md](crypto-trader-skills/research/new-strategies/treasury_demand_readout.md)
@@ -9873,8 +9916,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 
 Tracked research code, public results, workbook sources aur workbook audit ke staged Git versions ka combined fingerprint. Kisi tracked source ke content mein change par journal refresh hota hai.
 
-<!-- strategy-evidence-sha256: cfe189f267cac01ccf603409413069b84709985cd0254a0b45da84a89055bd2f -->
-SHA-256 · `cfe189f267cac01ccf603409413069b84709985cd0254a0b45da84a89055bd2f`
+<!-- strategy-evidence-sha256: 8d52d3fea9769446976bacc51ca953740a94d2a2ee17dc906ddc3195f820d06e -->
+SHA-256 · `8d52d3fea9769446976bacc51ca953740a94d2a2ee17dc906ddc3195f820d06e`
 
 ### Workbook fingerprints
 

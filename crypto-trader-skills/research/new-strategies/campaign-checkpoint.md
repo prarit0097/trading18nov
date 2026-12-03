@@ -1,5 +1,9 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · Available four-coin historical paths audited before choosing a holdout
+
+The audit verified 2,478 raw public responses, 22 daily archive partitions, and exact minute-level coverage in eight previously used blocks. November 11–20 had 181/720 both-venue traded endpoints, but only 10/720 paired full protection paths with four-coin prior cash spot. November 22–December 1 had 103/720 and 1/720 respectively. July had eight paired complete paths, without verified four-coin spot, and August had zero. The 11 November paths with prior spot occurred on four UTC dates. No return was measured in this inventory and no audited date is a fresh campaign holdout. Use November for development only and choose later dates up front for any newly frozen rule. [Replay coverage](tape_calendar_readout.md)
+
 ## December 4 · Catalogue grid transfer failed in two separate panels
 
 Strategy 4785's original default ladder produced four distinct-price signals out of 383 eligible half-hours in each of two retrospective 2025 transfer panels. All eight signals reproduced when the source broker was truncated at each decision. After base costs, the 16 observable production-market legs in each block summed to −$8.05 and −$14.91, with 4/16 and 3/16 profitable. Combined risk and margin permitted zero four-coin baskets on either venue; testnet lacked the needed planning minutes. November's production baskets required $178.64–$187.43 margin versus $109.44 in the model. The lead reproduced the portable checks and pinned result SHA. The panels are separate from rule selection but accessible to other campaign research. No live orders. [Grid report](grid_release_readout.md)
