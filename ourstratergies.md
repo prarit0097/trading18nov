@@ -2,6 +2,8 @@
 
 **Maqsad:** `stratergies.xlsx` ke historical tests aur `trade1.xlsx` ke actual demo fills se teen naye trading rules banana, phir dekhna ki kya woh alag market periods mein fees, execution costs aur risk ke baad profit repeat kar sakte hain. Ab tak **0/3 strategies** ne yeh Delta demo par prove kiya hai. Market mein har private strategy ka pata lagana mumkin nahi hai. Isliye originality ka record hamare catalogue, dated rules aur implementation ke against hai.
 
+**4 December 2026 · First ten paired clocks check hue.** Fresh calibration mein flexible roster phase 3/4 par 4/4 aur baaki phases par 2/6 pass hua. Purane calibration se 0/10 pass hue. Same packets par comparison hua aur fixed roster kisi arm par pass nahi hua. Pehle se tay 30-clock benchmark pass hone par hi next public aggregate-sweep test enroll hoga. Isse koi account order nahi lagega. [Verified first block](crypto-trader-skills/research/new-strategies/paired_clock_block10.json.gz) · [Conditional test rules](crypto-trader-skills/research/new-strategies/aggregate_sweep_forward_protocol.md)
+
 **4 December 2026 · Native sweep ka aggregate test.** Do shifted clocks par chaar legs priceable projections de sake, lekin unka combined stressed room −$0.86 aur −$0.80 tha. Original aur aggregate dono rules ne chaar clocks mein zero trade admit kiye. Doosre market-runs check mein bhi signal nahi bana. Fresh-clock paired test ke 30 clocks abhi collect ho rahe hain. [Aggregate output](crypto-trader-skills/research/new-strategies/aggregate_sweep_results.json.gz) · [Clock test rules](crypto-trader-skills/research/new-strategies/paired_clock_protocol.md)
 
 **4 December 2026 · Leading-coin basket rule verify hua.** 4,320 historical clocks mein 1,144 forecasts bane. Har forecast ka combined room stressed costs ke baad negative tha. Aggregate gate aur har leg ke separate cost gate, dono mein zero trades admit hue. Original candles aur independent calculations se saare decisions match kiye. [Leader strategy replay](crypto-trader-skills/research/new-strategies/leader_basket_surplus_readout.md)
@@ -422,6 +424,12 @@ Demo drawdown is the largest drop from peak cumulative net P&L including the zer
 <summary>Delta demo strategy research · 3 December 2026 IST</summary>
 
 Original file · [campaign-checkpoint.md](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md)
+
+#### December 4 · First ten fresh-versus-aging clock samples
+
+The [first paired calibration block](crypto-trader-skills/research/new-strategies/paired_clock_block10.json.gz) completed with all ten fresh and aging bounds available. At phases 3 and 4 the fresh arm passed four-coin readiness on 4/4 instants and the aging arm on 0/4. At other phases the fresh arm passed 2/6 and the aging arm 0/6. The fixed four never passed. The independent audit matched 200 coin/channel/arm checks on the same wire prefix. The remaining 20 registered samples are still required to evaluate the precommitted operational benchmark.
+
+The [conditional aggregate-sweep forward protocol](crypto-trader-skills/research/new-strategies/aggregate_sweep_forward_protocol.md) freezes two future entry clocks at 20:00:33 and 20:18:33 UTC December 3. Public enrollment requires the full paired benchmark to pass, and both original model and risk gates remain in force. This registration cannot perform an account action. No orders were sent. Weekly quota had 64% remaining; the five-hour reading was unavailable.
 
 #### December 4 · Aggregate native sweep and original second market-runs decision
 
@@ -5754,6 +5762,19 @@ At the four pre-existing sealed native Delta bid/ask archives used in the volati
 </details>
 
 <details>
+<summary>Prospective aggregate native sweep under fresh timing calibration</summary>
+
+Original file · [aggregate_sweep_forward_protocol.md](crypto-trader-skills/research/new-strategies/aggregate_sweep_forward_protocol.md)
+
+This public evaluation is enrolled only if the original 30-clock paired experiment passes its frozen within-session benchmark. Otherwise these two clocks are recorded as not enrolled and are never replaced. The execution of the public observer cannot enter an account position.
+
+Evaluate the [aggregate native sweep](crypto-trader-skills/research/new-strategies/aggregate_sweep_protocol.md) and its original [strict positive-leg comparator](crypto-trader-skills/research/new-strategies/sweep_depletion_protocol.md) at exactly **20:00:33 UTC and 20:18:33 UTC on December 3, 2026**. If enrolled, start recording before the first feature window. Use five native markets and the original candidate clocks t−70s, t−10s, t, and t+600s, each with a new two-provider probe started eight seconds in advance. All arms use the original three-second mark/book age, exact tick, risk, capital and depth vetoes. A fresh probe may repair timing uncertainty, but cannot age a stale exchange update forward. Keep a fixed three-contract signed roster sized and checked at both the pre-entry witness and exact entry. Sign and roster changes after decision are disallowed. Direction controls score the same physical snapshots and expiry whenever a qualified public selection has observable price endpoints.
+
+Freeze a signed decision receipt strictly before the entry, retain every abstention and all missing confirmations, and preserve the original read-only account boundary of this study. No eligible basket after original cost and risk checks means there is no experiment to send to the trading account. Public crossed-book returns measure quote availability at the deadline. They cannot qualify actual fills or prove repeatable profitability.
+
+</details>
+
+<details>
 <summary>Aggregate native sweep, protected four-coin experiment</summary>
 
 Original file · [aggregate_sweep_protocol.md](crypto-trader-skills/research/new-strategies/aggregate_sweep_protocol.md)
@@ -7837,7 +7858,7 @@ At t−60 native close check the same four instruments again, side-aware planned
 Neeche har tracked public research file ki entry hai. Ek hi strategy ke source rule, script, tests aur results ko filename se milaya ja sakta hai. Badi raw files, private account journals aur credentials local rehte hain.
 
 <details>
-<summary>Implementation and verification (464 files)</summary>
+<summary>Implementation and verification (468 files)</summary>
 
 - [absorption.py](crypto-trader-skills/research/new-strategies/absorption.py)
 - [abstention_books.py](crypto-trader-skills/research/new-strategies/abstention_books.py)
@@ -8102,6 +8123,10 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [option_impulse.py](crypto-trader-skills/research/new-strategies/option_impulse.py)
 - [paid_price.py](crypto-trader-skills/research/new-strategies/paid_price.py)
 - [paid_price_audit.py](crypto-trader-skills/research/new-strategies/paid_price_audit.py)
+- [paired_clock.py](crypto-trader-skills/research/new-strategies/paired_clock.py)
+- [paired_clock_capture.py](crypto-trader-skills/research/new-strategies/paired_clock_capture.py)
+- [paired_clock_checkpoint.py](crypto-trader-skills/research/new-strategies/paired_clock_checkpoint.py)
+- [paired_clock_checks.py](crypto-trader-skills/research/new-strategies/paired_clock_checks.py)
 - [paired_direction_audit.py](crypto-trader-skills/research/new-strategies/paired_direction_audit.py)
 - [passive_checks.py](crypto-trader-skills/research/new-strategies/passive_checks.py)
 - [passive_diagnosis.py](crypto-trader-skills/research/new-strategies/passive_diagnosis.py)
@@ -8307,7 +8332,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Registered schedules, public observations and results (528 files)</summary>
+<summary>Registered schedules, public observations and results (529 files)</summary>
 
 - [.gitattributes](crypto-trader-skills/research/new-strategies/.gitattributes)
 - [abstention_inputs.json.gz](crypto-trader-skills/research/new-strategies/abstention_inputs.json.gz)
@@ -8624,6 +8649,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [paid_price_1796319555_decision.json.gz](crypto-trader-skills/research/new-strategies/paid_price_1796319555_decision.json.gz)
 - [paid_price_pilot_owner_pause_1740.json.gz](crypto-trader-skills/research/new-strategies/paid_price_pilot_owner_pause_1740.json.gz)
 - [paired-direction-audit.json](crypto-trader-skills/research/new-strategies/paired-direction-audit.json)
+- [paired_clock_block10.json.gz](crypto-trader-skills/research/new-strategies/paired_clock_block10.json.gz)
 - [passive-first-receipts.json](crypto-trader-skills/research/new-strategies/passive-first-receipts.json)
 - [passive_extension.json](crypto-trader-skills/research/new-strategies/passive_extension.json)
 - [passive_room_checks_results.json](crypto-trader-skills/research/new-strategies/passive_room_checks_results.json)
@@ -8841,11 +8867,12 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Research notes (311 files)</summary>
+<summary>Research notes (312 files)</summary>
 
 - [abstention_protocol.md](crypto-trader-skills/research/new-strategies/abstention_protocol.md)
 - [account_edge_protocol.md](crypto-trader-skills/research/new-strategies/account_edge_protocol.md)
 - [account_edge_readout.md](crypto-trader-skills/research/new-strategies/account_edge_readout.md)
+- [aggregate_sweep_forward_protocol.md](crypto-trader-skills/research/new-strategies/aggregate_sweep_forward_protocol.md)
 - [aggregate_sweep_protocol.md](crypto-trader-skills/research/new-strategies/aggregate_sweep_protocol.md)
 - [aligned_books_protocol.md](crypto-trader-skills/research/new-strategies/aligned_books_protocol.md)
 - [aligned_books_readout.md](crypto-trader-skills/research/new-strategies/aligned_books_readout.md)
@@ -9168,8 +9195,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 
 Tracked research code, public results, workbook sources aur workbook audit ke staged Git versions ka combined fingerprint. Kisi tracked source ke content mein change par journal refresh hota hai.
 
-<!-- strategy-evidence-sha256: 7cbc71dc0329ac3136b630be832e3b8c12d854893f7dd5e1a625626c4b66556d -->
-SHA-256 · `7cbc71dc0329ac3136b630be832e3b8c12d854893f7dd5e1a625626c4b66556d`
+<!-- strategy-evidence-sha256: e1ce8ea16560a02c162fe7bdca8de162cd9e036762982adaebb17961e6a15743 -->
+SHA-256 · `e1ce8ea16560a02c162fe7bdca8de162cd9e036762982adaebb17961e6a15743`
 
 ### Workbook fingerprints
 

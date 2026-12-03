@@ -1,5 +1,11 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · First ten fresh-versus-aging clock samples
+
+The [first paired calibration block](paired_clock_block10.json.gz) completed with all ten fresh and aging bounds available. At phases 3 and 4 the fresh arm passed four-coin readiness on 4/4 instants and the aging arm on 0/4. At other phases the fresh arm passed 2/6 and the aging arm 0/6. The fixed four never passed. The independent audit matched 200 coin/channel/arm checks on the same wire prefix. The remaining 20 registered samples are still required to evaluate the precommitted operational benchmark.
+
+The [conditional aggregate-sweep forward protocol](aggregate_sweep_forward_protocol.md) freezes two future entry clocks at 20:00:33 and 20:18:33 UTC December 3. Public enrollment requires the full paired benchmark to pass, and both original model and risk gates remain in force. This registration cannot perform an account action. No orders were sent. Weekly quota had 64% remaining; the five-hour reading was unavailable.
+
 ## December 4 · Aggregate native sweep and original second market-runs decision
 
 The [aggregate sweep replay](aggregate_sweep_results.json.gz) allowed negative projected dollars on individual legs only when at least two legs were positive and the entire four-leg modeled surplus was positive. Original clocks had only three viable projected legs. At the two retrospective +3-second clocks, four viable legs were present but the combined projected stressed rooms were −$0.862634885 and −$0.799161050. Independent native ladder replay verified all viable-leg projections. Neither the original all-positive gate nor the alternative admitted any of the four clocks.
