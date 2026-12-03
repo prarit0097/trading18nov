@@ -14,6 +14,25 @@ from openlot_802_transfer import signed_rsi,trial,CASH,D
 SLOTS=(utc("2026-12-04")+300,utc("2026-12-04")+8*3600+1200)
 PIN="fe8ca2950675b742e74622c041b628482cb5a985706067e3b6854ef537345b79"
 
+def publish_once(path, payload):
+    """Expose a complete receipt, retaining a concurrently published winner."""
+    data = json.dumps(payload, sort_keys=True, allow_nan=False).encode("utf-8")
+    temporary = None
+    try:
+        with NamedTemporaryFile(dir=path.parent, delete=False) as temp:
+            temporary = Path(temp.name)
+            temp.write(data)
+            temp.flush()
+            os.fsync(temp.fileno())
+        try:
+            os.link(temporary, path)
+        except FileExistsError:
+            pass
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+
+
 def product_receipt(slot, url, cache=CACHE, opener=urlopen, clock=time.time):
     """Keep a timed public receipt per slot, separate from older static product caches."""
     if slot not in SLOTS or url not in {base + "products/" + s for base in BASE.values() for s in NAMES}:
@@ -33,15 +52,7 @@ def product_receipt(slot, url, cache=CACHE, opener=urlopen, clock=time.time):
             raise ValueError("Official product receipt unavailable")
         envelope = dict(url=url, requested=requested, received=received,
                         hash=sha256(raw).hexdigest(), body=raw.decode("utf-8"))
-        with NamedTemporaryFile(mode="w", encoding="utf-8", dir=folder, delete=False) as temp:
-            temporary = Path(temp.name)
-            json.dump(envelope, temp, allow_nan=False)
-        try:
-            os.link(temporary, path)
-        except FileExistsError:
-            pass
-        finally:
-            temporary.unlink()
+        publish_once(path, envelope)
     record = json.loads(path.read_bytes())
     encoded = record["body"].encode("utf-8")
     body = json.loads(encoded)
@@ -89,8 +100,8 @@ def study(t,now):
                     rows=fetch(venue,"history/candles",symbol=symbol,resolution="1m",start=t-60,end=t+659)
                     series[venue,"1m",symbol]={r["time"]:r for r in rows}
             result["standalone"][venue]={m:trial(e,meta[venue],series,venue,m,CASH,D(0)) for m in ("candidate","all_long","reversed")}
-    with path.open("x",encoding="utf8") as f:json.dump(result,f,sort_keys=True,allow_nan=False)
-    return result
+    publish_once(path, result)
+    return json.loads(path.read_bytes())
 
 if __name__=="__main__":
     a=argparse.ArgumentParser();a.add_argument("slot",type=int,choices=SLOTS)

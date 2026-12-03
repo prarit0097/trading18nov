@@ -5,8 +5,10 @@ import json
 import shutil
 import tempfile
 from pathlib import Path
+from unittest.mock import patch
 
 import openlot_802_future_checks as c
+import openlot_802_future as writer
 from openlot_802_future import product_receipt
 
 
@@ -77,6 +79,41 @@ def test(root):
     assert c.leg(t,price,mark,prod,1)==dict(status="missing_next_active_minute",clock=t+60,trigger="stop")
 
 
+def test_retryable_publication(root):
+    root.mkdir()
+    t = c.SLOTS[0]
+    archive = root / "urls"
+    registration = root / "openlot_802_protocol.md"
+    shutil.copyfile(c.ROOT / "openlot_802_protocol.md", registration)
+    start, end = t//86400*86400-172800, t-300
+    rows = [dict(time=u,open=1,high=1,low=1,close=1,volume=3) for u in range(start,end,300)]
+    body = json.dumps({"success":True,"result":rows}).encode()
+
+    def offline_get(url):
+        (archive / (c.digest(url.encode()) + ".gz")).write_bytes(gzip.compress(body,mtime=0))
+        return rows, c.digest(body)
+
+    result = root / f"openlot_802_future_{t}.json"
+    with patch.multiple(writer, ROOT=root, CACHE=archive, REG=registration, get=offline_get), patch.object(writer.time, "time", return_value=t+660):
+        with patch.object(writer.os, "fsync", side_effect=OSError("simulated full filesystem")):
+            try:
+                writer.study(t, t+660)
+            except OSError:
+                pass
+            else:
+                raise AssertionError("publication did not surface flush failure")
+        assert not result.exists()
+        assert {p.name for p in root.iterdir()} == {"urls","openlot_802_protocol.md"}
+        published = writer.study(t, t+660)
+        before = result.read_bytes()
+        assert published["status"] == "no_signal"
+        writer.publish_once(result, published | {"status":"different"})
+        with patch.object(writer, "get", side_effect=AssertionError("unexpected duplicate request")):
+            assert writer.study(t, t+670) == published
+        assert result.read_bytes() == before
+    assert c.verify(t, t+660, root, archive)["status"] == "verified_no_cross_or_roster"
+
+
 def archive():
     data=json.loads(gzip.decompress((c.ROOT/"openlot_802_market.json.gz").read_bytes()))
     ref=json.loads(gzip.decompress((c.ROOT/"openlot_802_results.json.gz").read_bytes()))
@@ -110,6 +147,8 @@ def archive():
 
 if __name__=="__main__":
     alt=Path("F:/Trade-research-scratch")
-    with tempfile.TemporaryDirectory(dir=alt if alt.is_dir() else None) as d:test(Path(d))
-    print("No network. Scheduled, absent, dated product receipt, fully observed flat, missing bar, hash, ambiguous bracket, costs,",
+    with tempfile.TemporaryDirectory(dir=alt if alt.is_dir() else None) as d:
+        test(Path(d))
+        test_retryable_publication(Path(d) / "atomic")
+    print("No network. Scheduled, absent, dated product receipt, retryable atomic publication, fully observed flat, missing bar, hash, ambiguous bracket, costs,",
           "and missing exit fixtures pass. Original RSI rosters and costed leg occurrences matched:",archive())

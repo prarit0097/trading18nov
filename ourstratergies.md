@@ -2,6 +2,12 @@
 
 **Maqsad:** `stratergies.xlsx` ke historical tests aur `trade1.xlsx` ke actual demo fills se teen naye trading rules banana, phir dekhna ki kya woh alag market periods mein fees, execution costs aur risk ke baad profit repeat kar sakte hain. Ab tak **0/3 strategies** ne yeh Delta demo par prove kiya hai. Market mein har private strategy ka pata lagana mumkin nahi hai. Isliye originality ka record hamare catalogue, dated rules aur implementation ke against hai.
 
+**4 December 2026 · #802 audit ki file-save recovery.** Disk write fail hone par direct save se aadhi file reh sakti thi. Ab complete file flush hone ke baad hi final naam par publish hoti hai. Simulated failure ke baad partial result nahi mila, retry complete hui, aur dobara publish attempt ne pehla result preserve kiya. Independent verify pass hua. Original 05:46 aur 14:01 IST checks scheduled hain. Koi account order ya market request nahi hua. [Publication and retry check](crypto-trader-skills/research/new-strategies/openlot_802_future_checks_test.py)
+
+**4 December 2026 · Stop depth aur #4828 sell-price audit.** 16 pehle eligible public four-coin rosters ki entry-time book mein original 1% stop tak DOGE aur ETH ke 15 displayed bid levels nahi pahunche. SOL aur XRP mein required 3 contracts at/below stop har observation par visible the. Kisi bhi four-coin basket ka complete stressed loss price nahi hua, isliye total portfolio loss unknown hai. Yeh stop execute hone ka evidence nahi hai. **stratergies.xlsx** ke #4828 ki 73 offers mein 7 modeled native shorts par 19,828 legal entry ticks verify kiye. Pehle winning basket ka stressed price-range result +$2.19 se +$5.30 raha, lekin original entry-minute highs chaaron proposed prior-close sell floors ke neeche the. Ek original opening chaaron floors pass kar saki aur uska upper stressed P&L bhi negative tha. Yeh hypothetical floors hain. Actual sell order ya fill observe nahi hua. [Protective depth](crypto-trader-skills/research/new-strategies/stop_ladder_readout.md) · [Catalogue price ranges](crypto-trader-skills/research/new-strategies/printed_floor_readout.md)
+
+**4 December 2026 · Workbook tab 33.** **Sell floors and stop depth** mein dono price sensitivity results save hue. 16 source rows, 146 fields, 101 numbers, 29 intentionally blank values aur nine links verify hue. Earlier 32 tabs byte-identical hain. Latest weekly 18% remaining, five-hour reading unavailable. [Workbook](crypto-trader-skills/research/new-strategies/strategy-research.xlsx)
+
 **4 December 2026 · Same-day alternate session aur original multiday replay.** **trade1.xlsx** ke four-quote timing problem par doosre archived market session ke 8 observations check kiye. Zero initial four-coin approvals, ETH ki book aathon baar 3s se purani aur BTC saat baar. Isliye simultaneous vs serial follow-up ka denominator zero aur rate unknown hai. Agli already-registered eight sessions ke sealed packets ke liye separate read-only replay ready hai. Original roster, side, caps aur clock proof par +1s, +4s aur serial timing compare hogi. Paanch new aur saat original fixtures pass hue. Abhi har roster policy ke 16 arms pending original capture ke kaaran missing hain. Koi live collector ya order start nahi hua. [Separate archive check](crypto-trader-skills/research/new-strategies/indep_dispatch_readout.md) · [Frozen future quote-retention replay](crypto-trader-skills/research/new-strategies/multiday_quote_retention_protocol.md)
 
 **4 December 2026 · Catalogue #4530 full-liquidation fade.** **stratergies.xlsx** ke original stochastic source mein 13 full closure events se 6 signals qualify hue, total 672 clocks. Native par koi complete four-coin settlement price nahi mili. November mein timed SOL close ke liye 3 ki jagah ek contract recorded tha. Production ke August aur November models −$2.51 aur −$0.29 base P&L, stress par −$3.41 aur −$1.13. 1,346 source prefix states aur 48 priced leg occurrences verify hue. Koi account trade ya strategy qualification nahi hui. #802 ka agla 05:46 IST audit scheduled hai. Weekly 20% remaining, five-hour reading unavailable. [#4530 follow-up](crypto-trader-skills/research/new-strategies/flat_excursion_readout.md)
@@ -584,6 +590,16 @@ Demo drawdown is the largest drop from peak cumulative net P&L including the zer
 <summary>Delta demo strategy research · 3 December 2026 IST</summary>
 
 Original file · [campaign-checkpoint.md](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md)
+
+#### December 4 · #802 publication recovery and protective exit evidence
+
+The next #802 after-close result and per-product receipts now publish only after the complete JSON has been written to a sibling temporary file and flushed. The earlier direct write could leave an existing unreadable result file after a write error, preventing retry. A simulated filesystem failure now leaves neither a result nor a temporary file. Retrying the original slot reuses the saved public source responses, creates one readable result, and an attempted later publication retains the first result. The independent verifier matched the completed fixture. Original rules, market inputs, clock enrollment and brackets are preserved. Both future slots still read scheduled, first 05:46 IST. No market or account request occurred.
+
+The [visible protective-depth test](crypto-trader-skills/research/new-strategies/stop_ladder_readout.md) reused the 16 initially admissible public long rosters. At or below the original 1% stop each initial 15-level book covered three contracts of SOL and XRP in all 16 cases. DOGE and ETH never had a displayed bid as low as their stops. Zero of 16 full baskets could be valued under the remaining-book stress scenario. Worst modeled SOL and XRP leg losses were $4.38032756 and $0.54629006, including original fees and buffers. Full basket stress remains unknown. Exact Decimal and Fraction reconstructions matched 160 market-channel checks. The entry-time top-15 ladder's depth limit cannot establish whether any future stop failed.
+
+The [#4828 printed-range audit](crypto-trader-skills/research/new-strategies/printed_floor_readout.md) retained seven originally priced native shorts from 73 original offers across four historical periods. The one original stressed winner remained positive under alternative intraminute entry/exit prices, with outer stressed arithmetic +$2.18785 to +$5.30102. The original decision's four entry minutes all had highs below independently prescribed prior-close sell floors. This is a separate hypothetical short restriction. It does not reconstruct sell orders or fill quantities. One of seven original opening tuples met all four floors and stayed negative across its allowed stresses. All four baskets whose candles could touch every floor also had negative upper stressed bounds. The verifier enumerated 19,828 legal entry ticks across 28 legs without changing earlier gates or replay results. No account actions or qualifications.
+
+Workbook tab 33, **Sell floors and stop depth**, records both experiments in 16 source rows. Readback verified 146 fields, 101 numeric values, 29 intentionally blank unavailable or inapplicable values, and nine source links. All prior 32 worksheets and their relationships remain byte-identical. Workbook SHA-256 8686e90e0d843fb60f14085775ec69df8c32d78c129b3cffee397a385dae357c. Qualification remains 0/3. The weekly quota last showed 18% remaining and the five-hour window was unavailable. [Workbook](crypto-trader-skills/research/new-strategies/strategy-research.xlsx)
 
 #### December 4 · Separate quote session and preregistered retention follow-up
 
@@ -5571,6 +5587,40 @@ The [replay](crypto-trader-skills/research/new-strategies/positioning_vol.py) re
 </details>
 
 <details>
+<summary>Could the only positive #4828 demo basket have sold at the prior prices?</summary>
+
+Original file · [printed_floor_readout.md](crypto-trader-skills/research/new-strategies/printed_floor_readout.md)
+
+The November 25 winner retained a positive modeled return when entry and exit prices ranged across the observed one-minute candles. Its result after stressed costs ranged from **+$2.19 to +$5.30**, compared with the original +$4.62. However, every coin traded below its own prior-minute closing price throughout the entry minute. The separately registered rule to sell only at or above that prior close would have missed the winner on **all four legs**. The earlier experiments' buy-only planner supplies no original sell-limit price. This retrospective sensitivity does not establish any executed trade. [Original result](crypto-trader-skills/research/new-strategies/reversal_price_readout.md) · [Earlier transfer](crypto-trader-skills/research/new-strategies/reversal_transfer_readout.md) · [Frozen sensitivity rules](crypto-trader-skills/research/new-strategies/printed_floor_protocol.md)
+
+| Native demo historical block, UTC 2026 | Original signals | Fully priced shorts | All four opens meet floor | All four highs reach floor | All four lows meet floor |
+|---|---:|---:|---:|---:|---:|
+| Original, July 14–20 | 36 | 1 | 0 | 1 | 0 |
+| Original, Nov 25–Dec 1 | 17 | 3 | 1 | 1 | 1 |
+| Transfer, Aug 14–20 | 11 | 0 | 0 | 0 | 0 |
+| Transfer, Nov 14–20 | 9 | 3 | 0 | 2 | 0 |
+| Total | 73 | 7 | 1 | 4 | 1 |
+
+For the only four-coin opening print to satisfy the new floors, even the most favorable modeled combination lost **$1.13** after stressed costs. All four portfolios with any potentially floor-compatible prices in the entire entry minute had a strictly negative stressed upper bound. In the other three, at least one coin's high missed the floor. Separate per-leg prints do not establish simultaneous prices, displayed quantities, or a four-leg fill.
+
+| Winner on Nov 25 at 15:05 UTC | Price required by prior-close sell rule | Highest print during entry minute |
+|---|---:|---:|
+| BTCUSD | 58,602.50 | 58,584.50 |
+| ETHUSD | 1,660.50 | 1,660.45 |
+| SOLUSD | 68.5150 | 68.4260 |
+| XRPUSD | 0.9080 | 0.9030 |
+
+**What the price test covers.** The seven original baskets already passed the earlier model's three-contract admission and completed the 1% stop, 2% target, ten-minute simulation. At each exchange tick price in every entry minute's low-to-high range, the study recalculated the protective trigger, next active exit minute and target clamp. It then priced both exit-minute trade extremes with the original fees and execution allowance (5.9 and 3 bp per side, 1.5× under stress). All 19,828 candidate leg entry prices on the 28 legs returned observable modeled exits. No missing branch affected the bounds. The six other baskets had negative stressed upper bounds even without an entry floor.
+
+Minimum and maximum are independent legwise bounds. Same-minute ordering of marks and executions is unknown. Repricing might change admission; neither the original nor the new floor establishes an order-book fill. The 66 other signals retain their original missing or rejected status and supply no additional evidence for or against execution.
+
+**Decision.** Keep #4828 unqualified. This result identifies exactly what another observation would have to verify: whether an actual contemporaneous bid can fill all four legs at a price concession known before the order. More candle replays at the same clocks cannot recover that evidence.
+
+Run `python -B printed_floor_replay.py` with the portable inputs or append `--raw` to re-extract the original study receipts. The independent verifier recalculates each tick with the earlier mark and execution checker. [Portable source prices](crypto-trader-skills/research/new-strategies/printed_floor_inputs.json.gz) · [Unrounded leg and portfolio results](crypto-trader-skills/research/new-strategies/printed_floor_results.json.gz) · [Replay](crypto-trader-skills/research/new-strategies/printed_floor_replay.py) · [Independent verifier](crypto-trader-skills/research/new-strategies/printed_floor_checks.py)
+
+</details>
+
+<details>
 <summary>Which December 3 results warrant an account comparison?</summary>
 
 Original file · [promotion_review.md](crypto-trader-skills/research/new-strategies/promotion_review.md)
@@ -7296,6 +7346,28 @@ The source used market entries. This fixed ten-minute adaptation drops the origi
 [Protocol](crypto-trader-skills/research/new-strategies/stack_reclaim_protocol.md) · [Replay](crypto-trader-skills/research/new-strategies/stack_reclaim_replay.py) · [Independent checks](crypto-trader-skills/research/new-strategies/stack_reclaim_checks.py) · [Results](crypto-trader-skills/research/new-strategies/stack_reclaim_results.json.gz)
 
 Run `python -B stack_reclaim_replay.py` and `python -B stack_reclaim_checks.py` from this directory. Compressed result SHA-256 is `d52b292d4bb56d72be624255485c2cad11f4d5b38a7b8dd068715d1d37ca03b2`. [Original FMZ strategy](https://www.fmz.com/strategy/430671)
+
+</details>
+
+<details>
+<summary>How much bid depth could we see below the planned protective stop?</summary>
+
+Original file · [stop_ladder_readout.md](crypto-trader-skills/research/new-strategies/stop_ladder_readout.md)
+
+All 16 previously admissible four-coin long baskets passed the initial public quote, portfolio and bracket checks. The native snapshot displayed 15 bid prices per market. After stripping away bids above each planned 1% stop, the remaining book had enough volume for all three SOL and XRP contracts at every observation. **The displayed DOGE and ETH books never extended to their stops.** Consequently none of the 16 original baskets had a complete four-leg value for this stress.
+
+| Contract | Observations with three contracts visible at or below stop | Depth evidence relative to the planned stop | Residual slippage cost on three contracts |
+|---|---:|---|---:|
+| DOGEUSD | 0/16 | Deepest retained bid still 57.47–57.84 bp above stop | Unknown |
+| ETHUSD | 0/16 | Deepest retained bid still 82.24–84.94 bp above stop | Unknown |
+| SOLUSD | 16/16 | Three remaining contracts could be priced | $1.0950–$1.3236 |
+| XRPUSD | 16/16 | Three remaining contracts could be priced | $0.0006–$0.0141 |
+
+For SOL, charging this slippage on top of original nominal planned loss, including the original conservative fees and buffer, produced $4.14076–$4.38033 per leg. XRP produced $0.53276–$0.54629. Both are below the $10 planned-risk ceiling in the measured scenarios. The full $30 basket threshold cannot be evaluated for these residual ladders. The worst cases cover every admissible initial cap and book at the corresponding observation.
+
+These are 16 selected seconds in the same December 3 session, out of 30 original decision clocks. The experiment removes all displayed buy orders above the protective stop from the **entry-time** book, then sums visible quantity at successively lower prices. It measures the limitations of those snapshots. A future market can lose, gain or replenish orders. A genuinely deep but tightly spaced book can have all of its nearest 15 levels above a stop. The original observations therefore cannot establish that a stop would fail, quantify true stop slippage for the missing markets, or justify changing the risk limit. Measuring those outcomes requires a feed that actually spans the stop price or contemporaneous depth and protection receipts around an observed trigger.
+
+Run `python -B stop_ladder_check.py` to verify the clock-bounded frames, original stop ticks, remaining bid quantities, and reported costs against the archived native feed. The checker cross-checks its decimal book walk with a separate rational calculation. [Frozen diagnostic](crypto-trader-skills/research/new-strategies/stop_ladder_protocol.md) · [Per-clock and per-leg results](crypto-trader-skills/research/new-strategies/stop_ladder_results.json.gz) · [Original eligible baskets](crypto-trader-skills/research/new-strategies/dispatch_clock_readout.md)
 
 </details>
 
@@ -9766,6 +9838,17 @@ Do not adopt the combination if either venue/block loses money after standard co
 </details>
 
 <details>
+<summary>Fixed historical execution-price sensitivity of catalogue #4828</summary>
+
+Original file · [printed_floor_protocol.md](crypto-trader-skills/research/new-strategies/printed_floor_protocol.md)
+
+Register before inspecting the new range results. Take every original #4828 standalone, risk-admitted and fully priced native-demo candidate that was a short in either the original July 14–20 / November 25–December 1 experiment or its unchanged August 14–20 / November 14–20 transfer, all 2026. Preserve the old source clock/side before new outcomes, original stop/target/time & all cost rules. No selecting only the winning clock. Identify an unchanged additional causal price condition: every original planning minute's last active close is a no-concession SELL floor (no assumed spread improvement), set using only the prior minute and rounded up to the instrument tick. For every admitted clock, separately report whether all four opens are at/above the floor; whether all four entry minute highs reach the floor; and whether all four entire entry minute ranges are at/above the floor. This is a new hypothetical price restriction for a short, never an original sell limit or proof any order could fill. A missed floor is a no-fill for that opening print; a candle high above floor alone supplies no time or displayed quantity. Do not change earlier admissions or historical sequential account outcomes.
+
+Measure sensitivity of the original outcome to both sides of the public print evidence. Per leg consider ALL legal tick-grid entry prices between the observed entry minute low/high, conditional on the known original admission, with separate unconditional and floor-constrained sets. At each candidate price recompute original 1% stop / 2% target, same tie convention, original ten-minute deadline, first next-minute execution. Enumerate only known price branches before terminal; a missing mark or insufficient volume makes that branch unpriceable. At the resulting execution minute use its traded low/high as alternative possible exit prices, with original target clamp. Charge 5.9bp plus 3bp each side and 1.5x in stress. Record min/max net and stress independently by leg, sum as outer bounds. Ranges enclose the price arithmetic; actual time of fills, three lots at either extreme, intraminute entry before mark trigger, venue order limits and simultaneous attainability are unknown. Original funding/hour exclusions, entry quantity/portfolio/day gates were already applied; changing entry could veto a basket. No conditional bound can establish that the repriced basket would have passed admission. If any branch unpriced flag partial and do not assert full bound; no feasible tick means unavailable. No replacing missing levels by marks or prices from another venue. Separately report number of native offers, old priced candidates and winners, causal opening-floor eligibility, and economically robust vs fragile results in original and transfer windows. Verify tick interval behavior with an independently implemented mark-path checker and open/open replay of original economics. No live collection or orders. Stop after this diagnostic.
+
+</details>
+
+<details>
 <summary>BTC and ETH candidate research protocol · round 1</summary>
 
 Original file · [protocol.md](crypto-trader-skills/research/new-strategies/protocol.md)
@@ -10483,6 +10566,17 @@ Use unaltered July 14–20 and Nov25–Dec1, 2026 UTC registered evaluation pane
 </details>
 
 <details>
+<summary>Did the initial public book even extend below the protective stop?</summary>
+
+Original file · [stop_ladder_protocol.md](crypto-trader-skills/research/new-strategies/stop_ladder_protocol.md)
+
+Freeze before reading the original native ladders for this diagnostic. Use exactly the 16 original admissible long rosters at the 30 pinned market observations in dispatch_clock_results.json.gz, four coins of three contracts, no substitutions or additional captures. Retain the audit's original clock probe, all plausibly available native book messages and every original IOC limit at each decision. This diagnostic does not reevaluate dispatch timing or take-profit returns.
+
+For each candidate entry cap, derive the same tick-rounded 1% protective sell stop. Remove every bid strictly above that stop in the original observed book. A visible three-contract bid at or below the stop requires at least three contracts aggregated from the remaining declared bids. Consume levels descending through exactly three contracts; measure the quantity-weighted average gross exit price and the cost of selling below the nominal stop. This is a fixed snapshot depth-stress thought experiment. The book is not a forecast of what remains at the later trigger. Score each leg robustly across every plausible initial cap and book, with insufficiency split between no displayed price at/below the stop and some levels with less than three contracts. Keep partial and missing observations separate from numeric loss. Report how often all four legs have priced depth and how close the deepest observed bid got to each stop. For fully priced states estimate gross entry-to-exit loss plus the original conservative turnover fee, 3 bp per-side execution allowance and $0.50 buffer per leg; apply existing $10 leg/$30 basket thresholds. Compare to the original model’s nominal stop calculation only. Validate independently with exact fractions on raw native bid levels and preserve all denominators. No fills, prediction, fee promotion or account action.
+
+</details>
+
+<details>
 <summary>Signed depletion of actual displayed depth</summary>
 
 Original file · [sweep_depletion_protocol.md](crypto-trader-skills/research/new-strategies/sweep_depletion_protocol.md)
@@ -10752,7 +10846,7 @@ Record all flip classifications, raw original direction, pre-bar threshold, wick
 Neeche har tracked public research file ki entry hai. Ek hi strategy ke source rule, script, tests aur results ko filename se milaya ja sakta hai. Badi raw files, private account journals aur credentials local rehte hain.
 
 <details>
-<summary>Implementation and verification (600 files)</summary>
+<summary>Implementation and verification (603 files)</summary>
 
 - [absorption.py](crypto-trader-skills/research/new-strategies/absorption.py)
 - [abstention_books.py](crypto-trader-skills/research/new-strategies/abstention_books.py)
@@ -11156,6 +11250,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [positioning_session_observer.py](crypto-trader-skills/research/new-strategies/positioning_session_observer.py)
 - [positioning_vol.py](crypto-trader-skills/research/new-strategies/positioning_vol.py)
 - [positioning_vol_verify.py](crypto-trader-skills/research/new-strategies/positioning_vol_verify.py)
+- [printed_floor_checks.py](crypto-trader-skills/research/new-strategies/printed_floor_checks.py)
+- [printed_floor_replay.py](crypto-trader-skills/research/new-strategies/printed_floor_replay.py)
 - [promotion_review_check.py](crypto-trader-skills/research/new-strategies/promotion_review_check.py)
 - [public_window2_verify.py](crypto-trader-skills/research/new-strategies/public_window2_verify.py)
 - [pullback_minute_check.py](crypto-trader-skills/research/new-strategies/pullback_minute_check.py)
@@ -11295,6 +11391,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [spot_futures_flow_checks.py](crypto-trader-skills/research/new-strategies/spot_futures_flow_checks.py)
 - [stack_reclaim_checks.py](crypto-trader-skills/research/new-strategies/stack_reclaim_checks.py)
 - [stack_reclaim_replay.py](crypto-trader-skills/research/new-strategies/stack_reclaim_replay.py)
+- [stop_ladder_check.py](crypto-trader-skills/research/new-strategies/stop_ladder_check.py)
 - [stream_feasibility.py](crypto-trader-skills/research/new-strategies/stream_feasibility.py)
 - [sweep_depletion.py](crypto-trader-skills/research/new-strategies/sweep_depletion.py)
 - [sweep_depletion_checkpoint.py](crypto-trader-skills/research/new-strategies/sweep_depletion_checkpoint.py)
@@ -11358,7 +11455,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Registered schedules, public observations and results (639 files)</summary>
+<summary>Registered schedules, public observations and results (642 files)</summary>
 
 - [.gitattributes](crypto-trader-skills/research/new-strategies/.gitattributes)
 - [abstention_inputs.json.gz](crypto-trader-skills/research/new-strategies/abstention_inputs.json.gz)
@@ -11779,6 +11876,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [positioning_session_london.json](crypto-trader-skills/research/new-strategies/positioning_session_london.json)
 - [positioning_session_newyork.json](crypto-trader-skills/research/new-strategies/positioning_session_newyork.json)
 - [positioning_vol_results.json.gz](crypto-trader-skills/research/new-strategies/positioning_vol_results.json.gz)
+- [printed_floor_inputs.json.gz](crypto-trader-skills/research/new-strategies/printed_floor_inputs.json.gz)
+- [printed_floor_results.json.gz](crypto-trader-skills/research/new-strategies/printed_floor_results.json.gz)
 - [pullback_minute_evidence.json.gz](crypto-trader-skills/research/new-strategies/pullback_minute_evidence.json.gz)
 - [pullback_minute_results.json.gz](crypto-trader-skills/research/new-strategies/pullback_minute_results.json.gz)
 - [quote_opportunity_1796276100_results.json](crypto-trader-skills/research/new-strategies/quote_opportunity_1796276100_results.json)
@@ -11932,6 +12031,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [spot_futures_flow_signals_09.json.gz](crypto-trader-skills/research/new-strategies/spot_futures_flow_signals_09.json.gz)
 - [spot_futures_flow_signals_10.json.gz](crypto-trader-skills/research/new-strategies/spot_futures_flow_signals_10.json.gz)
 - [stack_reclaim_results.json.gz](crypto-trader-skills/research/new-strategies/stack_reclaim_results.json.gz)
+- [stop_ladder_results.json.gz](crypto-trader-skills/research/new-strategies/stop_ladder_results.json.gz)
 - [stream_feasibility_evidence.json.gz](crypto-trader-skills/research/new-strategies/stream_feasibility_evidence.json.gz)
 - [stream_feasibility_results.json](crypto-trader-skills/research/new-strategies/stream_feasibility_results.json)
 - [sweep_depletion_early.json.gz](crypto-trader-skills/research/new-strategies/sweep_depletion_early.json.gz)
@@ -12003,7 +12103,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Research notes (427 files)</summary>
+<summary>Research notes (431 files)</summary>
 
 - [abstention_protocol.md](crypto-trader-skills/research/new-strategies/abstention_protocol.md)
 - [account_edge_protocol.md](crypto-trader-skills/research/new-strategies/account_edge_protocol.md)
@@ -12287,6 +12387,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [positioning_session_protocol.md](crypto-trader-skills/research/new-strategies/positioning_session_protocol.md)
 - [positioning_vol_protocol.md](crypto-trader-skills/research/new-strategies/positioning_vol_protocol.md)
 - [positioning_vol_readout.md](crypto-trader-skills/research/new-strategies/positioning_vol_readout.md)
+- [printed_floor_protocol.md](crypto-trader-skills/research/new-strategies/printed_floor_protocol.md)
+- [printed_floor_readout.md](crypto-trader-skills/research/new-strategies/printed_floor_readout.md)
 - [promotion_review.md](crypto-trader-skills/research/new-strategies/promotion_review.md)
 - [protocol.md](crypto-trader-skills/research/new-strategies/protocol.md)
 - [pullback_minute_protocol.md](crypto-trader-skills/research/new-strategies/pullback_minute_protocol.md)
@@ -12392,6 +12494,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [spot_futures_flow_readout.md](crypto-trader-skills/research/new-strategies/spot_futures_flow_readout.md)
 - [stack_reclaim_protocol.md](crypto-trader-skills/research/new-strategies/stack_reclaim_protocol.md)
 - [stack_reclaim_readout.md](crypto-trader-skills/research/new-strategies/stack_reclaim_readout.md)
+- [stop_ladder_protocol.md](crypto-trader-skills/research/new-strategies/stop_ladder_protocol.md)
+- [stop_ladder_readout.md](crypto-trader-skills/research/new-strategies/stop_ladder_readout.md)
 - [stream_feasibility.md](crypto-trader-skills/research/new-strategies/stream_feasibility.md)
 - [sweep_depletion_protocol.md](crypto-trader-skills/research/new-strategies/sweep_depletion_protocol.md)
 - [sweep_depletion_readout.md](crypto-trader-skills/research/new-strategies/sweep_depletion_readout.md)
@@ -12446,8 +12550,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 
 Tracked research code, public results, workbook sources aur workbook audit ke staged Git versions ka combined fingerprint. Kisi tracked source ke content mein change par journal refresh hota hai.
 
-<!-- strategy-evidence-sha256: 64db4419958352c7205ed8b5c728f5e84eaa1bd289927d8ad438efc238229c8f -->
-SHA-256 · `64db4419958352c7205ed8b5c728f5e84eaa1bd289927d8ad438efc238229c8f`
+<!-- strategy-evidence-sha256: 66883f4a201e54ae186f90451c1dfb4eca767882261e0af69dfe6d5d91a2a875 -->
+SHA-256 · `66883f4a201e54ae186f90451c1dfb4eca767882261e0af69dfe6d5d91a2a875`
 
 ### Workbook fingerprints
 
@@ -12457,4 +12561,4 @@ In versions se results dobara match kiye ja sakte hain.
 |---|---|
 | [stratergies.xlsx](crypto-trader-skills/outputs/01a1df70-6789-76b0-9431-f0c905a7987a/stratergies.xlsx) | `01e035a2dcba1a23ca2d25c987faa98eb0d708b68dc3ca419d332889f0cfe8be` |
 | [trade1.xlsx](crypto-trader-skills/outputs/01a1df70-6789-76b0-9431-f0c905a7987a/trade1.xlsx) | `e929537728f08b5dfd7ada145cb994a7d42ed86cd642573d0cc6f4ac791c4bba` |
-| [strategy-research.xlsx](crypto-trader-skills/research/new-strategies/strategy-research.xlsx) | `eb04a402c5457f97c489ea35a77322190ab8711e37ad4df16dcc6d48f086f71b` |
+| [strategy-research.xlsx](crypto-trader-skills/research/new-strategies/strategy-research.xlsx) | `8686e90e0d843fb60f14085775ec69df8c32d78c129b3cffee397a385dae357c` |
