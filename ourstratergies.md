@@ -2,6 +2,8 @@
 
 **Maqsad:** `stratergies.xlsx` ke historical tests aur `trade1.xlsx` ke actual demo fills se teen naye trading rules banana, phir dekhna ki kya woh alag market periods mein fees, execution costs aur risk ke baad profit repeat kar sakte hain. Ab tak **0/3 strategies** ne yeh Delta demo par prove kiya hai. Market mein har private strategy ka pata lagana mumkin nahi hai. Isliye originality ka record hamare catalogue, dated rules aur implementation ke against hai.
 
+**4 December 2026 · Poora paired benchmark pass.** Fresh bounds par flexible roster 16/30 matched instants par pass hua, jisme phases 3/4 par 10/12 aur baaki phases par 6/18 the. Aging 0/30 rahi. 150 fresh books mein 52 ka original exchange update phir bhi stale tha. Agla public collector isi result ke baad enroll hua. 19:35 strategy-consensus terminal par koi offer nahi tha. [Paired audit](crypto-trader-skills/research/new-strategies/paired_clock_readout.md) · [Do naye clocks](crypto-trader-skills/research/new-strategies/aggregate_sweep_forward_protocol.md)
+
 **4 December 2026 · Forward checker ready.** Saved native packets, clock bounds, signed depth projections aur cap-budget se aggregate aur strict rosters dobara calculate honge. Purane chaar comparison clocks par independent selection match hui. Disk space ke liye das archived files compress ki gayin aur hashes match rahe. [Independent verifier](crypto-trader-skills/research/new-strategies/aggregate_sweep_forward_audit.py)
 
 **4 December 2026 · 20 paired quotes verify hui.** Fresh calibration phase 3/4 par 8/8 aur doosre phases par 4/12 risk aur quote readiness checks pass hui. Aging calibration 0/20 rahi. Fixed roster dono par zero raha. Runner fixture mein adverse entry price ko original limit se bahar jaate hi reject kiya. [Paired data](crypto-trader-skills/research/new-strategies/paired_clock_block20.json.gz)
@@ -430,6 +432,12 @@ Demo drawdown is the largest drop from peak cumulative net P&L including the zer
 <summary>Delta demo strategy research · 3 December 2026 IST</summary>
 
 Original file · [campaign-checkpoint.md](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md)
+
+#### December 4 · Paired clock benchmark passed and public successor enrolled
+
+All 30 original [paired clocks](crypto-trader-skills/research/new-strategies/paired_clock_readout.md) completed. Fresh calibration gave 10/12 flexible quote-ready observations at phases 3/4 and 6/18 at the other phases. Aging calibration gave zero across both groups. Fixed BTC/ETH/SOL/XRP gave zero. The independent raw-feed audit matched all 600 coin/channel/arm observations and both sides of the risk checks. Fresh clocks restored proof of publication order across 300/300 observations, while 52 of the 150 book observations still had genuinely old updates. The benchmark passed for this session.
+
+At 19:47 UTC December 3 the [conditional public follow-up](crypto-trader-skills/research/new-strategies/aggregate_sweep_forward_protocol.md) enrolled after independent paired verification. The five-coin read-only recorder is receiving native frames for the unchanged 20:00:33 and 20:18:33 clocks. No account actions. Weekly quota had 63% remaining, with the five-hour reading unavailable. The [19:35 source-consensus terminal](crypto-trader-skills/research/new-strategies/census_forecast_1796326500_result.json.gz) independently matched its signed input witness and recorded no offer. Its final original observed clock remains 20:05 UTC.
 
 #### December 4 · Independent native forward audit prepared
 
@@ -1502,7 +1510,7 @@ Three observation times were registered before the December 3, 2026 evening test
 | Registered time | BTC net votes | ETH net votes | Distinct voting sources | Source saved before entry | Original decision | Terminal review |
 |---|---:|---:|---:|---:|---|---|
 | 19:20 | 0 | 0 | 0 | 283.3 seconds | No consensus | Closed observation, zero offers |
-| 19:35 | 0 | −1 | 1 | 279.0 seconds | No consensus | Pending |
+| 19:35 | 0 | −1 | 1 | 279.0 seconds | No consensus | Closed observation, zero offers |
 | 20:05 | — | — | — | — | Pending | Pending |
 
 The 19:20 and 19:35 replays checked respectively 2,247 and 2,250 five-minute source bars per anchor over their warm-up and observation periods. Every requested interval was present. At 19:35 only strategy #4530 voted, with an ETH short. A silent strategy contributes no vote. Public market observations do not establish an account fill or a realized P&L.
@@ -3447,6 +3455,41 @@ At five minutes past the hour, both assets had to show rising implied volatility
 The first period supplied 240 of the 241 required hourly candles per asset. A second, narrower query confirmed that both series omitted Nov 20 at 20:00 UTC while supplying the two hourly neighbors on either side. This affected the decisions at 21:05 and 22:05 UTC. The second period supplied all 241 candles per asset. Deribit's index represents the options market's annualized 30-day volatility expectation. The ten-minute conversion is a modeling assumption. It does not identify actual dealer hedges or guarantee a directional return. [Independent gap responses](crypto-trader-skills/research/new-strategies/option_impulse_gap_check.json) · [Deribit index methodology](https://insights.deribit.com/exchange-updates/dvol-deribit-implied-volatility-index/)
 
 Run `python -B option_impulse.py` in this directory for an offline replay. The portable archive contains the four raw Deribit responses, the decision windows from the hash-verified Binance minute archive, the source-manifest entries for the Delta and Binance inputs, and the contract specifications. Both research periods had been used for other strategy families; this result is historical. [Portable evidence](crypto-trader-skills/research/new-strategies/option_impulse_evidence.json.gz) · [Replay](crypto-trader-skills/research/new-strategies/option_impulse.py)
+
+</details>
+
+<details>
+<summary>Does a fresher clock bound recover usable native quotes?</summary>
+
+Original file · [paired_clock_readout.md](crypto-trader-skills/research/new-strategies/paired_clock_readout.md)
+
+Fresh calibration gave 10/12 feasible four-coin observations at seconds 3/4 and 6/18 at seconds 0/1/2. The aging calibration gave 0/12 and 0/18, respectively. Fresh bounds found qualifying seconds at phases 3/4 in 3 of three blocks. **The registered within-session benchmark passed. A separate prospective strategy-signal experiment at these phases is justified as an operational next test.**
+
+| Block | UTC second modulo 5 | Scheduled | Fresh pass / measured | Aging pass / measured | Fresh only | Aging only | Both pass | Both fail | Unavailable pair |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 3/4 | 4 | 4/4 | 0/4 | 4 | 0 | 0 | 0 | 0 |
+| 1 | 0/1/2 | 6 | 2/6 | 0/6 | 2 | 0 | 0 | 4 | 0 |
+| 2 | 3/4 | 4 | 4/4 | 0/4 | 4 | 0 | 0 | 0 | 0 |
+| 2 | 0/1/2 | 6 | 2/6 | 0/6 | 2 | 0 | 0 | 4 | 0 |
+| 3 | 3/4 | 4 | 2/4 | 0/4 | 2 | 0 | 0 | 2 | 0 |
+| 3 | 0/1/2 | 6 | 2/6 | 0/6 | 2 | 0 | 0 | 4 | 0 |
+| all | 3/4 | 12 | 10/12 | 0/12 | 10 | 0 | 0 | 2 | 0 |
+| all | 0/1/2 | 18 | 6/18 | 0/18 | 6 | 0 | 0 | 12 | 0 |
+
+The one aging probe was 209.9–818.9 s old at the sampled clocks. The new per-observation probes were 7.9–7.9 s old. Both methods used the same recorded book and mark stream, two clock providers, identical 500 ppm padding, three-second exchange-age threshold and the same portfolio checks. All 30 observations were scheduled 21 seconds apart. They are repeated views of one testnet session. [Precommitted protocol](crypto-trader-skills/research/new-strategies/paired_clock_protocol.md)
+
+#### Where the evidence failed
+
+| Bound | Channel | Coin observations | Packet observed | Passed full clock/market checks | Publication before callback unproven | Exchange update older than 3s | Exchange update in future |
+|---|---|---:|---:|---:|---:|---:|---:|
+| fresh | books | 150 | 150 | 98 | 0 | 52 | 0 |
+| fresh | marks | 150 | 150 | 150 | 0 | 0 | 0 |
+| aging | books | 150 | 150 | 0 | 150 | 55 | 7 |
+| aging | marks | 150 | 150 | 1 | 149 | 0 | 15 |
+
+Failure counts can overlap. In 130 coin-channel observations the new bound established publication-before-receipt using exactly the same possible latest frames that failed that proof under the aging bound. In another 169 it restored that proof while changing which latest frames were plausible. A fresh probe cannot change the exchange's original update time. A valid mark and book still need three contracts of depth per side, a spread at most 30 bp, appropriate tick-rounded entry caps, a mark strictly inside the cap-based bracket, and four feasible legs within the original margin and loss budgets. Across all phases, the fixed BTC/ETH/SOL/XRP roster passed 0/30 fresh and 0/30 aging-clock checks. No directional signal, private fill, P&L or order was involved.
+
+The independent audit uses the raw NTP wire replies, native time stamps, every admissible book and mark, and a separate signed budget calculation. The recorder ended after 11,310 records. Run `python -B paired_clock.py` and `python -B paired_clock_checks.py` for the offline replay. Source and clock input SHA-256 values are `cd08097f9e721d9f470ba438bf305c03e0a72f00b554109922737b0cb9a41f70` and `efc7099a7270c86bfc68d435a13e4f58a143b94a765e47139b594abb8b7b7389`. [Full native tape](crypto-trader-skills/research/new-strategies/paired_clock_wire.jsonl.gz) · [Original clock evidence](crypto-trader-skills/research/new-strategies/paired_clock_inputs.json.gz) · [Results](crypto-trader-skills/research/new-strategies/paired_clock_results.json.gz)
 
 </details>
 
@@ -7878,7 +7921,7 @@ At t−60 native close check the same four instruments again, side-aware planned
 Neeche har tracked public research file ki entry hai. Ek hi strategy ke source rule, script, tests aur results ko filename se milaya ja sakta hai. Badi raw files, private account journals aur credentials local rehte hain.
 
 <details>
-<summary>Implementation and verification (470 files)</summary>
+<summary>Implementation and verification (471 files)</summary>
 
 - [absorption.py](crypto-trader-skills/research/new-strategies/absorption.py)
 - [abstention_books.py](crypto-trader-skills/research/new-strategies/abstention_books.py)
@@ -8149,6 +8192,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [paired_clock_capture.py](crypto-trader-skills/research/new-strategies/paired_clock_capture.py)
 - [paired_clock_checkpoint.py](crypto-trader-skills/research/new-strategies/paired_clock_checkpoint.py)
 - [paired_clock_checks.py](crypto-trader-skills/research/new-strategies/paired_clock_checks.py)
+- [paired_clock_readout.py](crypto-trader-skills/research/new-strategies/paired_clock_readout.py)
 - [paired_direction_audit.py](crypto-trader-skills/research/new-strategies/paired_direction_audit.py)
 - [passive_checks.py](crypto-trader-skills/research/new-strategies/passive_checks.py)
 - [passive_diagnosis.py](crypto-trader-skills/research/new-strategies/passive_diagnosis.py)
@@ -8354,7 +8398,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Registered schedules, public observations and results (530 files)</summary>
+<summary>Registered schedules, public observations and results (534 files)</summary>
 
 - [.gitattributes](crypto-trader-skills/research/new-strategies/.gitattributes)
 - [abstention_inputs.json.gz](crypto-trader-skills/research/new-strategies/abstention_inputs.json.gz)
@@ -8424,6 +8468,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [census_forecast_1796325600_seal.json](crypto-trader-skills/research/new-strategies/census_forecast_1796325600_seal.json)
 - [census_forecast_1796325600_sources.json.gz](crypto-trader-skills/research/new-strategies/census_forecast_1796325600_sources.json.gz)
 - [census_forecast_1796325600_witness.json.gz](crypto-trader-skills/research/new-strategies/census_forecast_1796325600_witness.json.gz)
+- [census_forecast_1796326500_result.json.gz](crypto-trader-skills/research/new-strategies/census_forecast_1796326500_result.json.gz)
 - [census_forecast_1796326500_seal.json](crypto-trader-skills/research/new-strategies/census_forecast_1796326500_seal.json)
 - [census_forecast_1796326500_sources.json.gz](crypto-trader-skills/research/new-strategies/census_forecast_1796326500_sources.json.gz)
 - [census_forecast_1796326500_witness.json.gz](crypto-trader-skills/research/new-strategies/census_forecast_1796326500_witness.json.gz)
@@ -8673,6 +8718,9 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [paired-direction-audit.json](crypto-trader-skills/research/new-strategies/paired-direction-audit.json)
 - [paired_clock_block10.json.gz](crypto-trader-skills/research/new-strategies/paired_clock_block10.json.gz)
 - [paired_clock_block20.json.gz](crypto-trader-skills/research/new-strategies/paired_clock_block20.json.gz)
+- [paired_clock_inputs.json.gz](crypto-trader-skills/research/new-strategies/paired_clock_inputs.json.gz)
+- [paired_clock_results.json.gz](crypto-trader-skills/research/new-strategies/paired_clock_results.json.gz)
+- [paired_clock_wire.jsonl.gz](crypto-trader-skills/research/new-strategies/paired_clock_wire.jsonl.gz)
 - [passive-first-receipts.json](crypto-trader-skills/research/new-strategies/passive-first-receipts.json)
 - [passive_extension.json](crypto-trader-skills/research/new-strategies/passive_extension.json)
 - [passive_room_checks_results.json](crypto-trader-skills/research/new-strategies/passive_room_checks_results.json)
@@ -8890,7 +8938,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Research notes (312 files)</summary>
+<summary>Research notes (313 files)</summary>
 
 - [abstention_protocol.md](crypto-trader-skills/research/new-strategies/abstention_protocol.md)
 - [account_edge_protocol.md](crypto-trader-skills/research/new-strategies/account_edge_protocol.md)
@@ -9070,6 +9118,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [option_impulse_readout.md](crypto-trader-skills/research/new-strategies/option_impulse_readout.md)
 - [paid_price_protocol.md](crypto-trader-skills/research/new-strategies/paid_price_protocol.md)
 - [paired_clock_protocol.md](crypto-trader-skills/research/new-strategies/paired_clock_protocol.md)
+- [paired_clock_readout.md](crypto-trader-skills/research/new-strategies/paired_clock_readout.md)
 - [passive-audit.md](crypto-trader-skills/research/new-strategies/passive-audit.md)
 - [passive-diagnosis.md](crypto-trader-skills/research/new-strategies/passive-diagnosis.md)
 - [passive_room_checks_readout.md](crypto-trader-skills/research/new-strategies/passive_room_checks_readout.md)
@@ -9218,8 +9267,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 
 Tracked research code, public results, workbook sources aur workbook audit ke staged Git versions ka combined fingerprint. Kisi tracked source ke content mein change par journal refresh hota hai.
 
-<!-- strategy-evidence-sha256: 320e47c458c4625865d875d6a05af337531b74cb4c90030463a18f0d30602756 -->
-SHA-256 · `320e47c458c4625865d875d6a05af337531b74cb4c90030463a18f0d30602756`
+<!-- strategy-evidence-sha256: 159568cfbb33f826271d682a5e1235d511fe6ff8c3620d650aeef26fb0643811 -->
+SHA-256 · `159568cfbb33f826271d682a5e1235d511fe6ff8c3620d650aeef26fb0643811`
 
 ### Workbook fingerprints
 

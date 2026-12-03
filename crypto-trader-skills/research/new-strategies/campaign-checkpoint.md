@@ -1,5 +1,11 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · Paired clock benchmark passed and public successor enrolled
+
+All 30 original [paired clocks](paired_clock_readout.md) completed. Fresh calibration gave 10/12 flexible quote-ready observations at phases 3/4 and 6/18 at the other phases. Aging calibration gave zero across both groups. Fixed BTC/ETH/SOL/XRP gave zero. The independent raw-feed audit matched all 600 coin/channel/arm observations and both sides of the risk checks. Fresh clocks restored proof of publication order across 300/300 observations, while 52 of the 150 book observations still had genuinely old updates. The benchmark passed for this session.
+
+At 19:47 UTC December 3 the [conditional public follow-up](aggregate_sweep_forward_protocol.md) enrolled after independent paired verification. The five-coin read-only recorder is receiving native frames for the unchanged 20:00:33 and 20:18:33 clocks. No account actions. Weekly quota had 63% remaining, with the five-hour reading unavailable. The [19:35 source-consensus terminal](census_forecast_1796326500_result.json.gz) independently matched its signed input witness and recorded no offer. Its final original observed clock remains 20:05 UTC.
+
 ## December 4 · Independent native forward audit prepared
 
 The [second forward verifier](aggregate_sweep_forward_audit.py) reconstructs wire packet selection from receipt bounds, original ladders and marks, calculates each signed volume projection independently, and re-enumerates both strict and aggregate rosters with independent cap-budget arithmetic. Its independent selectors reproduced the results of all four original/shifted comparison inputs. Forward outcomes and controls require the actual enrolled capture. This verifier sends no orders. Ten archived project files were compressed in place to free disk space, and their hashes and Git contents were verified unchanged.
