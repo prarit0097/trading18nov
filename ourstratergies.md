@@ -2,6 +2,10 @@
 
 **Maqsad:** `stratergies.xlsx` ke historical tests aur `trade1.xlsx` ke actual demo fills se teen naye trading rules banana, phir dekhna ki kya woh alag market periods mein fees, execution costs aur risk ke baad profit repeat kar sakte hain. Ab tak **0/3 strategies** ne yeh Delta demo par prove kiya hai. Market mein har private strategy ka pata lagana mumkin nahi hai. Isliye originality ka record hamare catalogue, dated rules aur implementation ke against hai.
 
+**3 December 2026, 17:37 UTC.** Live testnet par 180 seconds ke liye best bid/ask aur alag incremental order book ko sequence aur checksum ke saath compare kiya. Sirf quote ke last change ko dekhne par 59 seconds mein chaar coins ki quote usable thi. Sirf publication time se ye 106 lagte, lekin poore order book se confirm karne par purane test ke upar sirf **ek naya second** mila (59 se 60). Dono channels har coin par required hon to 54 seconds mile. Yeh data availability hai; P&L ya win rate nahi. 24,431 raw messages save hue aur do implementations ne 900 coin-seconds independently match kiye. [Evidence aur interpretation](crypto-trader-skills/research/new-strategies/crc_book_readout.md)
+
+17:27:15 paid-price test ka 10-minute deadline bhi record ho gaya. Pehle se koi 4-coin selection nahi tha. Isliye iska return aur win rate undefined hai. [Decision aur deadline](crypto-trader-skills/research/new-strategies/paid_price_1796318835_exit.json.gz)
+
 **3 December 2026, 17:33 UTC.** Excel ke 27 shortlisted setups mein se 25 ke purane backtests khuli positions ke saath khatam hue the. Har segment ke last traded candle ki adverse price aur stressed costs lagane par in 25 mein 17 configurations (15 alag strategy IDs) dono periods mein positive rahe. Yeh returns original sizing par hain. Rule #466 ka later result +$22.77 se −$9.33 hua. Rule #802 original size par positive raha; hamare 3-contract/10-minute version ne do baad ke blocks mein production prices par −$23.85 aur −$40.69 modeled net diya. Historical testnet mein sirf ek basket ka exit price mila, −$4.34 modeled. [Open positions ki valuation](crypto-trader-skills/research/new-strategies/openlot_readout.md) · [Rule 802](crypto-trader-skills/research/new-strategies/openlot_802_readout.md)
 
 17:20 ke dono live rules ke 10-minute endpoints save ho gaye; kisi ne basket admit nahi kiya. 17:27 paid-price rule ke dono lookbacks mila kar 5 coin/direction price targets verify hue. Sirf SOL long entry price checks ke baad bacha aur uska stressed projected room −$0.9343 tha. Koi order nahi. Live data mein quote kab last change hui aur venue ne use kab publish kiya, iska fark test karne ke liye 3-minute independent order-book check register kiya. [Paid-price entry](crypto-trader-skills/research/new-strategies/paid_price_1796318835_entry.json.gz) · [Data verification design](crypto-trader-skills/research/new-strategies/crc_book_protocol.md)
@@ -370,6 +374,12 @@ Demo drawdown is the largest drop from peak cumulative net P&L including the zer
 <summary>Delta demo strategy research · 3 December 2026 IST</summary>
 
 Original file · [campaign-checkpoint.md](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md)
+
+#### December 3, 17:37 UTC · Independent book evidence and first paid-price deadline
+
+The [CRC order-book experiment](crypto-trader-skills/research/new-strategies/crc_book_readout.md) captured 24,431 original public records and verified 1,525 full order-book states. Across 180 seconds the L1 last-change test alone supplied at least four coins 59 times. Using publication time alone suggested 106. Adding only new candidates independently corroborated by a fresh, checksummed incremental book gave 60, an increase of one second; requiring corroboration everywhere gave 54. Python and Node agreed on all 900 coin-seconds. No outcome here is a trade. The active private pilot keeps its original three-second gate.
+
+The first paid-price rule's observed entry and ten-minute deadline replayed successfully. Five funded-volume targets were available, a single side passed its price conditions, with negative expected return after stressed costs. No basket entered and no return was booked. [First paid-price window](crypto-trader-skills/research/new-strategies/paid_price_1796318835_exit.json.gz)
 
 #### December 3, 17:33 UTC · Valued open lots and first completed demo market window
 
@@ -1298,6 +1308,27 @@ A retrospective replay of the same two seconds at 1 ms steps found **0 of 2,001*
 The next measurement should establish a timestamp bound tied to the actual publisher, while recording receipt and decision times on the same host. A future comparison can register an event-driven decision and its 250 ms activation before capture so that sampling phase can be tested without choosing a favorable offset after the fact. The measured offset currently has only a lower bound. The 100 ms sensitivity provides no basis to change the strict admission rule. [Clock calibration](crypto-trader-skills/research/new-strategies/time_calibration_report.md)
 
 To reproduce, run `python -B coverage_bottleneck.py` and `python -B coverage_bottleneck_checks.py` with the original registered sources available. The first command checks the previous schedule and receipt hashes, validates native chunks, matches every prior first-shared wait and compares the full reconstruction with the published JSON. The second independently verifies the 1 ms signal replay on raw public messages.
+
+</details>
+
+<details>
+<summary>An independent order book added one usable four-coin second</summary>
+
+Original file · [crc_book_readout.md](crypto-trader-skills/research/new-strategies/crc_book_readout.md)
+
+At 17:34–17:36:59 UTC on December 3 the existing last-change freshness test saw four or more sufficiently deep books in **59 of 180 seconds**. Switching to publication time alone would have indicated 106 seconds. Requiring independent same-venue evidence of an unchanged quote added only **one second**, at 17:35:03 UTC. Keeping the existing evidence and admitting the one corroborated exception gives 60/180. Requiring both channels everywhere would give 54/180. The archived strategy trials retain their registered gates. These observations assess available quotes. They do not price a basket, verify protective orders or measure win probability.
+
+| Data requirement | Seconds with at least four qualifying symbols out of five |
+|---|---:|
+| L1 publication within 3s, chronology, tick and depth checks | 106 |
+| Same and last change within 3s | 59 |
+| Contiguous, CRC-valid depth with venue timestamp within 3s | 63 |
+| Current publication corroborated on both prices and both sizes by that depth | 54 |
+| Earlier last-change rule plus corroborated exceptions per coin | 60 |
+
+Only BTC had a second with a certainly fresh re-publication, a confirmed bid/ask and size, and a last change older than the original threshold. The remaining four coins each had zero such seconds. Conditional on this observation period, reclassifying timestamps alone would greatly overstate the evidenced gain in quote coverage. Price and protection checks could still reject the one extra second. Future replication can reuse the original test without admitting an order.
+
+The finite public testnet capture contained 24,431 host-timestamped records and 1,525 checksum-verified snapshot/update states from initialization through the terminal receipt. There were zero recorded CRC mismatches or sequence gaps on this connection. Python reproduced all 180 seconds from the portable wire archive. An independent Node reconstruction matched the selected packet sequences and verdicts for all 900 coin-seconds. Replay tests also covered absent initial snapshots, changed checksums, a dropped sequence and recovery from a fresh snapshot. Both NTP providers returned usable receipts. [Frozen design and official channel documentation](crypto-trader-skills/research/new-strategies/crc_book_protocol.md) · [Raw public feed](crypto-trader-skills/research/new-strategies/crc_book_original.jsonl.gz) · [Timed results](crypto-trader-skills/research/new-strategies/crc_book_results.json.gz) · [Independent reconstruction](crypto-trader-skills/research/new-strategies/crc_book_checks.mjs)
 
 </details>
 
@@ -7157,7 +7188,7 @@ At t−60 native close check the same four instruments again, side-aware planned
 Neeche har tracked public research file ki entry hai. Ek hi strategy ke source rule, script, tests aur results ko filename se milaya ja sakta hai. Badi raw files, private account journals aur credentials local rehte hain.
 
 <details>
-<summary>Implementation and verification (431 files)</summary>
+<summary>Implementation and verification (432 files)</summary>
 
 - [absorption.py](crypto-trader-skills/research/new-strategies/absorption.py)
 - [abstention_books.py](crypto-trader-skills/research/new-strategies/abstention_books.py)
@@ -7381,6 +7412,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [offer_comparison.py](crypto-trader-skills/research/new-strategies/offer_comparison.py)
 - [offer_comparison_checks.py](crypto-trader-skills/research/new-strategies/offer_comparison_checks.py)
 - [openlot_802_capture.py](crypto-trader-skills/research/new-strategies/openlot_802_capture.py)
+- [openlot_802_future.py](crypto-trader-skills/research/new-strategies/openlot_802_future.py)
 - [openlot_802_transfer.py](crypto-trader-skills/research/new-strategies/openlot_802_transfer.py)
 - [openlot_analysis.py](crypto-trader-skills/research/new-strategies/openlot_analysis.py)
 - [openlot_checks.py](crypto-trader-skills/research/new-strategies/openlot_checks.py)
@@ -7594,7 +7626,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Registered schedules, public observations and results (480 files)</summary>
+<summary>Registered schedules, public observations and results (483 files)</summary>
 
 - [.gitattributes](crypto-trader-skills/research/new-strategies/.gitattributes)
 - [abstention_inputs.json.gz](crypto-trader-skills/research/new-strategies/abstention_inputs.json.gz)
@@ -7661,6 +7693,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [corrected_basis_1796318400_results.json.gz](crypto-trader-skills/research/new-strategies/corrected_basis_1796318400_results.json.gz)
 - [corrected_basis_history_results.json.gz](crypto-trader-skills/research/new-strategies/corrected_basis_history_results.json.gz)
 - [coverage_bottleneck_results.json](crypto-trader-skills/research/new-strategies/coverage_bottleneck_results.json)
+- [crc_book_original.jsonl.gz](crypto-trader-skills/research/new-strategies/crc_book_original.jsonl.gz)
+- [crc_book_results.json.gz](crypto-trader-skills/research/new-strategies/crc_book_results.json.gz)
 - [crosscoin.json](crypto-trader-skills/research/new-strategies/crosscoin.json)
 - [crosslead_v2_evidence.json.gz](crypto-trader-skills/research/new-strategies/crosslead_v2_evidence.json.gz)
 - [crosslead_v2_first_prediction.json](crypto-trader-skills/research/new-strategies/crosslead_v2_first_prediction.json)
@@ -7876,6 +7910,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [option_impulse_gap_check.json](crypto-trader-skills/research/new-strategies/option_impulse_gap_check.json)
 - [option_impulse_results.json](crypto-trader-skills/research/new-strategies/option_impulse_results.json)
 - [paid_price_1796318835_entry.json.gz](crypto-trader-skills/research/new-strategies/paid_price_1796318835_entry.json.gz)
+- [paid_price_1796318835_exit.json.gz](crypto-trader-skills/research/new-strategies/paid_price_1796318835_exit.json.gz)
 - [paired-direction-audit.json](crypto-trader-skills/research/new-strategies/paired-direction-audit.json)
 - [passive-first-receipts.json](crypto-trader-skills/research/new-strategies/passive-first-receipts.json)
 - [passive_extension.json](crypto-trader-skills/research/new-strategies/passive_extension.json)
@@ -8080,7 +8115,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Research notes (288 files)</summary>
+<summary>Research notes (289 files)</summary>
 
 - [abstention_protocol.md](crypto-trader-skills/research/new-strategies/abstention_protocol.md)
 - [account_edge_protocol.md](crypto-trader-skills/research/new-strategies/account_edge_protocol.md)
@@ -8131,6 +8166,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [corrected_basis_readout.md](crypto-trader-skills/research/new-strategies/corrected_basis_readout.md)
 - [coverage_bottleneck_report.md](crypto-trader-skills/research/new-strategies/coverage_bottleneck_report.md)
 - [crc_book_protocol.md](crypto-trader-skills/research/new-strategies/crc_book_protocol.md)
+- [crc_book_readout.md](crypto-trader-skills/research/new-strategies/crc_book_readout.md)
 - [crosslead_v2_protocol.md](crypto-trader-skills/research/new-strategies/crosslead_v2_protocol.md)
 - [crosslead_v2_readout.md](crypto-trader-skills/research/new-strategies/crosslead_v2_readout.md)
 - [crossvenue-observations.md](crypto-trader-skills/research/new-strategies/crossvenue-observations.md)
@@ -8384,8 +8420,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 
 Tracked research code, public results, workbook sources aur workbook audit ke staged Git versions ka combined fingerprint. Kisi tracked source ke content mein change par journal refresh hota hai.
 
-<!-- strategy-evidence-sha256: d56d42c1a333de9af13e1d6d772c1d6e1f77928989b8959ac75773e8d1487f1f -->
-SHA-256 · `d56d42c1a333de9af13e1d6d772c1d6e1f77928989b8959ac75773e8d1487f1f`
+<!-- strategy-evidence-sha256: 62a07c94230a38355896f5e30074f59e7c7838dd66be860cec8f14aadbd23e07 -->
+SHA-256 · `62a07c94230a38355896f5e30074f59e7c7838dd66be860cec8f14aadbd23e07`
 
 ### Workbook fingerprints
 

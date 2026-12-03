@@ -1,5 +1,11 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 3, 17:37 UTC · Independent book evidence and first paid-price deadline
+
+The [CRC order-book experiment](crc_book_readout.md) captured 24,431 original public records and verified 1,525 full order-book states. Across 180 seconds the L1 last-change test alone supplied at least four coins 59 times. Using publication time alone suggested 106. Adding only new candidates independently corroborated by a fresh, checksummed incremental book gave 60, an increase of one second; requiring corroboration everywhere gave 54. Python and Node agreed on all 900 coin-seconds. No outcome here is a trade. The active private pilot keeps its original three-second gate.
+
+The first paid-price rule's observed entry and ten-minute deadline replayed successfully. Five funded-volume targets were available, a single side passed its price conditions, with negative expected return after stressed costs. No basket entered and no return was booked. [First paid-price window](paid_price_1796318835_exit.json.gz)
+
 ## December 3, 17:33 UTC · Valued open lots and first completed demo market window
 
 The [original open-lot audit](openlot_readout.md) repriced 200 open-lot instances across reported configurations and windows, including overlaps. Of 25 open-lot configurations, 17 (15 distinct IDs) stayed positive under the adverse terminal trade-bar sensitivity and stressed costs in both windows. The two flat configurations bring the full total to 19 of 27. Rule #466 failed its later window. The separate [#802 transfer](openlot_802_readout.md) reconstructed 1,008 scheduled checks, all 146 offers and 956 costed legs including controls and repeated modes. It lost on subsequent production prices in both blocks. The sole complete historical testnet basket lost $4.34. Zero private orders.
