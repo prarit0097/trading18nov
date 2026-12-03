@@ -1,5 +1,11 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 3, 17:25 UTC · First live five-coin decision
+
+The 17:20:30 Delta window produced **zero entry-compatible configurations of 80** under the original depth, three-second quote age, price cap, mark and risk rules. The 80 share one market event. The direction census was saved at 17:20:31.630 and independently checked against both original phases before its exit. Four synthetic screening cases also passed. Among the external directions, BTC, ETH and DOGE agreed long across spot and perpetual markets. BTC had −$0.862 estimated room after costs, ETH and DOGE lacked fresh decision books, and SOL and XRP had no qualifying external direction. No order. [Entry archive](roster_sign_capacity_entry_1796318430.json.gz) · [Census method](roster_sign_capacity_protocol.md)
+
+The [native paid-price experiment](paid_price_protocol.md) was registered before its 17:27:15 and 17:39:15 decisions. Each window has a live local witness on the existing public tape and no order authority. Seventy-two sorted-volume threshold fixtures and direction/connection boundary checks passed. Exit outcomes await the exact scheduled clocks.
+
 ## December 3, 17:18 UTC · Three live studies and a separate entry-feasibility comparison
 
 The [corrected-basis historical test](corrected_basis_readout.md) has zero admissions across 720 hourly readings in three 10-day periods. The two [prospective tests](corrected_basis_protocol.md) and a separate [five-coin external flow rule](lead_roster_protocol.md) share one live native testnet socket. The [signed capacity comparison](roster_sign_capacity_protocol.md) commits all 80 roster/side configurations per clock in advance and seals entry eligibility before inspecting the exit. Its hypotheses share the same market event.

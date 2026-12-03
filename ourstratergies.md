@@ -2,6 +2,10 @@
 
 **Maqsad:** `stratergies.xlsx` ke historical tests aur `trade1.xlsx` ke actual demo fills se teen naye trading rules banana, phir dekhna ki kya woh alag market periods mein fees, execution costs aur risk ke baad profit repeat kar sakte hain. Ab tak **0/3 strategies** ne yeh Delta demo par prove kiya hai. Market mein har private strategy ka pata lagana mumkin nahi hai. Isliye originality ka record hamare catalogue, dated rules aur implementation ke against hai.
 
+**3 December 2026, 17:25 UTC.** 17:20:30 ke live test mein 5 coins ke kisi bhi 4 ko chun kar har long/short combination dekha. Saare 80 entry combinations fail hue. BTC mein purani quote, zyada spread aur bracket ki dikkat thi. DOGE/ETH mein quote purani thi. SOL/XRP mein kuch sides par pehle tay limit ke andar entry mumkin nahi rahi. Is observation ka result market-data/risk filter ka hai; ek hi waqt ki 80 possibilities ko 80 trades nahi gina. Dono exchanges par BTC, ETH aur DOGE ke flow signs long the, lekin pehle rule ke liye chaar coins qualify nahi hue. [Entry evidence](crypto-trader-skills/research/new-strategies/roster_sign_capacity_entry_1796318430.json.gz)
+
+Naya paid-price test do alag pichhli intervals mein asli Delta buyers ya sellers ke kam se kam 3 contracts ke trade prices check karega. 17:27:15 aur 17:39:15 UTC decisions pehle register hue. Dono ka time limit aur cost model pehle se tay hai. [Test design](crypto-trader-skills/research/new-strategies/paid_price_protocol.md)
+
 **3 December 2026, 17:18 UTC.** Corrected mark rule mein midpoint ka pehle se target ki taraf badhna aur costs ke baad positive room dono zaroori hain. 30 historical testnet dates ke 720 hourly clocks par 656 mein active input adhura tha. Sirf 3 mein price-led move aur chaaron ki direction mili; teeno mein stressed room negative tha aur SOL protection fail hui. Koi confirmed trade nahi. Aaj ke do naye live tests same public stream use kar rahe hain. Har clock par roster aur direction ke 80 combinations ka alag comparison bhi entry pehle seal karega. Yeh combinations ek hi market move share karte hain. [Historical results](crypto-trader-skills/research/new-strategies/corrected_basis_readout.md) · [Direction comparison](crypto-trader-skills/research/new-strategies/roster_sign_capacity_protocol.md)
 
 Naya 17:45 IOC demo pilot registered hai. Independent rerun mein pinned broker ke 16 synthetic checks pass hue; public recorder ki registration aur process verify hue. Is checkpoint tak koi account order nahi hua. [Pilot aur original entry conditions](crypto-trader-skills/research/new-strategies/frontier_ioc_readiness.md)
@@ -362,6 +366,12 @@ Demo drawdown is the largest drop from peak cumulative net P&L including the zer
 <summary>Delta demo strategy research · 3 December 2026 IST</summary>
 
 Original file · [campaign-checkpoint.md](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md)
+
+#### December 3, 17:25 UTC · First live five-coin decision
+
+The 17:20:30 Delta window produced **zero entry-compatible configurations of 80** under the original depth, three-second quote age, price cap, mark and risk rules. The 80 share one market event. The direction census was saved at 17:20:31.630 and independently checked against both original phases before its exit. Four synthetic screening cases also passed. Among the external directions, BTC, ETH and DOGE agreed long across spot and perpetual markets. BTC had −$0.862 estimated room after costs, ETH and DOGE lacked fresh decision books, and SOL and XRP had no qualifying external direction. No order. [Entry archive](crypto-trader-skills/research/new-strategies/roster_sign_capacity_entry_1796318430.json.gz) · [Census method](crypto-trader-skills/research/new-strategies/roster_sign_capacity_protocol.md)
+
+The [native paid-price experiment](crypto-trader-skills/research/new-strategies/paid_price_protocol.md) was registered before its 17:27:15 and 17:39:15 decisions. Each window has a live local witness on the existing public tape and no order authority. Seventy-two sorted-volume threshold fixtures and direction/connection boundary checks passed. Exit outcomes await the exact scheduled clocks.
 
 #### December 3, 17:18 UTC · Three live studies and a separate entry-feasibility comparison
 
@@ -6151,6 +6161,21 @@ The source is Deribit's public production volatility-index endpoint with one-hou
 </details>
 
 <details>
+<summary>Can prices recently paid by Delta takers forecast a tradable four-coin move?</summary>
+
+Original file · [paid_price_protocol.md](crypto-trader-skills/research/new-strategies/paid_price_protocol.md)
+
+Fix two standalone prospective public India testnet decisions at 17:27:15 and 17:39:15 UTC on December 3, 2026. Recheck entry 10 seconds later and measure the public side available for closing 600 seconds after that entry. The original 209-long workbook contained 42 gross winners converted to losses by charges. The earlier positive mark projection at 15:25 lost $4.31 on public executable sides. Test two actual traded-price references at each venue instrument in place of a mark target. The quote might remain away from earlier trades, so earlier paid prices alone do not establish an edge. [Ledger](crypto-trader-skills/research/workbook-analysis-2026-12-03.md) · [Mark result](crypto-trader-skills/research/new-strategies/mark_frontier_forward_readout.md)
+
+Use the shared five-market native tape with clocks calibrated against two independent time providers. At decision, take two separate lookbacks, (t−120,t−50] and (t−50,t−5] seconds. For each coin and side, use trades with both venue event and host arrival certainly inside the respective window, exchange publication prior to decision, original aggressor classification, positive quantity, and stable subscription with no intervening disconnect or invalid trade. Each window requires at least three contracts bought by takers for a long hypothesis or sold by takers for a short. For longs take the third-highest traded contract price in each window, then the lower of the two prices. For shorts take the third-lowest, then the higher. These are actual prior volume thresholds. Do not reuse the same print in both intervals. Freeze the targets at decision. A recent higher purchase can indicate buyers willing to pay more than the current offer, yet a short-lived stale trade can give the same appearance.
+
+For each eligible sign estimate eventual exit at the conservative prior paid price minus one current full spread for a long or plus one for a short. Test the adverse three-basis-point entry cap, complete three-contract book, spread at most 30 bp, strict mark-trigger bracket and 1.5× fees plus execution allowance. Require the entire original native market evidence at decision. For each coin take its side with greater estimated net room; exact tie excludes it. Enumerate four-coin rosters. At least three legs must individually cover stressed costs, the total must be positive and the four legs must meet the signed budget ($136.80 reference balance, 5×, 80%, $10 per leg, $30 combined). Pick the greatest stressed dollar room, then sorted symbol order for exact ties. Save the selection before entry.
+
+At entry recheck all four against the frozen targets, prior caps, current native marks, no chase, strict final bracket, margin and same stressed cost thresholds. After ten minutes independently reprice at conservative crossed bid/ask ranges with base and stressed costs. Compare original sides, reversed sides and all-long at the identical roster and clock. Report missing decisions and exits, signed budgets and any intrahold protection uncertainty. All data and estimates are public. Historical workbook fills and registered live paper trials stay separate. Two tests on one day cannot establish repeatable profitability and give no private order authority.
+
+</details>
+
+<details>
 <summary>Does the visible spread offer enough room for two passive fills?</summary>
 
 Original file · [passive_room_protocol.md](crypto-trader-skills/research/new-strategies/passive_room_protocol.md)
@@ -6986,7 +7011,7 @@ At t−60 native close check the same four instruments again, side-aware planned
 Neeche har tracked public research file ki entry hai. Ek hi strategy ke source rule, script, tests aur results ko filename se milaya ja sakta hai. Badi raw files, private account journals aur credentials local rehte hain.
 
 <details>
-<summary>Implementation and verification (412 files)</summary>
+<summary>Implementation and verification (415 files)</summary>
 
 - [absorption.py](crypto-trader-skills/research/new-strategies/absorption.py)
 - [abstention_books.py](crypto-trader-skills/research/new-strategies/abstention_books.py)
@@ -7211,6 +7236,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [option_flow.py](crypto-trader-skills/research/new-strategies/option_flow.py)
 - [option_flow_checks.py](crypto-trader-skills/research/new-strategies/option_flow_checks.py)
 - [option_impulse.py](crypto-trader-skills/research/new-strategies/option_impulse.py)
+- [paid_price.py](crypto-trader-skills/research/new-strategies/paid_price.py)
+- [paid_price_audit.py](crypto-trader-skills/research/new-strategies/paid_price_audit.py)
 - [paired_direction_audit.py](crypto-trader-skills/research/new-strategies/paired_direction_audit.py)
 - [passive_checks.py](crypto-trader-skills/research/new-strategies/passive_checks.py)
 - [passive_diagnosis.py](crypto-trader-skills/research/new-strategies/passive_diagnosis.py)
@@ -7333,6 +7360,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [roster_books_readout.py](crypto-trader-skills/research/new-strategies/roster_books_readout.py)
 - [roster_books_replay.py](crypto-trader-skills/research/new-strategies/roster_books_replay.py)
 - [roster_sign_capacity.py](crypto-trader-skills/research/new-strategies/roster_sign_capacity.py)
+- [roster_sign_capacity_checks.py](crypto-trader-skills/research/new-strategies/roster_sign_capacity_checks.py)
 - [rotation_five.py](crypto-trader-skills/research/new-strategies/rotation_five.py)
 - [rotation_five_checks.py](crypto-trader-skills/research/new-strategies/rotation_five_checks.py)
 - [round10-availability.py](crypto-trader-skills/research/new-strategies/round10-availability.py)
@@ -7404,7 +7432,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Registered schedules, public observations and results (470 files)</summary>
+<summary>Registered schedules, public observations and results (471 files)</summary>
 
 - [.gitattributes](crypto-trader-skills/research/new-strategies/.gitattributes)
 - [abstention_inputs.json.gz](crypto-trader-skills/research/new-strategies/abstention_inputs.json.gz)
@@ -7775,6 +7803,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [resumed_forward_schedule.json](crypto-trader-skills/research/new-strategies/resumed_forward_schedule.json)
 - [ridge_forecast_results.json.gz](crypto-trader-skills/research/new-strategies/ridge_forecast_results.json.gz)
 - [roster_books_pause.json.gz](crypto-trader-skills/research/new-strategies/roster_books_pause.json.gz)
+- [roster_sign_capacity_entry_1796318430.json.gz](crypto-trader-skills/research/new-strategies/roster_sign_capacity_entry_1796318430.json.gz)
 - [rotation_five_receipts.json](crypto-trader-skills/research/new-strategies/rotation_five_receipts.json)
 - [rotation_five_results.json](crypto-trader-skills/research/new-strategies/rotation_five_results.json)
 - [round1.json](crypto-trader-skills/research/new-strategies/round1.json)
@@ -7880,7 +7909,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Research notes (282 files)</summary>
+<summary>Research notes (283 files)</summary>
 
 - [abstention_protocol.md](crypto-trader-skills/research/new-strategies/abstention_protocol.md)
 - [account_edge_protocol.md](crypto-trader-skills/research/new-strategies/account_edge_protocol.md)
@@ -8034,6 +8063,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [option_flow_readout.md](crypto-trader-skills/research/new-strategies/option_flow_readout.md)
 - [option_impulse_protocol.md](crypto-trader-skills/research/new-strategies/option_impulse_protocol.md)
 - [option_impulse_readout.md](crypto-trader-skills/research/new-strategies/option_impulse_readout.md)
+- [paid_price_protocol.md](crypto-trader-skills/research/new-strategies/paid_price_protocol.md)
 - [passive-audit.md](crypto-trader-skills/research/new-strategies/passive-audit.md)
 - [passive-diagnosis.md](crypto-trader-skills/research/new-strategies/passive-diagnosis.md)
 - [passive_room_checks_readout.md](crypto-trader-skills/research/new-strategies/passive_room_checks_readout.md)
@@ -8178,8 +8208,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 
 Tracked research code, public results, workbook sources aur workbook audit ke staged Git versions ka combined fingerprint. Kisi tracked source ke content mein change par journal refresh hota hai.
 
-<!-- strategy-evidence-sha256: 29f4e5b06546828089584ac00af11a5b40dda98cfcb85ff0b6adaff67189a184 -->
-SHA-256 · `29f4e5b06546828089584ac00af11a5b40dda98cfcb85ff0b6adaff67189a184`
+<!-- strategy-evidence-sha256: fc3c458913c3026bd09555a0b11d7aa56cacfbf79ce896b13ef6707a1f793198 -->
+SHA-256 · `fc3c458913c3026bd09555a0b11d7aa56cacfbf79ce896b13ef6707a1f793198`
 
 ### Workbook fingerprints
 
