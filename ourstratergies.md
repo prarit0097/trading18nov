@@ -2,6 +2,8 @@
 
 **Maqsad:** `stratergies.xlsx` ke historical tests aur `trade1.xlsx` ke actual demo fills se teen naye trading rules banana, phir dekhna ki kya woh alag market periods mein fees, execution costs aur risk ke baad profit repeat kar sakte hain. Ab tak **0/3 strategies** ne yeh Delta demo par prove kiya hai. Market mein har private strategy ka pata lagana mumkin nahi hai. Isliye originality ka record hamare catalogue, dated rules aur implementation ke against hai.
 
+**4 December 2026 · Goal Active, costs verify hue.** Original 15-source comparison ki 738 BTC/ETH opportunities dono venues par same times ke saath price hui. Delta demo prices par 362 gross winners the. Fees aur execution allowance ke baad inmein 177 ka profit khatam hua, aur **185/738 (25.1%)** net winners rahe. Ye historical model hai. 132 missing testnet matches mein 122 ETH ki thi. Earlier BTC period mein gross result bhi negative tha. Team depth, cost hurdle aur market conditions ko alag test kar rahi hai. [Matched results aur fees](crypto-trader-skills/research/new-strategies/openlot_cost_readout.md)
+
 **4 December 2026 · Resume setup.** Ab goal Active hone ke baad signal reject, quote missing, ya pilot expire ho to us attempt ka reason save karke agla research task chalega. Pehla task 15-source test ki matched opportunities par gross return, fees aur execution cost ka alag hisaab verify karna hai. Phir alag candidate rules fix honge aur unseen periods par matched baselines ke saath test honge. Demo qualification ko verified fills aur fees se check karna hai. Setup ke waqt goal Paused tha, weekly quota 71% bacha tha aur five-hour reading available nahi thi. Kisi reported window mein 15% remaining par results save karke pause karna hai. Koi naya test ya order setup ke dauran start nahi hua. [Resume checklist aur research queue](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md#december-4-resume-checklist-and-research-queue)
 
 **3 December 2026, 17:40 UTC (23:10 IST) · Owner ne goal pause kiya.** Is session mein koi demo order nahi laga. Shutdown ke baad Delta India testnet par 0 open positions aur 0 open/pending orders the. Teen mein se ab tak **0 strategies** ne fees aur execution cost ke baad repeatable demo profit verify kiya hai. Trading workers aur 17:45 pilot band hain. Paused windows ko baad ke data se fill nahi karna hai.
@@ -382,6 +384,10 @@ Demo drawdown is the largest drop from peak cumulative net P&L including the zer
 <summary>Delta demo strategy research · 3 December 2026 IST</summary>
 
 Original file · [campaign-checkpoint.md](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md)
+
+#### December 4 · Goal active and cost breakdown verified
+
+Resume verified Active. Weekly allowance was 71% remaining and five-hour allowance was unavailable. Three independent research lanes were assigned, covering actionable depth, predicted move versus costs, and market regimes. The [cost breakdown](crypto-trader-skills/research/new-strategies/openlot_cost_readout.md) reconstructed 738 matched Delta testnet and production outcomes. On testnet 177 of 362 positive gross cases went flat or negative after modeled costs. Only 185 of 738 remained net positive. BTC's earlier sample had negative gross and needs a direction check as well as a cost gate. ETH accounted for 122 of the 132 missing testnet matches. The next experiments will keep the matched baselines and explicit missing-result counts. Current qualification is 0/3.
 
 #### December 4 resume checklist and research queue
 
@@ -2857,6 +2863,28 @@ The observer recorded entry timestamps and signed sizes from every closed and fi
 The independent verifier reconstructed every signed opportunity from the portable native entry ledgers, checked both sides' dollar risk, price and fee arithmetic on all 1,608 priced occurrences across the two venues, rebuilt the UTC daily differences and reproduced the multiplicity adjustment. This is a per-asset directional transfer diagnostic. The original strategies' size, pyramiding, passive fill advantage, partial exits, stop behavior and multi-day holding periods may still matter to their original standalone results. No four-leg fill, private account result or qualified execution candidate follows from this comparison.
 
 [Preregistered rule](crypto-trader-skills/research/new-strategies/openlot_census_protocol.md) · [Original source receipts](crypto-trader-skills/research/new-strategies/openlot_census_source_receipts.json.gz) · [Original source-lot timestamps](crypto-trader-skills/research/new-strategies/openlot_census_entries.json.gz) · [Public price inputs](crypto-trader-skills/research/new-strategies/openlot_census_prices.json.gz) · [Per-event candidate and matched reverse outcomes](crypto-trader-skills/research/new-strategies/openlot_census_results.json.gz) · [Independent checks](crypto-trader-skills/research/new-strategies/openlot_census_checks.py)
+
+</details>
+
+<details>
+<summary>Which costs erased the historical ten-minute edge?</summary>
+
+Original file · [openlot_cost_readout.md](crypto-trader-skills/research/new-strategies/openlot_cost_readout.md)
+
+Across the 738 BTC/ETH opportunities priced on both Delta testnet and production, native demo prices imply **+$3.01 gross, −$150.11 net** using the original cost model. Model fees account for **$101.50** and the execution allowance for **$51.61**. Of the 362 opportunities that were positive before costs, 177 turned flat or negative after costs. 185 of 738 were winners after costs, **25.1%**.
+
+| UTC period | Coin | Priced on both | Demo gross | Demo net | Reverse net | Always-long net |
+|---|---|---:|---:|---:|---:|---:|
+| November 12–18 | BTC | 191 | −$12.03 | −$79.82 | −$55.75 | −$83.12 |
+| November 12–18 | ETH | 245 | +$7.37 | −$16.89 | −$31.63 | −$17.73 |
+| November 28–December 2 | BTC | 149 | +$7.18 | −$40.30 | −$54.66 | −$58.53 |
+| November 28–December 2 | ETH | 153 | +$0.49 | −$13.10 | −$14.08 | −$16.89 |
+
+Each baseline uses the same coin, time, three-contract size and model costs. Reversing improves early BTC but still loses. The fixed-cost hurdle is roughly 17.8 bp round trip, or 26.7 bp under the 1.5× stress, before funding. These allowances do not measure realized spread or fills. The paired sample excludes 132 unavailable demo observations, of which 122 are ETH. Testnet ETH coverage fell from 245/302 to 153/218, so comparing only priced examples can misstate performance in thinner periods. Opportunities overlap across source strategies and cannot be treated as independent trades or combined into a financed P&L.
+
+Next experiments should test whether entry criteria predict enough movement to clear costs, and account for quotes that are actually tradable at that time. Preserve the matched reverse and always-long comparisons and count missing clocks. These two source periods have already been analyzed and are development evidence.
+
+[Reproducible output](crypto-trader-skills/research/new-strategies/openlot_cost_diagnostic.json) · [Independent arithmetic check](crypto-trader-skills/research/new-strategies/openlot_cost_diagnostic.py) · [Original census](crypto-trader-skills/research/new-strategies/openlot_census_readout.md)
 
 </details>
 
@@ -7312,7 +7340,7 @@ At t−60 native close check the same four instruments again, side-aware planned
 Neeche har tracked public research file ki entry hai. Ek hi strategy ke source rule, script, tests aur results ko filename se milaya ja sakta hai. Badi raw files, private account journals aur credentials local rehte hain.
 
 <details>
-<summary>Implementation and verification (436 files)</summary>
+<summary>Implementation and verification (437 files)</summary>
 
 - [absorption.py](crypto-trader-skills/research/new-strategies/absorption.py)
 - [abstention_books.py](crypto-trader-skills/research/new-strategies/abstention_books.py)
@@ -7544,6 +7572,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [openlot_census_checks.py](crypto-trader-skills/research/new-strategies/openlot_census_checks.py)
 - [openlot_census_source.py](crypto-trader-skills/research/new-strategies/openlot_census_source.py)
 - [openlot_checks.py](crypto-trader-skills/research/new-strategies/openlot_checks.py)
+- [openlot_cost_diagnostic.py](crypto-trader-skills/research/new-strategies/openlot_cost_diagnostic.py)
 - [openlot_isolate.py](crypto-trader-skills/research/new-strategies/openlot_isolate.py)
 - [openlot_pack.py](crypto-trader-skills/research/new-strategies/openlot_pack.py)
 - [openlot_replay.py](crypto-trader-skills/research/new-strategies/openlot_replay.py)
@@ -7754,7 +7783,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Registered schedules, public observations and results (494 files)</summary>
+<summary>Registered schedules, public observations and results (495 files)</summary>
 
 - [.gitattributes](crypto-trader-skills/research/new-strategies/.gitattributes)
 - [abstention_inputs.json.gz](crypto-trader-skills/research/new-strategies/abstention_inputs.json.gz)
@@ -8026,6 +8055,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [openlot_census_prices.json.gz](crypto-trader-skills/research/new-strategies/openlot_census_prices.json.gz)
 - [openlot_census_results.json.gz](crypto-trader-skills/research/new-strategies/openlot_census_results.json.gz)
 - [openlot_census_source_receipts.json.gz](crypto-trader-skills/research/new-strategies/openlot_census_source_receipts.json.gz)
+- [openlot_cost_diagnostic.json](crypto-trader-skills/research/new-strategies/openlot_cost_diagnostic.json)
 - [openlot_results.json.gz](crypto-trader-skills/research/new-strategies/openlot_results.json.gz)
 - [openlot_traces.json.gz](crypto-trader-skills/research/new-strategies/openlot_traces.json.gz)
 - [option_census_binance.json.gz](crypto-trader-skills/research/new-strategies/option_census_binance.json.gz)
@@ -8254,7 +8284,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Research notes (292 files)</summary>
+<summary>Research notes (293 files)</summary>
 
 - [abstention_protocol.md](crypto-trader-skills/research/new-strategies/abstention_protocol.md)
 - [account_edge_protocol.md](crypto-trader-skills/research/new-strategies/account_edge_protocol.md)
@@ -8404,6 +8434,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [openlot_802_readout.md](crypto-trader-skills/research/new-strategies/openlot_802_readout.md)
 - [openlot_census_protocol.md](crypto-trader-skills/research/new-strategies/openlot_census_protocol.md)
 - [openlot_census_readout.md](crypto-trader-skills/research/new-strategies/openlot_census_readout.md)
+- [openlot_cost_readout.md](crypto-trader-skills/research/new-strategies/openlot_cost_readout.md)
 - [openlot_protocol.md](crypto-trader-skills/research/new-strategies/openlot_protocol.md)
 - [openlot_readout.md](crypto-trader-skills/research/new-strategies/openlot_readout.md)
 - [option_census_protocol.md](crypto-trader-skills/research/new-strategies/option_census_protocol.md)
@@ -8562,8 +8593,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 
 Tracked research code, public results, workbook sources aur workbook audit ke staged Git versions ka combined fingerprint. Kisi tracked source ke content mein change par journal refresh hota hai.
 
-<!-- strategy-evidence-sha256: e54d20a8ca4e90649de0f1bf6214e0d7b9e06e907d902eb71119094e48ef4a4c -->
-SHA-256 · `e54d20a8ca4e90649de0f1bf6214e0d7b9e06e907d902eb71119094e48ef4a4c`
+<!-- strategy-evidence-sha256: ee5efc33fec99d68760e1f72e59b03468badedf65ff21ee71e43d9ae520de222 -->
+SHA-256 · `ee5efc33fec99d68760e1f72e59b03468badedf65ff21ee71e43d9ae520de222`
 
 ### Workbook fingerprints
 

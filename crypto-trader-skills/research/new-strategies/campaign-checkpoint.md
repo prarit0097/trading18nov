@@ -1,5 +1,9 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · Goal active and cost breakdown verified
+
+Resume verified Active. Weekly allowance was 71% remaining and five-hour allowance was unavailable. Three independent research lanes were assigned, covering actionable depth, predicted move versus costs, and market regimes. The [cost breakdown](openlot_cost_readout.md) reconstructed 738 matched Delta testnet and production outcomes. On testnet 177 of 362 positive gross cases went flat or negative after modeled costs. Only 185 of 738 remained net positive. BTC's earlier sample had negative gross and needs a direction check as well as a cost gate. ETH accounted for 122 of the 132 missing testnet matches. The next experiments will keep the matched baselines and explicit missing-result counts. Current qualification is 0/3.
+
 ## December 4 resume checklist and research queue
 
 **State at preparation.** Codex reported Paused. Weekly quota had 71% remaining and no five-hour reading was available. The operator must use a fresh quota reading on Resume. Progress is 0 of 3 qualified. The December 3 17:45 UTC pilot is expired, and its entry hold remains. Start any future demo attempt with a new prospective registration and fresh account and market checks. The research workbook's December session evidence and the December 3 checkpoint are the starting evidence. Use F:/Trade-research-scratch for large inputs and temporary results because the project drive is low on space.
