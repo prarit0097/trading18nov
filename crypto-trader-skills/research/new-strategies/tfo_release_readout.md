@@ -1,0 +1,22 @@
+# First BTC TrendFlex recovery during a volatility surge
+
+The original source #2931 enters BTC long at market when its oversold TrendFlex oscillator is recovering and short-horizon volatility exceeds its recent baseline. The BTC-only workbook configuration had positive stressed results after adverse valuation of unsettled lots in both selection periods ($280.59 and $81.64). The pooled BTC/ETH configuration failed the second window. We used BTC only to determine the signal, and the registered four-coin portfolio to evaluate transfer.
+
+Only two decisions passed the prospective rule specification in the historical sample. They came in one market block, on November 25 and November 27, both at 15:20 UTC. Both won in the production candle model. Native demo admitted one of the same clocks. July had no eligible trade. The two-period validation criterion failed. The data establish neither a win rate that can be relied on nor a qualified demo candidate.
+
+| Period in 2026, UTC | Public data | Scheduled | Mechanical pulses | Qualifying | Priced / wins | Gross USD | Fees USD | Execution allowance USD | Net USD | Stressed net USD | Matched short net USD |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| July 14–20 | Native demo | 504 | 1 | 0 | 0 / — | — | — | — | — | — | — |
+| July 14–20 | Production | 504 | 1 | 0 | 0 / — | — | — | — | — | — | — |
+| November 25–December 1 | Native demo | 504 | 7 | 2 | 1 / 1 | 1.82100 | 0.50453 | 0.25654 | +1.05992 | +0.67938 | −2.58208 |
+| November 25–December 1 | Production | 504 | 7 | 2 | 2 / 2 | 3.22320 | 1.02854 | 0.52298 | +1.67168 | +0.89592 | −4.77472 |
+
+The entry gate compares the excess of ATR over its exponentially smoothed baseline with a 26.7-basis-point allowance for stressed round-trip costs. July’s one scheduled pulse offered just 0.87 bp. Another 80 July decisions lacked the required continuous source history and 423 had no pulse. November had seven pulses, five below the gate and 497 other observable decisions. The qualifying pulses had 32.09 and 38.56 bp of excess range. Their respective production stressed net values were +$0.64382 and +$0.25210. Range itself is unsigned. The original long supplies directional exposure. Always-long at these clocks is an exact duplicate of the candidate.
+
+The comparison that accepted all seven November pulses closed all seven production baskets, won twice and lost $4.72913 at base costs and $7.46900 at stressed costs. Only one of those seven cleared the native planning-minute activity check. The single July mechanical event failed native planning activity and had an unresolved production exit. Neither the unpriced July event nor the missed native entry is counted as a negative or a zero payoff.
+
+A subsequent sensitivity reconstructed the original lagged-minute buy limits. On November 25, SOL's entire observed minute range was above the buy limit on both venues. The demo print minimum was $67.34 against a $67.3172 limit; production was $66.664 against $66.6540. The published candle results at that clock therefore describe prices outside the original cap. On November 27 all four production opening prints were within their modeled buy limits and the stressed candle result was +$0.25210, while the native planning minute was inactive. A cap-compatible print still gives no assurance of a fill. [Exact buy-limit check](tfo_release_caps.py)
+
+All figures are modeled from archived public Delta trade and mark candles, with three contracts per coin, 1% protective stop, 2% target, ten-minute deadline, cash/margin and daily loss limits. Gross is reduced by 5.9 bp fees and 3 bp assumed execution drag per side; stress multiplies both charges by 1.5. An active minute’s total quantity cannot prove a fill at the recorded open. These dates were used for unrelated studies. Independent direct impulse-response and exponential-weight formulae reproduced all 1,008 scheduled classifications, dates and excess ranges, and an independent protected-price implementation repriced the 64 completed candidate/mirror legs across mechanical cases. [Original source](https://www.fmz.com/strategy/434164) · [Protocol](tfo_release_protocol.md) · [Replay](tfo_release_replay.py) · [Original result](tfo_release_results.json.gz) · [Verification](tfo_release_checks.py)
+
+Run `python -B tfo_release_replay.py` and `python -B tfo_release_checks.py` in this directory. The compressed result SHA-256 is `55ea22098edeaff8adf08127e76bff593c1ba09d4058f47ff3de1beab797d0bf`.

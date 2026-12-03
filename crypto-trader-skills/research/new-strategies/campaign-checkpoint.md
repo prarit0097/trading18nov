@@ -1,5 +1,21 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · Retest, TrendFlex, coverage and original fills added to workbook tab 27
+
+**Retests and trade coverage** contains the four-stream null, #2931 candle outcomes and separate buy-limit check, the prior-activity and deadline bottlenecks, and the observed Trade 1 post-win result. The new sheet has 22 source rows, 226 verified fields, 157 numeric fields, 27 intentionally blank fields and nine evidence links. All 26 earlier worksheet XMLs and relationships are byte-identical. Workbook SHA-256 c65d877f95ca010dbe59f31e82f1a4776aeaa0898ea2e1a841d882e1be340a9d. Qualified strategies remain 0/3 and no account action was taken. [Workbook](strategy-research.xlsx)
+
+## December 4 · Prior win and prior activity distinguished from trading edge
+
+The original verified Trade 1 ledger had 65 same-IST-day baskets and 64 chronological transitions. An earlier win preceded 5 wins in 14 and −$3.87 actual net, compared with 9 in 50 and −$18.73 after a prior non-win. The after-win gross was already −$0.027. On the fixed BTC/ETH/SOL/XRP mix the apparent win-rate lift reversed. The local checker reconciled 209 legs, 418 fills and matching cash postings before the recorded next decision. Observer notification timing is unknown. No basis for post-win strategy promotion. [Original ledger audit](ledger_win_follow_readout.md)
+
+The pre-entry activity flag was measured on 2,880 original demo clocks. Of 734 clocks with an active earlier minute on all four coins and a known outcome, 204 had the required four-coin entries, ten-minute exits and intervening marks. With a known inactive precursor the corresponding figure was 193 of 2,135. Dropping the inactive group would miss 193 of 397 measurable paths. Of 791 four-leg entry minutes, 394 lacked a four-leg deadline. SOL or XRP alone blocked 325 of the 394. This is a data coverage result, not a trade or permission to replace coins after entry. [Prior activity audit](coverage_lag_readout.md)
+
+## December 4 · #2931 positive candles did not survive native execution checks
+
+The BTC-only workbook TrendFlex source supplied one early oversold recovery pulse per excursion. Its incremental range gate yielded zero July and two November offers across 1,008 fixed clocks. Both November production candle baskets won, +$1.67168 base and +$0.89592 stressed. The one priced native candle basket earned +$0.67938 stressed. On November 25 the entire SOL entry minute exceeded the original modeled buy cap on both venues. November 27 retained +$0.25210 stressed on four cap-compatible production opening prints, with the native planning minute inactive. No actual fill or two-period native qualification. [Replay and buy-limit check](tfo_release_readout.md)
+
+The four-stream retest required BTC and ETH trade and mark to hold their own earlier range after touching the breakout edge. On 980 complete clocks it found no joint signal, with 28 clocks missing historical anchor bars at the daily source boundaries. Neither the gated nor the ungated model had an eligible basket. [Retest](four_stream_retest_readout.md)
+
 ## December 4 · Peer and option flow results saved to workbook tab 26
 
 **Peer signals and option flows** records the three reviewed research units, including unavailable demo results and paired control outcomes. The new workbook has 26 source rows, 252 verified fields, 162 numeric fields, 34 intentionally blank values and ten working links. All earlier 25 worksheet XML parts and relationships match the previous workbook byte for byte. SHA-256 9c83377420bf8d0f5e61d7c4a3d54955053926b756274115dba8f0177e2a6555. Goal qualification remains 0/3. [Research workbook](strategy-research.xlsx)
