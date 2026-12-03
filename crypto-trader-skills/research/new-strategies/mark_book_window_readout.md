@@ -8,3 +8,4 @@ For each cell the three counts are usable four-coin books / fresh four-coin mark
 | --- | ---: | ---: | ---: | ---: |
 | [05:35 development](mark_book_window_1796276100_results.json) | 5 / 16 / 5 | 6 / 16 / 6 | 10 / 16 / 10 | 2 / 16 / 2 |
 | [06:05 forward](mark_book_window_1796277900_results.json) | 4 / 16 / 4 | 5 / 16 / 5 | 9 / 16 / 9 | 2 / 16 / 2 |
+| [06:20 forward](mark_book_window_1796278800_results.json) | 9 / 16 / 9 | 10 / 16 / 10 | 0 / 16 / 0 | 0 / 16 / 0 |

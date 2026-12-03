@@ -16,3 +16,4 @@ Each row has 16 overlapping horizons. The two hindsight columns divide by the nu
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | [05:35 development](quote_opportunity_1796276100_results.json) | 5/16 | 2/16 | 2/2 | 1/2 | +1.10670 | 0 |
 | [06:05 forward](quote_opportunity_1796277900_results.json) | 4/16 | 2/16 | 2/2 | 2/2 | +3.04002 | 0 |
+| [06:20 forward](quote_opportunity_1796278800_results.json) | 9/16 | 0/16 | 0/0 | 0/0 | Unavailable | 0 |

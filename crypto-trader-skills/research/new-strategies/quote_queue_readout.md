@@ -12,3 +12,4 @@ The independent verifier rebuilt the timing interval from wire replies, selected
 | --- | ---: | --- | --- | --- | ---: | ---: |
 | [05:35 development](quote_queue_1796276100_results.json) | 32 | No signal | No | Yes | Unavailable | Unavailable |
 | [06:05 forward](quote_queue_1796277900_results.json) | 37 | No signal | Yes | Yes | Unavailable | -3.97736 |
+| [06:20 forward](quote_queue_1796278800_results.json) | 32 | No signal | Yes | No | Unavailable | Unavailable |
