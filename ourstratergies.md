@@ -2,6 +2,8 @@
 
 **Maqsad:** `stratergies.xlsx` ke historical tests aur `trade1.xlsx` ke actual demo fills se teen naye trading rules banana, phir dekhna ki kya woh alag market periods mein fees, execution costs aur risk ke baad profit repeat kar sakte hain. Ab tak **0/3 strategies** ne yeh Delta demo par prove kiya hai. Market mein har private strategy ka pata lagana mumkin nahi hai. Isliye originality ka record hamare catalogue, dated rules aur implementation ke against hai.
 
+**4 December 2026 · Multi-date test ka observer aur verifier tayyar.** Agle scheduled test mein signed roster aur IOC caps pre-entry freeze honge. Wahi four coins original entry aur 10-minute deadline par verify honge. Missing ya late clock ke liye replacement nahi hoga. Observer ke 7 checks aur readiness assessor ke 256 primary combinations pass hue. Git aur Windows line endings se original registration restore hoti hai. Pehla primary 4 December, 13:05:33 IST par hai. Koi naya session ya demo order start nahi hua. [Observer](crypto-trader-skills/research/new-strategies/multiday_quotes_observer.py) · [Readiness assessment](crypto-trader-skills/research/new-strategies/multiday_quotes_assessment.py)
+
 **4 December 2026 · Workbook repeatability aur 2025 coverage ke checks complete.** 617 reference-window passes mein sirf 27 later window par repeat hue. Strategy 5364 ka July production model −$5.2353 tha. August ka ek +$2.2529 demo model same clock ke all-long model ke barabar tha, aur strict throughout-volume mein missing SOL minutes the. Pehle kam-overlap wale do 2025 periods mein eight successful Delta testnet replies aaye par sampled BTCUSD candles zero thin. Ye strategy qualify nahi hui aur nayi historical dates par four-coin result available nahi tha. [Workbook review](crypto-trader-skills/research/new-strategies/runner_tranche_readout.md) · [Coverage pilot](crypto-trader-skills/research/new-strategies/tape_calendar_readout.md)
 
 **4 December 2026 · Aggregate sweep ke dono actual windows close hue.** 20:00:33 aur 20:18:33 UTC decisions aur unke original ten-minute endpoints verify hue. Dono rules ne dono baar abstain kiya. 30,707 consecutive public records aur 80 coin/channel snapshots portable source se reproduce hue. Koi order ya realized P&L nahi tha. Data readiness ke next test mein 4, 5, 7 aur 8 December ko do UTC sessions fix kiye gaye hain. Same four coins ko original decision, entry aur 10-minute deadline par pass hona hoga. Schedule register hua hai, worker abhi launch nahi hua. [Full result](crypto-trader-skills/research/new-strategies/aggregate_sweep_forward_results.json.gz) · [Multi-date protocol](crypto-trader-skills/research/new-strategies/multiday_quotes_protocol.md)
@@ -478,6 +480,12 @@ Demo drawdown is the largest drop from peak cumulative net P&L including the zer
 <summary>Delta demo strategy research · 3 December 2026 IST</summary>
 
 Original file · [campaign-checkpoint.md](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md)
+
+#### December 4 · Multi-date quote observer ready for the original schedule
+
+The bounded read-only observer reuses the native public stream, exact three-second exchange staleness rule, original signed IOC caps and five-times budget. It retains one immutable pre-entry roster, takes the exact three original observations per arm, checks opposite-side depth at the same roster's ten-minute exit, and keeps evidence absence distinct from a measured veto. Partial captures preserve their original wire hash and complete-line prefix; a missed/expired window stays missing and cannot be replaced. A fresh usage check is due before running each session. The original first primary is December 4 at 07:35:33 UTC (13:05:33 IST). Its earlier phase control is 07:35:01 UTC and the capture starts 07:33:21 UTC. No session has started.
+
+Seven observer checks passed, including byte-for-byte archives, late or missing seals, no-chase and exit-depth behavior, exact registration restoration on Windows and Git line endings, and retrospective replay of the prior 16/30 instant-readiness result. The separate assessor passed all 256 primary success patterns, paired phase tests and missing-session cases. No live multi-date observations and no orders. [Observer](crypto-trader-skills/research/new-strategies/multiday_quotes_observer.py) · [Assessment](crypto-trader-skills/research/new-strategies/multiday_quotes_assessment.py)
 
 #### December 4 · Narrower workbook shortlist and 2025 coverage pilot completed
 
@@ -8635,7 +8643,7 @@ At t−60 native close check the same four instruments again, side-aware planned
 Neeche har tracked public research file ki entry hai. Ek hi strategy ke source rule, script, tests aur results ko filename se milaya ja sakta hai. Badi raw files, private account journals aur credentials local rehte hain.
 
 <details>
-<summary>Implementation and verification (504 files)</summary>
+<summary>Implementation and verification (508 files)</summary>
 
 - [absorption.py](crypto-trader-skills/research/new-strategies/absorption.py)
 - [abstention_books.py](crypto-trader-skills/research/new-strategies/abstention_books.py)
@@ -8891,6 +8899,10 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [microrep_checks.py](crypto-trader-skills/research/new-strategies/microrep_checks.py)
 - [microrep_replay.py](crypto-trader-skills/research/new-strategies/microrep_replay.py)
 - [move_budget.py](crypto-trader-skills/research/new-strategies/move_budget.py)
+- [multiday_quotes_assessment.py](crypto-trader-skills/research/new-strategies/multiday_quotes_assessment.py)
+- [multiday_quotes_observer.py](crypto-trader-skills/research/new-strategies/multiday_quotes_observer.py)
+- [multiday_quotes_observer_checks.py](crypto-trader-skills/research/new-strategies/multiday_quotes_observer_checks.py)
+- [multiday_quotes_score.py](crypto-trader-skills/research/new-strategies/multiday_quotes_score.py)
 - [native_reactivation.py](crypto-trader-skills/research/new-strategies/native_reactivation.py)
 - [native_reactivation_checks.py](crypto-trader-skills/research/new-strategies/native_reactivation_checks.py)
 - [next_regime.py](crypto-trader-skills/research/new-strategies/next_regime.py)
@@ -10086,8 +10098,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 
 Tracked research code, public results, workbook sources aur workbook audit ke staged Git versions ka combined fingerprint. Kisi tracked source ke content mein change par journal refresh hota hai.
 
-<!-- strategy-evidence-sha256: 7ac74ab2df6316563fe2cf4cfbd3f506af1afee18c41043a9b24993654d0a0a5 -->
-SHA-256 · `7ac74ab2df6316563fe2cf4cfbd3f506af1afee18c41043a9b24993654d0a0a5`
+<!-- strategy-evidence-sha256: 7b97f690a511c15dc8e93ce697c1f0b3c3542212c5fa5d59182446744d4c4f54 -->
+SHA-256 · `7b97f690a511c15dc8e93ce697c1f0b3c3542212c5fa5d59182446744d4c4f54`
 
 ### Workbook fingerprints
 

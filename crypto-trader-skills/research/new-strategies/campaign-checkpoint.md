@@ -1,5 +1,11 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · Multi-date quote observer ready for the original schedule
+
+The bounded read-only observer reuses the native public stream, exact three-second exchange staleness rule, original signed IOC caps and five-times budget. It retains one immutable pre-entry roster, takes the exact three original observations per arm, checks opposite-side depth at the same roster's ten-minute exit, and keeps evidence absence distinct from a measured veto. Partial captures preserve their original wire hash and complete-line prefix; a missed/expired window stays missing and cannot be replaced. A fresh usage check is due before running each session. The original first primary is December 4 at 07:35:33 UTC (13:05:33 IST). Its earlier phase control is 07:35:01 UTC and the capture starts 07:33:21 UTC. No session has started.
+
+Seven observer checks passed, including byte-for-byte archives, late or missing seals, no-chase and exit-depth behavior, exact registration restoration on Windows and Git line endings, and retrospective replay of the prior 16/30 instant-readiness result. The separate assessor passed all 256 primary success patterns, paired phase tests and missing-session cases. No live multi-date observations and no orders. [Observer](multiday_quotes_observer.py) · [Assessment](multiday_quotes_assessment.py)
+
 ## December 4 · Narrower workbook shortlist and 2025 coverage pilot completed
 
 The original workbook has 16,002 comparable configurations. Of 617 that pass the reference window by itself, only 27 (4.4%) also pass the later window. Direct adverse valuation leaves 19 configurations across 17 source IDs. The #5364 first partial take-profit transfer offered three July and one August signal. July had zero priced demo baskets and −$5.2353 on three production models. August had +$2.2529 demo and +$2.5570 production, both identical to always long; native SOL also lacked the three-contract threshold in minutes +3 and +6. Independent replay checked the original workbook and costs. No qualification. [Workbook and source event review](runner_tranche_readout.md)
