@@ -17,7 +17,7 @@
 |---|---|---|
 | [stratergies.xlsx](crypto-trader-skills/outputs/01a1df70-6789-76b0-9431-f0c905a7987a/stratergies.xlsx) | **All strategies**, **Delta backtests**, **Test coverage**, **Test results**, **Popularity**, **Start here** | 6,184 catalogue entries aur 33,965 replay rows. 5,821 entries tested, 334 excluded, 17 existing reports aur 12 pending. Original 785-entry group mein 469 tested aur 304 excluded hue. Market, timeframe, size, costs, unsettled exposure aur sample size match karke shortlist banayi. |
 | [trade1.xlsx](crypto-trader-skills/outputs/01a1df70-6789-76b0-9431-f0c905a7987a/trade1.xlsx) | **Trades** per-order fills aur P&L; **Reviews** ten-trade reviews; **Exit research** matched 15/30-minute estimates; **Overview** totals | 19 November 2026 IST ko 65 baskets mein 209 verified three-contract long trades. 49 wins, 160 losses, gross −$2.064, fees $21.80788456, funding −$0.02931362, net **−$23.90119818**. Isi data se fees, direction, holding time aur entry-price hypotheses nikli. |
-| [strategy-research.xlsx](crypto-trader-skills/research/new-strategies/strategy-research.xlsx) | **Strategy summary**, **Window results**, **Coverage**, **Rounds 6 to 9**, **Binance proxy**, **Liquidation event clock**, **UTC and residual tests**, **December 3 research**, **Venue and signal checks**, **Costs and strategy selection**, **Signals and payoff limits**, **CPI news timing**, **Trade selection evidence**, **Entry and exit comparisons**, **Ledger and forecast tests** | Naye experiments ke results aur unke denominators. Realized fills, modeled baskets, reference-price observations aur missing exits ka hisaab alag hai. |
+| [strategy-research.xlsx](crypto-trader-skills/research/new-strategies/strategy-research.xlsx) | **Strategy summary**, **Window results**, **Coverage**, **Rounds 6 to 9**, **Binance proxy**, **Liquidation event clock**, **UTC and residual tests**, **December 3 research**, **Venue and signal checks**, **Costs and strategy selection**, **Signals and payoff limits**, **CPI news timing**, **Trade selection evidence**, **Entry and exit comparisons**, **Ledger and forecast tests**, **Venue timing and price levels** | Naye experiments ke results aur unke denominators. Realized fills, modeled baskets, reference-price observations aur missing exits ka hisaab alag hai. |
 
 [Workbook verification](crypto-trader-skills/research/workbook-analysis-2026-12-03.md) mein Excel snapshots ke hashes, comparable rows aur sample exclusions hain. [Catalogue handoff](crypto-trader-skills/research/strategy-backtest-handoff.md) mein purane campaign ki closing state hai. Purani `backtests/stratergies.xlsx` copy ko nayi canonical workbook ke saath double-count mat karein.
 
@@ -44,7 +44,9 @@
 | Kya original book signals ya best exit ne kaam kiya? | 18/18 positioning decisions mein zero divergence signals/fills. Teeno depth-replenishment windows mein zero signals. Do entry windows ke 540 observable exit seconds par hindsight mein bhi best four-coin direction costs cover nahi kar saki. | Missing time aur quote-size risk alag rakha. Is sample se account profitability conclude nahi hoti. |
 | Kya options volatility se kuch rare opportunities mili? | January–October ke 7,296 hourly checks mein 10 signals, paanch long/paanch short, teen dates. Delta testnet ki 24 daily aur 54 alternate queries khaali; positive control 60/60 candles. | Delta par in das signals ka win rate aur P&L unknown hai. Underlying Binance price ka comparison alag record hota hai. |
 
-**Latest handoff, 06:41 UTC.** BTC ki trade aur mark candles jab ek hi $1,000 level ko paar karke wapas aayi, tab chaaron coins par us direction ka ten-minute trade test kiya. July development aur August/November evaluation mila kar 2,160 clocks dekhi. Dono later blocks ke 47 signals par production candles se 40 baskets price hue. 10 wins, gross +$6.64, fees aur execution allowance ke baad −$25.67. Demo candles mein sirf 3/47 baskets price hue aur teeno loss the. USD 500 shifted comparison ke clocks alag the aur woh bhi har period mein net loss mein raha. Source archive aur 72 account/standalone paths ki independent check pass hui. Is rule ko demo order ke liye promote nahi kiya. Ab tak **0/3** verified. [Methods, results aur receipts](crypto-trader-skills/research/new-strategies/round_price_readout.md)
+**Latest handoff, 06:49 UTC.** Binance ke move ke baad Delta ke move ki prediction 1,440 decision times par check hui. 1,432 complete forecasts mein se 3 ne costs ka hurdle cross kiya; teeno ke fees ke baad mark returns negative the. Keval ek candle basket settle hua (−$28.47 modeled); ETH ke exact exit ke liye required teen contracts verify nahi hue. Research workbook ke naye 16ve tab mein is study aur BTC round-price test ke results hain. 06:35 ke live public-market follow-up mein XRP signal ke liye volume kam tha. Chaaron coins ko long lene ka comparison −$2.57 modeled tha; is rule ne koi trade propose nahi kiya. Clock recorder rukne se pehle 11 mein se 6 timing rounds mile. 1,217 mark observations mein 591 ka timing ab verify hua, 626 unknown hain. Alag prospective 07:05 timing check register hua. Aave WETH liquidation rule ka criteria data dekhne se pehle lock hua; direct RPC par archive limitations aayi, alternate public archive ki cross-check chal rahi hai. **0/3** verified. [Cross-venue results](crypto-trader-skills/research/new-strategies/lead_asymmetry_readout.md) · [Native marks](crypto-trader-skills/research/new-strategies/vol_clock_readout.md) · [Aave rule](crypto-trader-skills/research/new-strategies/lending_liquidation_protocol.md)
+
+**Earlier handoff, 06:41 UTC.** BTC ki trade aur mark candles jab ek hi $1,000 level ko paar karke wapas aayi, tab chaaron coins par us direction ka ten-minute trade test kiya. July development aur August/November evaluation mila kar 2,160 clocks dekhi. Dono later blocks ke 47 signals par production candles se 40 baskets price hue. 10 wins, gross +$6.64, fees aur execution allowance ke baad −$25.67. Demo candles mein sirf 3/47 baskets price hue aur teeno loss the. USD 500 shifted comparison ke clocks alag the aur woh bhi har period mein net loss mein raha. Source archive aur 72 account/standalone paths ki independent check pass hui. Is rule ko demo order ke liye promote nahi kiya. Ab tak **0/3** verified. [Methods, results aur receipts](crypto-trader-skills/research/new-strategies/round_price_readout.md)
 
 **Earlier handoff, 06:35 UTC.** 3 December ko goal active tha. **0/3** strategies ka after-cost profit Delta demo account par repeat karke verify hua. 06:20 par BTC, ETH, SOL aur XRP ke short signals entry se pehle record hue. Chaaron ke observed mark prices stop levels se aage gaye. Order books mein gap ki wajah se exit aur P&L unknown hain. Historical comparison mein 127 modeled baskets mein 22 profitable the, gross +$0.10 aur costs ke baad total −$102.76. Research workbook ki 15vi sheet update hui. 06:35 par XRP ke pichhle five-minute candle mein sirf 1 contract tha. Minimum 3 tha, isliye direction ya candidate trade qualify nahi hua. [Stop observations](crypto-trader-skills/research/new-strategies/vol_queue_path_readout.md) · [Historical comparison](crypto-trader-skills/research/new-strategies/vol_native_history_readout.md)
 
@@ -533,6 +535,10 @@ The 06:20 pre-entry signal selected four shorts. During the ten-minute hold all 
 ##### December 3, 06:41 UTC
 
 BTC round-price rejection produced 47 signals in its August and November evaluation blocks. The production minute model settled 40 standalone baskets, with 10 net wins, +$6.64 gross and −$25.67 after costs. Demo candles priced only three, all losses. Independent reconstruction checked both price grids and all 72 portfolio paths. Exclude this rule from demo enrollment. [Source and results](crypto-trader-skills/research/new-strategies/round_price_readout.md)
+
+##### December 3, 06:49 UTC
+
+Of 1,432 complete two-venue forecasts at 1,440 clocks, only three forecast moves cleared estimated costs and each later mark endpoint lost net. The sole modeled fill basket lost $28.47 but the ETH exact deadline lacked three visible volume units. The new research workbook tab preserves prior worksheets. The 06:35 public confirmation abstained; the matched all-long quote comparison was −$2.57038, with no strategy P&L. The clock supplement covered six before its recorder stopped and preserves five missing probes. The replacement 07:05 timing registration is independent. Original historical RPC results for the Aave liquidation hypothesis contain 54 incomplete ranges at each provider; an indexed public archive and independent verifier are in progress. [Two-venue return evidence](crypto-trader-skills/research/new-strategies/lead_asymmetry_readout.md) · [Timing evidence](crypto-trader-skills/research/new-strategies/vol_clock_readout.md) · [Lending liquidation rule](crypto-trader-skills/research/new-strategies/lending_liquidation_protocol.md)
 
 </details>
 
@@ -1826,6 +1832,26 @@ The 101 priced standalone baskets reached each of the 20 dates. Only one UTC dat
 The candidate underperformed always long on after-cost win count and matched traded-price net in both periods. Its loss started before fees in both. Lower fees alone could not turn the known sample profitable. The market dates were used in other campaign studies. Minute-volume filters are retrospective observability checks: aggregate volume cannot prove three contracts were available at the candle open. There is no authenticated account performance estimate here.
 
 The independent verifier reconstructs forecasting from pairwise return differences instead of the original center-and-fit computation. It checks all 1,440 decisions and 776 signals, recomputes the matched mark endpoints, and reconciles 1,723 modeled leg records including controls and repeated account/standalone observations. Run `python -B lag_response_check.py` against the portable extract. The capture builder verifies the original source chunk digests before reducing the data. [Independent verifier](crypto-trader-skills/research/new-strategies/lag_response_check.py) · [Source manifest](crypto-trader-skills/research/new-strategies/crosslead_v2_manifest.json)
+
+</details>
+
+<details>
+<summary>Could an earlier move on Binance pay for a later move on Delta?</summary>
+
+Original file · [lead_asymmetry_readout.md](crypto-trader-skills/research/new-strategies/lead_asymmetry_readout.md)
+
+**The four-coin forecast did not earn a place in the next demo comparison.** The median projected basket movement was about 0.31 basis points in each period. Only 3 of 1,432 complete forecasts exceeded the registered 17.8 bp round-trip cost. None of the three ten-minute mark changes paid for those costs. Both periods reuse market dates previously examined by other strategies. The rule and its fitting procedure were fixed before this study scored its outcomes. [Frozen specification](crypto-trader-skills/research/new-strategies/lead_asymmetry_protocol.md) · [Source results](crypto-trader-skills/research/new-strategies/lead_asymmetry_summary.json)
+
+| Delta India demo history, 2026 UTC | Scheduled | Complete histories | Above base cost | Above stress cost | Eligible mark wins / priced | Eligible mark net | Standalone admitted and modeled |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Nov 11–20 | 720 | 716 | 1 | 0 | 0/1 | −$1.51 | 0 |
+| Nov 22–Dec 1 | 720 | 716 | 2 | 1 | 0/2 | −$1.28 | 1 |
+
+Each forecast compares how a Binance five-minute move preceded the same coin’s Delta mark move with the relationship in reversed time order. The latest feature minute closed 60 seconds before the decision. The four initial histories missing from each period required market minutes before the captured start. As a diagnostic, trading every complete direction on ten-minute mark endpoints yielded 83/716 wins and −$640.61, then 50/716 wins and −$627.06. Gross dollar returns were already negative, −$20.46 and −$54.58. These sums include independent hypothetical opportunities with cash reset and no margin or liquidity checks. [All clock decisions and matched controls](crypto-trader-skills/research/new-strategies/lead_asymmetry_results.json.gz)
+
+November 12 at 04:35 and November 30 at 14:35 UTC failed the active prior-minute trade check. November 23 at 14:05 UTC produced one modeled basket under both sequential and fixed-start risk checks. Its gross was −$27.6240, its fee $0.5632 and its modeled execution allowance $0.2864, yielding **−$28.4736 net** or −$28.8984 under stress. On the same entry, all-long modeled −$1.2656 and the reverse −$1.2896. The ETH short contributed −$27.3404 net at the modeled 14:15 deadline. The public minute open was $2,726.30 and its minute volume was 61. The contemporaneous five-second bin reported only two volume units; the venue archive supports the candle but cannot establish a three-contract ask at that price. The exact executable basket profit or loss is therefore unknown. The existing same-venue audit concerns this very same timestamp. [ETH exit audit](crypto-trader-skills/research/new-strategies/family_transfer_exit_audit.md)
+
+The independent checker rebuilt every forecast from a separate covariance calculation, reconciled all 1,440 clocks against hashed raw public records, verified mark and candle fee arithmetic for candidate, opposite and long, and checked the two prior-minute vetoes. Reproduce with `python -B lead_asymmetry.py` and `python -B lead_asymmetry_checks.py`. With the original archive available, add `--raw` to the checker. [Portable source reductions](crypto-trader-skills/research/new-strategies/lead_asymmetry_inputs.json.gz) · [Independent checker](crypto-trader-skills/research/new-strategies/lead_asymmetry_checks.py) · [Exchange archive manifest](crypto-trader-skills/research/new-strategies/crosslead_v2_manifest.json)
 
 </details>
 
@@ -4180,6 +4206,28 @@ For each completed slot run `python -B vol_clock_capture.py seal 1796279700` or 
 </details>
 
 <details>
+<summary>Native mark callback timing on December 3, 2026</summary>
+
+Original file · [vol_clock_readout.md](crypto-trader-skills/research/new-strategies/vol_clock_readout.md)
+
+The 06:35 UTC supplementary clock established publication-before-callback ordering for **591 of 1,217** native market marks. The original entry-only clock established 120 on the identical mark set. All 120 retained their status, and 471 additional packets gained support. The remaining 626 packets fell outside the verified prefix after the clock worker stopped. No trade qualified at 06:35 because XRP's source candle volume was below the existing minimum. These counts measure conditional time ordering, independently of fills, costs and the other strategy gates.
+
+| 06:35 fixed-window mark stream | Received | Original ordered | Prior-minute ordered | Prior-minute unknown |
+|---|---:|---:|---:|---:|
+| BTC | 305 | 30 | 148 | 157 |
+| ETH | 304 | 30 | 148 | 156 |
+| SOL | 304 | 30 | 147 | 157 |
+| XRP | 304 | 30 | 148 | 156 |
+
+Google and Microsoft's measurements passed the two-provider checks in six rounds at 06:35:15, 06:36:15, 06:37:15, 06:38:15, 06:39:15 and 06:40:15 UTC (scheduled). The last committed heartbeat was 06:40:26.026577700 host UTC. The local worker recorded an error at 06:40:26.833979600. A complete temporary file was present beside the older committed checkpoint, and a reader had opened the checkpoint in the same second. That evidence is consistent with a Windows file-replacement collision. The exception text was unavailable, so the cause is unverified. The final five scheduled rounds are explicitly missing. The recovered public file records both available hashes and uses the last committed heartbeat as its hard coverage limit.
+
+The original two-slot worker was already terminal before 07:05. The original 07:05 cohort therefore has 11 missing rounds. The prospective 07:05 replacement has its own registration, worker, evidence and output. Its first round is scheduled at 07:05:15 UTC. It writes each record to a separate immutable filename with a private single-use lease. To stop at the usage reserve, verify the current PID/program against the replacement lease and run `python -B vol_clock_replacement.py stop <verified-pid>`. After terminal status, run `python -B vol_clock_replacement.py seal` followed by `python -B vol_clock_coverage.py 1796281500 --replacement --publish` when the original native mark archive is ready. A separate test verified that on the scratch volume an open reader of a prior record cannot block publication to new filenames.
+
+Replay the 06:35 evidence with `python -B vol_clock_coverage.py 1796279700`; reproduction uses the portable public probes and unchanged native market archives. Causal conclusions assume both providers, exchange time, host wall clock and bounded drift describe the same timeline. Callback times have millisecond precision. Neither observing publication order nor observing a printed price proves an executable fill.
+
+</details>
+
+<details>
 <summary>Forward check of the ten-minute volatility gate</summary>
 
 Original file · [vol_forward_readout.md](crypto-trader-skills/research/new-strategies/vol_forward_readout.md)
@@ -4257,6 +4305,7 @@ This supplement follows BTC, ETH, SOL and XRP in that order. Each hypothetical s
 |---|---|---|---|
 | 06:05 | All short. Entry 06:05:38, deadline 06:15:38. Source/queue combination discovered after the outcome. | 300 marks per asset. All marks stayed between the candidate stop and target. Maximum callback interval across assets was 2.134s. The original clock range could not certify publication before callback for 262–264 marks per asset. | All four paths incomplete under the original rule. The profitable fixed endpoint is discovery only. |
 | 06:20 | All short was witnessed before queue opening. Entry 06:20:33, deadline 06:30:33. All four books had reported interruptions before deadline. | Positive evidence for stop excursions on **all four** assets. Largest callback gap 17.03–17.25s, with 248–251 mark timestamps per asset outside the timing proof. | First trigger, protected exit price, basket net and actual P&L are unknown. Each side also lacked the exact ten-minute displayed exit. |
+| 06:35 | Witnessed source abstained because the preceding XRP five-minute bar traded one contract, below three. Four eligible books appeared at 06:35:32, with displayed quotes available at 06:35:33 and 06:45:33. | The full recording contains 344/344/343/344 mark publications. There is no registered candidate side or protective bracket. | Same-clock all-long comparison only: −$2.570378280 after costs and −$2.9525674200 under stress. It is excluded from strategy win/loss counts. |
 
 #### 06:20 adverse excursion detail
 
@@ -4269,7 +4318,7 @@ This supplement follows BTC, ETH, SOL and XRP in that order. Each hypothetical s
 
 The counts describe repeated publications, not separate trades. No recorded mark reached a short target. The mark timestamp represents publication and does not date every input to Delta's index. A recorded callback gap describes the local observation, not the exchange's internal tick history. In this study a qualifying stop/target exit estimate would require an unambiguous first trigger, uninterrupted admissible marks throughout and sufficient executable displayed size at the one-second assumed delay. No private orders were submitted.
 
-The original methods and threshold results are in [the protective-path protocol](crypto-trader-skills/research/new-strategies/vol_queue_path_protocol.md), [06:05 results](crypto-trader-skills/research/new-strategies/vol_queue_path_1796277900_results.json.gz) and [06:20 results](crypto-trader-skills/research/new-strategies/vol_queue_path_1796278800_results.json.gz). The 06:35 and 07:05 prospective slots were registered before their source windows and are pending at this checkpoint.
+The original methods and threshold results are in [the protective-path protocol](crypto-trader-skills/research/new-strategies/vol_queue_path_protocol.md), [06:05 results](crypto-trader-skills/research/new-strategies/vol_queue_path_1796277900_results.json.gz) and [06:20 results](crypto-trader-skills/research/new-strategies/vol_queue_path_1796278800_results.json.gz). [06:35 results](crypto-trader-skills/research/new-strategies/vol_queue_path_1796279700_results.json.gz) and [native marks](crypto-trader-skills/research/new-strategies/vol_queue_path_1796279700_marks.json.gz) preserve that abstention. The 07:05 prospective slot remains pending at this checkpoint.
 
 </details>
 
@@ -4284,13 +4333,14 @@ The 06:05 UTC discovery pairs a previously recorded direction with an entry meth
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | [06:05:00](crypto-trader-skills/research/new-strategies/vol_queue_1796277900_results.json) | discovery | SSSS | 06:05:38 / 06:15:38 | +2.87880 | +0.50180 | +0.25515 | +2.12184 | +1.74336 |
 | [06:20:00](crypto-trader-skills/research/new-strategies/vol_queue_1796278800_results.json) | confirmation | SSSS | 06:20:33 / 06:30:33 | Unpriced | Unpriced | Unpriced | Unpriced | Unpriced |
-| 06:35:00 | Confirmation | Witness saved, pricing pending | — | — | — | — | — | — |
+| [06:35:00](crypto-trader-skills/research/new-strategies/vol_queue_1796279700_results.json) | confirmation | unknown | 06:35:33 / 06:45:33 | Unpriced | Unpriced | Unpriced | Unpriced | Unpriced |
 | 07:05:00 | Confirmation | Pending | — | — | — | — | — | — |
 
 Each price interval includes the relevant contract multipliers, three contracts per product, full quoted spread and estimated per-side expenses. For a missing or rejected basket the result remains unpriced. The base and stress columns retain observed-price uncertainty where applicable. Book data do not establish execution or an exchange-internal protective trigger.
 
 [Frozen rule](crypto-trader-skills/research/new-strategies/vol_queue_protocol.md) · [Source direction from completed candles](crypto-trader-skills/research/new-strategies/vol_forward_protocol.md) · [Four-book method](crypto-trader-skills/research/new-strategies/quote_queue_protocol.md) · [Discovery accounting](crypto-trader-skills/research/new-strategies/vol_queue_1796277900_costs.json)
 · [06:20:00 per-leg accounting](crypto-trader-skills/research/new-strategies/vol_queue_1796278800_costs.json)
+· [06:35:00 per-leg accounting](crypto-trader-skills/research/new-strategies/vol_queue_1796279700_costs.json)
 
 </details>
 
@@ -4873,6 +4923,23 @@ Before scoring, record the SHA-256 of the protocol, share it with the manager, a
 </details>
 
 <details>
+<summary>Does an external price move consistently precede the native mark?</summary>
+
+Original file · [lead_asymmetry_protocol.md](crypto-trader-skills/research/new-strategies/lead_asymmetry_protocol.md)
+
+Freeze this rule before calculating its event labels or returns. Earlier project studies tested absorption of Binance taker flow, external cross-coin residual propagation, and level differences between markets. This comparison asks whether the time order of movements between the same asset on Binance and Delta contains enough information to cover four-leg costs.
+
+Use the 720 scheduled UTC decisions at :05, :20, and :35 of each hour in each of November 11–20 and November 22–December 1, 2026. Both date blocks were used by other candidates; neither block was used to choose this candidate. No coefficient, threshold, window or sign is selected from a block's final outcomes. Fit anew only on data available before each decision, and report the two blocks separately.
+
+For each BTC, ETH, SOL and XRP pair, take 25 contiguous five-minute blocks ending one full minute before the decision, from Binance USD-M perpetual trade prices and Delta India demo mark prices. Require every minute on both feeds, strictly positive Binance quote volume, and positive open/close. Measure each five-minute log close/open return x on Binance and y on Delta. Fit two centered least-squares slopes over the first 24 blocks, each with 23 matched adjacent pairs. The forward slope regresses y[1:24] on x[0:23]; the time-reversed slope regresses y[0:23] on x[1:24]. Their difference projects out the past time-symmetric association. Forecast each leg's fractional movement as their difference times (newest x minus training mean of all 24 x observations). Neither slope uses the newest block. Abort on missing/degenerate data or a zero leg estimate. Positive gives long, negative gives short. The projection is dimensionless log movement treated as a first-order fractional return; no leverage multiplier or extension of predicted movement to a second five-minute block.
+
+Sum absolute forecast movements weighted by latest Delta marks times the fixed contractual quantities. Require projected gross strictly above 17.8 basis points on the whole basket (5.9 bp commission and 3 bp allowance per side). The 26.7 bp threshold is a reported stress comparison only. Also report the forecast distribution and an always-score sign-only mark diagnostic on every complete feature clock, separately from the rule. Mark diagnostics use open of native mark minute at decision and ten minutes later, applying actual turnover for both fee schedules. Compare with reversed signs and all long on identical complete marks.
+
+On rule-passing clocks use the preexisting lag_response.trial and original public product evidence for three contracts per leg, $136.80 fresh capital for each period, $10 planned risk per leg, $30 IST daily loss allowance, 80% margin usage, at most 5x leverage, 1% stop/2% target and ten-minute exit. Report account path and constant-start independent opportunities. Stop new account admissions after an unpriceable exit. Include controls only on paired observations; displayed candle and mark changes each describe different proxies and establish no account executions. Audit forecast calculation independently, check schedule, embargo, source files and matched cost arithmetic, retain missingness.
+
+</details>
+
+<details>
 <summary>Ledger directions with a recent basket-cost test</summary>
 
 Original file · [ledger_hypothesis_protocol.md](crypto-trader-skills/research/new-strategies/ledger_hypothesis_protocol.md)
@@ -4912,6 +4979,21 @@ Freeze before evaluating any market clock below. The accounting-day inversion ha
 Use all 21 native Delta five-minute trade candles ending no later than decision time. At each clock take the most recent completed candle's close divided by the previous twenty highs' maximum for each coin. Require four complete histories, positive prices, positive volume in all four last completed candles and unique minimum and maximum. Start each block with prior bars where available in the two existing ledger-hypothesis archives; missing evidence becomes an abstention. Short the weakest and hold the other three long. Specify matched controls in advance: short only the strongest; all long. Use the original side-aware, stand-alone $136.80, 5× maximum, 80% margin, $10 per-leg, $30 risk budget; 3 contracts each. Use one-minute Delta perpetual/mark data through ten minutes, marked 1% stop or 2% target with registered next-minute-trade handling, otherwise ten-minute deadline. At least three trade contracts in each observed entry/exit minute. Charge 5.9 bp fees plus 3 bp execution allowance per side and measure 1.5× cost stress. Count missing, vetoed and unresolved independently. Report only jointly priced protected baskets for the main direction comparison. Also evaluate one independent sequential candidate per block starting at $136.80 and using accumulated loss per India day, with suspension and terminal unknown after the first unknown exit.
 
 Also measure a complete-case directional diagnostic at identical ten-minute official mark opens independently of tradability or actual order admission. Report samples, wins, gross, summed fee/drag, net and stress separately for matched protected paths and, independently, matched marks. Do not equate marks, in-minute volume and executable fills. Existing archives were retrieved after market events and actual decision-time publication latency is unknown. Verify each archived input checksum and repeat ranks and aggregated payoffs. No trading or parameters selected after observing this replay.
+
+</details>
+
+<details>
+<summary>Ethereum lending liquidations before a four-coin Delta basket</summary>
+
+Original file · [lending_liquidation_protocol.md](crypto-trader-skills/research/new-strategies/lending_liquidation_protocol.md)
+
+Study the Ethereum mainnet Aave V3 pool's LiquidationCall logs for liquidations of WETH collateral against USDC or USDT debt. The event reports debt paid and collateral transferred. It does not establish that the collateral was subsequently sold. Test the hypothesis that recent large liquidations predict further downward movement in BTCUSD, ETHUSD, SOLUSD and XRPUSD. This is distinct from exchange derivatives liquidation prints. The four-market basket, fees and deadline come from trade1.xlsx research. No account order is authorized by this experiment. [Aave pool event](https://github.com/aave/aave-v3-core/blob/master/contracts/interfaces/IPool.sol) · [Ethereum market registry](https://github.com/aave-dao/aave-address-book/blob/main/src/AaveV3Ethereum.sol)
+
+Freeze before loading any liquidation-event sample or associated outcome. Register all 2,160 previously archived Delta decisions across July 11–20, August 11–20 and November 22–December 1, 2026 UTC, 72 per day at :05, :20 and :35. July is descriptive, the two later blocks are evaluated separately. Other studies have inspected the Delta prices from these dates. Inclusion depends only on the event, confirmation and the clock. For t, use log blocks timestamped in [t−1,200s, t−300s), whose twelfth subsequent canonical block has timestamp at or before t−60s. This models a confirmation delay; it is not an original receipt timestamp. Require at least 100,000 total USDC+USDT units of repaid debt among qualifying events. Both tokens have six decimals, and the denomination is nominal stablecoin units. Do not impute a USD peg price or classify borrowing/repayment as a market sale. An accepted event can contribute to different dashboard views but never twice in one signal. Missing chain evidence means unknown. Report unresolved windows separately.
+
+Capture public Ethereum RPC headers and log coverage for the complete block span around each period. Use the verified canonical Aave pool, event signature and indexed collateral/debt filters. De-duplicate by block hash and log index. Check receipt topic/ABI shape, removed flag, event block hash, timestamps and debt amounts. Verify log coverage independently on a second public RPC or from the publicly verifiable receipt logs; require both complete range results for the dual-provider designation. Range errors or provider pruning must be preserved and excluded from qualification. Archive compact ranges, sources, block numbers, timestamps, hashes, log index and debt/collateral amounts with public provenance. No wallet addresses or account credentials in repository extracts.
+
+Compare all-short signal against synchronized all-long and direction-reversed controls on matched clocks (here these two controls coincide). Reuse individual bracket and ten-minute Delta one-minute execution, 3 contracts per coin, max 5×, 80% cash margin, $136.80 starting cash, $10 per-leg planned risk, $30 daily loss cap and separate sequential accounts. Charge 5.9 bp fee and 3 bp execution allowance each side; cost stress multiplies both by 1.5. Assess each venue and held-out block separately, retain unknown exits, and report observed settled counts, actual modeled dollars, fees, losses and drawdown. Existing validation gates apply before any future demo trial.
 
 </details>
 
@@ -5733,6 +5815,17 @@ For the supplementary method require monotonic host timestamps and a prior heart
 </details>
 
 <details>
+<summary>Prospective replacement clock cohort for 07:05 UTC only</summary>
+
+Original file · [vol_clock_replacement_protocol.md](crypto-trader-skills/research/new-strategies/vol_clock_replacement_protocol.md)
+
+Registered after the original two-slot process had already terminated at 06:40:26 UTC, and before the 07:05 window or any of its scheduled measurements. Preserve the original unobserved 07:05 clock cohort as missing. Produce separately named evidence and results for a new 07:05-only cohort. Do not repeat or extend the completed portion of 06:35.
+
+Retain every scientific decision from vol_clock_protocol.md, its fixed two providers, eleven rounds at slot-relative +15,+75,...,+615 seconds, +2-second launch allowance, prior-only 500 ppm method, heartbeat continuity and the exact primary and conditional mark populations. A new bounded process writes one exclusive file per heartbeat/round, never replacing a sample under concurrent inspection. A single-use private lease prohibits duplicate launches. An interrupted write or missing scheduled round remains missing. At a quota stop preserve observed evidence; the supervisor can stop via a token-bound signal or an identified process if necessary. No new exchange socket and no account access. No replacement may retroactively qualify the original experiment.
+
+</details>
+
+<details>
 <summary>Prospective volatility gate on native testnet bid and ask</summary>
 
 Original file · [vol_forward_protocol.md](crypto-trader-skills/research/new-strategies/vol_forward_protocol.md)
@@ -5799,7 +5892,7 @@ Select the first four eligible native books on the predeclared UTC grid +30 thro
 Neeche har tracked public research file ki entry hai. Ek hi strategy ke source rule, script, tests aur results ko filename se milaya ja sakta hai. Badi raw files, private account journals aur credentials local rehte hain.
 
 <details>
-<summary>Implementation and verification (335 files)</summary>
+<summary>Implementation and verification (342 files)</summary>
 
 - [absorption.py](crypto-trader-skills/research/new-strategies/absorption.py)
 - [abstention_books.py](crypto-trader-skills/research/new-strategies/abstention_books.py)
@@ -5933,12 +6026,16 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [lag_direction.py](crypto-trader-skills/research/new-strategies/lag_direction.py)
 - [lag_response.py](crypto-trader-skills/research/new-strategies/lag_response.py)
 - [lag_response_check.py](crypto-trader-skills/research/new-strategies/lag_response_check.py)
+- [lead_asymmetry.py](crypto-trader-skills/research/new-strategies/lead_asymmetry.py)
+- [lead_asymmetry_checks.py](crypto-trader-skills/research/new-strategies/lead_asymmetry_checks.py)
 - [ledger_hypothesis.py](crypto-trader-skills/research/new-strategies/ledger_hypothesis.py)
 - [ledger_hypothesis_checks.py](crypto-trader-skills/research/new-strategies/ledger_hypothesis_checks.py)
 - [ledger_polarity.py](crypto-trader-skills/research/new-strategies/ledger_polarity.py)
 - [ledger_polarity_checks.py](crypto-trader-skills/research/new-strategies/ledger_polarity_checks.py)
 - [ledger_polarity_transfer.py](crypto-trader-skills/research/new-strategies/ledger_polarity_transfer.py)
 - [ledger_polarity_transfer_checks.py](crypto-trader-skills/research/new-strategies/ledger_polarity_transfer_checks.py)
+- [lending_liquidation_archive.py](crypto-trader-skills/research/new-strategies/lending_liquidation_archive.py)
+- [lending_liquidation_capture.py](crypto-trader-skills/research/new-strategies/lending_liquidation_capture.py)
 - [liquidation_joint.py](crypto-trader-skills/research/new-strategies/liquidation_joint.py)
 - [liquidation_joint_checks.py](crypto-trader-skills/research/new-strategies/liquidation_joint_checks.py)
 - [liquidation_second.py](crypto-trader-skills/research/new-strategies/liquidation_second.py)
@@ -6124,6 +6221,9 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [vol_clock_capture.py](crypto-trader-skills/research/new-strategies/vol_clock_capture.py)
 - [vol_clock_checks.py](crypto-trader-skills/research/new-strategies/vol_clock_checks.py)
 - [vol_clock_coverage.py](crypto-trader-skills/research/new-strategies/vol_clock_coverage.py)
+- [vol_clock_recovery.py](crypto-trader-skills/research/new-strategies/vol_clock_recovery.py)
+- [vol_clock_replacement.py](crypto-trader-skills/research/new-strategies/vol_clock_replacement.py)
+- [vol_clock_replay.py](crypto-trader-skills/research/new-strategies/vol_clock_replay.py)
 - [vol_forward.py](crypto-trader-skills/research/new-strategies/vol_forward.py)
 - [vol_forward_checks.py](crypto-trader-skills/research/new-strategies/vol_forward_checks.py)
 - [vol_native_history.py](crypto-trader-skills/research/new-strategies/vol_native_history.py)
@@ -6140,7 +6240,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Registered schedules, public observations and results (327 files)</summary>
+<summary>Registered schedules, public observations and results (341 files)</summary>
 
 - [.gitattributes](crypto-trader-skills/research/new-strategies/.gitattributes)
 - [abstention_inputs.json.gz](crypto-trader-skills/research/new-strategies/abstention_inputs.json.gz)
@@ -6270,11 +6370,15 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [lag_direction_results.json](crypto-trader-skills/research/new-strategies/lag_direction_results.json)
 - [lag_response_inputs.json.gz](crypto-trader-skills/research/new-strategies/lag_response_inputs.json.gz)
 - [lag_response_results.json](crypto-trader-skills/research/new-strategies/lag_response_results.json)
+- [lead_asymmetry_inputs.json.gz](crypto-trader-skills/research/new-strategies/lead_asymmetry_inputs.json.gz)
+- [lead_asymmetry_results.json.gz](crypto-trader-skills/research/new-strategies/lead_asymmetry_results.json.gz)
+- [lead_asymmetry_summary.json](crypto-trader-skills/research/new-strategies/lead_asymmetry_summary.json)
 - [ledger_hypothesis_market.json.gz](crypto-trader-skills/research/new-strategies/ledger_hypothesis_market.json.gz)
 - [ledger_hypothesis_registration.json](crypto-trader-skills/research/new-strategies/ledger_hypothesis_registration.json)
 - [ledger_hypothesis_results.json](crypto-trader-skills/research/new-strategies/ledger_hypothesis_results.json)
 - [ledger_polarity_results.json](crypto-trader-skills/research/new-strategies/ledger_polarity_results.json)
 - [ledger_polarity_transfer_results.json.gz](crypto-trader-skills/research/new-strategies/ledger_polarity_transfer_results.json.gz)
+- [lending_liquidation_events.json.gz](crypto-trader-skills/research/new-strategies/lending_liquidation_events.json.gz)
 - [liquidation-first.json](crypto-trader-skills/research/new-strategies/liquidation-first.json)
 - [liquidation_second.json](crypto-trader-skills/research/new-strategies/liquidation_second.json)
 - [mark_book_window_1796276100_marks.json.gz](crypto-trader-skills/research/new-strategies/mark_book_window_1796276100_marks.json.gz)
@@ -6453,7 +6557,11 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [treasury_demand_xml.json.gz](crypto-trader-skills/research/new-strategies/treasury_demand_xml.json.gz)
 - [trend_room_results.json.gz](crypto-trader-skills/research/new-strategies/trend_room_results.json.gz)
 - [vol_budget_results.json](crypto-trader-skills/research/new-strategies/vol_budget_results.json)
+- [vol_clock_1796279700_coverage.json](crypto-trader-skills/research/new-strategies/vol_clock_1796279700_coverage.json)
+- [vol_clock_1796279700_probes.json](crypto-trader-skills/research/new-strategies/vol_clock_1796279700_probes.json)
+- [vol_clock_1796281500_missing.json](crypto-trader-skills/research/new-strategies/vol_clock_1796281500_missing.json)
 - [vol_clock_registration.json](crypto-trader-skills/research/new-strategies/vol_clock_registration.json)
+- [vol_clock_replacement_registration.json](crypto-trader-skills/research/new-strategies/vol_clock_replacement_registration.json)
 - [vol_forward_inputs.json.gz](crypto-trader-skills/research/new-strategies/vol_forward_inputs.json.gz)
 - [vol_forward_registration.json](crypto-trader-skills/research/new-strategies/vol_forward_registration.json)
 - [vol_forward_results.json](crypto-trader-skills/research/new-strategies/vol_forward_results.json)
@@ -6465,15 +6573,21 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [vol_queue_1796278800_costs.json](crypto-trader-skills/research/new-strategies/vol_queue_1796278800_costs.json)
 - [vol_queue_1796278800_results.json](crypto-trader-skills/research/new-strategies/vol_queue_1796278800_results.json)
 - [vol_queue_1796278800_witness.json](crypto-trader-skills/research/new-strategies/vol_queue_1796278800_witness.json)
+- [vol_queue_1796279700_books.json](crypto-trader-skills/research/new-strategies/vol_queue_1796279700_books.json)
+- [vol_queue_1796279700_costs.json](crypto-trader-skills/research/new-strategies/vol_queue_1796279700_costs.json)
+- [vol_queue_1796279700_native.json.gz](crypto-trader-skills/research/new-strategies/vol_queue_1796279700_native.json.gz)
+- [vol_queue_1796279700_results.json](crypto-trader-skills/research/new-strategies/vol_queue_1796279700_results.json)
 - [vol_queue_1796279700_witness.json](crypto-trader-skills/research/new-strategies/vol_queue_1796279700_witness.json)
 - [vol_queue_path_1796277900_results.json.gz](crypto-trader-skills/research/new-strategies/vol_queue_path_1796277900_results.json.gz)
 - [vol_queue_path_1796278800_results.json.gz](crypto-trader-skills/research/new-strategies/vol_queue_path_1796278800_results.json.gz)
+- [vol_queue_path_1796279700_marks.json.gz](crypto-trader-skills/research/new-strategies/vol_queue_path_1796279700_marks.json.gz)
+- [vol_queue_path_1796279700_results.json.gz](crypto-trader-skills/research/new-strategies/vol_queue_path_1796279700_results.json.gz)
 - [win-uncertainty.json](crypto-trader-skills/research/new-strategies/win-uncertainty.json)
 
 </details>
 
 <details>
-<summary>Research notes (230 files)</summary>
+<summary>Research notes (235 files)</summary>
 
 - [abstention_protocol.md](crypto-trader-skills/research/new-strategies/abstention_protocol.md)
 - [account_edge_protocol.md](crypto-trader-skills/research/new-strategies/account_edge_protocol.md)
@@ -6561,11 +6675,14 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [lag_direction_readout.md](crypto-trader-skills/research/new-strategies/lag_direction_readout.md)
 - [lag_response_protocol.md](crypto-trader-skills/research/new-strategies/lag_response_protocol.md)
 - [lag_response_readout.md](crypto-trader-skills/research/new-strategies/lag_response_readout.md)
+- [lead_asymmetry_protocol.md](crypto-trader-skills/research/new-strategies/lead_asymmetry_protocol.md)
+- [lead_asymmetry_readout.md](crypto-trader-skills/research/new-strategies/lead_asymmetry_readout.md)
 - [ledger_hypothesis_protocol.md](crypto-trader-skills/research/new-strategies/ledger_hypothesis_protocol.md)
 - [ledger_hypothesis_readout.md](crypto-trader-skills/research/new-strategies/ledger_hypothesis_readout.md)
 - [ledger_polarity_protocol.md](crypto-trader-skills/research/new-strategies/ledger_polarity_protocol.md)
 - [ledger_polarity_readout.md](crypto-trader-skills/research/new-strategies/ledger_polarity_readout.md)
 - [ledger_polarity_transfer_protocol.md](crypto-trader-skills/research/new-strategies/ledger_polarity_transfer_protocol.md)
+- [lending_liquidation_protocol.md](crypto-trader-skills/research/new-strategies/lending_liquidation_protocol.md)
 - [liquidation-observer.md](crypto-trader-skills/research/new-strategies/liquidation-observer.md)
 - [liquidation_second_protocol.md](crypto-trader-skills/research/new-strategies/liquidation_second_protocol.md)
 - [mark_book_window_protocol.md](crypto-trader-skills/research/new-strategies/mark_book_window_protocol.md)
@@ -6697,6 +6814,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [vol_budget_readout.md](crypto-trader-skills/research/new-strategies/vol_budget_readout.md)
 - [vol_clock_operations.md](crypto-trader-skills/research/new-strategies/vol_clock_operations.md)
 - [vol_clock_protocol.md](crypto-trader-skills/research/new-strategies/vol_clock_protocol.md)
+- [vol_clock_readout.md](crypto-trader-skills/research/new-strategies/vol_clock_readout.md)
+- [vol_clock_replacement_protocol.md](crypto-trader-skills/research/new-strategies/vol_clock_replacement_protocol.md)
 - [vol_forward_protocol.md](crypto-trader-skills/research/new-strategies/vol_forward_protocol.md)
 - [vol_forward_readout.md](crypto-trader-skills/research/new-strategies/vol_forward_readout.md)
 - [vol_native_history_protocol.md](crypto-trader-skills/research/new-strategies/vol_native_history_protocol.md)
@@ -6719,8 +6838,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 
 Tracked research code, public results, workbook sources aur workbook audit ke staged Git versions ka combined fingerprint. Kisi tracked source ke content mein change par journal refresh hota hai.
 
-<!-- strategy-evidence-sha256: 5f221157b1359da8ecc3cf3b7ae6ac4c162f93e77e0b330a8ffee0b3dd60e93a -->
-SHA-256 · `5f221157b1359da8ecc3cf3b7ae6ac4c162f93e77e0b330a8ffee0b3dd60e93a`
+<!-- strategy-evidence-sha256: c7e053e5acd23aef333e4300aa189dad39f4493719448fc2468f7e5fed261448 -->
+SHA-256 · `c7e053e5acd23aef333e4300aa189dad39f4493719448fc2468f7e5fed261448`
 
 ### Workbook fingerprints
 
@@ -6730,4 +6849,4 @@ In versions se results dobara match kiye ja sakte hain.
 |---|---|
 | [stratergies.xlsx](crypto-trader-skills/outputs/01a1df70-6789-76b0-9431-f0c905a7987a/stratergies.xlsx) | `01e035a2dcba1a23ca2d25c987faa98eb0d708b68dc3ca419d332889f0cfe8be` |
 | [trade1.xlsx](crypto-trader-skills/outputs/01a1df70-6789-76b0-9431-f0c905a7987a/trade1.xlsx) | `e929537728f08b5dfd7ada145cb994a7d42ed86cd642573d0cc6f4ac791c4bba` |
-| [strategy-research.xlsx](crypto-trader-skills/research/new-strategies/strategy-research.xlsx) | `24c2ceb0f714f3f0c6217a51fb9cada2557a1dbed362fa4022367244b4c20f9d` |
+| [strategy-research.xlsx](crypto-trader-skills/research/new-strategies/strategy-research.xlsx) | `5415d5d21f9af338a5e52380e64803990e6cedd40a66ce678c8d22f684b55dd0` |

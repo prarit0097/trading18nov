@@ -81,7 +81,7 @@ def prepared(record,anchor):
         start,end=rd["begin"],rd["finish"]
         # Missing or never-finished attempts are not silently carried beyond their completion deadline.
         # The finite collector submits each registered round once; on early terminal there is no forward projection.
-        if record["terminal"]!="fixed_deadline" and record["finish"][0]<=local:return None
+        if record.get("terminal") in ("quota_or_owner_stop","interrupted_collector") and record["finish"][0]<=local:return None
         first=bisect_left(times,start[0]);last=bisect_left(times,local)
         if not last or local-times[last-1]>=3*10**9:return None
         samples=sorted([start,end,*beats[first:last]],key=lambda a:a[0])
@@ -109,14 +109,19 @@ def compare(rows,first,minute):
     return dict(received=len(rows),entry_only=old,minute_prior=new,transition=transition)
 
 
-def result(slot):
+def result(slot, replacement=False):
     reg=registration();assert slot in SCHEDULE
-    ntp=ROOT/f"vol_clock_{slot}_probes.json"
+    prefix="vol_clock_replacement" if replacement else "vol_clock"
+    ntp=ROOT/f"{prefix}_{slot}_probes.json"
     marks_file=stem(slot);path_file=ROOT/f"vol_queue_path_{slot}_results.json.gz"
     book_file=ROOT/f"quote_queue_{slot}.json.gz"
     if not book_file.exists():book_file=ROOT/f"vol_queue_{slot}_native.json.gz"
     n=loaded(ntp);marks=loaded(marks_file);book=loaded(book_file);path=loaded(path_file)
-    assert n["source"]==reg["identity"] and n["registered"]==reg["registered"] and n["slot"]==slot==book["run"]["slot"]==path["slot"]
+    if replacement:
+        from vol_clock_replacement import SLOT, REG, registry
+        assert slot==SLOT and n["registered"]==registry()["registered"] and n["replacement_registration"]==sha(REG)
+    else:assert n["registered"]==reg["registered"] and "replacement_registration" not in n
+    assert n["source"]==reg["identity"] and n["slot"]==slot==book["run"]["slot"]==path["slot"]
     assert path["book_sha256"]==sha(book_file) and path["marks_sha256"]==sha(marks_file)
     assert [x["sha256"] for x in book["recorder"]["chunks"]]==marks["chunk_hashes"]
     allmarks=marks["marks"];assert len({r["observation_seq"] for r in allmarks})==len(allmarks)
@@ -147,7 +152,10 @@ def result(slot):
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser();parser.add_argument("slot",type=int);parser.add_argument("--publish",action="store_true")
-    args=parser.parse_args();value=result(args.slot);dest=ROOT/f"vol_clock_{args.slot}_coverage.json"
+    parser.add_argument("--replacement",action="store_true",help="Score the separate 07:05-only registered cohort")
+    args=parser.parse_args();value=result(args.slot,args.replacement)
+    prefix="vol_clock_replacement" if args.replacement else "vol_clock"
+    dest=ROOT/f"{prefix}_{args.slot}_coverage.json"
     if args.publish and not dest.exists():
         with dest.open("x",encoding="utf8",newline="\n") as f:json.dump(value,f,sort_keys=True,indent=2);f.write("\n")
     if dest.exists():assert loaded(dest)==value

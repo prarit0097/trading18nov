@@ -224,3 +224,7 @@ The 06:20 pre-entry signal selected four shorts. During the ten-minute hold all 
 ### December 3, 06:41 UTC
 
 BTC round-price rejection produced 47 signals in its August and November evaluation blocks. The production minute model settled 40 standalone baskets, with 10 net wins, +$6.64 gross and −$25.67 after costs. Demo candles priced only three, all losses. Independent reconstruction checked both price grids and all 72 portfolio paths. Exclude this rule from demo enrollment. [Source and results](round_price_readout.md)
+
+### December 3, 06:49 UTC
+
+Of 1,432 complete two-venue forecasts at 1,440 clocks, only three forecast moves cleared estimated costs and each later mark endpoint lost net. The sole modeled fill basket lost $28.47 but the ETH exact deadline lacked three visible volume units. The new research workbook tab preserves prior worksheets. The 06:35 public confirmation abstained; the matched all-long quote comparison was −$2.57038, with no strategy P&L. The clock supplement covered six before its recorder stopped and preserves five missing probes. The replacement 07:05 timing registration is independent. Original historical RPC results for the Aave liquidation hypothesis contain 54 incomplete ranges at each provider; an indexed public archive and independent verifier are in progress. [Two-venue return evidence](lead_asymmetry_readout.md) · [Timing evidence](vol_clock_readout.md) · [Lending liquidation rule](lending_liquidation_protocol.md)

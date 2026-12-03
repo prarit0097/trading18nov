@@ -1,0 +1,5 @@
+# Prospective replacement clock cohort for 07:05 UTC only
+
+Registered after the original two-slot process had already terminated at 06:40:26 UTC, and before the 07:05 window or any of its scheduled measurements. Preserve the original unobserved 07:05 clock cohort as missing. Produce separately named evidence and results for a new 07:05-only cohort. Do not repeat or extend the completed portion of 06:35.
+
+Retain every scientific decision from vol_clock_protocol.md, its fixed two providers, eleven rounds at slot-relative +15,+75,...,+615 seconds, +2-second launch allowance, prior-only 500 ppm method, heartbeat continuity and the exact primary and conditional mark populations. A new bounded process writes one exclusive file per heartbeat/round, never replacing a sample under concurrent inspection. A single-use private lease prohibits duplicate launches. An interrupted write or missing scheduled round remains missing. At a quota stop preserve observed evidence; the supervisor can stop via a token-bound signal or an identified process if necessary. No new exchange socket and no account access. No replacement may retroactively qualify the original experiment.
