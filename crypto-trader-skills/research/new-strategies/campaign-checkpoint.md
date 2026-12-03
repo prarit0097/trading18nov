@@ -1,5 +1,9 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · Feasible movement upper bound on distinct clocks
+
+The [cost-room diagnostic](census_clock_room_readout.md) deduplicated 870 source opportunities to 678 market/minute clocks. Of 573 priced on both references, only 164 could clear modeled stressed costs on demo even given the realized direction in advance. Only 138 could clear on both with the same profitable direction. This resolves why gross directional accuracy can look reasonable while very few ten-minute opportunities survive costs. These data motivate forecasting sufficient movement before estimating its direction. No execution admission is inferred from this replay.
+
 ## December 4 · Order-book snapshot replay and portable first decision
 
 The [portable first witness](sweep_depletion_first_witness.json.gz) preserves the original protocol bytes, two observed ladders, independent clock calibration and the sealed decision. The [separate ladder verifier](root_depth_first_audit.py) confirmed all four negative cost projections and the DOGE data gap, and verified that the seal preceded entry by at least 8.318 seconds. The scheduled ten-minute endpoint had not occurred at this checkpoint.
