@@ -3,6 +3,7 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from hashlib import sha256
+import gzip
 import json
 from pathlib import Path
 import time
@@ -18,6 +19,7 @@ OUT=ROOT/"event_lending_chain.json.gz"
 CACHE=Path("F:/Trade-research-scratch/event-lending-source")
 INDEX="https://api.routescan.io/v2/network/mainnet/evm/1/etherscan/api"
 DRPC="https://eth.drpc.org"
+SPEC="d9c05e7deab86bd14cde0737aa46a9f7710a3b4f57032483a8483f975ddf6e66"
 PERIODS=(("september","2026-09-01","2026-10-01"),("october","2026-10-01","2026-11-01"))
 ADDRESS_TOPICS={padded(ASSETS[s]):s for s in ("USDC","USDT")}
 
@@ -59,12 +61,27 @@ def listing(task):
             if source=="mev":assert l["removed"] is False
         return [(dict(start=a,end=b,count=len(records),sha256=digest),records)]
     except (ValueError,KeyError,AssertionError,requests.RequestException) as e:
-        return [(dict(start=a,end=b,error=type(e).__name__+" "+str(e)[:160]),[])]
+        error=type(e).__name__+" "+str(e)[:160]
+        (CACHE/("retry_"+hashof([source,a,b])+".json")).write_bytes(canonical(dict(start=a,end=b,source=source,error=error)))
+        return [(dict(start=a,end=b,error=error),[])]
 
 
 def full_listing(source,left,right):
     width=4000 if source=="mev" else 16000
     tasks=[(source,a,min(a+width-1,right)) for a in range(left,right+1,width)]
+    # Previously failed wide requests are re-read as four smaller continuous ranges.
+    if OUT.exists():
+        blocks=json.loads(gzip.decompress(OUT.read_bytes()))["blocks"].values()
+        saved,=[v["ranges"][source] for v in blocks if v["first"]["at"]["n"]==left]
+        tasks=[(source,p["start"],p["end"]) for p in saved]
+    else:
+        prior_errors={r["start"] for file in CACHE.glob("*_coverage_gaps.json")
+                      for r in json.loads(file.read_bytes()).get(source,[])}
+        tasks=[]
+        for a in range(left,right+1,width):
+            b=min(a+width-1,right)
+            stride=1000 if a in prior_errors else width
+            tasks.extend((source,x,min(x+stride-1,b)) for x in range(a,b+1,stride))
     with ThreadPoolExecutor(3) as pool:pages=[pair for sub in pool.map(listing,tasks) for pair in sub]
     docs=[p[0] for p in pages];assert docs[0]["start"]==left and docs[-1]["end"]==right
     assert all(a["end"]+1==b["start"] for a,b in zip(docs,docs[1:]))
@@ -97,14 +114,28 @@ def corroborate(log):
 
 def period(name,start,end,bound,final):
     lo,hi=stamp(start),stamp(end)
-    first,last=bound.bound(lo-3600,final),bound.bound(hi,final)
+    prefix=lo-3600
+    # Earliest confirmation for an enrolled entry is lo-120. The preceding
+    # 900-second sum excludes events at or before lo-1020.
+    earliest=lo-1020
+    while True:
+        first=bound.bound(prefix,final)
+        last_omitted=first["before"]
+        latest_confirmation=bound.header(last_omitted["n"]+12)
+        independent=rpc(MEV,"eth_getBlockByNumber",[hex(latest_confirmation["n"]),False])
+        assert independent["hash"]==latest_confirmation["hash"] and int(independent["timestamp"],16)==latest_confirmation["ts"]
+        if latest_confirmation["ts"]<=earliest:break
+        prefix-=3600
+    last=bound.bound(hi,final)
     left,right=first["at"]["n"],last["before"]["n"]
     with ThreadPoolExecutor(2) as pool:
         both=dict(zip(("mev","routescan"),pool.map(lambda s: full_listing(s,left,right),("mev","routescan"))))
     pages={k:v[0] for k,v in both.items()}
     failed={s:[p for p in d if "error" in p] for s,d in pages.items()}
     for s,rs in failed.items():
-        if rs:raise ValueError(f"{name} {s} incomplete. Missing pages {rs}")
+        if rs:
+            (CACHE/(name+"_coverage_gaps.json")).write_bytes(canonical(failed))
+            raise ValueError(f"{name} {s} incomplete. Missing pages {rs}")
     raw=both["mev"][1];indexed=both["routescan"][1]
     assert raw.keys()==indexed.keys()
     ids=set()
@@ -114,8 +145,10 @@ def period(name,start,end,bound,final):
     selected=[v for k,v in sorted(raw.items()) if v["topics"][1]==padded(ASSETS["WETH"]) and v["topics"][2] in ADDRESS_TOPICS]
     with ThreadPoolExecutor(3) as pool:events=list(pool.map(corroborate,selected))
     for e in events:
-        assert lo-3600<=e["at"]<hi and e["at"]==int(indexed[(e["block"],e["index"],e["transaction"])]["timeStamp"],16)
-    result=dict(first=first,last=last,collection_start=lo-3600,period_start=lo,period_end=hi,
+        assert prefix<=e["at"]<hi and e["at"]==int(indexed[(e["block"],e["index"],e["transaction"])]["timeStamp"],16)
+    result=dict(first=first,last=last,collection_start=prefix,period_start=lo,period_end=hi,
+             prefix_proof=dict(last_omitted=last_omitted,latest_omitted_confirmation=latest_confirmation,
+                               earliest_relevant_exclusive=earliest),
              ranges=pages,all_logs=len(raw),nonqualifying_assets=len(raw)-len(events),events=events)
     (CACHE/(name+"_verified.json")).write_bytes(canonical(result))
     print(name,"range counts",[(s,len(d)) for s,d in pages.items()],"all events",len(raw),
@@ -134,8 +167,44 @@ def main():
              pool=POOL,signature=TOPIC,token_decimals={"WETH":18,"USDC":6,"USDT":6},blocks={})
     for label,start,end in PERIODS:
         out["blocks"][label]=period(label,start,end,bound,final)
-    save(OUT,out);print(OUT.name,sha256(OUT.read_bytes()).hexdigest(),flush=True)
+    save(OUT,out)
+    verify_manifest()
+
+
+def verify_manifest():
+    """Independently reopen the published source pack and summarize its complete range coverage."""
+    source=json.loads(gzip.decompress(OUT.read_bytes()));assert source["protocol"]==SPEC
+    summary={}
+    for name,_,_ in PERIODS:
+        record=source["blocks"][name];lo,hi=record["first"]["at"]["n"],record["last"]["before"]["n"]
+        for boundary in ("first","last"):
+            prev,nxt=record[boundary]["before"],record[boundary]["at"]
+            assert nxt["n"]==prev["n"]+1 and nxt["parent"]==prev["hash"] and prev["ts"]<nxt["ts"]
+        for src,pages in record["ranges"].items():
+            assert all(a["end"]+1==b["start"] for a,b in zip(pages,pages[1:]))
+            assert pages[0]["start"]==lo and pages[-1]["end"]==hi
+            assert sum(p["count"] for p in pages)==record["all_logs"]
+            assert all(len(p["sha256"])==64 and "error" not in p for p in pages)
+        events=record["events"];proof=record["prefix_proof"]
+        assert len(events)==len({(e["block_hash"],e["index"]) for e in events})
+        assert record["nonqualifying_assets"]+len(events)==record["all_logs"]
+        assert all(lo<=e["block"]<=hi and e["confirmed"]>e["at"] and e["asset"] in ("USDC","USDT") for e in events)
+        assert proof["last_omitted"]["n"]==lo-1 and proof["latest_omitted_confirmation"]["n"]==lo+11
+        headroom=proof["earliest_relevant_exclusive"]-proof["latest_omitted_confirmation"]["ts"];assert headroom>=0
+        summary[name]=dict(blocks_inclusive=[lo,hi],range_counts={s:len(v) for s,v in record["ranges"].items()},
+                           total_liquidations=record["all_logs"],selected_asset_events=len(events),
+                           accounting={s:sum(e["debt"] for e in events if e["asset"]==s) for s in ("USDC","USDT")},
+                           receipt_validated_events=len(events),unique_receipts=len({e["transaction"] for e in events}),
+                           prefix_clearance_seconds=headroom,coverage_gaps=0,
+                           event_sha256=hashof(events),public_range_sha256=hashof(record["ranges"]))
+    manifest=dict(protocol_sha256=SPEC,archive_sha256=sha256(OUT.read_bytes()).hexdigest(),sources=source["sources"],blocks=summary)
+    target=ROOT/"event_lending_chain_manifest.json";data=json.dumps(manifest,sort_keys=True,indent=2)+"\n"
+    if target.exists():assert json.loads(target.read_bytes())==manifest
+    else:target.write_text(data,encoding="utf-8")
+    print(OUT.name,manifest["archive_sha256"],flush=True)
 
 
 if __name__=="__main__":
-    main()
+    import sys
+    if "--verify" in sys.argv:verify_manifest()
+    else:main()

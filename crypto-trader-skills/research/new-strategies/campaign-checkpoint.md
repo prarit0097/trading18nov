@@ -1,5 +1,9 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## Resumed on December 3, 13:32 UTC
+
+Testnet inventory at resume was flat and order-free. The weekly quota returned 100% remaining at resume; the five-hour bucket was unavailable. The owner reserve remains 15% in either reported window. The September–October event-driven study matched all 341 pooled Ethereum liquidations on two archive sources and checked all 115 relevant event receipts. The five threshold crossings happened on four dates; no candidate or reverse basket could be admitted on either venue. The smallest observable five-times margin was $116.18 against $109.44 available in the registered simulation. Undefined trade win rate. The next original NY R6 handoff can open at 14:25 UTC. Public observers resumed without retroactive receipt generation for missed market observations. Four development mark-to-book decisions lacked a joint executable book. New prospective market comparisons are registered at 13:45 and 14:05 UTC. Verified strategies **0/3**. [Event results](event_lending_model_readout.md) · [R6 schedule and attendance](r6_ny_handoff.md) · [Prospective mark study](mark_convergence_protocol.md)
+
 ## Paused by the owner on December 3 at 06:55 UTC
 
 All research workers and scheduled launchers stopped by 06:56:24 UTC. A subsequent authenticated read of Delta India testnet showed zero open positions and zero pending/open orders. No account order or new trading return belongs to this checkpoint. Current validated strategies **0 of 3**.

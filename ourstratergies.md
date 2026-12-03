@@ -2,7 +2,11 @@
 
 **Maqsad:** `stratergies.xlsx` ke historical tests aur `trade1.xlsx` ke actual demo fills se teen naye trading rules banana, phir dekhna ki kya woh alag market periods mein fees, execution costs aur risk ke baad profit repeat kar sakte hain. Ab tak **0/3 strategies** ne yeh Delta demo par prove kiya hai. Market mein har private strategy ka pata lagana mumkin nahi hai. Isliye originality ka record hamare catalogue, dated rules aur implementation ke against hai.
 
-**Owner pause · 3 December 2026, 12:26 IST.** Goal paused hai. Teen mein se **0 strategies** Delta demo par fees ke baad repeatable profit ke liye qualify hui hain. Research agents, market observers aur scheduled launchers band hain. Pause ke baad authenticated Delta India demo check mein **0 open positions aur 0 open/pending orders** the. Naya trade record ya realized P&L nahi bana.
+**Resume · 3 December 2026, 13:42 UTC (19:12 IST).** Goal active hai. Nayi authenticated Delta demo check mein zero open positions aur zero pending/open orders the. September–October Aave test complete hua: do independent sources se 341 pool liquidation logs, 115 relevant events aur 5 unique funding-clear entry minutes verify hue. 5 signals mein koi poora four-coin basket trade nahi hua. Demo par 4 margin veto aur ek missing prior SOL minute tha; production par 5 margin veto the. Sabse kam observable required margin $116.18 tha, fees se pehle, jabki $136.80 capital ka margin budget $109.44 tha. Win rate undefined hai. **0/3 strategies verified.** [Event replay, cost aur coverage](crypto-trader-skills/research/new-strategies/event_lending_model_readout.md) · [Source manifest](crypto-trader-skills/research/new-strategies/event_lending_chain_manifest.json)
+
+Residual aur public book observers dobara chal rahe hain. Pause ke dauran miss hue clocks missing hain. Original registered New York R6 session mein pehla eligible UTC time 14:25 hai. Subah ke chaar native recordings ki fixed-time mark/book test mein ETH quote ki age ke kaaran chaaron markets ki entry ki price ek saath verify nahi hui. Do naye public observations 13:45 aur 14:05 ke liye advance mein register kiye gaye. Yeh actual fills nahi hain. [NY handoff](crypto-trader-skills/research/new-strategies/r6_ny_handoff.md) · [Mark/quote test](crypto-trader-skills/research/new-strategies/mark_convergence_protocol.md)
+
+**Previous owner pause · 3 December 2026, 12:26 IST.** Goal paused hai. Teen mein se **0 strategies** Delta demo par fees ke baad repeatable profit ke liye qualify hui hain. Research agents, market observers aur scheduled launchers band hain. Pause ke baad authenticated Delta India demo check mein **0 open positions aur 0 open/pending orders** the. Naya trade record ya realized P&L nahi bana.
 
 | Aakhri verified kaam | Kya pata chala | Source |
 |---|---|---|
@@ -321,6 +325,10 @@ Demo drawdown is the largest drop from peak cumulative net P&L including the zer
 <summary>Delta demo strategy research · 3 December 2026 IST</summary>
 
 Original file · [campaign-checkpoint.md](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md)
+
+#### Resumed on December 3, 13:32 UTC
+
+Testnet inventory at resume was flat and order-free. The weekly quota returned 100% remaining at resume; the five-hour bucket was unavailable. The owner reserve remains 15% in either reported window. The September–October event-driven study matched all 341 pooled Ethereum liquidations on two archive sources and checked all 115 relevant event receipts. The five threshold crossings happened on four dates; no candidate or reverse basket could be admitted on either venue. The smallest observable five-times margin was $116.18 against $109.44 available in the registered simulation. Undefined trade win rate. The next original NY R6 handoff can open at 14:25 UTC. Public observers resumed without retroactive receipt generation for missed market observations. Four development mark-to-book decisions lacked a joint executable book. New prospective market comparisons are registered at 13:45 and 14:05 UTC. Verified strategies **0/3**. [Event results](crypto-trader-skills/research/new-strategies/event_lending_model_readout.md) · [R6 schedule and attendance](crypto-trader-skills/research/new-strategies/r6_ny_handoff.md) · [Prospective mark study](crypto-trader-skills/research/new-strategies/mark_convergence_protocol.md)
 
 #### Paused by the owner on December 3 at 06:55 UTC
 
@@ -1311,6 +1319,40 @@ Eight consecutive reads of Bybit's public REST clock yielded an intersecting ser
 Both registered recorders reached their time limits on December 2, 2026. The frozen decision window ran from just after 21:16:00.000 through 22:27:43.592 UTC. It contained **290 liquidation items and zero qualifying cross-coin proposals**. BTC contributed 150 items, ETH 67, SOL 41 and XRP 32. One ETH long-liquidation item passed the timing checks. For 287 items the publication clock was ahead of local receipt. Two more had both event and publication clocks ahead of receipt and failed the earlier acknowledged-coverage check. With only one accepted item, no two different coins could meet the rule in a common 60-second interval. The margin and execution checks consequently received zero baskets. Modeled entries, open exposures, closes and submitted orders all totaled zero. Win rate, net per basket and drawdown from trades are unavailable. This recording measures signal availability in one roughly 72-minute window. [Final item-level replay](crypto-trader-skills/research/new-strategies/event_clock-final.json)
 
 An independent pass verified compressed and expanded chunk hashes, row counts and contiguous local sequence numbers over all 19 Bybit chunks (1,018 records) and 25 Delta chunks (301,937 records). All 290 enrolled items matched the normalized raw receipts, and the first 289 were identical to the [saved checkpoint](crypto-trader-skills/research/new-strategies/event_clock-reserve.json). Two Delta receipt-clock reversals of 5 ms each occurred before enrollment. Neither feed had a receipt-clock reversal during the decision window. The terminal records at 22:27:43.773 and 22:33:20.113 UTC identify recorder shutdown. Decision eligibility ends at the registered cutoff. [Frozen rule and window](crypto-trader-skills/research/new-strategies/event_clock-protocol.md)
+
+</details>
+
+<details>
+<summary>Confirmed Aave liquidations and four-coin Delta trades</summary>
+
+Original file · [event_lending_model_readout.md](crypto-trader-skills/research/new-strategies/event_lending_model_readout.md)
+
+Five distinct UTC entry minutes qualified across September and October 2026, and none passed the portfolio requirements on either Delta venue. The smallest observable four-coin, 5× margin requirement was $116.18 before fees. The account's modeled margin budget was $109.44 (80% of $136.80). The observed sample cannot estimate whether shorting after the lending signal pays for its costs.
+
+| Month | All pool liquidation logs in retrieved range | Matching confirmed WETH/USDC or WETH/USDT events in month | Threshold crossings | Unique tradable minutes | Offer dates | Funding exclusions | Demo settlements | Production settlements |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| September | 140 | 31 | 1 | 1 | 1 | 0 | 0 | 0 |
+| October | 201 | 84 | 4 | 4 | 3 | 0 | 0 | 0 |
+
+##### Why each offered basket abstained
+
+The table uses each venue's own prior active trade close for three contracts each of BTC, ETH, SOL and XRP. The displayed minimum reserves the notional divided by five, before fee buffers, risk checks or tick adjustments. Four testnet offers and all five production offers already exceeded the $109.44 cap at this step. On October 15 the testnet had no prior SOL trade candle, so the portfolio could not establish its planning inputs.
+
+| Entry UTC in 2026 | Demo minimum margin | Production minimum margin |
+|---|---:|---:|
+| Sep 2 09:38 | $119.92200 | $120.19338 |
+| Oct 8 15:24 | $130.91520 | $130.46652 |
+| Oct 15 02:28 | Missing prior SOL candle | $124.65408 |
+| Oct 30 00:23 | $117.07110 | $116.17554 |
+| Oct 30 01:35 | $117.51690 | $116.79816 |
+
+The four-short candidate and four-long control shared every offer and faced separate direction-aware risk checks. Independently funding each offer or carrying cash chronologically produced the same decisions. Across both months and venues there were zero entered baskets, settled baskets, matched control outcomes or active trading dates. The simulated accounts retained their initial $136.80, with $0 terminal change and $0 drawdown. Trade gross P&L, actual fees/drag, net P&L, stress P&L and win rates have no settlement denominator. Historical mark-price changes without an admissible trade cannot establish a return.
+
+##### Verification and use
+
+Two complete months, 61 UTC calendar days, contributed four distinct signal dates. The analysis evaluated 80 official public candle responses, with one trade and one mark series per coin. Of 480 requested stream-minute observations per venue, production returned 480 and testnet 479. The independent checker compared cached response bytes and SHA-256 hashes, exact requested timestamps, per-symbol volumes, minimum margin, leg and portfolio statuses, and same-clock comparisons. Contract terms and modeled cash limits come from the project's frozen product snapshot. Historical candles cannot establish book depth or real fills. No order was placed.
+
+Reproduce offline using `python -B event_lending_model.py` and `python -B event_lending_model_checks.py`. Pass `--raw` to the checker to additionally verify the original public response cache. The portable market archive has SHA-256 `53212b1fa6c279121dfafdc1385303701252ce92c563bd7567bc0385e9b05da6`, and the result archive has SHA-256 `d7220918498946850302ed88a1c233619f5d3fe44c4949b7e63fc95b35379fe0`.
 
 </details>
 
@@ -3122,6 +3164,29 @@ The waiting supervisor is a single Python process. At the registered start it la
 **At the quota reserve or an owner's stop request.** Verify that the current launcher PID belongs to this exact script and run, then use `python -B r6_london_native.py stop --launcher-pid <verified PID>`. This writes a run-specific private token. The waiting supervisor normally notices it within 0.3 seconds. During capture, the bound Node listener requests the recorder's normal termination and chunk sealing. If graceful termination fails, the supervisor terminates only its own child process handle after eight seconds. Review the terminal checkpoint, missed-clock list, last sealed hashes and the process tree until both actors have ended. If a supervisor exits unexpectedly during capture, the same stop command validates the saved launcher identity and token, and the child can still consume it independently; verify the actual child command and preserved chunks. Keep an unsealed tail ungraded.
 
 **Replay and recovery.** From this directory run `python -B r6_london_native.py check` and `python -B r6_london_native_checks.py`. During observation `python -B r6_london_native_audit.py` previews original decision status and grades eligible phases only when the needed chunks are sealed. At terminal state use `python -B r6_london_native_audit.py --save` to produce a public result from the captured prefix, with source hashes and market evidence. Only the original timely verified decision supplies a direction. Current public quotes, a later reconstruction, or a missing segment cannot fill a hole. The single-use file prevents a second run. Recover the same local evidence and classify unseen clocks as missing. This handoff does not start the authenticated R6 enrollment controller.
+
+</details>
+
+<details>
+<summary>December 3 New York public observer handoff</summary>
+
+Original file · [r6_ny_handoff.md](crypto-trader-skills/research/new-strategies/r6_ny_handoff.md)
+
+At the post-pause check on December 3, 2026, both original London and New York directories contained only their pre-existing schedules. London had elapsed. The new launcher selected only the pinned, still-future New York schedule and acquired the original observer's shared process lock. It calls the original public signal producer without changing the original seven source hashes. London has zero observed source receipts and zero replacement measurements from this restart. [Source launcher](crypto-trader-skills/research/new-strategies/r6_ny_observer.py) · [Original manifest](crypto-trader-skills/research/new-strategies/positioning_session_newyork.json)
+
+| UTC | India time | Event |
+|---|---|---|
+| 14:24:15 | 19:54:15 | Separate native market recorder scheduled to open |
+| 14:24:35 | 19:54:35 | First original Binance prefetch scheduled |
+| 14:25:00 | 19:55:00 | First of 18 original R6 clocks; eligible by funding time |
+| 14:26:00 | 19:56:00 | First decision expires; any entry transmission must precede this instant |
+| 15:45:00 | 21:15:00 | Last funding-eligible decision |
+| 15:50:00 | 21:20:00 | Last scheduled observation; fails funding-time gate |
+| 16:01:15 | 21:31:15 | Nominal end of new public companion |
+
+Fourteen of eighteen clocks are time eligible. During the original minute, the attended operator can use the [public receipt checker](crypto-trader-skills/research/new-strategies/positioning_session_handoff_check.py) with that exact slot. A genuine eligible result is reported as `public_signal_verified`. Earlier readiness, a missing source, a later diagnosis, or a streaming quote cannot enroll a pilot. The private operator still needs to verify the testnet account, original price caps, four-coin coverage, remaining time, margin, daily risk, available quota and existing cohort. Neither new process calls private routes or sends orders. [Original one-cohort execution terms](crypto-trader-skills/research/new-strategies/round6-execution-study.md) · [Existing attended handoff](crypto-trader-skills/research/new-strategies/positioning_session_handoff.md)
+
+The native run has its own [prospective registration](crypto-trader-skills/research/new-strategies/r6_ny_native_registration.json) and [protocol](crypto-trader-skills/research/new-strategies/r6_ny_native_protocol.md). It records public testnet book, mark and trade messages for BTCUSD, ETHUSD, SOLUSD and XRPUSD, at most 124 MiB uncompressed. The companion witnesses the decision receipt within its original minute and assesses sealed market history only. It starts once. It reports absent or interrupted coverage and retains missing clocks when stopped. The active launcher and eventual recorder identities are tracked in the local operation inventory. The three independent fixtures for session selection, expiry and stop/single-use behavior passed; the initial replay showed all 18 decisions pending. [Collector](crypto-trader-skills/research/new-strategies/r6_ny_native.py) · [Coverage replay](crypto-trader-skills/research/new-strategies/r6_ny_native_audit.py) · [Offline checks](crypto-trader-skills/research/new-strategies/r6_ny_native_checks.py)
 
 </details>
 
@@ -5123,6 +5188,19 @@ Report the counts of four-book and mark-publication bundles at decision, attempt
 </details>
 
 <details>
+<summary>Does a fresh Delta mark outside the executable spread predict convergence?</summary>
+
+Original file · [mark_convergence_protocol.md](crypto-trader-skills/research/new-strategies/mark_convergence_protocol.md)
+
+The earlier 209-fill ledger lost after costs. The earlier four-book recordings made tradeable-side and mark timestamps available simultaneously. Freeze this new rule before scoring their price differences. Development uses the original December 3 05:35, 06:05, 06:20 and 06:35 UTC recordings. Price outcomes in these past recordings had been seen for other rules. Register two separate future demo market recordings at 13:45 and 14:05 UTC on December 3. The morning's paused 07:05 registration remains unobserved. One possible four-coin basket per recording. The target is a measured convergence probability and net outcome under the original fee-inclusive risk policy.
+
+At exactly slot+35 seconds use the latest mark and L1 books for BTCUSD, ETHUSD, SOLUSD and XRPUSD on Delta India testnet, with the original strictly pre-decision two-provider calibration, three-second freshness, prior subscription, depth of at least three contracts on both sides, and original stream continuity. Include all possibly last quotes/marks under clock uncertainty. For each coin require the mark-minus-midpoint to have one strict sign across every possible combination. A positive sign buys at ask, a negative sign sells at bid. A mark inside the spread can still vote, but its convergence estimate includes both sides of spread. Assume the terminal midpoint returns to the observed mark and the spread remains the decision spread. The hypothetical long exits at mark minus half-spread, the short at mark plus half-spread. Deduct 1.5 × (5.9 bp fee plus 3 bp allowance) on both notionals. Sum the worst individual dollar estimates across the four contracts (three standard lots per coin). Require a strictly positive result. No mark substitutes for an actual later exit and there is no learned threshold. Require the direction and hurdle again at slot+45 with the same signs; no entry after that single attempt.
+
+For prospective decisions, at +40 seconds save a hash-bound witness of the completed +35 snapshot strictly before the assumed +45 entry using the pre-entry clock bounds. Only normalized rows then present may contribute. A missed/late witness leaves that decision unconfirmed. Replay it against the sealed tape. Use the actual side at +45 and the opposite displayed side exactly 600 seconds later if usable, with spread, fees, 3 bp per side execution allowance, and 1.5× cost stress. Independent chronological windows avoid UTC funding. Each standalone market model assumes $136.80, at most 5× leverage and 80% combined margin, $10 estimated loss per leg, and $30 daily capacity before entry. Apply the existing four-market reserve gate. Compare same-clock all-long and mirrored sides. Unknown or interrupted books remain unpriced. No orders are authorized by this market-data experiment. These modeled timed endpoints do not establish protective fills or real account performance. Do not change the original R6 trial.
+
+</details>
+
+<details>
 <summary>Four-coin depth-rank replication on Delta India testnet</summary>
 
 Original file · [microrep_protocol.md](crypto-trader-skills/research/new-strategies/microrep_protocol.md)
@@ -5447,6 +5525,21 @@ For every decision, observe once the original atomically published R6 receipt be
 Require an uninterrupted acknowledged complete four-symbol subscription and a definitely prior book and mark for each symbol. Check feasible same-millisecond orderings, no publication regressions, published/update chronology, and all selected quotes, marks and local arrivals within the original three-second interval. Each book must be uncrossed, positive, with three contracts of displayed depth on both sides and pass the original spread limit. Use mark age and causal local ordering independently of book age. A raw minute or late published decision cannot replace native evidence. A market pass cannot establish account margin, protected execution, fills or realized P&L. Any eventual endpoint result is conditional on the exchange clock and on the stated clock drift assumption.
 
 An operator checks live usage while supervising; the separate public worker has no Codex usage API. At the 15% threshold in either reported window promptly stop the positively identified launcher and recorder via the registered local stop signal, checkpoint the observed prefix and classify remaining clocks as missing. No automatic restart, backfill or replacement run. Only public registration, verification and sanitized evidence may be published. Local PIDs, command lines, process logs and files identifying the machine stay on the host.
+
+</details>
+
+<details>
+<summary>December 3 New York R6 public market companion</summary>
+
+Original file · [r6_ny_native_protocol.md](crypto-trader-skills/research/new-strategies/r6_ny_native_protocol.md)
+
+This new observation covers the eighteen already registered New York R6 clocks from 14:25 through 15:50 UTC on December 3, 2026. The first time-eligible original decision expires at 14:26 UTC. Fourteen clocks pass the funding-time condition alone. This companion is separate from the unobserved London recording. It cannot arm a pilot or establish an account fill.
+
+Start one finite Delta India testnet public stream at 14:24:15 UTC, within five seconds, and end at approximately 16:01:15 UTC, including the latest possible ten-minute exit. Use exactly the original recorder and its four symbols BTCUSD, ETHUSD, SOLUSD and XRPUSD. Record books, marks and trades in five-minute sealed chunks. The raw limit is 124 MiB and the run cannot be repeated. A missing or interrupted packet is unknown. No reconstruction of London, no replacement clock and no imported direction from another study.
+
+Use the original source receipts and the same protective chronology, R6 enrollment checks, price and clock rules as the London public protocol. Verify each original receipt atomically within its own minute. Preserve funding veto, absent source, no original signal, or a price/size/time veto without inferring an entry. Sample the Google and Microsoft clock sources against each of the 18 clocks and their +600s endpoints using prior readings. Evaluate conditional market availability at the original producer time, the locally witnessed verification endpoint and ten minutes later only for a complete, still-current, verified R6 signal. Use all compatible books and marks within 3 seconds and adequate displayed three-contract depth. The parent research thread owns the separate, time-sensitive private attendance decision. Stream, mark, book and source observations do not send any order.
+
+Registration is exclusive, before first public prefetch. The parent checks the live Codex reserve. At owner stop or verified reserve, stop these exact observer processes using the local inventory. Seal any available prefix and leave missing clocks pending or unobserved as their dates permit. Local process IDs, absolute scratch locations, raw logs and stop controls stay local. [Original market and timing methods](crypto-trader-skills/research/new-strategies/r6_london_native_protocol.md) · [New York source calendar](crypto-trader-skills/research/new-strategies/positioning_session_newyork.json)
 
 </details>
 
@@ -5991,7 +6084,7 @@ Select the first four eligible native books on the predeclared UTC grid +30 thro
 Neeche har tracked public research file ki entry hai. Ek hi strategy ke source rule, script, tests aur results ko filename se milaya ja sakta hai. Badi raw files, private account journals aur credentials local rehte hain.
 
 <details>
-<summary>Implementation and verification (346 files)</summary>
+<summary>Implementation and verification (356 files)</summary>
 
 - [absorption.py](crypto-trader-skills/research/new-strategies/absorption.py)
 - [abstention_books.py](crypto-trader-skills/research/new-strategies/abstention_books.py)
@@ -6081,6 +6174,10 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [event_clock_checks.py](crypto-trader-skills/research/new-strategies/event_clock_checks.py)
 - [event_clock_offset.py](crypto-trader-skills/research/new-strategies/event_clock_offset.py)
 - [event_lending_chain.py](crypto-trader-skills/research/new-strategies/event_lending_chain.py)
+- [event_lending_model.py](crypto-trader-skills/research/new-strategies/event_lending_model.py)
+- [event_lending_model_checks.py](crypto-trader-skills/research/new-strategies/event_lending_model_checks.py)
+- [event_lending_signal_checks.py](crypto-trader-skills/research/new-strategies/event_lending_signal_checks.py)
+- [event_lending_signals.py](crypto-trader-skills/research/new-strategies/event_lending_signals.py)
 - [executable_book_rules.py](crypto-trader-skills/research/new-strategies/executable_book_rules.py)
 - [executable_ceiling.py](crypto-trader-skills/research/new-strategies/executable_ceiling.py)
 - [executable_ceiling_checks.py](crypto-trader-skills/research/new-strategies/executable_ceiling_checks.py)
@@ -6147,6 +6244,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [live_review.py](crypto-trader-skills/research/new-strategies/live_review.py)
 - [mark_book_window.py](crypto-trader-skills/research/new-strategies/mark_book_window.py)
 - [mark_book_window_checks.py](crypto-trader-skills/research/new-strategies/mark_book_window_checks.py)
+- [mark_convergence.py](crypto-trader-skills/research/new-strategies/mark_convergence.py)
+- [mark_convergence_capture.py](crypto-trader-skills/research/new-strategies/mark_convergence_capture.py)
 - [mark_lead.py](crypto-trader-skills/research/new-strategies/mark_lead.py)
 - [marklead_liquidity.py](crypto-trader-skills/research/new-strategies/marklead_liquidity.py)
 - [marklead_liquidity_checks.py](crypto-trader-skills/research/new-strategies/marklead_liquidity_checks.py)
@@ -6237,6 +6336,10 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [r6_london_native.py](crypto-trader-skills/research/new-strategies/r6_london_native.py)
 - [r6_london_native_audit.py](crypto-trader-skills/research/new-strategies/r6_london_native_audit.py)
 - [r6_london_native_checks.py](crypto-trader-skills/research/new-strategies/r6_london_native_checks.py)
+- [r6_ny_native.py](crypto-trader-skills/research/new-strategies/r6_ny_native.py)
+- [r6_ny_native_audit.py](crypto-trader-skills/research/new-strategies/r6_ny_native_audit.py)
+- [r6_ny_native_checks.py](crypto-trader-skills/research/new-strategies/r6_ny_native_checks.py)
+- [r6_ny_observer.py](crypto-trader-skills/research/new-strategies/r6_ny_observer.py)
 - [r6_quote_latency.py](crypto-trader-skills/research/new-strategies/r6_quote_latency.py)
 - [r6_quote_schedule.py](crypto-trader-skills/research/new-strategies/r6_quote_schedule.py)
 - [r6_quote_schedule_checks.py](crypto-trader-skills/research/new-strategies/r6_quote_schedule_checks.py)
@@ -6343,7 +6446,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Registered schedules, public observations and results (350 files)</summary>
+<summary>Registered schedules, public observations and results (360 files)</summary>
 
 - [.gitattributes](crypto-trader-skills/research/new-strategies/.gitattributes)
 - [abstention_inputs.json.gz](crypto-trader-skills/research/new-strategies/abstention_inputs.json.gz)
@@ -6431,6 +6534,11 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [event_clock-offset.json](crypto-trader-skills/research/new-strategies/event_clock-offset.json)
 - [event_clock-reserve.json](crypto-trader-skills/research/new-strategies/event_clock-reserve.json)
 - [event_clock-times.json](crypto-trader-skills/research/new-strategies/event_clock-times.json)
+- [event_lending_chain.json.gz](crypto-trader-skills/research/new-strategies/event_lending_chain.json.gz)
+- [event_lending_chain_manifest.json](crypto-trader-skills/research/new-strategies/event_lending_chain_manifest.json)
+- [event_lending_market.json.gz](crypto-trader-skills/research/new-strategies/event_lending_market.json.gz)
+- [event_lending_model_results.json.gz](crypto-trader-skills/research/new-strategies/event_lending_model_results.json.gz)
+- [event_lending_signals.json](crypto-trader-skills/research/new-strategies/event_lending_signals.json)
 - [executable_ceiling.json](crypto-trader-skills/research/new-strategies/executable_ceiling.json)
 - [executable_heartbeat.json](crypto-trader-skills/research/new-strategies/executable_heartbeat.json)
 - [external_fee_effect_summary.json](crypto-trader-skills/research/new-strategies/external_fee_effect_summary.json)
@@ -6495,6 +6603,10 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [mark_book_window_1796277900_results.json](crypto-trader-skills/research/new-strategies/mark_book_window_1796277900_results.json)
 - [mark_book_window_1796278800_marks.json.gz](crypto-trader-skills/research/new-strategies/mark_book_window_1796278800_marks.json.gz)
 - [mark_book_window_1796278800_results.json](crypto-trader-skills/research/new-strategies/mark_book_window_1796278800_results.json)
+- [mark_convergence_1796276100_result.json](crypto-trader-skills/research/new-strategies/mark_convergence_1796276100_result.json)
+- [mark_convergence_1796277900_result.json](crypto-trader-skills/research/new-strategies/mark_convergence_1796277900_result.json)
+- [mark_convergence_1796278800_result.json](crypto-trader-skills/research/new-strategies/mark_convergence_1796278800_result.json)
+- [mark_convergence_1796279700_result.json](crypto-trader-skills/research/new-strategies/mark_convergence_1796279700_result.json)
 - [marklead_liquidity_inputs.json.gz](crypto-trader-skills/research/new-strategies/marklead_liquidity_inputs.json.gz)
 - [marklead_liquidity_results.json](crypto-trader-skills/research/new-strategies/marklead_liquidity_results.json)
 - [microrep_final.json](crypto-trader-skills/research/new-strategies/microrep_final.json)
@@ -6569,6 +6681,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [r6_london_native_pause.json](crypto-trader-skills/research/new-strategies/r6_london_native_pause.json)
 - [r6_london_native_registration.json](crypto-trader-skills/research/new-strategies/r6_london_native_registration.json)
 - [r6_london_native_stop.cjs](crypto-trader-skills/research/new-strategies/r6_london_native_stop.cjs)
+- [r6_ny_native_registration.json](crypto-trader-skills/research/new-strategies/r6_ny_native_registration.json)
 - [r6_quote_latency_results.json](crypto-trader-skills/research/new-strategies/r6_quote_latency_results.json)
 - [r6_quote_schedule_results.json](crypto-trader-skills/research/new-strategies/r6_quote_schedule_results.json)
 - [r6_session_transport_inputs.json.gz](crypto-trader-skills/research/new-strategies/r6_session_transport_inputs.json.gz)
@@ -6699,7 +6812,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Research notes (238 files)</summary>
+<summary>Research notes (242 files)</summary>
 
 - [abstention_protocol.md](crypto-trader-skills/research/new-strategies/abstention_protocol.md)
 - [account_edge_protocol.md](crypto-trader-skills/research/new-strategies/account_edge_protocol.md)
@@ -6758,6 +6871,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [dual_usd_readout.md](crypto-trader-skills/research/new-strategies/dual_usd_readout.md)
 - [event_clock-protocol.md](crypto-trader-skills/research/new-strategies/event_clock-protocol.md)
 - [event_clock-readout.md](crypto-trader-skills/research/new-strategies/event_clock-readout.md)
+- [event_lending_model_readout.md](crypto-trader-skills/research/new-strategies/event_lending_model_readout.md)
 - [event_lending_protocol.md](crypto-trader-skills/research/new-strategies/event_lending_protocol.md)
 - [executable_heartbeat.md](crypto-trader-skills/research/new-strategies/executable_heartbeat.md)
 - [execution-study.md](crypto-trader-skills/research/new-strategies/execution-study.md)
@@ -6801,6 +6915,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [liquidation_second_protocol.md](crypto-trader-skills/research/new-strategies/liquidation_second_protocol.md)
 - [mark_book_window_protocol.md](crypto-trader-skills/research/new-strategies/mark_book_window_protocol.md)
 - [mark_book_window_readout.md](crypto-trader-skills/research/new-strategies/mark_book_window_readout.md)
+- [mark_convergence_protocol.md](crypto-trader-skills/research/new-strategies/mark_convergence_protocol.md)
 - [marklead_liquidity_readout.md](crypto-trader-skills/research/new-strategies/marklead_liquidity_readout.md)
 - [microrep_protocol.md](crypto-trader-skills/research/new-strategies/microrep_protocol.md)
 - [microrep_readout.md](crypto-trader-skills/research/new-strategies/microrep_readout.md)
@@ -6862,6 +6977,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [r6_handoff_readiness_readout.md](crypto-trader-skills/research/new-strategies/r6_handoff_readiness_readout.md)
 - [r6_london_native_handoff.md](crypto-trader-skills/research/new-strategies/r6_london_native_handoff.md)
 - [r6_london_native_protocol.md](crypto-trader-skills/research/new-strategies/r6_london_native_protocol.md)
+- [r6_ny_handoff.md](crypto-trader-skills/research/new-strategies/r6_ny_handoff.md)
+- [r6_ny_native_protocol.md](crypto-trader-skills/research/new-strategies/r6_ny_native_protocol.md)
 - [r6_operability_check.md](crypto-trader-skills/research/new-strategies/r6_operability_check.md)
 - [r6_quote_latency_readout.md](crypto-trader-skills/research/new-strategies/r6_quote_latency_readout.md)
 - [r6_quote_schedule_protocol.md](crypto-trader-skills/research/new-strategies/r6_quote_schedule_protocol.md)
@@ -6953,8 +7070,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 
 Tracked research code, public results, workbook sources aur workbook audit ke staged Git versions ka combined fingerprint. Kisi tracked source ke content mein change par journal refresh hota hai.
 
-<!-- strategy-evidence-sha256: fdb658a83f1f13f2fe8961e884b638acf0ad22d8d4b2167516b2307c4398fbf8 -->
-SHA-256 · `fdb658a83f1f13f2fe8961e884b638acf0ad22d8d4b2167516b2307c4398fbf8`
+<!-- strategy-evidence-sha256: e7dc44f34fa4055690e5ebf11095f9ab64d78d2ad4b730b13c8eaad4c2ccc6aa -->
+SHA-256 · `e7dc44f34fa4055690e5ebf11095f9ab64d78d2ad4b730b13c8eaad4c2ccc6aa`
 
 ### Workbook fingerprints
 
