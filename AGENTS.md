@@ -7,7 +7,9 @@
 
 ## Active strategy backtest goal
 
-Read the weekly Codex quota before starting or resuming a research round and during sustained work. Use the reported 10,080-minute window and subtract its consumed percentage from 100. Continue authorized research while weekly quota remains, subject to service limits and the owner's separate rolling five-hour reserve when reported. Publish reproducible results and remaining work at each verified checkpoint so an exhausted quota does not lose a round.
+For this trading goal the owner's reserve is **15% remaining** in either reported Codex window (weekly 10,080 minutes or rolling five-hour 300 minutes). Read live usage at goal start/resume, before delegation, before starting a collector or admitting a demo batch, and at each decision or progress checkpoint during sustained work. For each available window compute remaining = 100 − usedPercent. Exactly 15% triggers the stop. Identify an unavailable window explicitly and apply the rule to every window that can be verified.
+
+At the first reading at or below the reserve, stop starting work, halt the goal's research agents and public collectors, and prevent new demo entries. Verify worker identity and termination, including any waiting launcher. Preserve earlier receipts and record missed clocks as missing. If an owned demo order or position is outstanding, do only the protective supervision and reconciliation needed to leave it safe. Save the verified results, worker state, remaining steps and quota reading, publish the shareable checkpoint, then pause the goal and verify the returned status. Resume from that checkpoint when the owner asks and every reported window is above 15%.
 
 The lead agent keeps the pending queue and assigns work to every available sub-agent slot when independent work is ready. Check live quota before each substantial wave. Give each agent a distinct evidence dependency, separate scratch files and a concrete result to return. Reassign a free slot as soon as useful work is ready.
 

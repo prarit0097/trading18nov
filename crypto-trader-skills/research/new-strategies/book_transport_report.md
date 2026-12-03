@@ -1,5 +1,14 @@
 # Matched REST and WebSocket quote observations
 
+**The December 3 replication finished with all 18 decision times matched.** Neither transport supplied an eligible four-book set at any clock. The first two matched times preceded registration of the transport comparison. The 16 prospective times also had zero complete sets. The native tape supplied all 72 per-symbol observations, and every publication timestamp fell after its local receipt timestamp by 40.769–88.697 ms (median 60.699 ms). These crossed clocks fail the registered chronology check; the difference cannot establish actual network latency. The one divergence signal at 01:40 UTC therefore had no usable four-book set from either transport under the registered checks. [All matched receipts](book_transport_results.json) · [Public signal result](resumed_forward_readout.md)
+
+| Eligible symbol quotes, December 3 | BTC | ETH | SOL | XRP | Complete four-coin sets |
+|---|---:|---:|---:|---:|---:|
+| REST, all 18 clocks | 5 | 5 | 8 | 7 | 0 |
+| Native WebSocket, all 18 clocks | 0 | 0 | 0 | 0 | 0 |
+
+Both native recorders reached their time limits. An independent raw pass verified the original capture's 125,658 records in 11 chunks and the extension's 103,383 in nine chunks. It reproduced every selected native publication-minus-receipt difference and matched each REST snapshot against its scheduled receipt. Zero comparable complete sets in this replication leaves the P&L effect of switching transports unknown. [Independent reconciliation](public_window2_verify.py)
+
 At 17 of the first 18 scheduled decisions, both public quote sources could be compared at exactly the saved REST observer decision time. The REST route had zero four-book sets passing the three-second age, strict spread and two-sided three-contract depth checks. The native Delta WebSocket had two, at 20:55 and 21:10 UTC on December 2. The divergence rule returned no signal at either time. The remaining clock, 21:20 UTC, contained native receipts inside the same local millisecond as the decision, so ordering was unknown. All 18 scheduled clocks remain in the [evidence](book_transport_results.json).
 
 | Paired eligible books, original 17 clocks | BTC | ETH | SOL | XRP | All four |
