@@ -1,5 +1,9 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · US claims event candidate completed
+
+The [weekly claims study](claims_move_readout.md) used 52 training releases and 93 later releases. Only the December 11, 2025 forecast cleared the precommitted 26.7 bp hurdle. The official release records 236,000 claims against a revised 192,000. Its forecast was −28.73 bp while the original BTC/ETH benchmark rose 3.68 bp. The protected production model lost $0.971916489 after base costs, and the historical demo lacked a valid roster. The 22-month direction-only panel had two wins out of 18 priceable production closes, known net −$23.69, and two unresolved exits. An independent raw check read 145 official releases, 290 spot receipts, 660 Delta pages and eight model groups. Retain this as a rejected rule, not a demo qualification. [Primary release](https://www.dol.gov/sites/dolgov/files/OPA/newsreleases/ui-claims/20251562.pdf)
+
 ## December 4 · Cross-venue archive confirmed two extreme demo SOL prints
 
 The [same-minute replay](demo_print_crosscheck_readout.md) used eight original public trade/mark responses across both Delta India environments. Demo history reproduced both prior SOL prints at nearly twice the demo mark. The two corresponding production traded opens were within 0.50 bp of production marks. These two price artifacts cannot prove a fill on either side. Retain both original archive records and the matched mark sensitivity. The live aggregate public recorder remains active; no order was sent. Weekly quota had 61% remaining, with five-hour usage unavailable.

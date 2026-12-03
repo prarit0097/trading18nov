@@ -2,6 +2,8 @@
 
 **Maqsad:** `stratergies.xlsx` ke historical tests aur `trade1.xlsx` ke actual demo fills se teen naye trading rules banana, phir dekhna ki kya woh alag market periods mein fees, execution costs aur risk ke baad profit repeat kar sakte hain. Ab tak **0/3 strategies** ne yeh Delta demo par prove kiya hai. Market mein har private strategy ka pata lagana mumkin nahi hai. Isliye originality ka record hamare catalogue, dated rules aur implementation ke against hai.
 
+**4 December 2026 · US claims event test complete.** 52 data releases se fit hua aur 93 later releases par test hua. Sirf ek forecast stressed costs clear karta tha. Usne BTC/ETH ki direction ulat predict ki. Production model ka net −$0.97 tha aur demo roster qualify nahi hua. Original public evidence aur verification repo mein save hain. [Claims result](crypto-trader-skills/research/new-strategies/claims_move_readout.md)
+
 **4 December 2026 · Demo aur production ka same-minute cross-check.** Dono SOL examples mein demo trade open apne mark se lagbhag double tha. Production par same minutes mein trade open mark ke 0.50 basis points ke andar tha. Original bytes save kiye. Yeh do demo archive discrepancies hain, koi confirmed fill nahi. [Same-minute evidence](crypto-trader-skills/research/new-strategies/demo_print_crosscheck_readout.md)
 
 **4 December 2026 · Demo price outliers verify hue.** SOL ke kuch historical trade opens mark se lagbhag double the. Ek short ka raw model −$232 ke kareeb tha aur mark valuation −$1.03. Ek long mein iska ulta effect tha. Sab exits ko mark par revalue karne aur ek-ek training date hata kar check karne ke baad bhi har leader/horizon ka mean negative raha. [Sensitivity aur exact examples](crypto-trader-skills/research/new-strategies/deadline_mark_sensitivity_readout.md)
@@ -444,6 +446,10 @@ Demo drawdown is the largest drop from peak cumulative net P&L including the zer
 <summary>Delta demo strategy research · 3 December 2026 IST</summary>
 
 Original file · [campaign-checkpoint.md](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md)
+
+#### December 4 · US claims event candidate completed
+
+The [weekly claims study](crypto-trader-skills/research/new-strategies/claims_move_readout.md) used 52 training releases and 93 later releases. Only the December 11, 2025 forecast cleared the precommitted 26.7 bp hurdle. The official release records 236,000 claims against a revised 192,000. Its forecast was −28.73 bp while the original BTC/ETH benchmark rose 3.68 bp. The protected production model lost $0.971916489 after base costs, and the historical demo lacked a valid roster. The 22-month direction-only panel had two wins out of 18 priceable production closes, known net −$23.69, and two unresolved exits. An independent raw check read 145 official releases, 290 spot receipts, 660 Delta pages and eight model groups. Retain this as a rejected rule, not a demo qualification. [Primary release](https://www.dol.gov/sites/dolgov/files/OPA/newsreleases/ui-claims/20251562.pdf)
 
 #### December 4 · Cross-venue archive confirmed two extreme demo SOL prints
 
@@ -1621,6 +1627,51 @@ The rule used only positive-volume production minute opens from t−12 through t
 The directional arms use identical three-contract clocks, fees and execution allowances. All arms also lost on the production reference and under the 1.5× cost stress. The threshold narrows the clock set, but the original direction rules do not recover positive after-cost results. These data have already been explored, and a future test must fix an independent directional feature and untouched evaluation block before collection. No order was placed. A second implementation using the same raw minute inputs reproduced both selected denominators and the stressed-room counts.
 
 [Frozen design](crypto-trader-skills/research/new-strategies/census_vol_room_protocol.md) · [Complete results](crypto-trader-skills/research/new-strategies/census_vol_room_results.json) · [Replay](crypto-trader-skills/research/new-strategies/census_vol_room.py)
+
+</details>
+
+<details>
+<summary>Weekly US initial claims and ten-minute crypto returns</summary>
+
+Original file · [claims_move_readout.md](crypto-trader-skills/research/new-strategies/claims_move_readout.md)
+
+Only one of 93 later releases produced a forecast large enough to cover the preregistered stressed trading cost. The protected four-coin production replay lost $0.97 on that signal. The evidence supports keeping the rule out of the demo strategy.
+
+#### Forecast and return
+
+The one signal occurred on December 11, 2025. Initial claims rose from a revised 192,000 to 236,000. The estimated ten-minute return was −28.73 basis points, clearing the 26.7 bp hurdle. The equal-weight BTC and ETH spot reference rose 3.68 basis points between one and eleven minutes after release. The four-coin short on production data had a gross loss of $0.23610, modeled fees of $0.487788459 and execution drag of $0.248028030. Net and stressed net were −$0.971916489 and −$1.3398247335. On the same clock both reversed and always-long portfolios returned −$0.499716489 after base costs. Demo data lacked enough eligible coins. The 2026 period generated zero forecasts above the hurdle. [Original December 11 release](https://oui.doleta.gov/press/2025/121125.pdf)
+
+| BTC/ETH reference, ten-minute open to open | 2025 | Jan–Nov 2026 |
+|---|---:|---:|
+| Indexed releases with spot coverage | 46 | 47 |
+| Nonzero forecasts | 44 | 46 |
+| Correct gross direction | 17/44 | 19/46 |
+| Profitable reference direction after base costs | 9/44 | 6/46 |
+| Profitable reference direction after stressed costs | 5/44 | 1/46 |
+| Actual absolute reference move exceeded stressed costs across nonzero forecasts | 12/44 | 9/46 |
+| Mean signed gross return, basis points | −4.28 | −6.43 |
+
+All 52 indexed 2024 releases had complete training data. The single through-origin slope was −0.01253683080560669. The later 93 releases had no training overlap. Three later releases had unchanged claims and therefore no directional forecast. Historical project studies can share market dates with this evaluation. The release input measured the change from the prior weekly level printed in each original report. A consensus forecast and the precise arrival time of each PDF at a trading client were unavailable. Concurrent announcements could also affect returns. [DOL archive](https://oui.doleta.gov/unemploy/claims_arch.asp) · [Binance spot data](https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints)
+
+#### First indexed release each month
+
+Ignoring the magnitude hurdle on this preregistered panel yielded 2 profitable production baskets out of 18 with measurable outcomes. The combined net loss on those baskets was $23.690472576. One budget veto and two unknown exits matter when interpreting that figure.
+
+| Production model, standalone at each clock | 2025 | Jan–Nov 2026 |
+|---|---:|---:|
+| Indexed months / nonzero first-release forecasts | 11 / 11 | 11 / 10 |
+| Closed with enough evidence / wins | 10 / 1 | 8 / 1 |
+| Gross P&L | −$5.439900 | −$4.004700 |
+| Fees / drag | $5.240381 / $2.664601 | $4.203512 / $2.137379 |
+| Base net / stressed net on closed baskets | −$13.344882 / −$17.297373 | −$10.345590 / −$13.516036 |
+| Always-long / reversed net on matched baskets | −$12.555548 / −$2.508853 | −$4.414164 / −$2.141364 |
+| Sequential terminal P&L reusing running cash | −$14.264238 | Unknown following incomplete exit evidence |
+
+The 2025 production sequential drawdown was $14.264238. Demo data produced no verifiable monthly-panel completion. All 11 demo offers in 2025 lacked four eligible coins. Among ten offers in 2026, four lacked eligible coins, three failed the budget check, two lacked sufficient entry evidence and one had an unresolved exit. Account permissions, queue placement and private fills were outside this public historical test. A single qualified production replay cannot estimate future win probability with useful precision.
+
+#### Reproduction
+
+Run `python -B claims_move_delta.py` for the venue replay, then `python -B claims_move_checks.py` for independent checks from the portable inputs. With populated source caches on F, `python -B claims_move_checks.py --raw` also validates 145 original releases, 290 spot receipts and 660 native pages. Eight venue, year and selection groups were independently reconciled. The frozen protocol SHA-256 is `1df70a8e39db1c9c0580539b88d700e803f8ced2354e07f075f54dbb08f3eed7`. The results SHA-256 is `f1416900f1938cf2ffbc547b40ab805b164ddf2bff56f3b8014fa8c375fddd46`. [Frozen protocol](crypto-trader-skills/research/new-strategies/claims_move_protocol.md) · [Independent checks](crypto-trader-skills/research/new-strategies/claims_move_checks.py)
 
 </details>
 
@@ -6281,6 +6332,21 @@ At both exact entry and ten-minute exit, require positive prices and at least th
 </details>
 
 <details>
+<summary>Weekly US unemployment claim changes and the next ten-minute crypto basket</summary>
+
+Original file · [claims_move_protocol.md](crypto-trader-skills/research/new-strategies/claims_move_protocol.md)
+
+Register before collecting claim values, historical crypto returns or matched later native prices. This macro announcement is distinct from the earlier FOMC price-response, inflation and Treasury auction studies. Use every original weekly unemployment insurance claims press release indexed by the US Department of Labor for calendar 2024, calendar 2025 and January through November 2026 inclusive. The 2024 events train one coefficient. Freeze it across both later periods. All these calendar dates are historical. No claim that all overlapping market days were unseen by other project studies. No threshold search, sample substitutions or retuning.
+
+For each indexed dated PDF require the contemporaneous first-page advance seasonally adjusted initial-claims figure, its comparison to the previous week's reported/revised level (or explicit unchanged comparison), and an explicit USDOL release date and Eastern 8:30 a.m. Check index date versus PDF; holiday schedule shifts follow the actual dated document. The predictor x equals (new − prior as printed in the same release)/prior. It is a week-over-week change, not a forecast-surprise measure. Permanently retain original document hashes, first-page evidence and coverage failures. Convert using the New York calendar including DST. A public scheduled release time does not prove the instant a particular observer received the PDF.
+
+For BTCUSDT and ETHUSDT take actual Binance spot one-minute bars at release+60 seconds and release+660 seconds. Use open to open, so both timestamps represent exactly ten minutes. Verify all eleven native bar timestamps, positive volume and correct fields. Use the mean of the BTC and ETH simple returns as y. For each eligible 2024 observation fit a single unweighted slope through the origin, beta=sum(x*y)/sum(x*x). Require at least 30 complete observations and positive denominator. If training fails the model is unavailable. At each later announcement predict f=beta*x, with its own direction and magnitude; both inputs were known at the modeled entry. Select the direction of f and allow a four-coin order forecast only if abs(f)>0.00267, the 1.5× stressed two-sided cost estimate. The assumption that the BTC/ETH fractional forecast transfers to all four legs remains testable. Never count a zero forecast as a win or decision.
+
+Report signed forecast and realized reference moves, net directional accuracy above the 26.7bp charge, sign-only outcomes, actual reference basket room, by later period. For native public Delta India testnet and production model only predeclared fee-room-qualified dates plus one fixed diagnostic panel, the first officially indexed release in each calendar month. Never replace a missing first release. At each eligible time reuse the frozen four-of-five BTC/ETH/SOL/XRP/DOGE native roster and conditional ten-minute bracket engine, carried independently per year/venue/arm at $136.80, exactly three contracts per coin, 5×, 80% margin, $10 per leg and $30 combined/day. Compare reversed and always-long at the exact same offered clocks, with 5.9bp fees plus 3bp drag per side, and stress multiplying both by 1.5. Unknown chronology or unresolved exits must remain unknown. The first-release diagnostic uses sign only and cannot qualify the cost-gated strategy. No private data or orders. [Official DOL release archive](https://oui.doleta.gov/unemploy/claims_arch.asp) · [Official Binance spot market data](https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints) · [Protected native replay](crypto-trader-skills/research/new-strategies/fomc_post_protocol.md)
+
+</details>
+
+<details>
 <summary>Measuring improvement in after-cost win probability</summary>
 
 Original file · [comparison-design.md](crypto-trader-skills/research/new-strategies/comparison-design.md)
@@ -8071,7 +8137,7 @@ At t−60 native close check the same four instruments again, side-aware planned
 Neeche har tracked public research file ki entry hai. Ek hi strategy ke source rule, script, tests aur results ko filename se milaya ja sakta hai. Badi raw files, private account journals aur credentials local rehte hain.
 
 <details>
-<summary>Implementation and verification (475 files)</summary>
+<summary>Implementation and verification (478 files)</summary>
 
 - [absorption.py](crypto-trader-skills/research/new-strategies/absorption.py)
 - [abstention_books.py](crypto-trader-skills/research/new-strategies/abstention_books.py)
@@ -8148,6 +8214,9 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [census_forecast_inputs.py](crypto-trader-skills/research/new-strategies/census_forecast_inputs.py)
 - [census_forecast_pack.py](crypto-trader-skills/research/new-strategies/census_forecast_pack.py)
 - [census_vol_room.py](crypto-trader-skills/research/new-strategies/census_vol_room.py)
+- [claims_move_checks.py](crypto-trader-skills/research/new-strategies/claims_move_checks.py)
+- [claims_move_delta.py](crypto-trader-skills/research/new-strategies/claims_move_delta.py)
+- [claims_move_sources.py](crypto-trader-skills/research/new-strategies/claims_move_sources.py)
 - [collect.py](crypto-trader-skills/research/new-strategies/collect.py)
 - [compression.py](crypto-trader-skills/research/new-strategies/compression.py)
 - [corrected_basis.py](crypto-trader-skills/research/new-strategies/corrected_basis.py)
@@ -8552,7 +8621,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Registered schedules, public observations and results (540 files)</summary>
+<summary>Registered schedules, public observations and results (545 files)</summary>
 
 - [.gitattributes](crypto-trader-skills/research/new-strategies/.gitattributes)
 - [abstention_inputs.json.gz](crypto-trader-skills/research/new-strategies/abstention_inputs.json.gz)
@@ -8631,6 +8700,11 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [census_forecast_holdout_sources.json.gz](crypto-trader-skills/research/new-strategies/census_forecast_holdout_sources.json.gz)
 - [census_forecast_training_endpoints.json.gz](crypto-trader-skills/research/new-strategies/census_forecast_training_endpoints.json.gz)
 - [census_vol_room_results.json](crypto-trader-skills/research/new-strategies/census_vol_room_results.json)
+- [claims_move_delta.json.gz](crypto-trader-skills/research/new-strategies/claims_move_delta.json.gz)
+- [claims_move_releases.json.gz](crypto-trader-skills/research/new-strategies/claims_move_releases.json.gz)
+- [claims_move_results.json.gz](crypto-trader-skills/research/new-strategies/claims_move_results.json.gz)
+- [claims_move_signals.json.gz](crypto-trader-skills/research/new-strategies/claims_move_signals.json.gz)
+- [claims_move_spot.json.gz](crypto-trader-skills/research/new-strategies/claims_move_spot.json.gz)
 - [corrected_basis_1796318400_public.json.gz](crypto-trader-skills/research/new-strategies/corrected_basis_1796318400_public.json.gz)
 - [corrected_basis_1796318400_results.json.gz](crypto-trader-skills/research/new-strategies/corrected_basis_1796318400_results.json.gz)
 - [corrected_basis_1796319600_pause.json](crypto-trader-skills/research/new-strategies/corrected_basis_1796319600_pause.json)
@@ -9098,7 +9172,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Research notes (319 files)</summary>
+<summary>Research notes (321 files)</summary>
 
 - [abstention_protocol.md](crypto-trader-skills/research/new-strategies/abstention_protocol.md)
 - [account_edge_protocol.md](crypto-trader-skills/research/new-strategies/account_edge_protocol.md)
@@ -9153,6 +9227,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [census_forecast_protocol.md](crypto-trader-skills/research/new-strategies/census_forecast_protocol.md)
 - [census_vol_room_protocol.md](crypto-trader-skills/research/new-strategies/census_vol_room_protocol.md)
 - [census_vol_room_readout.md](crypto-trader-skills/research/new-strategies/census_vol_room_readout.md)
+- [claims_move_protocol.md](crypto-trader-skills/research/new-strategies/claims_move_protocol.md)
+- [claims_move_readout.md](crypto-trader-skills/research/new-strategies/claims_move_readout.md)
 - [comparison-design.md](crypto-trader-skills/research/new-strategies/comparison-design.md)
 - [corrected_basis_history_protocol.md](crypto-trader-skills/research/new-strategies/corrected_basis_history_protocol.md)
 - [corrected_basis_protocol.md](crypto-trader-skills/research/new-strategies/corrected_basis_protocol.md)
@@ -9433,8 +9509,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 
 Tracked research code, public results, workbook sources aur workbook audit ke staged Git versions ka combined fingerprint. Kisi tracked source ke content mein change par journal refresh hota hai.
 
-<!-- strategy-evidence-sha256: 46ee40b1c38632dcc18206076d6900d18b19bebafd13e249966f976598672a1b -->
-SHA-256 · `46ee40b1c38632dcc18206076d6900d18b19bebafd13e249966f976598672a1b`
+<!-- strategy-evidence-sha256: 2798a219dfc7fe96118fffe3185968e85d79fac10822f9d2c4c3b2d8cf3dfd25 -->
+SHA-256 · `2798a219dfc7fe96118fffe3185968e85d79fac10822f9d2c4c3b2d8cf3dfd25`
 
 ### Workbook fingerprints
 
