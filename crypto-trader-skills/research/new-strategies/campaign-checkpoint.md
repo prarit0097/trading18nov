@@ -1,5 +1,21 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · Corrected reversal and timing evidence added to workbook tab 25
+
+**Reversals and entry timing** records the independently reproduced #4828 protected outcomes, revaluation of the July ETH anchor prices, and #5710 buy-limit/timing diagnostic. Readback verified 26 source rows, 280 fields, 184 numeric entries, 28 blank fields and nine evidence links. Four short control rows in the timing sensitivity use the theoretical candle result and leave buy-limit fields blank. The prior 24 worksheet XMLs and relationships are byte-identical. Workbook SHA-256 7e1db89a7f8662121df021d28a3ce75af68ea69e9e880a4bc0dab3cc24d9d289. Verified strategies remain 0/3. The next predeclared #802 audit eligibility remains 05:46 IST. [Workbook](strategy-research.xlsx)
+
+## December 4 · Buy-limit audit corrected before publication
+
+The historical planner deliberately emits buy limits for reserve estimation even when the candle research later models selling. Its return cannot establish an original sell floor. Short cap flags were removed from the #5710 timing sensitivity while retaining short candle estimates. For #4828 all four modeled demo baskets were shorts, so their open-price cap compatibility is unknown. Of the modeled production longs, 10/10 July and 1/3 November paths printed all opens within the buy limits, and those retained stress returns were −$15.08 and −$2.30. No runtime or historical candle model changed. [Corrected #5710 diagnostic](band_execution_readout.md) · [#4828 buy-only checker](reversal_price_cap_check.py)
+
+## December 4 · Catalogue #4828 confirmed reversals failed the after-cost transfer
+
+On the frozen 1,008 decisions, independent truncated broker runs validated all 2,686 required states and 53 same-direction basket signals. Production independently closed 28 July and 16 November baskets. Net was −$24.33 and −$7.29, stressed −$36.31 and −$13.60. Demo modeled one July loss of −$1.40 and three November closes totaling +$4.00. November production chronological P&L remains unknown after an unresolved exit. Six July ETH single-anchor endpoints more than 5% from their mark delivered +$26.41 of the +$20.68 stressed anchor return. Retained trade opens imply −$5.73 and marking all 29 priced anchor paths implies −$4.49. This sensitivity preserves the original data and cannot establish alternative fills. No account activity or qualification. [Full reversal replay](reversal_price_readout.md)
+
+## December 4 · #5710's lone demo winner checked against fixed order caps
+
+One November 27 candle model remains positive under the original demo assumptions (+$4.88610 stressed). On the one-minute delay sensitivity, the original caps and t+600 cutoff stay fixed. Demo XRP printed zero volume in the shifted entry minute, so the four-leg result is unpriceable. The original production modeled SOL opening fill ($70.586) was above the original $70.5782 buy limit. The later production opening prints passed the original caps and the modeled stressed gain was +$5.14861, identical to always-long. Some within-minute alternative fills could have been price-compatible at the original clock. No queue or fill is established and the diagnostic does not change the frozen original candle P&L. [Execution sensitivity](band_execution_readout.md)
+
 ## December 4 · Three verified checks added to the research workbook
 
 Tab **Loss exits and band returns** records the adverse R6 exit, the #5710 transfer and the August one-minute execution sensitivity. Readback verified 18 source rows, 204 fields, 142 numeric entries, 26 intentional blanks and eight evidence links. All 23 previous worksheet XMLs and relationships stayed byte-identical. Workbook SHA-256 22796b29a13b223e1c9333b80852d9feeeba82cec9f0dd3127422b4c180c629e. Verified strategies remain 0/3. The next distinct catalogue experiment freezes #4828's named inventory reversal with segment-local causal prefixes and separation of source passive-price benefit from post-confirmation movement. This registration has no test results yet. [Workbook](strategy-research.xlsx) · [Next registered replay](reversal_price_protocol.md)
