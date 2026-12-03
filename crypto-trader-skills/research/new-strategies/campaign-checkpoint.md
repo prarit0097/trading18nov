@@ -1,5 +1,11 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · Earlier-window volatility and first live market-runs witness
+
+The [lagged-volatility diagnostic](census_vol_room_readout.md) fixed each market's 75th-percentile cutoff on the first window, then selected 25/286 later clocks. Demo had 21 priceable selections. Eight could clear stressed costs given the best hindsight direction, versus 41/207 below the cutoff. The three fixed directional arms lost after standard modeled costs on both venues. This used already examined historical data and does not establish a strategy qualification.
+
+The original 19:15 UTC market-runs verdict independently matched all 100 input mark bars from the saved public HTTP replies. Its seal was 103.44 seconds early even under the conservative clock bound. It was classified ordinary with no offer. The later public endpoint and second observed clock are pending. Weekly usage had 68% remaining, with the five-hour reading unavailable.
+
 ## December 4 · Feasible movement upper bound on distinct clocks
 
 The [cost-room diagnostic](census_clock_room_readout.md) deduplicated 870 source opportunities to 678 market/minute clocks. Of 573 priced on both references, only 164 could clear modeled stressed costs on demo even given the realized direction in advance. Only 138 could clear on both with the same profitable direction. This resolves why gross directional accuracy can look reasonable while very few ten-minute opportunities survive costs. These data motivate forecasting sufficient movement before estimating its direction. No execution admission is inferred from this replay.

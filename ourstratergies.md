@@ -2,6 +2,8 @@
 
 **Maqsad:** `stratergies.xlsx` ke historical tests aur `trade1.xlsx` ke actual demo fills se teen naye trading rules banana, phir dekhna ki kya woh alag market periods mein fees, execution costs aur risk ke baad profit repeat kar sakte hain. Ab tak **0/3 strategies** ne yeh Delta demo par prove kiya hai. Market mein har private strategy ka pata lagana mumkin nahi hai. Isliye originality ka record hamare catalogue, dated rules aur implementation ke against hai.
 
+**4 December 2026 · Purani volatility se move size ka test.** Pehle period se fixed cutoff ne baad ke 286 clocks mein 25 select kiye. Delta demo par 21 priceable the aur 8 moves stressed costs cross kar sakte the, agar direction pehle se maloom hoti. Fixed follow, reverse aur always-long teeno after-cost negative rahe. 19:15 UTC live market-pattern check ki 100 inputs verify hui aur koi signal nahi bana. [Volatility test aur baselines](crypto-trader-skills/research/new-strategies/census_vol_room_readout.md)
+
 **4 December 2026 · Cost-room table correction.** November 28–December 2 mein same-direction qualifying clocks BTC 17 aur ETH 16 the. Combined 138 matches unchanged. Machine output mein even-sized groups ka median ab dono middle prices se calculate hota hai.
 
 **4 December 2026 · Same-time market moves ka cost check.** Multiple strategies ke duplicate BTC/ETH clocks hatane par 678 unique clocks the. Dono venues par 573 priceable the. Future direction pehle se maloom maan kar bhi sirf 164 Delta demo moves stressed costs cover kar pate. Dono venues par same profitable direction se threshold cross karne wale 138 the. Isliye agle tests mein direction ke saath move ka size bhi entry se pehle estimate karna zaroori hai. [Deduplicated evidence](crypto-trader-skills/research/new-strategies/census_clock_room_readout.md)
@@ -398,6 +400,12 @@ Demo drawdown is the largest drop from peak cumulative net P&L including the zer
 <summary>Delta demo strategy research · 3 December 2026 IST</summary>
 
 Original file · [campaign-checkpoint.md](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md)
+
+#### December 4 · Earlier-window volatility and first live market-runs witness
+
+The [lagged-volatility diagnostic](crypto-trader-skills/research/new-strategies/census_vol_room_readout.md) fixed each market's 75th-percentile cutoff on the first window, then selected 25/286 later clocks. Demo had 21 priceable selections. Eight could clear stressed costs given the best hindsight direction, versus 41/207 below the cutoff. The three fixed directional arms lost after standard modeled costs on both venues. This used already examined historical data and does not establish a strategy qualification.
+
+The original 19:15 UTC market-runs verdict independently matched all 100 input mark bars from the saved public HTTP replies. Its seal was 103.44 seconds early even under the conservative clock bound. It was classified ordinary with no offer. The later public endpoint and second observed clock are pending. Weekly usage had 68% remaining, with the five-hour reading unavailable.
 
 #### December 4 · Feasible movement upper bound on distinct clocks
 
@@ -1374,6 +1382,24 @@ The frozen rule cannot admit a basket under this fit. Let r be the absolute fitt
 As a diagnostic, omitting the cost gate exposed five candidate-direction opportunities. The historical demo lacked usable planning-minute prices on all five. The production price reference had two modeled standalone closes, one winner, and **−$1.19** net combined. A third admitted exit was unresolved. The sequential production model therefore has unknown terminal P&L. These are public price simulations. The three preregistered future observations remain separate.
 
 [Registration](crypto-trader-skills/research/new-strategies/census_forecast_protocol.md) · [Development fit](crypto-trader-skills/research/new-strategies/census_forecast_fit.json.gz) · [Historical results](crypto-trader-skills/research/new-strategies/census_forecast_holdout.json.gz) · [Independent gate audit](crypto-trader-skills/research/new-strategies/census_forecast_gate_audit.py)
+
+</details>
+
+<details>
+<summary>Lagged volatility and the minimum move needed to cover costs</summary>
+
+Original file · [census_vol_room_readout.md](crypto-trader-skills/research/new-strategies/census_vol_room_readout.md)
+
+The rule used only positive-volume production minute opens from t−12 through t−2 and fixed each market's threshold at its earlier-window 75th percentile. All 286 later-window clocks had the required feature. The threshold selected 25. Of these, 21 were priceable on demo and eight cleared stressed modeled costs with the best hindsight direction. Below the threshold, 41 of 207 priceable demo clocks cleared the same cost hurdle. The selected fraction was 38.1% versus 19.8%, but it includes only eight successful moves and conditions on priceability. Production showed a smaller difference, 6/25 (24.0%) versus 46/261 (17.6%).
+
+| Coin | Selected clocks | Demo priced | Demo moves above stress | Follow last move net | Reverse net | Always long net |
+|---|---:|---:|---:|---:|---:|---:|
+| BTC | 10 | 10 | 3 | −$4.92 | −$1.46 | −$4.15 |
+| ETH | 15 | 11 | 5 | −$0.54 | −$1.41 | −$2.06 |
+
+The directional arms use identical three-contract clocks, fees and execution allowances. All arms also lost on the production reference and under the 1.5× cost stress. The threshold narrows the clock set, but the original direction rules do not recover positive after-cost results. These data have already been explored, and a future test must fix an independent directional feature and untouched evaluation block before collection. No order was placed. A second implementation using the same raw minute inputs reproduced both selected denominators and the stressed-room counts.
+
+[Frozen design](crypto-trader-skills/research/new-strategies/census_vol_room_protocol.md) · [Complete results](crypto-trader-skills/research/new-strategies/census_vol_room_results.json) · [Replay](crypto-trader-skills/research/new-strategies/census_vol_room.py)
 
 </details>
 
@@ -5762,6 +5788,19 @@ Use the registered four-of-five three-contract, ten-minute protected minute repl
 </details>
 
 <details>
+<summary>Can prior minute volatility identify cost-clearing ten-minute moves?</summary>
+
+Original file · [census_vol_room_protocol.md](crypto-trader-skills/research/new-strategies/census_vol_room_protocol.md)
+
+Freeze before computing this diagnostic. Use the previously frozen, deduplicated BTC and ETH decision clocks from the 15-source census. This source has already been explored, so the November 28–December 2 comparison is a chronological diagnostic rather than an untouched validation.
+
+For every distinct clock t and market, use positive-volume production minute opens at t−12 through t−2 minutes. The newest input minute closes by t−1. If any value is missing, stale, or nonpositive, abstain and count it. Feature is the sum of squares of the ten adjacent fractional returns. Fit only the 75th percentile of this feature separately by market on November 12–18, using the nearest-rank convention. No labels feed the thresholds. On November 28–December 2 select clocks at or above each fixed threshold, regardless of later demo availability. Separate price coverage from signal coverage.
+
+At both exact entry and ten-minute exit, require positive prices and at least three contracts in the same venue candle. The diagnostic target is whether absolute realized movement clears 1.5× the fixed 5.9 bp fee and 3 bp execution allowance per side. That target assesses room in either direction. For comparisons that include direction, take the sign of the move between the earliest and latest pre-entry open. Compare following that sign, reversing it and always going long at the identical selected and priceable clocks. Use three contracts, original multipliers and identical costs. Preserve unknown clocks. This public candle study supports neither fills nor risk admission. Implementation of later order tests would require independent evidence and the existing four-leg protections.
+
+</details>
+
+<details>
 <summary>Measuring improvement in after-cost win probability</summary>
 
 Original file · [comparison-design.md](crypto-trader-skills/research/new-strategies/comparison-design.md)
@@ -7500,7 +7539,7 @@ At t−60 native close check the same four instruments again, side-aware planned
 Neeche har tracked public research file ki entry hai. Ek hi strategy ke source rule, script, tests aur results ko filename se milaya ja sakta hai. Badi raw files, private account journals aur credentials local rehte hain.
 
 <details>
-<summary>Implementation and verification (452 files)</summary>
+<summary>Implementation and verification (453 files)</summary>
 
 - [absorption.py](crypto-trader-skills/research/new-strategies/absorption.py)
 - [abstention_books.py](crypto-trader-skills/research/new-strategies/abstention_books.py)
@@ -7572,6 +7611,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [census_forecast_gate_audit.py](crypto-trader-skills/research/new-strategies/census_forecast_gate_audit.py)
 - [census_forecast_inputs.py](crypto-trader-skills/research/new-strategies/census_forecast_inputs.py)
 - [census_forecast_pack.py](crypto-trader-skills/research/new-strategies/census_forecast_pack.py)
+- [census_vol_room.py](crypto-trader-skills/research/new-strategies/census_vol_room.py)
 - [collect.py](crypto-trader-skills/research/new-strategies/collect.py)
 - [compression.py](crypto-trader-skills/research/new-strategies/compression.py)
 - [corrected_basis.py](crypto-trader-skills/research/new-strategies/corrected_basis.py)
@@ -7958,7 +7998,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Registered schedules, public observations and results (503 files)</summary>
+<summary>Registered schedules, public observations and results (504 files)</summary>
 
 - [.gitattributes](crypto-trader-skills/research/new-strategies/.gitattributes)
 - [abstention_inputs.json.gz](crypto-trader-skills/research/new-strategies/abstention_inputs.json.gz)
@@ -8026,6 +8066,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [census_forecast_holdout.json.gz](crypto-trader-skills/research/new-strategies/census_forecast_holdout.json.gz)
 - [census_forecast_holdout_sources.json.gz](crypto-trader-skills/research/new-strategies/census_forecast_holdout_sources.json.gz)
 - [census_forecast_training_endpoints.json.gz](crypto-trader-skills/research/new-strategies/census_forecast_training_endpoints.json.gz)
+- [census_vol_room_results.json](crypto-trader-skills/research/new-strategies/census_vol_room_results.json)
 - [corrected_basis_1796318400_public.json.gz](crypto-trader-skills/research/new-strategies/corrected_basis_1796318400_public.json.gz)
 - [corrected_basis_1796318400_results.json.gz](crypto-trader-skills/research/new-strategies/corrected_basis_1796318400_results.json.gz)
 - [corrected_basis_1796319600_pause.json](crypto-trader-skills/research/new-strategies/corrected_basis_1796319600_pause.json)
@@ -8467,7 +8508,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Research notes (299 files)</summary>
+<summary>Research notes (301 files)</summary>
 
 - [abstention_protocol.md](crypto-trader-skills/research/new-strategies/abstention_protocol.md)
 - [account_edge_protocol.md](crypto-trader-skills/research/new-strategies/account_edge_protocol.md)
@@ -8515,6 +8556,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [census_clock_room_readout.md](crypto-trader-skills/research/new-strategies/census_clock_room_readout.md)
 - [census_forecast_history_readout.md](crypto-trader-skills/research/new-strategies/census_forecast_history_readout.md)
 - [census_forecast_protocol.md](crypto-trader-skills/research/new-strategies/census_forecast_protocol.md)
+- [census_vol_room_protocol.md](crypto-trader-skills/research/new-strategies/census_vol_room_protocol.md)
+- [census_vol_room_readout.md](crypto-trader-skills/research/new-strategies/census_vol_room_readout.md)
 - [comparison-design.md](crypto-trader-skills/research/new-strategies/comparison-design.md)
 - [corrected_basis_history_protocol.md](crypto-trader-skills/research/new-strategies/corrected_basis_history_protocol.md)
 - [corrected_basis_protocol.md](crypto-trader-skills/research/new-strategies/corrected_basis_protocol.md)
@@ -8782,8 +8825,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 
 Tracked research code, public results, workbook sources aur workbook audit ke staged Git versions ka combined fingerprint. Kisi tracked source ke content mein change par journal refresh hota hai.
 
-<!-- strategy-evidence-sha256: 3306926b1fb5e7215611f70179619a30ca3ca90387d9b0be9266064d35132f45 -->
-SHA-256 · `3306926b1fb5e7215611f70179619a30ca3ca90387d9b0be9266064d35132f45`
+<!-- strategy-evidence-sha256: bc86484965a847085d04fc8297cf07017b481ea844959980ac2c0dc5796865f5 -->
+SHA-256 · `bc86484965a847085d04fc8297cf07017b481ea844959980ac2c0dc5796865f5`
 
 ### Workbook fingerprints
 
