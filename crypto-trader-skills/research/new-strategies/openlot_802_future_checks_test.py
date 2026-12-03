@@ -114,6 +114,33 @@ def test_retryable_publication(root):
     assert c.verify(t, t+660, root, archive)["status"] == "verified_no_cross_or_roster"
 
 
+def test_incomplete_capture(root, empty):
+    root.mkdir()
+    t=c.SLOTS[0]; start=t//86400*86400-172800; end=t-300
+    source=root/"urls"; registration=root/"openlot_802_protocol.md"
+    shutil.copyfile(c.ROOT/"openlot_802_protocol.md",registration)
+    grid=list(range(start,end,300))
+    expected={}
+    def offline_get(url):
+        symbol=next(s for s in c.SYMBOLS if "symbol="+s+"&" in url)
+        times=[] if empty else grid[1:] if symbol==c.SYMBOLS[0] else grid
+        absent=sorted(set(grid)-set(times))
+        if absent:expected[symbol]=dict(count=len(absent),first=absent[0],last=absent[-1])
+        rows=[dict(time=u,open=1,high=1,low=1,close=1,volume=3) for u in times]
+        raw=json.dumps(dict(success=True,result=rows)).encode()
+        (source/(c.digest(url.encode())+".gz")).write_bytes(gzip.compress(raw,mtime=0))
+        return rows,c.digest(raw)
+    with patch.multiple(writer,ROOT=root,CACHE=source,REG=registration,get=offline_get), patch.object(writer.time,"time",return_value=t+660):
+        result=writer.study(t,t+660)
+        assert result["status"]=="incomplete_signal_inputs",result["status"]
+        assert result["signal_input_missing"]==expected and len(result["receipts"])==5
+        assert "proposal" not in result and "standalone" not in result
+        assert c.verify(t,t+661,root,source)["signal_input_missing"]==expected
+        assert c.verify(t,t+661,root,source)["status"]=="incomplete_signal_inputs"
+        with patch.object(writer,"get",side_effect=AssertionError("changed first evidence")):
+            assert writer.study(t,t+670)==result
+
+
 def archive():
     data=json.loads(gzip.decompress((c.ROOT/"openlot_802_market.json.gz").read_bytes()))
     ref=json.loads(gzip.decompress((c.ROOT/"openlot_802_results.json.gz").read_bytes()))
@@ -150,5 +177,7 @@ if __name__=="__main__":
     with tempfile.TemporaryDirectory(dir=alt if alt.is_dir() else None) as d:
         test(Path(d))
         test_retryable_publication(Path(d) / "atomic")
-    print("No network. Scheduled, absent, dated product receipt, retryable atomic publication, fully observed flat, missing bar, hash, ambiguous bracket, costs,",
+        test_incomplete_capture(Path(d)/"empty",True)
+        test_incomplete_capture(Path(d)/"partial",False)
+    print("No network. Scheduled, absent, dated product receipt, retryable atomic publication, fully observed flat, empty/partial immutable signal receipts, missing bar, hash, ambiguous bracket, costs,",
           "and missing exit fixtures pass. Original RSI rosters and costed leg occurrences matched:",archive())

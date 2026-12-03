@@ -45,14 +45,14 @@ def source():
     return out
 
 
-def leg(t,asset):
+def leg(t,asset,*,concession_bp=D(0)):
     q,tick=D(asset['quantity']),D(asset['tick'])
     trade={int(k):[D(str(i)) for i in r] for k,r in asset['trade'].items()}
     mark={int(k):[D(str(i)) for i in r] for k,r in asset['mark'].items()}
     op,hi,lo,volume=trade[t]
     assert volume>=3
     idx=lambda price,up:int((price/tick).to_integral_value(rounding=ROUND_CEILING if up else ROUND_FLOOR))
-    floor=idx(D(str(asset['prior'])),True)*tick
+    floor=idx(D(str(asset['prior']))*(1-concession_bp/10000),True)*tick
     def exits(x):
         stop,target=levels(x,tick,-1)
         ending=t+600;trigger='deadline'
@@ -81,12 +81,12 @@ def leg(t,asset):
     return answer
 
 
-def outcome(pack):
+def outcome(pack,*,concession_bp=D(0)):
     out={}
     for key,b in pack.items():
         events=[]
         for rec in b['data']:
-            legs={s:leg(rec['t'],a) for s,a in rec['assets'].items()}
+            legs={s:leg(rec['t'],a,concession_bp=concession_bp) for s,a in rec['assets'].items()}
             for earlier,fld in (('old_net','base_open'),('old_stress','stress_open')):
                 assert abs(rec[earlier]-sum(a[fld] for a in legs.values()))<1e-8
             event=dict(t=rec['t'],legs=legs,old_net=rec['old_net'],old_stress=rec['old_stress'])

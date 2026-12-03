@@ -2,6 +2,12 @@
 
 **Maqsad:** `stratergies.xlsx` ke historical tests aur `trade1.xlsx` ke actual demo fills se teen naye trading rules banana, phir dekhna ki kya woh alag market periods mein fees, execution costs aur risk ke baad profit repeat kar sakte hain. Ab tak **0/3 strategies** ne yeh Delta demo par prove kiya hai. Market mein har private strategy ka pata lagana mumkin nahi hai. Isliye originality ka record hamare catalogue, dated rules aur implementation ke against hai.
 
+**4 December 2026 · Khaali #802 candles aur #4828 sell-price sensitivity.** Paanch successful lekin khaali candle replies pe purana #802 writer `no_signal` save kar deta tha. Ab ek bhi required candle missing ho to `incomplete_signal_inputs`, missing counts aur original receipts preserve hote hain, aur modeled result create nahi hota. Empty, single-gap aur purane 146 signals aur 956 leg results verify hue. Scheduled 05:46 IST audit abhi pending hai. **stratergies.xlsx** ke #4828 ki wahi 7 modeled native shorts ko 0, 3, 4.5 aur 30 bp lower hypothetical sell floors par check kiya. Chaaron opens 1/2/2/6 aur chaaron candle ranges 4/4/4/6 cases mein compatible thin. Har compatible basket ka stressed upper bound loss tha. Original winner ko XRP ki wajah se 55.06608 bp minimum common concession chahiye thi. 112 tick-floor comparisons independently verify hue. Koi account order ya strategy qualification nahi. [#802 regression](crypto-trader-skills/research/new-strategies/openlot_802_future_checks_test.py) · [Prior-close concession](crypto-trader-skills/research/new-strategies/printed_concession_readout.md)
+
+**4 December 2026 · #4828 same-clock venue comparison.** Saat priced native setups ke production counterparts bhi price hue. Dono venues par wahi ek timing profitable tha. Saare matched setups ka net stressed demo −$10.31 aur production −$10.26. Earlier two-minute confirmation rule mein 73 se 12 observed declines aur 61 incomplete, koi retained signal nahi. Winner ke liye production move required costs se $1.72 kam tha, native XRP ka earlier bar three-contract requirement prove nahi kar saka. Market event shared hai. Koi future return ya actual fill verify nahi hua. [Same-clock and pre-entry comparison](crypto-trader-skills/research/new-strategies/prior_echo_readout.md)
+
+**4 December 2026 · Workbook tab 34.** **Sell prices and prior movement** mein tick-floor sensitivities aur pre-entry confirmation save hue. 23 rows, 146 fields, 110 numbers, 10 deliberately blank values aur eight links verify hue. Purane 33 tabs byte-identical hain. Goal 0/3, weekly quota 17% aur five-hour unreported tha. [Workbook](crypto-trader-skills/research/new-strategies/strategy-research.xlsx)
+
 **4 December 2026 · #802 audit ki file-save recovery.** Disk write fail hone par direct save se aadhi file reh sakti thi. Ab complete file flush hone ke baad hi final naam par publish hoti hai. Simulated failure ke baad partial result nahi mila, retry complete hui, aur dobara publish attempt ne pehla result preserve kiya. Independent verify pass hua. Original 05:46 aur 14:01 IST checks scheduled hain. Koi account order ya market request nahi hua. [Publication and retry check](crypto-trader-skills/research/new-strategies/openlot_802_future_checks_test.py)
 
 **4 December 2026 · Stop depth aur #4828 sell-price audit.** 16 pehle eligible public four-coin rosters ki entry-time book mein original 1% stop tak DOGE aur ETH ke 15 displayed bid levels nahi pahunche. SOL aur XRP mein required 3 contracts at/below stop har observation par visible the. Kisi bhi four-coin basket ka complete stressed loss price nahi hua, isliye total portfolio loss unknown hai. Yeh stop execute hone ka evidence nahi hai. **stratergies.xlsx** ke #4828 ki 73 offers mein 7 modeled native shorts par 19,828 legal entry ticks verify kiye. Pehle winning basket ka stressed price-range result +$2.19 se +$5.30 raha, lekin original entry-minute highs chaaron proposed prior-close sell floors ke neeche the. Ek original opening chaaron floors pass kar saki aur uska upper stressed P&L bhi negative tha. Yeh hypothetical floors hain. Actual sell order ya fill observe nahi hua. [Protective depth](crypto-trader-skills/research/new-strategies/stop_ladder_readout.md) · [Catalogue price ranges](crypto-trader-skills/research/new-strategies/printed_floor_readout.md)
@@ -590,6 +596,18 @@ Demo drawdown is the largest drop from peak cumulative net P&L including the zer
 <summary>Delta demo strategy research · 3 December 2026 IST</summary>
 
 Original file · [campaign-checkpoint.md](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md)
+
+#### December 4 · Incomplete #802 candles and prior-close price concession
+
+The original #802 publisher labeled five completely empty successful 5-minute replies `no_signal`, even though the independent audit could only classify the input as incomplete. The fix explicitly stores `incomplete_signal_inputs` and each affected product's missing count and first/last missing timestamp, retains all five original receipts and skips modeling. Empty and single-gap fixtures verified the corrected label. The original complete no-cross case and immutable earlier receipts remain reproducible. The verifier independently matched 146 historical selections and 956 modeled legs. Both scheduled outputs are absent and the first eligible audit stays 05:46 IST. No market request, worker launch or order.
+
+The [#4828 price concession sensitivity](crypto-trader-skills/research/new-strategies/printed_concession_readout.md) replays the same seven already modeled native shorts from 73 catalogue offers. At 0, 3, 4.5 and 30 bp prior-close concessions, all four opening prices matched in one, two, two and six cases. All four entry ranges could reach the floors in four, four, four and six. Every compatible stressed upper bound was negative. At 30 bp the least negative stressed upper bound was −$0.30064. The original winning event needed at least 55.06608 bp to meet all four candle highs or opening prices, driven by XRP. The independent rational check matched 28 thresholds and 112 legal floor tests, and the zero-concession outputs stayed identical. These are price ranges without observed orders or executable depth.
+
+The [same-clock production join](crypto-trader-skills/research/new-strategies/prior_echo_readout.md) found a measurable production counterpart for each of seven priced native baskets. One joint stressed winner occurred at the same time and native and production stressed totals were −$10.30830 and −$10.25883. The predeclared two-prior-minute directional comparison retained none of the 73 original offers: 12 observed declines and 61 incomplete. The prior production move on the winning clock missed costs by $1.719998 and native lacked the earlier three contracts on XRP. Same-clock price paths are one market event and no direction was selected prospectively. Independent checks preserved all 73 clock labels and original returns.
+
+The worker inventory found no live campaign collector. Resume the first original prospective public #802 audit only after 05:46 IST with the registered slot `1796342700` and verify the same slot. The later slot `1796372400` becomes eligible after 14:01 IST. Both outputs are still absent. The separate quote observer's first enrollment opens 12:58:21 IST and closes at 13:03:19 IST. These are bounded public observations, not account order permissions.
+
+Workbook tab 34, **Sell prices and prior movement**, records both price studies in 23 evidence rows. Readback verified 146 fields, 110 numeric cells, 10 deliberately blank unknown fields and eight working source links. All 33 prior worksheet XMLs and their relationships remain byte-identical. Workbook SHA-256 7c5a95bc1ea30d9c09ab2278193133d0329d0d37141372300bcabe072112fc42. Qualification remains 0/3. Latest weekly quota read 17% remaining, five-hour unreported. [Workbook](crypto-trader-skills/research/new-strategies/strategy-research.xlsx)
 
 #### December 4 · #802 publication recovery and protective exit evidence
 
@@ -5587,6 +5605,26 @@ The [replay](crypto-trader-skills/research/new-strategies/positioning_vol.py) re
 </details>
 
 <details>
+<summary>The #4828 winner required more than 30 basis points of simulated price concession</summary>
+
+Original file · [printed_concession_readout.md](crypto-trader-skills/research/new-strategies/printed_concession_readout.md)
+
+Across the same seven previously priced native shorts, the only originally positive modeled basket required a common prior-close sell-price concession of at least **55.06608 basis points** to reach all four entry-minute candle highs. That threshold came from XRP. The same threshold also applied to the four exact opening prints. The four original preset comparisons stopped at 30 bp, so the winner remained unavailable under all four.
+
+| Price concession from prior close | Four opening prices match | All four entry ranges reach their floors | Positive stressed upper bound on price-compatible baskets |
+|---|---:|---:|---:|
+| 0 bp | 1/7 | 4/7 | 0/4 |
+| 3 bp | 2/7 | 4/7 | 0/4 |
+| 4.5 bp | 2/7 | 4/7 | 0/4 |
+| 30 bp | 6/7 | 6/7 | 0/6 |
+
+The highest stressed upper bound under 30 bp was **−$0.30064** among the six price-compatible baskets. Its base after-cost upper bound was +$0.09808. The original unfavorable path and all other priced offers retain their original results. Three and 4.5 bp are the base and stressed execution-allowance sizes used for comparison. Thirty bp references the original spread check, with no increase to actual strategy limits.
+
+The bounds retain the original brackets, relative clock and two-sided cost model. Independent rational arithmetic verified the 28 leg thresholds and all 112 tick-rounded floor comparisons. The zero-concession replay exactly reproduced the original published report. A one-minute trade range does not provide contemporaneous three-contract quote depth or order priority. No order or account P&L is present. [Registered thresholds](crypto-trader-skills/research/new-strategies/printed_concession_protocol.md) · [Result](crypto-trader-skills/research/new-strategies/printed_concession_results.json.gz) · [Replay](crypto-trader-skills/research/new-strategies/printed_concession.py) · [Original floor test](crypto-trader-skills/research/new-strategies/printed_floor_readout.md)
+
+</details>
+
+<details>
 <summary>Could the only positive #4828 demo basket have sold at the prior prices?</summary>
 
 Original file · [printed_floor_readout.md](crypto-trader-skills/research/new-strategies/printed_floor_readout.md)
@@ -5617,6 +5655,33 @@ Minimum and maximum are independent legwise bounds. Same-minute ordering of mark
 **Decision.** Keep #4828 unqualified. This result identifies exactly what another observation would have to verify: whether an actual contemporaneous bid can fill all four legs at a price concession known before the order. More candle replays at the same clocks cannot recover that evidence.
 
 Run `python -B printed_floor_replay.py` with the portable inputs or append `--raw` to re-extract the original study receipts. The independent verifier recalculates each tick with the earlier mark and execution checker. [Portable source prices](crypto-trader-skills/research/new-strategies/printed_floor_inputs.json.gz) · [Unrounded leg and portfolio results](crypto-trader-skills/research/new-strategies/printed_floor_results.json.gz) · [Replay](crypto-trader-skills/research/new-strategies/printed_floor_replay.py) · [Independent verifier](crypto-trader-skills/research/new-strategies/printed_floor_checks.py)
+
+</details>
+
+<details>
+<summary>Did the #4828 winner also appear at the same time on production?</summary>
+
+Original file · [prior_echo_readout.md](crypto-trader-skills/research/new-strategies/prior_echo_readout.md)
+
+**Yes.** At 15:05 UTC on November 25, 2026, the previously identified four-coin short returned **+$4.62 on native demo and +$4.34 on production** in the protected historical model after stressed costs. The reverse direction lost $5.87 and $5.73 on those same two price series. Both venues exhibited the move. Its earlier lack of a compatible prior-close sell price in all four coins still matters for execution. [Prior sell-price test](crypto-trader-skills/research/new-strategies/printed_floor_readout.md)
+
+All seven fully priceable demo baskets had measurable public production counterparts at exactly the same timestamps. Their stressed P&L signs matched in all seven cases: one winner and six losers. The venues share the market event. These are seven pairs, not fourteen independent observations.
+
+| Same seven modeled baskets | Base net USD | Stressed net USD | Matched reverse, stressed USD |
+|---|---:|---:|---:|
+| Native demo | −7.4596 | −10.3083 | −3.4509 |
+| Public production | −7.4211 | −10.2588 | −3.6102 |
+
+**Could the prior minute identify the winner?** A predeclared filter required all four coins to show at least three contracts in each of the two previous minutes on both venues, and the last close-to-close basket move to cover stressed round-trip costs in the direction of the forecast on both venues. It admitted **0 of 73 signals**. Twelve were evaluable and fell short. The other 61 lacked the required evidence. This leaves the filter's own conditional win rate undefined. For the winning signal, production's prior move missed costs by **$1.72**. Native XRP reported zero contracts in the 15:03 candle and 68,401 in 15:04. That second observation could not establish a traded starting price a minute earlier.
+
+| Original signal block, UTC 2026 | Source offers | Prior evidence insufficient | Confirmed | Observed and declined | Priced on native / production |
+|---|---:|---:|---:|---:|---:|
+| July 14–20 | 36 | 34 | 0 | 2 | 1 / 28 |
+| Nov 25–Dec 1 | 17 | 15 | 0 | 2 | 3 / 16 |
+| Transfer Aug 14–20 | 11 | 8 | 0 | 3 | 0 / 3 |
+| Transfer Nov 14–20 | 9 | 4 | 0 | 5 | 3 / 8 |
+
+The side for both venue price paths comes from the original native source strategy. Production did not generate an independent Pine signal. Prior candle prices and volume come from the original hashed full response bodies, including timestamps omitted from the older compact projections. Historic publication latency, executable depth, IOC prices and actual fills remain unknown. The result supports a shared price response at one timestamp and supplies no pre-entry selection edge. [Frozen analysis](crypto-trader-skills/research/new-strategies/prior_echo_protocol.md) · [Dated observations](crypto-trader-skills/research/new-strategies/prior_echo_data.json.gz) · [Portable and raw replay](crypto-trader-skills/research/new-strategies/prior_echo_replay.py) · [Independent verification](crypto-trader-skills/research/new-strategies/prior_echo_checks.py)
 
 </details>
 
@@ -9838,6 +9903,19 @@ Do not adopt the combination if either venue/block loses money after standard co
 </details>
 
 <details>
+<summary>How much short-side price concession would the seven original #4828 baskets have needed?</summary>
+
+Original file · [printed_concession_protocol.md](crypto-trader-skills/research/new-strategies/printed_concession_protocol.md)
+
+Freeze before joining the price-concession outcomes. Reuse the exact same seven native short clock and size records out of the original 73 historical #4828 offers from the original printed floor study. Do not admit another clock or change the protected stop, target, funding exclusion, ten-minute deadline, 5.9 bp fee, 3 bp per-side execution allowance or 1.5× stress. This diagnostic compares conditional feasibility at the original entry minute; it does not select a candidate, allow an order to cross, or change risk settings.
+
+For each leg, set the independently hypothetical sell floor to the original prior traded minute close less a fixed price concession. Test four frozen concession sizes in basis points: 0, 3, 4.5 and 30. The first is the existing prior-close sensitivity, the next two reflect the size of the base and stressed execution allowance, and 30 is the size of the original spread ceiling used as a reference, not a recommended limit concession. Round the floor up to the legal exchange tick. Determine an opening match and any traded-price match within the complete original entry minute separately. The minimum theoretical common concession is the maximum of the four independent fractional shortfalls between original prior close and the highest legal price tick in the trade range. Also report the minimum common opening concession. None of these fractions show queue priority, contemporaneous four-coin pricing, available size, account fees or fills.
+
+At fixed concessions rerun the exact existing printed-floor price and protected-exit enumeration over legal input ranges. Show stressed low and high conditional sums only for complete priced paths as before. Zero priced offers does not receive zero dollars. Cross-check floor tick coverage and threshold amounts with rational arithmetic independent of the decimal rule, preserve the original zero-floor outputs and locked archive hashes. No new network, account interaction, candidate promotion or timing changes. [Original printed-price audit](crypto-trader-skills/research/new-strategies/printed_floor_readout.md)
+
+</details>
+
+<details>
 <summary>Fixed historical execution-price sensitivity of catalogue #4828</summary>
 
 Original file · [printed_floor_protocol.md](crypto-trader-skills/research/new-strategies/printed_floor_protocol.md)
@@ -9845,6 +9923,17 @@ Original file · [printed_floor_protocol.md](crypto-trader-skills/research/new-s
 Register before inspecting the new range results. Take every original #4828 standalone, risk-admitted and fully priced native-demo candidate that was a short in either the original July 14–20 / November 25–December 1 experiment or its unchanged August 14–20 / November 14–20 transfer, all 2026. Preserve the old source clock/side before new outcomes, original stop/target/time & all cost rules. No selecting only the winning clock. Identify an unchanged additional causal price condition: every original planning minute's last active close is a no-concession SELL floor (no assumed spread improvement), set using only the prior minute and rounded up to the instrument tick. For every admitted clock, separately report whether all four opens are at/above the floor; whether all four entry minute highs reach the floor; and whether all four entire entry minute ranges are at/above the floor. This is a new hypothetical price restriction for a short, never an original sell limit or proof any order could fill. A missed floor is a no-fill for that opening print; a candle high above floor alone supplies no time or displayed quantity. Do not change earlier admissions or historical sequential account outcomes.
 
 Measure sensitivity of the original outcome to both sides of the public print evidence. Per leg consider ALL legal tick-grid entry prices between the observed entry minute low/high, conditional on the known original admission, with separate unconditional and floor-constrained sets. At each candidate price recompute original 1% stop / 2% target, same tie convention, original ten-minute deadline, first next-minute execution. Enumerate only known price branches before terminal; a missing mark or insufficient volume makes that branch unpriceable. At the resulting execution minute use its traded low/high as alternative possible exit prices, with original target clamp. Charge 5.9bp plus 3bp each side and 1.5x in stress. Record min/max net and stress independently by leg, sum as outer bounds. Ranges enclose the price arithmetic; actual time of fills, three lots at either extreme, intraminute entry before mark trigger, venue order limits and simultaneous attainability are unknown. Original funding/hour exclusions, entry quantity/portfolio/day gates were already applied; changing entry could veto a basket. No conditional bound can establish that the repriced basket would have passed admission. If any branch unpriced flag partial and do not assert full bound; no feasible tick means unavailable. No replacing missing levels by marks or prices from another venue. Separately report number of native offers, old priced candidates and winners, causal opening-floor eligibility, and economically robust vs fragile results in original and transfer windows. Verify tick interval behavior with an independently implemented mark-path checker and open/open replay of original economics. No live collection or orders. Stop after this diagnostic.
+
+</details>
+
+<details>
+<summary>Did contemporaneous production movement confirm the #4828 basket?</summary>
+
+Original file · [prior_echo_protocol.md](crypto-trader-skills/research/new-strategies/prior_echo_protocol.md)
+
+Freeze before opening same-clock paired outcomes or prior-minute confirmation. Keep all 73 original and transfer #4828 signals unchanged. At every source clock use the known basket direction and the two fully completed traded candles starting at t-120 and t-60 on both Delta native demo and public production. Each of four coins must report at least three contracts in both candles on each venue (16 volume checks). Use exact closing prices and actual per-venue three-contract sizes. Sum signed close-to-close dollar movement; subtract stressed round-trip costs 1.5 × (0.00059 + 0.00030) × quantity × sum of the two prices. Mark confirmed only if BOTH venues have strictly positive stressed movement in the original proposed direction; fail for a measurable nonpositive result, unknown if any input or size is missing, with unknown taking precedence. A one-minute historical candle ending at t can inform an as-of historical test, but actual network receipt before entry is unverified.
+
+For every signal join originally reported independent standalone protective outcomes on the two venues at that exact clock. Keep the original four periods, 3-contract sizing, protected ten-minute rule, margins, costs, stop/target and missing admissions as reported. For each of the seven original fully priced native shorts report native versus production candidate and reverse control after stressed costs. Evaluate whether the one native winner repeats on production, whether the pre-entry test could retain it, and the economic effect on all measurable matches. Classify all 73 independently to expose retrospective complete-case selection and avoid a directional re-fit. This is a retrospective mechanism and liquidity diagnostic on used dates, not a demonstration that closed prints were available in time or would have filled. Use only pinned local public receipts. Provide independent dollar/fee check from saved prices. No account actions.
 
 </details>
 
@@ -10846,7 +10935,7 @@ Record all flip classifications, raw original direction, pre-bar threshold, wick
 Neeche har tracked public research file ki entry hai. Ek hi strategy ke source rule, script, tests aur results ko filename se milaya ja sakta hai. Badi raw files, private account journals aur credentials local rehte hain.
 
 <details>
-<summary>Implementation and verification (603 files)</summary>
+<summary>Implementation and verification (606 files)</summary>
 
 - [absorption.py](crypto-trader-skills/research/new-strategies/absorption.py)
 - [abstention_books.py](crypto-trader-skills/research/new-strategies/abstention_books.py)
@@ -11250,8 +11339,11 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [positioning_session_observer.py](crypto-trader-skills/research/new-strategies/positioning_session_observer.py)
 - [positioning_vol.py](crypto-trader-skills/research/new-strategies/positioning_vol.py)
 - [positioning_vol_verify.py](crypto-trader-skills/research/new-strategies/positioning_vol_verify.py)
+- [printed_concession.py](crypto-trader-skills/research/new-strategies/printed_concession.py)
 - [printed_floor_checks.py](crypto-trader-skills/research/new-strategies/printed_floor_checks.py)
 - [printed_floor_replay.py](crypto-trader-skills/research/new-strategies/printed_floor_replay.py)
+- [prior_echo_checks.py](crypto-trader-skills/research/new-strategies/prior_echo_checks.py)
+- [prior_echo_replay.py](crypto-trader-skills/research/new-strategies/prior_echo_replay.py)
 - [promotion_review_check.py](crypto-trader-skills/research/new-strategies/promotion_review_check.py)
 - [public_window2_verify.py](crypto-trader-skills/research/new-strategies/public_window2_verify.py)
 - [pullback_minute_check.py](crypto-trader-skills/research/new-strategies/pullback_minute_check.py)
@@ -11455,7 +11547,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Registered schedules, public observations and results (642 files)</summary>
+<summary>Registered schedules, public observations and results (644 files)</summary>
 
 - [.gitattributes](crypto-trader-skills/research/new-strategies/.gitattributes)
 - [abstention_inputs.json.gz](crypto-trader-skills/research/new-strategies/abstention_inputs.json.gz)
@@ -11876,8 +11968,10 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [positioning_session_london.json](crypto-trader-skills/research/new-strategies/positioning_session_london.json)
 - [positioning_session_newyork.json](crypto-trader-skills/research/new-strategies/positioning_session_newyork.json)
 - [positioning_vol_results.json.gz](crypto-trader-skills/research/new-strategies/positioning_vol_results.json.gz)
+- [printed_concession_results.json.gz](crypto-trader-skills/research/new-strategies/printed_concession_results.json.gz)
 - [printed_floor_inputs.json.gz](crypto-trader-skills/research/new-strategies/printed_floor_inputs.json.gz)
 - [printed_floor_results.json.gz](crypto-trader-skills/research/new-strategies/printed_floor_results.json.gz)
+- [prior_echo_data.json.gz](crypto-trader-skills/research/new-strategies/prior_echo_data.json.gz)
 - [pullback_minute_evidence.json.gz](crypto-trader-skills/research/new-strategies/pullback_minute_evidence.json.gz)
 - [pullback_minute_results.json.gz](crypto-trader-skills/research/new-strategies/pullback_minute_results.json.gz)
 - [quote_opportunity_1796276100_results.json](crypto-trader-skills/research/new-strategies/quote_opportunity_1796276100_results.json)
@@ -12103,7 +12197,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Research notes (431 files)</summary>
+<summary>Research notes (435 files)</summary>
 
 - [abstention_protocol.md](crypto-trader-skills/research/new-strategies/abstention_protocol.md)
 - [account_edge_protocol.md](crypto-trader-skills/research/new-strategies/account_edge_protocol.md)
@@ -12387,8 +12481,12 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [positioning_session_protocol.md](crypto-trader-skills/research/new-strategies/positioning_session_protocol.md)
 - [positioning_vol_protocol.md](crypto-trader-skills/research/new-strategies/positioning_vol_protocol.md)
 - [positioning_vol_readout.md](crypto-trader-skills/research/new-strategies/positioning_vol_readout.md)
+- [printed_concession_protocol.md](crypto-trader-skills/research/new-strategies/printed_concession_protocol.md)
+- [printed_concession_readout.md](crypto-trader-skills/research/new-strategies/printed_concession_readout.md)
 - [printed_floor_protocol.md](crypto-trader-skills/research/new-strategies/printed_floor_protocol.md)
 - [printed_floor_readout.md](crypto-trader-skills/research/new-strategies/printed_floor_readout.md)
+- [prior_echo_protocol.md](crypto-trader-skills/research/new-strategies/prior_echo_protocol.md)
+- [prior_echo_readout.md](crypto-trader-skills/research/new-strategies/prior_echo_readout.md)
 - [promotion_review.md](crypto-trader-skills/research/new-strategies/promotion_review.md)
 - [protocol.md](crypto-trader-skills/research/new-strategies/protocol.md)
 - [pullback_minute_protocol.md](crypto-trader-skills/research/new-strategies/pullback_minute_protocol.md)
@@ -12550,8 +12648,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 
 Tracked research code, public results, workbook sources aur workbook audit ke staged Git versions ka combined fingerprint. Kisi tracked source ke content mein change par journal refresh hota hai.
 
-<!-- strategy-evidence-sha256: 66883f4a201e54ae186f90451c1dfb4eca767882261e0af69dfe6d5d91a2a875 -->
-SHA-256 · `66883f4a201e54ae186f90451c1dfb4eca767882261e0af69dfe6d5d91a2a875`
+<!-- strategy-evidence-sha256: eedd3c32f32ee0b8b977706158d99b59e43436b30c279427e100ff92fbd9ee45 -->
+SHA-256 · `eedd3c32f32ee0b8b977706158d99b59e43436b30c279427e100ff92fbd9ee45`
 
 ### Workbook fingerprints
 
@@ -12561,4 +12659,4 @@ In versions se results dobara match kiye ja sakte hain.
 |---|---|
 | [stratergies.xlsx](crypto-trader-skills/outputs/01a1df70-6789-76b0-9431-f0c905a7987a/stratergies.xlsx) | `01e035a2dcba1a23ca2d25c987faa98eb0d708b68dc3ca419d332889f0cfe8be` |
 | [trade1.xlsx](crypto-trader-skills/outputs/01a1df70-6789-76b0-9431-f0c905a7987a/trade1.xlsx) | `e929537728f08b5dfd7ada145cb994a7d42ed86cd642573d0cc6f4ac791c4bba` |
-| [strategy-research.xlsx](crypto-trader-skills/research/new-strategies/strategy-research.xlsx) | `8686e90e0d843fb60f14085775ec69df8c32d78c129b3cffee397a385dae357c` |
+| [strategy-research.xlsx](crypto-trader-skills/research/new-strategies/strategy-research.xlsx) | `7c5a95bc1ea30d9c09ab2278193133d0329d0d37141372300bcabe072112fc42` |

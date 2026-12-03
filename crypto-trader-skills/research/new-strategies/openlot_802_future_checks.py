@@ -171,10 +171,15 @@ def verify(slot,asof,root=ROOT,cache=CACHE):
         absent=sorted(set(range(start,cut,300))-set(sources[s]))
         if absent:missing[s]=dict(count=len(absent),first=absent[0],last=absent[-1])
     sides=selection(sources,start,cut)
-    ensure(r["status"]==("signal" if sides else "no_signal"),"RSI selection mismatch")
+    incomplete=r["status"]=="incomplete_signal_inputs"
+    if incomplete:
+        ensure(missing and r.get("signal_input_missing")==missing,"signal input gap evidence differs")
+    else:
+        # Older immutable receipts published observed-only selection even with missing bars.
+        ensure(r["status"]==("signal" if sides else "no_signal"),"RSI selection mismatch")
     report.update(status="verified_signal" if sides else "verified_no_cross_or_roster",
                   signal_input_missing=missing,observed_only_sides=sides,verified_priced_legs=0)
-    if not sides:
+    if incomplete or not sides:
         ensure("proposal" not in r and "standalone" not in r,"unexpected result for empty selection")
     else:
         ensure(r["proposal"]==dict(t=slot,sides=sides) and set(r["standalone"])==set(BASE),"roster/direction differs")

@@ -83,15 +83,23 @@ def study(t,now):
         if raw is None:raise ValueError("Official data receipt unavailable")
         return raw
     day=(t//86400)*86400;end=t-300;eligible=[]
+    expected=set(range(day-172800,end,300))
+    missing={}
     for s in NAMES:
         rows=fetch("production","history/candles",symbol=s,resolution="5m",start=day-172800,end=end-1)
         src={r["time"]:r for r in rows};assert len(src)==len(rows)
+        absent=sorted(expected-src.keys())
+        if absent:
+            missing[s]=dict(count=len(absent),first=absent[0],last=absent[-1])
+            continue
         state=signed_rsi(src,day,end).get(end)
         if state and state[0] and 0<=end-state[1]<=86400:eligible.append((s,*state))
     eligible.sort(key=lambda x:(-x[2],x[0]));chosen=eligible[:4]
     result=dict(slot=t,protocol=PIN,status="no_signal",receipts=receipts,actual_orders=0,account_pnl=None,
                 timing="public candle reconstruction after deadline, no in-minute evidence")
-    if len(chosen)==4 and chosen[0][2]==end:
+    if missing:
+        result.update(status="incomplete_signal_inputs",signal_input_missing=missing)
+    elif len(chosen)==4 and chosen[0][2]==end:
         e=dict(t=t,sides={s:side for s,side,when,rsi in chosen});result.update(status="signal",proposal=e,standalone={})
         for venue in BASE:
             for s in e["sides"]:
