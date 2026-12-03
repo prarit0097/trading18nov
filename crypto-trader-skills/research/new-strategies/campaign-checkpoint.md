@@ -1,5 +1,9 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · Conditional forward observer prepared
+
+The [public forward observer](aggregate_sweep_forward.py) validates the full paired result and independent raw audit before it can start. Its schedule and original recorder digest were checked in fixtures. Missing, partial and unsuccessful paired evidence cannot start collection. If eligible it seals the original decision before entry, captures fresh two-provider time proof for each snapshot, and replays aggregate and strict comparators plus reverse and all-long quote controls on matched clocks. The prepared observer has not been enrolled. The live paired test remains active; no account action.
+
 ## December 4 · First ten fresh-versus-aging clock samples
 
 The [first paired calibration block](paired_clock_block10.json.gz) completed with all ten fresh and aging bounds available. At phases 3 and 4 the fresh arm passed four-coin readiness on 4/4 instants and the aging arm on 0/4. At other phases the fresh arm passed 2/6 and the aging arm 0/6. The fixed four never passed. The independent audit matched 200 coin/channel/arm checks on the same wire prefix. The remaining 20 registered samples are still required to evaluate the precommitted operational benchmark.
