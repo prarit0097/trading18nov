@@ -1,5 +1,11 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 3, 15:22 UTC · Directional R6 observation and cross-rate research
+
+Original 15:15 R6 directions were short BTC, long ETH, short SOL and long XRP. Actual admission was vetoed. The BTC/ETH product routes returned HTTP 502 and the BTC/SOL books were respectively 8.33 and 3.75 seconds old versus the three-second limit. At 15:20 there was no signed direction. There is no new account order or realized return. The commercially relevant [dual-cross study](dual_cross_readout.md) checked 2,160 clocks per venue. One testnet pair-gap combination exceeded the stressed cost hurdle and failed the prior DOGE trade check. Production met the hurdle zero times. The independent replay checked 60 Binance archives and 248 Delta responses.
+
+The verified research workbook now contains 18 tabs. The last tab, **Flow and quote evidence**, includes the costs, denominators and missing states for the research on taker flow and native quotes. Two finite [prospective native quote recordings](mark_frontier_forward_protocol.md) and their separate [original-direction witnesses](ny_direction_quote_protocol.md) were registered before their original market times. They measure two different market hypotheses and neither gives additional account authority.
+
 ## Resume on December 3 at 15:08 UTC
 
 The goal is active and the authenticated India testnet account had zero open positions and zero pending/open orders at resume. Weekly quota had 92% remaining. The five-hour reading was unavailable. Original residual and public book observers resumed against their existing journals. The separate original R6 New York tail resumed before the 15:10 prefetch. Nine missed original clocks remain without receipts; the original 15:10 observation did not produce four signed directions. Zero verified new strategies.
