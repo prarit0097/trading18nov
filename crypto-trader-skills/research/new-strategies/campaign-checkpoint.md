@@ -1,5 +1,9 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · Flexible-cohort receipt accounting fixtures passed
+
+The [read-only flexible settlement verifier](flexible_demo_settlement_readout.md) matches original order identity, exact three-contract caps, protected closes, product set, fills and wallet postings. Offline fixture cases verified DOGE's 100-unit multiplier, positive complete and recovered-partial accounting, and rejection of foreign exits, incorrect cost postings, beyond-cap execution and remaining inventory. The prepared verifier does not replace a live order lifecycle. The currently enrolled public observation continues and no account activity occurred.
+
 ## December 4 · Nearby depth clocks and GDP surprise study
 
 The [61-clock retrospective census](aggregate_sweep_nearby_1796328033.json.gz) around the enrolled 20:00:33 aggregate decision used original receipt bytes and only a clock probe that preceded the sampled times. Of 61 clocks, 38 were causally calibrated. Twelve had at least four IOC-ready books at decision and twelve at entry, with overlap at ten. Only four clocks supported four signed projections. Their best combined expected room still fell $0.82388 short of stressed cost. No clock showed two positive projections or a strict or aggregate offer. This was a retrospective timing diagnostic, not a modification to either original test clock.

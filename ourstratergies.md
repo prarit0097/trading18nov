@@ -2,6 +2,8 @@
 
 **Maqsad:** `stratergies.xlsx` ke historical tests aur `trade1.xlsx` ke actual demo fills se teen naye trading rules banana, phir dekhna ki kya woh alag market periods mein fees, execution costs aur risk ke baad profit repeat kar sakte hain. Ab tak **0/3 strategies** ne yeh Delta demo par prove kiya hai. Market mein har private strategy ka pata lagana mumkin nahi hai. Isliye originality ka record hamare catalogue, dated rules aur implementation ke against hai.
 
+**4 December 2026 · Flexible basket settlement ka fixture pass.** DOGE contract multiplier, complete aur partial fills, commission/funding aur original close identity verify ki. Foreign fills, cap breach aur residual inventory reject hue. Yeh read-only verification hai. [Settlement checks](crypto-trader-skills/research/new-strategies/flexible_demo_settlement_readout.md)
+
 **4 December 2026 · Nearby clocks aur GDP surprise check.** Pehle aggregate clock ke aas-paas 61 seconds mein 38 causal clock proofs mile. Chaar snapshots mein hi chaar legs ka signal calculate hua aur best combined projection costs se $0.82 kam tha. GDP surprise ke 8 holdout releases mein zero offers admit hue. Cost gate ke bina production comparison 2/6 wins aur −$4.56 tha. [Nearby replay](crypto-trader-skills/research/new-strategies/aggregate_sweep_nearby_1796328033.json.gz) · [GDP surprise study](crypto-trader-skills/research/new-strategies/gdp_surprise_readout.md)
 
 **4 December 2026 · Flexible demo preflight ka fixture pass.** DOGE/ETH/SOL/XRP ke original roster, price caps aur risk ko simulated authenticated account numbers par verify kiya. Wrong environment, changed product, stale quotes, bracket aur margin/loss checks fail hue jahan expected tha. Is review se order place nahi hota. [Preflight verification](crypto-trader-skills/research/new-strategies/flexible_demo_preflight_readout.md)
@@ -454,6 +456,10 @@ Demo drawdown is the largest drop from peak cumulative net P&L including the zer
 <summary>Delta demo strategy research · 3 December 2026 IST</summary>
 
 Original file · [campaign-checkpoint.md](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md)
+
+#### December 4 · Flexible-cohort receipt accounting fixtures passed
+
+The [read-only flexible settlement verifier](crypto-trader-skills/research/new-strategies/flexible_demo_settlement_readout.md) matches original order identity, exact three-contract caps, protected closes, product set, fills and wallet postings. Offline fixture cases verified DOGE's 100-unit multiplier, positive complete and recovered-partial accounting, and rejection of foreign exits, incorrect cost postings, beyond-cap execution and remaining inventory. The prepared verifier does not replace a live order lifecycle. The currently enrolled public observation continues and no account activity occurred.
 
 #### December 4 · Nearby depth clocks and GDP surprise study
 
@@ -2331,6 +2337,19 @@ The [review function](crypto-trader-skills/research/new-strategies/flexible_demo
 The no-network fixture uses DOGE/ETH/SOL/XRP, with contract metadata matching the public product catalog. It tests account and quote evidence, including a live-account substitution, altered proposal, foreign position, substituted product ID, incorrect DOGE contract multiplier, stale book, cheaper cash, spent daily risk reserve, changed entry limit, mark outside protection, and a new proposal whose repriced cost room is negative. The matching case yields a review for four markets and zero orders. Tests use modeled prices and an injected account snapshot.
 
 The current public aggregate sweep had no offer at its first decision. There is no authenticated candidate to run through this review yet. Any future actual order engine also needs separate tests for ownership, partially filled legs, stop/target lifecycle and settlement for the exact flexible roster.
+
+</details>
+
+<details>
+<summary>Read-only settlement of a flexible Delta demo cohort</summary>
+
+Original file · [flexible_demo_settlement_readout.md](crypto-trader-skills/research/new-strategies/flexible_demo_settlement_readout.md)
+
+The [settlement verifier](crypto-trader-skills/research/new-strategies/flexible_demo_settlement.py) consumes already authenticated, stable evidence for an independently bound cohort. It matches the exact four-product roster, IOC intent, limits and mark-triggered protection with terminal exchange orders and their fills. It matches each commission to its wallet posting and reuses established trade accounting for funding and quote-currency cash flow. Partial recovery stays separate from a complete three-contract round trip. A full basket requires four completed legs. The report separately records whether first-to-last fill time stayed within ten minutes.
+
+The [offline fixtures](crypto-trader-skills/research/new-strategies/flexible_demo_settlement_checks.py) exercise DOGE's 100-unit multiplier, a complete three-contract leg, partial recovery, a foreign exit, beyond-cap fill, mismatched commission/funding and uncleared inventory. All tests passed. No credentials and no order transport are part of this verifier.
+
+No public signal has qualified for this flexible study's private order lifecycle. The present fixture covers receipt accounting and not the future route of a real order, restart ownership or the live partial-fill action. The original fixed-roster workflow remains separately pinned.
 
 </details>
 
@@ -8248,7 +8267,7 @@ At t−60 native close check the same four instruments again, side-aware planned
 Neeche har tracked public research file ki entry hai. Ek hi strategy ke source rule, script, tests aur results ko filename se milaya ja sakta hai. Badi raw files, private account journals aur credentials local rehte hain.
 
 <details>
-<summary>Implementation and verification (486 files)</summary>
+<summary>Implementation and verification (488 files)</summary>
 
 - [absorption.py](crypto-trader-skills/research/new-strategies/absorption.py)
 - [abstention_books.py](crypto-trader-skills/research/new-strategies/abstention_books.py)
@@ -8394,6 +8413,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [fill_reference_checks.py](crypto-trader-skills/research/new-strategies/fill_reference_checks.py)
 - [flexible_demo_preflight.py](crypto-trader-skills/research/new-strategies/flexible_demo_preflight.py)
 - [flexible_demo_preflight_checks.py](crypto-trader-skills/research/new-strategies/flexible_demo_preflight_checks.py)
+- [flexible_demo_settlement.py](crypto-trader-skills/research/new-strategies/flexible_demo_settlement.py)
+- [flexible_demo_settlement_checks.py](crypto-trader-skills/research/new-strategies/flexible_demo_settlement_checks.py)
 - [flow_learning.py](crypto-trader-skills/research/new-strategies/flow_learning.py)
 - [flow_learning_checks.py](crypto-trader-skills/research/new-strategies/flow_learning_checks.py)
 - [flow_learning_delta.py](crypto-trader-skills/research/new-strategies/flow_learning_delta.py)
@@ -9302,7 +9323,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Research notes (325 files)</summary>
+<summary>Research notes (326 files)</summary>
 
 - [abstention_protocol.md](crypto-trader-skills/research/new-strategies/abstention_protocol.md)
 - [account_edge_protocol.md](crypto-trader-skills/research/new-strategies/account_edge_protocol.md)
@@ -9400,6 +9421,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [fill_reference_protocol.md](crypto-trader-skills/research/new-strategies/fill_reference_protocol.md)
 - [fill_reference_readout.md](crypto-trader-skills/research/new-strategies/fill_reference_readout.md)
 - [flexible_demo_preflight_readout.md](crypto-trader-skills/research/new-strategies/flexible_demo_preflight_readout.md)
+- [flexible_demo_settlement_readout.md](crypto-trader-skills/research/new-strategies/flexible_demo_settlement_readout.md)
 - [flow_learning_protocol.md](crypto-trader-skills/research/new-strategies/flow_learning_protocol.md)
 - [flow_learning_readout.md](crypto-trader-skills/research/new-strategies/flow_learning_readout.md)
 - [fomc_post_protocol.md](crypto-trader-skills/research/new-strategies/fomc_post_protocol.md)
@@ -9643,8 +9665,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 
 Tracked research code, public results, workbook sources aur workbook audit ke staged Git versions ka combined fingerprint. Kisi tracked source ke content mein change par journal refresh hota hai.
 
-<!-- strategy-evidence-sha256: 4b0b5f9392aab571d6487517b5f0e9749b368ec43c506272600ecafbd6ca9f09 -->
-SHA-256 · `4b0b5f9392aab571d6487517b5f0e9749b368ec43c506272600ecafbd6ca9f09`
+<!-- strategy-evidence-sha256: 22b184ac670fd467e0dc51440a93219daad40a33814f7e9f0f2764726bc534e5 -->
+SHA-256 · `22b184ac670fd467e0dc51440a93219daad40a33814f7e9f0f2764726bc534e5`
 
 ### Workbook fingerprints
 
