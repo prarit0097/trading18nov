@@ -2,6 +2,8 @@
 
 **Maqsad:** `stratergies.xlsx` ke historical tests aur `trade1.xlsx` ke actual demo fills se teen naye trading rules banana, phir dekhna ki kya woh alag market periods mein fees, execution costs aur risk ke baad profit repeat kar sakte hain. Ab tak **0/3 strategies** ne yeh Delta demo par prove kiya hai. Market mein har private strategy ka pata lagana mumkin nahi hai. Isliye originality ka record hamare catalogue, dated rules aur implementation ke against hai.
 
+**4 December 2026 · Same-roster replay aur workbook strategy 2078 ka result save hua.** Do 61-second neighborhoods mein 41 locked rosters mile, aur sirf paanch same-roster exit tak priceable the. Paanchon DOGE, ETH, SOL aur XRP ke the aur ek hi evening ke overlapping seconds the. Ye retrospective numbers hain aur registered future test ka denominator nahi badalte. Strategy 2078 ne 7/8 predicted indicator crosses sahi pehchane, lekin 1,296 clocks mein zero ne 26.7 bps gate pass kiya. Fee aur execution cost ke baad unbuffered production ke chhe modeled baskets loss mein the. Koi demo order ya nayi qualification nahi. [Roster replay](crypto-trader-skills/research/new-strategies/multiday_roster_diagnostic.md) · [Strategy 2078](crypto-trader-skills/research/new-strategies/rolloff_readout.md)
+
 **4 December 2026 · Multi-date test ki run aur recovery instructions save hui.** Exact launch window, safe stop, aur late ya missed session ko offline seal karne ka tareeka original schedule ke saath verify hua. Session 1 ka recorder abhi start nahi hua. [Runbook](crypto-trader-skills/research/new-strategies/multiday_quotes_operation.md)
 
 **4 December 2026 · Multi-date test ka observer aur verifier tayyar.** Agle scheduled test mein signed roster aur IOC caps pre-entry freeze honge. Wahi four coins original entry aur 10-minute deadline par verify honge. Missing ya late clock ke liye replacement nahi hoga. Observer ke 7 checks aur readiness assessor ke 256 primary combinations pass hue. Git aur Windows line endings se original registration restore hoti hai. Pehla primary 4 December, 13:05:33 IST par hai. Koi naya session ya demo order start nahi hua. [Observer](crypto-trader-skills/research/new-strategies/multiday_quotes_observer.py) · [Readiness assessment](crypto-trader-skills/research/new-strategies/multiday_quotes_assessment.py)
@@ -482,6 +484,12 @@ Demo drawdown is the largest drop from peak cumulative net P&L including the zer
 <summary>Delta demo strategy research · 3 December 2026 IST</summary>
 
 Original file · [campaign-checkpoint.md](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md)
+
+#### December 4 · Same signed roster replayed through ten-minute exit near both clocks
+
+Across two 61-second retrospective neighborhoods, 41 seconds had a deterministic signed roster at decision. Twenty-five failed at locked entry, one at exit, ten had missing exit evidence, and five remained observable at the exact deadline. All five used DOGE, ETH, SOL and XRP and overlapped within a single evening. Neither original entry clock qualified. A second calculation rebuilt 150 coin/channel snapshots for the five completions, including both seating budgets and no-chase limits. These observations use older causal clock proof and zero synthetic pre-entry attestations as live evidence. They do not change the frozen schedule, count toward its readiness, or constitute trades. [Same-roster replay](crypto-trader-skills/research/new-strategies/multiday_roster_diagnostic.md)
+
+The catalogue #2078 flat-price rolling average test correctly anticipated seven of eight selected BTC indicator crosses. Of 1,296 original clocks none cleared the 26.7 bp holdout threshold; the best forecast distance was 6.6720 bp. The six priceable production baskets in the separate unbuffered diagnostic all lost after fees and execution drag. One further exit stayed unknown, and native demo had no priced entry. The lead reproduced all 1,296 exact-rational source clocks and the resulting economics. [Rolling-average transfer](crypto-trader-skills/research/new-strategies/rolloff_readout.md)
 
 #### December 4 · Original schedule operating and recovery instructions saved
 
@@ -3467,6 +3475,28 @@ Offline checks cover synthetic success, no feasible roster, old/missing quotes, 
 </details>
 
 <details>
+<summary>Could the same four markets stay observable through the ten-minute window?</summary>
+
+Original file · [multiday_roster_diagnostic.md](crypto-trader-skills/research/new-strategies/multiday_roster_diagnostic.md)
+
+Five of 122 nearby seconds supported the same signed four-coin roster at decision, entry and exit in the December 3 public Delta testnet recording. All five used the deterministic long-first combination of DOGEUSD, ETHUSD, SOLUSD and XRPUSD. Neither original entry second produced a feasible roster. This diagnostic uses previously observed data and cannot establish what a strategy would have selected in real time.
+
+| Original clock, UTC | Nearby seconds | Four-coin roster at decision | Rejected at locked entry | Exit missing / vetoed | Complete through exit |
+|---|---:|---:|---:|---:|---:|
+| 20:00:33 | 61 | 17 | 14 | 2 / 0 | 1 |
+| 20:18:33 | 61 | 24 | 11 | 8 / 1 | 4 |
+
+The complete entry seconds were **20:00:34, 20:18:29, 20:18:30, 20:18:44 and 20:18:45 UTC**. The last four observations overlap almost entirely. Combined five-times modeled margin was $54.09–$55.40, with $5.38–$5.46 combined planned loss. The model used three contracts per coin. It checked the original price constraints at entry and opposite-side depth at the ten-minute deadline. It estimated no quote return, no bracket path, no fills and no P&L.
+
+Both fixed neighborhoods span original entry ±30 seconds. Each derived clock used the newest already recorded *causal* proof, with the original drift allowance. Older proofs were permitted for this diagnosis. The multi-date live protocol still requires fresh probes and pre-entry seals. The recorder stopped before a usable exit watermark for 17 second-neighborhood clocks. Six had passed entry and therefore reach the missing-exit denominator in the table. Cases failing earlier remain in their first decisive stage.
+
+The two windows share a single day's public feed. None of these off-grid snapshots replaces a registered decision or counts toward prospective readiness. Some feasible seconds were just one or a few seconds from periods without an eligible roster. Keep the existing schedule and matched controls, since changing the schedule from these retrospective observations would give an optimistic comparison.
+
+The portable result uses the independently archived 30,707-record tape. A separate calculation rebuilt the 150 coin/channel snapshots behind the five apparent completions and reproduced both opening budget checks, the frozen price caps, and the opposite-side deadline book validation. [Replay and independent checks](crypto-trader-skills/research/new-strategies/multiday_roster_diagnostic.py) · [All 122 label records](crypto-trader-skills/research/new-strategies/multiday_roster_diagnostic.json.gz) · [Frozen future quote test](crypto-trader-skills/research/new-strategies/multiday_quotes_protocol.md)
+
+</details>
+
+<details>
 <summary>Did the move continue when all four coins started trading again?</summary>
 
 Original file · [native_reactivation_readout.md](crypto-trader-skills/research/new-strategies/native_reactivation_readout.md)
@@ -5282,6 +5312,46 @@ Among all eligible clocks before the cost screen, candidate reference marks won 
 The forecast uses the last three five-minute returns of each coin plus the market mean and cross-coin dispersion over each interval. All predictor candles closed at least five minutes before entry. Each training day has equal aggregate weight. Training-only means and scales, a fixed penalty of one, and all four fitted dollar outputs were frozen for validation. Other studies previously examined these periods, so they are later-calendar validations of this specification. Rare cost clearance and identical selected directions leave no evidence of an advantage over simply holding all four coins long at those times.
 
 The second implementation rederived features with log price ratios, fit an augmented weighted least-squares system by SVD with an explicit unpenalized intercept, and reconciled every held-out forecast. It checked all 2,160 timestamps, 5,070 marked policy outcomes and 12 matched protective leg paths across the three policies. Source archives are pinned to SHA-256. [Research program](crypto-trader-skills/research/new-strategies/ridge_forecast.py) · [Independent checks](crypto-trader-skills/research/new-strategies/ridge_forecast_checks.py)
+
+</details>
+
+<details>
+<summary>A forecast of the indicator did not pay for the trade</summary>
+
+Original file · [rolloff_readout.md](crypto-trader-skills/research/new-strategies/rolloff_readout.md)
+
+The flat-price forecast correctly anticipated the direction of **7 of its 8 predicted moving-average crosses**. Six corresponding four-coin baskets could be priced in the public production-market model. All six lost after fees and execution allowance. A seventh offered basket had an unresolved exit; the eighth lacked planning-minute activity. Public demo prices supported no basket entry. This experiment provides no reason to arm the strategy.
+
+Catalogue family 2078 uses the closing price and two simple moving averages on 15-minute candles. When the oldest observations drop out of the 14- and 50-bar averages, a cross can occur even if the price stays still. We used the last completed BTC candle five minutes before the planned entry to ask whether this would happen at the **next** source close, ten minutes after entry. Predicting this indicator transition does not forecast the size of a tradable price move. When we required the prediction to survive a 26.7 bp adverse price move, the registered rule offered no trades. [Source strategy](https://www.fmz.com/strategy/446764) · [Frozen rule](crypto-trader-skills/research/new-strategies/rolloff_protocol.md)
+
+| BTC source observations (UTC) | July 12–20, 2026 | November 23–December 1, 2026 |
+|---|---:|---:|
+| Registered clocks | 648 | 648 |
+| Missing a complete 50-candle active source history | 119 | 0 |
+| Priced source, no flat-price forecast | 525 | 644 |
+| Forecasts without the distance requirement | 4 | 4 |
+| Subsequent cross matched the predicted direction | 4 | 3 |
+| Actual crosses at all source-qualified clocks | 67 | 55 |
+| Future source close unknown at a source-qualified clock | 2 | 0 |
+| Largest forecast distance from a binding threshold | 0.8341 bp | 6.6720 bp |
+| Forecasts clearing the 26.7 bp requirement | 0 | 0 |
+
+The seven correct predictions identified seven of 122 later source crosses across all classifiable clocks. The protected rule had no returns to measure. The diagnostic below removes only the distance requirement and charges the same modeled costs to each basket of three contracts per coin in BTC, ETH, SOL and XRP.
+
+| Production model without the distance requirement | July | November |
+|---|---:|---:|
+| Offers / resolved / net winners | 4 / 3 / 0 | 4 / 3 / 0 |
+| Directional gross on resolved baskets | +$1.14 | +$1.65 |
+| Fees | $1.67 | $1.60 |
+| Execution allowance | $0.85 | $0.81 |
+| Net / stressed net | −$1.39 / −$2.65 | −$0.76 / −$1.97 |
+| Matched reverse / always-long net | −$3.66 / −$1.39 | −$4.07 / −$2.55 |
+| Other outcome | One inactive planning minute | One unresolved exit |
+| Chronological candidate terminal result | −$1.39 | Unknown |
+
+The demo model encountered seven inactive planning minutes and one undersized entry. No private order was submitted. The historical dates were already used by other studies, and part of November overlapped the source's earlier entry census. These observations do not constitute untouched forward validation.
+
+The independent check rebuilt completed native candles, evaluated the original moving-average predicate at actual and hypothetical closes, tested prices just above and below each predicted boundary, and repeated the economic calculations for 72 signed leg occurrences across candidate and controls. These comparisons share the same underlying four-coin baskets. [Compact receipts and outcomes](crypto-trader-skills/research/new-strategies/rolloff_results.json.gz) · [Replay](crypto-trader-skills/research/new-strategies/rolloff.py) · [Verification](crypto-trader-skills/research/new-strategies/rolloff_checks.py)
 
 </details>
 
@@ -8196,6 +8266,21 @@ For each registered signal use the original four-leg, side-aware three-contract 
 </details>
 
 <details>
+<summary>Does a predictable moving-average rollover precede a ten-minute move?</summary>
+
+Original file · [rolloff_protocol.md](crypto-trader-skills/research/new-strategies/rolloff_protocol.md)
+
+Freeze before classifying BTC source bars or reading matched returns. The original catalogue family 2078 trades a crossover of close over its 14-bar simple moving average only when the 14-bar average is above the 50-bar average; shorts use the mirror. Its ten-minute entry adaptation lost under stress in both November census periods. This model instead anticipates an indicator transition that can occur *without any new price movement*, purely because the oldest observations will drop out of the rolling windows. It is not an observed or assured native strategy order. Earlier grid, tranche, vote, surprise and price-breakout studies did not test this scheduled arithmetic release.
+
+Use the pinned native 15-minute source and its named BTCUSD close, including only complete consecutive, active 15-minute bars. No missing-bar filling or ETH voting. At scheduled entry t the latest source candle closed at t−5 minutes, giving 50 already observed closes. For prospective next close x, MA14=(A+x)/14 and MA50=(B+x)/50 where A and B sum the latest 13 and 49 closes. The upward trigger requires previous close ≤ previous MA14, x>A/13 and x>(14B−50A)/36. The downward trigger requires previous close ≥ previous MA14 and both strict inequalities reversed. Candidate direction is the original trigger obtained when x equals the last observed close p. Compute signed distance from p to the nearer binding trigger threshold, as a fraction of p. Require distance ≥0.00267, the existing stressed round-trip cost hurdle. This requirement tests whether the *forecast signal* survives an adverse change of that size. It does not assert the market will move by that amount. As a diagnostic, predeclare the identical flat-price trigger without the distance gate and separately report whether the actual next candle produces the predicted indicator cross. Include absent future source bars as unknown. The actual next source close occurs exactly at t+10 minutes; never use it to generate the signal.
+
+Fixed historical source and target intervals are July 11–20 and November 22–December 1, 2026 UTC, all :05/:20/:35 clocks, using the first full day of each for warm-up only. Source time windows in the second block partially overlap the old entry census, and unrelated studies have used both calendar periods. These are source-specific retrospective tests. Use only public sealed native-reactivation and seasonal-room market files; accept scarce or missing execution coverage. Do not substitute competing sources or dates, optimize distance, or tune after July.
+
+Target BTCUSD, ETHUSD, SOLUSD and XRPUSD together, three contracts per market, all in the single BTC trigger direction. For candidate and ungated controls keep separate stand-alone and chronological accounts with $136.80 initial cash, 80% margin, $10 per-leg risk, $30 daily risk, three contracts, 1%/2% mark brackets and ten-minute exit. Keep exact matched reverse and always-long controls and any suspended account. Charge 5.9 bp in fees plus a 3 bp execution allowance per side and stress both 1.5×. Record trigger accuracy and economic outcomes separately. If there are zero robust triggers, quantify the largest observed distance to the relevant indicator thresholds and preserve ungated outcomes. Zero orders or private account access.
+
+</details>
+
+<details>
 <summary>Additional public IOC feasibility comparison</summary>
 
 Original file · [roster_books_ioc_protocol.md](crypto-trader-skills/research/new-strategies/roster_books_ioc_protocol.md)
@@ -8681,7 +8766,7 @@ At t−60 native close check the same four instruments again, side-aware planned
 Neeche har tracked public research file ki entry hai. Ek hi strategy ke source rule, script, tests aur results ko filename se milaya ja sakta hai. Badi raw files, private account journals aur credentials local rehte hain.
 
 <details>
-<summary>Implementation and verification (508 files)</summary>
+<summary>Implementation and verification (511 files)</summary>
 
 - [absorption.py](crypto-trader-skills/research/new-strategies/absorption.py)
 - [abstention_books.py](crypto-trader-skills/research/new-strategies/abstention_books.py)
@@ -8941,6 +9026,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [multiday_quotes_observer.py](crypto-trader-skills/research/new-strategies/multiday_quotes_observer.py)
 - [multiday_quotes_observer_checks.py](crypto-trader-skills/research/new-strategies/multiday_quotes_observer_checks.py)
 - [multiday_quotes_score.py](crypto-trader-skills/research/new-strategies/multiday_quotes_score.py)
+- [multiday_roster_diagnostic.py](crypto-trader-skills/research/new-strategies/multiday_roster_diagnostic.py)
 - [native_reactivation.py](crypto-trader-skills/research/new-strategies/native_reactivation.py)
 - [native_reactivation_checks.py](crypto-trader-skills/research/new-strategies/native_reactivation_checks.py)
 - [next_regime.py](crypto-trader-skills/research/new-strategies/next_regime.py)
@@ -9097,6 +9183,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [reversal.py](crypto-trader-skills/research/new-strategies/reversal.py)
 - [ridge_forecast.py](crypto-trader-skills/research/new-strategies/ridge_forecast.py)
 - [ridge_forecast_checks.py](crypto-trader-skills/research/new-strategies/ridge_forecast_checks.py)
+- [rolloff.py](crypto-trader-skills/research/new-strategies/rolloff.py)
+- [rolloff_checks.py](crypto-trader-skills/research/new-strategies/rolloff_checks.py)
 - [root_depth_first_audit.py](crypto-trader-skills/research/new-strategies/root_depth_first_audit.py)
 - [roster_books.py](crypto-trader-skills/research/new-strategies/roster_books.py)
 - [roster_books_capture.py](crypto-trader-skills/research/new-strategies/roster_books_capture.py)
@@ -9195,7 +9283,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Registered schedules, public observations and results (580 files)</summary>
+<summary>Registered schedules, public observations and results (582 files)</summary>
 
 - [.gitattributes](crypto-trader-skills/research/new-strategies/.gitattributes)
 - [abstention_inputs.json.gz](crypto-trader-skills/research/new-strategies/abstention_inputs.json.gz)
@@ -9501,6 +9589,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [microrep_first.json](crypto-trader-skills/research/new-strategies/microrep_first.json)
 - [move-budget.json](crypto-trader-skills/research/new-strategies/move-budget.json)
 - [multiday_quotes_schedule.csv](crypto-trader-skills/research/new-strategies/multiday_quotes_schedule.csv)
+- [multiday_roster_diagnostic.json.gz](crypto-trader-skills/research/new-strategies/multiday_roster_diagnostic.json.gz)
 - [native_reactivation_august_demo_1.json.gz](crypto-trader-skills/research/new-strategies/native_reactivation_august_demo_1.json.gz)
 - [native_reactivation_august_demo_2.json.gz](crypto-trader-skills/research/new-strategies/native_reactivation_august_demo_2.json.gz)
 - [native_reactivation_august_production.json.gz](crypto-trader-skills/research/new-strategies/native_reactivation_august_production.json.gz)
@@ -9656,6 +9745,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [retarget_move_signals.json.gz](crypto-trader-skills/research/new-strategies/retarget_move_signals.json.gz)
 - [retarget_move_spot.json.gz](crypto-trader-skills/research/new-strategies/retarget_move_spot.json.gz)
 - [ridge_forecast_results.json.gz](crypto-trader-skills/research/new-strategies/ridge_forecast_results.json.gz)
+- [rolloff_results.json.gz](crypto-trader-skills/research/new-strategies/rolloff_results.json.gz)
 - [roster_books_pause.json.gz](crypto-trader-skills/research/new-strategies/roster_books_pause.json.gz)
 - [roster_sign_capacity_1796318430.json.gz](crypto-trader-skills/research/new-strategies/roster_sign_capacity_1796318430.json.gz)
 - [roster_sign_capacity_entry_1796318430.json.gz](crypto-trader-skills/research/new-strategies/roster_sign_capacity_entry_1796318430.json.gz)
@@ -9781,7 +9871,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Research notes (340 files)</summary>
+<summary>Research notes (343 files)</summary>
 
 - [abstention_protocol.md](crypto-trader-skills/research/new-strategies/abstention_protocol.md)
 - [account_edge_protocol.md](crypto-trader-skills/research/new-strategies/account_edge_protocol.md)
@@ -9953,6 +10043,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [microrep_readout.md](crypto-trader-skills/research/new-strategies/microrep_readout.md)
 - [multiday_quotes_operation.md](crypto-trader-skills/research/new-strategies/multiday_quotes_operation.md)
 - [multiday_quotes_protocol.md](crypto-trader-skills/research/new-strategies/multiday_quotes_protocol.md)
+- [multiday_roster_diagnostic.md](crypto-trader-skills/research/new-strategies/multiday_roster_diagnostic.md)
 - [native_reactivation_protocol.md](crypto-trader-skills/research/new-strategies/native_reactivation_protocol.md)
 - [native_reactivation_readout.md](crypto-trader-skills/research/new-strategies/native_reactivation_readout.md)
 - [next_regime_protocol.md](crypto-trader-skills/research/new-strategies/next_regime_protocol.md)
@@ -10057,6 +10148,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [retarget_move_readout.md](crypto-trader-skills/research/new-strategies/retarget_move_readout.md)
 - [ridge_forecast_protocol.md](crypto-trader-skills/research/new-strategies/ridge_forecast_protocol.md)
 - [ridge_forecast_readout.md](crypto-trader-skills/research/new-strategies/ridge_forecast_readout.md)
+- [rolloff_protocol.md](crypto-trader-skills/research/new-strategies/rolloff_protocol.md)
+- [rolloff_readout.md](crypto-trader-skills/research/new-strategies/rolloff_readout.md)
 - [roster_books_diagnostic_note.md](crypto-trader-skills/research/new-strategies/roster_books_diagnostic_note.md)
 - [roster_books_ioc_protocol.md](crypto-trader-skills/research/new-strategies/roster_books_ioc_protocol.md)
 - [roster_books_protocol.md](crypto-trader-skills/research/new-strategies/roster_books_protocol.md)
@@ -10137,8 +10230,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 
 Tracked research code, public results, workbook sources aur workbook audit ke staged Git versions ka combined fingerprint. Kisi tracked source ke content mein change par journal refresh hota hai.
 
-<!-- strategy-evidence-sha256: 69c3cc6519f4a58929c0818d15e8e99a8cf0122261e16f92ca9279bba1c42b23 -->
-SHA-256 · `69c3cc6519f4a58929c0818d15e8e99a8cf0122261e16f92ca9279bba1c42b23`
+<!-- strategy-evidence-sha256: ba4c6f7749a95e988086e056602e9126f0010dc6b098b5a56badfa5895f13e18 -->
+SHA-256 · `ba4c6f7749a95e988086e056602e9126f0010dc6b098b5a56badfa5895f13e18`
 
 ### Workbook fingerprints
 

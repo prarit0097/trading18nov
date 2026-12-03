@@ -1,5 +1,11 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · Same signed roster replayed through ten-minute exit near both clocks
+
+Across two 61-second retrospective neighborhoods, 41 seconds had a deterministic signed roster at decision. Twenty-five failed at locked entry, one at exit, ten had missing exit evidence, and five remained observable at the exact deadline. All five used DOGE, ETH, SOL and XRP and overlapped within a single evening. Neither original entry clock qualified. A second calculation rebuilt 150 coin/channel snapshots for the five completions, including both seating budgets and no-chase limits. These observations use older causal clock proof and zero synthetic pre-entry attestations as live evidence. They do not change the frozen schedule, count toward its readiness, or constitute trades. [Same-roster replay](multiday_roster_diagnostic.md)
+
+The catalogue #2078 flat-price rolling average test correctly anticipated seven of eight selected BTC indicator crosses. Of 1,296 original clocks none cleared the 26.7 bp holdout threshold; the best forecast distance was 6.6720 bp. The six priceable production baskets in the separate unbuffered diagnostic all lost after fees and execution drag. One further exit stayed unknown, and native demo had no priced entry. The lead reproduced all 1,296 exact-rational source clocks and the resulting economics. [Rolling-average transfer](rolloff_readout.md)
+
 ## December 4 · Original schedule operating and recovery instructions saved
 
 The shareable runbook records the original first launch window (07:28:21–07:33:19 UTC), bounded recorder interval (07:33:21–07:45:48 UTC), exact-once enrollment, safe cooperative stop, and offline sealing after a crash or a missed session. The runbook was checked against the observer and the pinned schedule. No process has started for that session. [Run and recovery instructions](multiday_quotes_operation.md)
