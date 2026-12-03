@@ -62,6 +62,20 @@ def execution_coverage(slot, market, symbols):
     return output
 
 
+def check_trade_admission(slot, market, symbols, status):
+    """Check objective traded-volume gates in the original planner's order."""
+    planning = slot - 60
+    inactive = any(planning not in market[s] or market[s][planning][4] <= 0
+                   for s in symbols)
+    ensure((status == "inactive_planning_minute") == inactive,
+           "planning activity label differs from source")
+    if inactive or status in ("planning_veto","planning_reserve_veto"):
+        return
+    undersized = any(slot not in market[s] or market[s][slot][4] < 3 for s in symbols)
+    ensure((status == "missing_entry_volume") == undersized,
+           "entry volume label differs from source")
+
+
 def rsi_site(bars,start,cut):
     """Apply Wilder's recurrence on each contiguous set of accepted 15-minute bars."""
     segments=[[]]
@@ -220,6 +234,7 @@ def verify(slot,asof,root=ROOT,cache=CACHE):
             verified=report["standalone_on_observed_inputs"][v]={}
             for name,arm in arms.items():
                 verified[name]=dict(recorded_status=arm["status"],modeled_net=None)
+                check_trade_admission(slot,market,sides,arm["status"])
                 if arm["status"] not in ("modeled","unresolved_exit"):
                     ensure(arm["status"] in ("inactive_planning_minute","planning_veto","planning_reserve_veto",
                                               "missing_entry_volume","opening_reserve_veto") and "net" not in arm,"unrecognized or priced veto")
@@ -247,7 +262,7 @@ def verify(slot,asof,root=ROOT,cache=CACHE):
     if missing:
         report["status"]="incomplete_signal_inputs"
     report["verified_raw_receipts"]=len(checked)
-    report["admission_scope"]="planner-veto labels read from source; settled paths and costs checked independently"
+    report["admission_scope"]="planning activity, entry volume, settlement paths and costs checked independently; reserve and planner veto labels remain recorded model decisions"
     report["dated_product_responses"]=sum(receipts[url].get("storage")=="slot_product_http" for url in checked)
     report["product_context"]="after-close HTTP times establish receipt only; older cache inspections and later product terms cannot establish at-entry terms"
     return report

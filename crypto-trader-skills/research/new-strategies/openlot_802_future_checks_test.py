@@ -204,12 +204,37 @@ def test_execution_coverage():
     }
 
 
+def test_trade_admission_labels():
+    slot = c.SLOTS[0]
+    symbol = c.SYMBOLS[0]
+    valid = (c.D(100),)*4+(c.D(3),)
+    zero = valid[:4]+(c.D(0),)
+    thin = valid[:4]+(c.D(2),)
+    absent_prior = {symbol:{slot:valid}}
+    zero_prior = {symbol:{slot-60:zero,slot:valid}}
+    active_prior = {symbol:{slot-60:valid,slot:thin}}
+    ready = {symbol:{slot-60:valid,slot:valid}}
+    for source in (absent_prior,zero_prior):
+        c.check_trade_admission(slot,source,(symbol,),"inactive_planning_minute")
+    c.check_trade_admission(slot,active_prior,(symbol,),"missing_entry_volume")
+    c.check_trade_admission(slot,active_prior,(symbol,),"planning_reserve_veto")
+    c.check_trade_admission(slot,ready,(symbol,),"opening_reserve_veto")
+    for source, status in ((absent_prior,"planning_veto"),(ready,"inactive_planning_minute"),
+                           (ready,"missing_entry_volume"),(active_prior,"opening_reserve_veto")):
+        try:
+            c.check_trade_admission(slot,source,(symbol,),status)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("accepted a label contradicted by observed trade bars")
+
+
 def archive():
     data=json.loads(gzip.decompress((c.ROOT/"openlot_802_market.json.gz").read_bytes()))
     ref=json.loads(gzip.decompress((c.ROOT/"openlot_802_results.json.gz").read_bytes()))
     sources={s:{u:(c.D(0),c.D(0),c.D(0),c.D(str(p)),c.D(str(v))) for u,p,v in values}
              for s,values in data["signal_5m"].items()}
-    checked=legs=0
+    checked=admissions=legs=0
     for block in ref["blocks"].values():
         offers={q["t"]:q["sides"] for q in block["offers"]}
         for offer in block["offers"]:
@@ -221,6 +246,8 @@ def archive():
             for arm,results in arms.items():
                 for e in results["events"]:
                     t=e["t"]
+                    c.check_trade_admission(t,market,offers[t],e["standalone"]["status"])
+                    admissions+=1
                     for kind in ("account","standalone"):
                         settled=e[kind]
                         if settled["status"]!="modeled":continue
@@ -231,8 +258,8 @@ def archive():
                             assert all(c.same(row[k],v) for k,v in built.items())
                             total+=built["net"];legs+=1
                         assert c.same(settled["net"],total)
-    assert (checked,legs)==(146,956)
-    return checked,legs
+    assert (checked,admissions,legs)==(146,876,956)
+    return dict(rosters=checked,admissions=admissions,costed_leg_occurrences=legs)
 
 
 if __name__=="__main__":
@@ -244,5 +271,6 @@ if __name__=="__main__":
         test_incomplete_capture(Path(d)/"partial",False)
         test_interrupted_candle_cache(Path(d)/"interrupted")
     test_execution_coverage()
-    print("No network. Scheduled, absent, dated product receipt, retryable atomic publication and candle cache, fully observed flat, empty/partial immutable signal receipts, execution receipt coverage, hash, ambiguous bracket, costs,",
-          "and missing exit fixtures pass. Original RSI rosters and costed leg occurrences matched:",archive())
+    test_trade_admission_labels()
+    print("No network. Scheduled, absent, dated product receipt, retryable atomic publication and candle cache, fully observed flat, empty/partial immutable signal receipts, execution coverage and admission evidence, hash, ambiguous bracket, costs,",
+          "and missing exit fixtures pass. Original historical checks matched:",archive())

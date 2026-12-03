@@ -2,6 +2,8 @@
 
 **Maqsad:** `stratergies.xlsx` ke historical tests aur `trade1.xlsx` ke actual demo fills se teen naye trading rules banana, phir dekhna ki kya woh alag market periods mein fees, execution costs aur risk ke baad profit repeat kar sakte hain. Ab tak **0/3 strategies** ne yeh Delta demo par prove kiya hai. Market mein har private strategy ka pata lagana mumkin nahi hai. Isliye originality ka record hamare catalogue, dated rules aur implementation ke against hai.
 
+**4 December 2026 · #802 volume decision ki independent verification.** Verifier ab original public candles se planning activity aur entry par teen-contract requirement check karta hai. Planner ya initial margin veto pehle ho sakta hai, isliye missing entry bar ko har baar rejection ka cause nahi kaha jayega. 876 purane arm decisions ke volume checks, 146 rosters aur 956 priced legs match hue. Koi live data ya order request nahi hui. 05:46 IST audit scheduled, weekly quota 16% aur five-hour reading unavailable. [Verified gates](crypto-trader-skills/research/new-strategies/openlot_802_future_checks.py)
+
 **4 December 2026 · #802 execution coverage.** Read-only verifier ab har venue aur selected coin ke liye missing candle, observed zero ya 3 se kam traded contracts, aur missing protective mark minute alag dikhata hai. Original planner aur P&L arithmetic preserve hue. Agar koi candle already verified exit ke baad missing hai, purane outcome ko overwrite nahi kiya jata. New offline regression aur purane 146 rosters, 956 leg checks pass hue. 05:46 IST audit scheduled, koi order ya market request nahi hui. Weekly quota 16%, five-hour reading unavailable. [Execution evidence verifier](crypto-trader-skills/research/new-strategies/openlot_802_future_checks.py)
 
 **4 December 2026 · #802 candle-response cache recovery.** Audit ka raw candle cache bhi ab complete gzip save hone ke baad hi final naam par visible hota hai. Simulated interruption par incomplete file nahi bani. Agar do attempts saath chalein, result aur hash dono usi pehle saved response se aate hain. Already truncated receipt unavailable dikhti hai aur original bytes preserve hote hain. Offline interruption, concurrent writer aur truncated-cache tests pass hue. Purane 146 selections aur 956 leg outcomes bhi match hue. Agla original audit 05:46 IST scheduled hai. Koi worker launch ya account order nahi hua. Weekly 16%, five-hour reading unavailable. [Verified cache recovery](crypto-trader-skills/research/new-strategies/openlot_802_future_checks_test.py)
@@ -600,6 +602,12 @@ Demo drawdown is the largest drop from peak cumulative net P&L including the zer
 <summary>Delta demo strategy research · 3 December 2026 IST</summary>
 
 Original file · [campaign-checkpoint.md](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md)
+
+#### December 4 · Independent #802 admission-volume verification
+
+The read-only #802 verifier now checks whether the recorded planning and opening volume labels follow from the original public trade candles. An absent or zero-volume planning minute must produce the early inactivity result. If planning activity is complete, an original planner or planning-reserve veto can still precede the entry decision. Any arm reaching the entry gate must show at least three traded contracts on each selected coin in the fixed opening minute, and an entry-volume veto needs a corresponding shortfall. The verifier continues to distinguish risk decisions reported by the original planner from independently reconstructible volume and settlement evidence.
+
+Offline cases reject contradicted labels and preserve the legal earlier-veto precedence. Historical rechecks matched the planning and opening gates for 876 independent modeled arm decisions, alongside the previous 146 rosters and 956 priced leg occurrences. No signal, receipt, risk rule or order changed. Both original #802 slots remain scheduled, the first at 05:46 IST. Qualification remains 0/3. The weekly quota was 16% remaining and the five-hour window was unavailable.
 
 #### December 4 · #802 execution receipt coverage
 
@@ -12664,8 +12672,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 
 Tracked research code, public results, workbook sources aur workbook audit ke staged Git versions ka combined fingerprint. Kisi tracked source ke content mein change par journal refresh hota hai.
 
-<!-- strategy-evidence-sha256: a73de226590f9d231744ead8d99f7d140db679d72d898effce524701d5a3ee90 -->
-SHA-256 · `a73de226590f9d231744ead8d99f7d140db679d72d898effce524701d5a3ee90`
+<!-- strategy-evidence-sha256: f8b44a48e0e11e230f107c42a640638b812d4a7bcc554306d4549fd7d1866680 -->
+SHA-256 · `f8b44a48e0e11e230f107c42a640638b812d4a7bcc554306d4549fd7d1866680`
 
 ### Workbook fingerprints
 

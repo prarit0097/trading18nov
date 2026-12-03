@@ -1,5 +1,11 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · Independent #802 admission-volume verification
+
+The read-only #802 verifier now checks whether the recorded planning and opening volume labels follow from the original public trade candles. An absent or zero-volume planning minute must produce the early inactivity result. If planning activity is complete, an original planner or planning-reserve veto can still precede the entry decision. Any arm reaching the entry gate must show at least three traded contracts on each selected coin in the fixed opening minute, and an entry-volume veto needs a corresponding shortfall. The verifier continues to distinguish risk decisions reported by the original planner from independently reconstructible volume and settlement evidence.
+
+Offline cases reject contradicted labels and preserve the legal earlier-veto precedence. Historical rechecks matched the planning and opening gates for 876 independent modeled arm decisions, alongside the previous 146 rosters and 956 priced leg occurrences. No signal, receipt, risk rule or order changed. Both original #802 slots remain scheduled, the first at 05:46 IST. Qualification remains 0/3. The weekly quota was 16% remaining and the five-hour window was unavailable.
+
 ## December 4 · #802 execution receipt coverage
 
 The read-only #802 verifier now independently lists missing native or production trade candles, present traded volume below three contracts during the potential execution window, the planning minute's observed volume, and missing protective mark minutes. The original planner label conflated an absent planning row and an observed zero-volume row. The new per-venue and per-symbol fields distinguish those cases without changing the original candidate, costs, planner outcomes or saved receipts. The diagnostic covers the potential window, so a missing later candle does not override an earlier already verified settlement.
