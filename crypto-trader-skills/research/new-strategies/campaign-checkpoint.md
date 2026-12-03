@@ -1,6 +1,6 @@
 # Delta demo strategy research · 3 December 2026 IST
 
-The target is three independently constructed strategies with repeatable, after-cost performance on the Delta demo account. Nine research rounds have evaluated 21 candidate rules or policies. No candidate has demonstrated repeatable positive net P&L on the demo account. The December 2 20:30 UTC account-study checkpoint had zero new verified paper fills. The project defines originality by its dated rule, source code and comparison with the studied catalogue. Unpublished strategies and all possible market rules cannot be enumerated. An observed win rate is sample evidence; any claim about future profitability needs new observations.
+The target is three independently constructed strategies with repeatable, after-cost performance on the Delta demo account. The first nine research rounds evaluated 21 rules or policies. Later tests below cover additional candidates and their controls. As of December 3 at 03:55 UTC, the campaign has qualified zero of three strategies. The latest completed 18-decision account window produced no fills. The most recent research workbook includes both the catalogue vote and the relative-market-response comparison. The project defines originality by its dated rule, source code and comparison with the studied catalogue. Unpublished strategies and all possible market rules cannot be enumerated. An observed win rate is sample evidence; any claim about future profitability needs new observations.
 
 ## What the experiments establish
 
