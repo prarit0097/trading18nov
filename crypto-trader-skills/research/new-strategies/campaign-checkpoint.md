@@ -1,5 +1,9 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · Flexible-roster private preflight arithmetic verified
+
+The [new read-only preview](flexible_demo_preflight_readout.md) binds an immutable roster, signs, public caps and product metadata to an injected authenticated account snapshot. Fixtures covered DOGE/ETH/SOL/XRP and failure cases for a wrong environment or symbol, stale or adverse quote, invalid protection, unavailable margin and combined loss. The valid case creates no orders. The old pinned private operator remains separate and the current collector retains its public-only registration. This unit does not supply private fills or a strategy qualification. Weekly quota 60% remaining, five-hour reading unavailable.
+
 ## December 4 · First enrolled aggregate witness and third consensus seal verified
 
 The [20:00:33 UTC aggregate witness](aggregate_sweep_forward_1796328033_witness.json.gz) has an 8.143-second conservative pre-entry margin. A 9,609-packet prefix and independent 30 coin-channel checks reproduced the original three planning/entry snapshots, original ladder directions and zero selections. BTC and ETH exchange book ages at decision were 10.573 and 5.245 seconds, beyond the fixed 3-second gate despite verified publication order. XRP had no consistent direction. DOGE and SOL were viable to price, with −$0.03344 and −$0.64959 of stressed projected room. Both strict and aggregate rosters abstained. The registered terminal snapshot has not yet been reached.

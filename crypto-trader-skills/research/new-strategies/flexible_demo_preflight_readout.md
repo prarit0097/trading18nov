@@ -1,0 +1,7 @@
+# Flexible-roster demo order-plan review
+
+The [review function](flexible_demo_preflight.py) accepts a previously independently verified and hashed four-market proposal and a separately authenticated account snapshot. It evaluates an original three-contract direction, time bounds, product IDs, the tick and contract multiplier, unchanged executable caps, mark protection, projected stressed basket room and combined fees, margin and loss. It has no transport, write mode or route to an order. It belongs to a later trial only after its evidence source and exact receipt namespace are registered.
+
+The no-network fixture uses DOGE/ETH/SOL/XRP, with contract metadata matching the public product catalog. It tests account and quote evidence, including a live-account substitution, altered proposal, foreign position, substituted product ID, incorrect DOGE contract multiplier, stale book, cheaper cash, spent daily risk reserve, changed entry limit, mark outside protection, and a new proposal whose repriced cost room is negative. The matching case yields a review for four markets and zero orders. Tests use modeled prices and an injected account snapshot.
+
+The current public aggregate sweep had no offer at its first decision. There is no authenticated candidate to run through this review yet. Any future actual order engine also needs separate tests for ownership, partially filled legs, stop/target lifecycle and settlement for the exact flexible roster.
