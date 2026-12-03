@@ -174,3 +174,7 @@ All three elapsed unconditional quote pairs were incomplete or late. A read-only
 The first-published headline and core CPI changes yielded 11 signals from 22 releases. For the original cash and one-minute delay the 2026 production replay priced three baskets, with zero winners, gross +$0.52140 and net −$1.95179. The corresponding date-matched placebos lost $3.95824. The original cash model priced no testnet basket in either year. The audit reconstructed 704 source responses, 7,598 candles, all 16 period/venue/arm paths and 336 trade legs. No demo order was sent. [Initial data](inflation_vintage.md) · [Payouts and controls](inflation_execution_readout.md)
 
 The follow-up used five-second native Delta candles for the same 11 directed releases. The 44 BTC/ETH event-window responses were empty, SOL/XRP and marks were unsupported, and four BTC/ETH positive-control responses yielded 531 candles. No event was measurable at the three registered delays. [Archived responses, controls and audit](inflation_latency_readout.md)
+
+### December 3, 05:05 UTC
+
+At the first of 129 forward volatility observations, prior trade volume was insufficient and only XRPUSD supplied an eligible entry quote. This was also the fourth of 132 residual clocks, all without a signal. The ten-minute exit was still ahead, and no account order or P&L arose. The residual, unconditional and volatility snapshots all replayed offline. [Native observation](vol_forward_results.json) · [Quote coverage](abstention_results.json) · [Decisions](repricing_forward_results.json)

@@ -44,7 +44,7 @@
 | Kya original book signals ya best exit ne kaam kiya? | 18/18 positioning decisions mein zero divergence signals/fills. Teeno depth-replenishment windows mein zero signals. Do entry windows ke 540 observable exit seconds par hindsight mein bhi best four-coin direction costs cover nahi kar saki. | Missing time aur quote-size risk alag rakha. Is sample se account profitability conclude nahi hoti. |
 | Kya options volatility se kuch rare opportunities mili? | January–October ke 7,296 hourly checks mein 10 signals, paanch long/paanch short, teen dates. Delta testnet ki 24 daily aur 54 alternate queries khaali; positive control 60/60 candles. | Delta par in das signals ka win rate aur P&L unknown hai. Underlying Binance price ka comparison alag record hota hai. |
 
-**Latest handoff · 05:04 UTC.** CPI ke 11 signals mein original cash se koi demo basket price nahi hua. 2026 ki 3 settled production simulations ka net −$1.95 hai. CPI ke second-level timing results ke liye historical quotes missing hain.  Pehle 3/132 registered residual decisions aur unke ten-minute exits observe ho gaye. Koi complete four-coin quote pair ya trade nahi mila. 129 future clocks ka native volatility comparison 05:05 UTC se shuru hoga. London aur New York positioning windows ka single-cohort rule active hai.
+**Latest handoff · 05:05 UTC.** 132 mein se 4 scheduled decisions ho gaye. Chaaron par koi residual signal nahi aaya. Naye volatility test ke pehle clock par traded volume adhura tha aur entry ke waqt sirf XRP ki quote usable thi. Is window ka basket aur P&L unknown hai. CPI ke 11 signals se original cash par koi testnet settlement nahi hua. Abhi tak teen mein se kisi strategy ki demo profitability verify nahi hui.
 
 ## Dated work log aur handoff
 
@@ -116,6 +116,10 @@ The demo ledger's 65 original baskets are the fixed sample for a buyer-support f
 - **Kya news 5 seconds mein milne se nateeja badalta?** Wahi 11 events aur fixed 5, 30, 60 second delays check kiye. BTC/ETH ki sabhi 44 historical requests khaali thin. Dono venues ne SOL/XRP aur chaaron mark symbols ka five-second interval reject kiya. Ek doosri fixed date par BTC/ETH ki 531 candles mili. Isliye historical events par tez entry ka gross ya net faayda unknown hai. 84 asli API responses aur timing/cost checks verify hue. [Evidence aur limits](crypto-trader-skills/research/new-strategies/inflation_latency_readout.md)
 
 - **Excel aur reproducibility.** Research workbook ke naye **CPI news timing** tab mein 45 evidence rows hain. Sabhi 11 purane sheets ke XML byte-for-byte match hue. Is tab ki seema minute-level test hai; five-second availability ka result upar linked hai. Dono official vintage JSON files ki line endings fix ki gayin taaki Windows checkout par bhi unke source hashes reproduce ho sakein.
+
+### 3 December 2026, 05:05 UTC · Pehla forward volatility observation
+
+05:05 UTC (10:35 IST) par history mein trade volume kam tha. Native volatility rule ka pehla 1/129 observation unknown raha. 05:05:30 ke entry check mein chaaron mein se sirf XRPUSD ka order book usable tha. Original residual rule ke pehle 4/132 decisions par koi signal nahi. Us waqt 128 clocks future the aur is observation ka exit 05:15:30 UTC par due tha. Koi order ya verified P&L record nahi hua. Teeno published snapshots offline independently replay hue. [Residual](crypto-trader-skills/research/new-strategies/repricing_forward_results.json) · [Entry/exit coverage](crypto-trader-skills/research/new-strategies/abstention_results.json) · [Volatility](crypto-trader-skills/research/new-strategies/vol_forward_results.json)
 
 <!-- strategy-record:generated -->
 
@@ -408,6 +412,10 @@ All three elapsed unconditional quote pairs were incomplete or late. A read-only
 The first-published headline and core CPI changes yielded 11 signals from 22 releases. For the original cash and one-minute delay the 2026 production replay priced three baskets, with zero winners, gross +$0.52140 and net −$1.95179. The corresponding date-matched placebos lost $3.95824. The original cash model priced no testnet basket in either year. The audit reconstructed 704 source responses, 7,598 candles, all 16 period/venue/arm paths and 336 trade legs. No demo order was sent. [Initial data](crypto-trader-skills/research/new-strategies/inflation_vintage.md) · [Payouts and controls](crypto-trader-skills/research/new-strategies/inflation_execution_readout.md)
 
 The follow-up used five-second native Delta candles for the same 11 directed releases. The 44 BTC/ETH event-window responses were empty, SOL/XRP and marks were unsupported, and four BTC/ETH positive-control responses yielded 531 candles. No event was measurable at the three registered delays. [Archived responses, controls and audit](crypto-trader-skills/research/new-strategies/inflation_latency_readout.md)
+
+##### December 3, 05:05 UTC
+
+At the first of 129 forward volatility observations, prior trade volume was insufficient and only XRPUSD supplied an eligible entry quote. This was also the fourth of 132 residual clocks, all without a signal. The ten-minute exit was still ahead, and no account order or P&L arose. The residual, unconditional and volatility snapshots all replayed offline. [Native observation](crypto-trader-skills/research/new-strategies/vol_forward_results.json) · [Quote coverage](crypto-trader-skills/research/new-strategies/abstention_results.json) · [Decisions](crypto-trader-skills/research/new-strategies/repricing_forward_results.json)
 
 </details>
 
@@ -4808,8 +4816,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 
 Tracked research code, public results, workbook sources aur workbook audit ke staged Git versions ka combined fingerprint. Kisi tracked source ke content mein change par journal refresh hota hai.
 
-<!-- strategy-evidence-sha256: 89f3b76ceba964866373ba3deb4d2ddb6ddffa00a53b2e6b78fe770599a74ac5 -->
-SHA-256 · `89f3b76ceba964866373ba3deb4d2ddb6ddffa00a53b2e6b78fe770599a74ac5`
+<!-- strategy-evidence-sha256: 76dc73126acba8b12014da3f2c8825889dcee4939976b70c441b9b6758e0b967 -->
+SHA-256 · `76dc73126acba8b12014da3f2c8825889dcee4939976b70c441b9b6758e0b967`
 
 ### Workbook fingerprints
 
