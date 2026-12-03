@@ -5,6 +5,7 @@ from pathlib import Path
 from statistics import median
 from math import isclose
 from hashlib import sha256
+from urllib.parse import urlsplit, parse_qs
 import gzip,json
 
 HERE=Path(__file__).resolve().parent
@@ -48,6 +49,63 @@ def compact(end):
     for n in (15,30,60):
         src.extend(json.loads(k) for k in (SCRATCH/str(end)/f"{n}-out.jsonl").read_bytes().splitlines())
     return src
+def verify_witness(path, eligible, weights):
+    window = read(path)
+    row, = window["clocks"]
+    slot = row["t"]
+    cutoff = slot - 300
+    assert window["book"] == "prospective"
+    assert cutoff == window["supplied_through"]
+    assert cutoff <= window["begin"] <= window["finished"] < slot
+    assert window["returned_before_slot"] is True
+    samples = read(HERE / f"census_forecast_{slot}_sources.json.gz")
+    assert samples["end"] == cutoff and samples["fit"] == window["fit_sha256"]
+    by_source = source_index(samples["entries"], "period", eligible)
+    for timeline in by_source.values():
+        if timeline:
+            assert max(timeline) <= cutoff
+    verify_window(window, by_source, weights)
+    for name, host, target in (
+        ("source_receipts", "cdn-ind.testnet.deltaex.org", {"BTCUSD", "ETHUSD"}),
+        ("price_receipts", "api.india.delta.exchange", set(weights))
+    ):
+        last = {}
+        for receipt in window[name]:
+            uri = urlsplit(receipt["url"])
+            params = parse_qs(uri.query)
+            symbol, = params["symbol"]
+            start, end = int(params["start"][0]), int(params["end"][0])
+            assert uri.hostname == host and uri.path == "/v2/history/candles"
+            assert params["resolution"] == ["5m"] and start <= end < cutoff
+            if name == "price_receipts":
+                assert start == cutoff - 300 and end == cutoff - 1
+            else:
+                assert "error" not in receipt and receipt["count"] == (end + 1 - start) // 300
+            last[symbol] = max(last.get(symbol, 0), end)
+        assert set(last) == target and set(last.values()) == {cutoff - 1}
+    return slot
+def verify_raw_witness(window):
+    """Optional local check against the original archived public HTTP bodies."""
+    seen = {}
+    for label in ("source_receipts", "price_receipts"):
+        for receipt in window[label]:
+            url = receipt["url"]
+            query = parse_qs(urlsplit(url).query)
+            symbol, = query["symbol"]
+            begin, end = int(query["start"][0]), int(query["end"][0])
+            path = SCRATCH / (sha256(url.encode()).hexdigest() + ".gz")
+            raw = gzip.decompress(path.read_bytes())
+            assert sha256(raw).hexdigest() == receipt["hash"]
+            reply = json.loads(raw)
+            by_time = {r["time"]: r for r in reply["result"]}
+            assert reply["success"] and len(by_time) == len(reply["result"]) == receipt["count"]
+            assert set(by_time) == set(range(begin, end + 1, 300))
+            if label == "price_receipts":
+                seen[symbol] = by_time[begin]
+    for row in window["clocks"]:
+        for symbol, value in row.get("reference_closes", {}).items():
+            assert seen[symbol]["volume"] > 0
+            near(seen[symbol]["close"], value)
 def verify_window(doc,index,weights):
     symbols=set(weights)
     for row in doc['clocks']:
@@ -89,7 +147,7 @@ def verify_costs(z):
                     assert count==table[episode]["closed"] and wins==table[episode]["wins"]
                     if count:near(net,table[episode]["totals"]["net"])
     return n
-def run():
+def run(raw_witness=False):
     fit=read(HERE/"census_forecast_fit.json.gz");w=fit["weights"];eligible=groups();assert len(eligible)==14
     src=read(HERE/"openlot_census_entries.json.gz")["entries"]
     starts={"nov12_18":(1794441600,1795046400),"nov28_dec02":(1795824000,1796256000)}
@@ -126,5 +184,22 @@ def run():
         assert raw["fit"]==doc["fit_sha256"] and raw["end"]==doc["supplied_through"]
         ix=source_index(raw["entries"],"period",eligible)
         verify_window(doc,ix,w);verified.append((p.name,len(doc["clocks"]),verify_costs(z)))
-    return dict(qualification_events=qualified,usable=len(allobs),days=len(fit["days"]),bounds_bps=bounds,leave_one_day_out_bps=loo,checked=verified)
-if __name__=="__main__":print(json.dumps(run(),indent=2))
+    witnessed = []
+    for path in sorted(HERE.glob("census_forecast_*_witness.json.gz")):
+        slot = verify_witness(path,eligible,w)
+        if raw_witness:
+            verify_raw_witness(read(path))
+        final = HERE / f"census_forecast_{slot}_result.json.gz"
+        if final.exists():
+            outcome = read(final)
+            attest = outcome["saved_source"]
+            assert outcome["attended_before_entry"] and outcome["window"] == read(path)
+            assert attest["digest"] == h(path) and attest["t"] == slot
+            assert outcome["window"]["finished"] <= attest["saved"] < slot
+        witnessed.append(slot)
+    return dict(qualification_events=qualified,usable=len(allobs),days=len(fit["days"]),bounds_bps=bounds,leave_one_day_out_bps=loo,checked=verified,witnessed=witnessed)
+if __name__=="__main__":
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--raw-witness",action="store_true",help="Also authenticate archived HTTP bodies from the local public data cache.")
+    print(json.dumps(run(parser.parse_args().raw_witness),indent=2))

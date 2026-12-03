@@ -1,5 +1,11 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · Whole depth tape verified and timing counterfactual rejected
+
+The [completed depth study](sweep_depletion_readout.md) closed on its registered deadline. Raw-feed verification independently reproduced 20,510 recorded events, 22 historical and new leg offers, and 11 measurable signed endpoints. The new sample had four measurable endpoints, two wins and −$0.342165180 net modeled at original clocks. Neither candidate roster admitted a basket. The [shifted-clock counterfactual](sweep_depletion_shifted_results.json.gz) retained the same price and cost gates at each original clock plus three seconds. It doubled quote endpoint coverage from four to eight, but the two-window combined diagnostic declined to between −$1.62781677 and −$1.59779007 base net. Neither shifted basket projected four profitable legs. This ex-post comparison preserves the original schedule and account ledger.
+
+The 19:20 strategy-consensus clock [completed without a signal](census_forecast_1796325600_result.json.gz). The 19:35 [consensus witness](census_forecast_1796326500_witness.json.gz) was saved 278.96 seconds before entry by its [host receipt](census_forecast_1796326500_seal.json). Only original source 4530 voted and only on ETH. BTC had no vote, so there was no consensus. Both witnesses passed source-bar grid, raw venue response hashes and source chronology checks. Final review for the 19:35 window and the third prospective clock remains outstanding. No demo orders. Weekly quota 65% remained, with five-hour usage unavailable.
+
 ## December 4 · Second depth window and original market-runs terminal
 
 The [second depth endpoint](sweep_depletion_window_1796325630.json.gz) retained its 19:30:30 UTC deadline. Both registered rosters abstained. Two signed, three-contract quote diagnostics could be reconstructed at both endpoints. ETH short was +$0.091588575 and XRP long was −$0.010482930 after modeled costs. The earlier positive SOL projection could not be priced at the original entry. Across both original clocks, four measured single-leg diagnostics yielded two positive outcomes and −$0.342165180 combined net. No portfolio passed and no trade was sent.
