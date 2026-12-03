@@ -1,5 +1,9 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · Second depth decision found two positive legs
+
+The original [19:20:30 UTC depth decision](sweep_depletion_second_witness.json.gz) was sealed at least 8.119 seconds before entry. An independent ladder replay verified SOL short at +$1.145023977 and XRP long at +$0.013638759 projected after stressed fees and execution allowance. ETH pointed short and failed costs at −$0.136559378. BTC and DOGE lacked sufficiently fresh book pairs. Two qualifying legs were below the four-coin requirement, so both registered rosters abstained. The 19:30:30 public endpoint remains pending. No private position was opened. Weekly quota had 67% remaining, with the five-hour reading unavailable.
+
 ## December 4 · First native depth endpoint and first market-runs witness
 
 The [19:08:30 UTC depth window](sweep_depletion_window_1796324910.json.gz) finished at its original 19:18:30 deadline. Replaying the raw feed, the four timed slices, their clock bounds and the original seal reproduced both abstentions and all five individual diagnostics. Only ETH and XRP had quote pairs good enough to price at both endpoints. Three-contract hypothetical ETH long netted −$0.436766535 and XRP short +$0.013495710 after modeled costs. Stressed estimates were −$0.478899803 and +$0.011243565. No selected basket and no account P&L. The raw public capture remains local while the second registered window is still recording.

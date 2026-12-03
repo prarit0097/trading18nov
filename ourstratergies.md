@@ -2,6 +2,8 @@
 
 **Maqsad:** `stratergies.xlsx` ke historical tests aur `trade1.xlsx` ke actual demo fills se teen naye trading rules banana, phir dekhna ki kya woh alag market periods mein fees, execution costs aur risk ke baad profit repeat kar sakte hain. Ab tak **0/3 strategies** ne yeh Delta demo par prove kiya hai. Market mein har private strategy ka pata lagana mumkin nahi hai. Isliye originality ka record hamare catalogue, dated rules aur implementation ke against hai.
 
+**4 December 2026 · Doosra live depth decision verify hua.** SOL short aur XRP long ka estimated after-stress room positive tha. ETH costs cover nahi kar saka, aur BTC aur DOGE ke fresh quote pairs missing the. Do eligible legs mile, isliye chaar-coin basket enter nahi hua. Original decision 8.119 seconds pehle seal hua. [Saved decision aur evidence](crypto-trader-skills/research/new-strategies/sweep_depletion_second_witness.json.gz)
+
 **4 December 2026 · Pehla live depth endpoint complete.** Dono chaar-coin selections abstain hue. Sirf ETH aur XRP ke paas dono samay valid quotes the. Hypothetical ETH long −$0.43677 aur XRP short +$0.01350 after-cost the. Ye single-leg quote estimates hain. Koi demo fill nahi hui. 19:15 market-runs decision ke 100 original marks aur timing receipt bhi save hain. [Depth evidence](crypto-trader-skills/research/new-strategies/sweep_depletion_window_1796324910.json.gz) · [Market-pattern evidence](crypto-trader-skills/research/new-strategies/market_runs_forward_1796325300_witness.json.gz)
 
 **4 December 2026 · Pehla live consensus witness save hua.** 19:20 UTC decision original host clock ke hisaab se entry se 283.33 seconds pehle seal hua. 14 native source families ki 27 series check ki gayin. BTC aur ETH dono par eligible window mein kisi source ki nayi entry nahi mili. Isliye koi basket select nahi hua. [Original witness](crypto-trader-skills/research/new-strategies/census_forecast_1796325600_witness.json.gz) · [Original broker entries](crypto-trader-skills/research/new-strategies/census_forecast_1796325600_sources.json.gz)
@@ -404,6 +406,10 @@ Demo drawdown is the largest drop from peak cumulative net P&L including the zer
 <summary>Delta demo strategy research · 3 December 2026 IST</summary>
 
 Original file · [campaign-checkpoint.md](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md)
+
+#### December 4 · Second depth decision found two positive legs
+
+The original [19:20:30 UTC depth decision](crypto-trader-skills/research/new-strategies/sweep_depletion_second_witness.json.gz) was sealed at least 8.119 seconds before entry. An independent ladder replay verified SOL short at +$1.145023977 and XRP long at +$0.013638759 projected after stressed fees and execution allowance. ETH pointed short and failed costs at −$0.136559378. BTC and DOGE lacked sufficiently fresh book pairs. Two qualifying legs were below the four-coin requirement, so both registered rosters abstained. The 19:30:30 public endpoint remains pending. No private position was opened. Weekly quota had 67% remaining, with the five-hour reading unavailable.
 
 #### December 4 · First native depth endpoint and first market-runs witness
 
@@ -8037,7 +8043,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Registered schedules, public observations and results (509 files)</summary>
+<summary>Registered schedules, public observations and results (510 files)</summary>
 
 - [.gitattributes](crypto-trader-skills/research/new-strategies/.gitattributes)
 - [abstention_inputs.json.gz](crypto-trader-skills/research/new-strategies/abstention_inputs.json.gz)
@@ -8506,6 +8512,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [stream_feasibility_results.json](crypto-trader-skills/research/new-strategies/stream_feasibility_results.json)
 - [sweep_depletion_early.json.gz](crypto-trader-skills/research/new-strategies/sweep_depletion_early.json.gz)
 - [sweep_depletion_first_witness.json.gz](crypto-trader-skills/research/new-strategies/sweep_depletion_first_witness.json.gz)
+- [sweep_depletion_second_witness.json.gz](crypto-trader-skills/research/new-strategies/sweep_depletion_second_witness.json.gz)
 - [sweep_depletion_window_1796324910.json.gz](crypto-trader-skills/research/new-strategies/sweep_depletion_window_1796324910.json.gz)
 - [time_calibration_sample.json](crypto-trader-skills/research/new-strategies/time_calibration_sample.json)
 - [treasury_demand_auctions.json.gz](crypto-trader-skills/research/new-strategies/treasury_demand_auctions.json.gz)
@@ -8870,8 +8877,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 
 Tracked research code, public results, workbook sources aur workbook audit ke staged Git versions ka combined fingerprint. Kisi tracked source ke content mein change par journal refresh hota hai.
 
-<!-- strategy-evidence-sha256: 134d3a3c719d9ef83e0c2409bc0f7d0a69a04c2913e7768f8ebbf2f78f3b1e9c -->
-SHA-256 · `134d3a3c719d9ef83e0c2409bc0f7d0a69a04c2913e7768f8ebbf2f78f3b1e9c`
+<!-- strategy-evidence-sha256: 0e57cac5cb25634d8f6c690b6a7d1f5e0b7521f7d758335602b9a1040bb411d8 -->
+SHA-256 · `0e57cac5cb25634d8f6c690b6a7d1f5e0b7521f7d758335602b9a1040bb411d8`
 
 ### Workbook fingerprints
 
