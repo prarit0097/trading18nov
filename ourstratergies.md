@@ -2,6 +2,8 @@
 
 **Maqsad:** `stratergies.xlsx` ke historical tests aur `trade1.xlsx` ke actual demo fills se teen naye trading rules banana, phir dekhna ki kya woh alag market periods mein fees, execution costs aur risk ke baad profit repeat kar sakte hain. Ab tak **0/3 strategies** ne yeh Delta demo par prove kiya hai. Market mein har private strategy ka pata lagana mumkin nahi hai. Isliye originality ka record hamare catalogue, dated rules aur implementation ke against hai.
 
+**4 December 2026 · Second aggregate entry clock bhi independently verify hua.** 20:18:33 UTC par koi four-coin offer nahi bana. BTC, DOGE aur ETH ke native books decision par 3-second limit se purane the. SOL aur XRP ki direction consistent nahi thi. Dono windows ke 61-second diagnostic scans mein 38-38 clock-proven seconds the. First window mein 10 aur second mein 14 seconds par decision aur entry dono pe 4 IOC-ready markets mile, lekin zero candidate. 2,160 channel snapshots ka audit complete hai. Second original exit snapshot 20:28:33 UTC par due hai. [Second witness](crypto-trader-skills/research/new-strategies/aggregate_sweep_forward_1796329113_witness.json.gz)
+
 **4 December 2026 · Options-expiry direction development check par fail hui.** 60 monthly expiries mein 13 simultaneous BTC/ETH gaps mile. Inke baad 10-minute median absolute move 26.93 bps tha. Fixing ki taraf position ka signed average gross +1.49 bps, base costs ke baad −16.31 bps aur stress mein −25.22 bps raha. Direction rule reject hua. 23 later dates ke returns download nahi kiye gaye, isliye us block ko future independent hypothesis ke liye preserve kiya. Raw public inputs aur independent replay match hue. [Expiry study](crypto-trader-skills/research/new-strategies/expiry_gap_readout.md)
 
 **4 December 2026 · Research workbook ka 20va tab publish hua.** Regimes and execution tests mein 40 verified research rows, 288 numeric fields aur 21 working source links hain. Lead audit ne purane 19 worksheet files byte-for-byte match kiye. Naya tab market-run, costs, clock, depth, volatility, consensus, breadth aur pehla aggregate terminal cover karta hai. Doosre aggregate test ka endpoint agle checkpoint mein aayega. [Research workbook](crypto-trader-skills/research/new-strategies/strategy-research.xlsx)
@@ -466,6 +468,10 @@ Demo drawdown is the largest drop from peak cumulative net P&L including the zer
 <summary>Delta demo strategy research · 3 December 2026 IST</summary>
 
 Original file · [campaign-checkpoint.md](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md)
+
+#### December 4 · Second aggregate sweep decision and both neighborhoods checked
+
+The scheduled 20:18:33 UTC decision was sealed 7.1996 seconds before entry. No candidate passed either rule. BTC, DOGE and ETH book update ages at the decision were 15.019, 5.319 and 5.014 seconds, beyond the frozen three-second rule. SOL and XRP lacked a consistent signed projection. The original receipt independently checked 23,088 public messages and 30 channel snapshots. The second ten-minute endpoint remains pending at 20:28:33 UTC. The two fixed 61-second retrospective neighborhoods had 38 clock-verified seconds each. Ten first-window and fourteen second-window seconds had at least four IOC-ready markets at both clocks. Only four, all in the first window, had four viable signed projections; the best aggregate stressed forecast among those was −$0.823877. There were zero offers. A separate verifier reconstructed 2,160 channel snapshots; nearby seconds are diagnostics and never substitute for the enrolled clocks. [Second witness](crypto-trader-skills/research/new-strategies/aggregate_sweep_forward_1796329113_witness.json.gz) · [Neighborhood audit](crypto-trader-skills/research/new-strategies/aggregate_sweep_nearby_checks.py)
 
 #### December 4 · Options-expiry direction failed the development cost test
 
@@ -8391,7 +8397,7 @@ At t−60 native close check the same four instruments again, side-aware planned
 Neeche har tracked public research file ki entry hai. Ek hi strategy ke source rule, script, tests aur results ko filename se milaya ja sakta hai. Badi raw files, private account journals aur credentials local rehte hain.
 
 <details>
-<summary>Implementation and verification (493 files)</summary>
+<summary>Implementation and verification (494 files)</summary>
 
 - [absorption.py](crypto-trader-skills/research/new-strategies/absorption.py)
 - [abstention_books.py](crypto-trader-skills/research/new-strategies/abstention_books.py)
@@ -8409,6 +8415,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [aggregate_sweep_forward_audit.py](crypto-trader-skills/research/new-strategies/aggregate_sweep_forward_audit.py)
 - [aggregate_sweep_forward_checkpoint.py](crypto-trader-skills/research/new-strategies/aggregate_sweep_forward_checkpoint.py)
 - [aggregate_sweep_nearby.py](crypto-trader-skills/research/new-strategies/aggregate_sweep_nearby.py)
+- [aggregate_sweep_nearby_checks.py](crypto-trader-skills/research/new-strategies/aggregate_sweep_nearby_checks.py)
 - [aligned_books.py](crypto-trader-skills/research/new-strategies/aligned_books.py)
 - [aligned_books_capture.py](crypto-trader-skills/research/new-strategies/aligned_books_capture.py)
 - [aligned_books_checks.py](crypto-trader-skills/research/new-strategies/aligned_books_checks.py)
@@ -8890,7 +8897,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Registered schedules, public observations and results (565 files)</summary>
+<summary>Registered schedules, public observations and results (567 files)</summary>
 
 - [.gitattributes](crypto-trader-skills/research/new-strategies/.gitattributes)
 - [abstention_inputs.json.gz](crypto-trader-skills/research/new-strategies/abstention_inputs.json.gz)
@@ -8905,7 +8912,9 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [admission_window3_checkpoint.json](crypto-trader-skills/research/new-strategies/admission_window3_checkpoint.json)
 - [aggregate_sweep_forward_1796328033_terminal.json.gz](crypto-trader-skills/research/new-strategies/aggregate_sweep_forward_1796328033_terminal.json.gz)
 - [aggregate_sweep_forward_1796328033_witness.json.gz](crypto-trader-skills/research/new-strategies/aggregate_sweep_forward_1796328033_witness.json.gz)
+- [aggregate_sweep_forward_1796329113_witness.json.gz](crypto-trader-skills/research/new-strategies/aggregate_sweep_forward_1796329113_witness.json.gz)
 - [aggregate_sweep_nearby_1796328033.json.gz](crypto-trader-skills/research/new-strategies/aggregate_sweep_nearby_1796328033.json.gz)
+- [aggregate_sweep_nearby_1796329113.json.gz](crypto-trader-skills/research/new-strategies/aggregate_sweep_nearby_1796329113.json.gz)
 - [aggregate_sweep_results.json.gz](crypto-trader-skills/research/new-strategies/aggregate_sweep_results.json.gz)
 - [aligned_books_evidence.json.gz](crypto-trader-skills/research/new-strategies/aligned_books_evidence.json.gz)
 - [aligned_books_results.json](crypto-trader-skills/research/new-strategies/aligned_books_results.json)
@@ -9807,8 +9816,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 
 Tracked research code, public results, workbook sources aur workbook audit ke staged Git versions ka combined fingerprint. Kisi tracked source ke content mein change par journal refresh hota hai.
 
-<!-- strategy-evidence-sha256: efa6e68554366515fc8176e1fe87fbfe702f86bf923b37099293693dff91e815 -->
-SHA-256 · `efa6e68554366515fc8176e1fe87fbfe702f86bf923b37099293693dff91e815`
+<!-- strategy-evidence-sha256: c4c4165d696ec9f2c770d0f05218d0f19a8517bd4fb632331372c81b81343985 -->
+SHA-256 · `c4c4165d696ec9f2c770d0f05218d0f19a8517bd4fb632331372c81b81343985`
 
 ### Workbook fingerprints
 

@@ -1,5 +1,9 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · Second aggregate sweep decision and both neighborhoods checked
+
+The scheduled 20:18:33 UTC decision was sealed 7.1996 seconds before entry. No candidate passed either rule. BTC, DOGE and ETH book update ages at the decision were 15.019, 5.319 and 5.014 seconds, beyond the frozen three-second rule. SOL and XRP lacked a consistent signed projection. The original receipt independently checked 23,088 public messages and 30 channel snapshots. The second ten-minute endpoint remains pending at 20:28:33 UTC. The two fixed 61-second retrospective neighborhoods had 38 clock-verified seconds each. Ten first-window and fourteen second-window seconds had at least four IOC-ready markets at both clocks. Only four, all in the first window, had four viable signed projections; the best aggregate stressed forecast among those was −$0.823877. There were zero offers. A separate verifier reconstructed 2,160 channel snapshots; nearby seconds are diagnostics and never substitute for the enrolled clocks. [Second witness](aggregate_sweep_forward_1796329113_witness.json.gz) · [Neighborhood audit](aggregate_sweep_nearby_checks.py)
+
 ## December 4 · Options-expiry direction failed the development cost test
 
 All 60 registered BTC/ETH month-end expiry dates in 2020–24 were observed. The 13 simultaneous gaps above 26.7 bp were followed by a median absolute ten-minute move of 26.93 bp, with seven large enough to cover stressed costs in hindsight. The frozen toward-fixing direction averaged +1.49 bp gross, −16.31 bp at base costs and −25.22 bp under stress. The two matched controls were also negative after cost. The registered precondition failed, so no later returns were opened across the 23 monthly expiries in 2025–26. The raw audit and clean reproduction agreed. No Delta orders and no new qualification. [Expiry study](expiry_gap_readout.md)
