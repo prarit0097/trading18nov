@@ -2,6 +2,8 @@
 
 **Maqsad:** `stratergies.xlsx` ke historical tests aur `trade1.xlsx` ke actual demo fills se teen naye trading rules banana, phir dekhna ki kya woh alag market periods mein fees, execution costs aur risk ke baad profit repeat kar sakte hain. Ab tak **0/3 strategies** ne yeh Delta demo par prove kiya hai. Market mein har private strategy ka pata lagana mumkin nahi hai. Isliye originality ka record hamare catalogue, dated rules aur implementation ke against hai.
 
+**4 December 2026 · 20 paired quotes verify hui.** Fresh calibration phase 3/4 par 8/8 aur doosre phases par 4/12 risk aur quote readiness checks pass hui. Aging calibration 0/20 rahi. Fixed roster dono par zero raha. Runner fixture mein adverse entry price ko original limit se bahar jaate hi reject kiya. [Paired data](crypto-trader-skills/research/new-strategies/paired_clock_block20.json.gz)
+
 **4 December 2026 · Conditional forward runner ready.** 30-clock benchmark ka complete result aur raw audit verify hone par hi runner public data capture shuru kar sakta hai. Incomplete evidence par launch nahi hua. Entry se pehle signed basket seal aur har snapshot par fresh probe ke checks tayyar hain. [Public observer](crypto-trader-skills/research/new-strategies/aggregate_sweep_forward.py)
 
 **4 December 2026 · First ten paired clocks check hue.** Fresh calibration mein flexible roster phase 3/4 par 4/4 aur baaki phases par 2/6 pass hua. Purane calibration se 0/10 pass hue. Same packets par comparison hua aur fixed roster kisi arm par pass nahi hua. Pehle se tay 30-clock benchmark pass hone par hi next public aggregate-sweep test enroll hoga. Isse koi account order nahi lagega. [Verified first block](crypto-trader-skills/research/new-strategies/paired_clock_block10.json.gz) · [Conditional test rules](crypto-trader-skills/research/new-strategies/aggregate_sweep_forward_protocol.md)
@@ -426,6 +428,12 @@ Demo drawdown is the largest drop from peak cumulative net P&L including the zer
 <summary>Delta demo strategy research · 3 December 2026 IST</summary>
 
 Original file · [campaign-checkpoint.md](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md)
+
+#### December 4 · Twenty paired clocks verified and original caps exercised
+
+The [second paired checkpoint](crypto-trader-skills/research/new-strategies/paired_clock_block20.json.gz) covers 20 fully calibrated matched samples. Fresh versus aging readiness at phases 3/4 was 8/8 versus 0/8; at other phases it was 4/12 versus 0/12. The fixed roster passed zero times. All 400 coin/channel/arm observations matched the independent audit. The final ten registered clocks are still necessary for the enrollment benchmark.
+
+The public follow-up recorder generated valid JavaScript with the original fixed enrollment and stop times. In a synthetic fixture using native ladders and two artificial positive leg projections, the full four-leg modeled selection passed initial entry checks. Worsening one native entry price then raised the original no-chase veto, while the cap and roster stayed fixed. No public successor is running yet and no account order was sent. The fixture is behavior verification, not trading evidence.
 
 #### December 4 · Conditional forward observer prepared
 
@@ -8339,7 +8347,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Registered schedules, public observations and results (529 files)</summary>
+<summary>Registered schedules, public observations and results (530 files)</summary>
 
 - [.gitattributes](crypto-trader-skills/research/new-strategies/.gitattributes)
 - [abstention_inputs.json.gz](crypto-trader-skills/research/new-strategies/abstention_inputs.json.gz)
@@ -8657,6 +8665,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [paid_price_pilot_owner_pause_1740.json.gz](crypto-trader-skills/research/new-strategies/paid_price_pilot_owner_pause_1740.json.gz)
 - [paired-direction-audit.json](crypto-trader-skills/research/new-strategies/paired-direction-audit.json)
 - [paired_clock_block10.json.gz](crypto-trader-skills/research/new-strategies/paired_clock_block10.json.gz)
+- [paired_clock_block20.json.gz](crypto-trader-skills/research/new-strategies/paired_clock_block20.json.gz)
 - [passive-first-receipts.json](crypto-trader-skills/research/new-strategies/passive-first-receipts.json)
 - [passive_extension.json](crypto-trader-skills/research/new-strategies/passive_extension.json)
 - [passive_room_checks_results.json](crypto-trader-skills/research/new-strategies/passive_room_checks_results.json)
@@ -9202,8 +9211,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 
 Tracked research code, public results, workbook sources aur workbook audit ke staged Git versions ka combined fingerprint. Kisi tracked source ke content mein change par journal refresh hota hai.
 
-<!-- strategy-evidence-sha256: 081a3ca2cae3edb24749863e990f7b57466bf3a517dceccfdb338469e561a868 -->
-SHA-256 · `081a3ca2cae3edb24749863e990f7b57466bf3a517dceccfdb338469e561a868`
+<!-- strategy-evidence-sha256: 0e4210d7a1d4cb7714755d11a452d337cfbb045055eb9eeb4104526e6308d5cc -->
+SHA-256 · `0e4210d7a1d4cb7714755d11a452d337cfbb045055eb9eeb4104526e6308d5cc`
 
 ### Workbook fingerprints
 

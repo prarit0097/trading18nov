@@ -1,5 +1,11 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · Twenty paired clocks verified and original caps exercised
+
+The [second paired checkpoint](paired_clock_block20.json.gz) covers 20 fully calibrated matched samples. Fresh versus aging readiness at phases 3/4 was 8/8 versus 0/8; at other phases it was 4/12 versus 0/12. The fixed roster passed zero times. All 400 coin/channel/arm observations matched the independent audit. The final ten registered clocks are still necessary for the enrollment benchmark.
+
+The public follow-up recorder generated valid JavaScript with the original fixed enrollment and stop times. In a synthetic fixture using native ladders and two artificial positive leg projections, the full four-leg modeled selection passed initial entry checks. Worsening one native entry price then raised the original no-chase veto, while the cap and roster stayed fixed. No public successor is running yet and no account order was sent. The fixture is behavior verification, not trading evidence.
+
 ## December 4 · Conditional forward observer prepared
 
 The [public forward observer](aggregate_sweep_forward.py) validates the full paired result and independent raw audit before it can start. Its schedule and original recorder digest were checked in fixtures. Missing, partial and unsuccessful paired evidence cannot start collection. If eligible it seals the original decision before entry, captures fresh two-provider time proof for each snapshot, and replays aggregate and strict comparators plus reverse and all-long quote controls on matched clocks. The prepared observer has not been enrolled. The live paired test remains active; no account action.
