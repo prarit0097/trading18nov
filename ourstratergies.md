@@ -2,6 +2,8 @@
 
 **Maqsad:** `stratergies.xlsx` ke historical tests aur `trade1.xlsx` ke actual demo fills se teen naye trading rules banana, phir dekhna ki kya woh alag market periods mein fees, execution costs aur risk ke baad profit repeat kar sakte hain. Ab tak **0/3 strategies** ne yeh Delta demo par prove kiya hai. Market mein har private strategy ka pata lagana mumkin nahi hai. Isliye originality ka record hamare catalogue, dated rules aur implementation ke against hai.
 
+**4 December 2026 · 05:51 IST, 15% weekly reserve checkpoint.** Weekly quota 85% used aur 15% remaining tha. Five-hour reading unavailable thi. Timer terminate hua aur local campaign worker count zero verify hua. Koi naya demo order ya collector start nahi hua. Pehla #802 audit 2,880 candles ke saath complete hua aur fresh signal nahi mila. Result, raw public receipts aur workbook tab 35 save hain. Qualification 0/3 hai. Owner ke resume par quota check hoga. Agla original quote enrollment 12:58:21–13:03:19 IST aur doosra #802 audit 14:01 IST hai. Missed window ke original times preserve honge. [Resume checkpoint](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md)
+
 **4 December 2026 · #802 ka pehla actual candle audit, 05:46 IST.** BTC, ETH, SOL, XRP aur DOGE ke liye 576-576 required public production candles mile. 2,880 bars mein koi required bar missing nahi thi. 05:30 IST cutoff par zaroori fresh RSI cross nahi mila. Nearest last crosses ETH, SOL aur DOGE par 03:00 IST the, isliye roster propose nahi hua. Is observation mein no demo order, fill ya P&L hai. Original five compressed responses ko portable archive mein save karke alag extraction se same result independently verify kiya. Doosra #802 audit 14:01 IST scheduled hai. Qualification 0/3, weekly 16% remaining aur five-hour reading unavailable. [Verified slot](crypto-trader-skills/research/new-strategies/openlot_802_future_1796342700.json) · [Public source archive](crypto-trader-skills/research/new-strategies/openlot_802_future_1796342700_raw.zip)
 
 **4 December 2026 · Workbook tab 35.** **First registered RSI audit** mein first slot aur paanch underlying candle receipts ke results hain. 6 evidence rows, 46 fields, 31 numbers aur 5 source links verify hue. Account P&L blank hai. Earlier 34 tabs byte-identical hain. Agla scheduled public quote capture 12:58:21–13:03:19 IST launch window mein hai. [Workbook](crypto-trader-skills/research/new-strategies/strategy-research.xlsx)
@@ -612,6 +614,14 @@ Demo drawdown is the largest drop from peak cumulative net P&L including the zer
 <summary>Delta demo strategy research · 3 December 2026 IST</summary>
 
 Original file · [campaign-checkpoint.md](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md)
+
+#### December 4 · Pause at the owner’s quota reserve
+
+At 05:51 IST the account’s weekly Codex window reported 85% used and 15% remaining. The five-hour window was not reported. The wait timer was terminated and verified stopped. There were no active delegated agents or matching local campaign workers. The first multiday session had no enrollment lock and the second #802 audit had no result file. No collector launch, new market test or order was started after the threshold. The last account health observation was at 04:48 IST with zero open margined positions and zero open/pending orders. The subsequent 05:46 work was public candle analysis only.
+
+The completed first #802 candle audit reported `verified_no_cross_or_roster` from 2,880 complete public candles. Its original result, portable receipts, and workbook tab 35 are published in verified GitHub history at `fdd5d522b0f3a342f791505361ead199a6f5b3d5`. Qualification remains 0/3. This checkpoint preserves the entire three-strategy objective.
+
+Resume only on the owner’s request after checking the reported quota windows are above their 15% reserve. The next original public quote enrollment window is 12:58:21–13:03:19 IST on December 4 for session 1. If elapsed, retain the missed observation and use the next registered session without moving a clock. The second original #802 audit becomes eligible at 14:01 IST on December 4, slot `1796372400`. Use the registered after-close writer and independent verifier with the same slot. Leave any incomplete or unobserved result labeled as such. [Workbook](crypto-trader-skills/research/new-strategies/strategy-research.xlsx) · [Original #802 result](crypto-trader-skills/research/new-strategies/openlot_802_future_1796342700.json)
 
 #### December 4 · First registered #802 after-close observation
 
@@ -12704,8 +12714,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 
 Tracked research code, public results, workbook sources aur workbook audit ke staged Git versions ka combined fingerprint. Kisi tracked source ke content mein change par journal refresh hota hai.
 
-<!-- strategy-evidence-sha256: 4fa4f08e8158aba09e1aef90def6201930e6e105536d78c5a502122331528c15 -->
-SHA-256 · `4fa4f08e8158aba09e1aef90def6201930e6e105536d78c5a502122331528c15`
+<!-- strategy-evidence-sha256: 0aacaccc4b75a72fc98f319b75f0b5256e102b6602b2eab6511d3430bffd3fbc -->
+SHA-256 · `0aacaccc4b75a72fc98f319b75f0b5256e102b6602b2eab6511d3430bffd3fbc`
 
 ### Workbook fingerprints
 

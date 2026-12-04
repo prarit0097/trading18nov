@@ -1,5 +1,13 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · Pause at the owner’s quota reserve
+
+At 05:51 IST the account’s weekly Codex window reported 85% used and 15% remaining. The five-hour window was not reported. The wait timer was terminated and verified stopped. There were no active delegated agents or matching local campaign workers. The first multiday session had no enrollment lock and the second #802 audit had no result file. No collector launch, new market test or order was started after the threshold. The last account health observation was at 04:48 IST with zero open margined positions and zero open/pending orders. The subsequent 05:46 work was public candle analysis only.
+
+The completed first #802 candle audit reported `verified_no_cross_or_roster` from 2,880 complete public candles. Its original result, portable receipts, and workbook tab 35 are published in verified GitHub history at `fdd5d522b0f3a342f791505361ead199a6f5b3d5`. Qualification remains 0/3. This checkpoint preserves the entire three-strategy objective.
+
+Resume only on the owner’s request after checking the reported quota windows are above their 15% reserve. The next original public quote enrollment window is 12:58:21–13:03:19 IST on December 4 for session 1. If elapsed, retain the missed observation and use the next registered session without moving a clock. The second original #802 audit becomes eligible at 14:01 IST on December 4, slot `1796372400`. Use the registered after-close writer and independent verifier with the same slot. Leave any incomplete or unobserved result labeled as such. [Workbook](strategy-research.xlsx) · [Original #802 result](openlot_802_future_1796342700.json)
+
 ## December 4 · First registered #802 after-close observation
 
 The first prospective #802 candle slot, original entry clock 05:35 IST, was audited just after its 05:46 IST cutoff. The independent verifier reported `verified_no_cross_or_roster` from five official public production receipts. BTC, ETH, SOL, XRP and DOGE each had all 576 required five-minute bars, giving 2,880 candles and no missing bars. The most recent crosses among the five were ETH, SOL and DOGE at 03:00 IST, earlier than the required 05:30 IST fresh cross. BTC and XRP last crossed earlier still. No roster was proposed. No account orders, fills, wallet activity or P&L resulted. This slot verifies an abstention in the registered candle reconstruction and contributes no qualified strategy. The second registered audit remains due at 14:01 IST.
