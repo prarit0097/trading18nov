@@ -4,6 +4,8 @@
 
 **4 December 2026 · 05:51 IST, 15% weekly reserve checkpoint.** Weekly quota 85% used aur 15% remaining tha. Five-hour reading unavailable thi. Timer terminate hua aur local campaign worker count zero verify hua. Koi naya demo order ya collector start nahi hua. Pehla #802 audit 2,880 candles ke saath complete hua aur fresh signal nahi mila. Result, raw public receipts aur workbook tab 35 save hain. Qualification 0/3 hai. Owner ke resume par quota check hoga. Agla original quote enrollment 12:58:21–13:03:19 IST aur doosra #802 audit 14:01 IST hai. Missed window ke original times preserve honge. [Resume checkpoint](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md)
 
+Pause command retry par bhi Codex transaction error aaya aur app ka status `active` raha. UI fallback system drive full hone ke kaaran start nahi hua. Campaign work, timer aur collectors band hain. Reserve ke neeche koi naya research ya order work start nahi hoga.
+
 **4 December 2026 · #802 ka pehla actual candle audit, 05:46 IST.** BTC, ETH, SOL, XRP aur DOGE ke liye 576-576 required public production candles mile. 2,880 bars mein koi required bar missing nahi thi. 05:30 IST cutoff par zaroori fresh RSI cross nahi mila. Nearest last crosses ETH, SOL aur DOGE par 03:00 IST the, isliye roster propose nahi hua. Is observation mein no demo order, fill ya P&L hai. Original five compressed responses ko portable archive mein save karke alag extraction se same result independently verify kiya. Doosra #802 audit 14:01 IST scheduled hai. Qualification 0/3, weekly 16% remaining aur five-hour reading unavailable. [Verified slot](crypto-trader-skills/research/new-strategies/openlot_802_future_1796342700.json) · [Public source archive](crypto-trader-skills/research/new-strategies/openlot_802_future_1796342700_raw.zip)
 
 **4 December 2026 · Workbook tab 35.** **First registered RSI audit** mein first slot aur paanch underlying candle receipts ke results hain. 6 evidence rows, 46 fields, 31 numbers aur 5 source links verify hue. Account P&L blank hai. Earlier 34 tabs byte-identical hain. Agla scheduled public quote capture 12:58:21–13:03:19 IST launch window mein hai. [Workbook](crypto-trader-skills/research/new-strategies/strategy-research.xlsx)
@@ -622,6 +624,8 @@ At 05:51 IST the account’s weekly Codex window reported 85% used and 15% remai
 The completed first #802 candle audit reported `verified_no_cross_or_roster` from 2,880 complete public candles. Its original result, portable receipts, and workbook tab 35 are published in verified GitHub history at `fdd5d522b0f3a342f791505361ead199a6f5b3d5`. Qualification remains 0/3. This checkpoint preserves the entire three-strategy objective.
 
 Resume only on the owner’s request after checking the reported quota windows are above their 15% reserve. The next original public quote enrollment window is 12:58:21–13:03:19 IST on December 4 for session 1. If elapsed, retain the missed observation and use the next registered session without moving a clock. The second original #802 audit becomes eligible at 14:01 IST on December 4, slot `1796372400`. Use the registered after-close writer and independent verifier with the same slot. Leave any incomplete or unobserved result labeled as such. [Workbook](crypto-trader-skills/research/new-strategies/strategy-research.xlsx) · [Original #802 result](crypto-trader-skills/research/new-strategies/openlot_802_future_1796342700.json)
+
+The goal pause tool returned a transaction error on retry and the verified app goal state still read `active`. The UI fallback was unavailable because the host system disk had no space for its startup assets. Campaign work is stopped at the owner's 15% reserve, with no waiting timer or collector left running. Any automatic continuation at this reserve is limited to retrying the pause status.
 
 #### December 4 · First registered #802 after-close observation
 
@@ -12714,8 +12718,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 
 Tracked research code, public results, workbook sources aur workbook audit ke staged Git versions ka combined fingerprint. Kisi tracked source ke content mein change par journal refresh hota hai.
 
-<!-- strategy-evidence-sha256: 0aacaccc4b75a72fc98f319b75f0b5256e102b6602b2eab6511d3430bffd3fbc -->
-SHA-256 · `0aacaccc4b75a72fc98f319b75f0b5256e102b6602b2eab6511d3430bffd3fbc`
+<!-- strategy-evidence-sha256: 1a630ed103d2cc368b9ecd5bf09cfecef66345aad6005e656a69080842991368 -->
+SHA-256 · `1a630ed103d2cc368b9ecd5bf09cfecef66345aad6005e656a69080842991368`
 
 ### Workbook fingerprints
 
