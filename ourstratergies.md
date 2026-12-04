@@ -2,6 +2,8 @@
 
 **Maqsad:** `stratergies.xlsx` ke historical tests aur `trade1.xlsx` ke actual demo fills se teen naye trading rules banana, phir dekhna ki kya woh alag market periods mein fees, execution costs aur risk ke baad profit repeat kar sakte hain. Ab tak **0/3 strategies** ne yeh Delta demo par prove kiya hai. Market mein har private strategy ka pata lagana mumkin nahi hai. Isliye originality ka record hamare catalogue, dated rules aur implementation ke against hai.
 
+**4 December 2026 · #802 ka pehla actual candle audit, 05:46 IST.** BTC, ETH, SOL, XRP aur DOGE ke liye 576-576 required public production candles mile. 2,880 bars mein koi required bar missing nahi thi. 05:30 IST cutoff par zaroori fresh RSI cross nahi mila. Nearest last crosses ETH, SOL aur DOGE par 03:00 IST the, isliye roster propose nahi hua. Is observation mein no demo order, fill ya P&L hai. Original five compressed responses ko portable archive mein save karke alag extraction se same result independently verify kiya. Doosra #802 audit 14:01 IST scheduled hai. Qualification 0/3, weekly 16% remaining aur five-hour reading unavailable. [Verified slot](crypto-trader-skills/research/new-strategies/openlot_802_future_1796342700.json) · [Public source archive](crypto-trader-skills/research/new-strategies/openlot_802_future_1796342700_raw.zip)
+
 **4 December 2026 · Delta demo ki read-only jaanch, 04:48 IST.** Connection ka environment `india_testnet` verify hua. Open margined positions zero aur open/pending orders zero the. Kisi order ko place, edit, cancel ya close nahi kiya. 05:46 IST ka #802 candle audit abhi pending hai. Weekly quota 16% remaining aur five-hour reading unavailable. [Checkpoint](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md)
 
 **4 December 2026 · Audit output drive verify hui.** E drive par archived tracked text files ki compression se 2.02 MB se 4.86 MB free space hui. 120 files ke hashes pehle aur baad mein match hue. Actual audit folder ki drive par temporary JSON aur gzip files ka first-write test pass hua. Test files clean ho gayi. Koi real slot result ya demo trade create nahi hua. Pehla audit 05:46 IST scheduled, weekly 16%, five-hour reading unavailable. [Checkpoint](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md)
@@ -608,6 +610,12 @@ Demo drawdown is the largest drop from peak cumulative net P&L including the zer
 <summary>Delta demo strategy research · 3 December 2026 IST</summary>
 
 Original file · [campaign-checkpoint.md](crypto-trader-skills/research/new-strategies/campaign-checkpoint.md)
+
+#### December 4 · First registered #802 after-close observation
+
+The first prospective #802 candle slot, original entry clock 05:35 IST, was audited just after its 05:46 IST cutoff. The independent verifier reported `verified_no_cross_or_roster` from five official public production receipts. BTC, ETH, SOL, XRP and DOGE each had all 576 required five-minute bars, giving 2,880 candles and no missing bars. The most recent crosses among the five were ETH, SOL and DOGE at 03:00 IST, earlier than the required 05:30 IST fresh cross. BTC and XRP last crossed earlier still. No roster was proposed. No account orders, fills, wallet activity or P&L resulted. This slot verifies an abstention in the registered candle reconstruction and contributes no qualified strategy. The second registered audit remains due at 14:01 IST.
+
+The original result and five compressed public sources are saved with the project. A fresh verifier run from an isolated F-drive extraction reproduced the same result and all five source hashes. The result SHA-256 is f0664466e53cea7b51394add36b45f1d8785adde79bd7f77257f4f6667467836. The public source archive SHA-256 is 77fc7414b81158604fe2ba15fe49101c9cf533003d07f83e5c648813b293b977. Qualification remains 0/3. Verified weekly allowance was 16% remaining and the five-hour window was unavailable. [Slot evidence](crypto-trader-skills/research/new-strategies/openlot_802_future_1796342700.json) · [Portable public receipts](crypto-trader-skills/research/new-strategies/openlot_802_future_1796342700_raw.zip)
 
 #### December 4 · Read-only Delta demo reconciliation before the next timed audit
 
@@ -11589,7 +11597,7 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 </details>
 
 <details>
-<summary>Registered schedules, public observations and results (644 files)</summary>
+<summary>Registered schedules, public observations and results (646 files)</summary>
 
 - [.gitattributes](crypto-trader-skills/research/new-strategies/.gitattributes)
 - [abstention_inputs.json.gz](crypto-trader-skills/research/new-strategies/abstention_inputs.json.gz)
@@ -11943,6 +11951,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 - [observer_clock_results.json](crypto-trader-skills/research/new-strategies/observer_clock_results.json)
 - [offer_comparison_checks_results.json](crypto-trader-skills/research/new-strategies/offer_comparison_checks_results.json)
 - [offer_comparison_results.json](crypto-trader-skills/research/new-strategies/offer_comparison_results.json)
+- [openlot_802_future_1796342700.json](crypto-trader-skills/research/new-strategies/openlot_802_future_1796342700.json)
+- [openlot_802_future_1796342700_raw.zip](crypto-trader-skills/research/new-strategies/openlot_802_future_1796342700_raw.zip)
 - [openlot_802_market.json.gz](crypto-trader-skills/research/new-strategies/openlot_802_market.json.gz)
 - [openlot_802_receipts.json.gz](crypto-trader-skills/research/new-strategies/openlot_802_receipts.json.gz)
 - [openlot_802_results.json.gz](crypto-trader-skills/research/new-strategies/openlot_802_results.json.gz)
@@ -12690,8 +12700,8 @@ Neeche har tracked public research file ki entry hai. Ek hi strategy ke source r
 
 Tracked research code, public results, workbook sources aur workbook audit ke staged Git versions ka combined fingerprint. Kisi tracked source ke content mein change par journal refresh hota hai.
 
-<!-- strategy-evidence-sha256: 5d8f7da25a7f7d3a8736746967fb64f3dd43ec437ab618cf9a036d966d4f15d2 -->
-SHA-256 · `5d8f7da25a7f7d3a8736746967fb64f3dd43ec437ab618cf9a036d966d4f15d2`
+<!-- strategy-evidence-sha256: 26fdc3c576a38184f3ad4527a955caf8c038d5c925792983fa6e7f7ca79619a9 -->
+SHA-256 · `26fdc3c576a38184f3ad4527a955caf8c038d5c925792983fa6e7f7ca79619a9`
 
 ### Workbook fingerprints
 

@@ -1,5 +1,11 @@
 # Delta demo strategy research · 3 December 2026 IST
 
+## December 4 · First registered #802 after-close observation
+
+The first prospective #802 candle slot, original entry clock 05:35 IST, was audited just after its 05:46 IST cutoff. The independent verifier reported `verified_no_cross_or_roster` from five official public production receipts. BTC, ETH, SOL, XRP and DOGE each had all 576 required five-minute bars, giving 2,880 candles and no missing bars. The most recent crosses among the five were ETH, SOL and DOGE at 03:00 IST, earlier than the required 05:30 IST fresh cross. BTC and XRP last crossed earlier still. No roster was proposed. No account orders, fills, wallet activity or P&L resulted. This slot verifies an abstention in the registered candle reconstruction and contributes no qualified strategy. The second registered audit remains due at 14:01 IST.
+
+The original result and five compressed public sources are saved with the project. A fresh verifier run from an isolated F-drive extraction reproduced the same result and all five source hashes. The result SHA-256 is f0664466e53cea7b51394add36b45f1d8785adde79bd7f77257f4f6667467836. The public source archive SHA-256 is 77fc7414b81158604fe2ba15fe49101c9cf533003d07f83e5c648813b293b977. Qualification remains 0/3. Verified weekly allowance was 16% remaining and the five-hour window was unavailable. [Slot evidence](openlot_802_future_1796342700.json) · [Portable public receipts](openlot_802_future_1796342700_raw.zip)
+
 ## December 4 · Read-only Delta demo reconciliation before the next timed audit
 
 At 04:48:34 IST, the connected Delta environment reported `india_testnet`. The unfiltered open margined position read and the open/pending order read each returned zero rows and no continuation cursor. Only these aggregate counts are saved here. No order was placed, edited, cancelled or closed. Qualification is still 0/3. This leaves no observed account exposure to supervise at this checkpoint. Both #802 slots remain scheduled, with the first eligible at 05:46 IST. The weekly allowance was 16% remaining and the five-hour allowance was not reported.
